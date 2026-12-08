@@ -49,9 +49,7 @@ namespace Chicane
         CHICANE_KERB bool canCollide(ObjectLayer inA, ObjectLayer inB);
         CHICANE_KERB void clearCustomLayerPairs(ObjectLayer inLayer);
         CHICANE_KERB void setCustomLayerPair(ObjectLayer inLayer, ObjectLayer inOther, bool bInCollide);
-        CHICANE_KERB void setObjectLayerPairCallback(
-            std::function<void(ObjectLayer, ObjectLayer, bool)> inCallback
-        );
+        CHICANE_KERB void setObjectLayerPairCallback(std::function<void(ObjectLayer, ObjectLayer, bool)> inCallback);
     }
 
     CHICANE_KERB String toString(Kerb::ObjectLayer inValue);

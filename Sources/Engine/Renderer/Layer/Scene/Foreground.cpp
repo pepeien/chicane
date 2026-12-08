@@ -143,16 +143,22 @@ namespace Chicane
             push.transparentPass = -1;
             rhi->commands->pushConstants(&push, sizeof(push));
 
-            for (const DrawPoly& draw : inFrame.getForegroundDraws())
+            auto drawList = [&](const DrawPoly::List& inDraws)
             {
-                rhi->commands->drawIndexed(
-                    draw.indexCount,
-                    draw.instanceCount,
-                    draw.indexStart,
-                    draw.vertexStart,
-                    draw.instanceStart
-                );
-            }
+                for (const DrawPoly& draw : inDraws)
+                {
+                    rhi->commands->drawIndexed(
+                        draw.indexCount,
+                        draw.instanceCount,
+                        draw.indexStart,
+                        draw.vertexStart,
+                        draw.instanceStart
+                    );
+                }
+            };
+
+            drawList(inFrame.getForegroundDraws());
+            drawList(inFrame.getDepthlessForegroundDraws());
 
             rhi->commands->endPass();
         }

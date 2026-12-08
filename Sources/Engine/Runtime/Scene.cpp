@@ -10,6 +10,7 @@
 
 #include "Chicane/Runtime/Scene/Component/Mesh.hpp"
 #include "Chicane/Runtime/Scene/Component/Physics.hpp"
+#include "Chicane/Runtime/Scene/Event/Sink.hpp"
 #include "Chicane/Runtime/Scene/Script.hpp"
 #include "Chicane/Runtime/Track.hpp"
 
@@ -46,11 +47,21 @@ namespace Chicane
           m_owner(),
           m_mutations(),
           m_bus(),
-          m_sceneScript()
+          m_sceneScript(),
+          m_localNext(1),
+          m_localTokens({}),
+          m_local({}),
+          m_localNames({}),
+          m_localSink(std::make_shared<SceneEventSink>())
     {}
 
     Scene::~Scene()
     {
+        if (m_localSink)
+        {
+            m_localSink->bOpen.store(false, std::memory_order_release);
+        }
+
         claim();
         drainMutations();
 
@@ -201,8 +212,20 @@ namespace Chicane
         return m_bus.subscribe(inName, std::move(inCallback));
     }
 
+    std::uint64_t Scene::subscribe(
+        const String& inId, const String& inName, std::function<void(const String&)> inCallback
+    )
+    {
+        return m_bus.subscribe(inId, inName, std::move(inCallback));
+    }
+
     void Scene::unsubscribe(std::uint64_t inToken)
     {
+        if (forgetLocalListener(inToken))
+        {
+            return;
+        }
+
         m_bus.unsubscribe(inToken);
     }
 
@@ -212,17 +235,44 @@ namespace Chicane
         Script::Channel::sToView().push({inName, inData});
     }
 
+    void Scene::sendTo(const String& inId, const String& inName, const String& inData)
+    {
+        if (inId.isEmpty())
+        {
+            send(inName, inData);
+
+            return;
+        }
+
+        receive(inId, inName, inData);
+        Script::Channel::sToView().push({inName, inData, inId});
+    }
+
     void Scene::receive(const String& inName, const String& inData)
     {
         m_bus.send(inName, inData);
+    }
+
+    void Scene::receive(const String& inId, const String& inName, const String& inData)
+    {
+        m_bus.send(inId, inName, inData);
     }
 
     void Scene::pumpEvents()
     {
         for (const Script::Event& event : Script::Channel::sToScene().drain())
         {
-            receive(event.name, event.data);
+            if (event.id.isEmpty())
+            {
+                receive(event.name, event.data);
+
+                continue;
+            }
+
+            receive(event.id, event.name, event.data);
         }
+
+        pumpLocalEvents();
     }
 
     void Scene::loadSceneScript(const FileSystem::Path& inTrack)
@@ -687,8 +737,8 @@ namespace Chicane
 
     String Scene::makeUniqueId(const String& inBase)
     {
-        const auto    serial = m_idSerial.find(inBase);
-        std::uint32_t index  = serial == m_idSerial.end() ? 1 : serial->second;
+        const auto    serial    = m_idSerial.find(inBase);
+        std::uint32_t index     = serial == m_idSerial.end() ? 1 : serial->second;
         String        candidate = index <= 1 ? inBase : String::sSprint("%s%u", inBase.toChar(), index);
 
         while (hasObject(candidate))

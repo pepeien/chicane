@@ -112,13 +112,13 @@ namespace Editor
             void syncAttributeValues();
             const Chicane::ReflectionTypeInfo* selectedAttributeType() const;
 
-            Chicane::Object*                   m_previewSource;
-            Chicane::Object*                   m_attributeItem;
-            CoordinateSpace                    m_coordinateSpace;
-            const Chicane::ReflectionTypeInfo* m_attributesType;
-            Chicane::Vec2                      m_cursor;
+            Chicane::Object*                       m_previewSource;
+            Chicane::Object*                       m_attributeItem;
+            CoordinateSpace                        m_coordinateSpace;
+            const Chicane::ReflectionTypeInfo*     m_attributesType;
+            Chicane::Vec2                          m_cursor;
             Chicane::Input::KeyboardButtonModifier m_modifiers;
-            bool                               m_bLeft;
+            bool                                   m_bLeft;
         };
 
         Viewport* findViewport(Chicane::Grid::Component* inComponent);

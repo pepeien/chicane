@@ -570,10 +570,7 @@ namespace Chicane
 
             WorkerPool::sParallel(
                 entries.size(),
-                [&entries](std::size_t index)
-                {
-                    Model::sGenerateTangents(entries[index].second);
-                }
+                [&entries](std::size_t index) { Model::sGenerateTangents(entries[index].second); }
             );
 
             ModelParsed::Map result;

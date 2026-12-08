@@ -26,6 +26,8 @@
 #include "Chicane/Renderer/Draw/Poly/3D/Flag.hpp"
 #include "Chicane/Renderer/Debug.hpp"
 
+#include "Chicane/Runtime/Scene/Actor.hpp"
+
 namespace Chicane
 {
     static std::vector<float> packTransform(const Transform& inTransform)
@@ -166,10 +168,24 @@ namespace Chicane
         return inAnimation->getId();
     }
 
+    static const Actor* rootActor(const Object* inObject)
+    {
+        const Actor* actor = nullptr;
+        for (const Object* node = inObject; node != nullptr; node = node->getParent())
+        {
+            if (const Actor* next = dynamic_cast<const Actor*>(node))
+            {
+                actor = next;
+            }
+        }
+
+        return actor;
+    }
+
     CMesh::CMesh()
         : Component(),
           mesh(),
-          m_bIsVisible(false),
+          rendering(MeshRendering::None),
           m_flags(Renderer::DrawPoly3DFlag::Lit | Renderer::DrawPoly3DFlag::Shadow),
           m_emissiveStrength(1.0f),
           m_asset(nullptr),
@@ -202,7 +218,24 @@ namespace Chicane
 
     bool CMesh::isDrawable() const
     {
-        return hasMesh() && isActive() && m_bIsVisible;
+        return hasMesh() && isActive();
+    }
+
+    bool CMesh::isVisibleTo(const Object* inView) const
+    {
+        const Actor* owner      = rootActor(this);
+        const bool   bOwnerView = owner != nullptr && owner == rootActor(inView);
+        if (has(rendering, MeshRendering::OwnerVisible) && !bOwnerView)
+        {
+            return false;
+        }
+
+        if (has(rendering, MeshRendering::OwnerInvisible) && bOwnerView)
+        {
+            return false;
+        }
+
+        return true;
     }
 
     bool CMesh::hasMesh() const
@@ -530,9 +563,14 @@ namespace Chicane
             return;
         }
 
-        const Mat4&                    matrix   = getMatrix();
-        const Renderer::DrawPoly3DFlag flags    = getFlags();
-        const float                    emissive = getEmissiveStrength();
+        const Mat4&              matrix   = getMatrix();
+        Renderer::DrawPoly3DFlag flags    = getFlags();
+        const float              emissive = getEmissiveStrength();
+
+        if (has(rendering, MeshRendering::Depthless))
+        {
+            flags |= Renderer::DrawPoly3DFlag::IgnoreDepth;
+        }
 
         outMeshes.reserve(outMeshes.size() + m_drawGroups.size());
         for (const DrawGroup& group : m_drawGroups)
@@ -560,10 +598,10 @@ namespace Chicane
         for (const Box::MeshGroup& group : m_asset->getGroups())
         {
             DrawGroup cached;
-            cached.local             = group.getModelMatrix();
-            cached.boneIndex         = findBoundBone(group);
-            cached.emissiveStrength  = group.getEmissiveStrength();
-            cached.tileSize          = group.getTileSize();
+            cached.local            = group.getModelMatrix();
+            cached.boneIndex        = findBoundBone(group);
+            cached.emissiveStrength = group.getEmissiveStrength();
+            cached.tileSize         = group.getTileSize();
 
             const Box::Model* model = Box::load<Box::Model>(group.getModel().getSource());
             if (!model)
@@ -581,8 +619,8 @@ namespace Chicane
                 cached.model = group.getModel().getReference();
             }
 
-            const Box::Material*        material = nullptr;
-            const FileSystem::Path&     source   = group.getMaterial().getSource();
+            const Box::Material*    material = nullptr;
+            const FileSystem::Path& source   = group.getMaterial().getSource();
             if (!source.isEmpty())
             {
                 if (const Box::Asset* loaded = Box::findLoaded(source))
@@ -598,7 +636,7 @@ namespace Chicane
 
             for (std::uint8_t slot = 0; slot < TEXTURE_MATERIAL_COUNT; slot++)
             {
-                const TextureMaterial type      = static_cast<TextureMaterial>(slot);
+                const TextureMaterial type        = static_cast<TextureMaterial>(slot);
                 const bool            bHasTexture = static_cast<bool>(material && material->hasTexture(type));
 
                 if (bHasTexture)

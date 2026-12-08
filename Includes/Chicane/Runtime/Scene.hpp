@@ -26,6 +26,9 @@
 #include "Chicane/Runtime/Scene/Actor.hpp"
 #include "Chicane/Runtime/Scene/Component.hpp"
 #include "Chicane/Runtime/Scene/Component/View.hpp"
+#include "Chicane/Runtime/Scene/Event.hpp"
+#include "Chicane/Runtime/Scene/Event/Slot.hpp"
+#include "Chicane/Runtime/Scene/Event/Token.hpp"
 #include "Chicane/Runtime/Scene/SpatialCell.hpp"
 #include "Chicane/Runtime/Scene/Trace/Request.hpp"
 #include "Chicane/Runtime/Scene/Trace/Response.hpp"
@@ -34,6 +37,7 @@
 namespace Chicane
 {
     class SceneScript;
+    struct SceneEventSink;
 
     class CHICANE_RUNTIME Scene
     {
@@ -69,10 +73,21 @@ namespace Chicane
         void runOnOwner(std::function<void()> inWork);
 
         std::uint64_t subscribe(const String& inName, std::function<void(const String&)> inCallback);
+        std::uint64_t subscribe(
+            const String& inId, const String& inName, std::function<void(const String&)> inCallback
+        );
         void unsubscribe(std::uint64_t inToken);
         void send(const String& inName, const String& inData = {});
+        void sendTo(const String& inId, const String& inName, const String& inData = {});
         void receive(const String& inName, const String& inData);
+        void receive(const String& inId, const String& inName, const String& inData);
         void pumpEvents();
+
+        std::uint64_t listen(Object* inObject, const String& inName, std::function<void(const SceneEvent&)> inCallback);
+        void emitLocal(
+            Object* inSource, const String& inName, const String& inData, float inMinRange, float inMaxRange
+        );
+
         void loadSceneScript(const FileSystem::Path& inTrack);
 
         void open(const FileSystem::Path& inFilepath);
@@ -434,10 +449,8 @@ namespace Chicane
                 }
             }
 
-            if constexpr (
-                !std::is_same_v<T, Object> && !std::is_same_v<T, Actor> && !std::is_same_v<T, Component> &&
-                std::is_base_of_v<Actor, T>
-            )
+            if constexpr (!std::is_same_v<T, Object> && !std::is_same_v<T, Actor> && !std::is_same_v<T, Component> &&
+                          std::is_base_of_v<Actor, T>)
             {
                 auto found = m_actors.find(std::type_index(typeid(T)));
                 if (found == m_actors.end() || found->second.empty())
@@ -451,10 +464,8 @@ namespace Chicane
                 }
             }
 
-            if constexpr (
-                !std::is_same_v<T, Object> && !std::is_same_v<T, Actor> && !std::is_same_v<T, Component> &&
-                !std::is_base_of_v<Actor, T> && std::is_base_of_v<Component, T>
-            )
+            if constexpr (!std::is_same_v<T, Object> && !std::is_same_v<T, Actor> && !std::is_same_v<T, Component> &&
+                          !std::is_base_of_v<Actor, T> && std::is_base_of_v<Component, T>)
             {
                 auto found = m_components.find(std::type_index(typeid(T)));
                 if (found == m_components.end() || found->second.empty())
@@ -568,34 +579,51 @@ namespace Chicane
         void forgetId(const Object* inObject);
         void ensureUniqueId(const String& inId, const Object* inIgnored) const;
         void drainMutations();
+        void addLocalListener(
+            Object*                                inObject,
+            const String&                          inName,
+            std::function<void(const SceneEvent&)> inCallback,
+            std::uint64_t                          inToken
+        );
+        bool forgetLocalListener(std::uint64_t inToken);
+        void clearLocalListeners(Object* inObject);
+        void releaseLocalName(Object* inObject, const String& inName);
+        void pumpLocalEvents();
+        std::uint64_t nextLocalToken();
         void unlinkActor(Actor* inActor, const std::type_index& inType);
         void unlinkComponent(Component* inComponent, const std::type_index& inType);
 
     private:
-        bool                                                         m_bIsLoaded;
+        bool                                                                                 m_bIsLoaded;
 
-        std::size_t                                                  m_actorCount;
-        std::unordered_map<std::type_index, std::vector<Actor*>>     m_actors;
-        ActorsObservable                                             m_actorsObservable;
+        std::size_t                                                                          m_actorCount;
+        std::unordered_map<std::type_index, std::vector<Actor*>>                             m_actors;
+        ActorsObservable                                                                     m_actorsObservable;
 
-        std::size_t                                                  m_componentCount;
-        std::unordered_map<std::type_index, std::vector<Component*>> m_components;
-        ComponentsObservable                                         m_componentsObservable;
+        std::size_t                                                                          m_componentCount;
+        std::unordered_map<std::type_index, std::vector<Component*>>                         m_components;
+        ComponentsObservable                                                                 m_componentsObservable;
 
-        FileSystem::Path                                             m_filepath;
+        FileSystem::Path                                                                     m_filepath;
 
-        float                                                        m_cellSize;
-        std::unordered_map<std::uint64_t, SceneSpatialCell>          m_cells;
-        std::unordered_map<Object*, std::vector<std::uint64_t>>      m_objectCells;
-        std::vector<std::uint64_t>                                   m_cellKeys;
+        float                                                                                m_cellSize;
+        std::unordered_map<std::uint64_t, SceneSpatialCell>                                  m_cells;
+        std::unordered_map<Object*, std::vector<std::uint64_t>>                              m_objectCells;
+        std::vector<std::uint64_t>                                                           m_cellKeys;
 
-        std::unordered_map<String, Object*>                          m_ids;
-        std::unordered_map<String, std::uint32_t>                    m_idSerial;
+        std::unordered_map<String, Object*>                                                  m_ids;
+        std::unordered_map<String, std::uint32_t>                                            m_idSerial;
 
-        std::atomic<std::thread::id>                                 m_owner;
-        Mailbox<std::function<void()>>                               m_mutations;
+        std::atomic<std::thread::id>                                                         m_owner;
+        Mailbox<std::function<void()>>                                                       m_mutations;
 
-        Script::Bus                                                  m_bus;
-        std::unique_ptr<SceneScript>                                 m_sceneScript;
+        Script::Bus                                                                          m_bus;
+        std::unique_ptr<SceneScript>                                                         m_sceneScript;
+
+        std::uint64_t                                                                        m_localNext;
+        std::unordered_map<std::uint64_t, SceneEventToken>                                   m_localTokens;
+        std::unordered_map<Object*, std::unordered_map<String, std::vector<SceneEventSlot>>> m_local;
+        std::unordered_map<String, std::vector<Object*>>                                     m_localNames;
+        std::shared_ptr<SceneEventSink>                                                      m_localSink;
     };
 }

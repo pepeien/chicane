@@ -36,10 +36,8 @@ namespace Chicane
         {
             const auto ifAttribute  = m_attributes.find(IF_DIRECTIVE_KEYWORD);
             const auto forAttribute = m_attributes.find(FOR_DIRECTIVE_KEYWORD);
-            const bool bHasIf =
-                ifAttribute != m_attributes.end() && !ifAttribute->second.isEmpty();
-            const bool bHasFor =
-                forAttribute != m_attributes.end() && !forAttribute->second.isEmpty();
+            const bool bHasIf       = ifAttribute != m_attributes.end() && !ifAttribute->second.isEmpty();
+            const bool bHasFor      = forAttribute != m_attributes.end() && !forAttribute->second.isEmpty();
 
             if (!bHasIf && !bHasFor)
             {

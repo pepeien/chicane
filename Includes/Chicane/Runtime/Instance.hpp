@@ -228,16 +228,16 @@ namespace Chicane
 
     private:
         // Status
-        InstanceTelemetry m_telemetry;
-        std::atomic<bool> m_bIsRunning;
+        InstanceTelemetry                                                                       m_telemetry;
+        std::atomic<bool>                                                                       m_bIsRunning;
         std::array<std::atomic<InstanceState>, static_cast<std::size_t>(InstanceSystem::Count)> m_states;
 
         // Scene
-        Controller*            m_controller;
-        ControllerObservable   m_controllerObservable;
+        Controller*                                                                             m_controller;
+        ControllerObservable                                                                    m_controllerObservable;
 
-        std::shared_ptr<Scene> m_scene;
-        std::thread            m_sceneThread;
+        std::shared_ptr<Scene>                                                                  m_scene;
+        std::thread                                                                             m_sceneThread;
 
         using ViewTargetMap = std::map<String, InstanceViewTargetBinding>;
 

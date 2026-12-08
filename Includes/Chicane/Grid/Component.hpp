@@ -475,6 +475,8 @@ namespace Chicane
             float                            m_scratch;
             Vec2                             m_layoutParentSize;
             float                            m_layoutParentFontSize;
+            bool                             m_bDeferFlowPosition;
+            bool                             m_bIsFlowDirty;
 
             // Draw
             Primitive                        m_primitive;

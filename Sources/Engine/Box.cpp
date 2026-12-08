@@ -850,10 +850,7 @@ namespace Chicane
                 const std::vector<AssetReference>& animations = asset->getAnimations();
                 WorkerPool::sParallel(
                     animations.size(),
-                    [&animations](std::size_t index)
-                    {
-                        loadAnimation(animations[index].getSource());
-                    }
+                    [&animations](std::size_t index) { loadAnimation(animations[index].getSource()); }
                 );
 
                 const std::vector<MeshGroup>& groups = asset->getGroups();

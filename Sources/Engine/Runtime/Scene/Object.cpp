@@ -126,6 +126,11 @@ namespace Chicane
     {
         Script::Handle::remove(this);
 
+        if (m_scene)
+        {
+            m_scene->clearLocalListeners(this);
+        }
+
         detach();
 
         while (!m_attachments.empty())
@@ -193,6 +198,36 @@ namespace Chicane
         }
 
         m_id = inId;
+    }
+
+    std::uint64_t Object::listen(const String& inName, std::function<void(const SceneEvent&)> inCallback)
+    {
+        if (!m_scene)
+        {
+            return 0;
+        }
+
+        return m_scene->listen(this, inName, std::move(inCallback));
+    }
+
+    void Object::unlisten(std::uint64_t inToken)
+    {
+        if (!m_scene)
+        {
+            return;
+        }
+
+        m_scene->unsubscribe(inToken);
+    }
+
+    void Object::emit(const String& inName, const String& inData, float inMinRange, float inMaxRange)
+    {
+        if (!m_scene)
+        {
+            return;
+        }
+
+        m_scene->emitLocal(this, inName, inData, inMinRange, inMaxRange);
     }
 
     String Object::getTypeName() const
@@ -607,6 +642,7 @@ namespace Chicane
 
         if (m_scene)
         {
+            m_scene->clearLocalListeners(this);
             m_scene->removeSpatial(this);
         }
 

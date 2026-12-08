@@ -2,6 +2,7 @@
 
 #include <atomic>
 #include <cstdint>
+#include <functional>
 #include <vector>
 
 #include "Chicane/Core/Event/Subscription.hpp"
@@ -11,6 +12,7 @@
 #include "Chicane/Core/Transformable.hpp"
 
 #include "Chicane/Runtime.hpp"
+#include "Chicane/Runtime/Scene/Event.hpp"
 #include "Chicane/Runtime/Scene/Object/Origin.hpp"
 
 namespace Chicane
@@ -106,6 +108,9 @@ namespace Chicane
         void lookAt(const Vec3& inTarget);
 
         CH_FUNCTION()
+        void emit(const String& inName, const String& inData, float inMinRange, float inMaxRange);
+
+        CH_FUNCTION()
         const Vec3& getCenter() const;
 
         CH_FUNCTION()
@@ -118,6 +123,9 @@ namespace Chicane
         const Vec3& getSize() const;
 
     public:
+        std::uint64_t listen(const String& inName, std::function<void(const SceneEvent&)> inCallback);
+        void unlisten(std::uint64_t inToken);
+
         void setCanTick(bool inCanTick);
         void tick(float inDeltaTime);
 

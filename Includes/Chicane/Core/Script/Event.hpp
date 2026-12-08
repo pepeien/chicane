@@ -12,6 +12,7 @@ namespace Chicane
         public:
             String name = String::sEmpty();
             String data = String::sEmpty();
+            String id   = String::sEmpty();
         };
     }
 }

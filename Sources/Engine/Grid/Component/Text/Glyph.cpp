@@ -163,8 +163,8 @@ namespace Chicane
 
             const Component* parent      = getParent();
             const Style&     parentStyle = parent->getStyle();
-            const Vec2       next = parent->getPosition() + Vec2(parentStyle.insetLeft(), parentStyle.insetTop()) +
-                              m_relative;
+            const Vec2       next =
+                parent->getPosition() + Vec2(parentStyle.insetLeft(), parentStyle.insetTop()) + m_relative;
             const Vec2& current = getTranslation();
 
             if (current.x == next.x && current.y == next.y)

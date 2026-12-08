@@ -35,6 +35,8 @@ namespace Chicane
 
         bool isBound() const;
         std::uint64_t subscribe(const String& inName, int inRef);
+        std::uint64_t subscribe(const String& inId, const String& inName, int inRef);
+        std::uint64_t listen(const String& inId, const String& inName, int inRef);
         void unsubscribe(std::uint64_t inToken);
 
         Scene* scene() const;

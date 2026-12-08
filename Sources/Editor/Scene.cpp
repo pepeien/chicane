@@ -27,7 +27,6 @@
 
 namespace Editor
 {
-    static constexpr inline const char* CAMERA_HELPER_MESH = "Assets/Editor/Meshes/Camera.bmsh";
     static constexpr inline const char* LIGHT_HELPER_MESH  = "Assets/Editor/Meshes/Gizmo/Arrow.bmsh";
     static constexpr inline const float LIGHT_HELPER_SCALE = 0.125f;
 
@@ -55,6 +54,7 @@ namespace Editor
         spawnLights();
         spawnCharacter();
         spawnGizmo();
+
         open(DEFAULT_SCRIPT);
     }
 
@@ -243,8 +243,9 @@ namespace Editor
     Chicane::Actor* Scene::spawnMeshActor(const Chicane::FileSystem::Path& inMesh)
     {
         Chicane::Actor* actor = createActor<Chicane::Actor>();
-        Chicane::CMesh* mesh  = createComponent<Chicane::CMesh>();
         actor->setOrigin(Chicane::ObjectOrigin::Instance);
+
+        Chicane::CMesh* mesh = createComponent<Chicane::CMesh>();
         mesh->setOrigin(Chicane::ObjectOrigin::Instance);
         mesh->setMesh(inMesh.isEmpty() ? Chicane::Box::Mesh::DEFAULT_SOURCE : inMesh);
         mesh->attachTo(actor);
@@ -255,22 +256,28 @@ namespace Editor
 
     void Scene::spawnLights()
     {
-        Studio* studio = createActor<Studio>();
-        studio->setIsTransient(true);
+        if (Studio* studio = createActor<Studio>())
+        {
+            studio->setIsTransient(true);
+        }
     }
 
     void Scene::spawnCharacter()
     {
-        Character* character = createActor<Character>();
-        character->setIsTransient(true);
-
-        Chicane::Controller* controller = Chicane::Instance::sInstance().getController();
-        if (!controller || controller->isAttached())
+        if (Chicane::Controller* controller = Chicane::Instance::sInstance().getController())
         {
-            return;
-        }
+            if (controller->isAttached())
+            {
+                return;
+            }
 
-        controller->attachTo(character);
+            if (Character* character = createActor<Character>())
+            {
+                character->setIsTransient(true);
+
+                controller->attachTo(character);
+            }
+        }
     }
 
     void Scene::spawnGizmo()
@@ -360,19 +367,11 @@ namespace Editor
             SceneHelper helper;
             helper.mesh         = createHelper(inMesh);
             helper.subscription = inTarget->watchChanges([this, inTarget]() { poseHelper(inTarget); });
+
             poseHelper(helper.mesh, inTarget);
+
             next[inTarget] = std::move(helper);
         };
-
-        for (Chicane::CCamera* camera : getComponents<Chicane::CCamera>())
-        {
-            if (!shouldVisualize(camera))
-            {
-                continue;
-            }
-
-            keep(camera, CAMERA_HELPER_MESH);
-        }
 
         for (Chicane::CLight* light : getComponents<Chicane::CLight>())
         {
@@ -387,13 +386,16 @@ namespace Editor
         for (auto& [target, helper] : m_helpers)
         {
             helper.subscription.complete();
+
             if (!helper.mesh)
             {
                 continue;
             }
 
             helper.mesh->detach();
+
             removeComponent(helper.mesh);
+
             delete helper.mesh;
         }
 
@@ -421,9 +423,7 @@ namespace Editor
 
         inMesh->setAbsoluteTranslation(inTarget->getTranslation());
         inMesh->setAbsoluteRotation(inTarget->getRotation());
-
-        const float scale = dynamic_cast<Chicane::CLight*>(inTarget) ? LIGHT_HELPER_SCALE : 1.0f;
-        inMesh->setAbsoluteScale(Chicane::Vec3(scale));
+        inMesh->setAbsoluteScale(Chicane::Vec3(dynamic_cast<Chicane::CLight*>(inTarget) ? LIGHT_HELPER_SCALE : 1.0f));
     }
 
     Chicane::CMesh* Scene::createHelper(const Chicane::FileSystem::Path& inMesh)
@@ -431,7 +431,6 @@ namespace Editor
         Chicane::CMesh* mesh = createComponent<Chicane::CMesh>();
         mesh->setCanCastShadows(false);
         mesh->setIsLit(false);
-        mesh->setIsForeground(true);
         mesh->setIsTransient(true);
         mesh->setMesh(inMesh);
         mesh->activate();

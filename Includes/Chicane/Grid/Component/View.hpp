@@ -53,9 +53,14 @@ namespace Chicane
             // Event
             void focusOn(Component* inComponent);
             std::uint64_t subscribe(const String& inName, std::function<void(const String&)> inCallback);
+            std::uint64_t subscribe(
+                const String& inId, const String& inName, std::function<void(const String&)> inCallback
+            );
             void unsubscribe(std::uint64_t inToken);
             void send(const String& inName, const String& inData = {});
+            void sendTo(const String& inId, const String& inName, const String& inData = {});
             void receive(const String& inName, const String& inData);
+            void receive(const String& inId, const String& inName, const String& inData);
             void pumpEvents();
             bool callLuaGlobal(const String& inName, const std::vector<String>& inArgs = {});
 

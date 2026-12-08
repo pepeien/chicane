@@ -2,6 +2,7 @@
 
 #include <cstdint>
 #include <memory>
+#include <vector>
 
 #include "Chicane/Box/Mesh.hpp"
 
@@ -89,6 +90,8 @@ namespace Chicane
         static SceneTraceRequest sLine(
             const Vec3& inOrigin, const Vec3& inDestination, float inCellSize = DEFAULT_CELL_SIZE
         );
+
+        static SceneTraceRequest sSpline(const std::vector<Vec3>& inPoints, float inCellSize = DEFAULT_CELL_SIZE);
 
         static SceneTraceRequest sRectangle(const Vec2& inHalfExtents, float inCellSize = DEFAULT_CELL_SIZE);
         static SceneTraceRequest sRectangle(

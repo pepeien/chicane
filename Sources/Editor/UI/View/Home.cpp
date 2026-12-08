@@ -68,7 +68,6 @@ namespace Editor
     static constexpr inline const char* OUTLINER_ICON_CAMERA    = "Camera";
     static constexpr inline const char* OUTLINER_ICON_PHYSICS   = "Bone";
 
-
     static std::shared_ptr<Scene> editorScene()
     {
         return Application::sInstance().getHomeScene();
@@ -215,7 +214,6 @@ namespace Editor
 
         return false;
     }
-
 
     HomeView::HomeView()
         : Chicane::Grid::View(),
@@ -719,7 +717,6 @@ namespace Editor
             }
         );
     }
-
 
     void HomeView::onExplorerAssetDrop(Chicane::String inPath)
     {

@@ -58,6 +58,12 @@ $contentPaddingDouble: calc($contentPadding * 2);
             overflow: hidden;
         }
 
+        Editor::Header {
+            .header {
+                background-color: $--light-gray;
+            }
+        }
+
         Editor::Toolbar {
             position: absolute;
             margin: 0.5em 0 0 0.5em;

@@ -25,6 +25,7 @@ namespace Chicane
 
         private:
             RHI::Pipeline               m_pipeline;
+            RHI::Pipeline               m_ignoreDepthPipeline;
             RHI::BindGroupLayout        m_layout;
             RHI::BindGroupLayout        m_textureLayout;
             std::vector<RHI::BindGroup> m_groups;

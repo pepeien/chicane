@@ -81,7 +81,6 @@ namespace Editor
         void onExplorerAssetDrop(Chicane::String inPath);
 
     public:
-
     private:
         bool hasSelectedItem() const;
 

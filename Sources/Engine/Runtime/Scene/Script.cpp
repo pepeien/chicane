@@ -29,6 +29,37 @@ namespace Chicane
         return static_cast<SceneScript*>(context->getUser());
     }
 
+    static Object* objectById(Scene* inScene, const String& inId)
+    {
+        if (!inScene || inId.isEmpty())
+        {
+            return nullptr;
+        }
+
+        if (Object* object = inScene->getObject(inId))
+        {
+            return object;
+        }
+
+        for (Actor* actor : inScene->getActors())
+        {
+            if (actor && actor->getId().equals(inId))
+            {
+                return actor;
+            }
+        }
+
+        for (Component* component : inScene->getComponents())
+        {
+            if (component && component->getId().equals(inId))
+            {
+                return component;
+            }
+        }
+
+        return nullptr;
+    }
+
     static std::vector<const Object*> readIgnored(lua_State* inState, int inIndex)
     {
         std::vector<const Object*> ignored;
@@ -297,8 +328,6 @@ namespace Chicane
     static int instanceSubscribe(lua_State* inState)
     {
         SceneScript* host = hostFrom(inState);
-        const char*  name = luaL_checkstring(inState, 1);
-        luaL_checktype(inState, 2, LUA_TFUNCTION);
         if (!host || !host->scene())
         {
             lua_pushinteger(inState, 0);
@@ -306,10 +335,22 @@ namespace Chicane
             return 1;
         }
 
-        lua_pushvalue(inState, 2);
-        const int ref = host->context().ref();
+        if (lua_type(inState, 2) == LUA_TFUNCTION)
+        {
+            const char* name = luaL_checkstring(inState, 1);
+            lua_pushvalue(inState, 2);
+            const int ref = host->context().ref();
+            lua_pushinteger(inState, static_cast<lua_Integer>(host->subscribe(name, ref)));
 
-        lua_pushinteger(inState, static_cast<lua_Integer>(host->subscribe(name, ref)));
+            return 1;
+        }
+
+        const char* id   = luaL_checkstring(inState, 1);
+        const char* name = luaL_checkstring(inState, 2);
+        luaL_checktype(inState, 3, LUA_TFUNCTION);
+        lua_pushvalue(inState, 3);
+        const int ref = host->context().ref();
+        lua_pushinteger(inState, static_cast<lua_Integer>(host->subscribe(id, name, ref)));
 
         return 1;
     }
@@ -328,12 +369,76 @@ namespace Chicane
     static int instanceSend(lua_State* inState)
     {
         SceneScript* host = hostFrom(inState);
-        const char*  name = luaL_checkstring(inState, 1);
-        const char*  data = luaL_optstring(inState, 2, "");
+        if (!host || !host->scene())
+        {
+            return 0;
+        }
+
+        if (lua_gettop(inState) >= 3)
+        {
+            host->scene()
+                ->sendTo(luaL_checkstring(inState, 1), luaL_checkstring(inState, 2), luaL_optstring(inState, 3, ""));
+
+            return 0;
+        }
+
+        host->scene()->send(luaL_checkstring(inState, 1), luaL_optstring(inState, 2, ""));
+
+        return 0;
+    }
+
+    static int instanceSendTo(lua_State* inState)
+    {
+        SceneScript* host = hostFrom(inState);
         if (host && host->scene())
         {
-            host->scene()->send(name, data);
+            host->scene()
+                ->sendTo(luaL_checkstring(inState, 1), luaL_checkstring(inState, 2), luaL_optstring(inState, 3, ""));
         }
+
+        return 0;
+    }
+
+    static int instanceListen(lua_State* inState)
+    {
+        SceneScript* host = hostFrom(inState);
+        if (!host || !host->scene())
+        {
+            lua_pushinteger(inState, 0);
+
+            return 1;
+        }
+
+        const char* id   = luaL_checkstring(inState, 1);
+        const char* name = luaL_checkstring(inState, 2);
+        luaL_checktype(inState, 3, LUA_TFUNCTION);
+        lua_pushvalue(inState, 3);
+        const int ref = host->context().ref();
+        lua_pushinteger(inState, static_cast<lua_Integer>(host->listen(id, name, ref)));
+
+        return 1;
+    }
+
+    static int instanceEmit(lua_State* inState)
+    {
+        SceneScript* host = hostFrom(inState);
+        if (!host || !host->scene())
+        {
+            return 0;
+        }
+
+        Object* object = objectById(host->scene(), luaL_checkstring(inState, 1));
+        if (!object)
+        {
+            return 0;
+        }
+
+        object->emit(
+            luaL_checkstring(inState, 2),
+            luaL_optstring(inState, 3, ""),
+            static_cast<float>(luaL_checknumber(inState, 4)),
+            static_cast<float>(luaL_checknumber(inState, 5))
+        );
 
         return 0;
     }
@@ -351,6 +456,9 @@ namespace Chicane
         {"subscribe",     instanceSubscribe    },
         {"unsubscribe",   instanceUnsubscribe  },
         {"send",          instanceSend         },
+        {"sendTo",        instanceSendTo       },
+        {"listen",        instanceListen       },
+        {"emit",          instanceEmit         },
         {nullptr,         nullptr              }
     };
 
@@ -423,6 +531,11 @@ namespace Chicane
 
     std::uint64_t SceneScript::subscribe(const String& inName, int inRef)
     {
+        return subscribe(String::sEmpty(), inName, inRef);
+    }
+
+    std::uint64_t SceneScript::subscribe(const String& inId, const String& inName, int inRef)
+    {
         if (!m_scene || !isBound())
         {
             m_context.unref(inRef);
@@ -431,6 +544,7 @@ namespace Chicane
         }
 
         const std::uint64_t token = m_scene->subscribe(
+            inId,
             inName,
             [this, inRef](const String& inData)
             {
@@ -444,6 +558,52 @@ namespace Chicane
                 m_context.callRef(inRef, 1);
             }
         );
+
+        m_subscriptions.push_back({token, inRef});
+
+        return token;
+    }
+
+    std::uint64_t SceneScript::listen(const String& inId, const String& inName, int inRef)
+    {
+        if (!m_scene || !isBound() || inId.isEmpty() || inName.isEmpty())
+        {
+            m_context.unref(inRef);
+
+            return 0;
+        }
+
+        Object* object = objectById(m_scene, inId);
+        if (!object)
+        {
+            m_context.unref(inRef);
+
+            return 0;
+        }
+
+        const std::uint64_t token = object->listen(
+            inName,
+            [this, inRef](const SceneEvent& inEvent)
+            {
+                if (!isBound())
+                {
+                    return;
+                }
+
+                lua_State* state = m_context.state();
+                lua_pushstring(state, inEvent.data.toChar());
+                lua_pushstring(state, inEvent.sourceId.toChar());
+                lua_pushnumber(state, static_cast<lua_Number>(inEvent.distance));
+                m_context.callRef(inRef, 3);
+            }
+        );
+
+        if (token == 0)
+        {
+            m_context.unref(inRef);
+
+            return 0;
+        }
 
         m_subscriptions.push_back({token, inRef});
 

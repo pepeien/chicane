@@ -1268,10 +1268,7 @@ void Program::bakePreviews(const Chicane::FileSystem::Path& inRoot)
 
     Chicane::WorkerPool::sParallel(
         cpuAssets.size(),
-        [&cpuAssets, &bakeCpu](std::size_t index)
-        {
-            bakeCpu(cpuAssets[index]);
-        }
+        [&cpuAssets, &bakeCpu](std::size_t index) { bakeCpu(cpuAssets[index]); }
     );
 
     if (runtimeAssets.empty())

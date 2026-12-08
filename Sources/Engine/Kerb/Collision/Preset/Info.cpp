@@ -24,9 +24,7 @@ namespace Chicane
 
         static ObjectLayer customLayer(CollisionPreset inPreset)
         {
-            return static_cast<ObjectLayer>(
-                static_cast<std::uint8_t>(ObjectLayer::Custom_0) + customIndex(inPreset)
-            );
+            return static_cast<ObjectLayer>(static_cast<std::uint8_t>(ObjectLayer::Custom_0) + customIndex(inPreset));
         }
 
         bool hasCustomPreset(CollisionPreset inPreset)
@@ -39,9 +37,7 @@ namespace Chicane
             return g_customPresets[customIndex(inPreset)].bDefined;
         }
 
-        void defineCollisionPreset(
-            CollisionPreset inPreset, bool bInSensor, const std::vector<ObjectLayer>& inLayers
-        )
+        void defineCollisionPreset(CollisionPreset inPreset, bool bInSensor, const std::vector<ObjectLayer>& inLayers)
         {
             if (!isCustomPreset(inPreset))
             {

@@ -66,20 +66,14 @@ namespace Chicane
         {
         public:
             void OnContactAdded(
-                const JPH::Body& inBody1,
-                const JPH::Body& inBody2,
-                const JPH::ContactManifold&,
-                JPH::ContactSettings&
+                const JPH::Body& inBody1, const JPH::Body& inBody2, const JPH::ContactManifold&, JPH::ContactSettings&
             ) override
             {
                 push(inBody1, inBody2);
             }
 
             void OnContactPersisted(
-                const JPH::Body& inBody1,
-                const JPH::Body& inBody2,
-                const JPH::ContactManifold&,
-                JPH::ContactSettings&
+                const JPH::Body& inBody1, const JPH::Body& inBody2, const JPH::ContactManifold&, JPH::ContactSettings&
             ) override
             {
                 push(inBody1, inBody2);
@@ -586,12 +580,8 @@ namespace Chicane
         Engine::Engine()
             : m_implementation(std::make_unique<Implementation>())
         {
-            setObjectLayerPairCallback(
-                [this](ObjectLayer inA, ObjectLayer inB, bool bInCollide)
-                {
-                    applyObjectLayerPair(inA, inB, bInCollide);
-                }
-            );
+            setObjectLayerPairCallback([this](ObjectLayer inA, ObjectLayer inB, bool bInCollide)
+                                       { applyObjectLayerPair(inA, inB, bInCollide); });
         }
 
         Engine::~Engine()

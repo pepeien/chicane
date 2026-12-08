@@ -30,11 +30,7 @@ namespace Chicane
                     }
                     catch (const std::exception& exception)
                     {
-                        Log::warning(
-                            "Failed to load asset [%s]: %s",
-                            inFilePath.toChar(),
-                            exception.what()
-                        );
+                        Log::warning("Failed to load asset [%s]: %s", inFilePath.toChar(), exception.what());
                     }
                     catch (...)
                     {

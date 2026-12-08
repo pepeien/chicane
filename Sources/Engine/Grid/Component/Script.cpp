@@ -65,7 +65,7 @@ namespace Chicane
         static int instanceFind(lua_State* inState)
         {
             ComponentScript* host = hostFrom(inState);
-            const char* raw  = luaL_checkstring(inState, 1);
+            const char*      raw  = luaL_checkstring(inState, 1);
             if (!host || !host->view())
             {
                 lua_pushnil(inState);
@@ -96,7 +96,7 @@ namespace Chicane
         static int instanceInvoke(lua_State* inState)
         {
             ComponentScript* host = hostFrom(inState);
-            const char* name = luaL_checkstring(inState, 1);
+            const char*      name = luaL_checkstring(inState, 1);
             if (!host || !host->host())
             {
                 return 0;
@@ -157,8 +157,6 @@ namespace Chicane
         static int instanceSubscribe(lua_State* inState)
         {
             ComponentScript* host = hostFrom(inState);
-            const char* name = luaL_checkstring(inState, 1);
-            luaL_checktype(inState, 2, LUA_TFUNCTION);
             if (!host || !host->view())
             {
                 lua_pushinteger(inState, 0);
@@ -166,10 +164,22 @@ namespace Chicane
                 return 1;
             }
 
-            lua_pushvalue(inState, 2);
-            const int ref = host->context().ref();
+            if (lua_type(inState, 2) == LUA_TFUNCTION)
+            {
+                const char* name = luaL_checkstring(inState, 1);
+                lua_pushvalue(inState, 2);
+                const int ref = host->context().ref();
+                lua_pushinteger(inState, static_cast<lua_Integer>(host->subscribe(name, ref)));
 
-            lua_pushinteger(inState, static_cast<lua_Integer>(host->subscribe(name, ref)));
+                return 1;
+            }
+
+            const char* id   = luaL_checkstring(inState, 1);
+            const char* name = luaL_checkstring(inState, 2);
+            luaL_checktype(inState, 3, LUA_TFUNCTION);
+            lua_pushvalue(inState, 3);
+            const int ref = host->context().ref();
+            lua_pushinteger(inState, static_cast<lua_Integer>(host->subscribe(id, name, ref)));
 
             return 1;
         }
@@ -188,11 +198,37 @@ namespace Chicane
         static int instanceSend(lua_State* inState)
         {
             ComponentScript* host = hostFrom(inState);
-            const char* name = luaL_checkstring(inState, 1);
-            const char* data = luaL_optstring(inState, 2, "");
+            if (!host || !host->view())
+            {
+                return 0;
+            }
+
+            if (lua_gettop(inState) >= 3)
+            {
+                host->view()->sendTo(
+                    luaL_checkstring(inState, 1),
+                    luaL_checkstring(inState, 2),
+                    luaL_optstring(inState, 3, "")
+                );
+
+                return 0;
+            }
+
+            host->view()->send(luaL_checkstring(inState, 1), luaL_optstring(inState, 2, ""));
+
+            return 0;
+        }
+
+        static int instanceSendTo(lua_State* inState)
+        {
+            ComponentScript* host = hostFrom(inState);
             if (host && host->view())
             {
-                host->view()->send(name, data);
+                host->view()->sendTo(
+                    luaL_checkstring(inState, 1),
+                    luaL_checkstring(inState, 2),
+                    luaL_optstring(inState, 3, "")
+                );
             }
 
             return 0;
@@ -208,6 +244,7 @@ namespace Chicane
             {"subscribe",   instanceSubscribe  },
             {"unsubscribe", instanceUnsubscribe},
             {"send",        instanceSend       },
+            {"sendTo",      instanceSendTo     },
             {nullptr,       nullptr            }
         };
 
@@ -306,6 +343,11 @@ namespace Chicane
 
         std::uint64_t ComponentScript::subscribe(const String& inName, int inRef)
         {
+            return subscribe(String::sEmpty(), inName, inRef);
+        }
+
+        std::uint64_t ComponentScript::subscribe(const String& inId, const String& inName, int inRef)
+        {
             View* view = this->view();
             if (!view || !isBound())
             {
@@ -315,6 +357,7 @@ namespace Chicane
             }
 
             const std::uint64_t token = view->subscribe(
+                inId,
                 inName,
                 [this, inRef](const String& inData)
                 {

@@ -82,19 +82,19 @@ namespace Editor
         Chicane::String scaleState;
 
         CH_FIELD()
-        bool isSettingsOpen;
+        bool bIsSettingsOpen;
 
         CH_FIELD()
-        bool showSettingsHint;
+        bool bShowSettingsHint;
 
         CH_FIELD()
         Chicane::String settingsState;
 
         CH_FIELD()
-        bool isAddOpen;
+        bool bIsAddOpen;
 
         CH_FIELD()
-        bool showAddHint;
+        bool bShowAddHint;
 
         CH_FIELD()
         Chicane::String addState;

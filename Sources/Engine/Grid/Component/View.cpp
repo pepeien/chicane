@@ -146,6 +146,13 @@ namespace Chicane
             return m_bus.subscribe(inName, std::move(inCallback));
         }
 
+        std::uint64_t View::subscribe(
+            const String& inId, const String& inName, std::function<void(const String&)> inCallback
+        )
+        {
+            return m_bus.subscribe(inId, inName, std::move(inCallback));
+        }
+
         void View::unsubscribe(std::uint64_t inToken)
         {
             m_bus.unsubscribe(inToken);
@@ -157,16 +164,41 @@ namespace Chicane
             Script::Channel::sToScene().push({inName, inData});
         }
 
+        void View::sendTo(const String& inId, const String& inName, const String& inData)
+        {
+            if (inId.isEmpty())
+            {
+                send(inName, inData);
+
+                return;
+            }
+
+            receive(inId, inName, inData);
+            Script::Channel::sToScene().push({inName, inData, inId});
+        }
+
         void View::receive(const String& inName, const String& inData)
         {
             m_bus.send(inName, inData);
+        }
+
+        void View::receive(const String& inId, const String& inName, const String& inData)
+        {
+            m_bus.send(inId, inName, inData);
         }
 
         void View::pumpEvents()
         {
             for (const Script::Event& event : Script::Channel::sToView().drain())
             {
-                receive(event.name, event.data);
+                if (event.id.isEmpty())
+                {
+                    receive(event.name, event.data);
+
+                    continue;
+                }
+
+                receive(event.id, event.name, event.data);
             }
         }
 

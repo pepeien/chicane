@@ -630,7 +630,15 @@ namespace Chicane
             }
 
             m_animationDelta = inDeltaTime;
-            setFlag(ComponentDirty::LaidOut, false);
+
+            // LaidOut stays set across frames that do not change layout. Clearing it
+            // every tick makes parents look unpositioned, so icons and glyphs stay at
+            // (0, 0) until a later event dirties layout.
+            const bool bLayoutRequested = hasFlag(ComponentDirty::Layout) || m_bDeferFlowPosition;
+            if (hasFlag(ComponentDirty::Layout))
+            {
+                setFlag(ComponentDirty::LaidOut, false);
+            }
 
             refresh();
 
@@ -653,7 +661,15 @@ namespace Chicane
                 m_children.at(i)->tick(inDeltaTime);
             }
 
+            // In-flow children must not place themselves. A lone refreshPosition()
+            // continues the parent cursor, so each event or sync walks icons and
+            // glyphs further from where they belong. Reflow from a reset cursor.
             if (!hasFlag(ComponentDirty::LaidOut))
+            {
+                return;
+            }
+
+            if (!bLayoutRequested && !m_bIsFlowDirty && !hasFlag(ComponentDirty::Layout))
             {
                 return;
             }
@@ -674,12 +690,13 @@ namespace Chicane
                 }
             }
 
-            if (style.isPosition(StylePosition::Absolute))
+            if (style.isPosition(StylePosition::Absolute) && (bLayoutRequested || hasFlag(ComponentDirty::Layout)))
             {
                 refreshPosition();
             }
 
             reflowChildPositions();
+            m_bIsFlowDirty = false;
 
             if (bIsHeightAuto)
             {
@@ -695,6 +712,7 @@ namespace Chicane
                     }
 
                     reflowChildPositions();
+                    m_bIsFlowDirty = false;
 
                     if (m_parent)
                     {
@@ -733,6 +751,13 @@ namespace Chicane
                 };
 
                 relayout(this);
+            }
+
+            if (m_bIsFlowDirty)
+            {
+                reflowChildPositions();
+                m_bIsFlowDirty = false;
+                markPaintDirtySubtree();
             }
         }
 
@@ -928,6 +953,14 @@ namespace Chicane
                 markLayoutDirty();
             }
 
+            // Sized while the parent was still unpositioned. Run placement once the
+            // parent is laid out, instead of leaving the node at (0, 0).
+            if (m_bDeferFlowPosition && !bIsFlowLocked)
+            {
+                m_bDeferFlowPosition = false;
+                markLayoutDirty();
+            }
+
             const auto propagateLayout = [this](const Vec2& inSizeBefore, const Vec2& inContentBefore)
             {
                 const Vec2 content = getContentSize();
@@ -961,6 +994,13 @@ namespace Chicane
                 refreshBounds();
                 markPaintDirty();
 
+                // Parent is not laid out yet, so skip flow placement. The parent
+                // reflows from a reset cursor once it is ready.
+                m_bDeferFlowPosition = true;
+                if (hasParent())
+                {
+                    m_parent->m_bIsFlowDirty = true;
+                }
                 setFlag(ComponentDirty::Layout, false);
                 setFlag(ComponentDirty::LaidOut);
                 propagateLayout(previousSize, previousContent);
@@ -980,7 +1020,16 @@ namespace Chicane
                 const Vec2 previousContent = getContentSize();
 
                 refreshSize();
-                refreshPosition();
+
+                if (isRoot() || bIsAbsolute)
+                {
+                    refreshPosition();
+                }
+                else if (hasParent())
+                {
+                    m_parent->m_bIsFlowDirty = true;
+                }
+
                 refreshBounds();
                 markPaintDirty();
                 setFlag(ComponentDirty::Layout, false);

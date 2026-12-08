@@ -61,6 +61,7 @@
 #include "Chicane/Runtime/Scene/Component/Camera.hpp"
 #include "Chicane/Runtime/Scene/Component/View.hpp"
 #include "Chicane/Runtime/Scene/Component/Light.hpp"
+#include "Chicane/Runtime/Scene/Component/Instructor.hpp"
 #include "Chicane/Runtime/Scene/Component/Mesh.hpp"
 #include "Chicane/Runtime/Scene/Component/Physics.hpp"
 #include "Chicane/Runtime/Scene/Trace/Shape/Box.hpp"
@@ -71,6 +72,7 @@
 #include "Chicane/Runtime/Scene/Trace/Shape/Pyramid.hpp"
 #include "Chicane/Runtime/Scene/Trace/Shape/Rectangle.hpp"
 #include "Chicane/Runtime/Scene/Trace/Shape/Sphere.hpp"
+#include "Chicane/Runtime/Scene/Trace/Shape/Spline.hpp"
 #include "Chicane/Runtime/Scene/Trace/Shape/Utility.hpp"
 
 namespace Chicane
@@ -251,12 +253,14 @@ namespace Chicane
     {
         for (CMesh* mesh : inMeshes)
         {
-            if (!mesh || !mesh->isActive() || !mesh->hasMesh() || isEditorOnly(mesh))
+            if (!mesh || !mesh->isDrawable() || !mesh->isVisibleTo(inView) || isEditorOnly(mesh))
             {
                 continue;
             }
 
-            if (!mesh->isDescendantOf(inView) && !inFrustum.contains(mesh))
+            const bool bIsOutsideFrustum = !has(mesh->rendering, MeshRendering::Uncullable) &&
+                                           !mesh->isDescendantOf(inView) && !inFrustum.contains(mesh);
+            if (bIsOutsideFrustum)
             {
                 continue;
             }
@@ -300,6 +304,16 @@ namespace Chicane
     {
         if (!inRequest.isValid() || !inRequest.shape)
         {
+            return;
+        }
+
+        if (const SceneTraceShapeSpline* spline = dynamic_cast<const SceneTraceShapeSpline*>(inRequest.shape.get()))
+        {
+            for (std::size_t index = 1; index < spline->points.size(); ++index)
+            {
+                Renderer::Debug::appendSegment(outVertices, spline->points[index - 1], spline->points[index], inColor);
+            }
+
             return;
         }
 
@@ -1102,7 +1116,7 @@ namespace Chicane
 
         auto addCandidateMesh = [&](CMesh* mesh)
         {
-            if (mesh && mesh->isActive() && mesh->hasMesh() && submittedMeshes.insert(mesh).second)
+            if (mesh && mesh->isDrawable() && submittedMeshes.insert(mesh).second)
             {
                 candidateMeshes.push_back(mesh);
             }
@@ -1143,6 +1157,14 @@ namespace Chicane
                 const std::vector<Object*>& children = object->getAttachments();
                 attached.insert(attached.end(), children.begin(), children.end());
             }
+
+            for (CMesh* mesh : inScene->getActiveComponents<CMesh>())
+            {
+                if (mesh && has(mesh->rendering, MeshRendering::Uncullable))
+                {
+                    addCandidateMesh(mesh);
+                }
+            }
         }
 
         if (!bHasActiveCamera)
@@ -1155,8 +1177,15 @@ namespace Chicane
 
         auto emitMesh = [&command, activeCamera](CMesh* mesh)
         {
+            if (!mesh->isVisibleTo(activeCamera))
+            {
+                return;
+            }
+
             const bool bAttachedToCamera = activeCamera != nullptr && mesh->isDescendantOf(activeCamera);
-            if (!bAttachedToCamera && activeCamera != nullptr && !activeCamera->canSee(mesh))
+            const bool bIsCulled         = !has(mesh->rendering, MeshRendering::Uncullable) && !bAttachedToCamera &&
+                                   activeCamera != nullptr && !activeCamera->canSee(mesh);
+            if (bIsCulled)
             {
                 return;
             }
@@ -1179,16 +1208,23 @@ namespace Chicane
                 workers,
                 [&candidateMeshes, &chunks, activeCamera, workers](std::size_t worker)
                 {
-                    const std::size_t begin = (candidateMeshes.size() * worker) / workers;
-                    const std::size_t end   = (candidateMeshes.size() * (worker + 1)) / workers;
-                    Renderer::DrawPoly3DCommandMesh::List& out = chunks[worker];
+                    const std::size_t                      begin = (candidateMeshes.size() * worker) / workers;
+                    const std::size_t                      end   = (candidateMeshes.size() * (worker + 1)) / workers;
+                    Renderer::DrawPoly3DCommandMesh::List& out   = chunks[worker];
                     out.reserve(end - begin);
 
                     for (std::size_t index = begin; index < end; index++)
                     {
-                        CMesh*     mesh              = candidateMeshes[index];
+                        CMesh* mesh = candidateMeshes[index];
+                        if (!mesh->isVisibleTo(activeCamera))
+                        {
+                            continue;
+                        }
+
                         const bool bAttachedToCamera = activeCamera != nullptr && mesh->isDescendantOf(activeCamera);
-                        if (!bAttachedToCamera && activeCamera != nullptr && !activeCamera->canSee(mesh))
+                        const bool bIsCulled = !has(mesh->rendering, MeshRendering::Uncullable) && !bAttachedToCamera &&
+                                               activeCamera != nullptr && !activeCamera->canSee(mesh);
+                        if (bIsCulled)
                         {
                             continue;
                         }
@@ -1257,6 +1293,26 @@ namespace Chicane
 
         Vertex::List debugLines;
         Vertex::List skyLines;
+        if (hasSceneFeature(Renderer::RendererFeature::Traces))
+        {
+            for (CInstructor* instructor : inScene->getActiveComponents<CInstructor>())
+            {
+                if (!instructor)
+                {
+                    continue;
+                }
+
+                std::vector<Vec3> points;
+                instructor->collectPath(points);
+                if (points.size() < 2)
+                {
+                    continue;
+                }
+
+                appendTrace(debugLines, SceneTraceRequest::sSpline(points), Renderer::Debug::TRACE_COLOR);
+            }
+        }
+
         if (hasSceneFeature(Renderer::RendererFeature::Bounds))
         {
             for (Actor* actor : inScene->getActors())

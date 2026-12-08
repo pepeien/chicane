@@ -25,6 +25,7 @@
 
 #include "Chicane/Runtime.hpp"
 #include "Chicane/Runtime/Scene/Component.hpp"
+#include "Chicane/Runtime/Scene/Component/Mesh/Rendering.hpp"
 
 namespace Chicane
 {
@@ -45,6 +46,7 @@ namespace Chicane
 
     public:
         bool isDrawable() const;
+        bool isVisibleTo(const Object* inView) const;
 
         CH_FUNCTION()
         bool hasMesh() const;
@@ -115,10 +117,10 @@ namespace Chicane
     protected:
         struct DrawGroup
         {
-            Renderer::Draw::Reference                                     model             = {};
-            std::array<Renderer::Draw::Reference, TEXTURE_MATERIAL_COUNT> textures = {};
-            Mat4                                                          local    = Mat4::One;
-            std::int32_t                                                  boneIndex = -1;
+            Renderer::Draw::Reference                                     model            = {};
+            std::array<Renderer::Draw::Reference, TEXTURE_MATERIAL_COUNT> textures         = {};
+            Mat4                                                          local            = Mat4::One;
+            std::int32_t                                                  boneIndex        = -1;
             float                                                         emissiveStrength = 1.0f;
             float                                                         tileSize         = 0.0f;
         };
@@ -136,8 +138,10 @@ namespace Chicane
         CH_FIELD()
         FileSystem::Path mesh;
 
+        CH_FIELD()
+        MeshRendering rendering;
+
     protected:
-        bool                                              m_bIsVisible;
         Renderer::DrawPoly3DFlag                          m_flags;
         float                                             m_emissiveStrength;
 

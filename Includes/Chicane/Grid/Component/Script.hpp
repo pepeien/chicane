@@ -39,6 +39,7 @@ namespace Chicane
 
             bool isBound() const;
             std::uint64_t subscribe(const String& inName, int inRef);
+            std::uint64_t subscribe(const String& inId, const String& inName, int inRef);
             void unsubscribe(std::uint64_t inToken);
 
             Component* host() const;
@@ -50,11 +51,11 @@ namespace Chicane
             void clearSubscriptions();
 
         private:
-            Component*                          m_host;
-            Script::Context                     m_context;
-            int                                 m_onLoad;
-            int                                 m_onTick;
-            bool                                m_bClosing;
+            Component*                               m_host;
+            Script::Context                          m_context;
+            int                                      m_onLoad;
+            int                                      m_onTick;
+            bool                                     m_bClosing;
             std::vector<ComponentScriptSubscription> m_subscriptions;
         };
     }

@@ -273,6 +273,8 @@ namespace Chicane
               m_scratch(0.0f),
               m_layoutParentSize(Vec2(-1.0f)),
               m_layoutParentFontSize(-1.0f),
+              m_bDeferFlowPosition(false),
+              m_bIsFlowDirty(false),
               m_primitive({}),
               m_draw({}),
               m_forInstances({}),

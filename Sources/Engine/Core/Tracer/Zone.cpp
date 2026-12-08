@@ -47,10 +47,8 @@ namespace Chicane
             return zone;
         }
 
-        const ___tracy_c_zone_context context = ___tracy_emit_zone_begin(
-            reinterpret_cast<const ___tracy_source_location_data*>(inLocation),
-            1
-        );
+        const ___tracy_c_zone_context context =
+            ___tracy_emit_zone_begin(reinterpret_cast<const ___tracy_source_location_data*>(inLocation), 1);
 
         if (!context.active)
         {

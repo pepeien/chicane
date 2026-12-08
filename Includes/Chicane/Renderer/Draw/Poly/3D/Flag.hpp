@@ -11,11 +11,12 @@ namespace Chicane
     {
         enum class DrawPoly3DFlag : std::uint32_t
         {
-            None       = 0,
-            Lit        = 1 << 0,
-            Shadow     = 1 << 1,
-            Foreground = 1 << 2,
-            Outlined   = 1 << 3
+            None        = 0,
+            Lit         = 1 << 0,
+            Shadow      = 1 << 1,
+            Foreground  = 1 << 2,
+            Outlined    = 1 << 3,
+            IgnoreDepth = 1 << 4
         };
 
         inline constexpr DrawPoly3DFlag operator|(DrawPoly3DFlag inLeft, DrawPoly3DFlag inRight)

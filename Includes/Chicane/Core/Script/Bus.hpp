@@ -23,12 +23,15 @@ namespace Chicane
 
         public:
             std::uint64_t subscribe(const String& inName, Callback inCallback);
+            std::uint64_t subscribe(const String& inId, const String& inName, Callback inCallback);
             void unsubscribe(std::uint64_t inToken);
             void send(const String& inName, const String& inData);
+            void send(const String& inId, const String& inName, const String& inData);
 
         private:
-            std::uint64_t                                 m_next;
-            std::unordered_map<String, std::vector<Slot>> m_slots;
+            std::uint64_t                                                             m_next;
+            std::unordered_map<String, std::vector<Slot>>                             m_slots;
+            std::unordered_map<String, std::unordered_map<String, std::vector<Slot>>> m_addressed;
         };
     }
 }

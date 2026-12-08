@@ -763,6 +763,7 @@ namespace Editor
         mesh->setCanCastShadows(false);
         mesh->setIsLit(false);
         mesh->setIsForeground(true);
+        mesh->rendering |= Chicane::MeshRendering::Depthless;
         mesh->setIsTransient(true);
         mesh->setMesh(inMesh);
         mesh->attachTo(this);

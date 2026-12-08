@@ -7,6 +7,7 @@ namespace Editor
 {
     struct SceneHelper
     {
+    public:
         Chicane::CMesh*              mesh = nullptr;
         Chicane::EventSubscription<> subscription;
     };

@@ -17,7 +17,7 @@
                     <Text>Add a new object to the scene</Text>
                 </Tooltip>
             </Button>
-            <Container class="toolbar__add-list header-menu__list" dir:if="{{ isAddOpen }}">
+            <Container class="toolbar__add-list header-menu__list" dir:if="{{ bIsAddOpen }}">
                 <Editor::HeaderMenu dir:for="menu : menus" />
             </Container>
         </Container>
@@ -53,6 +53,6 @@
                 <Text>Settings to the viewport</Text>
             </Tooltip>
         </Button>
-        <Editor::ViewportSettings dir:if="{{ isSettingsOpen }}" isOpen="{{ isSettingsOpen }}" onClose="{{ closeSettings() }}" />
+        <Editor::ViewportSettings dir:if="{{ bIsSettingsOpen }}" isOpen="{{ bIsSettingsOpen }}" onClose="{{ closeSettings() }}" />
     </Container>
 </Container>

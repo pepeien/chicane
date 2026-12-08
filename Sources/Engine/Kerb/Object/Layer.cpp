@@ -9,8 +9,8 @@ namespace Chicane
     {
         static constexpr std::uint8_t LAYER_COUNT = static_cast<std::uint8_t>(ObjectLayer::Count);
 
-        static bool g_customPairs[LAYER_COUNT][LAYER_COUNT] = {};
-        static std::function<void(ObjectLayer, ObjectLayer, bool)> g_pairCallback = {};
+        static bool                                                g_customPairs[LAYER_COUNT][LAYER_COUNT] = {};
+        static std::function<void(ObjectLayer, ObjectLayer, bool)> g_pairCallback                          = {};
 
         ObjectLayer resolveObjectLayer(ObjectLayer inLayer, MotionType inMotion)
         {
@@ -24,10 +24,7 @@ namespace Chicane
 
         bool canCollide(ObjectLayer inA, ObjectLayer inB)
         {
-            const auto rank = [](ObjectLayer inLayer)
-            {
-                return static_cast<std::uint8_t>(inLayer);
-            };
+            const auto rank = [](ObjectLayer inLayer) { return static_cast<std::uint8_t>(inLayer); };
 
             if (rank(inA) >= rank(ObjectLayer::Count) || rank(inB) >= rank(ObjectLayer::Count) ||
                 inA == ObjectLayer::NoCollision || inB == ObjectLayer::NoCollision)
@@ -87,10 +84,7 @@ namespace Chicane
 
         void setCustomLayerPair(ObjectLayer inLayer, ObjectLayer inOther, bool bInCollide)
         {
-            const auto rank = [](ObjectLayer inValue)
-            {
-                return static_cast<std::uint8_t>(inValue);
-            };
+            const auto rank = [](ObjectLayer inValue) { return static_cast<std::uint8_t>(inValue); };
 
             if (!isCustomLayer(inLayer) || rank(inOther) >= LAYER_COUNT || inOther == ObjectLayer::NoCollision)
             {

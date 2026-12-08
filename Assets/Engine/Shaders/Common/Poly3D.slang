@@ -1,9 +1,10 @@
 module Poly3D;
 
-public static const int POLY_FLAG_LIT        = 1;
-public static const int POLY_FLAG_SHADOW     = 2;
-public static const int POLY_FLAG_FOREGROUND = 4;
-public static const int POLY_FLAG_OUTLINED   = 8;
+public static const int POLY_FLAG_LIT          = 1;
+public static const int POLY_FLAG_SHADOW       = 2;
+public static const int POLY_FLAG_FOREGROUND   = 4;
+public static const int POLY_FLAG_OUTLINED     = 8;
+public static const int POLY_FLAG_IGNORE_DEPTH = 16;
 
 public struct PolyInstance3D
 {

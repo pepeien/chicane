@@ -371,16 +371,22 @@ namespace Chicane
 
                 if (inFrame.hasFeature(RendererFeature::Wireframe))
                 {
-                    for (const DrawPoly& draw : inFrame.getSceneDraws())
+                    auto drawWireframe = [&](const DrawPoly::List& inDraws)
                     {
-                        rhi->commands->drawIndexed(
-                            draw.indexCount,
-                            draw.instanceCount,
-                            draw.indexStart,
-                            draw.vertexStart,
-                            draw.instanceStart
-                        );
-                    }
+                        for (const DrawPoly& draw : inDraws)
+                        {
+                            rhi->commands->drawIndexed(
+                                draw.indexCount,
+                                draw.instanceCount,
+                                draw.indexStart,
+                                draw.vertexStart,
+                                draw.instanceStart
+                            );
+                        }
+                    };
+
+                    drawWireframe(inFrame.getSceneDraws());
+                    drawWireframe(inFrame.getIgnoreDepthDraws());
                 }
             }
 

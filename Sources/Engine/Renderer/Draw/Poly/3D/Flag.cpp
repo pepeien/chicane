@@ -21,6 +21,9 @@ namespace Chicane
         case Renderer::DrawPoly3DFlag::Outlined:
             return "Outlined";
 
+        case Renderer::DrawPoly3DFlag::IgnoreDepth:
+            return "IgnoreDepth";
+
         default:
             return "";
         }

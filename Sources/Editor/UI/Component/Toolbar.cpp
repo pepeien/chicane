@@ -76,11 +76,11 @@ namespace Editor
           translateState(Chicane::String::sEmpty()),
           rotateState(Chicane::String::sEmpty()),
           scaleState(Chicane::String::sEmpty()),
-          isSettingsOpen(false),
-          showSettingsHint(true),
+          bIsSettingsOpen(false),
+          bShowSettingsHint(true),
           settingsState("idle"),
-          isAddOpen(false),
-          showAddHint(true),
+          bIsAddOpen(false),
+          bShowAddHint(true),
           addState("idle"),
           menus({})
     {
@@ -101,7 +101,7 @@ namespace Editor
 
     bool Toolbar::onEvent(const Chicane::WindowEvent& inEvent)
     {
-        if (!isAddOpen || inEvent.type != Chicane::WindowEventType::MouseButtonUp || !inEvent.data)
+        if (!bIsAddOpen || inEvent.type != Chicane::WindowEventType::MouseButtonUp || !inEvent.data)
         {
             return false;
         }
@@ -146,10 +146,10 @@ namespace Editor
         Prop::copy(this, ROTATE_STATE_ATTRIBUTE, rotateState);
         Prop::copy(this, SCALE_STATE_ATTRIBUTE, scaleState);
 
-        settingsState    = isSettingsOpen ? "active" : "idle";
-        showSettingsHint = !isSettingsOpen;
-        addState         = isAddOpen ? "active" : "idle";
-        showAddHint      = !isAddOpen;
+        settingsState     = bIsSettingsOpen ? "active" : "idle";
+        bShowSettingsHint = !bIsSettingsOpen;
+        addState          = bIsAddOpen ? "active" : "idle";
+        bShowAddHint      = !bIsAddOpen;
     }
 
     void Toolbar::onBlur()
@@ -180,44 +180,47 @@ namespace Editor
     void Toolbar::onSettingsToggle()
     {
         closeAdd();
-        isSettingsOpen = !isSettingsOpen;
+
+        bIsSettingsOpen = !bIsSettingsOpen;
     }
 
     void Toolbar::closeSettings()
     {
-        isSettingsOpen = false;
+        bIsSettingsOpen = false;
     }
 
     void Toolbar::onAddToggle()
     {
         closeSettings();
 
-        if (isAddOpen)
+        if (bIsAddOpen)
         {
             closeAdd();
 
             return;
         }
 
-        isAddOpen = true;
+        bIsAddOpen = true;
     }
 
     void Toolbar::closeAdd()
     {
-        if (!isAddOpen)
+        if (!bIsAddOpen)
         {
             closeAddMenus();
 
             return;
         }
 
-        isAddOpen = false;
+        bIsAddOpen = false;
+
         closeAddMenus();
     }
 
     void Toolbar::onSpawn(Chicane::String inTypeName)
     {
         closeAdd();
+
         Prop::invoke(this, ON_SPAWN_ATTRIBUTE, inTypeName);
     }
 

@@ -46,8 +46,12 @@ namespace Chicane
             bool hasSceneDraws() const;
             DrawPoly::List getSceneDraws() const;
 
+            bool hasIgnoreDepthDraws() const;
+            DrawPoly::List getIgnoreDepthDraws() const;
+
             bool hasForegroundDraws() const;
             DrawPoly::List getForegroundDraws() const;
+            DrawPoly::List getDepthlessForegroundDraws() const;
 
             bool hasOutlineDraws() const;
             DrawPoly::List getOutlineDraws() const;

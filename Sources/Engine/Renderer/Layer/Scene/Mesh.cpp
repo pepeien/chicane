@@ -78,6 +78,10 @@ namespace Chicane
             desc.bHasPushFragment = true;
             desc.layouts          = {m_layout, m_textureLayout};
             m_pipeline            = device->createPipeline(desc);
+
+            desc.bHasDepthTest    = false;
+            desc.bHasDepthWrite   = false;
+            m_ignoreDepthPipeline = device->createPipeline(desc);
         }
 
         void LSceneMesh::onDestruction()
@@ -93,6 +97,7 @@ namespace Chicane
                 device->destroyBindGroup(group);
             }
             device->destroyPipeline(m_pipeline);
+            device->destroyPipeline(m_ignoreDepthPipeline);
             device->destroyBindGroupLayout(m_textureLayout);
             device->destroyBindGroupLayout(m_layout);
         }
@@ -135,9 +140,9 @@ namespace Chicane
                 rhi->commands->bindVertexBuffer(parent->modelVertexBuffer);
                 rhi->commands->bindIndexBuffer(parent->modelIndexBuffer);
 
-                auto drawMeshes = [&]()
+                auto drawMeshes = [&](const DrawPoly::List& inDraws)
                 {
-                    for (const DrawPoly& draw : inFrame.getSceneDraws())
+                    for (const DrawPoly& draw : inDraws)
                     {
                         rhi->commands->drawIndexed(
                             draw.indexCount,
@@ -152,10 +157,21 @@ namespace Chicane
                 RHI::MeshPush push;
                 push.transparentPass = 0;
                 rhi->commands->pushConstants(&push, sizeof(push));
-                drawMeshes();
+                drawMeshes(inFrame.getSceneDraws());
                 push.transparentPass = 1;
                 rhi->commands->pushConstants(&push, sizeof(push));
-                drawMeshes();
+                drawMeshes(inFrame.getSceneDraws());
+
+                if (inFrame.hasIgnoreDepthDraws())
+                {
+                    rhi->commands->bindPipeline(m_ignoreDepthPipeline);
+                    push.transparentPass = 0;
+                    rhi->commands->pushConstants(&push, sizeof(push));
+                    drawMeshes(inFrame.getIgnoreDepthDraws());
+                    push.transparentPass = 1;
+                    rhi->commands->pushConstants(&push, sizeof(push));
+                    drawMeshes(inFrame.getIgnoreDepthDraws());
+                }
             }
 
             rhi->commands->endPass();
