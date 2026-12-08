@@ -1,0 +1,78 @@
+{
+    "title": "State",
+    "filename": "State",
+    "path": "Runtime/Scene/Component/Instructor/State",
+    "source": {
+        "header": "Includes/Chicane/Runtime/Scene/Component/Instructor/State.hpp",
+        "namespace": "Chicane::InstructorState",
+        "types": [],
+        "enums": [
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Idle",
+                "description": "CHICANE_INSTRUCTORSTATE_IDLE_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Move",
+                "description": "CHICANE_INSTRUCTORSTATE_MOVE_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Patrol",
+                "description": "CHICANE_INSTRUCTORSTATE_PATROL_DESCRIPTION"
+            }
+        ],
+        "constructors": [],
+        "destructors": [],
+        "functions": [
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "toString",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "InstructorState",
+                            "suffix": "",
+                            "path": "Runtime/Scene/Component/Instructor/State",
+                            "templates": []
+                        },
+                        "name": "inValue"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_TOSTRING_DESCRIPTION"
+            }
+        ],
+        "members": [],
+        "description": "CHICANE_DESCRIPTION"
+    },
+    "children": []
+}

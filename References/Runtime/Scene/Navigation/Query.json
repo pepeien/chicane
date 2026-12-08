@@ -1,0 +1,96 @@
+{
+    "title": "Query",
+    "filename": "Query",
+    "path": "Runtime/Scene/Navigation/Query",
+    "source": {
+        "header": "Includes/Chicane/Runtime/Scene/Navigation/Query.hpp",
+        "namespace": "Chicane::Navigation::Query",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Vec3",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec3",
+                    "templates": []
+                },
+                "name": "from",
+                "description": "CHICANE_NAVIGATION_QUERY_FROM_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Vec3",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec3",
+                    "templates": []
+                },
+                "name": "to",
+                "description": "CHICANE_NAVIGATION_QUERY_TO_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "cellSize",
+                "description": "CHICANE_NAVIGATION_QUERY_CELLSIZE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "agentRadius",
+                "description": "CHICANE_NAVIGATION_QUERY_AGENTRADIUS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "agentHalfHeight",
+                "description": "CHICANE_NAVIGATION_QUERY_AGENTHALFHEIGHT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "const ",
+                    "name": "Object",
+                    "suffix": "*",
+                    "path": "Runtime/Scene/Object",
+                    "templates": []
+                },
+                "name": "ignored",
+                "description": "CHICANE_NAVIGATION_QUERY_IGNORED_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_NAVIGATION_QUERY_DESCRIPTION"
+    },
+    "children": []
+}

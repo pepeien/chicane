@@ -1,0 +1,70 @@
+{
+    "title": "Event",
+    "filename": "Event",
+    "path": "Runtime/Scene/Event",
+    "source": {
+        "header": "Includes/Chicane/Runtime/Scene/Event.hpp",
+        "namespace": "Chicane::SceneEvent",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "name",
+                "description": "CHICANE_SCENEEVENT_NAME_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "data",
+                "description": "CHICANE_SCENEEVENT_DATA_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "sourceId",
+                "description": "CHICANE_SCENEEVENT_SOURCEID_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "distance",
+                "description": "CHICANE_SCENEEVENT_DISTANCE_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_SCENEEVENT_DESCRIPTION"
+    },
+    "children": []
+}

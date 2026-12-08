@@ -112,6 +112,19 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "RHI::Pipeline",
+                    "suffix": "",
+                    "path": "Renderer/RHI/Pipeline",
+                    "templates": []
+                },
+                "name": "m_ignoreDepthPipeline",
+                "description": "CHICANE_RENDERER_LSCENEMESH_M_IGNOREDEPTHPIPELINE_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "RHI::BindGroupLayout",
                     "suffix": "",
                     "path": "Renderer/RHI/BindGroup/Layout",

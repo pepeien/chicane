@@ -1,0 +1,54 @@
+{
+    "title": "Navigation",
+    "filename": "Navigation",
+    "path": "Runtime/Scene/Navigation",
+    "source": {
+        "header": "Includes/Chicane/Runtime/Scene/Navigation.hpp",
+        "namespace": "Chicane::Navigation",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Path",
+                    "suffix": "",
+                    "path": "Runtime/Scene/Navigation/Path",
+                    "templates": []
+                },
+                "name": "find",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Scene",
+                            "suffix": "&",
+                            "path": "Runtime/Scene",
+                            "templates": []
+                        },
+                        "name": "inScene"
+                    },
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Query",
+                            "suffix": "&",
+                            "path": "Runtime/Scene/Navigation/Query",
+                            "templates": []
+                        },
+                        "name": "inQuery"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_NAVIGATION_FIND_DESCRIPTION"
+            }
+        ],
+        "members": [],
+        "description": "CHICANE_NAVIGATION_DESCRIPTION"
+    },
+    "children": []
+}

@@ -1,0 +1,52 @@
+{
+    "title": "Path",
+    "filename": "Path",
+    "path": "Runtime/Scene/Navigation/Path",
+    "source": {
+        "header": "Includes/Chicane/Runtime/Scene/Navigation/Path.hpp",
+        "namespace": "Chicane::Navigation::Path",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "Vec3",
+                            "suffix": "",
+                            "path": "Core/Math/Vec/Vec3",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "points",
+                "description": "CHICANE_NAVIGATION_PATH_POINTS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bWasFound",
+                "description": "CHICANE_NAVIGATION_PATH_BWASFOUND_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_NAVIGATION_PATH_DESCRIPTION"
+    },
+    "children": []
+}

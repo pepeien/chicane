@@ -53,6 +53,34 @@
                     "path": "",
                     "templates": []
                 },
+                "name": "isVisibleTo",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Object",
+                            "suffix": "*",
+                            "path": "Runtime/Scene/Object",
+                            "templates": []
+                        },
+                        "name": "inView"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_CMESH_ISVISIBLETO_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
                 "name": "hasMesh",
                 "parameters": [],
                 "modifiers": [
@@ -1048,17 +1076,17 @@
                 "description": "CHICANE_CMESH_MESH_DESCRIPTION"
             },
             {
-                "accessor": "protected",
+                "accessor": "public",
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "MeshRendering",
                     "suffix": "",
-                    "path": "",
+                    "path": "Runtime/Scene/Component/Mesh/Rendering",
                     "templates": []
                 },
-                "name": "m_bIsVisible",
-                "description": "CHICANE_CMESH_M_BISVISIBLE_DESCRIPTION"
+                "name": "rendering",
+                "description": "CHICANE_CMESH_RENDERING_DESCRIPTION"
             },
             {
                 "accessor": "protected",

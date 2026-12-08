@@ -8868,6 +8868,58 @@
                                 "children": []
                             },
                             {
+                                "title": "Instructor",
+                                "filename": "Instructor",
+                                "path": "Runtime/Scene/Component/Instructor",
+                                "source": {
+                                    "header": "Includes/Chicane/Runtime/Scene/Component/Instructor.hpp",
+                                    "namespace": "Chicane::CInstructor",
+                                    "types": [],
+                                    "enums": [],
+                                    "constructors": [],
+                                    "destructors": [],
+                                    "functions": [],
+                                    "members": [],
+                                    "description": null
+                                },
+                                "children": [
+                                    {
+                                        "title": "Mark",
+                                        "filename": "Mark",
+                                        "path": "Runtime/Scene/Component/Instructor/Mark",
+                                        "source": {
+                                            "header": "Includes/Chicane/Runtime/Scene/Component/Instructor/Mark.hpp",
+                                            "namespace": "Chicane::InstructorMark",
+                                            "types": [],
+                                            "enums": [],
+                                            "constructors": [],
+                                            "destructors": [],
+                                            "functions": [],
+                                            "members": [],
+                                            "description": null
+                                        },
+                                        "children": []
+                                    },
+                                    {
+                                        "title": "State",
+                                        "filename": "State",
+                                        "path": "Runtime/Scene/Component/Instructor/State",
+                                        "source": {
+                                            "header": "Includes/Chicane/Runtime/Scene/Component/Instructor/State.hpp",
+                                            "namespace": "Chicane::InstructorState",
+                                            "types": [],
+                                            "enums": [],
+                                            "constructors": [],
+                                            "destructors": [],
+                                            "functions": [],
+                                            "members": [],
+                                            "description": null
+                                        },
+                                        "children": []
+                                    }
+                                ]
+                            },
+                            {
                                 "title": "Light",
                                 "filename": "Light",
                                 "path": "Runtime/Scene/Component/Light",
@@ -8899,7 +8951,25 @@
                                     "members": [],
                                     "description": null
                                 },
-                                "children": []
+                                "children": [
+                                    {
+                                        "title": "Rendering",
+                                        "filename": "Rendering",
+                                        "path": "Runtime/Scene/Component/Mesh/Rendering",
+                                        "source": {
+                                            "header": "Includes/Chicane/Runtime/Scene/Component/Mesh/Rendering.hpp",
+                                            "namespace": "Chicane::MeshRendering",
+                                            "types": [],
+                                            "enums": [],
+                                            "constructors": [],
+                                            "destructors": [],
+                                            "functions": [],
+                                            "members": [],
+                                            "description": null
+                                        },
+                                        "children": []
+                                    }
+                                ]
                             },
                             {
                                 "title": "Physics",
@@ -8942,6 +9012,144 @@
                                 "source": {
                                     "header": "Includes/Chicane/Runtime/Scene/Component/View.hpp",
                                     "namespace": "Chicane::CView",
+                                    "types": [],
+                                    "enums": [],
+                                    "constructors": [],
+                                    "destructors": [],
+                                    "functions": [],
+                                    "members": [],
+                                    "description": null
+                                },
+                                "children": []
+                            }
+                        ]
+                    },
+                    {
+                        "title": "Event",
+                        "filename": "Event",
+                        "path": "Runtime/Scene/Event",
+                        "source": {
+                            "header": "Includes/Chicane/Runtime/Scene/Event.hpp",
+                            "namespace": "Chicane::SceneEvent",
+                            "types": [],
+                            "enums": [],
+                            "constructors": [],
+                            "destructors": [],
+                            "functions": [],
+                            "members": [],
+                            "description": null
+                        },
+                        "children": [
+                            {
+                                "title": "Hit",
+                                "filename": "Hit",
+                                "path": "Runtime/Scene/Event/Hit",
+                                "source": {
+                                    "header": "Includes/Chicane/Runtime/Scene/Event/Hit.hpp",
+                                    "namespace": "Chicane::SceneEventHit",
+                                    "types": [],
+                                    "enums": [],
+                                    "constructors": [],
+                                    "destructors": [],
+                                    "functions": [],
+                                    "members": [],
+                                    "description": null
+                                },
+                                "children": []
+                            },
+                            {
+                                "title": "Sink",
+                                "filename": "Sink",
+                                "path": "Runtime/Scene/Event/Sink",
+                                "source": {
+                                    "header": "Includes/Chicane/Runtime/Scene/Event/Sink.hpp",
+                                    "namespace": "Chicane::SceneEventSink",
+                                    "types": [],
+                                    "enums": [],
+                                    "constructors": [],
+                                    "destructors": [],
+                                    "functions": [],
+                                    "members": [],
+                                    "description": null
+                                },
+                                "children": []
+                            },
+                            {
+                                "title": "Slot",
+                                "filename": "Slot",
+                                "path": "Runtime/Scene/Event/Slot",
+                                "source": {
+                                    "header": "Includes/Chicane/Runtime/Scene/Event/Slot.hpp",
+                                    "namespace": "Chicane::SceneEventSlot",
+                                    "types": [],
+                                    "enums": [],
+                                    "constructors": [],
+                                    "destructors": [],
+                                    "functions": [],
+                                    "members": [],
+                                    "description": null
+                                },
+                                "children": []
+                            },
+                            {
+                                "title": "Token",
+                                "filename": "Token",
+                                "path": "Runtime/Scene/Event/Token",
+                                "source": {
+                                    "header": "Includes/Chicane/Runtime/Scene/Event/Token.hpp",
+                                    "namespace": "Chicane::SceneEventToken",
+                                    "types": [],
+                                    "enums": [],
+                                    "constructors": [],
+                                    "destructors": [],
+                                    "functions": [],
+                                    "members": [],
+                                    "description": null
+                                },
+                                "children": []
+                            }
+                        ]
+                    },
+                    {
+                        "title": "Navigation",
+                        "filename": "Navigation",
+                        "path": "Runtime/Scene/Navigation",
+                        "source": {
+                            "header": "Includes/Chicane/Runtime/Scene/Navigation.hpp",
+                            "namespace": "Chicane::Navigation",
+                            "types": [],
+                            "enums": [],
+                            "constructors": [],
+                            "destructors": [],
+                            "functions": [],
+                            "members": [],
+                            "description": null
+                        },
+                        "children": [
+                            {
+                                "title": "Path",
+                                "filename": "Path",
+                                "path": "Runtime/Scene/Navigation/Path",
+                                "source": {
+                                    "header": "Includes/Chicane/Runtime/Scene/Navigation/Path.hpp",
+                                    "namespace": "Chicane::Navigation::Path",
+                                    "types": [],
+                                    "enums": [],
+                                    "constructors": [],
+                                    "destructors": [],
+                                    "functions": [],
+                                    "members": [],
+                                    "description": null
+                                },
+                                "children": []
+                            },
+                            {
+                                "title": "Query",
+                                "filename": "Query",
+                                "path": "Runtime/Scene/Navigation/Query",
+                                "source": {
+                                    "header": "Includes/Chicane/Runtime/Scene/Navigation/Query.hpp",
+                                    "namespace": "Chicane::Navigation::Query",
                                     "types": [],
                                     "enums": [],
                                     "constructors": [],
@@ -9233,6 +9441,23 @@
                                         "source": {
                                             "header": "Includes/Chicane/Runtime/Scene/Trace/Shape/Sphere.hpp",
                                             "namespace": "Chicane::SceneTraceShapeSphere",
+                                            "types": [],
+                                            "enums": [],
+                                            "constructors": [],
+                                            "destructors": [],
+                                            "functions": [],
+                                            "members": [],
+                                            "description": null
+                                        },
+                                        "children": []
+                                    },
+                                    {
+                                        "title": "Spline",
+                                        "filename": "Spline",
+                                        "path": "Runtime/Scene/Trace/Shape/Spline",
+                                        "source": {
+                                            "header": "Includes/Chicane/Runtime/Scene/Trace/Shape/Spline.hpp",
+                                            "namespace": "Chicane::SceneTraceShapeSpline",
                                             "types": [],
                                             "enums": [],
                                             "constructors": [],

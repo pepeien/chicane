@@ -1,0 +1,60 @@
+{
+    "title": "Sink",
+    "filename": "Sink",
+    "path": "Runtime/Scene/Event/Sink",
+    "source": {
+        "header": "Includes/Chicane/Runtime/Scene/Event/Sink.hpp",
+        "namespace": "Chicane::SceneEventSink",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::atomic",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "bool",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "bOpen",
+                "description": "CHICANE_SCENEEVENTSINK_BOPEN_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Mailbox",
+                    "suffix": "",
+                    "path": "Core/Mailbox",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "SceneEventHit",
+                            "suffix": "",
+                            "path": "Runtime/Scene/Event/Hit",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "hits",
+                "description": "CHICANE_SCENEEVENTSINK_HITS_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_SCENEEVENTSINK_DESCRIPTION"
+    },
+    "children": []
+}

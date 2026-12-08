@@ -1,0 +1,44 @@
+{
+    "title": "Mark",
+    "filename": "Mark",
+    "path": "Runtime/Scene/Component/Instructor/Mark",
+    "source": {
+        "header": "Includes/Chicane/Runtime/Scene/Component/Instructor/Mark.hpp",
+        "namespace": "Chicane::InstructorMark",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Vec3",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec3",
+                    "templates": []
+                },
+                "name": "point",
+                "description": "CHICANE_INSTRUCTORMARK_POINT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "actorId",
+                "description": "CHICANE_INSTRUCTORMARK_ACTORID_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_INSTRUCTORMARK_DESCRIPTION"
+    },
+    "children": []
+}

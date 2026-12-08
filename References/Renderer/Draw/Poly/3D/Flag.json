@@ -61,6 +61,17 @@
                 },
                 "name": "Outlined",
                 "description": "CHICANE_RENDERER_DRAWPOLY3DFLAG_OUTLINED_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint32_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "IgnoreDepth",
+                "description": "CHICANE_RENDERER_DRAWPOLY3DFLAG_IGNOREDEPTH_DESCRIPTION"
             }
         ],
         "constructors": [],

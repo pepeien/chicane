@@ -478,6 +478,52 @@
                     "path": "Runtime/Scene/Trace/Request",
                     "templates": []
                 },
+                "name": "sSpline",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "std::vector",
+                            "suffix": "&",
+                            "path": "",
+                            "templates": [
+                                {
+                                    "prefix": "",
+                                    "name": "Vec3",
+                                    "suffix": "",
+                                    "path": "Core/Math/Vec/Vec3",
+                                    "templates": []
+                                }
+                            ]
+                        },
+                        "name": "inPoints"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "float",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inCellSize"
+                    }
+                ],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_SCENETRACEREQUEST_SSPLINE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "SceneTraceRequest",
+                    "suffix": "",
+                    "path": "Runtime/Scene/Trace/Request",
+                    "templates": []
+                },
                 "name": "sRectangle",
                 "parameters": [
                     {

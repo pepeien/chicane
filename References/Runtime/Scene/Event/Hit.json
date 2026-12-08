@@ -1,0 +1,44 @@
+{
+    "title": "Hit",
+    "filename": "Hit",
+    "path": "Runtime/Scene/Event/Hit",
+    "source": {
+        "header": "Includes/Chicane/Runtime/Scene/Event/Hit.hpp",
+        "namespace": "Chicane::SceneEventHit",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint64_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "token",
+                "description": "CHICANE_SCENEEVENTHIT_TOKEN_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "SceneEvent",
+                    "suffix": "",
+                    "path": "Runtime/Scene/Event",
+                    "templates": []
+                },
+                "name": "event",
+                "description": "CHICANE_SCENEEVENTHIT_EVENT_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_SCENEEVENTHIT_DESCRIPTION"
+    },
+    "children": []
+}

@@ -5523,6 +5523,32 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_bDeferFlowPosition",
+                "description": "CHICANE_GRID_COMPONENT_M_BDEFERFLOWPOSITION_DESCRIPTION"
+            },
+            {
+                "accessor": "protected",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_bIsFlowDirty",
+                "description": "CHICANE_GRID_COMPONENT_M_BISFLOWDIRTY_DESCRIPTION"
+            },
+            {
+                "accessor": "protected",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "Primitive",
                     "suffix": "",
                     "path": "Grid/Primitive",

@@ -1,0 +1,322 @@
+{
+    "title": "Rendering",
+    "filename": "Rendering",
+    "path": "Runtime/Scene/Component/Mesh/Rendering",
+    "source": {
+        "header": "Includes/Chicane/Runtime/Scene/Component/Mesh/Rendering.hpp",
+        "namespace": "Chicane::MeshRendering",
+        "types": [],
+        "enums": [
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "None",
+                "description": "CHICANE_MESHRENDERING_NONE_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Uncullable",
+                "description": "CHICANE_MESHRENDERING_UNCULLABLE_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Depthless",
+                "description": "CHICANE_MESHRENDERING_DEPTHLESS_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "OwnerVisible",
+                "description": "CHICANE_MESHRENDERING_OWNERVISIBLE_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "OwnerInvisible",
+                "description": "CHICANE_MESHRENDERING_OWNERINVISIBLE_DESCRIPTION"
+            }
+        ],
+        "constructors": [],
+        "destructors": [],
+        "functions": [
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "MeshRendering",
+                    "suffix": "",
+                    "path": "Runtime/Scene/Component/Mesh/Rendering",
+                    "templates": []
+                },
+                "name": "operator|",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "MeshRendering",
+                            "suffix": "",
+                            "path": "Runtime/Scene/Component/Mesh/Rendering",
+                            "templates": []
+                        },
+                        "name": "inLeft"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "MeshRendering",
+                            "suffix": "",
+                            "path": "Runtime/Scene/Component/Mesh/Rendering",
+                            "templates": []
+                        },
+                        "name": "inRight"
+                    }
+                ],
+                "modifiers": [
+                    "inline",
+                    "constexpr"
+                ],
+                "description": "CHICANE_OPERATOR|_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "MeshRendering",
+                    "suffix": "",
+                    "path": "Runtime/Scene/Component/Mesh/Rendering",
+                    "templates": []
+                },
+                "name": "operator&",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "MeshRendering",
+                            "suffix": "",
+                            "path": "Runtime/Scene/Component/Mesh/Rendering",
+                            "templates": []
+                        },
+                        "name": "inLeft"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "MeshRendering",
+                            "suffix": "",
+                            "path": "Runtime/Scene/Component/Mesh/Rendering",
+                            "templates": []
+                        },
+                        "name": "inRight"
+                    }
+                ],
+                "modifiers": [
+                    "inline",
+                    "constexpr"
+                ],
+                "description": "CHICANE_OPERATOR&_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "MeshRendering",
+                    "suffix": "&",
+                    "path": "Runtime/Scene/Component/Mesh/Rendering",
+                    "templates": []
+                },
+                "name": "operator|=",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "MeshRendering",
+                            "suffix": "&",
+                            "path": "Runtime/Scene/Component/Mesh/Rendering",
+                            "templates": []
+                        },
+                        "name": "inLeft"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "MeshRendering",
+                            "suffix": "",
+                            "path": "Runtime/Scene/Component/Mesh/Rendering",
+                            "templates": []
+                        },
+                        "name": "inRight"
+                    }
+                ],
+                "modifiers": [
+                    "inline"
+                ],
+                "description": "CHICANE_OPERATOR|=_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "MeshRendering",
+                    "suffix": "&",
+                    "path": "Runtime/Scene/Component/Mesh/Rendering",
+                    "templates": []
+                },
+                "name": "operator&=",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "MeshRendering",
+                            "suffix": "&",
+                            "path": "Runtime/Scene/Component/Mesh/Rendering",
+                            "templates": []
+                        },
+                        "name": "inLeft"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "MeshRendering",
+                            "suffix": "",
+                            "path": "Runtime/Scene/Component/Mesh/Rendering",
+                            "templates": []
+                        },
+                        "name": "inRight"
+                    }
+                ],
+                "modifiers": [
+                    "inline"
+                ],
+                "description": "CHICANE_OPERATOR&=_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "MeshRendering",
+                    "suffix": "",
+                    "path": "Runtime/Scene/Component/Mesh/Rendering",
+                    "templates": []
+                },
+                "name": "operator~",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "MeshRendering",
+                            "suffix": "",
+                            "path": "Runtime/Scene/Component/Mesh/Rendering",
+                            "templates": []
+                        },
+                        "name": "inValue"
+                    }
+                ],
+                "modifiers": [
+                    "inline",
+                    "constexpr"
+                ],
+                "description": "CHICANE_OPERATOR~_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "has",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "MeshRendering",
+                            "suffix": "",
+                            "path": "Runtime/Scene/Component/Mesh/Rendering",
+                            "templates": []
+                        },
+                        "name": "inFlags"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "MeshRendering",
+                            "suffix": "",
+                            "path": "Runtime/Scene/Component/Mesh/Rendering",
+                            "templates": []
+                        },
+                        "name": "inFlag"
+                    }
+                ],
+                "modifiers": [
+                    "inline",
+                    "constexpr"
+                ],
+                "description": "CHICANE_HAS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "toString",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "MeshRendering",
+                            "suffix": "",
+                            "path": "Runtime/Scene/Component/Mesh/Rendering",
+                            "templates": []
+                        },
+                        "name": "inValue"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_TOSTRING_DESCRIPTION"
+            }
+        ],
+        "members": [],
+        "description": "CHICANE_DESCRIPTION"
+    },
+    "children": []
+}

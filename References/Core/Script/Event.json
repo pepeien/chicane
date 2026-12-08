@@ -36,6 +36,19 @@
                 },
                 "name": "data",
                 "description": "CHICANE_SCRIPT_EVENT_DATA_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "id",
+                "description": "CHICANE_SCRIPT_EVENT_ID_DESCRIPTION"
             }
         ],
         "description": "CHICANE_SCRIPT_EVENT_DESCRIPTION"
