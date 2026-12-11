@@ -1832,6 +1832,23 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "Box::Engine",
+                    "suffix": "*",
+                    "path": "Box/Engine",
+                    "templates": []
+                },
+                "name": "getBox",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_GRID_COMPONENT_GETBOX_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "bool",
                     "suffix": "",
                     "path": "",

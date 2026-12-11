@@ -153,6 +153,49 @@
         "functions": [
             {
                 "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Instance",
+                    "suffix": "*",
+                    "path": "Runtime/Instance",
+                    "templates": []
+                },
+                "name": "getInstance",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_SCENE_GETINSTANCE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "setInstance",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Instance",
+                            "suffix": "*",
+                            "path": "Runtime/Instance",
+                            "templates": []
+                        },
+                        "name": "inInstance"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_SCENE_SETINSTANCE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
                 "type": "virtual",
                 "return": {
                     "prefix": "",
@@ -2999,6 +3042,19 @@
                 },
                 "name": "Object",
                 "description": "CHICANE_SCENE_OBJECT_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Instance",
+                    "suffix": "*",
+                    "path": "Runtime/Instance",
+                    "templates": []
+                },
+                "name": "m_instance",
+                "description": "CHICANE_SCENE_M_INSTANCE_DESCRIPTION"
             },
             {
                 "accessor": "private",

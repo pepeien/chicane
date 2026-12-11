@@ -31,24 +31,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "PreviewService",
-                    "suffix": "&",
-                    "path": "Box/Asset/Preview/Service",
-                    "templates": []
-                },
-                "name": "sInstance",
-                "parameters": [],
-                "modifiers": [
-                    "static",
-                    "inline"
-                ],
-                "description": "CHICANE_BOX_PREVIEWSERVICE_SINSTANCE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "void",
                     "suffix": "",
                     "path": "",

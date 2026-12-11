@@ -68,6 +68,21 @@
                 "description": "CHICANE_CSOUND_PLAY_DESCRIPTION"
             },
             {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "stop",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_CSOUND_STOP_DESCRIPTION"
+            },
+            {
                 "accessor": "protected",
                 "type": "override",
                 "return": {
@@ -118,6 +133,21 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_CSOUND_ONATTACHMENT_DESCRIPTION"
+            },
+            {
+                "accessor": "protected",
+                "type": "override",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "onUnload",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_CSOUND_ONUNLOAD_DESCRIPTION"
             }
         ],
         "members": [
@@ -162,6 +192,19 @@
                 },
                 "name": "m_instance",
                 "description": "CHICANE_CSOUND_M_INSTANCE_DESCRIPTION"
+            },
+            {
+                "accessor": "protected",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_bIsLoaded",
+                "description": "CHICANE_CSOUND_M_BISLOADED_DESCRIPTION"
             }
         ],
         "description": "CHICANE_CSOUND_DESCRIPTION"

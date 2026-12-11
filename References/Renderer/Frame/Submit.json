@@ -57,6 +57,19 @@
                 },
                 "name": "ui",
                 "description": "CHICANE_RENDERER_FRAMESUBMIT_UI_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "const ",
+                    "name": "DrawPoly2DCommand",
+                    "suffix": "*",
+                    "path": "Renderer/Draw/Poly/2D/Command",
+                    "templates": []
+                },
+                "name": "overlayUi",
+                "description": "CHICANE_RENDERER_FRAMESUBMIT_OVERLAYUI_DESCRIPTION"
             }
         ],
         "description": "CHICANE_RENDERER_FRAMESUBMIT_DESCRIPTION"

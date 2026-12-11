@@ -758,6 +758,126 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "T",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "getScene",
+                "parameters": [],
+                "modifiers": [
+                    "inline",
+                    "const"
+                ],
+                "description": "CHICANE_OBJECT_GETSCENE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Instance",
+                    "suffix": "*",
+                    "path": "Runtime/Instance",
+                    "templates": []
+                },
+                "name": "getInstance",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_OBJECT_GETINSTANCE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Box::Engine",
+                    "suffix": "*",
+                    "path": "Box/Engine",
+                    "templates": []
+                },
+                "name": "getBox",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_OBJECT_GETBOX_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Kerb::Engine",
+                    "suffix": "*",
+                    "path": "Kerb/Engine",
+                    "templates": []
+                },
+                "name": "getKerb",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_OBJECT_GETKERB_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Drift::Engine",
+                    "suffix": "*",
+                    "path": "Drift/Engine",
+                    "templates": []
+                },
+                "name": "getDrift",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_OBJECT_GETDRIFT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Screech::Manager",
+                    "suffix": "*",
+                    "path": "Screech/Manager",
+                    "templates": []
+                },
+                "name": "getScreech",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_OBJECT_GETSCREECH_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Smoke::Engine",
+                    "suffix": "*",
+                    "path": "Smoke/Engine",
+                    "templates": []
+                },
+                "name": "getSmoke",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_OBJECT_GETSMOKE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "void",
                     "suffix": "",
                     "path": "",
@@ -1009,24 +1129,6 @@
                 "parameters": [],
                 "modifiers": [],
                 "description": "CHICANE_OBJECT_APPLYDEFAULTBOUNDS_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "T",
-                    "suffix": "*",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "getScene",
-                "parameters": [],
-                "modifiers": [
-                    "inline",
-                    "const"
-                ],
-                "description": "CHICANE_OBJECT_GETSCENE_DESCRIPTION"
             },
             {
                 "accessor": "private",

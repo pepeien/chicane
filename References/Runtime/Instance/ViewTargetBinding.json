@@ -29,6 +29,19 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "Scene",
+                    "suffix": "*",
+                    "path": "Runtime/Scene",
+                    "templates": []
+                },
+                "name": "world",
+                "description": "CHICANE_INSTANCEVIEWTARGETBINDING_WORLD_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "std::uint32_t",
                     "suffix": "",
                     "path": "",

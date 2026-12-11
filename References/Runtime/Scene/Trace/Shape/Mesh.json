@@ -29,6 +29,16 @@
                             "templates": []
                         },
                         "name": "inMesh"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Box::Engine",
+                            "suffix": "*",
+                            "path": "Box/Engine",
+                            "templates": []
+                        },
+                        "name": "inBox"
                     }
                 ],
                 "modifiers": [],
@@ -46,6 +56,16 @@
                 },
                 "name": "SceneTraceShapeMesh",
                 "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Box::Engine",
+                            "suffix": "&",
+                            "path": "Box/Engine",
+                            "templates": []
+                        },
+                        "name": "inBox"
+                    },
                     {
                         "type": {
                             "prefix": "const ",
@@ -235,6 +255,19 @@
                 },
                 "name": "mesh",
                 "description": "CHICANE_SCENETRACESHAPEMESH_MESH_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Box::Engine",
+                    "suffix": "*",
+                    "path": "Box/Engine",
+                    "templates": []
+                },
+                "name": "box",
+                "description": "CHICANE_SCENETRACESHAPEMESH_BOX_DESCRIPTION"
             },
             {
                 "accessor": "private",

@@ -100,6 +100,32 @@
                 "accessor": "public",
                 "type": "standard",
                 "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bindWindow",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Window",
+                            "suffix": "*",
+                            "path": "Core/Window",
+                            "templates": []
+                        },
+                        "name": "inWindow"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_CONTROLLER_BINDWINDOW_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
                     "prefix": "const ",
                     "name": "T",
                     "suffix": "*",
@@ -1034,6 +1060,32 @@
                 },
                 "name": "m_devices",
                 "description": "CHICANE_CONTROLLER_M_DEVICES_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Window",
+                    "suffix": "*",
+                    "path": "Core/Window",
+                    "templates": []
+                },
+                "name": "m_window",
+                "description": "CHICANE_CONTROLLER_M_WINDOW_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "WindowEventSubscription",
+                    "suffix": "",
+                    "path": "Core/Window",
+                    "templates": []
+                },
+                "name": "m_windowEvents",
+                "description": "CHICANE_CONTROLLER_M_WINDOWEVENTS_DESCRIPTION"
             }
         ],
         "description": "CHICANE_CONTROLLER_DESCRIPTION"

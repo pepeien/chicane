@@ -37,6 +37,32 @@
                 "parameters": [
                     {
                         "type": {
+                            "prefix": "",
+                            "name": "Box::Engine",
+                            "suffix": "*",
+                            "path": "Box/Engine",
+                            "templates": []
+                        },
+                        "name": "inBox"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_GRID_VIEW_VIEW_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "View",
+                "parameters": [
+                    {
+                        "type": {
                             "prefix": "const ",
                             "name": "FileSystem::Path",
                             "suffix": "&",
@@ -748,6 +774,49 @@
                 "description": "CHICANE_GRID_VIEW_COLLECTDRAWABLES_DESCRIPTION"
             },
             {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Box::Engine",
+                    "suffix": "*",
+                    "path": "Box/Engine",
+                    "templates": []
+                },
+                "name": "getBox",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_GRID_VIEW_GETBOX_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "setBox",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Box::Engine",
+                            "suffix": "*",
+                            "path": "Box/Engine",
+                            "templates": []
+                        },
+                        "name": "inBox"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_GRID_VIEW_SETBOX_DESCRIPTION"
+            },
+            {
                 "accessor": "protected",
                 "type": "standard",
                 "return": {
@@ -1216,6 +1285,19 @@
                 },
                 "name": "m_bus",
                 "description": "CHICANE_GRID_VIEW_M_BUS_DESCRIPTION"
+            },
+            {
+                "accessor": "protected",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Box::Engine",
+                    "suffix": "*",
+                    "path": "Box/Engine",
+                    "templates": []
+                },
+                "name": "m_box",
+                "description": "CHICANE_GRID_VIEW_M_BOX_DESCRIPTION"
             }
         ],
         "description": "CHICANE_GRID_VIEW_DESCRIPTION"

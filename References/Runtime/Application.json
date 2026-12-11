@@ -19,6 +19,21 @@
                     "templates": []
                 },
                 "name": "Application",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_APPLICATION_APPLICATION_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Application",
                 "parameters": [
                     {
                         "type": {
@@ -132,6 +147,124 @@
                 "description": "CHICANE_APPLICATION_SPARSEARGS_DESCRIPTION"
             },
             {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "sRegister",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Application",
+                            "suffix": "*",
+                            "path": "Runtime/Application",
+                            "templates": []
+                        },
+                        "name": "inApplication"
+                    }
+                ],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_APPLICATION_SREGISTER_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "sUnregister",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Application",
+                            "suffix": "*",
+                            "path": "Runtime/Application",
+                            "templates": []
+                        },
+                        "name": "inApplication"
+                    }
+                ],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_APPLICATION_SUNREGISTER_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Application",
+                    "suffix": "&",
+                    "path": "Runtime/Application",
+                    "templates": []
+                },
+                "name": "sInstance",
+                "parameters": [],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_APPLICATION_SINSTANCE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "sBind",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Application",
+                            "suffix": "*",
+                            "path": "Runtime/Application",
+                            "templates": []
+                        },
+                        "name": "inApplication"
+                    }
+                ],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_APPLICATION_SBIND_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Application",
+                    "suffix": "*",
+                    "path": "Runtime/Application",
+                    "templates": []
+                },
+                "name": "sBound",
+                "parameters": [],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_APPLICATION_SBOUND_DESCRIPTION"
+            },
+            {
                 "accessor": "public",
                 "type": "standard",
                 "return": {
@@ -241,6 +374,74 @@
                     "const"
                 ],
                 "description": "CHICANE_APPLICATION_GETARGVALUES_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "FileSystem::Path",
+                            "suffix": "",
+                            "path": "Core/FileSystem/Path",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "getArgPaths",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "String",
+                            "suffix": "&",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        "name": "inName"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_APPLICATION_GETARGPATHS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Instance",
+                    "suffix": "&",
+                    "path": "Runtime/Instance",
+                    "templates": []
+                },
+                "name": "getInstance",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_APPLICATION_GETINSTANCE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "Instance",
+                    "suffix": "&",
+                    "path": "Runtime/Instance",
+                    "templates": []
+                },
+                "name": "getInstance",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_APPLICATION_GETINSTANCE_DESCRIPTION"
             }
         ],
         "members": [
@@ -256,6 +457,27 @@
                 },
                 "name": "m_args",
                 "description": "CHICANE_APPLICATION_M_ARGS_DESCRIPTION"
+            },
+            {
+                "accessor": "protected",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::unique_ptr",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "Instance",
+                            "suffix": "",
+                            "path": "Runtime/Instance",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "m_instance",
+                "description": "CHICANE_APPLICATION_M_INSTANCE_DESCRIPTION"
             }
         ],
         "description": "CHICANE_APPLICATION_DESCRIPTION"

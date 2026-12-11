@@ -357,6 +357,16 @@
                 "parameters": [
                     {
                         "type": {
+                            "prefix": "",
+                            "name": "Box::Engine",
+                            "suffix": "*",
+                            "path": "Box/Engine",
+                            "templates": []
+                        },
+                        "name": "inBox"
+                    },
+                    {
+                        "type": {
                             "prefix": "const ",
                             "name": "Vec3",
                             "suffix": "&",
@@ -1182,6 +1192,54 @@
                 "parameters": [
                     {
                         "type": {
+                            "prefix": "",
+                            "name": "Box::Engine",
+                            "suffix": "&",
+                            "path": "Box/Engine",
+                            "templates": []
+                        },
+                        "name": "inBox"
+                    },
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Box::Mesh",
+                            "suffix": "*",
+                            "path": "Box/Mesh",
+                            "templates": []
+                        },
+                        "name": "inMesh"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "float",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inCellSize"
+                    }
+                ],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_SCENETRACEREQUEST_SMESH_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "SceneTraceRequest",
+                    "suffix": "",
+                    "path": "Runtime/Scene/Trace/Request",
+                    "templates": []
+                },
+                "name": "sMesh",
+                "parameters": [
+                    {
+                        "type": {
                             "prefix": "const ",
                             "name": "Vec3",
                             "suffix": "&",
@@ -1240,6 +1298,84 @@
                 "parameters": [
                     {
                         "type": {
+                            "prefix": "",
+                            "name": "Box::Engine",
+                            "suffix": "&",
+                            "path": "Box/Engine",
+                            "templates": []
+                        },
+                        "name": "inBox"
+                    },
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Vec3",
+                            "suffix": "&",
+                            "path": "Core/Math/Vec/Vec3",
+                            "templates": []
+                        },
+                        "name": "inOrigin"
+                    },
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Vec3",
+                            "suffix": "&",
+                            "path": "Core/Math/Vec/Vec3",
+                            "templates": []
+                        },
+                        "name": "inDestination"
+                    },
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Box::Mesh",
+                            "suffix": "*",
+                            "path": "Box/Mesh",
+                            "templates": []
+                        },
+                        "name": "inMesh"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "float",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inCellSize"
+                    }
+                ],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_SCENETRACEREQUEST_SMESH_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "SceneTraceRequest",
+                    "suffix": "",
+                    "path": "Runtime/Scene/Trace/Request",
+                    "templates": []
+                },
+                "name": "sMesh",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Box::Engine",
+                            "suffix": "&",
+                            "path": "Box/Engine",
+                            "templates": []
+                        },
+                        "name": "inBox"
+                    },
+                    {
+                        "type": {
                             "prefix": "const ",
                             "name": "FileSystem::Path",
                             "suffix": "&",
@@ -1276,6 +1412,16 @@
                 },
                 "name": "sMesh",
                 "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Box::Engine",
+                            "suffix": "&",
+                            "path": "Box/Engine",
+                            "templates": []
+                        },
+                        "name": "inBox"
+                    },
                     {
                         "type": {
                             "prefix": "const ",

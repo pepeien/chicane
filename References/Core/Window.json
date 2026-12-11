@@ -246,12 +246,74 @@
                     "path": "Core/Window",
                     "templates": []
                 },
+                "name": "sFind",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "std::uint32_t",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inId"
+                    }
+                ],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_WINDOW_SFIND_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Window",
+                    "suffix": "*",
+                    "path": "Core/Window",
+                    "templates": []
+                },
+                "name": "sGetFocused",
+                "parameters": [],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_WINDOW_SGETFOCUSED_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Window",
+                    "suffix": "*",
+                    "path": "Core/Window",
+                    "templates": []
+                },
                 "name": "sGetCurrent",
                 "parameters": [],
                 "modifiers": [
                     "static"
                 ],
                 "description": "CHICANE_WINDOW_SGETCURRENT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "sPump",
+                "parameters": [],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_WINDOW_SPUMP_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -308,6 +370,55 @@
                 "parameters": [],
                 "modifiers": [],
                 "description": "CHICANE_WINDOW_RESTART_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "isOpen",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_WINDOW_ISOPEN_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "requestClose",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_WINDOW_REQUESTCLOSE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "std::uint32_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "getId",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_WINDOW_GETID_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -1437,6 +1548,62 @@
                 "parameters": [],
                 "modifiers": [],
                 "description": "CHICANE_WINDOW_DRAINWORKER_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "registerInstance",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_WINDOW_REGISTERINSTANCE_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "unregisterInstance",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_WINDOW_UNREGISTERINSTANCE_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "handleEvent",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "void",
+                            "suffix": "*",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inEvent"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_WINDOW_HANDLEEVENT_DESCRIPTION"
             }
         ],
         "members": [
@@ -1452,6 +1619,19 @@
                 },
                 "name": "m_instance",
                 "description": "CHICANE_WINDOW_M_INSTANCE_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint32_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_id",
+                "description": "CHICANE_WINDOW_M_ID_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -1478,6 +1658,19 @@
                 },
                 "name": "m_bIsFocused",
                 "description": "CHICANE_WINDOW_M_BISFOCUSED_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_bWantsClose",
+                "description": "CHICANE_WINDOW_M_BWANTSCLOSE_DESCRIPTION"
             },
             {
                 "accessor": "private",

@@ -325,6 +325,23 @@
                 "children": []
             },
             {
+                "title": "Engine",
+                "filename": "Engine",
+                "path": "Box/Engine",
+                "source": {
+                    "header": "Includes/Chicane/Box/Engine.hpp",
+                    "namespace": "Chicane::Box::Engine",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
                 "title": "Font",
                 "filename": "Font",
                 "path": "Box/Font",

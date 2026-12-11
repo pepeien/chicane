@@ -39,7 +39,7 @@
                 "description": "CHICANE_KERB_ENGINE_ENGINE_DESCRIPTION"
             },
             {
-                "accessor": "private",
+                "accessor": "public",
                 "type": "standard",
                 "return": {
                     "prefix": "",
@@ -56,7 +56,7 @@
         ],
         "destructors": [
             {
-                "accessor": "private",
+                "accessor": "public",
                 "type": "standard",
                 "return": {
                     "prefix": "",
@@ -72,38 +72,6 @@
             }
         ],
         "functions": [
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "class",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "::Chicane::Instance",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_KERB_ENGINE_INSTANCE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "Engine",
-                    "suffix": "&",
-                    "path": "Kerb/Engine",
-                    "templates": []
-                },
-                "name": "sInstance",
-                "parameters": [],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_KERB_ENGINE_SINSTANCE_DESCRIPTION"
-            },
             {
                 "accessor": "public",
                 "type": "standard",
@@ -324,79 +292,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "sSetZeroGravity",
-                "parameters": [],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_KERB_ENGINE_SSETZEROGRAVITY_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "sSetGravity",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "Planet",
-                            "suffix": "",
-                            "path": "Kerb/Gravity/Planet",
-                            "templates": []
-                        },
-                        "name": "inPlanet"
-                    }
-                ],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_KERB_ENGINE_SSETGRAVITY_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "sSetGravity",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "Vec3",
-                            "suffix": "&",
-                            "path": "Core/Math/Vec/Vec3",
-                            "templates": []
-                        },
-                        "name": "inValue"
-                    }
-                ],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_KERB_ENGINE_SSETGRAVITY_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "Engine",
                     "suffix": "&",
                     "path": "Kerb/Engine",
@@ -464,6 +359,231 @@
                     "const"
                 ],
                 "description": "CHICANE_KERB_ENGINE_GETGRAVITY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "setZeroGravity",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_KERB_ENGINE_SETZEROGRAVITY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "setGravity",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Planet",
+                            "suffix": "",
+                            "path": "Kerb/Gravity/Planet",
+                            "templates": []
+                        },
+                        "name": "inPlanet"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_KERB_ENGINE_SETGRAVITY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "setGravity",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Vec3",
+                            "suffix": "&",
+                            "path": "Core/Math/Vec/Vec3",
+                            "templates": []
+                        },
+                        "name": "inValue"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_KERB_ENGINE_SETGRAVITY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasCustomPreset",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "CollisionPreset",
+                            "suffix": "",
+                            "path": "Kerb/Collision/Preset",
+                            "templates": []
+                        },
+                        "name": "inPreset"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_KERB_ENGINE_HASCUSTOMPRESET_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "defineCollisionPreset",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "CollisionPreset",
+                            "suffix": "",
+                            "path": "Kerb/Collision/Preset",
+                            "templates": []
+                        },
+                        "name": "inPreset"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "bool",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "bInIsSensor"
+                    },
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "std::vector",
+                            "suffix": "&",
+                            "path": "",
+                            "templates": [
+                                {
+                                    "prefix": "",
+                                    "name": "ObjectLayer",
+                                    "suffix": "",
+                                    "path": "Kerb/Object/Layer",
+                                    "templates": []
+                                }
+                            ]
+                        },
+                        "name": "inLayers"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_KERB_ENGINE_DEFINECOLLISIONPRESET_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "CollisionPresetInfo",
+                    "suffix": "",
+                    "path": "Kerb/Collision/Preset/Info",
+                    "templates": []
+                },
+                "name": "resolveCollisionPreset",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "CollisionPreset",
+                            "suffix": "",
+                            "path": "Kerb/Collision/Preset",
+                            "templates": []
+                        },
+                        "name": "inPreset"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "MotionType",
+                            "suffix": "",
+                            "path": "Kerb/Motion/Type",
+                            "templates": []
+                        },
+                        "name": "inMotion"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_KERB_ENGINE_RESOLVECOLLISIONPRESET_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "canCollide",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "ObjectLayer",
+                            "suffix": "",
+                            "path": "Kerb/Object/Layer",
+                            "templates": []
+                        },
+                        "name": "inA"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "ObjectLayer",
+                            "suffix": "",
+                            "path": "Kerb/Object/Layer",
+                            "templates": []
+                        },
+                        "name": "inB"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_KERB_ENGINE_CANCOLLIDE_DESCRIPTION"
             },
             {
                 "accessor": "public",

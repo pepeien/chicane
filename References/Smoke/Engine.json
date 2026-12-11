@@ -19,7 +19,18 @@
                     "templates": []
                 },
                 "name": "Engine",
-                "parameters": [],
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Box::Engine",
+                            "suffix": "&",
+                            "path": "Box/Engine",
+                            "templates": []
+                        },
+                        "name": "inBox"
+                    }
+                ],
                 "modifiers": [],
                 "description": "CHICANE_SMOKE_ENGINE_ENGINE_DESCRIPTION"
             },
@@ -39,7 +50,7 @@
                 "description": "CHICANE_SMOKE_ENGINE_ENGINE_DESCRIPTION"
             },
             {
-                "accessor": "private",
+                "accessor": "public",
                 "type": "standard",
                 "return": {
                     "prefix": "",
@@ -56,7 +67,7 @@
         ],
         "destructors": [
             {
-                "accessor": "private",
+                "accessor": "public",
                 "type": "standard",
                 "return": {
                     "prefix": "",
@@ -72,38 +83,6 @@
             }
         ],
         "functions": [
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "class",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "::Chicane::Instance",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_SMOKE_ENGINE_INSTANCE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "Engine",
-                    "suffix": "&",
-                    "path": "Smoke/Engine",
-                    "templates": []
-                },
-                "name": "sInstance",
-                "parameters": [],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_SMOKE_ENGINE_SINSTANCE_DESCRIPTION"
-            },
             {
                 "accessor": "public",
                 "type": "standard",
@@ -247,6 +226,19 @@
             }
         ],
         "members": [
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Box::Engine",
+                    "suffix": "&",
+                    "path": "Box/Engine",
+                    "templates": []
+                },
+                "name": "m_box",
+                "description": "CHICANE_SMOKE_ENGINE_M_BOX_DESCRIPTION"
+            },
             {
                 "accessor": "private",
                 "modifiers": [],

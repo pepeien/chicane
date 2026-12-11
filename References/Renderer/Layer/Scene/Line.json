@@ -22,6 +22,32 @@
                 "parameters": [],
                 "modifiers": [],
                 "description": "CHICANE_RENDERER_LSCENELINE_LSCENELINE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "LSceneLine",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "String",
+                            "suffix": "&",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        "name": "inId"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_RENDERER_LSCENELINE_LSCENELINE_DESCRIPTION"
             }
         ],
         "destructors": [],

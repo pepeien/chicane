@@ -43,6 +43,21 @@
         ],
         "functions": [
             {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "struct",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Sound",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_SCREECH_MANAGER_SOUND_DESCRIPTION"
+            },
+            {
                 "accessor": "public",
                 "type": "standard",
                 "return": {
@@ -156,9 +171,163 @@
                 "parameters": [],
                 "modifiers": [],
                 "description": "CHICANE_SCREECH_MANAGER_DESTROYENGINE_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "track",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Sound",
+                            "suffix": "*",
+                            "path": "Screech/Sound",
+                            "templates": []
+                        },
+                        "name": "inSound"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_SCREECH_MANAGER_TRACK_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "untrack",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Sound",
+                            "suffix": "*",
+                            "path": "Screech/Sound",
+                            "templates": []
+                        },
+                        "name": "inSound"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_SCREECH_MANAGER_UNTRACK_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "releaseSounds",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_SCREECH_MANAGER_RELEASESOUNDS_DESCRIPTION"
             }
         ],
-        "members": [],
+        "members": [
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_bWasContextInitialized",
+                "description": "CHICANE_SCREECH_MANAGER_M_BWASCONTEXTINITIALIZED_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_bWasEngineInitialized",
+                "description": "CHICANE_SCREECH_MANAGER_M_BWASENGINEINITIALIZED_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_context",
+                "description": "CHICANE_SCREECH_MANAGER_M_CONTEXT_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_engine",
+                "description": "CHICANE_SCREECH_MANAGER_M_ENGINE_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::mutex",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_soundsMutex",
+                "description": "CHICANE_SCREECH_MANAGER_M_SOUNDSMUTEX_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "Sound",
+                            "suffix": "*",
+                            "path": "Screech/Sound",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "m_sounds",
+                "description": "CHICANE_SCREECH_MANAGER_M_SOUNDS_DESCRIPTION"
+            }
+        ],
         "description": "CHICANE_SCREECH_MANAGER_DESCRIPTION"
     },
     "children": []

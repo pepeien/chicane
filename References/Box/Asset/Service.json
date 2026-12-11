@@ -27,22 +27,19 @@
         "destructors": [],
         "functions": [
             {
-                "accessor": "public",
+                "accessor": "private",
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "AssetService",
-                    "suffix": "&",
-                    "path": "Box/Asset/Service",
+                    "name": "class",
+                    "suffix": "",
+                    "path": "",
                     "templates": []
                 },
-                "name": "sInstance",
+                "name": "Engine",
                 "parameters": [],
-                "modifiers": [
-                    "static",
-                    "inline"
-                ],
-                "description": "CHICANE_BOX_ASSETSERVICE_SINSTANCE_DESCRIPTION"
+                "modifiers": [],
+                "description": "CHICANE_BOX_ASSETSERVICE_ENGINE_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -56,6 +53,16 @@
                 },
                 "name": "enqueue",
                 "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Engine",
+                            "suffix": "&",
+                            "path": "Box/Engine",
+                            "templates": []
+                        },
+                        "name": "inEngine"
+                    },
                     {
                         "type": {
                             "prefix": "const ",
@@ -183,32 +190,6 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_BOX_ASSETSERVICE_FINISH_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "const ",
-                    "name": "Asset",
-                    "suffix": "*",
-                    "path": "Box/Asset",
-                    "templates": []
-                },
-                "name": "decodeAsset",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "FileSystem::Path",
-                            "suffix": "&",
-                            "path": "Core/FileSystem/Path",
-                            "templates": []
-                        },
-                        "name": "inFilePath"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_BOX_DECODEASSET_DESCRIPTION"
             }
         ],
         "members": [
@@ -289,7 +270,7 @@
                 "description": "CHICANE_BOX_ASSETSERVICE_M_NOTIFY_DESCRIPTION"
             }
         ],
-        "description": "CHICANE_BOX_DESCRIPTION"
+        "description": "CHICANE_BOX_ASSETSERVICE_DESCRIPTION"
     },
     "children": []
 }
