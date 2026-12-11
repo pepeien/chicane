@@ -1244,10 +1244,10 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "uploadPreviewTextures",
+                "name": "queueBoxPreviews",
                 "parameters": [],
                 "modifiers": [],
-                "description": "CHICANE_INSTANCE_UPLOADPREVIEWTEXTURES_DESCRIPTION"
+                "description": "CHICANE_INSTANCE_QUEUEBOXPREVIEWS_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -1413,55 +1413,6 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "renderScene",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_INSTANCE_RENDERSCENE_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "publishViewTargets",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "std::vector",
-                            "suffix": "&",
-                            "path": "",
-                            "templates": [
-                                {
-                                    "prefix": "",
-                                    "name": "Renderer::ViewTargetCommand",
-                                    "suffix": "",
-                                    "path": "Renderer/View/Target",
-                                    "templates": []
-                                }
-                            ]
-                        },
-                        "name": "inCommands"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_INSTANCE_PUBLISHVIEWTARGETS_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
                 "name": "initUI",
                 "parameters": [],
                 "modifiers": [],
@@ -1598,21 +1549,6 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_INSTANCE_BUILDUICOMMANDS_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "renderUI",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_INSTANCE_RENDERUI_DESCRIPTION"
             }
         ],
         "members": [

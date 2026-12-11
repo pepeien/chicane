@@ -1,0 +1,65 @@
+{
+    "title": "Submit",
+    "filename": "Submit",
+    "path": "Renderer/Frame/Submit",
+    "source": {
+        "header": "Includes/Chicane/Renderer/Frame/Submit.hpp",
+        "namespace": "Chicane::Renderer::FrameSubmit",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "const ",
+                    "name": "DrawPoly3DCommand",
+                    "suffix": "*",
+                    "path": "Renderer/Draw/Poly/3D/Command",
+                    "templates": []
+                },
+                "name": "scene",
+                "description": "CHICANE_RENDERER_FRAMESUBMIT_SCENE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "const ",
+                    "name": "std::vector",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "ViewTargetCommand",
+                            "suffix": "",
+                            "path": "Renderer/View/Target",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "views",
+                "description": "CHICANE_RENDERER_FRAMESUBMIT_VIEWS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "const ",
+                    "name": "DrawPoly2DCommand",
+                    "suffix": "*",
+                    "path": "Renderer/Draw/Poly/2D/Command",
+                    "templates": []
+                },
+                "name": "ui",
+                "description": "CHICANE_RENDERER_FRAMESUBMIT_UI_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_RENDERER_FRAMESUBMIT_DESCRIPTION"
+    },
+    "children": []
+}

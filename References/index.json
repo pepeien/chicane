@@ -6926,7 +6926,25 @@
                     "members": [],
                     "description": null
                 },
-                "children": []
+                "children": [
+                    {
+                        "title": "Submit",
+                        "filename": "Submit",
+                        "path": "Renderer/Frame/Submit",
+                        "source": {
+                            "header": "Includes/Chicane/Renderer/Frame/Submit.hpp",
+                            "namespace": "Chicane::Renderer::FrameSubmit",
+                            "types": [],
+                            "enums": [],
+                            "constructors": [],
+                            "destructors": [],
+                            "functions": [],
+                            "members": [],
+                            "description": null
+                        },
+                        "children": []
+                    }
+                ]
             },
             {
                 "title": "Instance",
