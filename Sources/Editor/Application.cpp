@@ -117,7 +117,7 @@ namespace Editor
     void Application::initLayers()
     {
         Chicane::Instance::sInstance().getWindow()->watchBackend(
-            [](Chicane::WindowBackend inValue)
+            [](Chicane::WindowBackend)
             {
                 Chicane::Renderer::Instance* renderer = Chicane::Instance::sInstance().getRenderer();
 

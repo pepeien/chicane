@@ -9,20 +9,10 @@
 #include "Chicane/Core/FileSystem.hpp"
 #include "Chicane/Core/Xml.hpp"
 
+#include "Document/Writer.hpp"
+
 namespace Chicane
 {
-    struct XmlDocumentWriter : pugi::xml_writer
-    {
-    public:
-        void write(const void* inData, size_t inSize) override
-        {
-            data.append(static_cast<const char*>(inData), inSize);
-        }
-
-    public:
-        std::string data;
-    };
-
     struct XmlDocumentImpl
     {
     public:

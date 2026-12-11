@@ -37,7 +37,7 @@ namespace Chicane
 
 #endif
 
-    TracerZone TracerZone::sBegin(const TracerLocation* inLocation)
+    TracerZone TracerZone::sBegin([[maybe_unused]] const TracerLocation* inLocation)
     {
         TracerZone zone = {};
 
@@ -56,22 +56,18 @@ namespace Chicane
         }
 
         std::memcpy(&zone, &context, sizeof(zone));
-#else
-        (void)inLocation;
 #endif
 
         return zone;
     }
 
-    void TracerZone::sEnd(TracerZone inZone)
+    void TracerZone::sEnd([[maybe_unused]] TracerZone inZone)
     {
 #if defined(CHICANE_TRACER)
         ___tracy_c_zone_context context = {};
         std::memcpy(&context, &inZone, sizeof(context));
 
         ___tracy_emit_zone_end(context);
-#else
-        (void)inZone;
 #endif
     }
 }

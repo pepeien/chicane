@@ -67,7 +67,7 @@ namespace Editor
         device->destroyBindGroupLayout(m_layout);
     }
 
-    bool LGrid::onBeginRender(const Chicane::Renderer::Frame& inFrame)
+    bool LGrid::onBeginRender(const Chicane::Renderer::Frame&)
     {
         if (!ViewportOverlay::sInstance().bGridEnabled)
         {

@@ -26,7 +26,7 @@ namespace Editor
             Viewport(const Chicane::XmlNode& inNode);
 
         protected:
-            void onTick(float inDeltaTime) override;
+            void onTick(float) override;
 
         public:
             CH_FUNCTION()

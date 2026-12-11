@@ -6,9 +6,29 @@
 #include <vector>
 
 #include "Chicane/Core/Image.hpp"
+#include "Chicane/Core/Math/Vertex.hpp"
+#include "Chicane/Core/Texture/Material.hpp"
 #include "Chicane/Core/Tracer.hpp"
 #include "Chicane/Renderer/Debug.hpp"
+#include "Chicane/Renderer/Draw.hpp"
+#include "Chicane/Renderer/Draw/Glyph/Data.hpp"
+#include "Chicane/Renderer/Draw/Particle.hpp"
+#include "Chicane/Renderer/Draw/Poly/2D/Command.hpp"
+#include "Chicane/Renderer/Draw/Poly/2D/Command/Fill.hpp"
+#include "Chicane/Renderer/Draw/Poly/2D/Instance.hpp"
+#include "Chicane/Renderer/Draw/Poly/3D/Command.hpp"
+#include "Chicane/Renderer/Draw/Poly/3D/Command/Mesh.hpp"
+#include "Chicane/Renderer/Draw/Poly/3D/Command/Poly.hpp"
+#include "Chicane/Renderer/Draw/Poly/3D/Flag.hpp"
+#include "Chicane/Renderer/Draw/Poly/3D/Instance.hpp"
+#include "Chicane/Renderer/Draw/Poly/Data.hpp"
+#include "Chicane/Renderer/Draw/Poly/Mode.hpp"
+#include "Chicane/Renderer/Draw/Poly/Topology.hpp"
+#include "Chicane/Renderer/Draw/Poly/Type.hpp"
+#include "Chicane/Renderer/Frame.hpp"
+#include "Chicane/Renderer/Frame/Submit.hpp"
 #include "Chicane/Renderer/Resource.hpp"
+#include "Chicane/Renderer/View/Target.hpp"
 
 #if CHICANE_OPENGL
     #include "Backend/OpenGL.hpp"
@@ -30,6 +50,8 @@ namespace Chicane
               m_polyResources({}),
               m_textureResources({}),
               m_skyResource({}),
+              m_fallbackPoly(Draw::InvalidReference),
+              m_fallbackTexture(Draw::InvalidReference),
               m_features(static_cast<std::uint16_t>(RendererFeature::Default)),
               m_backend(nullptr)
         {}
@@ -67,7 +89,70 @@ namespace Chicane
             return std::make_unique<Image>(rgba.data(), static_cast<int>(width), static_cast<int>(height), 4, 4);
         }
 
-        void Instance::render()
+        void Instance::render(const FrameSubmit& inSubmit)
+        {
+            uploadQueued();
+
+            if (inSubmit.scene)
+            {
+                const std::vector<ViewTargetCommand> emptyViews;
+                submitScene(*inSubmit.scene, inSubmit.views ? *inSubmit.views : emptyViews);
+            }
+
+            if (inSubmit.ui)
+            {
+                submitUI(*inSubmit.ui);
+            }
+
+            present();
+        }
+
+        void Instance::queuePoly(const DrawPolyData& inData)
+        {
+            m_pendingPolys.push(inData);
+        }
+
+        void Instance::queueTexture(const DrawTextureData& inData)
+        {
+            m_pendingTextures.push(inData);
+        }
+
+        void Instance::queueGlyph(const DrawGlyphData& inData)
+        {
+            m_pendingGlyphs.push(inData);
+        }
+
+        void Instance::uploadQueued()
+        {
+            CH_TRACER_SCOPE_NAMED("Preview Upload");
+
+            for (const DrawPolyData& data : m_pendingPolys.drain())
+            {
+                loadPoly(DrawPolyType::e3D, data);
+            }
+
+            for (const DrawTextureData& data : m_pendingTextures.drain())
+            {
+                loadTexture(data);
+            }
+
+            for (const DrawGlyphData& data : m_pendingGlyphs.drain())
+            {
+                loadGlyph(data);
+            }
+        }
+
+        void Instance::setFallbackPoly(const Draw::Reference& inReference)
+        {
+            m_fallbackPoly = inReference;
+        }
+
+        void Instance::setFallbackTexture(const Draw::Reference& inReference)
+        {
+            m_fallbackTexture = inReference;
+        }
+
+        void Instance::present()
         {
             if (!hasBackend())
             {
@@ -534,6 +619,191 @@ namespace Chicane
 
             m_textureResources.reset();
             m_skyResource.reset();
+        }
+
+        Draw::Id Instance::resolvePolyId(const Draw::Reference& inReference)
+        {
+            Draw::Id id = findPoly(DrawPolyType::e3D, inReference);
+            if (id > Draw::InvalidId)
+            {
+                return id;
+            }
+
+            if (m_fallbackPoly.isEmpty())
+            {
+                return Draw::InvalidId;
+            }
+
+            return findPoly(DrawPolyType::e3D, m_fallbackPoly);
+        }
+
+        Draw::Id Instance::resolveTextureId(const Draw::Reference& inReference, bool inUseDefault)
+        {
+            if (!inReference.isEmpty())
+            {
+                const Draw::Id id = findTexture(inReference);
+                if (id > Draw::InvalidId)
+                {
+                    return id;
+                }
+            }
+
+            if (!inUseDefault || m_fallbackTexture.isEmpty())
+            {
+                return Draw::InvalidId;
+            }
+
+            return findTexture(m_fallbackTexture);
+        }
+
+        void Instance::submitScene(const DrawPoly3DCommand& inCommand, const std::vector<ViewTargetCommand>& inViews)
+        {
+            CH_TRACER_SCOPE_NAMED("Scene Submit");
+
+            useCamera(inCommand.camera);
+            addLight(inCommand.lights);
+            loadSky(inCommand.sky);
+
+            {
+                CH_TRACER_SCOPE_NAMED("View Targets");
+
+                clearViewTargets();
+                for (const ViewTargetCommand& draw : inViews)
+                {
+                    if (draw.width == 0 || draw.height == 0)
+                    {
+                        continue;
+                    }
+
+                    useViewTarget(draw.name);
+
+                    Frame frame;
+                    frame.useCamera(draw.command.camera);
+                    frame.addLight(draw.command.lights);
+                    frame.drawParticles(draw.command.particles);
+
+                    for (const DrawPoly3DCommandMesh& mesh : draw.command.meshes)
+                    {
+                        DrawPoly3DInstance instance = mesh.instance;
+                        if (!hasFeature(RendererFeature::Light))
+                        {
+                            instance.flags &= ~DrawPoly3DFlag::Lit;
+                        }
+                        for (std::uint8_t slot = 0; slot < TEXTURE_MATERIAL_COUNT; slot++)
+                        {
+                            instance.textures[slot] = resolveTextureId(
+                                mesh.textures[slot],
+                                slot == static_cast<std::uint8_t>(TextureMaterial::Albedo)
+                            );
+                        }
+
+                        frame.draw(resolvePolyId(mesh.model), instance);
+                    }
+
+                    setViewTarget(draw.name, std::move(frame), draw.width, draw.height);
+                }
+            }
+
+            for (const DrawParticle& particle : inCommand.particles)
+            {
+                drawParticle(particle);
+            }
+
+            for (const DrawPoly3DCommandMesh& mesh : inCommand.meshes)
+            {
+                DrawPoly3DInstance instance = mesh.instance;
+                if (!hasFeature(RendererFeature::Light))
+                {
+                    instance.flags &= ~DrawPoly3DFlag::Lit;
+                }
+                for (std::uint8_t slot = 0; slot < TEXTURE_MATERIAL_COUNT; slot++)
+                {
+                    instance.textures[slot] = resolveTextureId(
+                        mesh.textures[slot],
+                        slot == static_cast<std::uint8_t>(TextureMaterial::Albedo)
+                    );
+                }
+
+                drawPoly(resolvePolyId(mesh.model), instance);
+            }
+
+            for (const DrawPoly3DCommandPoly& poly : inCommand.polys)
+            {
+                drawPoly(loadPoly(DrawPolyType::e3D, poly.data), poly.instance);
+            }
+
+            if (!hasFeature(RendererFeature::Traces))
+            {
+                return;
+            }
+
+            Vertex::List traces = Debug::getVertices();
+            if (traces.empty())
+            {
+                return;
+            }
+
+            DrawPoly3DCommandPoly poly;
+            poly.data.mode      = DrawPolyMode::Line;
+            poly.data.topology  = DrawPolyTopology::LineList;
+            poly.data.vertices  = std::move(traces);
+            poly.instance.flags = DrawPoly3DFlag::None;
+            drawPoly(loadPoly(DrawPolyType::e3D, poly.data), poly.instance);
+        }
+
+        void Instance::submitUI(const DrawPoly2DCommand& inCommand)
+        {
+            CH_TRACER_SCOPE_NAMED("UI Submit");
+
+            for (const DrawPoly2DCommandFill& fill : inCommand.fills)
+            {
+                DrawPoly2DInstance instance = fill.instance;
+
+                if (fill.bHasTexture)
+                {
+                    instance.texture = findTexture(fill.texture);
+
+                    if (instance.texture <= Draw::InvalidId)
+                    {
+                        instance.texture = resolveTextureId(fill.texture, true);
+                    }
+                }
+
+                instance.glyph = findGlyph(fill.glyph);
+
+                if (instance.glyph <= Draw::InvalidId && fill.glyphOutline && !fill.glyphOutline->empty())
+                {
+                    DrawGlyphData data;
+                    data.reference = fill.glyph;
+                    data.boundsMin = fill.glyphMin;
+                    data.boundsMax = fill.glyphMax;
+                    data.points    = *fill.glyphOutline;
+
+                    instance.glyph = loadGlyph(data);
+                }
+
+                Draw::Id polygon = findPoly(DrawPolyType::e2D, fill.polygon);
+
+                if (polygon <= Draw::InvalidId)
+                {
+                    DrawPolyData data;
+                    data.reference = fill.polygon;
+
+                    if (fill.vertices)
+                    {
+                        data.vertices = *fill.vertices;
+                    }
+
+                    if (fill.indices)
+                    {
+                        data.indices = *fill.indices;
+                    }
+
+                    polygon = loadPoly(DrawPolyType::e2D, data);
+                }
+
+                drawPoly(polygon, instance);
+            }
         }
 
         DrawPolyResource& Instance::getPolyResource(DrawPolyType inType)

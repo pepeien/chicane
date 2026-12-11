@@ -34,64 +34,13 @@
 #include "Chicane/Kerb/Object/Layer.hpp"
 
 #include "Convert.hpp"
+#include "Engine/Contact/Relay.hpp"
+#include "Engine/PendingWrite.hpp"
 
 namespace Chicane
 {
     namespace Kerb
     {
-        enum class PendingWriteKind : std::uint8_t
-        {
-            Velocity,
-            HorizontalVelocity,
-            Impulse
-        };
-
-        struct PendingWrite
-        {
-        public:
-            PendingWriteKind kind     = PendingWriteKind::Velocity;
-            JPH::BodyID      id       = JPH::BodyID();
-            JPH::Vec3        vector   = JPH::Vec3::sZero();
-            JPH::Vec3        location = JPH::Vec3::sZero();
-        };
-
-        struct ContactRecord
-        {
-        public:
-            std::uint32_t first  = 0;
-            std::uint32_t second = 0;
-        };
-
-        class ContactRelay final : public JPH::ContactListener
-        {
-        public:
-            void OnContactAdded(
-                const JPH::Body& inBody1, const JPH::Body& inBody2, const JPH::ContactManifold&, JPH::ContactSettings&
-            ) override
-            {
-                push(inBody1, inBody2);
-            }
-
-            void OnContactPersisted(
-                const JPH::Body& inBody1, const JPH::Body& inBody2, const JPH::ContactManifold&, JPH::ContactSettings&
-            ) override
-            {
-                push(inBody1, inBody2);
-            }
-
-            void push(const JPH::Body& inBody1, const JPH::Body& inBody2)
-            {
-                const std::lock_guard<std::mutex> lock(mutex);
-                pairs.push_back(
-                    {inBody1.GetID().GetIndexAndSequenceNumber(), inBody2.GetID().GetIndexAndSequenceNumber()}
-                );
-            }
-
-        public:
-            std::mutex                 mutex;
-            std::vector<ContactRecord> pairs;
-        };
-
         struct Engine::Implementation
         {
         public:

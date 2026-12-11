@@ -131,7 +131,7 @@ namespace Editor
         device->destroyBindGroupLayout(m_layout);
     }
 
-    bool LIcon::onBeginRender(const Chicane::Renderer::Frame& inFrame)
+    bool LIcon::onBeginRender(const Chicane::Renderer::Frame&)
     {
         return dynamic_cast<ViewerScene*>(Chicane::Instance::sInstance().getScene().get()) == nullptr;
     }

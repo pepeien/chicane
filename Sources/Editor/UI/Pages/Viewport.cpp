@@ -182,9 +182,8 @@ namespace Editor
             return nullptr;
         }
 
-        void Viewport::onTick(float inDeltaTime)
+        void Viewport::onTick(float)
         {
-            (void)inDeltaTime;
 
             HomeView*        view = home();
             Chicane::Object* item = view ? view->selectedItem : nullptr;

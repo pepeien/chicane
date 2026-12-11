@@ -9,31 +9,14 @@
 
 #include "Chicane/Runtime/Scene/Event/Sink.hpp"
 
+#include "Event/Snapshot.hpp"
+
 namespace Chicane
 {
     namespace
     {
         constexpr std::uint64_t LOCAL_TOKEN_BIT = 1ull << 63;
         constexpr int           MAX_CELL_PROBE  = 16;
-
-        struct SceneEventCandidate
-        {
-        public:
-            Vec3                       position = Vec3::sZero();
-            std::vector<std::uint64_t> tokens   = {};
-        };
-
-        struct SceneEventSnapshot
-        {
-        public:
-            String                           name       = String::sEmpty();
-            String                           data       = String::sEmpty();
-            String                           sourceId   = String::sEmpty();
-            Vec3                             source     = Vec3::sZero();
-            float                            minRange   = 0.0f;
-            float                            maxRange   = 0.0f;
-            std::vector<SceneEventCandidate> candidates = {};
-        };
     }
 
     std::uint64_t Scene::nextLocalToken()

@@ -29,7 +29,6 @@
 #include "Chicane/Core/Math/Vertex.hpp"
 #include "Chicane/Core/Module.hpp"
 #include "Chicane/Core/Worker/Pool.hpp"
-#include "Chicane/Core/Texture/Material.hpp"
 #include "Chicane/Core/Time.hpp"
 
 #include "Chicane/Kerb.hpp"
@@ -56,6 +55,7 @@
 #include "Chicane/Renderer/Draw/Poly/Topology.hpp"
 #include "Chicane/Renderer/Draw/Sky/Kind.hpp"
 #include "Chicane/Renderer/Draw/Texture/Data.hpp"
+#include "Chicane/Renderer/Frame/Submit.hpp"
 
 #include "Chicane/Runtime/Scene/Actor/Sky.hpp"
 #include "Chicane/Runtime/Scene/Component/Camera.hpp"
@@ -77,69 +77,6 @@
 
 namespace Chicane
 {
-    std::shared_ptr<std::vector<Renderer::DrawPolyData>> g_pendingPolys =
-        std::make_shared<std::vector<Renderer::DrawPolyData>>();
-    std::shared_ptr<std::vector<Renderer::DrawTextureData>> g_pendingTextures =
-        std::make_shared<std::vector<Renderer::DrawTextureData>>();
-    std::shared_ptr<std::vector<Renderer::DrawGlyphData>> g_pendingGlyphs =
-        std::make_shared<std::vector<Renderer::DrawGlyphData>>();
-
-    static String resolveModelDrawId(const Box::AssetReference& inReference)
-    {
-        const Box::Model* model = Box::load<Box::Model>(inReference.getSource());
-        if (!model)
-        {
-            model = Box::Model::sGetDefault();
-        }
-
-        if (!model)
-        {
-            return inReference.getReference();
-        }
-
-        return model->getUniqueId(inReference.getReference());
-    }
-
-    static String resolveDefaultModelDrawId()
-    {
-        const Box::Model* model = Box::Model::sGetDefault();
-        if (!model)
-        {
-            return Box::Model::DEFAULT_REFERENCE;
-        }
-
-        return model->getUniqueId(Box::Model::DEFAULT_REFERENCE);
-    }
-
-    template <typename T>
-    static void enqueuePending(std::shared_ptr<std::vector<T>>& ioQueue, const T& inValue)
-    {
-        std::shared_ptr<std::vector<T>> current = std::atomic_load_explicit(&ioQueue, std::memory_order_acquire);
-
-        while (true)
-        {
-            std::shared_ptr<std::vector<T>> next = std::make_shared<std::vector<T>>(*current);
-            next->push_back(inValue);
-
-            if (std::atomic_compare_exchange_weak_explicit(
-                    &ioQueue,
-                    &current,
-                    next,
-                    std::memory_order_release,
-                    std::memory_order_acquire
-                ))
-            {
-                return;
-            }
-        }
-    }
-
-    template <typename T>
-    static std::shared_ptr<std::vector<T>> drainPending(std::shared_ptr<std::vector<T>>& ioQueue)
-    {
-        return std::atomic_exchange_explicit(&ioQueue, std::make_shared<std::vector<T>>(), std::memory_order_acq_rel);
-    }
-
     static std::size_t nextSceneWriteIndex(std::size_t inCurrent, std::size_t inBusy, std::size_t inCount)
     {
         if (inCount == 0)
@@ -156,48 +93,20 @@ namespace Chicane
         return next;
     }
 
-    static Renderer::Draw::Id resolvePolyId(
-        Renderer::Instance* inRenderer, const Renderer::Draw::Reference& inReference
-    )
+    static String resolveModelDrawId(const Box::AssetReference& inReference)
     {
-        if (!inRenderer)
+        const Box::Model* model = Box::load<Box::Model>(inReference.getSource());
+        if (!model)
         {
-            return Renderer::Draw::InvalidId;
+            model = Box::Model::sGetDefault();
         }
 
-        Renderer::Draw::Id id = inRenderer->findPoly(Renderer::DrawPolyType::e3D, inReference);
-        if (id > Renderer::Draw::InvalidId)
+        if (!model)
         {
-            return id;
+            return inReference.getReference();
         }
 
-        return inRenderer->findPoly(Renderer::DrawPolyType::e3D, resolveDefaultModelDrawId());
-    }
-
-    static Renderer::Draw::Id resolveTextureId(
-        Renderer::Instance* inRenderer, const Renderer::Draw::Reference& inReference, bool inUseDefault
-    )
-    {
-        if (!inRenderer)
-        {
-            return Renderer::Draw::InvalidId;
-        }
-
-        if (!inReference.isEmpty())
-        {
-            const Renderer::Draw::Id id = inRenderer->findTexture(inReference);
-            if (id > Renderer::Draw::InvalidId)
-            {
-                return id;
-            }
-        }
-
-        if (!inUseDefault)
-        {
-            return Renderer::Draw::InvalidId;
-        }
-
-        return inRenderer->findTexture(Box::Texture::DEFAULT_REFERENCE);
+        return model->getUniqueId(inReference.getReference());
     }
 
     static bool isEditorOnly(const Object* inObject)
@@ -540,51 +449,44 @@ namespace Chicane
         CH_TRACER_SCOPE_NAMED("Render");
 
         snapshotRendererState();
-        uploadPreviewTextures();
-
-        if (!isState(InstanceSystem::Render, InstanceState::Paused))
-        {
-            renderScene();
-            renderUI();
-        }
-
-        if (m_renderer)
-        {
-            m_renderer->render();
-        }
-    }
-
-    void Instance::uploadPreviewTextures()
-    {
-        CH_TRACER_SCOPE_NAMED("Preview Upload");
+        queueBoxPreviews();
 
         if (!m_renderer)
         {
             return;
         }
 
-        if (std::shared_ptr<std::vector<Renderer::DrawPolyData>> polys = drainPending(g_pendingPolys))
+        Renderer::DrawPoly3DCommand              scene;
+        std::vector<Renderer::ViewTargetCommand> views;
+        Renderer::DrawPoly2DCommand              ui;
+        Renderer::FrameSubmit                    submit;
+
+        if (!isState(InstanceSystem::Render, InstanceState::Paused))
         {
-            for (const Renderer::DrawPolyData& data : *polys)
-            {
-                m_renderer->loadPoly(Renderer::DrawPolyType::e3D, data);
-            }
+            const std::size_t sceneIndex = m_sceneReadIndex.load(std::memory_order_acquire);
+            m_sceneBusyIndex.store(sceneIndex, std::memory_order_release);
+
+            scene = m_sceneCommandBuffers.at(sceneIndex);
+            views = m_viewTargetBuffers.at(sceneIndex);
+
+            m_sceneBusyIndex.store(m_sceneCommandBuffers.size(), std::memory_order_release);
+
+            const std::size_t uiIndex = m_viewReadIndex.load(std::memory_order_acquire);
+            ui                        = m_viewCommandBuffers.at(uiIndex);
+
+            submit.scene = &scene;
+            submit.views = &views;
+            submit.ui    = &ui;
         }
 
-        if (std::shared_ptr<std::vector<Renderer::DrawTextureData>> textures = drainPending(g_pendingTextures))
-        {
-            for (const Renderer::DrawTextureData& data : *textures)
-            {
-                m_renderer->loadTexture(data);
-            }
-        }
+        m_renderer->render(submit);
+    }
 
-        if (std::shared_ptr<std::vector<Renderer::DrawGlyphData>> glyphs = drainPending(g_pendingGlyphs))
+    void Instance::queueBoxPreviews()
+    {
+        if (!m_renderer)
         {
-            for (const Renderer::DrawGlyphData& data : *glyphs)
-            {
-                m_renderer->loadGlyph(data);
-            }
+            return;
         }
 
         std::vector<Box::PreviewUpload> pending;
@@ -602,7 +504,7 @@ namespace Chicane
             data.image       = upload.image;
             data.bStreamable = false;
 
-            m_renderer->loadTexture(data);
+            m_renderer->queueTexture(data);
         }
     }
 
@@ -889,7 +791,10 @@ namespace Chicane
                         data.vertices  = polygon.vertices;
                         data.indices   = polygon.indices;
 
-                        enqueuePending(g_pendingPolys, data);
+                        if (m_renderer)
+                        {
+                            m_renderer->queuePoly(data);
+                        }
                     }
 
                     return;
@@ -908,7 +813,10 @@ namespace Chicane
                         data.mips        = texture->getMipChain(i);
                         data.bStreamable = true;
 
-                        enqueuePending(g_pendingTextures, data);
+                        if (m_renderer)
+                        {
+                            m_renderer->queueTexture(data);
+                        }
                     }
 
                     return;
@@ -945,7 +853,10 @@ namespace Chicane
                                 data.points.push_back(curve.end);
                             }
 
-                            enqueuePending(g_pendingGlyphs, data);
+                            if (m_renderer)
+                            {
+                                m_renderer->queueGlyph(data);
+                            }
                         }
                     }
 
@@ -971,7 +882,17 @@ namespace Chicane
         Box::load(Box::Mesh::SPHERE_SOURCE);
         Box::load(Box::Texture::DEFAULT_SOURCE);
 
-        uploadPreviewTextures();
+        if (m_renderer)
+        {
+            if (const Box::Model* model = Box::Model::sGetDefault())
+            {
+                m_renderer->setFallbackPoly(model->getUniqueId(Box::Model::DEFAULT_REFERENCE));
+            }
+
+            m_renderer->setFallbackTexture(Box::Texture::DEFAULT_REFERENCE);
+            queueBoxPreviews();
+            m_renderer->uploadQueued();
+        }
     }
 
     void Instance::initKerb()
@@ -1489,114 +1410,6 @@ namespace Chicane
         );
     }
 
-    void Instance::renderScene()
-    {
-        CH_TRACER_SCOPE_NAMED("Scene Submit");
-
-        const std::size_t index = m_sceneReadIndex.load(std::memory_order_acquire);
-        m_sceneBusyIndex.store(index, std::memory_order_release);
-
-        const Renderer::DrawPoly3DCommand              command = m_sceneCommandBuffers.at(index);
-        const std::vector<Renderer::ViewTargetCommand> views   = m_viewTargetBuffers.at(index);
-
-        m_sceneBusyIndex.store(m_sceneCommandBuffers.size(), std::memory_order_release);
-
-        m_renderer->useCamera(command.camera);
-        m_renderer->addLight(command.lights);
-        m_renderer->loadSky(command.sky);
-        publishViewTargets(views);
-
-        for (const Renderer::DrawParticle& particle : command.particles)
-        {
-            m_renderer->drawParticle(particle);
-        }
-
-        for (const Renderer::DrawPoly3DCommandMesh& mesh : command.meshes)
-        {
-            Renderer::DrawPoly3DInstance instance = mesh.instance;
-            if (!m_renderer->hasFeature(Renderer::RendererFeature::Light))
-            {
-                instance.flags &= ~Renderer::DrawPoly3DFlag::Lit;
-            }
-            for (std::uint8_t slot = 0; slot < TEXTURE_MATERIAL_COUNT; slot++)
-            {
-                instance.textures[slot] = resolveTextureId(
-                    m_renderer.get(),
-                    mesh.textures[slot],
-                    slot == static_cast<std::uint8_t>(TextureMaterial::Albedo)
-                );
-            }
-
-            m_renderer->drawPoly(resolvePolyId(m_renderer.get(), mesh.model), instance);
-        }
-
-        for (const Renderer::DrawPoly3DCommandPoly& poly : command.polys)
-        {
-            m_renderer->drawPoly(m_renderer->loadPoly(Renderer::DrawPolyType::e3D, poly.data), poly.instance);
-        }
-
-        if (!m_renderer->hasFeature(Renderer::RendererFeature::Traces))
-        {
-            return;
-        }
-
-        Vertex::List traces = Renderer::Debug::getVertices();
-        if (traces.empty())
-        {
-            return;
-        }
-
-        const Renderer::DrawPoly3DCommandPoly poly = makeLinePoly(std::move(traces));
-        m_renderer->drawPoly(m_renderer->loadPoly(Renderer::DrawPolyType::e3D, poly.data), poly.instance);
-    }
-
-    void Instance::publishViewTargets(const std::vector<Renderer::ViewTargetCommand>& inCommands)
-    {
-        CH_TRACER_SCOPE_NAMED("View Targets");
-
-        if (!m_renderer)
-        {
-            return;
-        }
-
-        m_renderer->clearViewTargets();
-        for (const Renderer::ViewTargetCommand& draw : inCommands)
-        {
-            if (draw.width == 0 || draw.height == 0)
-            {
-                continue;
-            }
-
-            m_renderer->useViewTarget(draw.name);
-
-            Renderer::Frame frame;
-            frame.useCamera(draw.command.camera);
-            frame.addLight(draw.command.lights);
-            frame.drawParticles(draw.command.particles);
-
-            for (const Renderer::DrawPoly3DCommandMesh& mesh : draw.command.meshes)
-            {
-                Renderer::DrawPoly3DInstance instance = mesh.instance;
-                if (!m_renderer->hasFeature(Renderer::RendererFeature::Light))
-                {
-                    instance.flags &= ~Renderer::DrawPoly3DFlag::Lit;
-                }
-                for (std::uint8_t slot = 0; slot < TEXTURE_MATERIAL_COUNT; slot++)
-                {
-                    instance.textures[slot] = resolveTextureId(
-                        m_renderer.get(),
-                        mesh.textures[slot],
-                        slot == static_cast<std::uint8_t>(TextureMaterial::Albedo)
-                    );
-                }
-
-                frame.draw(resolvePolyId(m_renderer.get(), mesh.model), instance);
-            }
-
-            m_renderer->setViewTarget(draw.name, std::move(frame), draw.width, draw.height);
-        }
-    }
-
     void Instance::setViewTarget(const String& inName, CView* inView)
     {
         if (inName.isEmpty() || inName.equals(Renderer::SCREEN_TARGET_ID))
@@ -2095,69 +1908,5 @@ namespace Chicane
 
         m_viewReadIndex.store(index, std::memory_order_release);
         m_viewWriteIndex.store(1 - index, std::memory_order_relaxed);
-    }
-
-    void Instance::renderUI()
-    {
-        CH_TRACER_SCOPE_NAMED("UI Submit");
-
-        if (!hasRenderer())
-        {
-            return;
-        }
-
-        const std::size_t index = m_viewReadIndex.load(std::memory_order_acquire);
-
-        const Renderer::DrawPoly2DCommand& command = m_viewCommandBuffers.at(index);
-
-        for (const Renderer::DrawPoly2DCommandFill& fill : command.fills)
-        {
-            Renderer::DrawPoly2DInstance instance = fill.instance;
-
-            if (fill.bHasTexture)
-            {
-                instance.texture = m_renderer->findTexture(fill.texture);
-
-                if (instance.texture <= Renderer::Draw::InvalidId)
-                {
-                    instance.texture = m_renderer->findTexture(Box::Texture::DEFAULT_REFERENCE);
-                }
-            }
-
-            instance.glyph = m_renderer->findGlyph(fill.glyph);
-
-            if (instance.glyph <= Renderer::Draw::InvalidId && fill.glyphOutline && !fill.glyphOutline->empty())
-            {
-                Renderer::DrawGlyphData data;
-                data.reference = fill.glyph;
-                data.boundsMin = fill.glyphMin;
-                data.boundsMax = fill.glyphMax;
-                data.points    = *fill.glyphOutline;
-
-                instance.glyph = m_renderer->loadGlyph(data);
-            }
-
-            Renderer::Draw::Id polygon = m_renderer->findPoly(Renderer::DrawPolyType::e2D, fill.polygon);
-
-            if (polygon <= Renderer::Draw::InvalidId)
-            {
-                Renderer::DrawPolyData data;
-                data.reference = fill.polygon;
-
-                if (fill.vertices)
-                {
-                    data.vertices = *fill.vertices;
-                }
-
-                if (fill.indices)
-                {
-                    data.indices = *fill.indices;
-                }
-
-                polygon = m_renderer->loadPoly(Renderer::DrawPolyType::e2D, data);
-            }
-
-            m_renderer->drawPoly(polygon, instance);
-        }
     }
 }

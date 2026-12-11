@@ -8,6 +8,7 @@
 #include "Chicane/Core/Event/Observable.hpp"
 #include "Chicane/Core/Event/Subscription.hpp"
 #include "Chicane/Core/Image.hpp"
+#include "Chicane/Core/Mailbox.hpp"
 #include "Chicane/Core/String.hpp"
 #include "Chicane/Core/View.hpp"
 #include "Chicane/Core/Window.hpp"
@@ -15,8 +16,11 @@
 
 #include "Chicane/Renderer.hpp"
 #include "Chicane/Renderer/Backend.hpp"
+#include "Chicane/Renderer/Draw.hpp"
 #include "Chicane/Renderer/Feature.hpp"
 #include "Chicane/Renderer/Draw/Glyph/Data.hpp"
+#include "Chicane/Renderer/Draw/Poly/2D/Command.hpp"
+#include "Chicane/Renderer/Draw/Poly/3D/Command.hpp"
 #include "Chicane/Renderer/Draw/Poly/Data.hpp"
 #include "Chicane/Renderer/Draw/Poly/Type.hpp"
 #include "Chicane/Renderer/Draw/Texture.hpp"
@@ -26,10 +30,12 @@
 #include "Chicane/Renderer/Draw/Sky/Data.hpp"
 #include "Chicane/Renderer/Draw/Sky/Resource.hpp"
 #include "Chicane/Renderer/Frame.hpp"
+#include "Chicane/Renderer/Frame/Submit.hpp"
 #include "Chicane/Renderer/Instance/ViewTarget.hpp"
 #include "Chicane/Renderer/Settings.hpp"
 #include "Chicane/Renderer/Target.hpp"
 #include "Chicane/Renderer/Texture/Streamer.hpp"
+#include "Chicane/Renderer/View/Target.hpp"
 #include "Chicane/Renderer/Viewport.hpp"
 
 namespace Chicane
@@ -52,8 +58,18 @@ namespace Chicane
             void shutdown();
 
             // Render
-            void render();
+            void render(const FrameSubmit& inSubmit = {});
             std::unique_ptr<Image> captureScreen();
+
+            // Queue
+            void queuePoly(const DrawPolyData& inData);
+            void queueTexture(const DrawTextureData& inData);
+            void queueGlyph(const DrawGlyphData& inData);
+            void uploadQueued();
+
+            // Fallback
+            void setFallbackPoly(const Draw::Reference& inReference);
+            void setFallbackTexture(const Draw::Reference& inReference);
 
             // View
             void useCamera(const View& inData);
@@ -140,6 +156,13 @@ namespace Chicane
             void markResourcesAsDirty();
             void resetResources();
 
+            void submitScene(const DrawPoly3DCommand& inCommand, const std::vector<ViewTargetCommand>& inViews);
+            void submitUI(const DrawPoly2DCommand& inCommand);
+            void present();
+
+            Draw::Id resolvePolyId(const Draw::Reference& inReference);
+            Draw::Id resolveTextureId(const Draw::Reference& inReference, bool inUseDefault);
+
             DrawPolyResource& getPolyResource(DrawPolyType inType);
 
         private:
@@ -159,6 +182,11 @@ namespace Chicane
             DrawTextureResource             m_textureResources;
             DrawSkyResource                 m_skyResource;
             TextureStreamer                 m_textureStreamer;
+            Mailbox<DrawPolyData>           m_pendingPolys;
+            Mailbox<DrawTextureData>        m_pendingTextures;
+            Mailbox<DrawGlyphData>          m_pendingGlyphs;
+            Draw::Reference                 m_fallbackPoly;
+            Draw::Reference                 m_fallbackTexture;
 
             // Feature
             std::atomic<std::uint16_t>      m_features;

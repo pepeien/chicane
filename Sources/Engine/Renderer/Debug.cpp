@@ -8,27 +8,14 @@
 #include "Chicane/Core/Math.hpp"
 #include "Chicane/Core/Time.hpp"
 
+#include "Debug/Command.hpp"
+
 namespace Chicane
 {
     namespace Renderer
     {
         namespace Debug
         {
-            enum class TraceCommandKind : std::uint8_t
-            {
-                Push,
-                Prune
-            };
-
-            struct TraceCommand
-            {
-            public:
-                TraceCommandKind kind            = TraceCommandKind::Push;
-                Vertex::List     vertices        = {};
-                float            duration        = 0.0f;
-                bool             bExpireOneFrame = false;
-            };
-
             static Mailbox<TraceCommand> g_commands;
             static Trace::List           g_traces = {};
 

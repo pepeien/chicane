@@ -44,6 +44,8 @@ namespace Chicane
         using ViewObservable   = EventObservable<std::shared_ptr<Grid::View>>;
         using ViewSubscription = EventSubscription<std::shared_ptr<Grid::View>>;
 
+        using ViewTargetMap = std::map<String, InstanceViewTargetBinding>;
+
     public:
         static Instance& sInstance();
 
@@ -201,7 +203,7 @@ namespace Chicane
 
         // Lifecycle
         void render();
-        void uploadPreviewTextures();
+        void queueBoxPreviews();
         void snapshotRendererState();
         bool hasSceneFeature(Renderer::RendererFeature inFeature) const;
         Vec<2, std::uint32_t> getRendererResolution() const;
@@ -212,8 +214,6 @@ namespace Chicane
         void tickScene();
 
         void buildSceneCommands(std::shared_ptr<Scene> inScene);
-        void renderScene();
-        void publishViewTargets(const std::vector<Renderer::ViewTargetCommand>& inCommands);
 
         // Grid
         void initUI();
@@ -224,7 +224,6 @@ namespace Chicane
         void snapshotViewTargets(const std::shared_ptr<Grid::View>& inView);
 
         void buildUICommands(std::shared_ptr<Grid::View> inView);
-        void renderUI();
 
     private:
         // Status
@@ -239,10 +238,8 @@ namespace Chicane
         std::shared_ptr<Scene>                                                                  m_scene;
         std::thread                                                                             m_sceneThread;
 
-        using ViewTargetMap = std::map<String, InstanceViewTargetBinding>;
-
-        std::vector<Renderer::DrawPoly3DCommand>              m_sceneCommandBuffers;
-        std::vector<std::vector<Renderer::ViewTargetCommand>> m_viewTargetBuffers;
+        std::vector<Renderer::DrawPoly3DCommand>                                                m_sceneCommandBuffers;
+        std::vector<std::vector<Renderer::ViewTargetCommand>>                                   m_viewTargetBuffers;
         std::shared_ptr<const ViewTargetMap>     m_publishedViewTargets = std::make_shared<ViewTargetMap>();
         std::atomic<std::size_t>                 m_sceneWriteIndex;
         std::atomic<std::size_t>                 m_sceneReadIndex;

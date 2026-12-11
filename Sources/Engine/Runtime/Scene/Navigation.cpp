@@ -15,6 +15,11 @@
 #include "Chicane/Runtime/Scene/Actor.hpp"
 #include "Chicane/Runtime/Scene/Component/Physics.hpp"
 
+#include "Navigation/Grid.hpp"
+#include "Navigation/Node.hpp"
+#include "Navigation/Obstacle.hpp"
+#include "Navigation/OpenNode.hpp"
+
 namespace Chicane
 {
     namespace Navigation
@@ -24,41 +29,6 @@ namespace Chicane
             constexpr int   MAX_SPAN = 64;
             constexpr float DIAGONAL = 1.41421356f;
             constexpr float MIN_CELL = 0.05f;
-
-            struct Obstacle
-            {
-            public:
-                Vec2 min = Vec2::sZero();
-                Vec2 max = Vec2::sZero();
-            };
-
-            struct Grid
-            {
-            public:
-                int                       width    = 0;
-                int                       height   = 0;
-                float                     cellSize = 1.0f;
-                float                     originX  = 0.0f;
-                float                     originY  = 0.0f;
-                std::vector<std::uint8_t> blocked  = {};
-            };
-
-            struct Node
-            {
-            public:
-                float g      = 0.0f;
-                int   parent = -1;
-                bool  closed = false;
-            };
-
-            struct OpenNode
-            {
-            public:
-                float score = 0.0f;
-                int   index = 0;
-
-                bool operator>(const OpenNode& inOther) const { return score > inOther.score; }
-            };
 
             bool belongsTo(const Object* inObject, const Object* inOwner)
             {
