@@ -633,7 +633,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inCanTick"
+                        "name": "bInCanTick"
                     }
                 ],
                 "modifiers": [],
@@ -685,7 +685,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inValue"
+                        "name": "bInIsTransient"
                     }
                 ],
                 "modifiers": [],

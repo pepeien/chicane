@@ -96,8 +96,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "bInWillExpireOneFrame",
-                "description": "CHICANE_RENDERER_DEBUG_TRACE_BINWILLEXPIREONEFRAME_DESCRIPTION"
+                "name": "bWillExpireOneFrame",
+                "description": "CHICANE_RENDERER_DEBUG_TRACE_BWILLEXPIREONEFRAME_DESCRIPTION"
             }
         ],
         "description": "CHICANE_RENDERER_DEBUG_TRACE_DESCRIPTION"

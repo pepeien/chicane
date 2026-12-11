@@ -29,8 +29,8 @@
                         }
                     ]
                 },
-                "name": "bOpen",
-                "description": "CHICANE_SCENEEVENTSINK_BOPEN_DESCRIPTION"
+                "name": "bIsOpen",
+                "description": "CHICANE_SCENEEVENTSINK_BISOPEN_DESCRIPTION"
             },
             {
                 "accessor": "public",

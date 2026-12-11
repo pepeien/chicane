@@ -101,7 +101,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "bBake"
+                        "name": "bInShouldBake"
                     }
                 ],
                 "modifiers": [
@@ -862,7 +862,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inShouldUseStored"
+                        "name": "bInShouldUseStored"
                     }
                 ],
                 "modifiers": [],

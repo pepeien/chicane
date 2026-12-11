@@ -169,7 +169,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inValue"
+                        "name": "bInIsGrabbable"
                     }
                 ],
                 "modifiers": [],
@@ -212,7 +212,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inValue"
+                        "name": "bInIsResizable"
                     }
                 ],
                 "modifiers": [],
@@ -839,8 +839,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "hasTitle",
-                "description": "CHICANE_GRID_WINDOW_HASTITLE_DESCRIPTION"
+                "name": "bHasTitle",
+                "description": "CHICANE_GRID_WINDOW_BHASTITLE_DESCRIPTION"
             },
             {
                 "accessor": "public",

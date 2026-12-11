@@ -127,7 +127,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inValue"
+                        "name": "bInIsVolatile"
                     }
                 ],
                 "modifiers": [

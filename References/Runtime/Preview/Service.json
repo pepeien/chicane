@@ -248,7 +248,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "bBake"
+                        "name": "bInShouldBake"
                     }
                 ],
                 "modifiers": [],
@@ -294,7 +294,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "bBake"
+                        "name": "bInShouldBake"
                     }
                 ],
                 "modifiers": [],
@@ -560,7 +560,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "bTransient"
+                        "name": "bInIsTransient"
                     }
                 ],
                 "modifiers": [],

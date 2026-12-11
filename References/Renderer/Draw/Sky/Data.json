@@ -73,8 +73,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "bVisible",
-                "description": "CHICANE_RENDERER_DRAWSKYDATA_BVISIBLE_DESCRIPTION"
+                "name": "bIsVisible",
+                "description": "CHICANE_RENDERER_DRAWSKYDATA_BISVISIBLE_DESCRIPTION"
             }
         ],
         "description": "CHICANE_RENDERER_DRAWSKYDATA_DESCRIPTION"

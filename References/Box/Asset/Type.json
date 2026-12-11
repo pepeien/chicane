@@ -313,7 +313,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "bHasDots"
+                        "name": "bInHasDots"
                     }
                 ],
                 "modifiers": [],

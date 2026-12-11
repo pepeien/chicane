@@ -287,8 +287,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "m_bCoordinator",
-                "description": "CHICANE_WORKERPOOL_M_BCOORDINATOR_DESCRIPTION"
+                "name": "m_bIsCoordinator",
+                "description": "CHICANE_WORKERPOOL_M_BISCOORDINATOR_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -300,8 +300,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "m_bShutdown",
-                "description": "CHICANE_WORKERPOOL_M_BSHUTDOWN_DESCRIPTION"
+                "name": "m_bIsShutdown",
+                "description": "CHICANE_WORKERPOOL_M_BISSHUTDOWN_DESCRIPTION"
             },
             {
                 "accessor": "private",

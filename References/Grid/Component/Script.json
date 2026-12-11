@@ -521,8 +521,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "m_bClosing",
-                "description": "CHICANE_GRID_COMPONENTSCRIPT_M_BCLOSING_DESCRIPTION"
+                "name": "m_bIsClosing",
+                "description": "CHICANE_GRID_COMPONENTSCRIPT_M_BISCLOSING_DESCRIPTION"
             },
             {
                 "accessor": "private",

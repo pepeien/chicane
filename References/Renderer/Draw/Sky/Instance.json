@@ -47,8 +47,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "bVisible",
-                "description": "CHICANE_RENDERER_DRAWSKYINSTANCE_BVISIBLE_DESCRIPTION"
+                "name": "bIsVisible",
+                "description": "CHICANE_RENDERER_DRAWSKYINSTANCE_BISVISIBLE_DESCRIPTION"
             }
         ],
         "description": "CHICANE_RENDERER_DRAWSKYINSTANCE_DESCRIPTION"

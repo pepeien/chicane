@@ -346,8 +346,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "m_bMoving",
-                "description": "CHICANE_ACHARACTER_M_BMOVING_DESCRIPTION"
+                "name": "m_bIsMoving",
+                "description": "CHICANE_ACHARACTER_M_BISMOVING_DESCRIPTION"
             }
         ],
         "description": "CHICANE_ACHARACTER_DESCRIPTION"

@@ -1391,7 +1391,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "bCapture"
+                        "name": "bInShouldCapture"
                     }
                 ],
                 "modifiers": [],
@@ -1417,7 +1417,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "bCapture"
+                        "name": "bInShouldCapture"
                     }
                 ],
                 "modifiers": [],

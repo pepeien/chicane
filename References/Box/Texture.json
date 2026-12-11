@@ -279,7 +279,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inValue"
+                        "name": "bInIsNormal"
                     }
                 ],
                 "modifiers": [],
@@ -835,8 +835,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "m_bNormal",
-                "description": "CHICANE_BOX_TEXTURE_M_BNORMAL_DESCRIPTION"
+                "name": "m_bIsNormal",
+                "description": "CHICANE_BOX_TEXTURE_M_BISNORMAL_DESCRIPTION"
             },
             {
                 "accessor": "private",

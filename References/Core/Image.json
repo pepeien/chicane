@@ -577,7 +577,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inIsNormal"
+                        "name": "bInIsNormal"
                     }
                 ],
                 "modifiers": [
@@ -655,7 +655,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inIsNormal"
+                        "name": "bInIsNormal"
                     }
                 ],
                 "modifiers": [

@@ -50,7 +50,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "bInCastShadows"
+                        "name": "bInCanCastShadows"
                     }
                 ],
                 "modifiers": [],

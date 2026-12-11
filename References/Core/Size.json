@@ -50,7 +50,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inValue"
+                        "name": "bInIsAbsolute"
                     }
                 ],
                 "modifiers": [],

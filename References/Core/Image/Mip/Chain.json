@@ -259,8 +259,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "bNormal",
-                "description": "CHICANE_IMAGEMIPCHAIN_BNORMAL_DESCRIPTION"
+                "name": "bIsNormal",
+                "description": "CHICANE_IMAGEMIPCHAIN_BISNORMAL_DESCRIPTION"
             }
         ],
         "description": "CHICANE_IMAGEMIPCHAIN_DESCRIPTION"

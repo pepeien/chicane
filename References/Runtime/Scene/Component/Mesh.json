@@ -608,7 +608,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inValue"
+                        "name": "bInCanCastShadows"
                     }
                 ],
                 "modifiers": [],
@@ -651,7 +651,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inValue"
+                        "name": "bInIsLit"
                     }
                 ],
                 "modifiers": [],
@@ -694,7 +694,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inValue"
+                        "name": "bInIsForeground"
                     }
                 ],
                 "modifiers": [],
@@ -737,7 +737,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inValue"
+                        "name": "bInIsOutlined"
                     }
                 ],
                 "modifiers": [],
@@ -1038,7 +1038,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inValue"
+                        "name": "bInIsEnabled"
                     }
                 ],
                 "modifiers": [],

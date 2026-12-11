@@ -169,7 +169,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inValue"
+                        "name": "bInIsChecked"
                     }
                 ],
                 "modifiers": [],
@@ -265,7 +265,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inFallback"
+                        "name": "bInFallback"
                     }
                 ],
                 "modifiers": [
@@ -365,8 +365,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "isChecked",
-                "description": "CHICANE_GRID_BUTTONCHECK_ISCHECKED_DESCRIPTION"
+                "name": "bIsChecked",
+                "description": "CHICANE_GRID_BUTTONCHECK_BISCHECKED_DESCRIPTION"
             },
             {
                 "accessor": "public",

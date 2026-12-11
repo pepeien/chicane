@@ -496,8 +496,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "m_bClosing",
-                "description": "CHICANE_SCENESCRIPT_M_BCLOSING_DESCRIPTION"
+                "name": "m_bIsClosing",
+                "description": "CHICANE_SCENESCRIPT_M_BISCLOSING_DESCRIPTION"
             },
             {
                 "accessor": "private",

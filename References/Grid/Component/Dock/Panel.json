@@ -227,7 +227,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inValue"
+                        "name": "bInIsGrabbable"
                     }
                 ],
                 "modifiers": [],
@@ -749,7 +749,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inFallback"
+                        "name": "bInFallback"
                     }
                 ],
                 "modifiers": [

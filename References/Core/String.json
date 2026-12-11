@@ -223,7 +223,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "value"
+                        "name": "bInValue"
                     }
                 ],
                 "modifiers": [

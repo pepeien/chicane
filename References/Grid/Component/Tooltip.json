@@ -376,8 +376,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "hasTitle",
-                "description": "CHICANE_GRID_TOOLTIP_HASTITLE_DESCRIPTION"
+                "name": "bHasTitle",
+                "description": "CHICANE_GRID_TOOLTIP_BHASTITLE_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -389,8 +389,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "hasContent",
-                "description": "CHICANE_GRID_TOOLTIP_HASCONTENT_DESCRIPTION"
+                "name": "bHasContent",
+                "description": "CHICANE_GRID_TOOLTIP_BHASCONTENT_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -402,8 +402,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "isVisible",
-                "description": "CHICANE_GRID_TOOLTIP_ISVISIBLE_DESCRIPTION"
+                "name": "bIsVisible",
+                "description": "CHICANE_GRID_TOOLTIP_BISVISIBLE_DESCRIPTION"
             },
             {
                 "accessor": "public",

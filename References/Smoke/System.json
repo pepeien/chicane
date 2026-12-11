@@ -388,8 +388,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "looping",
-                "description": "CHICANE_SMOKE_SYSTEM_LOOPING_DESCRIPTION"
+                "name": "bIsLooping",
+                "description": "CHICANE_SMOKE_SYSTEM_BISLOOPING_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -466,8 +466,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "m_bBurst",
-                "description": "CHICANE_SMOKE_SYSTEM_M_BBURST_DESCRIPTION"
+                "name": "m_bIsBurst",
+                "description": "CHICANE_SMOKE_SYSTEM_M_BISBURST_DESCRIPTION"
             }
         ],
         "description": "CHICANE_SMOKE_SYSTEM_DESCRIPTION"

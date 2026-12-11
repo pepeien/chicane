@@ -870,7 +870,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "bInArrived"
+                        "name": "bInHasArrived"
                     }
                 ],
                 "modifiers": [],

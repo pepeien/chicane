@@ -153,8 +153,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "bVisible",
-                "description": "CHICANE_RENDERER_DRAWSKYRESOURCE_BVISIBLE_DESCRIPTION"
+                "name": "bIsVisible",
+                "description": "CHICANE_RENDERER_DRAWSKYRESOURCE_BISVISIBLE_DESCRIPTION"
             },
             {
                 "accessor": "private",

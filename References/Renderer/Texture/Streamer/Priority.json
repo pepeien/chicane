@@ -47,8 +47,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "bPinned",
-                "description": "CHICANE_RENDERER_TEXTURESTREAMERPRIORITY_BPINNED_DESCRIPTION"
+                "name": "bIsPinned",
+                "description": "CHICANE_RENDERER_TEXTURESTREAMERPRIORITY_BISPINNED_DESCRIPTION"
             }
         ],
         "description": "CHICANE_RENDERER_TEXTURESTREAMERPRIORITY_DESCRIPTION"

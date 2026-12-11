@@ -377,8 +377,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "m_bShutdown",
-                "description": "CHICANE_WORKERPOOLPARALLEL_M_BSHUTDOWN_DESCRIPTION"
+                "name": "m_bIsShutdown",
+                "description": "CHICANE_WORKERPOOLPARALLEL_M_BISSHUTDOWN_DESCRIPTION"
             }
         ],
         "description": "CHICANE_WORKERPOOLPARALLEL_DESCRIPTION"

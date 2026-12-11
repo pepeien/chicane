@@ -167,7 +167,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "bHdr"
+                        "name": "bInIsHdr"
                     },
                     {
                         "type": {
@@ -187,7 +187,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "bBloom"
+                        "name": "bInHasBloom"
                     }
                 ],
                 "modifiers": [],

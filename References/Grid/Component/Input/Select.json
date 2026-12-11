@@ -581,8 +581,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "isOpen",
-                "description": "CHICANE_GRID_INPUTSELECT_ISOPEN_DESCRIPTION"
+                "name": "bIsOpen",
+                "description": "CHICANE_GRID_INPUTSELECT_BISOPEN_DESCRIPTION"
             },
             {
                 "accessor": "public",

@@ -321,7 +321,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inValue"
+                        "name": "bInCanCastShadows"
                     }
                 ],
                 "modifiers": [],
@@ -450,8 +450,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "castShadows",
-                "description": "CHICANE_CLIGHT_CASTSHADOWS_DESCRIPTION"
+                "name": "bCanCastShadows",
+                "description": "CHICANE_CLIGHT_BCANCASTSHADOWS_DESCRIPTION"
             }
         ],
         "description": "CHICANE_CLIGHT_DESCRIPTION"

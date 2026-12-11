@@ -54,8 +54,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "castShadows",
-                "description": "CHICANE_RENDERER_LIGHT_CASTSHADOWS_DESCRIPTION"
+                "name": "bCanCastShadows",
+                "description": "CHICANE_RENDERER_LIGHT_BCANCASTSHADOWS_DESCRIPTION"
             },
             {
                 "accessor": "public",

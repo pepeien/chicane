@@ -113,7 +113,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inTangent"
+                        "name": "bInHasTangent"
                     }
                 ],
                 "modifiers": [
@@ -349,7 +349,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inDepth"
+                        "name": "bInHasDepth"
                     },
                     {
                         "type": {

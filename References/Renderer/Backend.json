@@ -1105,7 +1105,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "bFlipY"
+                        "name": "bInShouldFlipY"
                     }
                 ],
                 "modifiers": [],
@@ -1253,7 +1253,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "bFlipY"
+                        "name": "bInShouldFlipY"
                     }
                 ],
                 "modifiers": [],
@@ -1446,8 +1446,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "m_bPreviewPass",
-                "description": "CHICANE_RENDERER_BACKEND_M_BPREVIEWPASS_DESCRIPTION"
+                "name": "m_bIsPreviewPass",
+                "description": "CHICANE_RENDERER_BACKEND_M_BISPREVIEWPASS_DESCRIPTION"
             },
             {
                 "accessor": "protected",

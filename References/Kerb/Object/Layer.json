@@ -434,7 +434,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "bInCollide"
+                        "name": "bInShouldCollide"
                     }
                 ],
                 "modifiers": [],

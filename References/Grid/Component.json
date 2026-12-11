@@ -706,7 +706,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inValue"
+                        "name": "bInShouldEscapeOverflow"
                     }
                 ],
                 "modifiers": [],
@@ -815,7 +815,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inEnabled"
+                        "name": "bInIsEnabled"
                     }
                 ],
                 "modifiers": [],
@@ -974,7 +974,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inValue"
+                        "name": "bInIsHovered"
                     },
                     {
                         "type": {
@@ -984,7 +984,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "bShouldInvalidateSubtree"
+                        "name": "bInShouldInvalidateSubtree"
                     }
                 ],
                 "modifiers": [],
@@ -1010,7 +1010,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inValue"
+                        "name": "bInIsFocused"
                     },
                     {
                         "type": {
@@ -1020,7 +1020,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "bShouldInvalidateSubtree"
+                        "name": "bInShouldInvalidateSubtree"
                     }
                 ],
                 "modifiers": [],
@@ -1046,7 +1046,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inValue"
+                        "name": "bInIsDragging"
                     },
                     {
                         "type": {
@@ -1056,7 +1056,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "bShouldInvalidateSubtree"
+                        "name": "bInShouldInvalidateSubtree"
                     }
                 ],
                 "modifiers": [],
@@ -1082,7 +1082,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inValue"
+                        "name": "bInIsCulled"
                     }
                 ],
                 "modifiers": [],
@@ -1108,7 +1108,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inValue"
+                        "name": "bInIsSelected"
                     },
                     {
                         "type": {
@@ -1118,7 +1118,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "bShouldInvalidateSubtree"
+                        "name": "bInShouldInvalidateSubtree"
                     }
                 ],
                 "modifiers": [],
@@ -5184,8 +5184,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "m_bDescendantPaintDirty",
-                "description": "CHICANE_GRID_COMPONENT_M_BDESCENDANTPAINTDIRTY_DESCRIPTION"
+                "name": "m_bIsDescendantPaintDirty",
+                "description": "CHICANE_GRID_COMPONENT_M_BISDESCENDANTPAINTDIRTY_DESCRIPTION"
             },
             {
                 "accessor": "protected",
@@ -5197,8 +5197,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "m_bCommandsDirty",
-                "description": "CHICANE_GRID_COMPONENT_M_BCOMMANDSDIRTY_DESCRIPTION"
+                "name": "m_bIsCommandsDirty",
+                "description": "CHICANE_GRID_COMPONENT_M_BISCOMMANDSDIRTY_DESCRIPTION"
             },
             {
                 "accessor": "protected",
@@ -5528,8 +5528,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "m_bDeferFlowPosition",
-                "description": "CHICANE_GRID_COMPONENT_M_BDEFERFLOWPOSITION_DESCRIPTION"
+                "name": "m_bShouldDeferFlowPosition",
+                "description": "CHICANE_GRID_COMPONENT_M_BSHOULDDEFERFLOWPOSITION_DESCRIPTION"
             },
             {
                 "accessor": "protected",

@@ -385,7 +385,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "bInSensor"
+                        "name": "bInIsSensor"
                     }
                 ],
                 "modifiers": [],

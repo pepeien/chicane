@@ -904,8 +904,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "isHsl",
-                "description": "CHICANE_GRID_INPUTCOLOR_ISHSL_DESCRIPTION"
+                "name": "bIsHsl",
+                "description": "CHICANE_GRID_INPUTCOLOR_BISHSL_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -917,8 +917,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "isHsv",
-                "description": "CHICANE_GRID_INPUTCOLOR_ISHSV_DESCRIPTION"
+                "name": "bIsHsv",
+                "description": "CHICANE_GRID_INPUTCOLOR_BISHSV_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -930,8 +930,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "isRgb",
-                "description": "CHICANE_GRID_INPUTCOLOR_ISRGB_DESCRIPTION"
+                "name": "bIsRgb",
+                "description": "CHICANE_GRID_INPUTCOLOR_BISRGB_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -943,8 +943,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "isRgba",
-                "description": "CHICANE_GRID_INPUTCOLOR_ISRGBA_DESCRIPTION"
+                "name": "bIsRgba",
+                "description": "CHICANE_GRID_INPUTCOLOR_BISRGBA_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -956,8 +956,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "isOpen",
-                "description": "CHICANE_GRID_INPUTCOLOR_ISOPEN_DESCRIPTION"
+                "name": "bIsOpen",
+                "description": "CHICANE_GRID_INPUTCOLOR_BISOPEN_DESCRIPTION"
             },
             {
                 "accessor": "public",

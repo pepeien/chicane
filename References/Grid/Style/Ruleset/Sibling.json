@@ -21,8 +21,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "bOfType",
-                "description": "CHICANE_GRID_STYLESIBLINGSELECTOR_BOFTYPE_DESCRIPTION"
+                "name": "bIsOfType",
+                "description": "CHICANE_GRID_STYLESIBLINGSELECTOR_BISOFTYPE_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -34,8 +34,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "bFromEnd",
-                "description": "CHICANE_GRID_STYLESIBLINGSELECTOR_BFROMEND_DESCRIPTION"
+                "name": "bIsFromEnd",
+                "description": "CHICANE_GRID_STYLESIBLINGSELECTOR_BISFROMEND_DESCRIPTION"
             },
             {
                 "accessor": "public",

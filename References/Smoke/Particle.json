@@ -210,8 +210,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "bAlive",
-                "description": "CHICANE_SMOKE_PARTICLE_BALIVE_DESCRIPTION"
+                "name": "bIsAlive",
+                "description": "CHICANE_SMOKE_PARTICLE_BISALIVE_DESCRIPTION"
             }
         ],
         "description": "CHICANE_SMOKE_PARTICLE_DESCRIPTION"

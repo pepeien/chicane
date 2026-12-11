@@ -593,7 +593,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inForce"
+                        "name": "bInForce"
                     }
                 ],
                 "modifiers": [],

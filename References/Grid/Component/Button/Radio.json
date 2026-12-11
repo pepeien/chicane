@@ -139,7 +139,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inValue"
+                        "name": "bInIsChecked"
                     },
                     {
                         "type": {
@@ -149,7 +149,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "bShouldEmit"
+                        "name": "bInShouldEmit"
                     }
                 ],
                 "modifiers": [],
@@ -286,7 +286,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inFallback"
+                        "name": "bInFallback"
                     }
                 ],
                 "modifiers": [
@@ -418,8 +418,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "isChecked",
-                "description": "CHICANE_GRID_BUTTONRADIO_ISCHECKED_DESCRIPTION"
+                "name": "bIsChecked",
+                "description": "CHICANE_GRID_BUTTONRADIO_BISCHECKED_DESCRIPTION"
             },
             {
                 "accessor": "public",

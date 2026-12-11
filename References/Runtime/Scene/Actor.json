@@ -63,7 +63,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "inCanCollide"
+                        "name": "bInCanCollide"
                     }
                 ],
                 "modifiers": [],

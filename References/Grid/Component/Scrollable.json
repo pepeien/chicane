@@ -978,8 +978,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "m_bReserveHorizontalBar",
-                "description": "CHICANE_GRID_SCROLLABLE_M_BRESERVEHORIZONTALBAR_DESCRIPTION"
+                "name": "m_bShouldReserveHorizontalBar",
+                "description": "CHICANE_GRID_SCROLLABLE_M_BSHOULDRESERVEHORIZONTALBAR_DESCRIPTION"
             },
             {
                 "accessor": "protected",
@@ -991,8 +991,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "m_bReserveVerticalBar",
-                "description": "CHICANE_GRID_SCROLLABLE_M_BRESERVEVERTICALBAR_DESCRIPTION"
+                "name": "m_bShouldReserveVerticalBar",
+                "description": "CHICANE_GRID_SCROLLABLE_M_BSHOULDRESERVEVERTICALBAR_DESCRIPTION"
             },
             {
                 "accessor": "protected",

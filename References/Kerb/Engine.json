@@ -1024,7 +1024,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "bInInterpolate"
+                        "name": "bInShouldInterpolate"
                     }
                 ],
                 "modifiers": [
@@ -1136,7 +1136,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "bInCollide"
+                        "name": "bInShouldCollide"
                     }
                 ],
                 "modifiers": [],

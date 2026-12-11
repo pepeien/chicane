@@ -236,8 +236,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "bStreamable",
-                "description": "CHICANE_RENDERER_DRAWTEXTURE_BSTREAMABLE_DESCRIPTION"
+                "name": "bIsStreamable",
+                "description": "CHICANE_RENDERER_DRAWTEXTURE_BISSTREAMABLE_DESCRIPTION"
             }
         ],
         "description": "CHICANE_RENDERER_DRAWTEXTURE_DESCRIPTION"
