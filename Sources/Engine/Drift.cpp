@@ -1,4 +1,4 @@
-#include "Chicane/Drift.hpp"
+#include "Chicane/Drift/Engine.hpp"
 
 #include <memory>
 #include <unordered_map>
@@ -8,7 +8,6 @@
 #include "Chicane/Core/Tracer.hpp"
 
 #include "Chicane/Drift/Clip.hpp"
-#include "Chicane/Drift/Engine.hpp"
 #include "Chicane/Drift/Player.hpp"
 #include "Chicane/Drift/Queue.hpp"
 #include "Chicane/Drift/Track.hpp"
@@ -20,15 +19,6 @@ namespace Chicane
         void applyPose(Transformable& inTarget, const std::vector<float>& inValue);
 
         constexpr const char* TRANSFORM_TRACK = "transform";
-
-        static Engine& engine()
-        {
-            static Engine instance;
-
-            return instance;
-        }
-
-        static bool g_bWasInitialized = false;
 
         static const Track* findApplyTrack(const Clip& inClip)
         {
@@ -62,11 +52,10 @@ namespace Chicane
             applyPose(inTarget, inQueue.sample(track->name));
         }
 
-        static Queue* binding(Transformable& inTarget, bool bInShouldCreate)
+        Queue* Engine::binding(Transformable& inTarget, bool bInShouldCreate)
         {
-            Engine& state = engine();
-            auto    found = state.bindings.find(&inTarget);
-            if (found != state.bindings.end())
+            auto found = m_bindings.find(&inTarget);
+            if (found != m_bindings.end())
             {
                 return found->second.get();
             }
@@ -76,159 +65,104 @@ namespace Chicane
                 return nullptr;
             }
 
-            return state.bindings.insert_or_assign(&inTarget, std::make_unique<Queue>()).first->second.get();
+            return m_bindings.insert_or_assign(&inTarget, std::make_unique<Queue>()).first->second.get();
         }
 
-        static bool bindClip(Queue& outQueue, const String& inName)
+        void Engine::clear()
         {
-            const auto found = engine().clips.find(inName);
-            if (found == engine().clips.end())
-            {
-                return false;
-            }
-
-            outQueue.add(found->second);
-
-            return true;
+            m_clips.clear();
+            m_bindings.clear();
         }
 
-        void init()
+        void Engine::tick(float inDeltaTime)
         {
-            if (g_bWasInitialized)
-            {
-                return;
-            }
-
-            g_bWasInitialized = true;
-        }
-
-        void shutdown()
-        {
-            if (!g_bWasInitialized)
-            {
-                return;
-            }
-
-            engine().clips.clear();
-            engine().bindings.clear();
-            g_bWasInitialized = false;
-        }
-
-        void tick(float inDeltaTime)
-        {
-            if (!g_bWasInitialized)
-            {
-                return;
-            }
-
             CH_TRACER_SCOPE_NAMED("Animation");
 
-            for (auto& [target, queue] : engine().bindings)
+            for (auto& [target, queue] : m_bindings)
             {
                 queue->tick(inDeltaTime);
                 apply(*target, *queue);
             }
         }
 
-        void add(const Clip& inClip)
+        void Engine::add(const Clip& inClip)
         {
-            if (!g_bWasInitialized || inClip.name.isEmpty())
+            if (inClip.name.isEmpty())
             {
                 return;
             }
 
-            engine().clips.insert_or_assign(inClip.name, inClip);
+            m_clips.insert_or_assign(inClip.name, inClip);
         }
 
-        void remove(const String& inName)
+        void Engine::remove(const String& inName)
         {
-            if (!g_bWasInitialized)
-            {
-                return;
-            }
+            m_clips.erase(inName);
 
-            engine().clips.erase(inName);
-
-            for (auto& [target, queue] : engine().bindings)
+            for (auto& [target, queue] : m_bindings)
             {
                 queue->remove(inName);
             }
         }
 
-        bool has(const String& inName)
+        bool Engine::has(const String& inName) const
         {
-            if (!g_bWasInitialized)
-            {
-                return false;
-            }
-
-            return engine().clips.find(inName) != engine().clips.end();
+            return m_clips.find(inName) != m_clips.end();
         }
 
-        void play(Transformable& inTarget, const String& inClip)
+        void Engine::play(Transformable& inTarget, const String& inClip)
         {
-            if (!g_bWasInitialized)
-            {
-                return;
-            }
-
             Queue* queue = binding(inTarget, true);
-            if (!queue || !bindClip(*queue, inClip))
+            if (!queue)
             {
                 return;
             }
 
+            const auto found = m_clips.find(inClip);
+            if (found == m_clips.end())
+            {
+                return;
+            }
+
+            queue->add(found->second);
             queue->play(inClip);
         }
 
-        void enqueue(Transformable& inTarget, const String& inClip)
+        void Engine::enqueue(Transformable& inTarget, const String& inClip)
         {
-            if (!g_bWasInitialized)
-            {
-                return;
-            }
-
             Queue* queue = binding(inTarget, true);
-            if (!queue || !bindClip(*queue, inClip))
+            if (!queue)
             {
                 return;
             }
 
+            const auto found = m_clips.find(inClip);
+            if (found == m_clips.end())
+            {
+                return;
+            }
+
+            queue->add(found->second);
             queue->enqueue(inClip);
         }
 
-        void stop(Transformable& inTarget)
+        void Engine::stop(Transformable& inTarget)
         {
-            if (!g_bWasInitialized)
-            {
-                return;
-            }
-
             if (Queue* queue = binding(inTarget, false))
             {
                 queue->stop();
             }
         }
 
-        void unbind(Transformable& inTarget)
+        void Engine::unbind(Transformable& inTarget)
         {
-            if (!g_bWasInitialized)
-            {
-                return;
-            }
-
-            engine().bindings.erase(&inTarget);
+            m_bindings.erase(&inTarget);
         }
 
-        bool isPlaying(const Transformable& inTarget)
+        bool Engine::isPlaying(const Transformable& inTarget) const
         {
-            if (!g_bWasInitialized)
-            {
-                return false;
-            }
-
-            const auto found = engine().bindings.find(const_cast<Transformable*>(&inTarget));
-            if (found == engine().bindings.end())
+            const auto found = m_bindings.find(const_cast<Transformable*>(&inTarget));
+            if (found == m_bindings.end())
             {
                 return false;
             }

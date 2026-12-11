@@ -30,6 +30,8 @@
 
 namespace Chicane
 {
+    class Window;
+
     namespace Renderer
     {
         class Instance;
@@ -60,7 +62,13 @@ namespace Chicane
             // Render
             virtual void onBeginRender();
             virtual void onRender(const Frame& inFrame);
+            virtual void onRenderOverlay(const Frame& inFrame);
             virtual void onEndRender();
+            virtual void setOverlayWindow(const Window* inWindow);
+            virtual void onResizeOverlay();
+
+            bool isPreviewPass() const;
+            virtual bool isOverlayPass() const;
 
             virtual Draw::Id getScreenTextureId() const;
             virtual bool captureScreen(
@@ -81,6 +89,7 @@ namespace Chicane
 
             // Layer
             std::vector<Layer*> findLayers(std::function<bool(const Layer* inLayer)> inPredicate) const;
+            void removeLayer(const String& inId);
 
             template <typename Target = Layer>
             inline Target* getLayer(const String& inId) const
@@ -179,6 +188,7 @@ namespace Chicane
 
         protected:
             bool isScreenComposited(const Frame& inFrame) const;
+            static bool isViewTargetLayer(const Layer* inLayer);
 
             // Layer
             Viewport getLayerViewport(Layer* inLayer) const;

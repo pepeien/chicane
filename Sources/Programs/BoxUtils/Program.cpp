@@ -16,6 +16,7 @@
 #include <vector>
 
 #include <Chicane/Box.hpp>
+#include <Chicane/Box/Engine.hpp>
 #include <Chicane/Box/Asset/Type.hpp>
 #include <Chicane/Box/Asset/Preview.hpp>
 #include <Chicane/Core/Image.hpp>
@@ -42,6 +43,13 @@
 #include <Chicane/Box/Sky/Kind.hpp>
 #include <Chicane/Box/Sky/Side.hpp>
 #include <Chicane/Box/Sound.hpp>
+
+static bool embedPreview(const Chicane::FileSystem::Path& inPath)
+{
+    Chicane::Box::Engine box;
+
+    return box.embedPreview(inPath);
+}
 
 Program::Program()
     : Chicane::Program("Box Utils")
@@ -438,7 +446,7 @@ void Program::createModel(
     asset.setId(inId);
     asset.setData(source);
     asset.saveXML();
-    Chicane::Box::embedPreview(output);
+    embedPreview(output);
 }
 
 namespace
@@ -882,7 +890,7 @@ void Program::createMaterial(
     asset.setId(inId);
     asset.setTexture(texture.getFilepath(), texture.getId());
     asset.saveXML();
-    Chicane::Box::embedPreview(output);
+    embedPreview(output);
 }
 
 void Program::createSound(
@@ -1249,7 +1257,7 @@ void Program::bakePreviews(const Chicane::FileSystem::Path& inRoot)
     {
         try
         {
-            if (Chicane::Box::embedPreview(inPath))
+            if (embedPreview(inPath))
             {
                 std::cout << "Generated a preview for [" << inPath.toString() << "]" << std::endl;
 

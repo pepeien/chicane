@@ -1,5 +1,6 @@
 #pragma once
 
+#include <memory>
 #include <unordered_map>
 #include <vector>
 
@@ -77,4 +78,9 @@ namespace Editor
         bool                                              m_bIsSyncingHelpers;
         bool                                              m_bDoesSelectionUseHelpers;
     };
+
+    inline std::shared_ptr<Scene> asEditorScene(const std::shared_ptr<Chicane::Scene>& inScene)
+    {
+        return std::dynamic_pointer_cast<Scene>(inScene);
+    }
 }

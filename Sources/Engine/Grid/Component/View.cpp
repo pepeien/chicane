@@ -38,6 +38,12 @@ namespace Chicane
             m_parent = this;
         }
 
+        View::View(Box::Engine* inBox)
+            : View()
+        {
+            m_box = inBox;
+        }
+
         View::View(const FileSystem::Path& inTemplate, const FileSystem::Path& inStyle)
             : View()
         {
@@ -63,6 +69,16 @@ namespace Chicane
         View::~View()
         {
             releaseScripts(this);
+        }
+
+        Box::Engine* View::getBox() const
+        {
+            return m_box;
+        }
+
+        void View::setBox(Box::Engine* inBox)
+        {
+            m_box = inBox;
         }
 
         void View::tick(float inDelta)
@@ -378,6 +394,7 @@ namespace Chicane
                 Input::MouseButtonEvent event = *static_cast<Input::MouseButtonEvent*>(inEvent.data);
                 Component*              hit   = resolveHit(getHitAt(event.location));
                 syncHovered(hit);
+                syncFocused(resolveFocus(hit));
                 const bool bWasConsumed = bubbleEvent(inEvent, event.location);
 
                 Component* node = hit;
@@ -392,8 +409,6 @@ namespace Chicane
 
                     node = node->getParent();
                 }
-
-                syncFocused(resolveFocus(hit));
 
                 if (event.button == Input::MouseButton::Left)
                 {

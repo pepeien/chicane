@@ -2,9 +2,9 @@
 
 #include <algorithm>
 
-#include "Chicane/Box.hpp"
-#include "Chicane/Core/Tracer.hpp"
 #include "Chicane/Box/Effect.hpp"
+#include "Chicane/Core/Tracer.hpp"
+#include "Chicane/Core/Xml.hpp"
 
 #include "Chicane/Smoke/Module.hpp"
 
@@ -17,14 +17,8 @@ namespace Chicane
             return !inSystem || !inSystem->isAlive();
         }
 
-        Engine& Engine::sInstance()
-        {
-            static Engine instance;
-
-            return instance;
-        }
-
-        Engine::Engine()
+        Engine::Engine(Box::Engine& inBox)
+            : m_box(inBox)
         {}
 
         Engine::~Engine()
@@ -54,7 +48,7 @@ namespace Chicane
 
         void Engine::play(const FileSystem::Path& inFilePath, const PlayInfo& inPlay)
         {
-            const Box::Effect* asset = Box::load<Box::Effect>(inFilePath);
+            const Box::Effect* asset = m_box.load<Box::Effect>(inFilePath);
             if (!asset)
             {
                 return;

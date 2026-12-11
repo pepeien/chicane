@@ -55,8 +55,11 @@ namespace Chicane
           m_syncedLocalSize(Vec3::sZero()),
           m_syncedRelativeTranslation(Vec3::sZero()),
           m_syncedRelativeRotation(Vec3::sZero()),
+          m_syncedParentTranslation(Vec3::sZero()),
+          m_syncedParentRotation(Vec3::sZero()),
           m_actorToBody(Vec3::sZero()),
-          m_bIsSyncingBody(false)
+          m_bIsSyncingBody(false),
+          m_bIsPullingActor(false)
     {}
 
     CPhysics::~CPhysics()
@@ -93,12 +96,16 @@ namespace Chicane
             return;
         }
 
-        const Transform transform = Kerb::Engine::sInstance().getBodyTransform(m_body, true);
+        const Transform transform = getKerb()->getBodyTransform(m_body, true);
         const Vec3      location  = transform.getTranslation() - m_actorToBody;
-        if (changed(location, m_parent->getTranslation()))
+        if (!m_parent || !changed(location, m_parent->getTranslation()))
         {
-            m_parent->setAbsoluteTranslation(location);
+            return;
         }
+
+        m_bIsPullingActor = true;
+        m_parent->setAbsoluteTranslation(location);
+        m_bIsPullingActor = false;
     }
 
     void CPhysics::onActivation()
@@ -115,7 +122,7 @@ namespace Chicane
             return;
         }
 
-        Kerb::Engine::sInstance().activateBody(m_body);
+        getKerb()->activateBody(m_body);
     }
 
     void CPhysics::onDeactivation()
@@ -125,7 +132,7 @@ namespace Chicane
             return;
         }
 
-        Kerb::Engine::sInstance().deactivateBody(m_body);
+        getKerb()->deactivateBody(m_body);
     }
 
     void CPhysics::onRefresh()
@@ -223,7 +230,7 @@ namespace Chicane
             return;
         }
 
-        const Transform  transform = Kerb::Engine::sInstance().getBodyTransform(m_body);
+        const Transform  transform = getKerb()->getBodyTransform(m_body);
         const QuatFloat& rotation  = transform.getRotation().get();
         const Vec3       center    = transform.getTranslation();
         const Vec3       size      = body.bounds.getSize();
@@ -240,7 +247,7 @@ namespace Chicane
 
         if (body.shape == Kerb::BodyShape::Polygon)
         {
-            const Kerb::BodyPolygon polygon = Kerb::Engine::sInstance().getBodyPolygon(m_body);
+            const Kerb::BodyPolygon polygon = getKerb()->getBodyPolygon(m_body);
             if (polygon.first.size() < 3 || polygon.second.empty())
             {
                 return;
@@ -317,7 +324,7 @@ namespace Chicane
 
         if (hasBody())
         {
-            Kerb::Engine::sInstance().setBodyMass(m_body, body.mass, body.massScale);
+            getKerb()->setBodyMass(m_body, body.mass, body.massScale);
         }
     }
 
@@ -327,7 +334,7 @@ namespace Chicane
 
         if (hasBody())
         {
-            Kerb::Engine::sInstance().setBodyMass(m_body, body.mass, body.massScale);
+            getKerb()->setBodyMass(m_body, body.mass, body.massScale);
         }
     }
 
@@ -337,7 +344,7 @@ namespace Chicane
 
         if (hasBody())
         {
-            Kerb::Engine::sInstance().setBodyGravityFactor(m_body, body.gravityFactor);
+            getKerb()->setBodyGravityFactor(m_body, body.gravityFactor);
         }
     }
 
@@ -345,7 +352,7 @@ namespace Chicane
     {
         if (hasBody())
         {
-            return Kerb::Engine::sInstance().getBodyGravityFactor(m_body);
+            return getKerb()->getBodyGravityFactor(m_body);
         }
 
         return body.gravityFactor;
@@ -368,7 +375,9 @@ namespace Chicane
         body.preset           = inPreset;
         body.bShouldUsePreset       = true;
 
-        const Kerb::CollisionPresetInfo info = Kerb::resolveCollisionPreset(inPreset, body.motion);
+        const Kerb::CollisionPresetInfo info =
+            getKerb() ? getKerb()->resolveCollisionPreset(inPreset, body.motion)
+                      : Kerb::resolveCollisionPreset(inPreset, body.motion);
         if (info.layer != Kerb::ObjectLayer::Auto)
         {
             body.layer     = info.layer;
@@ -422,7 +431,7 @@ namespace Chicane
             return;
         }
 
-        Kerb::Engine::sInstance().setBodyTransform(m_body, makeBodyTransform(inLocation));
+        getKerb()->setBodyTransform(m_body, makeBodyTransform(inLocation));
     }
 
     void CPhysics::moveBy(const Vec3& inOffset)
@@ -432,7 +441,7 @@ namespace Chicane
             return;
         }
 
-        const Vec3 current = Kerb::Engine::sInstance().getBodyTransform(m_body).getTranslation();
+        const Vec3 current = getKerb()->getBodyTransform(m_body).getTranslation();
         moveTo(current + inOffset);
     }
 
@@ -443,7 +452,7 @@ namespace Chicane
             return Vec3::sZero();
         }
 
-        return Kerb::Engine::sInstance().getBodyLinearVelocity(m_body);
+        return getKerb()->getBodyLinearVelocity(m_body);
     }
 
     void CPhysics::setLinearVelocity(const Vec3& inVelocity)
@@ -453,7 +462,7 @@ namespace Chicane
             return;
         }
 
-        Kerb::Engine::sInstance().setBodyLinearVelocity(m_body, inVelocity);
+        getKerb()->setBodyLinearVelocity(m_body, inVelocity);
     }
 
     void CPhysics::setHorizontalVelocity(const Vec3& inVelocity)
@@ -463,7 +472,7 @@ namespace Chicane
             return;
         }
 
-        Kerb::Engine::sInstance().setBodyHorizontalVelocity(m_body, inVelocity);
+        getKerb()->setBodyHorizontalVelocity(m_body, inVelocity);
     }
 
     void CPhysics::addImpulse(const Vec3& inDirection, float inForce, const Vec3& inLocation)
@@ -473,12 +482,12 @@ namespace Chicane
             return;
         }
 
-        Kerb::Engine::sInstance().addBodyImpulse(m_body, inDirection, inForce, inLocation);
+        getKerb()->addBodyImpulse(m_body, inDirection, inForce, inLocation);
     }
 
-    void CPhysics::dispatchContacts()
+    void CPhysics::dispatchContacts(Kerb::Engine& inKerb)
     {
-        const std::vector<Kerb::BodyContact> contacts = Kerb::Engine::sInstance().drainBodyContacts();
+        const std::vector<Kerb::BodyContact> contacts = inKerb.drainBodyContacts();
         if (contacts.empty())
         {
             return;
@@ -499,8 +508,8 @@ namespace Chicane
                 continue;
             }
 
-            CPhysics* first  = static_cast<CPhysics*>(Kerb::Engine::sInstance().getBodyOwner(contact.first));
-            CPhysics* second = static_cast<CPhysics*>(Kerb::Engine::sInstance().getBodyOwner(contact.second));
+            CPhysics* first  = static_cast<CPhysics*>(inKerb.getBodyOwner(contact.first));
+            CPhysics* second = static_cast<CPhysics*>(inKerb.getBodyOwner(contact.second));
             if (!first || !second || first == second || !first->canCollide() || !second->canCollide())
             {
                 continue;
@@ -530,7 +539,7 @@ namespace Chicane
 
     void CPhysics::ensureBody()
     {
-        if (hasBody() || !isAttached())
+        if (hasBody() || !isAttached() || !getKerb())
         {
             return;
         }
@@ -539,7 +548,7 @@ namespace Chicane
 
         body.bounds   = scaledWorldBounds(m_parent->getBounds(), colliderCenter(), getRelativeScale());
         m_actorToBody = colliderCenter() - m_parent->getTranslation();
-        m_body        = Kerb::Engine::sInstance().createBody(body);
+        m_body        = getKerb()->createBody(body);
 
         if (!hasBody())
         {
@@ -548,11 +557,11 @@ namespace Chicane
             return;
         }
 
-        Kerb::Engine::sInstance().setBodyOwner(m_body, this);
+        getKerb()->setBodyOwner(m_body, this);
 
         if (isActive())
         {
-            Kerb::Engine::sInstance().activateBody(m_body);
+            getKerb()->activateBody(m_body);
         }
 
         applyBodyTransform();
@@ -566,7 +575,10 @@ namespace Chicane
             return;
         }
 
-        Kerb::Engine::sInstance().destroyBody(m_body);
+        if (Kerb::Engine* kerb = getKerb())
+        {
+            kerb->destroyBody(m_body);
+        }
         m_body = Kerb::Body::sInvalid();
 
         syncTickState();
@@ -580,7 +592,7 @@ namespace Chicane
 
         if (bWasActive && hasBody())
         {
-            Kerb::Engine::sInstance().activateBody(m_body);
+            getKerb()->activateBody(m_body);
         }
     }
 
@@ -604,10 +616,24 @@ namespace Chicane
 
         const bool bRelativeMoved = changed(getRelativeTranslation(), m_syncedRelativeTranslation) ||
                                     changed(getRelativeRotation().getAngles(), m_syncedRelativeRotation);
+        const bool bParentMoved = m_parent &&
+                                  (changed(m_parent->getTranslation(), m_syncedParentTranslation) ||
+                                   changed(m_parent->getAbsoluteRotation().getAngles(), m_syncedParentRotation));
+        const bool bAuthoredMove = bParentMoved && !m_bIsPullingActor;
+        const bool bPushBody     = body.motion != Kerb::MotionType::Dynamic || bRelativeMoved || bAuthoredMove;
 
-        if (body.motion != Kerb::MotionType::Dynamic || bRelativeMoved)
+        if (bPushBody)
         {
             applyBodyTransform();
+        }
+
+        if (bAuthoredMove && body.motion == Kerb::MotionType::Dynamic && getKerb())
+        {
+            getKerb()->setBodyLinearVelocity(m_body, Vec3::sZero());
+        }
+
+        if (bPushBody || bParentMoved)
+        {
             captureSyncedTransform();
         }
     }
@@ -627,14 +653,16 @@ namespace Chicane
         Kerb::ObjectLayer resolved = Kerb::resolveObjectLayer(body.layer, body.motion);
         if (body.bShouldUsePreset)
         {
-            const Kerb::ObjectLayer presetLayer = Kerb::resolveCollisionPreset(body.preset, body.motion).layer;
+            const Kerb::ObjectLayer presetLayer =
+                getKerb() ? getKerb()->resolveCollisionPreset(body.preset, body.motion).layer
+                          : Kerb::resolveCollisionPreset(body.preset, body.motion).layer;
             if (presetLayer != Kerb::ObjectLayer::Auto)
             {
                 resolved = presetLayer;
             }
         }
 
-        Kerb::Engine::sInstance().setBodyObjectLayer(m_body, resolved);
+        getKerb()->setBodyObjectLayer(m_body, resolved);
     }
 
     void CPhysics::captureSyncedTransform()
@@ -643,6 +671,8 @@ namespace Chicane
         m_syncedLocalSize           = m_parent ? localBoundsSize(m_parent->getBounds()) : Vec3::sZero();
         m_syncedRelativeTranslation = getRelativeTranslation();
         m_syncedRelativeRotation    = getRelativeRotation().getAngles();
+        m_syncedParentTranslation   = m_parent ? m_parent->getTranslation() : Vec3::sZero();
+        m_syncedParentRotation      = m_parent ? m_parent->getAbsoluteRotation().getAngles() : Vec3::sZero();
     }
 
     Vec3 CPhysics::colliderCenter() const
@@ -663,7 +693,7 @@ namespace Chicane
         }
 
         m_actorToBody = colliderCenter() - m_parent->getTranslation();
-        Kerb::Engine::sInstance().setBodyTransform(m_body, makeBodyTransform(colliderCenter()));
+        getKerb()->setBodyTransform(m_body, makeBodyTransform(colliderCenter()));
     }
 
     Transform CPhysics::makeBodyTransform(const Vec3& inLocation) const

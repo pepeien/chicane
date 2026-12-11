@@ -15,8 +15,9 @@ namespace Chicane
 
             m_inFlight.insert(inFilePath);
 
+            PreviewService* service = this;
             WorkerPool::sDetach(
-                [inFilePath]()
+                [service, inFilePath]()
                 {
                     std::unique_ptr<AssetPreview> preview;
                     try
@@ -28,7 +29,7 @@ namespace Chicane
                         preview.reset();
                     }
 
-                    PreviewService::sInstance().finish(inFilePath, std::move(preview));
+                    service->finish(inFilePath, std::move(preview));
                 }
             );
         }

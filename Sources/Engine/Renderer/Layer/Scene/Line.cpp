@@ -20,7 +20,11 @@ namespace Chicane
     namespace Renderer
     {
         LSceneLine::LSceneLine()
-            : Layer(SCENE_LINE_LAYER_ID)
+            : LSceneLine(SCENE_LINE_LAYER_ID)
+        {}
+
+        LSceneLine::LSceneLine(const String& inId)
+            : Layer(inId)
         {}
 
         void LSceneLine::onInit()

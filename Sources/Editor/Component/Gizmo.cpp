@@ -14,11 +14,14 @@
 #include <Chicane/Grid/Component.hpp>
 #include <Chicane/Grid/Component/View.hpp>
 #include <Chicane/Grid/Component/Viewport.hpp>
+#include <Chicane/Runtime/Controller.hpp>
 #include <Chicane/Runtime/Instance.hpp>
 #include <Chicane/Runtime/Scene.hpp>
+#include <Chicane/Runtime/Scene/Actor/Pawn.hpp>
 #include <Chicane/Runtime/Scene/Component/Camera.hpp>
 #include <Chicane/Runtime/Scene/Trace/Request.hpp>
 
+#include "Editor/Application.hpp"
 #include "Editor/UI/Component/Attributes/CoordinateSpace.hpp"
 #include "Editor/UI/Pages/Viewport.hpp"
 #include "Editor/UI/View/Home.hpp"
@@ -326,7 +329,7 @@ namespace Editor
 
     bool Gizmo::isViewportHovered() const
     {
-        std::shared_ptr<Chicane::Grid::View> view = Chicane::Instance::sInstance().getView();
+        std::shared_ptr<Chicane::Grid::View> view = Application::sInstance().getView();
         if (!view)
         {
             return true;
@@ -357,7 +360,7 @@ namespace Editor
 
     bool Gizmo::isRelativeSpace() const
     {
-        if (std::shared_ptr<HomeView> home = Chicane::Instance::sInstance().getView<HomeView>())
+        if (std::shared_ptr<HomeView> home = std::dynamic_pointer_cast<HomeView>(Application::sInstance().getView()))
         {
             if (Page::Viewport* page = Page::findViewport(home.get()))
             {
@@ -370,7 +373,25 @@ namespace Editor
 
     void Gizmo::onCursor(const Chicane::Vec2& inLocation)
     {
-        if (getScene() != Chicane::Instance::sInstance().getScene().get())
+        Chicane::Scene* scene = getScene();
+        Chicane::Scene* active = nullptr;
+        if (std::shared_ptr<HomeView> home = std::dynamic_pointer_cast<HomeView>(Application::sInstance().getView()))
+        {
+            if (home->bIsAssetsWorkspace)
+            {
+                active = Application::sInstance().getViewerScene().get();
+            }
+            else
+            {
+                active = Application::sInstance().getHomeScene().get();
+            }
+        }
+        else
+        {
+            active = Application::sInstance().getInstance().getScene().get();
+        }
+
+        if (scene != active)
         {
             if (!m_bIsDragging)
             {
@@ -380,7 +401,7 @@ namespace Editor
             return;
         }
 
-        Chicane::Window* window = Chicane::Instance::sInstance().getWindow();
+        Chicane::Window* window = Application::sInstance().getWindow();
         if (!window)
         {
             if (!m_bIsDragging)
@@ -438,7 +459,7 @@ namespace Editor
             return;
         }
 
-        if (std::shared_ptr<Chicane::Grid::View> view = Chicane::Instance::sInstance().getView())
+        if (std::shared_ptr<Chicane::Grid::View> view = Application::sInstance().getView())
         {
             window->setCursor(view->getPointer());
 
@@ -455,7 +476,7 @@ namespace Editor
             return;
         }
 
-        Chicane::Window* window = Chicane::Instance::sInstance().getWindow();
+        Chicane::Window* window = Application::sInstance().getWindow();
         if (!window || window->isFocused() || window->isTextInputActive() || !isViewportHovered())
         {
             return;
@@ -567,6 +588,61 @@ namespace Editor
         refreshHandleVisibility();
     }
 
+    static Chicane::CCamera* possessedCamera(Chicane::Scene& inScene)
+    {
+        Chicane::Instance* instance = inScene.getInstance();
+        if (!instance)
+        {
+            return nullptr;
+        }
+
+        Chicane::Controller* controller = instance->getController();
+        if (!controller)
+        {
+            return nullptr;
+        }
+
+        const Chicane::APawn* pawn = controller->getPawn<Chicane::APawn>();
+        if (!pawn || pawn->getScene() != &inScene)
+        {
+            return nullptr;
+        }
+
+        for (Chicane::Object* attachment : pawn->getAttachments())
+        {
+            Chicane::CCamera* camera = dynamic_cast<Chicane::CCamera*>(attachment);
+            if (!camera || !camera->isActive())
+            {
+                continue;
+            }
+
+            return camera;
+        }
+
+        return nullptr;
+    }
+
+    static Chicane::CCamera* sceneCamera(Chicane::Scene& inScene)
+    {
+        Chicane::CCamera* transient = nullptr;
+        for (Chicane::CCamera* camera : inScene.getActiveComponents<Chicane::CCamera>())
+        {
+            if (!camera)
+            {
+                continue;
+            }
+
+            if (!camera->isTransient())
+            {
+                return camera;
+            }
+
+            transient = camera;
+        }
+
+        return transient;
+    }
+
     Chicane::CCamera* Gizmo::activeCamera() const
     {
         Chicane::Scene* scene = getScene();
@@ -575,20 +651,19 @@ namespace Editor
             return nullptr;
         }
 
-        std::vector<Chicane::CCamera*> cameras = scene->getActiveComponents<Chicane::CCamera>();
-        if (cameras.empty())
+        if (Chicane::CCamera* camera = possessedCamera(*scene))
         {
-            return nullptr;
+            return camera;
         }
 
-        return cameras.back();
+        return sceneCamera(*scene);
     }
 
     void Gizmo::bindController()
     {
         unbindController();
 
-        Chicane::Controller* controller = Chicane::Instance::sInstance().getController();
+        Chicane::Controller* controller = Application::sInstance().getInstance().getController();
         if (!controller)
         {
             return;
@@ -605,7 +680,7 @@ namespace Editor
                     return;
                 }
 
-                bindInput(Chicane::Instance::sInstance().getController());
+                bindInput(Application::sInstance().getInstance().getController());
             }
         );
     }
@@ -763,6 +838,7 @@ namespace Editor
         mesh->setCanCastShadows(false);
         mesh->setIsLit(false);
         mesh->setIsForeground(true);
+        mesh->rendering |= Chicane::MeshRendering::Uncullable;
         mesh->rendering |= Chicane::MeshRendering::Depthless;
         mesh->setIsTransient(true);
         mesh->setMesh(inMesh);
@@ -980,7 +1056,7 @@ namespace Editor
         }
 
         return scene
-            ->trace(outTrace, inLocation, Chicane::Instance::sInstance().getScreenViewportRect(), activeCamera());
+            ->trace(outTrace, inLocation, Application::sInstance().getViewportRect(), activeCamera());
     }
 
     void Gizmo::beginDrag(const Chicane::SceneTraceRequest& inTrace)

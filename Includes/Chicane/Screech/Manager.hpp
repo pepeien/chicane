@@ -1,5 +1,6 @@
 #pragma once
 
+#include <mutex>
 #include <vector>
 
 #include "Chicane/Screech.hpp"
@@ -9,9 +10,12 @@ namespace Chicane
     namespace Screech
     {
         class Device;
+        struct Sound;
 
         class CHICANE_SCREECH Manager
         {
+            friend struct Sound;
+
         public:
             Manager();
 
@@ -30,6 +34,19 @@ namespace Chicane
 
             void initEngine();
             void destroyEngine();
+
+            void track(Sound* inSound);
+            void untrack(Sound* inSound);
+            void releaseSounds();
+
+        private:
+            bool  m_bWasContextInitialized = false;
+            bool  m_bWasEngineInitialized  = false;
+            void* m_context                = nullptr;
+            void* m_engine                 = nullptr;
+
+            std::mutex          m_soundsMutex;
+            std::vector<Sound*> m_sounds;
         };
     }
 }

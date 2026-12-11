@@ -14,10 +14,6 @@ namespace Chicane
         struct CHICANE_BOX PreviewUpload
         {
         public:
-            static void sEnqueue(const String& inReference, const Image::Instance& inImage);
-            static void sDrain(std::vector<PreviewUpload>& outPending);
-
-        public:
             String          reference;
             Image::Instance image;
         };

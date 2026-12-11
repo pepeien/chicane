@@ -2,6 +2,7 @@
 
 #include <SDL3/SDL.h>
 
+#include "Chicane/Runtime/Application.hpp"
 #include "Chicane/Runtime/Instance.hpp"
 #include "Chicane/Runtime/Scene/Actor/Pawn.hpp"
 
@@ -18,17 +19,37 @@ namespace Chicane
           m_keyboardKeyEvents({}),
           m_gamepadMotionEvents({}),
           m_gamepadButtonEvents({}),
-          m_devices({})
+          m_devices({}),
+          m_window(nullptr),
+          m_windowEvents({})
     {
         setupEvents();
         setupDevices();
     }
 
+    Controller::~Controller()
+    {
+        if (!m_pawn)
+        {
+            return;
+        }
+
+        m_pawn->deattachController();
+        m_pawn = nullptr;
+    }
+
     void Controller::activate()
     {
-        Instance::sInstance().setController(this);
+        bindWindow(Application::sInstance().getInstance().getWindow());
+        Application::sInstance().getInstance().setController(this);
 
         onActivation();
+    }
+
+    void Controller::bindWindow(Window* inWindow)
+    {
+        m_window = inWindow;
+        setupEvents();
     }
 
     Controller::PawnSubscription Controller::watchAttachment(
@@ -269,7 +290,13 @@ namespace Chicane
 
     void Controller::setupEvents()
     {
-        Instance::sInstance().getWindow()->watchEvent(
+        Window* window = m_window ? m_window : Application::sInstance().getInstance().getWindow();
+        if (!window)
+        {
+            return;
+        }
+
+        m_windowEvents = window->watchEvent(
             [this](WindowEvent inEvent)
             {
                 if (!isAttached())

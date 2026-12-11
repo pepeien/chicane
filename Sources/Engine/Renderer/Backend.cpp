@@ -3,9 +3,12 @@
 #include <algorithm>
 
 #include "Chicane/Core/Math/Mat/Mat4.hpp"
+#include "Chicane/Renderer.hpp"
 #include "Chicane/Renderer/Draw/Particle.hpp"
+#include "Chicane/Renderer/Draw/Poly/2D/Instance.hpp"
 #include "Chicane/Renderer/Draw/Poly/3D/Instance.hpp"
 #include "Chicane/Renderer/Instance.hpp"
+#include "Chicane/Renderer/Layer.hpp"
 #include "Chicane/Renderer/Shadow.hpp"
 #include "Chicane/Renderer/Shadow/Light.hpp"
 
@@ -92,9 +95,34 @@ namespace Chicane
             return;
         }
 
+        void Backend::onRenderOverlay(const Frame& inFrame)
+        {
+            return;
+        }
+
         void Backend::onEndRender()
         {
             return;
+        }
+
+        void Backend::setOverlayWindow(const Window* inWindow)
+        {
+            return;
+        }
+
+        void Backend::onResizeOverlay()
+        {
+            return;
+        }
+
+        bool Backend::isPreviewPass() const
+        {
+            return m_bIsPreviewPass;
+        }
+
+        bool Backend::isOverlayPass() const
+        {
+            return false;
         }
 
         bool Backend::captureScreen(
@@ -157,6 +185,22 @@ namespace Chicane
             }
 
             return result;
+        }
+
+        void Backend::removeLayer(const String& inId)
+        {
+            for (LayerList::iterator it = m_layers.begin(); it != m_layers.end(); ++it)
+            {
+                if (!(*it) || !(*it)->getId().equals(inId))
+                {
+                    continue;
+                }
+
+                (*it)->onDestruction();
+                m_layers.erase(it);
+
+                return;
+            }
         }
 
         std::size_t Backend::getResourceSize(Resource inType)
@@ -338,6 +382,19 @@ namespace Chicane
             }
 
             return false;
+        }
+
+        bool Backend::isViewTargetLayer(const Layer* inLayer)
+        {
+            if (!inLayer)
+            {
+                return false;
+            }
+
+            const String& id = inLayer->getId();
+
+            return id.equals(SCENE_SKY_LAYER_ID) || id.equals(SCENE_SHADOW_LAYER_ID) ||
+                   id.equals(SCENE_MESH_LAYER_ID) || id.equals(SCENE_PARTICLE_LAYER_ID);
         }
 
         void Backend::setGpuDelta(float inMilliseconds)
@@ -740,17 +797,7 @@ namespace Chicane
             renderLayers(
                 inFrame,
                 &ioFrame,
-                [](const Layer* inLayer)
-                {
-                    if (!inLayer)
-                    {
-                        return false;
-                    }
-
-                    const String& id = inLayer->getId();
-                    return id.equals(SCENE_SKY_LAYER_ID) || id.equals(SCENE_SHADOW_LAYER_ID) ||
-                           id.equals(SCENE_MESH_LAYER_ID) || id.equals(SCENE_PARTICLE_LAYER_ID);
-                }
+                [](const Layer* inLayer) { return isViewTargetLayer(inLayer); }
             );
         }
 

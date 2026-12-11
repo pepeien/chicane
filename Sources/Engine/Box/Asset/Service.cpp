@@ -2,6 +2,7 @@
 
 #include <exception>
 
+#include "Chicane/Box/Engine.hpp"
 #include "Chicane/Core/Log.hpp"
 #include "Chicane/Core/Worker/Pool.hpp"
 
@@ -9,7 +10,7 @@ namespace Chicane
 {
     namespace Box
     {
-        void AssetService::enqueue(const FileSystem::Path& inFilePath)
+        void AssetService::enqueue(Engine& inEngine, const FileSystem::Path& inFilePath)
         {
             {
                 std::lock_guard<std::mutex> lock(m_mutex);
@@ -21,12 +22,14 @@ namespace Chicane
                 m_inFlight.insert(inFilePath);
             }
 
+            Engine*         engine  = &inEngine;
+            AssetService*   service = this;
             WorkerPool::sDetach(
-                [inFilePath]()
+                [engine, service, inFilePath]()
                 {
                     try
                     {
-                        decodeAsset(inFilePath);
+                        engine->decodeAsset(inFilePath);
                     }
                     catch (const std::exception& exception)
                     {
@@ -37,7 +40,7 @@ namespace Chicane
                         Log::warning("Failed to load asset [%s]", inFilePath.toChar());
                     }
 
-                    AssetService::sInstance().finish(inFilePath);
+                    service->finish(inFilePath);
                 }
             );
         }

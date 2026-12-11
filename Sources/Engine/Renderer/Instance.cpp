@@ -43,7 +43,10 @@ namespace Chicane
     namespace Renderer
     {
         Instance::Instance()
-            : m_settings({}),
+            : m_window(nullptr),
+              m_overlayWindow(nullptr),
+              m_overlayFrame({}),
+              m_settings({}),
               m_frames({}),
               m_currentFrame(0U),
               m_viewTargets({}),
@@ -102,6 +105,11 @@ namespace Chicane
             if (inSubmit.ui)
             {
                 submitUI(*inSubmit.ui);
+            }
+
+            if (inSubmit.overlayUi)
+            {
+                submitOverlayUI(*inSubmit.overlayUi);
             }
 
             present();
@@ -197,6 +205,14 @@ namespace Chicane
 
                 m_backend->onBeginRender();
                 m_backend->onRender(currentFrame);
+                if (m_overlayWindow)
+                {
+                    m_overlayFrame.setFeature(getFeature());
+                    m_overlayFrame.setup(m_polyResources);
+                    m_overlayFrame.setup(m_skyResource);
+                    m_backend->onRenderOverlay(m_overlayFrame);
+                    m_overlayFrame.reset();
+                }
                 m_backend->onEndRender();
             }
 
@@ -479,6 +495,37 @@ namespace Chicane
             reloadBackend();
         }
 
+        const Window* Instance::getOverlayWindow() const
+        {
+            return m_overlayWindow;
+        }
+
+        void Instance::setOverlayWindow(const Window* inWindow)
+        {
+            m_overlayWindow = inWindow;
+
+            if (hasBackend())
+            {
+                m_backend->setOverlayWindow(inWindow);
+            }
+        }
+
+        void Instance::resizeOverlay()
+        {
+            if (hasBackend())
+            {
+                m_backend->onResizeOverlay();
+            }
+        }
+
+        void Instance::removeBackendLayer(const String& inId)
+        {
+            if (hasBackend())
+            {
+                m_backend->removeLayer(inId);
+            }
+        }
+
         Vec<2, std::uint32_t> Instance::getResolution() const
         {
             if (!hasWindow())
@@ -560,6 +607,11 @@ namespace Chicane
             m_backend->setRenderer(this);
 
             m_backend->onInit();
+
+            if (m_overlayWindow)
+            {
+                m_backend->setOverlayWindow(m_overlayWindow);
+            }
 
             DrawTextureData screen;
             screen.reference   = SCREEN_TARGET_ID;
@@ -700,6 +752,25 @@ namespace Chicane
                         frame.draw(resolvePolyId(mesh.model), instance);
                     }
 
+                    for (const DrawPoly3DCommandPoly& poly : draw.command.polys)
+                    {
+                        frame.draw(loadPoly(DrawPolyType::e3D, poly.data), poly.instance);
+                    }
+
+                    if (hasFeature(RendererFeature::Traces))
+                    {
+                        Vertex::List traces = Debug::getVertices();
+                        if (!traces.empty())
+                        {
+                            DrawPoly3DCommandPoly poly;
+                            poly.data.mode      = DrawPolyMode::Line;
+                            poly.data.topology  = DrawPolyTopology::LineList;
+                            poly.data.vertices  = std::move(traces);
+                            poly.instance.flags = DrawPoly3DFlag::None;
+                            frame.draw(loadPoly(DrawPolyType::e3D, poly.data), poly.instance);
+                        }
+                    }
+
                     setViewTarget(draw.name, std::move(frame), draw.width, draw.height);
                 }
             }
@@ -803,6 +874,61 @@ namespace Chicane
                 }
 
                 drawPoly(polygon, instance);
+            }
+        }
+
+        void Instance::submitOverlayUI(const DrawPoly2DCommand& inCommand)
+        {
+            CH_TRACER_SCOPE_NAMED("Overlay UI Submit");
+
+            for (const DrawPoly2DCommandFill& fill : inCommand.fills)
+            {
+                DrawPoly2DInstance instance = fill.instance;
+
+                if (fill.bHasTexture)
+                {
+                    instance.texture = findTexture(fill.texture);
+
+                    if (instance.texture <= Draw::InvalidId)
+                    {
+                        instance.texture = resolveTextureId(fill.texture, true);
+                    }
+                }
+
+                instance.glyph = findGlyph(fill.glyph);
+
+                if (instance.glyph <= Draw::InvalidId && fill.glyphOutline && !fill.glyphOutline->empty())
+                {
+                    DrawGlyphData data;
+                    data.reference = fill.glyph;
+                    data.boundsMin = fill.glyphMin;
+                    data.boundsMax = fill.glyphMax;
+                    data.points    = *fill.glyphOutline;
+
+                    instance.glyph = loadGlyph(data);
+                }
+
+                Draw::Id polygon = findPoly(DrawPolyType::e2D, fill.polygon);
+
+                if (polygon <= Draw::InvalidId)
+                {
+                    DrawPolyData data;
+                    data.reference = fill.polygon;
+
+                    if (fill.vertices)
+                    {
+                        data.vertices = *fill.vertices;
+                    }
+
+                    if (fill.indices)
+                    {
+                        data.indices = *fill.indices;
+                    }
+
+                    polygon = loadPoly(DrawPolyType::e2D, data);
+                }
+
+                m_overlayFrame.draw(polygon, instance);
             }
         }
 

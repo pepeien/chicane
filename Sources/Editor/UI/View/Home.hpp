@@ -4,6 +4,7 @@
 #include <memory>
 #include <unordered_set>
 
+#include <Chicane/Box.hpp>
 #include <Chicane/Core/Event/Subscription.hpp>
 #include <Chicane/Core/Reflection.hpp>
 #include <Chicane/Core/String.hpp>
@@ -26,7 +27,7 @@ namespace Editor
         static constexpr inline const char* STATE_IDLE         = "idle";
 
     public:
-        HomeView();
+        explicit HomeView(Chicane::Box::Engine* inBox);
         ~HomeView() override;
 
         void tick(float inDeltaTime) override;

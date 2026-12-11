@@ -9,8 +9,10 @@
 #include <Chicane/Core/Math/Vec/Vec2.hpp>
 #include <Chicane/Core/Window/Event/Type.hpp>
 #include <Chicane/Core/Xml.hpp>
+#include <Chicane/Runtime/Application.hpp>
 #include <Chicane/Runtime/Instance.hpp>
 
+#include "Editor/Application.hpp"
 #include "Editor/UI/Prop.hpp"
 #include "Editor/Viewport/Overlay.hpp"
 
@@ -290,7 +292,7 @@ namespace Editor
 
     Chicane::Renderer::Instance* ViewportSettings::getRenderer() const
     {
-        return Chicane::Instance::sInstance().getRenderer();
+        return Application::sInstance().getInstance().getRenderer();
     }
 
     void ViewportSettings::syncFlags()

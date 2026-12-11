@@ -2,6 +2,7 @@
 
 #include <vulkan/vulkan.hpp>
 
+#include "Chicane/Core/Window.hpp"
 #include "Chicane/Core/Window/Event.hpp"
 
 #include "Chicane/Renderer.hpp"
@@ -45,6 +46,10 @@ namespace Chicane
 
             // Render
             void onRender(const Frame& inFrame) override;
+            void onRenderOverlay(const Frame& inFrame) override;
+            bool isOverlayPass() const override;
+            void setOverlayWindow(const Window* inWindow) override;
+            void onResizeOverlay() override;
 
         public:
             vk::Viewport getVkViewport(Layer* inLayer) const;
@@ -107,6 +112,14 @@ namespace Chicane
             void bindScreenTarget(const VulkanImageInfo& inTarget);
             void discardViewTarget(RHI::Image inImage) override;
 
+            void buildOverlay();
+            void destroyOverlay();
+            void buildOverlaySwapchain();
+            void destroyOverlaySwapchain();
+            void rebuildOverlaySwapchain();
+            void setupOverlaySwapchainImages();
+            vk::Extent2D getOverlaySwapchainExtent() const;
+
         public:
             // Instance
             vk::Instance instance;
@@ -160,6 +173,13 @@ namespace Chicane
             std::vector<bool> m_timestampSubmitted;
             RHI::Frame        m_rhiFrame;
             RHI::Sampler      m_linearSampler;
+
+            const Window*          m_overlayWindow;
+            vk::SurfaceKHR         overlaySurface;
+            VulkanSwapchainBundle  overlaySwapchain;
+            std::vector<VulkanFrame> overlayFrames;
+            std::uint32_t          m_overlayFrameIndex;
+            bool                   m_bIsOverlayPass;
         };
     }
 }

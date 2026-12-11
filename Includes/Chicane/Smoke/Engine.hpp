@@ -3,6 +3,7 @@
 #include <memory>
 #include <vector>
 
+#include "Chicane/Box/Engine.hpp"
 #include "Chicane/Core/FileSystem.hpp"
 
 #include "Chicane/Smoke.hpp"
@@ -12,27 +13,19 @@
 
 namespace Chicane
 {
-    class Instance;
-
     namespace Smoke
     {
         class CHICANE_SMOKE Engine
         {
-            friend class ::Chicane::Instance;
-
         public:
-            static Engine& sInstance();
+            explicit Engine(Box::Engine& inBox);
+            ~Engine();
 
-        public:
             Engine(const Engine&)            = delete;
             Engine& operator=(const Engine&) = delete;
 
             Engine(Engine&&)            = delete;
             Engine& operator=(Engine&&) = delete;
-
-        private:
-            Engine();
-            ~Engine();
 
         public:
             void tick(float inDeltaTime);
@@ -44,6 +37,7 @@ namespace Chicane
             std::uint32_t getParticleCount() const;
 
         private:
+            Box::Engine&                     m_box;
             std::vector<std::unique_ptr<System>> m_systems;
         };
     }

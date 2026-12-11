@@ -12,6 +12,7 @@
 #include "Chicane/Core/Window/Type.hpp"
 
 #include <array>
+#include <cstdint>
 #include <functional>
 
 namespace Chicane
@@ -34,7 +35,10 @@ namespace Chicane
         friend class ::Chicane::Instance;
 
     public:
+        static Window* sFind(std::uint32_t inId);
+        static Window* sGetFocused();
         static Window* sGetCurrent();
+        static bool sPump();
 
     public:
         Window();
@@ -45,6 +49,9 @@ namespace Chicane
         void init(const WindowSettings& inSettings);
         bool run();
         void restart();
+        bool isOpen() const;
+        void requestClose();
+        std::uint32_t getId() const;
 
         // Settings
         void setTitle(const String& inTitle);
@@ -136,13 +143,18 @@ namespace Chicane
         void applyRelativeMouse(bool bInShouldCapture);
 
         void drainWorker();
+        void registerInstance();
+        void unregisterInstance();
+        void handleEvent(const void* inEvent);
 
     private:
         void*                          m_instance;
+        std::uint32_t                  m_id;
 
         WindowSettings                 m_settings;
 
         bool                           m_bIsFocused;
+        bool                           m_bWantsClose;
         bool                           m_bIsResizable;
         bool                           m_bIsMinimized;
         bool                           m_bIsFillMaximized;

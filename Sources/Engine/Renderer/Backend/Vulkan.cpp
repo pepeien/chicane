@@ -6,7 +6,9 @@
 #include <utility>
 #include <vector>
 
+#include "Chicane/Core/Math/Vec/Vec4.hpp"
 #include "Chicane/Core/Tracer.hpp"
+#include "Chicane/Core/Window.hpp"
 #include "Chicane/Renderer/Instance.hpp"
 #include "Backend/Vulkan/CommandBuffer.hpp"
 #include "Backend/Vulkan/CommandBuffer/Pool.hpp"
@@ -22,6 +24,7 @@
 #include "Chicane/Renderer/Shader/Bindings.hpp"
 #include "Chicane/Renderer/Layer/Scene.hpp"
 #include "Chicane/Renderer/Layer/UI.hpp"
+#include "Chicane/Renderer/RHI/Pass/CreateInfo.hpp"
 #include "Backend/Vulkan/Image.hpp"
 #include "Backend/Vulkan/RHI/Device.hpp"
 #include "Backend/Vulkan/RHI/Image/Data.hpp"
@@ -41,7 +44,13 @@ namespace Chicane
               m_timestampQueryPool(nullptr),
               m_timestampPeriod(1.0f),
               m_bIsTimestampsEnabled(false),
-              m_timestampSubmitted({})
+              m_timestampSubmitted({}),
+              m_overlayWindow(nullptr),
+              overlaySurface(nullptr),
+              overlaySwapchain({}),
+              overlayFrames({}),
+              m_overlayFrameIndex(0U),
+              m_bIsOverlayPass(false)
         {}
 
         VulkanBackend::~VulkanBackend()
@@ -106,6 +115,7 @@ namespace Chicane
 
             destroyCommandPool();
             destroyTimestampQueries();
+            destroyOverlay();
             destroySwapchain();
             destroyFrames();
             destroyTextureData();
@@ -497,7 +507,8 @@ namespace Chicane
 
         vk::Viewport VulkanBackend::getVkViewport(Layer* inLayer) const
         {
-            Vec<2, std::uint32_t>   resolution = {swapchain.extent.width, swapchain.extent.height};
+            const VulkanSwapchainBundle& active = m_bIsOverlayPass ? overlaySwapchain : swapchain;
+            Vec<2, std::uint32_t>        resolution = {active.extent.width, active.extent.height};
             const ViewportSettings& viewport   = inLayer->getViewport();
 
             Size size;
@@ -1159,8 +1170,9 @@ namespace Chicane
             device->setCommandBuffer(inFrame.commandBuffer);
             m_rhiFrame.commands      = device->commandList();
             m_rhiFrame.frameIndex    = m_currentFrameIndex;
-            m_rhiFrame.width         = swapchain.extent.width;
-            m_rhiFrame.height        = swapchain.extent.height;
+            const VulkanSwapchainBundle& activeSwapchain = m_bIsOverlayPass ? overlaySwapchain : swapchain;
+            m_rhiFrame.width         = activeSwapchain.extent.width;
+            m_rhiFrame.height        = activeSwapchain.extent.height;
             m_rhiFrame.linearSampler = m_linearSampler;
 
             VulkanBuffer camera;
@@ -1206,6 +1218,308 @@ namespace Chicane
                 static_cast<VulkanRHIImageData*>(m_rhiFrame.presentColor.handle);
             presentColor->bHasColor = true;
             presentColor->bIsPresent  = true;
+        }
+
+        void VulkanBackend::setOverlayWindow(const Window* inWindow)
+        {
+            if (m_overlayWindow == inWindow)
+            {
+                return;
+            }
+
+            destroyOverlay();
+            m_overlayWindow = inWindow;
+
+            if (!m_overlayWindow || !isStatus(BackendStatus::Running))
+            {
+                return;
+            }
+
+            if (m_overlayWindow->getBackend() != WindowBackend::Vulkan)
+            {
+                return;
+            }
+
+            buildOverlay();
+        }
+
+        void VulkanBackend::onResizeOverlay()
+        {
+            rebuildOverlaySwapchain();
+        }
+
+        vk::Extent2D VulkanBackend::getOverlaySwapchainExtent() const
+        {
+            if (!m_overlayWindow)
+            {
+                return {};
+            }
+
+            const Vec<2, std::uint32_t>& size = m_overlayWindow->getSize();
+
+            return {size.x, size.y};
+        }
+
+        void VulkanBackend::setupOverlaySwapchainImages()
+        {
+            for (VulkanSwapchainImage& image : overlaySwapchain.images)
+            {
+                image.setupSync();
+                image.allocator = &allocator;
+                image.setupColorImage(overlaySwapchain.colorFormat, overlaySwapchain.extent);
+                image.setupTargetImage(getSceneColorFormat(), overlaySwapchain.extent);
+                image.setupDepthImage(overlaySwapchain.depthFormat, overlaySwapchain.extent);
+            }
+        }
+
+        void VulkanBackend::buildOverlaySwapchain()
+        {
+            if (!VulkanSwapchain::init(
+                    overlaySwapchain,
+                    physicalDevice,
+                    logicalDevice,
+                    overlaySurface,
+                    {},
+                    getOverlaySwapchainExtent()
+                ))
+            {
+                throw std::runtime_error("Failed to create the overlay swapchain");
+            }
+
+            setupOverlaySwapchainImages();
+        }
+
+        void VulkanBackend::destroyOverlaySwapchain()
+        {
+            if (!logicalDevice)
+            {
+                overlaySwapchain = {};
+
+                return;
+            }
+
+            logicalDevice.waitIdle();
+
+            for (VulkanSwapchainImage& image : overlaySwapchain.images)
+            {
+                image.destroy();
+            }
+
+            overlaySwapchain.images.clear();
+
+            if (overlaySwapchain.instance)
+            {
+                logicalDevice.destroySwapchainKHR(overlaySwapchain.instance);
+                overlaySwapchain.instance = nullptr;
+            }
+        }
+
+        void VulkanBackend::rebuildOverlaySwapchain()
+        {
+            if (!overlaySwapchain.instance || !m_overlayWindow || m_overlayWindow->isMinimized())
+            {
+                return;
+            }
+
+            VulkanSwapchainSupportDetails supportDetails;
+            VulkanSwapchain::querySupport(supportDetails, physicalDevice, overlaySurface);
+
+            const vk::Extent2D extent =
+                VulkanSwapchain::chooseExtent(supportDetails.capabilities, getOverlaySwapchainExtent());
+            if (extent.width == 0 || extent.height == 0)
+            {
+                return;
+            }
+
+            logicalDevice.waitIdle();
+
+            VulkanSwapchainBundle next = {};
+            if (!VulkanSwapchain::init(
+                    next,
+                    physicalDevice,
+                    logicalDevice,
+                    overlaySurface,
+                    overlaySwapchain.instance,
+                    getOverlaySwapchainExtent()
+                ))
+            {
+                return;
+            }
+
+            for (VulkanSwapchainImage& image : overlaySwapchain.images)
+            {
+                image.destroy();
+            }
+
+            overlaySwapchain.images.clear();
+
+            if (overlaySwapchain.instance)
+            {
+                logicalDevice.destroySwapchainKHR(overlaySwapchain.instance);
+            }
+
+            overlaySwapchain = std::move(next);
+            setupOverlaySwapchainImages();
+        }
+
+        void VulkanBackend::buildOverlay()
+        {
+            if (!m_overlayWindow || overlaySurface)
+            {
+                return;
+            }
+
+            VulkanSurface::init(overlaySurface, instance, m_overlayWindow->getInstance());
+            buildOverlaySwapchain();
+
+            overlayFrames.resize(m_renderer->getFrameInFlighCount());
+            for (VulkanFrame& frame : overlayFrames)
+            {
+                frame.logicalDevice  = logicalDevice;
+                frame.physicalDevice = physicalDevice;
+                frame.allocator      = &allocator;
+                frame.setupCommandBuffer(m_mainCommandPool);
+                frame.setupSync();
+                frame.setupCameraData();
+                frame.setupLightData();
+                frame.setup2DData(getResourceBudget(Resource::UIInstances));
+                frame.setup3DData(getResourceBudget(Resource::SceneInstances));
+                frame.setupParticleData(sizeof(DrawParticle) * MAX_PARTICLES);
+            }
+
+            m_overlayFrameIndex = 0;
+        }
+
+        void VulkanBackend::destroyOverlay()
+        {
+            if (!overlaySurface && overlayFrames.empty())
+            {
+                m_overlayWindow = nullptr;
+
+                return;
+            }
+
+            if (logicalDevice)
+            {
+                logicalDevice.waitIdle();
+            }
+
+            for (VulkanFrame& frame : overlayFrames)
+            {
+                frame.destroy();
+            }
+            overlayFrames.clear();
+
+            destroyOverlaySwapchain();
+
+            if (overlaySurface && instance)
+            {
+                instance.destroySurfaceKHR(overlaySurface);
+                overlaySurface = nullptr;
+            }
+
+            m_overlayWindow     = nullptr;
+            m_overlayFrameIndex = 0;
+        }
+
+        bool VulkanBackend::isOverlayPass() const
+        {
+            return m_bIsOverlayPass;
+        }
+
+        void VulkanBackend::onRenderOverlay(const Frame& inFrame)
+        {
+            if (!overlaySwapchain.instance || overlayFrames.empty() || !m_overlayWindow ||
+                m_overlayWindow->isMinimized())
+            {
+                return;
+            }
+
+            CH_TRACER_SCOPE_NAMED("Vulkan Overlay");
+
+            m_bIsOverlayPass = true;
+
+            VulkanFrame& nextFrame = overlayFrames.at(m_overlayFrameIndex);
+            nextFrame.wait();
+
+            const auto [result, imageIndex] = logicalDevice.acquireNextImageKHR(
+                overlaySwapchain.instance, UINT64_MAX, nextFrame.imageAvailableSemaphore, nullptr
+            );
+            if (result == vk::Result::eErrorOutOfDateKHR)
+            {
+                m_bIsOverlayPass = false;
+                rebuildOverlaySwapchain();
+
+                return;
+            }
+
+            if (result != vk::Result::eSuccess && result != vk::Result::eSuboptimalKHR)
+            {
+                m_bIsOverlayPass = false;
+                throw std::runtime_error("Error while acquiring the overlay image");
+            }
+
+            nextFrame.reset();
+
+            VulkanSwapchainImage& nextImage = overlaySwapchain.images.at(imageIndex);
+
+            nextFrame.commandBuffer.reset();
+            nextFrame.begin(inFrame, nextImage);
+            {
+                fillRhiFrame(nextFrame, nextImage);
+                renderLayers(
+                    inFrame,
+                    &m_rhiFrame,
+                    [](const Layer* inLayer) { return inLayer->getId().equals(UI_LAYER_ID); }
+                );
+                m_rhiFrame.commands->preparePresent(m_rhiFrame.presentColor);
+            }
+            nextFrame.end();
+
+            const std::array<vk::PipelineStageFlags, 1> waitStages = {
+                vk::PipelineStageFlagBits::eColorAttachmentOutput
+            };
+
+            vk::SubmitInfo submitInfo;
+            submitInfo.waitSemaphoreCount   = 1;
+            submitInfo.pWaitSemaphores      = &nextFrame.imageAvailableSemaphore;
+            submitInfo.pWaitDstStageMask    = waitStages.data();
+            submitInfo.commandBufferCount   = 1;
+            submitInfo.pCommandBuffers      = &nextFrame.commandBuffer;
+            submitInfo.signalSemaphoreCount = 1;
+            submitInfo.pSignalSemaphores    = &nextImage.renderFineshedSemaphore;
+
+            vk::Result submitResult = graphicsQueue.submit(1, &submitInfo, nextFrame.fence);
+            if (submitResult != vk::Result::eSuccess)
+            {
+                m_bIsOverlayPass = false;
+                throw std::runtime_error("Overlay queue submit failed");
+            }
+
+            vk::PresentInfoKHR presentInfo;
+            presentInfo.waitSemaphoreCount = 1;
+            presentInfo.pWaitSemaphores    = &nextImage.renderFineshedSemaphore;
+            presentInfo.swapchainCount     = 1;
+            presentInfo.pSwapchains        = &overlaySwapchain.instance;
+            presentInfo.pImageIndices      = &imageIndex;
+
+            vk::Result presentResult = m_presentQueue.presentKHR(presentInfo);
+            if (presentResult == vk::Result::eErrorOutOfDateKHR || presentResult == vk::Result::eSuboptimalKHR)
+            {
+                m_bIsOverlayPass = false;
+                rebuildOverlaySwapchain();
+
+                return;
+            }
+
+            if (presentResult != vk::Result::eSuccess)
+            {
+                m_bIsOverlayPass = false;
+                throw std::runtime_error("Overlay present failed");
+            }
+
+            m_overlayFrameIndex = (m_overlayFrameIndex + 1) % overlayFrames.size();
+            m_bIsOverlayPass    = false;
         }
     }
 }

@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 
+#include "Chicane/Box/Engine.hpp"
 #include "Chicane/Box/Texture.hpp"
 #include "Chicane/Core/FileSystem.hpp"
 #include "Chicane/Core/Image.hpp"
@@ -107,6 +108,14 @@ namespace Chicane
         m_sun->setCanCastShadows(false);
         m_sun->activate();
 
+        if (!m_asset && !sky.isEmpty())
+        {
+            if (Box::Engine* box = getBox())
+            {
+                setSky(box->load<Box::Sky>(sky));
+            }
+        }
+
         setIntensity(intensity);
         placeEnvironmentLightAtSun();
     }
@@ -122,7 +131,10 @@ namespace Chicane
                 return;
             }
 
-            setSky(Box::load<Box::Sky>(sky));
+            if (Box::Engine* box = getBox())
+            {
+                setSky(box->load<Box::Sky>(sky));
+            }
 
             return;
         }
@@ -200,7 +212,8 @@ namespace Chicane
             return;
         }
 
-        const Box::Texture*   texture   = Box::load<Box::Texture>(textures.front().getSource());
+        const Box::Texture* texture =
+            getBox() ? getBox()->load<Box::Texture>(textures.front().getSource()) : nullptr;
         const Image::Instance image     = texture ? texture->getData().lock() : Image::Instance();
         const Vec3            direction = image ? brightestPanoramaDirection(*image) : Vec3::sZero();
         if (direction.dot(direction) <= 1e-8f)

@@ -4,6 +4,7 @@
 #include <memory>
 #include <vector>
 
+#include "Chicane/Box/Engine.hpp"
 #include "Chicane/Box/Mesh.hpp"
 
 #include "Chicane/Core/FileSystem.hpp"
@@ -79,10 +80,15 @@ namespace Chicane
 
         CH_FUNCTION()
         static inline SceneTraceRequest Mesh(
-            const Vec3& inOrigin, const Vec3& inDestination, const FileSystem::Path& inMesh
+            Box::Engine* inBox, const Vec3& inOrigin, const Vec3& inDestination, const FileSystem::Path& inMesh
         )
         {
-            return sMesh(inOrigin, inDestination, inMesh);
+            if (!inBox)
+            {
+                return {};
+            }
+
+            return sMesh(*inBox, inOrigin, inDestination, inMesh);
         }
 
     public:
@@ -146,13 +152,26 @@ namespace Chicane
 
         static SceneTraceRequest sMesh(const Box::Mesh* inMesh, float inCellSize = DEFAULT_CELL_SIZE);
         static SceneTraceRequest sMesh(
+            Box::Engine& inBox, const Box::Mesh* inMesh, float inCellSize = DEFAULT_CELL_SIZE
+        );
+        static SceneTraceRequest sMesh(
             const Vec3&      inOrigin,
             const Vec3&      inDestination,
             const Box::Mesh* inMesh,
             float            inCellSize = DEFAULT_CELL_SIZE
         );
-        static SceneTraceRequest sMesh(const FileSystem::Path& inMesh, float inCellSize = DEFAULT_CELL_SIZE);
         static SceneTraceRequest sMesh(
+            Box::Engine&     inBox,
+            const Vec3&      inOrigin,
+            const Vec3&      inDestination,
+            const Box::Mesh* inMesh,
+            float            inCellSize = DEFAULT_CELL_SIZE
+        );
+        static SceneTraceRequest sMesh(
+            Box::Engine& inBox, const FileSystem::Path& inMesh, float inCellSize = DEFAULT_CELL_SIZE
+        );
+        static SceneTraceRequest sMesh(
+            Box::Engine&            inBox,
             const Vec3&             inOrigin,
             const Vec3&             inDestination,
             const FileSystem::Path& inMesh,

@@ -1,6 +1,7 @@
 #include "Chicane/Core/Window.hpp"
 
 #include <SDL3/SDL.h>
+#include <unordered_map>
 
 #include "Chicane/Core/Image.hpp"
 #include "Chicane/Core/Input/Device/Event.hpp"
@@ -21,12 +22,116 @@ namespace Chicane
     static constexpr int                      DEFAULT_WINDOW_WIDTH  = 1200;
     static constexpr int                      DEFAULT_WINDOW_HEIGHT = 800;
 
-    static Window* g_current = nullptr;
+    static std::unordered_map<std::uint32_t, Window*> g_windows;
+    static Window*                                    g_current     = nullptr;
+    static int                                        g_sdlUsers    = 0;
+    static bool                                       g_bWantsQuit  = false;
+
+    Window* Window::sFind(std::uint32_t inId)
+    {
+        const std::unordered_map<std::uint32_t, Window*>::iterator found = g_windows.find(inId);
+        if (found == g_windows.end())
+        {
+            return nullptr;
+        }
+
+        return found->second;
+    }
+
+    Window* Window::sGetFocused()
+    {
+        SDL_Window* focused = SDL_GetKeyboardFocus();
+        if (!focused)
+        {
+            focused = SDL_GetMouseFocus();
+        }
+
+        if (!focused)
+        {
+            return nullptr;
+        }
+
+        return sFind(static_cast<std::uint32_t>(SDL_GetWindowID(focused)));
+    }
+
+    Window* Window::sGetCurrent()
+    {
+        if (Window* focused = sGetFocused())
+        {
+            return focused;
+        }
+
+        return g_current;
+    }
+
+    bool Window::sPump()
+    {
+        for (std::pair<const std::uint32_t, Window*>& entry : g_windows)
+        {
+            if (entry.second)
+            {
+                entry.second->drainWorker();
+            }
+        }
+
+        SDL_Event data = {};
+
+        while (SDL_PollEvent(&data))
+        {
+            if (data.type == SDL_EVENT_QUIT)
+            {
+                g_bWantsQuit = true;
+
+                for (std::pair<const std::uint32_t, Window*>& entry : g_windows)
+                {
+                    if (entry.second)
+                    {
+                        entry.second->requestClose();
+                    }
+                }
+
+                continue;
+            }
+
+            Window* target = nullptr;
+            if (SDL_Window* sdlWindow = SDL_GetWindowFromEvent(&data))
+            {
+                target = sFind(static_cast<std::uint32_t>(SDL_GetWindowID(sdlWindow)));
+            }
+
+            if (!target)
+            {
+                target = sGetFocused();
+            }
+
+            if (!target)
+            {
+                target = g_current;
+            }
+
+            if (target)
+            {
+                target->handleEvent(&data);
+            }
+        }
+
+        for (std::pair<const std::uint32_t, Window*>& entry : g_windows)
+        {
+            if (entry.second)
+            {
+                entry.second->drainWorker();
+            }
+        }
+
+        return !g_bWantsQuit;
+    }
 
     Window::Window()
         : m_instance(nullptr),
+          m_id(0),
           m_settings({}),
           m_bIsFocused(false),
+          m_bWantsClose(false),
           m_bIsResizable(true),
           m_bIsMinimized(false),
           m_bIsFillMaximized(false),
@@ -41,30 +146,40 @@ namespace Chicane
           m_sizeObservable({}),
           m_backendObservable({})
     {
-        g_current = this;
-
-        SDL_SetHint(SDL_HINT_JOYSTICK_GAMEINPUT, "0");
-        SDL_SetHint(SDL_HINT_JOYSTICK_GAMEINPUT_RAW, "0");
-        SDL_SetHint(SDL_HINT_WINDOWS_GAMEINPUT, "0");
-
-        SDL_SetHint(SDL_HINT_MOUSE_FOCUS_CLICKTHROUGH, "1");
-
-        SDL_InitFlags initFlags = 0;
-        initFlags |= SDL_INIT_GAMEPAD;
-        initFlags |= SDL_INIT_HAPTIC;
-        initFlags |= SDL_INIT_VIDEO;
-
-        if (!SDL_Init(initFlags))
+        if (g_sdlUsers == 0)
         {
-            emmitError("Error initing the window");
+            SDL_SetHint(SDL_HINT_JOYSTICK_GAMEINPUT, "0");
+            SDL_SetHint(SDL_HINT_JOYSTICK_GAMEINPUT_RAW, "0");
+            SDL_SetHint(SDL_HINT_WINDOWS_GAMEINPUT, "0");
+
+            SDL_SetHint(SDL_HINT_MOUSE_FOCUS_CLICKTHROUGH, "1");
+
+            SDL_InitFlags initFlags = 0;
+            initFlags |= SDL_INIT_GAMEPAD;
+            initFlags |= SDL_INIT_HAPTIC;
+            initFlags |= SDL_INIT_VIDEO;
+
+            if (!SDL_Init(initFlags))
+            {
+                emmitError("Error initing the window");
+            }
+        }
+
+        ++g_sdlUsers;
+
+        if (!g_current)
+        {
+            g_current = this;
         }
     }
 
     Window::~Window()
     {
+        unregisterInstance();
+
         if (g_current == this)
         {
-            g_current = nullptr;
+            g_current = g_windows.empty() ? nullptr : g_windows.begin()->second;
         }
 
         destroyInstance();
@@ -80,7 +195,13 @@ namespace Chicane
             cursor = nullptr;
         }
 
-        SDL_Quit();
+        --g_sdlUsers;
+        if (g_sdlUsers <= 0)
+        {
+            g_sdlUsers   = 0;
+            g_bWantsQuit = false;
+            SDL_Quit();
+        }
     }
 
     void Window::init(const WindowSettings& inSettings)
@@ -89,6 +210,7 @@ namespace Chicane
 
         m_settings.bIsHidden = inSettings.bIsHidden;
         m_settings.type      = inSettings.type;
+        m_settings.title     = inSettings.title;
 
         setBackend(inSettings.backend);
         setTitle(inSettings.title);
@@ -114,146 +236,183 @@ namespace Chicane
 
         drainWorker();
 
-        SDL_Event data;
-
-        while (SDL_PollEvent(&data))
+        if (!sPump())
         {
-            // Device
-            Input::DeviceEvent deviceEvent;
-
-            // Gamepad
-            Input::GamepadMotionEvent gamepadMotionEvent;
-            Input::GamepadButtonEvent gamepadButtonEvent;
-
-            // Keyboard
-            Input::KeyboardEvent keyboardEvent;
-
-            // Text
-            Input::TextEvent textEvent;
-
-            // Mouse
-            Input::MouseMotionEvent mouseMotionEvent;
-            Input::MouseButtonEvent mouseButtonEvent;
-            Input::MouseWheelEvent  mouseWheelEvent;
-
-            // Event
-            WindowEvent event;
-            event.type = (WindowEventType)data.type;
-            event.data = nullptr;
-
-            switch (event.type)
-            {
-            case WindowEventType::Quit:
-                return false;
-
-            case WindowEventType::WindowShown:
-                refreshSize();
-                refreshPosition();
-
-                break;
-
-            case WindowEventType::WindowExposed:
-                m_bIsMinimized = false;
-
-                refreshSize();
-
-                break;
-
-            case WindowEventType::WindowMinimized:
-                m_bIsMinimized = true;
-
-                break;
-
-            case WindowEventType::WindowResized:
-                refreshSize();
-
-                break;
-
-            case WindowEventType::WindowDisplayChanged:
-            case WindowEventType::WindowMoved:
-                refreshPosition();
-
-                break;
-
-            // Gamepad
-            case WindowEventType::GamepadAdded:
-            case WindowEventType::GamepadRemoved:
-                deviceEvent = Input::DeviceEvent::sFromGamepad(&data.gdevice);
-                event.data  = &deviceEvent;
-
-                break;
-
-            case WindowEventType::GamepadAxisMotion:
-                gamepadMotionEvent = Input::GamepadMotionEvent(&data.gaxis);
-                event.data         = &gamepadMotionEvent;
-
-                break;
-
-            case WindowEventType::GamepadButtonDown:
-            case WindowEventType::GamepadButtonUp:
-                gamepadButtonEvent = Input::GamepadButtonEvent(&data.gbutton);
-                event.data         = &gamepadButtonEvent;
-
-                break;
-
-            // Keyboard
-            case WindowEventType::KeyboardAdded:
-            case WindowEventType::KeyboardRemoved:
-                deviceEvent = Input::DeviceEvent::sFromKeyboard(&data.kdevice);
-                event.data  = &deviceEvent;
-
-                break;
-
-            case WindowEventType::KeyDown:
-            case WindowEventType::KeyUp:
-                keyboardEvent = Input::KeyboardEvent(&data.key);
-                event.data    = &keyboardEvent;
-
-                break;
-
-            case WindowEventType::TextInput:
-                textEvent  = Input::TextEvent(&data.text);
-                event.data = &textEvent;
-
-                break;
-
-            // Mouse
-            case WindowEventType::MouseAdded:
-            case WindowEventType::MouseRemoved:
-                deviceEvent = Input::DeviceEvent::sFromMouse(&data.mdevice);
-                event.data  = &deviceEvent;
-
-                break;
-
-            case WindowEventType::MouseMotion:
-                mouseMotionEvent = Input::MouseMotionEvent(&data.motion);
-                event.data       = &mouseMotionEvent;
-
-                break;
-
-            case WindowEventType::MouseButtonDown:
-            case WindowEventType::MouseButtonUp:
-                mouseButtonEvent = Input::MouseButtonEvent(&data.button);
-                event.data       = &mouseButtonEvent;
-
-                break;
-
-            case WindowEventType::MouseWheel:
-                mouseWheelEvent = Input::MouseWheelEvent(&data.wheel);
-                event.data      = &mouseWheelEvent;
-
-                break;
-
-            default:
-                break;
-            }
-
-            m_eventObservable.next(event);
+            return false;
         }
 
         drainWorker();
 
-        return true;
+        return isOpen();
+    }
+
+    bool Window::isOpen() const
+    {
+        return !m_bWantsClose && hasInstance();
+    }
+
+    void Window::requestClose()
+    {
+        m_bWantsClose = true;
+    }
+
+    std::uint32_t Window::getId() const
+    {
+        return m_id;
+    }
+
+    void Window::handleEvent(const void* inEvent)
+    {
+        if (!inEvent)
+        {
+            return;
+        }
+
+        SDL_Event data = *static_cast<const SDL_Event*>(inEvent);
+
+        // Device
+        Input::DeviceEvent deviceEvent;
+
+        // Gamepad
+        Input::GamepadMotionEvent gamepadMotionEvent;
+        Input::GamepadButtonEvent gamepadButtonEvent;
+
+        // Keyboard
+        Input::KeyboardEvent keyboardEvent;
+
+        // Text
+        Input::TextEvent textEvent;
+
+        // Mouse
+        Input::MouseMotionEvent mouseMotionEvent;
+        Input::MouseButtonEvent mouseButtonEvent;
+        Input::MouseWheelEvent  mouseWheelEvent;
+
+        // Event
+        WindowEvent event;
+        event.type = (WindowEventType)data.type;
+        event.data = nullptr;
+
+        switch (event.type)
+        {
+        case WindowEventType::Quit:
+            requestClose();
+
+            break;
+
+        case WindowEventType::WindowCloseRequested:
+            requestClose();
+
+            break;
+
+        case WindowEventType::WindowFocusGained:
+            g_current = this;
+
+            break;
+
+        case WindowEventType::WindowShown:
+            refreshSize();
+            refreshPosition();
+
+            break;
+
+        case WindowEventType::WindowExposed:
+            m_bIsMinimized = false;
+
+            refreshSize();
+
+            break;
+
+        case WindowEventType::WindowMinimized:
+            m_bIsMinimized = true;
+
+            break;
+
+        case WindowEventType::WindowResized:
+            refreshSize();
+
+            break;
+
+        case WindowEventType::WindowDisplayChanged:
+        case WindowEventType::WindowMoved:
+            refreshPosition();
+
+            break;
+
+        // Gamepad
+        case WindowEventType::GamepadAdded:
+        case WindowEventType::GamepadRemoved:
+            deviceEvent = Input::DeviceEvent::sFromGamepad(&data.gdevice);
+            event.data  = &deviceEvent;
+
+            break;
+
+        case WindowEventType::GamepadAxisMotion:
+            gamepadMotionEvent = Input::GamepadMotionEvent(&data.gaxis);
+            event.data         = &gamepadMotionEvent;
+
+            break;
+
+        case WindowEventType::GamepadButtonDown:
+        case WindowEventType::GamepadButtonUp:
+            gamepadButtonEvent = Input::GamepadButtonEvent(&data.gbutton);
+            event.data         = &gamepadButtonEvent;
+
+            break;
+
+        // Keyboard
+        case WindowEventType::KeyboardAdded:
+        case WindowEventType::KeyboardRemoved:
+            deviceEvent = Input::DeviceEvent::sFromKeyboard(&data.kdevice);
+            event.data  = &deviceEvent;
+
+            break;
+
+        case WindowEventType::KeyDown:
+        case WindowEventType::KeyUp:
+            keyboardEvent = Input::KeyboardEvent(&data.key);
+            event.data    = &keyboardEvent;
+
+            break;
+
+        case WindowEventType::TextInput:
+            textEvent  = Input::TextEvent(&data.text);
+            event.data = &textEvent;
+
+            break;
+
+        // Mouse
+        case WindowEventType::MouseAdded:
+        case WindowEventType::MouseRemoved:
+            deviceEvent = Input::DeviceEvent::sFromMouse(&data.mdevice);
+            event.data  = &deviceEvent;
+
+            break;
+
+        case WindowEventType::MouseMotion:
+            mouseMotionEvent = Input::MouseMotionEvent(&data.motion);
+            event.data       = &mouseMotionEvent;
+
+            break;
+
+        case WindowEventType::MouseButtonDown:
+        case WindowEventType::MouseButtonUp:
+            mouseButtonEvent = Input::MouseButtonEvent(&data.button);
+            event.data       = &mouseButtonEvent;
+
+            break;
+
+        case WindowEventType::MouseWheel:
+            mouseWheelEvent = Input::MouseWheelEvent(&data.wheel);
+            event.data      = &mouseWheelEvent;
+
+            break;
+
+        default:
+            break;
+        }
+
+        m_eventObservable.next(event);
     }
 
     void Window::restart()
@@ -568,12 +727,14 @@ namespace Chicane
             flag |= SDL_WINDOW_HIDDEN;
         }
 
-        m_instance = SDL_CreateWindow("", 0, 0, flag);
+        m_instance = SDL_CreateWindow(m_settings.title.toChar(), 0, 0, flag);
 
         if (!m_instance)
         {
             emmitError("Error creating window");
         }
+
+        registerInstance();
 
         if (m_settings.bIsHidden)
         {
@@ -595,14 +756,41 @@ namespace Chicane
             return;
         }
 
+        unregisterInstance();
+
         SDL_DestroyWindow(static_cast<SDL_Window*>(m_instance));
 
         m_instance = nullptr;
+        m_id       = 0;
     }
 
-    Window* Window::sGetCurrent()
+    void Window::registerInstance()
     {
-        return g_current;
+        if (!hasInstance())
+        {
+            return;
+        }
+
+        unregisterInstance();
+
+        m_id = static_cast<std::uint32_t>(SDL_GetWindowID(static_cast<SDL_Window*>(m_instance)));
+        if (m_id == 0)
+        {
+            return;
+        }
+
+        g_windows[m_id] = this;
+    }
+
+    void Window::unregisterInstance()
+    {
+        if (m_id == 0)
+        {
+            return;
+        }
+
+        g_windows.erase(m_id);
+        m_id = 0;
     }
 
     bool Window::isFocused() const
@@ -1001,13 +1189,7 @@ namespace Chicane
 
     void Window::close()
     {
-        SDL_Event event = {};
-        event.type      = SDL_EVENT_QUIT;
-
-        if (!SDL_PushEvent(&event))
-        {
-            emmitWarning("Failed to close the window");
-        }
+        requestClose();
     }
 
     void Window::setMoveHitTest(const std::function<bool(int, int)>& inHitTest)

@@ -13,7 +13,7 @@ namespace Chicane
     {
         const Texture* Texture::sGetDefault()
         {
-            return Box::load<Texture>(DEFAULT_SOURCE);
+            return nullptr;
         }
 
         Texture::Texture(const FileSystem::Path& inFilepath)

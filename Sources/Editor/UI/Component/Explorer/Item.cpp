@@ -1,6 +1,7 @@
 #include "Editor/UI/Component/Explorer/Item.reflected.hpp"
 
 #include <Chicane/Box.hpp>
+#include <Chicane/Box/Engine.hpp>
 #include <Chicane/Box/Asset/Preview.hpp>
 #include <Chicane/Box/Asset/Type.hpp>
 #include <Chicane/Core/FileSystem/Item.hpp>
@@ -10,8 +11,10 @@
 #include <Chicane/Core/Window/Event/Type.hpp>
 #include <Chicane/Grid/Style.hpp>
 #include <Chicane/Renderer/Draw.hpp>
+#include <Chicane/Runtime/Application.hpp>
 #include <Chicane/Runtime/Instance.hpp>
 
+#include "Editor/Application.hpp"
 #include "Editor/UI/Component/Explorer.hpp"
 
 namespace Editor
@@ -424,15 +427,18 @@ namespace Editor
 
             if (Chicane::Box::isFileAsset(filePath))
             {
-                Chicane::Box::requestPreview(filePath);
-
-                if (const Chicane::Box::AssetPreview* preview = Chicane::Box::findPreview(filePath))
+                if (Chicane::Box::Engine* box = getBox())
                 {
-                    Chicane::Instance& application = Chicane::Instance::sInstance();
-                    if (application.hasRenderer() && application.getRenderer()->findTexture(preview->textureId()) >
-                                                         Chicane::Renderer::Draw::InvalidId)
+                    box->requestPreview(filePath);
+
+                    if (const Chicane::Box::AssetPreview* preview = box->findPreview(filePath))
                     {
-                        kind = ExplorerItemKind::Preview;
+                        Chicane::Instance& instance = Application::sInstance().getInstance();
+                        if (instance.hasRenderer() && instance.getRenderer()->findTexture(preview->textureId()) >
+                                                             Chicane::Renderer::Draw::InvalidId)
+                        {
+                            kind = ExplorerItemKind::Preview;
+                        }
                     }
                 }
             }

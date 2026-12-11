@@ -8,6 +8,7 @@
 #include <Chicane/Renderer/Shader/Bindings.hpp>
 #include <Chicane/Runtime/Instance.hpp>
 
+#include "Editor/Application.hpp"
 #include "Editor/Viewer/Scene.hpp"
 #include "Editor/Viewport/Overlay.hpp"
 
@@ -74,7 +75,12 @@ namespace Editor
             return false;
         }
 
-        return dynamic_cast<ViewerScene*>(Chicane::Instance::sInstance().getScene().get()) == nullptr;
+        if (m_backend && m_backend->isPreviewPass())
+        {
+            return false;
+        }
+
+        return dynamic_cast<ViewerScene*>(Application::sInstance().getActiveWorld().get()) == nullptr;
     }
 
     void LGrid::onRender(const Chicane::Renderer::Frame& inFrame, void* inData)
@@ -132,12 +138,5 @@ namespace Editor
         viewport.height = "100%";
 
         setViewport(viewport);
-
-        for (Layer* layer :
-             m_backend->findLayers([](const Layer* inLayer)
-                                   { return inLayer->getId().contains(Chicane::Renderer::SCENE_LAYER_ID); }))
-        {
-            layer->setViewport(viewport);
-        }
     }
 }

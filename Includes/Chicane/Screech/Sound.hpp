@@ -1,10 +1,14 @@
 #pragma once
 
+#include <atomic>
 #include <functional>
+#include <memory>
+#include <vector>
 
 #include "Chicane/Core/FileSystem.hpp"
 
 #include "Chicane/Screech.hpp"
+#include "Chicane/Screech/Manager.hpp"
 #include "Chicane/Screech/Sound/Settings.hpp"
 #include "Chicane/Screech/Sound/Status.hpp"
 #include "Chicane/Screech/Sound/Vendor.hpp"
@@ -24,8 +28,12 @@ namespace Chicane
             Sound();
             ~Sound();
 
+            Sound(const Sound&)            = delete;
+            Sound& operator=(const Sound&) = delete;
+
         public:
-            void setData(const Raw& inValue);
+            void setData(const Raw& inValue, Manager& inManager);
+            void shutdown();
 
             bool isPlaying() const;
             bool play(std::function<void()> inCallback = nullptr);
@@ -37,8 +45,10 @@ namespace Chicane
             bool stop();
 
         private:
+            std::atomic<bool>               m_bAlive;
             SoundStatus                     m_status;
             SoundSettings                   m_settings;
+            Manager*                        m_manager;
             std::unique_ptr<Implementation> m_data;
         };
     }

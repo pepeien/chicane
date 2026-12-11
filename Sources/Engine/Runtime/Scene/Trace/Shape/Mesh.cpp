@@ -12,12 +12,13 @@
 
 namespace Chicane
 {
-    SceneTraceShapeMesh::SceneTraceShapeMesh(const Box::Mesh* inMesh)
-        : mesh(inMesh)
+    SceneTraceShapeMesh::SceneTraceShapeMesh(const Box::Mesh* inMesh, Box::Engine* inBox)
+        : mesh(inMesh),
+          box(inBox)
     {}
 
-    SceneTraceShapeMesh::SceneTraceShapeMesh(const FileSystem::Path& inMesh)
-        : SceneTraceShapeMesh(inMesh.isEmpty() ? nullptr : Box::load<Box::Mesh>(inMesh))
+    SceneTraceShapeMesh::SceneTraceShapeMesh(Box::Engine& inBox, const FileSystem::Path& inMesh)
+        : SceneTraceShapeMesh(inMesh.isEmpty() ? nullptr : inBox.load<Box::Mesh>(inMesh), &inBox)
     {}
 
     bool SceneTraceShapeMesh::isValid() const
@@ -96,10 +97,10 @@ namespace Chicane
 
         for (const Box::MeshGroup& group : mesh->getGroups())
         {
-            const Box::Model* model = Box::load<Box::Model>(group.getModel().getSource());
-            if (!model)
+            const Box::Model* model = box ? box->load<Box::Model>(group.getModel().getSource()) : nullptr;
+            if (!model && box)
             {
-                model = Box::Model::sGetDefault();
+                model = box->load<Box::Model>(Box::Model::DEFAULT_SOURCE);
             }
 
             if (!model)
@@ -145,6 +146,15 @@ namespace Chicane
         return request;
     }
 
+    SceneTraceRequest SceneTraceRequest::sMesh(Box::Engine& inBox, const Box::Mesh* inMesh, float inCellSize)
+    {
+        SceneTraceRequest request;
+        request.shape    = std::make_shared<SceneTraceShapeMesh>(inMesh, &inBox);
+        request.cellSize = std::max(inCellSize, FLT_EPSILON);
+
+        return request;
+    }
+
     SceneTraceRequest SceneTraceRequest::sMesh(
         const Vec3& inOrigin, const Vec3& inDestination, const Box::Mesh* inMesh, float inCellSize
     )
@@ -156,20 +166,41 @@ namespace Chicane
         return request;
     }
 
-    SceneTraceRequest SceneTraceRequest::sMesh(const FileSystem::Path& inMesh, float inCellSize)
+    SceneTraceRequest SceneTraceRequest::sMesh(
+        Box::Engine&     inBox,
+        const Vec3&      inOrigin,
+        const Vec3&      inDestination,
+        const Box::Mesh* inMesh,
+        float            inCellSize
+    )
+    {
+        SceneTraceRequest request = sMesh(inBox, inMesh, inCellSize);
+        request.origin            = inOrigin;
+        request.destination       = inDestination;
+
+        return request;
+    }
+
+    SceneTraceRequest SceneTraceRequest::sMesh(
+        Box::Engine& inBox, const FileSystem::Path& inMesh, float inCellSize
+    )
     {
         SceneTraceRequest request;
-        request.shape    = std::make_shared<SceneTraceShapeMesh>(inMesh);
+        request.shape    = std::make_shared<SceneTraceShapeMesh>(inBox, inMesh);
         request.cellSize = std::max(inCellSize, FLT_EPSILON);
 
         return request;
     }
 
     SceneTraceRequest SceneTraceRequest::sMesh(
-        const Vec3& inOrigin, const Vec3& inDestination, const FileSystem::Path& inMesh, float inCellSize
+        Box::Engine&            inBox,
+        const Vec3&             inOrigin,
+        const Vec3&             inDestination,
+        const FileSystem::Path& inMesh,
+        float                   inCellSize
     )
     {
-        SceneTraceRequest request = sMesh(inMesh, inCellSize);
+        SceneTraceRequest request = sMesh(inBox, inMesh, inCellSize);
         request.origin            = inOrigin;
         request.destination       = inDestination;
 

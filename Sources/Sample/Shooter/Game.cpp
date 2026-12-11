@@ -2,6 +2,7 @@
 
 #include <Chicane/Core/Event/Observable.hpp>
 #include <Chicane/Core/String.hpp>
+#include <Chicane/Runtime/Application.hpp>
 #include <Chicane/Runtime/Instance.hpp>
 #include <Chicane/Runtime/Scene.hpp>
 
@@ -17,7 +18,7 @@ namespace Game
 
     static void postScoreEvents()
     {
-        if (Chicane::Scene* scene = Chicane::Instance::sInstance().getScene().get())
+        if (Chicane::Scene* scene = Chicane::Application::sInstance().getInstance().getScene().get())
         {
             scene->send("score", Chicane::String::sSprint("%u / %u", m_score, m_maxScore));
 
@@ -25,7 +26,7 @@ namespace Game
             {
                 scene->send("victory", "");
 
-                if (Chicane::Window* window = Chicane::Instance::sInstance().getWindow())
+                if (Chicane::Window* window = Chicane::Application::sInstance().getInstance().getWindow())
                 {
                     window->blur();
                 }
@@ -35,8 +36,8 @@ namespace Game
 
     void boot()
     {
-        Chicane::Instance::sInstance().setScene<Scene>();
-        Chicane::Instance::sInstance().setView<HomeView>();
+        Chicane::Application::sInstance().getInstance().setScene<Scene>();
+        Chicane::Application::sInstance().getInstance().setView<HomeView>();
 
         postScoreEvents();
     }
@@ -70,7 +71,7 @@ namespace Game
 
         postScoreEvents();
 
-        if (Chicane::Window* window = Chicane::Instance::sInstance().getWindow())
+        if (Chicane::Window* window = Chicane::Application::sInstance().getInstance().getWindow())
         {
             window->focus();
         }

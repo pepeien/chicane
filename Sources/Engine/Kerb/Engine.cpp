@@ -41,6 +41,8 @@ namespace Chicane
 {
     namespace Kerb
     {
+        static constexpr std::uint32_t OBJECT_LAYER_COUNT = static_cast<std::uint32_t>(ObjectLayer::Count);
+
         struct Engine::Implementation
         {
         public:
@@ -79,6 +81,9 @@ namespace Chicane
             Vec3                                                       gravity;
             bool                                                       bBroadPhaseDirty = false;
             float                                                      accumulator;
+            bool                                                       customPairs[OBJECT_LAYER_COUNT][OBJECT_LAYER_COUNT] = {};
+            bool                                                       customPresetDefined[11]                             = {};
+            bool                                                       customPresetSensor[11]                              = {};
         };
 
         namespace BroadPhaseLayer
@@ -89,7 +94,6 @@ namespace Chicane
             static constexpr std::uint32_t Count = 2;
         }
 
-        static constexpr std::uint32_t OBJECT_LAYER_COUNT       = static_cast<std::uint32_t>(ObjectLayer::Count);
         static constexpr std::uint32_t MAX_COLLISION_SUB_GROUPS = 32;
         static constexpr std::uint32_t MAX_BODIES               = 65536;
         static constexpr std::uint32_t MAX_BODY_MUTEXES         = 0;
@@ -119,11 +123,11 @@ namespace Chicane
             return inLayer == ObjectLayer::NonMoving || inLayer == ObjectLayer::NoCollision;
         }
 
-        static ObjectLayer resolveCreateLayer(const BodyCreateInfo& inCreateInfo)
+        static ObjectLayer resolveCreateLayer(const Engine& inEngine, const BodyCreateInfo& inCreateInfo)
         {
             if (inCreateInfo.bShouldUsePreset)
             {
-                const ObjectLayer layer = resolveCollisionPreset(inCreateInfo.preset, inCreateInfo.motion).layer;
+                const ObjectLayer layer = inEngine.resolveCollisionPreset(inCreateInfo.preset, inCreateInfo.motion).layer;
                 if (layer != ObjectLayer::Auto)
                 {
                     return layer;
@@ -133,11 +137,11 @@ namespace Chicane
             return resolveObjectLayer(inCreateInfo.layer, inCreateInfo.motion);
         }
 
-        static bool resolveCreateSensor(const BodyCreateInfo& inCreateInfo)
+        static bool resolveCreateSensor(const Engine& inEngine, const BodyCreateInfo& inCreateInfo)
         {
             if (inCreateInfo.bShouldUsePreset)
             {
-                const CollisionPresetInfo info = resolveCollisionPreset(inCreateInfo.preset, inCreateInfo.motion);
+                const CollisionPresetInfo info = inEngine.resolveCollisionPreset(inCreateInfo.preset, inCreateInfo.motion);
                 if (info.layer != ObjectLayer::Auto)
                 {
                     return info.bIsSensor || inCreateInfo.bIsSensor;
@@ -234,13 +238,13 @@ namespace Chicane
                  ++index)
             {
                 const ObjectLayer layer = static_cast<ObjectLayer>(index);
-                if (!canCollide(layer, ObjectLayer::NonMoving))
+                if (!::Chicane::Kerb::canCollide(layer, ObjectLayer::NonMoving))
                 {
                     enableLayerPair(objectLayer, layer, ObjectLayer::NonMoving);
                     temporaryPairs.emplace_back(layer, ObjectLayer::NonMoving);
                 }
 
-                if (!canCollide(layer, ObjectLayer::Moving))
+                if (!::Chicane::Kerb::canCollide(layer, ObjectLayer::Moving))
                 {
                     enableLayerPair(objectLayer, layer, ObjectLayer::Moving);
                     temporaryPairs.emplace_back(layer, ObjectLayer::Moving);
@@ -367,13 +371,6 @@ namespace Chicane
             return makeBox(inCreateInfo.bounds.getSize());
         }
 
-        Engine& Engine::sInstance()
-        {
-            static Engine instance;
-
-            return instance;
-        }
-
         const Vec3& Engine::sGetZeroGravity()
         {
             static const Vec3 value = Gravity::sDown(Gravity::Zero);
@@ -488,25 +485,24 @@ namespace Chicane
             }
         }
 
-        void Engine::sSetZeroGravity()
+        void Engine::setZeroGravity()
         {
-            sSetGravity(sGetZeroGravity());
+            setGravity(sGetZeroGravity());
         }
 
-        void Engine::sSetGravity(Planet inPlanet)
+        void Engine::setGravity(Planet inPlanet)
         {
-            sSetGravity(sGetPlanetGravity(inPlanet));
+            setGravity(sGetPlanetGravity(inPlanet));
         }
 
-        void Engine::sSetGravity(const Vec3& inValue)
+        void Engine::setGravity(const Vec3& inValue)
         {
-            Engine& engine = sInstance();
-            if (!engine.m_implementation)
+            if (!m_implementation)
             {
                 return;
             }
 
-            engine.m_implementation->applyGravity(inValue);
+            m_implementation->applyGravity(inValue);
         }
 
         void Engine::applyObjectLayerPair(ObjectLayer inA, ObjectLayer inB, bool bInShouldCollide)
@@ -526,17 +522,112 @@ namespace Chicane
             disableLayerPair(m_implementation->objectLayer, inA, inB);
         }
 
+        static std::uint8_t customPresetIndex(CollisionPreset inPreset)
+        {
+            return static_cast<std::uint8_t>(
+                static_cast<std::uint8_t>(inPreset) - static_cast<std::uint8_t>(CollisionPreset::Custom_0)
+            );
+        }
+
+        static ObjectLayer customPresetLayer(CollisionPreset inPreset)
+        {
+            return static_cast<ObjectLayer>(
+                static_cast<std::uint8_t>(ObjectLayer::Custom_0) + customPresetIndex(inPreset)
+            );
+        }
+
+        bool Engine::hasCustomPreset(CollisionPreset inPreset) const
+        {
+            if (!m_implementation || !isCustomPreset(inPreset))
+            {
+                return false;
+            }
+
+            return m_implementation->customPresetDefined[customPresetIndex(inPreset)];
+        }
+
+        void Engine::defineCollisionPreset(
+            CollisionPreset inPreset, bool bInIsSensor, const std::vector<ObjectLayer>& inLayers
+        )
+        {
+            if (!m_implementation || !isCustomPreset(inPreset))
+            {
+                return;
+            }
+
+            const std::uint8_t index = customPresetIndex(inPreset);
+            const ObjectLayer  layer = customPresetLayer(inPreset);
+            const auto         rank  = [](ObjectLayer inValue) { return static_cast<std::uint8_t>(inValue); };
+
+            for (std::uint32_t other = 0; other < OBJECT_LAYER_COUNT; ++other)
+            {
+                const ObjectLayer otherLayer = static_cast<ObjectLayer>(other);
+                if (m_implementation->customPairs[rank(layer)][other])
+                {
+                    applyObjectLayerPair(layer, otherLayer, false);
+                }
+
+                m_implementation->customPairs[rank(layer)][other] = false;
+                m_implementation->customPairs[other][rank(layer)] = false;
+            }
+
+            m_implementation->customPresetDefined[index] = true;
+            m_implementation->customPresetSensor[index]  = bInIsSensor;
+
+            for (const ObjectLayer other : inLayers)
+            {
+                if (rank(other) >= OBJECT_LAYER_COUNT || other == ObjectLayer::NoCollision)
+                {
+                    continue;
+                }
+
+                m_implementation->customPairs[rank(layer)][rank(other)] = true;
+                m_implementation->customPairs[rank(other)][rank(layer)] = true;
+                applyObjectLayerPair(layer, other, true);
+            }
+        }
+
+        CollisionPresetInfo Engine::resolveCollisionPreset(CollisionPreset inPreset, MotionType inMotion) const
+        {
+            CollisionPresetInfo info = Kerb::resolveCollisionPreset(inPreset, inMotion);
+            if (info.layer != ObjectLayer::Auto || !hasCustomPreset(inPreset))
+            {
+                return info;
+            }
+
+            info.layer     = customPresetLayer(inPreset);
+            info.bIsSensor = m_implementation->customPresetSensor[customPresetIndex(inPreset)];
+
+            return info;
+        }
+
+        bool Engine::canCollide(ObjectLayer inA, ObjectLayer inB) const
+        {
+            if (isCustomLayer(inA) || isCustomLayer(inB))
+            {
+                if (!m_implementation)
+                {
+                    return false;
+                }
+
+                const auto rank = [](ObjectLayer inLayer) { return static_cast<std::uint8_t>(inLayer); };
+                if (rank(inA) >= OBJECT_LAYER_COUNT || rank(inB) >= OBJECT_LAYER_COUNT)
+                {
+                    return false;
+                }
+
+                return m_implementation->customPairs[rank(inA)][rank(inB)];
+            }
+
+            return Kerb::canCollide(inA, inB);
+        }
+
         Engine::Engine()
             : m_implementation(std::make_unique<Implementation>())
-        {
-            setObjectLayerPairCallback([this](ObjectLayer inA, ObjectLayer inB, bool bInShouldCollide)
-                                       { applyObjectLayerPair(inA, inB, bInShouldCollide); });
-        }
+        {}
 
         Engine::~Engine()
         {
-            setObjectLayerPairCallback({});
-
             if (!m_implementation)
             {
                 return;
@@ -688,8 +779,8 @@ namespace Chicane
             }
 
             const bool        bIsStatic = inCreateInfo.motion == MotionType::Static;
-            const ObjectLayer layer     = resolveCreateLayer(inCreateInfo);
-            const bool        bSensor   = resolveCreateSensor(inCreateInfo);
+            const ObjectLayer layer     = resolveCreateLayer(*this, inCreateInfo);
+            const bool        bSensor   = resolveCreateSensor(*this, inCreateInfo);
 
             JPH::BodyCreationSettings settings(
                 shape,

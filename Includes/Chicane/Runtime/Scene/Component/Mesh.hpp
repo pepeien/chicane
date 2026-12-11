@@ -40,6 +40,7 @@ namespace Chicane
         CMesh();
 
     protected:
+        void onLoad() override;
         void onAttachment(Object* inRoot) override;
         void onTick(float inDeltaTime) override;
         void onPropertyEdited(const String& inName) override;

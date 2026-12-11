@@ -1,10 +1,74 @@
 #include "Chicane/Runtime/Application.hpp"
 
+#include <algorithm>
+#include <cstdlib>
+#include <mutex>
+#include <vector>
+
+#include "Chicane/Core/Log.hpp"
 #include "Chicane/Core/Program/Option.hpp"
 
 namespace Chicane
 {
     inline const std::vector<String> EMPTY_ARG_VALUES = {};
+
+    static thread_local Application* t_current = nullptr;
+    static std::mutex                g_applicationsMutex;
+    static std::vector<Application*> g_applications;
+
+    Application& Application::sInstance()
+    {
+        if (t_current)
+        {
+            return *t_current;
+        }
+
+        std::lock_guard<std::mutex> lock(g_applicationsMutex);
+        if (!g_applications.empty())
+        {
+            return *g_applications.front();
+        }
+
+        Log::error("No Application is running");
+        std::abort();
+    }
+
+    void Application::sBind(Application* inApplication)
+    {
+        t_current = inApplication;
+    }
+
+    Application* Application::sBound()
+    {
+        return t_current;
+    }
+
+    void Application::sRegister(Application* inApplication)
+    {
+        if (!inApplication)
+        {
+            return;
+        }
+
+        std::lock_guard<std::mutex> lock(g_applicationsMutex);
+        if (std::find(g_applications.begin(), g_applications.end(), inApplication) == g_applications.end())
+        {
+            g_applications.push_back(inApplication);
+        }
+    }
+
+    void Application::sUnregister(Application* inApplication)
+    {
+        if (!inApplication)
+        {
+            return;
+        }
+
+        std::lock_guard<std::mutex> lock(g_applicationsMutex);
+        g_applications.erase(
+            std::remove(g_applications.begin(), g_applications.end(), inApplication), g_applications.end()
+        );
+    }
 
     ApplicationArgs Application::sParseArgs(int inArgCount, char* inArgValues[])
     {
@@ -55,9 +119,45 @@ namespace Chicane
         return args;
     }
 
+    Application::Application()
+        : m_args({}),
+          m_instance(std::make_unique<Instance>(*this))
+    {
+        sBind(this);
+        sRegister(this);
+    }
+
     Application::Application(int inArgCount, char* inArgValues[])
-        : m_args(sParseArgs(inArgCount, inArgValues))
-    {}
+        : m_args(sParseArgs(inArgCount, inArgValues)),
+          m_instance(std::make_unique<Instance>(*this))
+    {
+        sBind(this);
+        sRegister(this);
+    }
+
+    Application::~Application()
+    {
+        if (m_instance)
+        {
+            m_instance->stop();
+        }
+
+        sUnregister(this);
+        if (t_current == this)
+        {
+            t_current = nullptr;
+        }
+    }
+
+    Instance& Application::getInstance()
+    {
+        return *m_instance;
+    }
+
+    const Instance& Application::getInstance() const
+    {
+        return *m_instance;
+    }
 
     const ApplicationArgs& Application::getArgs() const
     {
@@ -78,5 +178,22 @@ namespace Chicane
         }
 
         return found->second;
+    }
+
+    std::vector<FileSystem::Path> Application::getArgPaths(const String& inName) const
+    {
+        std::vector<FileSystem::Path> paths;
+
+        for (const String& value : getArgValues(inName))
+        {
+            if (value.isEmpty())
+            {
+                continue;
+            }
+
+            paths.emplace_back(value);
+        }
+
+        return paths;
     }
 }

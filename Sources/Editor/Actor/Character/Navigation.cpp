@@ -10,6 +10,7 @@
 #include <Chicane/Grid/Component/Viewport.hpp>
 #include <Chicane/Runtime/Instance.hpp>
 
+#include "Editor/Application.hpp"
 #include "Editor/Scene.hpp"
 
 namespace Editor
@@ -300,7 +301,7 @@ namespace Editor
             character->setAbsoluteTranslation(pivot - forward * distance);
         };
 
-        const std::shared_ptr<Chicane::Scene> scene = Chicane::Instance::sInstance().getScene();
+        Chicane::Scene* scene = character->getScene();
         if (scene && !scene->ownsObjects())
         {
             scene->runOnOwner(commit);
@@ -356,15 +357,30 @@ namespace Editor
             return;
         }
 
-        if (std::shared_ptr<Scene> scene = std::dynamic_pointer_cast<Scene>(Chicane::Instance::sInstance().getScene()))
+        const auto blocks = [this](const std::shared_ptr<Chicane::Scene>& inScene) -> bool
         {
-            if (Gizmo* gizmo = scene->getGizmo())
+            const std::shared_ptr<Scene> scene = std::dynamic_pointer_cast<Scene>(inScene);
+            if (!scene)
             {
-                if (gizmo->isDragging() || (has(Chicane::Input::MouseButton::Left) && gizmo->isHandleHovered()))
-                {
-                    return;
-                }
+                return false;
             }
+
+            Gizmo* gizmo = scene->getGizmo();
+            if (!gizmo)
+            {
+                return false;
+            }
+
+            return gizmo->isDragging() ||
+                   (has(Chicane::Input::MouseButton::Left) && gizmo->isHandleHovered());
+        };
+
+        if (
+            blocks(Application::sInstance().getViewerScene()) ||
+            blocks(Application::sInstance().getHomeScene())
+        )
+        {
+            return;
         }
 
         if (has(Chicane::Input::MouseButton::Middle))
@@ -434,7 +450,7 @@ namespace Editor
 
     bool Navigation::isViewportHovered() const
     {
-        std::shared_ptr<Chicane::Grid::View> view = Chicane::Instance::sInstance().getView();
+        std::shared_ptr<Chicane::Grid::View> view = Application::sInstance().getView();
         if (!view)
         {
             return true;

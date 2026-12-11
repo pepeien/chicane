@@ -1,7 +1,6 @@
 #pragma once
 
 #include <cstdint>
-#include <vector>
 
 #include "Chicane/Core/Reflection.hpp"
 #include "Chicane/Core/String.hpp"
@@ -40,11 +39,6 @@ namespace Chicane
         {
             return inPreset >= CollisionPreset::Custom_0 && inPreset <= CollisionPreset::Custom_10;
         }
-
-        CHICANE_KERB bool hasCustomPreset(CollisionPreset inPreset);
-        CHICANE_KERB void defineCollisionPreset(
-            CollisionPreset inPreset, bool bInIsSensor, const std::vector<ObjectLayer>& inLayers
-        );
     }
 
     CHICANE_KERB String toString(Kerb::CollisionPreset inValue);

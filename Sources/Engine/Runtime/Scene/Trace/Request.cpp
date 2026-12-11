@@ -1,6 +1,7 @@
 #include "Chicane/Runtime/Scene/Trace/Request.reflected.hpp"
 
 #include "Chicane/Kerb/Collision/Preset/Info.hpp"
+#include "Chicane/Kerb/Engine.hpp"
 #include "Chicane/Kerb/Motion/Type.hpp"
 #include "Chicane/Kerb/Object/Layer.hpp"
 
@@ -38,7 +39,9 @@ namespace Chicane
         if (inPhysics.body.bShouldUsePreset)
         {
             const Kerb::ObjectLayer layer =
-                Kerb::resolveCollisionPreset(inPhysics.body.preset, inPhysics.body.motion).layer;
+                inPhysics.getKerb()
+                    ? inPhysics.getKerb()->resolveCollisionPreset(inPhysics.body.preset, inPhysics.body.motion).layer
+                    : Kerb::resolveCollisionPreset(inPhysics.body.preset, inPhysics.body.motion).layer;
             if (layer != Kerb::ObjectLayer::Auto)
             {
                 return layer;
@@ -85,7 +88,15 @@ namespace Chicane
             return false;
         }
 
-        const Kerb::ObjectLayer trace = Kerb::resolveCollisionPreset(preset, Kerb::MotionType::Dynamic).layer;
+        const Kerb::ObjectLayer trace =
+            physics->getKerb()
+                ? physics->getKerb()->resolveCollisionPreset(preset, Kerb::MotionType::Dynamic).layer
+                : Kerb::resolveCollisionPreset(preset, Kerb::MotionType::Dynamic).layer;
+
+        if (Kerb::Engine* kerb = physics->getKerb())
+        {
+            return kerb->canCollide(trace, physicsLayer(*physics));
+        }
 
         return Kerb::canCollide(trace, physicsLayer(*physics));
     }

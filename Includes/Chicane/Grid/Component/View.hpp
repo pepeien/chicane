@@ -35,6 +35,8 @@ namespace Chicane
             CH_CONSTRUCTOR()
             View();
 
+            explicit View(Box::Engine* inBox);
+
             CH_CONSTRUCTOR()
             View(const FileSystem::Path& inTemplate, const FileSystem::Path& inStyle = {});
 
@@ -78,6 +80,9 @@ namespace Chicane
             // Draw
             void collectDrawables(std::vector<Component*>& outComponents);
 
+            Box::Engine* getBox() const;
+            void setBox(Box::Engine* inBox);
+
         protected:
             static void sAppendDrawables(Component* inComponent, std::vector<Component*>& outComponents);
 
@@ -110,6 +115,8 @@ namespace Chicane
 
             // Script
             Script::Bus                     m_bus;
+
+            Box::Engine*                    m_box = nullptr;
         };
     }
 }

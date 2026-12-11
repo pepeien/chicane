@@ -523,6 +523,11 @@ namespace Chicane
                     continue;
                 }
 
+                if (!id.isEmpty() && !attachment->getId().isEmpty() && !attachment->getId().equals(id))
+                {
+                    continue;
+                }
+
                 unique = attachment;
                 count++;
             }
@@ -581,7 +586,6 @@ namespace Chicane
             }
 
             instance->setOrigin(ObjectOrigin::Instance);
-            applyAttributes(*instance, inNode);
 
             const bool bHasActor = static_cast<bool>(actor);
 
@@ -599,6 +603,8 @@ namespace Chicane
             {
                 instance->attachTo(inParent);
             }
+
+            applyAttributes(*instance, inNode);
 
             std::unordered_set<Object*> childConsumed;
             for (XmlNode child : inNode.getChildren())

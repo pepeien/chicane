@@ -17,8 +17,7 @@ Apple::Apple()
       m_fallRate(std::max(0.001f, (static_cast<float>(rand()) / static_cast<float>(RAND_MAX)) * 0.02f)),
       m_startPosition(Chicane::Vec3::sZero()),
       m_meshComponent(nullptr),
-      m_physics(nullptr),
-      m_hitSound(nullptr)
+      m_physics(nullptr)
 {
     setCanTick(true);
     setCanCollide(true);
@@ -65,11 +64,11 @@ void Apple::onCollision(const Chicane::Actor* inSubject)
     setAbsoluteTranslation(m_startPosition);
 }
 
-void Apple::onHit(const Chicane::Actor* inSubject)
+bool Apple::onHit(const Chicane::Actor*)
 {
     if (!canTick() || getAbsoluteTranslation().z < 0.0f)
     {
-        return;
+        return false;
     }
 
     setCanTick(false);
@@ -87,16 +86,7 @@ void Apple::onHit(const Chicane::Actor* inSubject)
 
     Game::incrementScore(1);
 
-    if (!m_hitSound)
-    {
-        m_hitSound = getScene()->createComponent<Chicane::CSound>();
-        m_hitSound->setOrigin(Chicane::ObjectOrigin::Spawned);
-        m_hitSound->load("Assets/Sample/Shooter/Sounds/Hit.bsnd");
-        m_hitSound->attachTo(this);
-        m_hitSound->activate();
-    }
-
-    m_hitSound->play();
+    return true;
 }
 
 void Apple::setInitialPosition(const Chicane::Vec3& inPosition)

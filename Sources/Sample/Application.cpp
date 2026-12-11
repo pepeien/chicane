@@ -7,6 +7,10 @@
 
 #include "Sample/Shooter/Game.hpp"
 
+#if defined(CHICANE_EDITOR)
+    #include "Editor/Application.hpp"
+#endif
+
 Application::Application(int inArgCount, char* inArgValues[])
     : Chicane::Application(inArgCount, inArgValues)
 {
@@ -17,22 +21,29 @@ Application::Application(int inArgCount, char* inArgValues[])
     createInfo.window.display = 0;
     createInfo.window.type    = Chicane::WindowType::Windowed;
     createInfo.window.backend = Chicane::WindowBackend::Vulkan;
+    createInfo.modules        = getArgPaths("module");
 
     // Setup
     createInfo.onSetup = [this]()
     {
         initController();
         initScene();
+#if defined(CHICANE_EDITOR)
+        if (hasArg("editor"))
+        {
+            Editor::attach({});
+        }
+#endif
     };
 
-    Chicane::Instance::sInstance().run(createInfo);
+    getInstance().run(createInfo);
 }
 
 void Application::initController()
 {
     m_controller = std::make_unique<Chicane::Controller>();
-
-    Chicane::Instance::sInstance().setController(m_controller.get());
+    m_controller->bindWindow(getInstance().getWindow());
+    getInstance().setController(m_controller.get());
 }
 
 void Application::initScene()

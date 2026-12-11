@@ -227,7 +227,9 @@ namespace Chicane
                 for (std::uint32_t slot = 0; slot < VIEW_TARGET_MAX; slot++)
                 {
                     RHI::Image image              = placeholder;
-                    const bool bSlotZeroAndHandle = static_cast<bool>(slot == 0 && rhi->sceneColor.handle);
+                    const bool bSlotZeroAndHandle = static_cast<bool>(
+                        slot == 0 && rhi->sceneColor.handle && !m_backend->isOverlayPass()
+                    );
 
                     if (bSlotZeroAndHandle)
                     {

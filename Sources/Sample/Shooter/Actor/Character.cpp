@@ -3,6 +3,8 @@
 #include <cmath>
 
 #include <Chicane/Runtime/Instance.hpp>
+#include <Chicane/Runtime/Scene.hpp>
+#include <Chicane/Runtime/Scene/Object/Origin.hpp>
 
 #include "Sample/Shooter/Actor/Apple.hpp"
 #include "Sample/Shooter/Component/Wand.hpp"
@@ -14,6 +16,23 @@ constexpr inline float JUMP_SPEED       = 45.0f;
 constexpr inline float GAMEPAD_DEADZONE = 0.3f;
 constexpr inline float LOOK_MOUSE_SCALE = 0.5f;
 
+static Chicane::Window* sceneWindow(const Chicane::Object& inObject)
+{
+    Chicane::Scene* scene = inObject.getScene();
+    if (!scene)
+    {
+        return nullptr;
+    }
+
+    Chicane::Instance* instance = scene->getInstance();
+    if (!instance)
+    {
+        return nullptr;
+    }
+
+    return instance->getWindow();
+}
+
 Character::Character()
     : Chicane::ACharacter(),
       m_bIsMovingForward(false),
@@ -24,6 +43,7 @@ Character::Character()
       m_padRight(0.0f),
       m_camera(nullptr),
       m_victorySound(nullptr),
+      m_hitSound(nullptr),
       m_scoreWatch()
 {}
 
@@ -46,6 +66,16 @@ void Character::onLoad()
 
     m_victorySound = getScene()->getComponent<Chicane::CSound>(VICTORY_SOUND_ID);
 
+    m_hitSound = getScene()->createComponent<Chicane::CSound>();
+    if (m_hitSound)
+    {
+        m_hitSound->setOrigin(Chicane::ObjectOrigin::Native);
+        m_hitSound->setId(HIT_SOUND_ID);
+        m_hitSound->attachTo(this);
+        m_hitSound->load("Assets/Sample/Shooter/Sounds/Hit.bsnd");
+        m_hitSound->activate();
+    }
+
     m_scoreWatch = Game::watchScore(
         [this](std::uint32_t)
         {
@@ -61,12 +91,27 @@ void Character::onLoad()
         }
     );
 
-    if (Chicane::Controller* controller = Chicane::Instance::sInstance().getController())
+    Scene* game = dynamic_cast<Scene*>(getScene());
+    if (!game)
     {
-        controller->attachTo(this);
+        return;
     }
 
-    if (Chicane::Window* window = Chicane::Instance::sInstance().getWindow())
+    Chicane::Instance* instance = game->getInstance();
+    if (!instance)
+    {
+        return;
+    }
+
+    if (Chicane::Controller* controller = instance->getController())
+    {
+        if (!controller->isAttached())
+        {
+            controller->attachTo(this);
+        }
+    }
+
+    if (Chicane::Window* window = sceneWindow(*this))
     {
         window->focus();
     }
@@ -241,9 +286,13 @@ void Character::onLeftClick()
         return;
     }
 
-    if (!Chicane::Instance::sInstance().getWindow()->isFocused())
+    Chicane::Window* window = sceneWindow(*this);
+    if (!window || !window->isFocused())
     {
-        Chicane::Instance::sInstance().getWindow()->focus();
+        if (window)
+        {
+            window->focus();
+        }
 
         return;
     }
@@ -253,7 +302,10 @@ void Character::onLeftClick()
 
 void Character::onRightClick()
 {
-    Chicane::Instance::sInstance().getWindow()->switchFocus();
+    if (Chicane::Window* window = sceneWindow(*this))
+    {
+        window->switchFocus();
+    }
 }
 
 void Character::onMoveKey(Chicane::Input::KeyboardButton inButton, bool bInIsHeld)
@@ -289,7 +341,8 @@ void Character::onMoveKey(Chicane::Input::KeyboardButton inButton, bool bInIsHel
 
 void Character::refreshMoveInput()
 {
-    if (!Chicane::Instance::sInstance().getWindow()->isFocused())
+    Chicane::Window* window = sceneWindow(*this);
+    if (!window || !window->isFocused())
     {
         setMoveInput(0.0f, 0.0f);
 
@@ -304,10 +357,9 @@ void Character::refreshMoveInput()
 
 void Character::onShoot()
 {
-    Chicane::Instance& application = Chicane::Instance::sInstance();
-
-    Chicane::CCamera* view = camera();
-    if (!application.getWindow()->isFocused() || !view)
+    Chicane::Window*  window = sceneWindow(*this);
+    Chicane::CCamera* view   = camera();
+    if (!window || !window->isFocused() || !view)
     {
         return;
     }
@@ -346,7 +398,10 @@ void Character::onShoot()
 
             if (Apple* apple = dynamic_cast<Apple*>(current))
             {
-                apple->onHit(this);
+                if (apple->onHit(this) && m_hitSound)
+                {
+                    m_hitSound->play();
+                }
 
                 getScene()->removeActor(apple);
             }
@@ -374,7 +429,8 @@ Chicane::CCamera* Character::camera()
 void Character::onLook(float inX, float inY)
 {
     Chicane::CCamera* view = camera();
-    if (!Chicane::Instance::sInstance().getWindow()->isFocused() || !view)
+    Chicane::Window* window = sceneWindow(*this);
+    if (!window || !window->isFocused() || !view)
     {
         return;
     }
@@ -386,7 +442,8 @@ void Character::onLook(float inX, float inY)
 
 void Character::onJump()
 {
-    if (!Chicane::Instance::sInstance().getWindow()->isFocused())
+    Chicane::Window* window = sceneWindow(*this);
+    if (!window || !window->isFocused())
     {
         return;
     }

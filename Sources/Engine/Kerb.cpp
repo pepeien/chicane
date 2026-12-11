@@ -1,5 +1,7 @@
 #include "Chicane/Kerb.hpp"
 
+#include <atomic>
+
 #include <Jolt/Jolt.h>
 #include <Jolt/Core/Factory.h>
 #include <Jolt/RegisterTypes.h>
@@ -8,11 +10,11 @@ namespace Chicane
 {
     namespace Kerb
     {
-        static bool g_bWasInitialized = false;
+        static std::atomic<int> g_users {0};
 
         void init()
         {
-            if (g_bWasInitialized)
+            if (g_users.fetch_add(1) != 0)
             {
                 return;
             }
@@ -22,13 +24,11 @@ namespace Chicane
             JPH::Factory::sInstance = new JPH::Factory();
 
             JPH::RegisterTypes();
-
-            g_bWasInitialized = true;
         }
 
         void shutdown()
         {
-            if (!g_bWasInitialized)
+            if (g_users.fetch_sub(1) != 1)
             {
                 return;
             }
@@ -37,8 +37,6 @@ namespace Chicane
 
             delete JPH::Factory::sInstance;
             JPH::Factory::sInstance = nullptr;
-
-            g_bWasInitialized = false;
         }
     }
 }

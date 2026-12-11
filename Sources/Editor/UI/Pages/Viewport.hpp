@@ -1,11 +1,15 @@
 #pragma once
 
+#include <memory>
+
+#include <Chicane/Core/Event/Subscription.hpp>
 #include <Chicane/Core/Input/Keyboard/Button/Modifier.hpp>
 #include <Chicane/Core/Math/Vec/Vec2.hpp>
 #include <Chicane/Core/Reflection.hpp>
 #include <Chicane/Core/String.hpp>
 #include <Chicane/Core/Xml.hpp>
 #include <Chicane/Grid/Component/Dock.hpp>
+#include <Chicane/Runtime/Controller.hpp>
 #include <Chicane/Runtime/Scene/Object.hpp>
 
 #include "Editor/UI/Component/Attributes/CoordinateSpace.hpp"
@@ -24,6 +28,7 @@ namespace Editor
         public:
             CH_CONSTRUCTOR()
             Viewport(const Chicane::XmlNode& inNode);
+            ~Viewport() override;
 
         protected:
             void onTick(float) override;
@@ -107,6 +112,8 @@ namespace Editor
             void selectAsset(const Chicane::String& inName);
             void applyGizmo(const Chicane::String& inKind);
             void bindCursor();
+            void unbindCursor();
+            void bindInput(Chicane::Controller* inController);
             void refreshAttributes();
             void rebuildAttributes();
             void syncAttributeValues();
@@ -119,6 +126,8 @@ namespace Editor
             Chicane::Vec2                          m_cursor;
             Chicane::Input::KeyboardButtonModifier m_modifiers;
             bool                                   m_bIsLeft;
+            std::shared_ptr<bool>                  m_bIsListening;
+            Chicane::Controller::PawnSubscription  m_pawnSubscription;
         };
 
         Viewport* findViewport(Chicane::Grid::Component* inComponent);

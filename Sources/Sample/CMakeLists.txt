@@ -70,12 +70,13 @@ set_target_properties(
 target_include_directories(${HOST} PRIVATE ${CHICANE_SOURCES_DIR})
 target_link_libraries(${HOST} PRIVATE Chicane::Sample)
 
+if (CHICANE_EDITOR)
+    target_link_libraries(${HOST} PRIVATE Chicane::Editor)
+    target_compile_definitions(${HOST} PRIVATE CHICANE_EDITOR=1)
+endif()
+
 CH_ADD_COMPILER(${HOST})
 
 ######################### Dependencies #########################
 add_dependencies(${GAME} ${CHICANE_SAMPLE_ASSETS_TARGET_NAME})
 add_dependencies(${HOST} ${GAME})
-
-if (TARGET ${CHICANE_EDITOR_TARGET_NAME})
-    add_dependencies(${CHICANE_EDITOR_TARGET_NAME} ${GAME})
-endif()

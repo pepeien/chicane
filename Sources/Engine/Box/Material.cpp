@@ -26,7 +26,7 @@ namespace Chicane
 
         const Material* Material::sGetDefault()
         {
-            return Box::load<Material>(DEFAULT_SOURCE);
+            return nullptr;
         }
 
         Material::Material(const FileSystem::Path& inFilepath)

@@ -17,7 +17,28 @@
 
 namespace Chicane
 {
+    class Instance;
     class Scene;
+    namespace Box
+    {
+        class Engine;
+    }
+    namespace Drift
+    {
+        class Engine;
+    }
+    namespace Kerb
+    {
+        class Engine;
+    }
+    namespace Screech
+    {
+        class Manager;
+    }
+    namespace Smoke
+    {
+        class Engine;
+    }
 
     CH_TYPE(Manual)
     class CHICANE_RUNTIME Object : public Transformable, public Serializable
@@ -134,10 +155,6 @@ namespace Chicane
         void notifyPropertyEdited(const String& inName);
         bool applySerializedField(const String& inName, const String& inValue);
 
-    protected:
-        void bindAttributes();
-        void applyDefaultBounds();
-
         template <typename T = Scene>
         T* getScene() const
         {
@@ -148,6 +165,17 @@ namespace Chicane
 
             return static_cast<T*>(m_scene);
         }
+
+        Instance* getInstance() const;
+        Box::Engine* getBox() const;
+        Kerb::Engine* getKerb() const;
+        Drift::Engine* getDrift() const;
+        Screech::Manager* getScreech() const;
+        Smoke::Engine* getSmoke() const;
+
+    protected:
+        void bindAttributes();
+        void applyDefaultBounds();
 
     private:
         void setScene(Scene* inScene);

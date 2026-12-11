@@ -9,6 +9,7 @@
 #include <Chicane/Core/Math/Vec.hpp>
 #include <Chicane/Core/Window.hpp>
 #include <Chicane/Renderer/Instance.hpp>
+#include <Chicane/Runtime/Application.hpp>
 #include <Chicane/Runtime/Instance.hpp>
 #include <Chicane/Runtime/Preview/Service.hpp>
 
@@ -65,7 +66,8 @@ void PreviewScene::onTick(float)
         const Chicane::FileSystem::Path& asset = m_assets.at(m_index);
         Chicane::PreviewService::sInstance().clear(*this);
 
-        const bool bAsset = static_cast<bool>(Chicane::Box::embedPreview(asset));
+        const bool bAsset =
+            static_cast<bool>(Chicane::Application::sInstance().getInstance().getBox().embedPreview(asset));
 
         if (bAsset)
         {
@@ -109,7 +111,7 @@ void PreviewScene::onFrame()
         return;
     }
 
-    Chicane::Renderer::Instance*    renderer = Chicane::Instance::sInstance().getRenderer();
+    Chicane::Renderer::Instance*    renderer = Chicane::Application::sInstance().getInstance().getRenderer();
     std::unique_ptr<Chicane::Image> image    = renderer ? renderer->captureScreen() : nullptr;
     if (!image && frames < WARMUP_FRAMES + CAPTURE_RETRIES)
     {
@@ -129,7 +131,8 @@ void PreviewScene::onFrame()
             std::cout << "Generated a preview for [" << asset.toString() << "]" << std::endl;
         }
 
-        const bool bAsset = !bHasImageAndImage && (Chicane::Box::embedPreview(asset));
+        const bool bAsset =
+            !bHasImageAndImage && (Chicane::Application::sInstance().getInstance().getBox().embedPreview(asset));
 
         if (bAsset)
         {

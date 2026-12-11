@@ -24,6 +24,7 @@ namespace Chicane
     protected:
         void onPropertyEdited(const String& inName) override;
         void onAttachment(Object* inParent) override;
+        void onUnload() override;
 
     public:
         CH_FUNCTION()
@@ -32,11 +33,15 @@ namespace Chicane
         CH_FUNCTION()
         void play();
 
+        CH_FUNCTION()
+        void stop();
+
     public:
         CH_FIELD()
         FileSystem::Path sound;
 
     protected:
         Screech::Sound m_instance;
+        bool           m_bIsLoaded;
     };
 }

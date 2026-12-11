@@ -2,11 +2,19 @@
 
 #include <array>
 #include <atomic>
+#include <functional>
 #include <map>
 #include <memory>
 #include <thread>
+#include <utility>
 #include <vector>
 
+#include "Chicane/Box.hpp"
+#include "Chicane/Box/Engine.hpp"
+#include "Chicane/Drift/Engine.hpp"
+#include "Chicane/Kerb/Engine.hpp"
+#include "Chicane/Screech/Manager.hpp"
+#include "Chicane/Smoke/Engine.hpp"
 #include "Chicane/Core/FileSystem/Path.hpp"
 #include "Chicane/Core/Math/Bounds/2D.hpp"
 #include "Chicane/Core/Math/Vec/Vec4.hpp"
@@ -32,6 +40,8 @@
 
 namespace Chicane
 {
+    class Application;
+
     class CHICANE_RUNTIME Instance
     {
     public:
@@ -46,22 +56,26 @@ namespace Chicane
 
         using ViewTargetMap = std::map<String, InstanceViewTargetBinding>;
 
-    public:
-        static Instance& sInstance();
+        friend class Application;
 
     public:
+        explicit Instance(Application& inApplication);
+        ~Instance();
+
         Instance(const Instance&)            = delete;
         Instance& operator=(const Instance&) = delete;
 
         Instance(Instance&&)            = delete;
         Instance& operator=(Instance&&) = delete;
 
-    private:
-        Instance();
-
     public:
         // Lifecycle
         void run(const InstanceCreateInfo& inCreateInfo);
+        void start(const InstanceCreateInfo& inCreateInfo);
+        void stop();
+        void frame();
+        bool isOpen() const;
+        void setCloseCallback(std::function<void()> inCallback);
 
         // Telemetry
         const InstanceTelemetry& getTelemetry() const;
@@ -82,7 +96,7 @@ namespace Chicane
         );
 
         template <class T = Scene>
-        std::shared_ptr<T> getScene()
+        std::shared_ptr<T> getScene() const
         {
             std::shared_ptr<Scene> scene = std::atomic_load_explicit(&m_scene, std::memory_order_acquire);
 
@@ -103,6 +117,7 @@ namespace Chicane
             }
 
             std::shared_ptr<Scene> scene = std::make_shared<T>(std::forward<Params>(inParams)...);
+            scene->setInstance(this);
             scene->load();
 
             std::atomic_store_explicit(&m_scene, scene, std::memory_order_release);
@@ -117,6 +132,7 @@ namespace Chicane
                 return;
             }
 
+            inScene->setInstance(this);
             std::atomic_store_explicit(&m_scene, inScene, std::memory_order_release);
 
             m_sceneObservable.next(getScene());
@@ -130,7 +146,7 @@ namespace Chicane
 
         // UI
         template <class T = Grid::View>
-        std::shared_ptr<T> getView()
+        std::shared_ptr<T> getView() const
         {
             std::shared_ptr<Grid::View> view = std::atomic_load_explicit(&m_view, std::memory_order_acquire);
 
@@ -145,7 +161,8 @@ namespace Chicane
         template <class T, typename... Params>
         void setView(Params... inParams)
         {
-            std::shared_ptr<Grid::View> view = std::make_shared<T>(std::forward<Params>(inParams)...);
+            std::shared_ptr<Grid::View> view = std::make_shared<T>(&m_box, std::forward<Params>(inParams)...);
+            view->setBox(&m_box);
 
             std::atomic_store_explicit(&m_view, view, std::memory_order_release);
 
@@ -166,12 +183,27 @@ namespace Chicane
         Vec<2, std::uint32_t> getScreenViewport() const;
         Bounds2D getScreenViewportRect() const;
 
-        void setViewTarget(const String& inName, CView* inView);
+        void setViewTarget(const String& inName, CView* inView, Scene* inWorld = nullptr);
+        CView* getViewTargetView(const String& inName) const;
 
         // Renderer
         bool hasRenderer() const;
         Renderer::Instance* getRenderer() const;
         void setRenderer(WindowBackend inBackend);
+
+        // Systems
+        Box::Engine& getBox();
+        const Box::Engine& getBox() const;
+        bool hasKerb() const;
+        Kerb::Engine& getKerb();
+        const Kerb::Engine& getKerb() const;
+        Drift::Engine& getDrift();
+        const Drift::Engine& getDrift() const;
+        bool hasScreech() const;
+        Screech::Manager& getScreech();
+        const Screech::Manager& getScreech() const;
+        Smoke::Engine& getSmoke();
+        const Smoke::Engine& getSmoke() const;
 
         // Debug
         void pushTrace(const SceneTraceRequest& inRequest);
@@ -190,18 +222,20 @@ namespace Chicane
         void shutdownModules();
 
         void initBox();
+        void shutdownBox();
+        void uploadBoxAsset(const Box::Asset* inAsset);
 
-        void initKerb();
+        void initEngines();
+        void shutdownEngines();
 
-        void initDrift();
-        void shutdownDrift();
-
-        void initScreech();
-
-        void initSmoke();
-        void shutdownSmoke();
+        void bindOwner();
+        void bindWorld(Scene* inScene);
 
         // Lifecycle
+        static void sRegister(Instance* inInstance);
+        static void sUnregister(Instance* inInstance);
+        static void sFrameAll();
+        static void sStopOthers(Instance* inKeep);
         void render();
         void queueBoxPreviews();
         void snapshotRendererState();
@@ -211,7 +245,9 @@ namespace Chicane
         // Scene
         void initScene();
         void shutdownScene();
+        void dropScene();
         void tickScene();
+        void tickViewTargetScenes(Scene* inHost, float inDelta);
 
         void buildSceneCommands(std::shared_ptr<Scene> inScene);
 
@@ -220,10 +256,22 @@ namespace Chicane
         void shutdownUI();
         void tickUI();
 
+        void importViewAssets(const std::shared_ptr<Grid::View>& inView);
         void snapshotScreenViewport(const std::shared_ptr<Grid::View>& inView);
-        void snapshotViewTargets(const std::shared_ptr<Grid::View>& inView);
+        void snapshotViewTargets();
+        void applyViewTargetSizes(const std::map<String, std::pair<std::uint32_t, std::uint32_t>>& inSizes);
+        void collectViewportSizes(
+            const std::shared_ptr<Grid::View>&                         inView,
+            std::map<String, std::pair<std::uint32_t, std::uint32_t>>& outSizes
+        ) const;
 
-        void buildUICommands(std::shared_ptr<Grid::View> inView);
+        void buildUICommands(
+            std::shared_ptr<Grid::View>               inView,
+            std::vector<Renderer::DrawPoly2DCommand>& ioBuffers,
+            std::vector<Grid::Component*>&            ioDrawables,
+            std::atomic<std::size_t>&                 ioWriteIndex,
+            std::atomic<std::size_t>&                 ioReadIndex
+        );
 
     private:
         // Status
@@ -261,6 +309,21 @@ namespace Chicane
 
         // Window
         std::unique_ptr<Window>                  m_window;
+        WindowSizeSubscription                   m_windowSizeSubscription;
+
+        Application*                             m_application = nullptr;
+        std::function<void()>                    m_onFrame;
+        std::function<void()>                    m_onClosed;
+        bool                                     m_bStarted = false;
+
+        Box::Engine                              m_box;
+        Drift::Engine                            m_drift;
+        Smoke::Engine                            m_smoke;
+        std::unique_ptr<Kerb::Engine>            m_kerb;
+        std::unique_ptr<Screech::Manager>        m_screech;
+
+        Box::AssetSubscription                   m_boxSubscription;
+        Box::PreviewSubscription                 m_boxPreviewSubscription;
 
         // Renderer
         std::unique_ptr<Renderer::Instance>      m_renderer;

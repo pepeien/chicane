@@ -14,6 +14,7 @@
 #include "Chicane/Core/Input/Mouse/Button/Event.hpp"
 #include "Chicane/Core/Input/Mouse/Motion/Event.hpp"
 #include "Chicane/Core/Input/Mouse/Wheel/Event.hpp"
+#include "Chicane/Core/Window.hpp"
 #include "Chicane/Core/Window/Event.hpp"
 
 #include "Chicane/Runtime.hpp"
@@ -30,7 +31,7 @@ namespace Chicane
 
     public:
         Controller();
-        virtual ~Controller() = default;
+        virtual ~Controller();
 
     protected:
         inline virtual void onActivation() { return; }
@@ -39,6 +40,7 @@ namespace Chicane
     public:
         // Lifecycle
         void activate();
+        void bindWindow(Window* inWindow);
 
         template <class T = APawn>
         inline const T* getPawn() const
@@ -120,5 +122,9 @@ namespace Chicane
 
         // Device
         Input::DeviceMap                              m_devices;
+
+        // Window
+        Window*                                       m_window;
+        WindowEventSubscription                       m_windowEvents;
     };
 }

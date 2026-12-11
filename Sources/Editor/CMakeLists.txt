@@ -13,8 +13,18 @@ file(
     ${CHICANE_EDITOR_SOURCES_DIR}/*.cpp
 )
 
+list(FILTER HEADERS EXCLUDE REGEX "Main\\.hpp$")
+list(FILTER SOURCES EXCLUDE REGEX "Main\\.cpp$")
+
 ##################### Directories #######################
-add_executable(${CHICANE_EDITOR_TARGET_NAME} ${HEADERS} ${SOURCES})
+add_library(${CHICANE_EDITOR_TARGET_NAME} SHARED ${HEADERS} ${SOURCES})
+
+add_library(
+    "${NAME}::Editor"
+
+    ALIAS
+        ${CHICANE_EDITOR_TARGET_NAME}
+)
 
 set_target_properties(
     ${CHICANE_EDITOR_TARGET_NAME}
@@ -22,6 +32,8 @@ set_target_properties(
     PROPERTIES
         OUTPUT_NAME
             "${NAME}Editor"
+        POSITION_INDEPENDENT_CODE
+            TRUE
         VS_DEBUGGER_WORKING_DIRECTORY
             "${CHICANE_BUILD_DIR}"
         CH_REFLECT_HEADERS
@@ -30,6 +42,13 @@ set_target_properties(
             "${CHICANE_SOURCES_DIR}"
         CH_SOURCE_HEADER_DIR
             "${CHICANE_EDITOR_SOURCES_DIR}"
+)
+
+target_compile_definitions(
+    ${CHICANE_EDITOR_TARGET_NAME}
+
+    PRIVATE
+        CHICANE_EDITOR_BUILD
 )
 
 target_include_directories(

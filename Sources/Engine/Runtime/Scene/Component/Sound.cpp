@@ -1,14 +1,17 @@
 #include "Chicane/Runtime/Scene/Component/Sound.reflected.hpp"
 
 #include "Chicane/Box.hpp"
+#include "Chicane/Box/Engine.hpp"
 #include "Chicane/Box/Sound.hpp"
+#include "Chicane/Screech/Manager.hpp"
 
 namespace Chicane
 {
     CSound::CSound()
         : Component(),
           sound(),
-          m_instance()
+          m_instance(),
+          m_bIsLoaded(false)
     {
         applyDefaultBounds();
     }
@@ -21,6 +24,11 @@ namespace Chicane
         }
 
         inParent->addBounds(getBounds());
+
+        if (!m_bIsLoaded && !sound.isEmpty())
+        {
+            load(sound);
+        }
     }
 
     void CSound::onPropertyEdited(const String& inName)
@@ -33,21 +41,51 @@ namespace Chicane
 
     void CSound::load(const FileSystem::Path& inFilePath)
     {
-        sound = inFilePath;
+        sound      = inFilePath;
+        m_bIsLoaded = false;
 
         if (inFilePath.isEmpty())
         {
             return;
         }
 
-        if (const Box::Sound* asset = Box::load<Box::Sound>(inFilePath))
+        Box::Engine*      box     = getBox();
+        Screech::Manager* screech = getScreech();
+        if (!box || !screech)
         {
-            m_instance.setData(asset->getData());
+            return;
+        }
+
+        if (const Box::Sound* asset = box->load<Box::Sound>(inFilePath))
+        {
+            m_instance.setData(asset->getData(), *screech);
+            m_bIsLoaded = true;
         }
     }
 
     void CSound::play()
     {
+        if (!m_bIsLoaded && !sound.isEmpty())
+        {
+            load(sound);
+        }
+
+        if (!m_bIsLoaded)
+        {
+            return;
+        }
+
         m_instance.play();
+    }
+
+    void CSound::stop()
+    {
+        m_instance.stop();
+    }
+
+    void CSound::onUnload()
+    {
+        m_instance.shutdown();
+        m_bIsLoaded = false;
     }
 }

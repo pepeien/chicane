@@ -127,6 +127,9 @@ namespace Chicane
             bool hasWindow() const;
             const Window* getWindow() const;
             void setWindow(const Window* inWindow);
+            const Window* getOverlayWindow() const;
+            void setOverlayWindow(const Window* inWindow);
+            void resizeOverlay();
 
             // Settings
             Vec<2, std::uint32_t> getResolution() const;
@@ -147,6 +150,8 @@ namespace Chicane
                 m_backend->addLayer<Target>(inSettings, inParams...);
             }
 
+            void removeBackendLayer(const String& inId);
+
         private:
             // Backend
             void reloadBackend();
@@ -158,6 +163,7 @@ namespace Chicane
 
             void submitScene(const DrawPoly3DCommand& inCommand, const std::vector<ViewTargetCommand>& inViews);
             void submitUI(const DrawPoly2DCommand& inCommand);
+            void submitOverlayUI(const DrawPoly2DCommand& inCommand);
             void present();
 
             Draw::Id resolvePolyId(const Draw::Reference& inReference);
@@ -168,6 +174,8 @@ namespace Chicane
         private:
             // Window
             const Window*                   m_window;
+            const Window*                   m_overlayWindow;
+            Frame                           m_overlayFrame;
 
             // Settings
             Settings                        m_settings;

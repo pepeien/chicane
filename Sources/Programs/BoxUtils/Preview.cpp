@@ -9,6 +9,7 @@
 #include <Chicane/Core/Window/Type.hpp>
 #include <Chicane/Renderer/Feature.hpp>
 #include <Chicane/Renderer/Instance.hpp>
+#include <Chicane/Runtime/Application.hpp>
 #include <Chicane/Runtime/Instance.hpp>
 #include <Chicane/Runtime/Instance/CreateInfo.hpp>
 
@@ -24,6 +25,7 @@ bool bakePreviewsWithRuntime(const std::vector<Chicane::FileSystem::Path>& inAss
     static constexpr int PREVIEW_SIZE = Chicane::Box::AssetPreview::SIZE;
 
     std::shared_ptr<PreviewScene> scene = std::make_shared<PreviewScene>(inAssets);
+    Chicane::Application          application;
 
     Chicane::InstanceCreateInfo createInfo;
     createInfo.window.title     = "Chicane BoxUtils";
@@ -40,9 +42,11 @@ bool bakePreviewsWithRuntime(const std::vector<Chicane::FileSystem::Path>& inAss
 
     createInfo.onSetup = [scene]()
     {
+        Chicane::Instance& instance = Chicane::Application::sInstance().getInstance();
+        scene->setInstance(&instance);
         scene->load();
-        Chicane::Instance::sInstance().setScene(scene);
-        if (Chicane::Renderer::Instance* renderer = Chicane::Instance::sInstance().getRenderer())
+        instance.setScene(scene);
+        if (Chicane::Renderer::Instance* renderer = instance.getRenderer())
         {
             renderer->disableFeature(Chicane::Renderer::RendererFeature::Bloom);
             renderer->disableFeature(Chicane::Renderer::RendererFeature::HDR);
@@ -62,7 +66,7 @@ bool bakePreviewsWithRuntime(const std::vector<Chicane::FileSystem::Path>& inAss
     };
     createInfo.onFrame = [scene]() { scene->onFrame(); };
 
-    Chicane::Instance::sInstance().run(createInfo);
+    application.getInstance().run(createInfo);
 
     return true;
 }

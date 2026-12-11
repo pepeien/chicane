@@ -23,6 +23,7 @@ namespace Chicane
         {
         public:
             LSceneLine();
+            explicit LSceneLine(const String& inId);
 
         public:
             void onInit() override;

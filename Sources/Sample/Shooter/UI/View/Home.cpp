@@ -3,8 +3,8 @@
 #include "Sample/Shooter/UI/Component/Crosshair.hpp"
 #include "Sample/Shooter/UI/Component/Telemetry.hpp"
 
-HomeView::HomeView()
-    : Chicane::Grid::View(),
+HomeView::HomeView(Chicane::Box::Engine* inBox)
+    : Chicane::Grid::View(inBox),
       crosshair()
 {
     import <Crosshair>();

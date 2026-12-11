@@ -34,7 +34,7 @@ namespace Editor
 {
     namespace Page
     {
-        static std::shared_ptr<Scene> workspaceScene(const HomeView* inHome)
+        static std::shared_ptr<Chicane::Scene> workspaceScene(const HomeView* inHome)
         {
             if (!inHome)
             {
@@ -64,11 +64,18 @@ namespace Editor
               m_attributesType(nullptr),
               m_cursor(Chicane::Vec2::sZero()),
               m_modifiers(Chicane::Input::KeyboardButtonModifier::None),
-              m_bIsLeft(false)
+              m_bIsLeft(false),
+              m_bIsListening(nullptr),
+              m_pawnSubscription({})
         {
             m_tag = Chicane::Grid::Dock::TAG_ID;
             markStyleDirty();
             bindCursor();
+        }
+
+        Viewport::~Viewport()
+        {
+            unbindCursor();
         }
 
         HomeView* Viewport::home() const
@@ -85,34 +92,91 @@ namespace Editor
 
         void Viewport::bindCursor()
         {
-            Chicane::Controller* controller = Chicane::Instance::sInstance().getController();
+            unbindCursor();
+
+            Chicane::Controller* controller = Application::sInstance().getInstance().getController();
             if (!controller)
             {
                 return;
             }
 
-            controller->bindEvent([this](const Chicane::Input::MouseMotionEvent& inEvent)
-                                  { m_cursor = inEvent.location; });
+            m_bIsListening                  = std::make_shared<bool>(true);
+            std::shared_ptr<bool> listening = m_bIsListening;
+
+            m_pawnSubscription = controller->watchAttachment(
+                [this, listening](Chicane::APawn*)
+                {
+                    if (!listening || !*listening)
+                    {
+                        return;
+                    }
+
+                    bindInput(Application::sInstance().getInstance().getController());
+                }
+            );
+        }
+
+        void Viewport::unbindCursor()
+        {
+            if (m_bIsListening)
+            {
+                *m_bIsListening = false;
+            }
+
+            m_pawnSubscription.complete();
+        }
+
+        void Viewport::bindInput(Chicane::Controller* inController)
+        {
+            if (!inController)
+            {
+                return;
+            }
+
+            std::shared_ptr<bool> listening = m_bIsListening;
+
+            inController->bindEvent(
+                [this, listening](const Chicane::Input::MouseMotionEvent& inEvent)
+                {
+                    if (!listening || !*listening)
+                    {
+                        return;
+                    }
+
+                    m_cursor = inEvent.location;
+                }
+            );
 
             const auto bindModifier =
-                [this,
-                 controller](Chicane::Input::KeyboardButton inButton, Chicane::Input::KeyboardButtonModifier inFlag)
+                [this, listening, inController](
+                    Chicane::Input::KeyboardButton inButton, Chicane::Input::KeyboardButtonModifier inFlag
+                )
             {
-                controller->bindEvent(
+                inController->bindEvent(
                     inButton,
                     Chicane::Input::Status::Pressed,
-                    [this, inFlag]()
+                    [this, listening, inFlag]()
                     {
+                        if (!listening || !*listening)
+                        {
+                            return;
+                        }
+
                         const std::uint16_t bits = static_cast<std::uint16_t>(m_modifiers);
                         const std::uint16_t mask = static_cast<std::uint16_t>(inFlag);
                         m_modifiers              = static_cast<Chicane::Input::KeyboardButtonModifier>(bits | mask);
                     }
                 );
-                controller->bindEvent(
+                inController->bindEvent(
                     inButton,
                     Chicane::Input::Status::Released,
-                    [this, inFlag]()
+                    [this, listening, inFlag]()
                     {
+                        if (!listening || !*listening)
+                        {
+                            return;
+                        }
+
                         const std::uint16_t bits = static_cast<std::uint16_t>(m_modifiers);
                         const std::uint16_t mask = static_cast<std::uint16_t>(inFlag);
                         m_modifiers              = static_cast<Chicane::Input::KeyboardButtonModifier>(
@@ -125,15 +189,32 @@ namespace Editor
             bindModifier(Chicane::Input::KeyboardButton::LAlt, Chicane::Input::KeyboardButtonModifier::LeftAlt);
             bindModifier(Chicane::Input::KeyboardButton::RAlt, Chicane::Input::KeyboardButtonModifier::RightAlt);
 
-            controller->bindEvent(
+            inController->bindEvent(
                 Chicane::Input::MouseButton::Left,
                 Chicane::Input::Status::Pressed,
-                [this]() { m_bIsLeft = true; }
+                [this, listening]()
+                {
+                    if (!listening || !*listening)
+                    {
+                        return;
+                    }
+
+                    m_bIsLeft = true;
+                    pickAt(m_cursor);
+                }
             );
-            controller->bindEvent(
+            inController->bindEvent(
                 Chicane::Input::MouseButton::Left,
                 Chicane::Input::Status::Released,
-                [this]() { m_bIsLeft = false; }
+                [this, listening]()
+                {
+                    if (!listening || !*listening)
+                    {
+                        return;
+                    }
+
+                    m_bIsLeft = false;
+                }
             );
         }
 
@@ -194,7 +275,7 @@ namespace Editor
 
             refreshAttributes();
 
-            std::shared_ptr<Scene> scene = workspaceScene(view);
+            std::shared_ptr<Scene> scene = asEditorScene(workspaceScene(view));
             if (!scene)
             {
                 return;
@@ -252,40 +333,65 @@ namespace Editor
                 return;
             }
 
-            Chicane::Window* window = Chicane::Instance::sInstance().getWindow();
+            Chicane::Window* window = Application::sInstance().getWindow();
             if (!window || window->isFocused() || window->isTextInputActive())
             {
                 return;
             }
 
-            std::shared_ptr<Scene> scene = workspaceScene(view);
+            std::shared_ptr<Chicane::Scene> scene = workspaceScene(view);
             if (!scene)
             {
                 return;
             }
 
-            const std::vector<Chicane::CCamera*> cameras = scene->getActiveComponents<Chicane::CCamera>();
-            if (cameras.empty())
+            Chicane::Bounds2D viewportRect = Application::sInstance().getViewportRect();
+            Chicane::Grid::Component* hit  = view->getHitAt(inLocation);
+            for (Chicane::Grid::Component* node = hit; node != nullptr; node = node->getParent())
             {
-                return;
-            }
-
-            Chicane::SceneTraceRequest trace;
-            if (!scene
-                     ->trace(trace, inLocation, Chicane::Instance::sInstance().getScreenViewportRect(), cameras.back()))
-            {
-                return;
-            }
-
-            if (Gizmo* gizmo = scene->getGizmo())
-            {
-                if (gizmo->isDragging() || gizmo->hitsHandle(trace))
+                if (node->getTag().equals(Chicane::Grid::Viewport::TAG_ID))
                 {
-                    return;
+                    viewportRect = node->getDrawBounds();
+
+                    break;
+                }
+
+                if (node->isRoot())
+                {
+                    break;
                 }
             }
 
-            view->onItemSelection(scene->pickObject(trace));
+            Chicane::CView* camera = Application::sInstance().getViewportView();
+            if (!camera)
+            {
+                const std::vector<Chicane::CCamera*> cameras = scene->getActiveComponents<Chicane::CCamera>();
+                if (cameras.empty())
+                {
+                    return;
+                }
+
+                camera = cameras.back();
+            }
+
+            Chicane::SceneTraceRequest trace;
+            if (!scene->trace(trace, inLocation, viewportRect, camera))
+            {
+                return;
+            }
+
+            if (std::shared_ptr<Scene> editor = asEditorScene(scene))
+            {
+                if (Gizmo* gizmo = editor->getGizmo())
+                {
+                    if (gizmo->isDragging() || gizmo->hitsHandle(trace))
+                    {
+                        return;
+                    }
+                }
+
+                view->onItemSelection(editor->pickObject(trace));
+            }
         }
 
         void Viewport::onViewportHover()
@@ -315,7 +421,7 @@ namespace Editor
 
         void Viewport::applyGizmo(const Chicane::String& inKind)
         {
-            std::shared_ptr<Scene> scene = workspaceScene(home());
+            std::shared_ptr<Scene> scene = asEditorScene(workspaceScene(home()));
             if (!scene)
             {
                 return;
@@ -401,7 +507,7 @@ namespace Editor
                 return;
             }
 
-            std::shared_ptr<Scene> scene = Application::sInstance().getHomeScene();
+            std::shared_ptr<Chicane::Scene> scene = Application::sInstance().getHomeScene();
             if (!scene)
             {
                 return;
@@ -420,7 +526,7 @@ namespace Editor
                 return;
             }
 
-            std::shared_ptr<Scene> scene = Application::sInstance().getHomeScene();
+            std::shared_ptr<Scene> scene = asEditorScene(Application::sInstance().getHomeScene());
             if (!scene)
             {
                 return;
@@ -437,7 +543,7 @@ namespace Editor
                 return;
             }
 
-            std::shared_ptr<Scene> scene = Application::sInstance().getHomeScene();
+            std::shared_ptr<Chicane::Scene> scene = Application::sInstance().getHomeScene();
             if (!scene)
             {
                 return;
@@ -490,7 +596,16 @@ namespace Editor
         void Viewport::onViewPreviewClose()
         {
             bIsViewPreviewOpen = false;
-            Chicane::Instance::sInstance().setViewTarget("View", nullptr);
+
+            HomeView* view = home();
+            if (view && view->bIsAssetsWorkspace)
+            {
+                Application::sInstance().activateViewerScene();
+            }
+            else
+            {
+                Application::sInstance().activateHomeScene();
+            }
         }
 
         void Viewport::syncViewPreview(Chicane::Object* inItem)
@@ -518,7 +633,15 @@ namespace Editor
             }
 
             bIsViewPreviewOpen = view != nullptr;
-            Chicane::Instance::sInstance().setViewTarget("View", view);
+            if (view)
+            {
+                Application::sInstance().getInstance().setViewTarget("View", view);
+
+                return;
+            }
+
+            std::shared_ptr<Chicane::Scene> world = workspaceScene(home());
+            Application::sInstance().bindViewTarget(world, world ? world.get() : nullptr);
         }
 
         static constexpr inline const char* TRANSFORM_GROUP_LABEL  = "Transform";
@@ -1257,6 +1380,11 @@ namespace Editor
 
         void Viewport::rebuildAttributes()
         {
+            if (HomeView* view = home())
+            {
+                view->focusOn(nullptr);
+            }
+
             attributeFields.clear();
             attributeGroups.clear();
             m_attributesType = selectedAttributeType();

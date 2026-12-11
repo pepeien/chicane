@@ -16,6 +16,7 @@
 #include <Chicane/Grid/Style/Display.hpp>
 #include <Chicane/Runtime/Instance.hpp>
 
+#include "Editor/Application.hpp"
 #include "Editor/UI/Component/Dock/Header.hpp"
 #include "Editor/UI/Component/Explorer/Item.hpp"
 #include "Editor/UI/Component/Explorer/Item/Kind.hpp"
@@ -673,13 +674,13 @@ namespace Editor
 
     bool Explorer::isOverViewport(const Chicane::Vec2& inLocation) const
     {
-        const Chicane::Bounds2D viewport = Chicane::Instance::sInstance().getScreenViewportRect();
+        const Chicane::Bounds2D viewport = Application::sInstance().getViewportRect();
         if (viewport.isEmpty() || !viewport.contains(inLocation))
         {
             return false;
         }
 
-        std::shared_ptr<Chicane::Grid::View> view = Chicane::Instance::sInstance().getView();
+        std::shared_ptr<Chicane::Grid::View> view = Application::sInstance().getView();
         if (!view)
         {
             return true;

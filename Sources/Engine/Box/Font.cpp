@@ -146,7 +146,6 @@ namespace Chicane
             m_data = parseData(inData);
             rebuildInstances();
             bakePreview();
-            notify(this);
         }
 
         std::vector<const FontFamily*> Font::getInstances() const

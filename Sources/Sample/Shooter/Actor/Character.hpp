@@ -13,6 +13,7 @@ class Character : public Chicane::ACharacter
 public:
     static constexpr inline const char* CAMERA_ID        = "First Person";
     static constexpr inline const char* VICTORY_SOUND_ID = "Victory";
+    static constexpr inline const char* HIT_SOUND_ID     = "Hit";
 
 public:
     CH_CONSTRUCTOR()
@@ -54,6 +55,7 @@ private:
 
     Chicane::CCamera* m_camera;
     Chicane::CSound*  m_victorySound;
+    Chicane::CSound*  m_hitSound;
 
     Chicane::EventSubscription<std::uint32_t> m_scoreWatch;
 };

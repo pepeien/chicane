@@ -13,23 +13,18 @@ namespace Chicane
 {
     namespace Box
     {
-        const Asset* decodeAsset(const FileSystem::Path& inFilePath);
+        class Engine;
+        class Asset;
 
         class CHICANE_BOX AssetService
         {
-        public:
-            static inline AssetService& sInstance()
-            {
-                static AssetService service;
-
-                return service;
-            }
+            friend class Engine;
 
         public:
             AssetService() = default;
 
         public:
-            void enqueue(const FileSystem::Path& inFilePath);
+            void enqueue(Engine& inEngine, const FileSystem::Path& inFilePath);
             bool isPending(const FileSystem::Path& inFilePath) const;
             void queueNotify(const Asset* inAsset);
             void drain(std::vector<const Asset*>& outReady);

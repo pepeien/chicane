@@ -5,6 +5,8 @@
 #include <cstdlib>
 
 #include "Chicane/Box/Asset/Preview.hpp"
+#include "Chicane/Box/Engine.hpp"
+#include "Chicane/Box/Texture.hpp"
 #include "Chicane/Core/Size.hpp"
 
 namespace Chicane
@@ -136,13 +138,19 @@ namespace Chicane
                 return;
             }
 
+            Box::Engine* box = getBox();
+            if (!box)
+            {
+                return;
+            }
+
             if (m_load == Box::AssetLoad::Preview)
             {
                 m_texture = nullptr;
-                Box::requestPreview(src);
+                box->requestPreview(src);
 
                 {
-                    const Box::AssetPreview* preview = Box::findPreview(src);
+                    const Box::AssetPreview* preview = box->findPreview(src);
 
                     const bool bHasPreview = static_cast<bool>(preview);
 
@@ -174,12 +182,12 @@ namespace Chicane
 
             if (bSrcEndsExtension)
             {
-                m_texture = Box::load<Box::Texture>(src);
+                m_texture = box->load<Box::Texture>(src);
             }
 
             if (!bSrcEndsExtension)
             {
-                m_texture = Box::getById<Box::Texture>(src);
+                m_texture = box->getById<Box::Texture>(src);
             }
         }
 

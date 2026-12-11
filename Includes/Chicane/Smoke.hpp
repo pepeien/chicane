@@ -21,8 +21,6 @@ namespace Chicane
 {
     namespace Smoke
     {
-        CHICANE_SMOKE void init();
-        CHICANE_SMOKE void shutdown();
-        CHICANE_SMOKE void tick(float inDeltaTime);
+        class Engine;
     }
 }

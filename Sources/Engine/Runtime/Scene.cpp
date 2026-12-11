@@ -1,4 +1,5 @@
 #include "Chicane/Runtime/Scene.hpp"
+#include "Chicane/Runtime/Instance.hpp"
 
 #include <stdexcept>
 
@@ -32,8 +33,19 @@ namespace Chicane
         WorkerPool::sParallel(meshes.size(), [&meshes](std::size_t index) { meshes.at(index)->evaluatePose(); });
     }
 
+    Instance* Scene::getInstance() const
+    {
+        return m_instance;
+    }
+
+    void Scene::setInstance(Instance* inInstance)
+    {
+        m_instance = inInstance;
+    }
+
     Scene::Scene()
-        : m_bIsLoaded(false),
+        : m_instance(nullptr),
+          m_bIsLoaded(false),
           m_actorCount(0),
           m_actors({}),
           m_actorsObservable({}),
@@ -820,7 +832,10 @@ namespace Chicane
     {
         CH_TRACER_SCOPE_NAMED("Components");
 
-        CPhysics::dispatchContacts();
+        if (Instance* instance = getInstance(); instance && instance->hasKerb())
+        {
+            CPhysics::dispatchContacts(instance->getKerb());
+        }
 
         std::vector<Component*> components;
         components.reserve(m_componentCount);

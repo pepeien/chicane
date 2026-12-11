@@ -13,9 +13,10 @@ namespace Chicane
         struct CHICANE_RENDERER FrameSubmit
         {
         public:
-            const DrawPoly3DCommand*              scene = nullptr;
-            const std::vector<ViewTargetCommand>* views = nullptr;
-            const DrawPoly2DCommand*              ui    = nullptr;
+            const DrawPoly3DCommand*              scene     = nullptr;
+            const std::vector<ViewTargetCommand>* views     = nullptr;
+            const DrawPoly2DCommand*              ui        = nullptr;
+            const DrawPoly2DCommand*              overlayUi = nullptr;
         };
     }
 }

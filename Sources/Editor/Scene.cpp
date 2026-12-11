@@ -10,6 +10,7 @@
 #include <Chicane/Renderer/Feature.hpp>
 #include <Chicane/Renderer/Instance.hpp>
 #include <Chicane/Renderer/Light/Type.hpp>
+#include <Chicane/Runtime/Application.hpp>
 #include <Chicane/Runtime/Instance.hpp>
 #include <Chicane/Runtime/Scene/Component/Camera.hpp>
 #include <Chicane/Runtime/Scene/Component/Light.hpp>
@@ -23,6 +24,7 @@
 
 #include "Editor/Actor/Character.hpp"
 #include "Editor/Actor/Studio.hpp"
+#include "Editor/Application.hpp"
 #include "Editor/Viewport/Overlay.hpp"
 
 namespace Editor
@@ -60,6 +62,11 @@ namespace Editor
 
     void Scene::onTick(float inDeltaTime)
     {
+        if (!getInstance())
+        {
+            return;
+        }
+
         pushLightTraces();
     }
 
@@ -264,19 +271,17 @@ namespace Editor
 
     void Scene::spawnCharacter()
     {
-        if (Chicane::Controller* controller = Chicane::Instance::sInstance().getController())
+        for (Character* character : getActors<Character>())
         {
-            if (controller->isAttached())
+            if (character)
             {
                 return;
             }
+        }
 
-            if (Character* character = createActor<Character>())
-            {
-                character->setIsTransient(true);
-
-                controller->attachTo(character);
-            }
+        if (Character* character = createActor<Character>())
+        {
+            character->setIsTransient(true);
         }
     }
 
@@ -432,6 +437,7 @@ namespace Editor
         mesh->setCanCastShadows(false);
         mesh->setIsLit(false);
         mesh->setIsTransient(true);
+        mesh->rendering |= Chicane::MeshRendering::Uncullable;
         mesh->setMesh(inMesh);
         mesh->activate();
 
@@ -442,7 +448,13 @@ namespace Editor
     {
         Chicane::Vertex::List vertices;
 
-        Chicane::Renderer::Instance* renderer = Chicane::Instance::sInstance().getRenderer();
+        Chicane::Instance* instance = getInstance();
+        if (!instance || !instance->hasRenderer())
+        {
+            return;
+        }
+
+        Chicane::Renderer::Instance* renderer = instance->getRenderer();
         if (renderer && renderer->hasFeature(Chicane::Renderer::RendererFeature::Traces))
         {
             const Chicane::Vec4 color = ViewportOverlay::sInstance().tracerColor;
@@ -622,14 +634,6 @@ namespace Editor
         if (inObject->isTransient())
         {
             return nullptr;
-        }
-
-        if (Chicane::Component* component = dynamic_cast<Chicane::Component*>(inObject))
-        {
-            if (Chicane::Actor* actor = dynamic_cast<Chicane::Actor*>(component->getParent()))
-            {
-                return actor;
-            }
         }
 
         return inObject;

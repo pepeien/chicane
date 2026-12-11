@@ -23,15 +23,16 @@ Scene::Scene()
 
 void Scene::onLoad()
 {
-    Chicane::Kerb::defineCollisionPreset(
-        Chicane::Kerb::CollisionPreset::Custom_0,
-        false,
-        {Chicane::Kerb::ObjectLayer::NonMoving, Chicane::Kerb::ObjectLayer::Custom_0}
-    );
-
-    Chicane::Kerb::Engine::sSetGravity(
-        Chicane::Kerb::Gravity::sDown(Chicane::Kerb::Gravity::Earth * WORLD_GRAVITY_SCALE)
-    );
+    if (Chicane::Instance* instance = getInstance())
+    {
+        Chicane::Kerb::Engine& kerb = instance->getKerb();
+        kerb.defineCollisionPreset(
+            Chicane::Kerb::CollisionPreset::Custom_0,
+            false,
+            {Chicane::Kerb::ObjectLayer::NonMoving, Chicane::Kerb::ObjectLayer::Custom_0}
+        );
+        kerb.setGravity(Chicane::Kerb::Gravity::sDown(Chicane::Kerb::Gravity::Earth * WORLD_GRAVITY_SCALE));
+    }
 
     subscribe("restart", [this](const Chicane::String&) { restart(); });
 

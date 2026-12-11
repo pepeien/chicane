@@ -21,7 +21,10 @@ void Wand::playFire(const Chicane::Vec3& inAim, const Chicane::Vec3& inImpact) c
     play.bHasBeam    = true;
     play.transform.setTranslation(origin);
 
-    Chicane::Smoke::Engine::sInstance().play(FIRE_EFFECT, play);
+    if (Chicane::Smoke::Engine* smoke = getSmoke())
+    {
+        smoke->play(FIRE_EFFECT, play);
+    }
 }
 
 Chicane::Vec3 Wand::muzzle(const Chicane::Vec3& inAim) const

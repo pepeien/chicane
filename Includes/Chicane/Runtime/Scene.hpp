@@ -16,6 +16,7 @@
 #include "Chicane/Core/FileSystem.hpp"
 #include "Chicane/Core/Tracer.hpp"
 #include "Chicane/Core/Mailbox.hpp"
+#include "Chicane/Core/Math.hpp"
 #include "Chicane/Core/Math/Bounds/2D.hpp"
 #include "Chicane/Core/Math/Mat/Mat4.hpp"
 #include "Chicane/Core/Script/Bus.hpp"
@@ -36,6 +37,7 @@
 
 namespace Chicane
 {
+    class Instance;
     class SceneScript;
     struct SceneEventSink;
 
@@ -53,6 +55,9 @@ namespace Chicane
     public:
         Scene();
         virtual ~Scene();
+
+        Instance* getInstance() const;
+        void setInstance(Instance* inInstance);
 
     public:
         inline virtual void onLoad() { return; }
@@ -284,9 +289,31 @@ namespace Chicane
             const Vec2  size(inViewport.right - inViewport.left, inViewport.bottom - inViewport.top);
             const Vec2  local(inLocation.x - inViewport.left, inLocation.y - inViewport.top);
 
-            const View& data = inView->getData();
-            Vec3        nearPoint;
-            Vec3        farPoint;
+            View        data   = inView->getData();
+            const float aspect = size.y > 0.0f ? size.x / size.y : 1.0f;
+            if (inView->getProjectionType() == ViewProjectionType::Orthographic)
+            {
+                data.projection = Mat4::sOrtho(
+                    -size.x,
+                    size.x,
+                    -size.y,
+                    size.y,
+                    inView->getNearClip(),
+                    inView->getFarClip()
+                );
+            }
+            else
+            {
+                data.projection = Mat4::sPerspective(
+                    inView->getFieldOfView() * Math::DEG_TO_RAD,
+                    aspect,
+                    inView->getNearClip(),
+                    inView->getFarClip()
+                );
+            }
+
+            Vec3 nearPoint;
+            Vec3 farPoint;
             if (!Mat4::sFromPosition(local, data.view, data.projection, size, nearPoint, farPoint))
             {
                 return false;
@@ -594,6 +621,7 @@ namespace Chicane
         void unlinkComponent(Component* inComponent, const std::type_index& inType);
 
     private:
+        Instance*                                                                            m_instance;
         bool                                                                                 m_bIsLoaded;
 
         std::size_t                                                                          m_actorCount;

@@ -41,6 +41,11 @@
 
 namespace Chicane
 {
+    namespace Box
+    {
+        class Engine;
+    }
+
     namespace Grid
     {
         class ComponentScript;
@@ -238,6 +243,7 @@ namespace Chicane
             bool hasRoot() const;
             Component* getRoot() const;
             void setRoot(Component* inComponent);
+            Box::Engine* getBox() const;
 
             bool hasParent() const;
             Component* getParent() const;

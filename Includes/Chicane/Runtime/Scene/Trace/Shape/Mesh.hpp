@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Chicane/Box/Engine.hpp"
 #include "Chicane/Box/Mesh.hpp"
 
 #include "Chicane/Core/FileSystem.hpp"
@@ -13,8 +14,8 @@ namespace Chicane
     class CHICANE_RUNTIME SceneTraceShapeMesh : public SceneTraceShape
     {
     public:
-        explicit SceneTraceShapeMesh(const Box::Mesh* inMesh);
-        explicit SceneTraceShapeMesh(const FileSystem::Path& inMesh);
+        explicit SceneTraceShapeMesh(const Box::Mesh* inMesh, Box::Engine* inBox = nullptr);
+        explicit SceneTraceShapeMesh(Box::Engine& inBox, const FileSystem::Path& inMesh);
         SceneTraceShapeMesh() = default;
 
     public:
@@ -33,6 +34,7 @@ namespace Chicane
 
     public:
         const Box::Mesh* mesh = nullptr;
+        Box::Engine*     box  = nullptr;
 
     private:
         mutable Vertex::List    m_vertices     = {};

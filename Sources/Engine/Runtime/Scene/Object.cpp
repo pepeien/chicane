@@ -16,7 +16,7 @@
 #include "Chicane/Core/Reflection/Type/Registry.hpp"
 #include "Chicane/Core/Xml.hpp"
 
-#include "Chicane/Drift.hpp"
+#include "Chicane/Runtime/Instance.hpp"
 
 #include "Chicane/Runtime/Scene.hpp"
 
@@ -138,12 +138,55 @@ namespace Chicane
             m_attachments.back()->detach();
         }
 
-        Drift::unbind(*this);
+        if (Drift::Engine* drift = getDrift())
+        {
+            drift->unbind(*this);
+        }
 
         if (m_scene)
         {
             m_scene->removeSpatial(this);
         }
+    }
+
+    Instance* Object::getInstance() const
+    {
+        return m_scene ? m_scene->getInstance() : nullptr;
+    }
+
+    Box::Engine* Object::getBox() const
+    {
+        Instance* instance = getInstance();
+
+        return instance ? &instance->getBox() : nullptr;
+    }
+
+    Kerb::Engine* Object::getKerb() const
+    {
+        Instance* instance = getInstance();
+
+        return instance && instance->hasKerb() ? &instance->getKerb() : nullptr;
+    }
+
+    Drift::Engine* Object::getDrift() const
+    {
+        Instance* instance = getInstance();
+
+        return instance ? &instance->getDrift() : nullptr;
+    }
+
+    Screech::Manager* Object::getScreech() const
+    {
+        Instance* instance = getInstance();
+
+        return instance && instance->hasScreech() ? &instance->getScreech() : nullptr;
+    }
+
+    Smoke::Engine* Object::getSmoke() const
+    {
+        Instance* instance = getInstance();
+
+        return instance ? &instance->getSmoke() : nullptr;
     }
 
     bool Object::beginRefresh()
@@ -353,6 +396,11 @@ namespace Chicane
         m_parentSubscription = m_parent->watchChanges([this]() { setAbsolute(*m_parent); });
 
         setAbsolute(*m_parent);
+
+        if (inParent->m_scene && m_scene != inParent->m_scene)
+        {
+            setScene(inParent->m_scene);
+        }
 
         onAttachment(inParent);
     }
@@ -648,6 +696,14 @@ namespace Chicane
 
         m_scene = inScene;
         markSpatialDirty();
+
+        for (Object* attachment : m_attachments)
+        {
+            if (attachment)
+            {
+                attachment->setScene(inScene);
+            }
+        }
     }
 
     void Object::markSpatialDirty()

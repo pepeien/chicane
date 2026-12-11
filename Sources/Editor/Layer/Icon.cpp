@@ -5,6 +5,7 @@
 #include <cmath>
 
 #include <Chicane/Box.hpp>
+#include <Chicane/Box/Engine.hpp>
 #include <Chicane/Box/Texture.hpp>
 #include <Chicane/Renderer/Backend.hpp>
 #include <Chicane/Renderer/Draw/Texture/Data.hpp>
@@ -17,6 +18,7 @@
 #include <Chicane/Runtime/Scene/Component/Camera.hpp>
 #include <Chicane/Runtime/Scene/Component/Sound.hpp>
 
+#include "Editor/Application.hpp"
 #include "Editor/Viewer/Scene.hpp"
 
 namespace Editor
@@ -46,7 +48,7 @@ namespace Editor
             return;
         }
 
-        Chicane::Renderer::Instance* renderer = Chicane::Instance::sInstance().getRenderer();
+        Chicane::Renderer::Instance* renderer = Application::sInstance().getInstance().getRenderer();
         if (!renderer)
         {
             return;
@@ -133,12 +135,17 @@ namespace Editor
 
     bool LIcon::onBeginRender(const Chicane::Renderer::Frame&)
     {
-        return dynamic_cast<ViewerScene*>(Chicane::Instance::sInstance().getScene().get()) == nullptr;
+        if (m_backend && m_backend->isPreviewPass())
+        {
+            return false;
+        }
+
+        return dynamic_cast<ViewerScene*>(Application::sInstance().getActiveWorld().get()) == nullptr;
     }
 
     void LIcon::onRender(const Chicane::Renderer::Frame& inFrame, void* inData)
     {
-        Chicane::Scene* scene = Chicane::Instance::sInstance().getScene().get();
+        Chicane::Scene* scene = Application::sInstance().getActiveWorld().get();
         if (!scene)
         {
             return;
@@ -237,17 +244,18 @@ namespace Editor
 
     void LIcon::loadTextures()
     {
-        uploadTexture(Chicane::Box::load<Chicane::Box::Texture>(PATH_LIGHT_POINT));
-        uploadTexture(Chicane::Box::load<Chicane::Box::Texture>(PATH_LIGHT_SPOT));
-        uploadTexture(Chicane::Box::load<Chicane::Box::Texture>(PATH_LIGHT_DIRECTIONAL));
-        uploadTexture(Chicane::Box::load<Chicane::Box::Texture>(PATH_LIGHT_ENVIRONMENT));
-        uploadTexture(Chicane::Box::load<Chicane::Box::Texture>(PATH_SOUND));
-        uploadTexture(Chicane::Box::load<Chicane::Box::Texture>(PATH_CAMERA));
+        Chicane::Box::Engine& box = Application::sInstance().getInstance().getBox();
+        uploadTexture(box.load<Chicane::Box::Texture>(PATH_LIGHT_POINT));
+        uploadTexture(box.load<Chicane::Box::Texture>(PATH_LIGHT_SPOT));
+        uploadTexture(box.load<Chicane::Box::Texture>(PATH_LIGHT_DIRECTIONAL));
+        uploadTexture(box.load<Chicane::Box::Texture>(PATH_LIGHT_ENVIRONMENT));
+        uploadTexture(box.load<Chicane::Box::Texture>(PATH_SOUND));
+        uploadTexture(box.load<Chicane::Box::Texture>(PATH_CAMERA));
     }
 
     Chicane::Renderer::Draw::Id LIcon::findIcon(const Chicane::String& inReference) const
     {
-        Chicane::Renderer::Instance* renderer = Chicane::Instance::sInstance().getRenderer();
+        Chicane::Renderer::Instance* renderer = Application::sInstance().getInstance().getRenderer();
         if (!renderer)
         {
             return Chicane::Renderer::Draw::InvalidId;
@@ -273,7 +281,11 @@ namespace Editor
 
     float LIcon::iconSize(const Chicane::Object* inComponent) const
     {
-        Chicane::Scene* scene = Chicane::Instance::sInstance().getScene().get();
+        Chicane::Scene* scene = Application::sInstance().getViewerScene().get();
+        if (!scene)
+        {
+            scene = Application::sInstance().getActiveWorld().get();
+        }
         if (!scene || !inComponent)
         {
             return ICON_SIZE_MIN;

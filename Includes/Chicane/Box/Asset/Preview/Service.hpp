@@ -17,14 +17,6 @@ namespace Chicane
         class CHICANE_BOX PreviewService
         {
         public:
-            static inline PreviewService& sInstance()
-            {
-                static PreviewService service;
-
-                return service;
-            }
-
-        public:
             PreviewService() = default;
 
         public:

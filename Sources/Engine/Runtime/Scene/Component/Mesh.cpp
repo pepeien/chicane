@@ -5,6 +5,7 @@
 #include <unordered_map>
 
 #include "Chicane/Box.hpp"
+#include "Chicane/Box/Engine.hpp"
 #include "Chicane/Box/Animation.hpp"
 #include "Chicane/Box/Animation/Clip.hpp"
 #include "Chicane/Box/Animation/Keyframe.hpp"
@@ -198,6 +199,14 @@ namespace Chicane
           m_drawGroups({})
     {}
 
+    void CMesh::onLoad()
+    {
+        if (!m_asset && !mesh.isEmpty())
+        {
+            setMesh(mesh);
+        }
+    }
+
     void CMesh::onPropertyEdited(const String& inName)
     {
         if (inName.equals("mesh"))
@@ -252,9 +261,15 @@ namespace Chicane
             return;
         }
 
+        Box::Engine* box = getBox();
+        if (!box)
+        {
+            return;
+        }
+
         clearAnimations();
         m_skeleton = nullptr;
-        m_asset    = Box::load<Box::Mesh>(inFilePath);
+        m_asset    = box->load<Box::Mesh>(inFilePath);
 
         bindSkeleton();
         if (m_asset)
@@ -399,7 +414,13 @@ namespace Chicane
             return;
         }
 
-        const Box::Animation* animation = Box::load<Box::Animation>(inFilePath);
+        Box::Engine* box = getBox();
+        if (!box)
+        {
+            return;
+        }
+
+        const Box::Animation* animation = box->load<Box::Animation>(inFilePath);
         if (!animation)
         {
             return;
@@ -411,14 +432,14 @@ namespace Chicane
 
             if (bHasSkeleton)
             {
-                m_skeleton = Box::load<Box::Skeleton>(animation->getSkeleton().getSource());
+                m_skeleton = box->load<Box::Skeleton>(animation->getSkeleton().getSource());
             }
 
             const bool bAssetHasSkeleton = !bHasSkeleton && (m_asset && m_asset->hasSkeleton());
 
             if (bAssetHasSkeleton)
             {
-                m_skeleton = Box::load<Box::Skeleton>(m_asset->getSkeleton().getSource());
+                m_skeleton = box->load<Box::Skeleton>(m_asset->getSkeleton().getSource());
             }
         }
 
@@ -603,10 +624,11 @@ namespace Chicane
             cached.emissiveStrength = group.getEmissiveStrength();
             cached.tileSize         = group.getTileSize();
 
-            const Box::Model* model = Box::load<Box::Model>(group.getModel().getSource());
-            if (!model)
+            Box::Engine*      box   = getBox();
+            const Box::Model* model = box ? box->load<Box::Model>(group.getModel().getSource()) : nullptr;
+            if (!model && box)
             {
-                model = Box::Model::sGetDefault();
+                model = box->load<Box::Model>(Box::Model::DEFAULT_SOURCE);
             }
 
             if (model)
@@ -623,14 +645,17 @@ namespace Chicane
             const FileSystem::Path& source   = group.getMaterial().getSource();
             if (!source.isEmpty())
             {
-                if (const Box::Asset* loaded = Box::findLoaded(source))
+                if (box)
                 {
-                    material = dynamic_cast<const Box::Material*>(loaded);
-                }
+                    if (const Box::Asset* loaded = box->findLoaded(source))
+                    {
+                        material = dynamic_cast<const Box::Material*>(loaded);
+                    }
 
-                if (!material && group.hasMaterial())
-                {
-                    material = Box::load<Box::Material>(source);
+                    if (!material && group.hasMaterial())
+                    {
+                        material = box->load<Box::Material>(source);
+                    }
                 }
             }
 
@@ -668,7 +693,10 @@ namespace Chicane
             return;
         }
 
-        m_skeleton = Box::load<Box::Skeleton>(m_asset->getSkeleton().getSource());
+        if (Box::Engine* box = getBox())
+        {
+            m_skeleton = box->load<Box::Skeleton>(m_asset->getSkeleton().getSource());
+        }
     }
 
     String CMesh::resolveAnimationId(const String& inId) const
@@ -878,11 +906,12 @@ namespace Chicane
 
             for (const Box::MeshGroup& group : m_asset->getGroups())
             {
-                const Box::Model* model = Box::load<Box::Model>(group.getModel().getSource());
+                Box::Engine*      box   = getBox();
+                const Box::Model* model = box ? box->load<Box::Model>(group.getModel().getSource()) : nullptr;
 
-                if (!model)
+                if (!model && box)
                 {
-                    model = Box::Model::sGetDefault();
+                    model = box->load<Box::Model>(Box::Model::DEFAULT_SOURCE);
                 }
 
                 if (!model)

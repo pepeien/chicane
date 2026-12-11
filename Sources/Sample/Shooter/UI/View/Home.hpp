@@ -5,11 +5,19 @@
 
 #include "Sample/Shooter/UI/Component/Crosshair/Setting.hpp"
 
+namespace Chicane
+{
+    namespace Box
+    {
+        class Engine;
+    }
+}
+
 CH_TYPE(Type = (Manual), Alias = (Sample::HomeView))
 class HomeView : public Chicane::Grid::View
 {
 public:
-    HomeView();
+    explicit HomeView(Chicane::Box::Engine* inBox);
 
 public:
     CH_FIELD()

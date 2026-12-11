@@ -1,5 +1,8 @@
 #include "Chicane/Screech/Manager.hpp"
 
+#include <algorithm>
+#include <stdexcept>
+
 #include "Chicane/Screech/Device.hpp"
 #include "Chicane/Screech/Sound.hpp"
 
@@ -9,12 +12,6 @@ namespace Chicane
 {
     namespace Screech
     {
-        static bool       g_bWasContextInitialized = false;
-        static ma_context g_context;
-
-        static bool      g_bWasEngineInitialized = false;
-        static ma_engine g_engine;
-
         Manager::Manager()
         {
             initContext();
@@ -29,17 +26,17 @@ namespace Chicane
 
         void* Manager::getContext()
         {
-            return &g_context;
+            return m_context;
         }
 
         void* Manager::getEngine()
         {
-            return &g_engine;
+            return m_engine;
         }
 
         std::vector<Device> Manager::getDevices() const
         {
-            if (!g_bWasContextInitialized)
+            if (!m_bWasContextInitialized || !m_context)
             {
                 throw std::runtime_error("Sound context wasn't initialized");
             }
@@ -50,7 +47,9 @@ namespace Chicane
             ma_device_info* inputs     = nullptr;
             ma_uint32       inputCount = 0U;
 
-            if (ma_context_get_devices(&g_context, &outputs, &outputCount, &inputs, &inputCount) != MA_SUCCESS)
+            if (ma_context_get_devices(
+                    static_cast<ma_context*>(m_context), &outputs, &outputCount, &inputs, &inputCount
+                ) != MA_SUCCESS)
             {
                 throw std::runtime_error("Failed to fetch audio devices");
             }
@@ -72,56 +71,108 @@ namespace Chicane
 
         void Manager::initContext()
         {
-            if (g_bWasContextInitialized)
+            if (m_bWasContextInitialized)
             {
                 return;
             }
 
-            if (ma_context_init(NULL, 0, NULL, &g_context) != MA_SUCCESS)
+            ma_context* context = new ma_context();
+            if (ma_context_init(NULL, 0, NULL, context) != MA_SUCCESS)
             {
+                delete context;
+
                 throw std::runtime_error("Failed to initialize audio context");
             }
 
-            g_bWasContextInitialized = true;
+            m_context                = context;
+            m_bWasContextInitialized = true;
         }
 
         void Manager::destroyContext()
         {
-            if (!g_bWasContextInitialized)
+            if (!m_bWasContextInitialized)
             {
                 return;
             }
 
-            ma_context_uninit(&g_context);
-
-            g_bWasContextInitialized = false;
+            ma_context_uninit(static_cast<ma_context*>(m_context));
+            delete static_cast<ma_context*>(m_context);
+            m_context                = nullptr;
+            m_bWasContextInitialized = false;
         }
 
         void Manager::initEngine()
         {
-            if (g_bWasEngineInitialized)
+            if (m_bWasEngineInitialized)
             {
                 return;
             }
 
-            if (ma_engine_init(NULL, &g_engine) != MA_SUCCESS)
+            ma_engine*       engine = new ma_engine();
+            ma_engine_config config = ma_engine_config_init();
+            config.pContext         = static_cast<ma_context*>(m_context);
+            if (ma_engine_init(&config, engine) != MA_SUCCESS)
             {
+                delete engine;
+
                 throw std::runtime_error("Failed to initialize audio engine");
             }
 
-            g_bWasEngineInitialized = true;
+            m_engine                = engine;
+            m_bWasEngineInitialized = true;
         }
 
         void Manager::destroyEngine()
         {
-            if (!g_bWasEngineInitialized)
+            if (!m_bWasEngineInitialized)
             {
                 return;
             }
 
-            ma_engine_uninit(&g_engine);
+            ma_engine* engine = static_cast<ma_engine*>(m_engine);
+            ma_engine_stop(engine);
+            releaseSounds();
+            ma_engine_uninit(engine);
+            delete engine;
+            m_engine                = nullptr;
+            m_bWasEngineInitialized = false;
+        }
 
-            g_bWasEngineInitialized = false;
+        void Manager::track(Sound* inSound)
+        {
+            if (!inSound)
+            {
+                return;
+            }
+
+            std::lock_guard<std::mutex> lock(m_soundsMutex);
+            if (std::find(m_sounds.begin(), m_sounds.end(), inSound) == m_sounds.end())
+            {
+                m_sounds.push_back(inSound);
+            }
+        }
+
+        void Manager::untrack(Sound* inSound)
+        {
+            std::lock_guard<std::mutex> lock(m_soundsMutex);
+            m_sounds.erase(std::remove(m_sounds.begin(), m_sounds.end(), inSound), m_sounds.end());
+        }
+
+        void Manager::releaseSounds()
+        {
+            std::vector<Sound*> sounds;
+            {
+                std::lock_guard<std::mutex> lock(m_soundsMutex);
+                sounds.swap(m_sounds);
+            }
+
+            for (Sound* sound : sounds)
+            {
+                if (sound)
+                {
+                    sound->shutdown();
+                }
+            }
         }
     }
 }

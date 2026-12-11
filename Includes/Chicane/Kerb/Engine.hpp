@@ -10,26 +10,22 @@
 #include "Chicane/Kerb/Body.hpp"
 #include "Chicane/Kerb/Body/CreateInfo.hpp"
 #include "Chicane/Kerb/Body/Contact.hpp"
+#include "Chicane/Kerb/Collision/Preset.hpp"
+#include "Chicane/Kerb/Collision/Preset/Info.hpp"
 #include "Chicane/Kerb/Gravity/Planet.hpp"
 #include "Chicane/Kerb/Motion/Type.hpp"
 #include "Chicane/Kerb/Object/Layer.hpp"
 
 namespace Chicane
 {
-    class Instance;
-
     namespace Kerb
     {
         class CHICANE_KERB Engine
         {
-            friend class ::Chicane::Instance;
-
         public:
             struct Implementation;
 
         public:
-            static Engine& sInstance();
-
             // Gravity
             static const Vec3& sGetZeroGravity();
             static const Vec3& sGetMercuryGravity();
@@ -44,25 +40,30 @@ namespace Chicane
             static const Vec3& sGetPlutoGravity();
             static const Vec3& sGetPlanetGravity(Planet inPlanet);
 
-            static void sSetZeroGravity();
-            static void sSetGravity(Planet inPlanet);
-            static void sSetGravity(const Vec3& inValue);
-
         public:
+            Engine();
+            ~Engine();
+
             Engine(const Engine&)            = delete;
             Engine& operator=(const Engine&) = delete;
 
             Engine(Engine&&)            = delete;
             Engine& operator=(Engine&&) = delete;
 
-        private:
-            Engine();
-            ~Engine();
-
         public:
             void tick(float inDeltaTime); // seconds
 
             const Vec3& getGravity() const;
+            void setZeroGravity();
+            void setGravity(Planet inPlanet);
+            void setGravity(const Vec3& inValue);
+
+            bool hasCustomPreset(CollisionPreset inPreset) const;
+            void defineCollisionPreset(
+                CollisionPreset inPreset, bool bInIsSensor, const std::vector<ObjectLayer>& inLayers
+            );
+            CollisionPresetInfo resolveCollisionPreset(CollisionPreset inPreset, MotionType inMotion) const;
+            bool canCollide(ObjectLayer inA, ObjectLayer inB) const;
 
             Body createBody(const BodyCreateInfo& inCreateInfo);
             void setBodyOwner(Body inBody, void* inOwner);

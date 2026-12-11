@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <limits>
 
+#include "Chicane/Box/Engine.hpp"
 #include "Chicane/Core/Math/Vertex.hpp"
 #include "Chicane/Core/Size.hpp"
 #include "Chicane/Grid/Component/Text/Glyph.hpp"
@@ -373,7 +374,7 @@ namespace Chicane
 
         void Text::refreshFont()
         {
-            m_font = Box::findFont(style.font.family.get(), style.font.weight.get());
+            m_font = getBox() ? getBox()->findFont(style.font.family.get(), style.font.weight.get()) : nullptr;
         }
 
         TextGlyph* Text::acquireGlyph(std::size_t inIndex)

@@ -66,7 +66,7 @@ namespace Chicane
 
         const Model* Model::sGetDefault()
         {
-            return Box::load<Model>(DEFAULT_SOURCE);
+            return nullptr;
         }
 
         Model::Model(const FileSystem::Path& inFilepath)
@@ -330,14 +330,7 @@ namespace Chicane
                 return ModelParsed::sEmpty();
             }
 
-            const Model* fallback = sGetDefault();
-
-            if (!fallback || fallback == this)
-            {
-                return ModelParsed::sEmpty();
-            }
-
-            return fallback->getModel(DEFAULT_REFERENCE);
+            return ModelParsed::sEmpty();
         }
 
         String Model::getUniqueId(const String& inId) const

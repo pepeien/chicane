@@ -81,6 +81,17 @@ namespace Chicane
             }
         }
 
+        Box::Engine* Component::getBox() const
+        {
+            View* view = dynamic_cast<View*>(getRoot());
+            if (!view)
+            {
+                return nullptr;
+            }
+
+            return view->getBox();
+        }
+
         bool Component::hasParent() const
         {
             return m_parent != nullptr && !isRoot();
