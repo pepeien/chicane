@@ -84,8 +84,8 @@ namespace Chicane
 
             Vec2                    m_virtualContentSize;
             bool                    m_bHasVirtualContent;
-            bool                    m_bReserveHorizontalBar;
-            bool                    m_bReserveVerticalBar;
+            bool                    m_bShouldReserveHorizontalBar;
+            bool                    m_bShouldReserveVerticalBar;
 
             ScrollBarProperties     m_horizontalBar;
             ScrollBarProperties     m_verticalBar;

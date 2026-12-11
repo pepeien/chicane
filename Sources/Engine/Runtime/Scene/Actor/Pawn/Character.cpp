@@ -15,7 +15,7 @@ namespace Chicane
           m_rightInput(0.0f),
           m_upInput(0.0f),
           m_lastInputTime(Time::Clock::now()),
-          m_bMoving(false)
+          m_bIsMoving(false)
     {}
 
     void ACharacter::setMoveScale(float inScale)
@@ -82,13 +82,13 @@ namespace Chicane
         if (!bHasMove)
         {
             m_physics->setHorizontalVelocity(Vec3::sZero());
-            m_bMoving = false;
+            m_bIsMoving = false;
 
             return;
         }
 
         m_physics->setHorizontalVelocity(Vec3(dir.x, dir.y, 0.0f) * speed);
-        m_bMoving = true;
+        m_bIsMoving = true;
     }
 
     void ACharacter::jump(float inSpeed)

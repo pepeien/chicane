@@ -14,7 +14,7 @@ namespace Chicane
         {
         public:
             std::uint32_t mipLevels     = 1;
-            bool          bAnisotropy   = false;
+            bool          bHasAnisotropy   = false;
             float         maxAnisotropy = 1.0f;
 
             vk::SamplerAddressMode addressMode;

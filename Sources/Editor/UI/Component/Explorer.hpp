@@ -125,7 +125,7 @@ namespace Editor
         Chicane::String searchQuery;
 
         CH_FIELD()
-        bool isSearchEmpty;
+        bool bIsSearchEmpty;
 
         CH_FIELD()
         Chicane::String filterLabel;
@@ -183,7 +183,7 @@ namespace Editor
         ExplorerItem*             m_dragSource;
         Chicane::FileSystem::Item m_dragItem;
         Chicane::Vec2             m_dragOrigin;
-        bool                      m_bDragArmed;
-        bool                      m_bDragGhostVisible;
+        bool                      m_bIsDragArmed;
+        bool                      m_bIsDragGhostVisible;
     };
 }

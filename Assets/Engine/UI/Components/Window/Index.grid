@@ -1,5 +1,5 @@
 <Container class="window" dir:if="{{ bIsVisible }}">
-    <Container dir:if="{{ hasTitle }}" class="window__bar">
+    <Container dir:if="{{ bHasTitle }}" class="window__bar">
         <Text class="window__title">{{ title }}</Text>
         <Button class="window__close" onClick="{{ dismiss() }}">
             <Text>x</Text>

@@ -529,7 +529,7 @@ namespace Chicane
                     continue;
                 }
 
-                if (inSelector.bOfType && !sibling->getTag().equals(inComponent.getTag()))
+                if (inSelector.bIsOfType && !sibling->getTag().equals(inComponent.getTag()))
                 {
                     continue;
                 }
@@ -547,7 +547,7 @@ namespace Chicane
                 return false;
             }
 
-            const int index = inSelector.bFromEnd ? (count - position + 1) : position;
+            const int index = inSelector.bIsFromEnd ? (count - position + 1) : position;
             if (index <= 0)
             {
                 return false;

@@ -378,7 +378,7 @@ namespace Editor
 
                 for (HeaderMenuItem& item : group.children)
                 {
-                    item.isChecked = theme.equals(item.label.toLower());
+                    item.bIsChecked = theme.equals(item.label.toLower());
                 }
             }
         }

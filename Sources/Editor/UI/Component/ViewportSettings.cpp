@@ -28,14 +28,14 @@ namespace Editor
 
     ViewportSettings::ViewportSettings(const Chicane::XmlNode& inNode)
         : Chicane::Grid::Container(inNode),
-          isVisible(false),
-          bShowFill(true),
-          bShowLit(true),
-          bShowHdr(false),
-          bGridEnabled(true),
-          bGridAxisX(true),
-          bGridAxisY(true),
-          bGridAxisZ(true),
+          bIsVisible(false),
+          bShouldShowFill(true),
+          bShouldShowLit(true),
+          bShouldShowHdr(false),
+          bIsGridEnabled(true),
+          bIsGridAxisX(true),
+          bIsGridAxisY(true),
+          bIsGridAxisZ(true),
           axisXState("on"),
           axisYState("on"),
           axisZState("on"),
@@ -44,23 +44,23 @@ namespace Editor
           gridDivisions(10.0f),
           gridScaleText(Chicane::String::sEmpty()),
           gridDivisionsText(Chicane::String::sEmpty()),
-          bShowWireframe(false),
-          bShowBounds(false),
+          bShouldShowWireframe(false),
+          bShouldShowBounds(false),
           geometryColor(Chicane::Vec4::sZero()),
-          bShowOutline(true),
+          bShouldShowOutline(true),
           outlinerColor(Chicane::Vec3::sZero()),
-          bShowCollider(false),
+          bShouldShowCollider(false),
           physicsColor(Chicane::Vec4::sZero()),
-          bShowBones(false),
+          bShouldShowBones(false),
           boneColor(Chicane::Vec3::sZero()),
-          bShowTracer(false),
+          bShouldShowTracer(false),
           tracerColor(Chicane::Vec4::sZero())
     {
         const ViewportOverlay& overlay = ViewportOverlay::sInstance();
-        bGridEnabled                   = overlay.bGridEnabled;
-        bGridAxisX                     = overlay.bGridAxisX;
-        bGridAxisY                     = overlay.bGridAxisY;
-        bGridAxisZ                     = overlay.bGridAxisZ;
+        bIsGridEnabled                   = overlay.bIsGridEnabled;
+        bIsGridAxisX                     = overlay.bIsGridAxisX;
+        bIsGridAxisY                     = overlay.bIsGridAxisY;
+        bIsGridAxisZ                     = overlay.bIsGridAxisZ;
         gridColor                      = overlay.gridColor;
         gridScale                      = overlay.gridScale;
         gridDivisions                  = overlay.gridDivisions;
@@ -75,14 +75,14 @@ namespace Editor
             "Assets/Editor/UI/Components/ViewportSettings/Index.decal"
         );
 
-        Prop::bind(this, IS_OPEN_ATTRIBUTE, isVisible);
+        Prop::bind(this, IS_OPEN_ATTRIBUTE, bIsVisible);
         refreshFieldText();
         refreshAxisState();
     }
 
     bool ViewportSettings::onEvent(const Chicane::WindowEvent& inEvent)
     {
-        if (!isVisible || inEvent.type != Chicane::WindowEventType::MouseButtonUp || !inEvent.data)
+        if (!bIsVisible || inEvent.type != Chicane::WindowEventType::MouseButtonUp || !inEvent.data)
         {
             return false;
         }
@@ -120,7 +120,7 @@ namespace Editor
 
     void ViewportSettings::onTick(float inDeltaTime)
     {
-        Prop::copy(this, IS_OPEN_ATTRIBUTE, isVisible);
+        Prop::copy(this, IS_OPEN_ATTRIBUTE, bIsVisible);
         Chicane::Grid::Container::onTick(inDeltaTime);
         syncFlags();
         applyOverlay();
@@ -171,23 +171,23 @@ namespace Editor
 
     void ViewportSettings::close()
     {
-        isVisible = false;
+        bIsVisible = false;
         Prop::invoke(this, ON_CLOSE_ATTRIBUTE);
     }
 
     void ViewportSettings::onFillInput()
     {
-        setFeature(Chicane::Renderer::RendererFeature::Fill, bShowFill);
+        setFeature(Chicane::Renderer::RendererFeature::Fill, bShouldShowFill);
     }
 
     void ViewportSettings::onLitInput()
     {
-        setFeature(Chicane::Renderer::RendererFeature::Light, bShowLit);
+        setFeature(Chicane::Renderer::RendererFeature::Light, bShouldShowLit);
     }
 
     void ViewportSettings::onHdrInput()
     {
-        setFeature(Chicane::Renderer::RendererFeature::HDR, bShowHdr);
+        setFeature(Chicane::Renderer::RendererFeature::HDR, bShouldShowHdr);
     }
 
     void ViewportSettings::onGridInput()
@@ -197,21 +197,21 @@ namespace Editor
 
     void ViewportSettings::onAxisX()
     {
-        bGridAxisX = !bGridAxisX;
+        bIsGridAxisX = !bIsGridAxisX;
         refreshAxisState();
         applyOverlay();
     }
 
     void ViewportSettings::onAxisY()
     {
-        bGridAxisY = !bGridAxisY;
+        bIsGridAxisY = !bIsGridAxisY;
         refreshAxisState();
         applyOverlay();
     }
 
     void ViewportSettings::onAxisZ()
     {
-        bGridAxisZ = !bGridAxisZ;
+        bIsGridAxisZ = !bIsGridAxisZ;
         refreshAxisState();
         applyOverlay();
     }
@@ -235,12 +235,12 @@ namespace Editor
 
     void ViewportSettings::onWireframeInput()
     {
-        setFeature(Chicane::Renderer::RendererFeature::Wireframe, bShowWireframe);
+        setFeature(Chicane::Renderer::RendererFeature::Wireframe, bShouldShowWireframe);
     }
 
     void ViewportSettings::onBoundsInput()
     {
-        setFeature(Chicane::Renderer::RendererFeature::Bounds, bShowBounds);
+        setFeature(Chicane::Renderer::RendererFeature::Bounds, bShouldShowBounds);
     }
 
     void ViewportSettings::onGeometryColorInput()
@@ -250,7 +250,7 @@ namespace Editor
 
     void ViewportSettings::onOutlineInput()
     {
-        setFeature(Chicane::Renderer::RendererFeature::Outline, bShowOutline);
+        setFeature(Chicane::Renderer::RendererFeature::Outline, bShouldShowOutline);
     }
 
     void ViewportSettings::onOutlinerColorInput()
@@ -260,7 +260,7 @@ namespace Editor
 
     void ViewportSettings::onColliderInput()
     {
-        setFeature(Chicane::Renderer::RendererFeature::Colliders, bShowCollider);
+        setFeature(Chicane::Renderer::RendererFeature::Colliders, bShouldShowCollider);
     }
 
     void ViewportSettings::onPhysicsColorInput()
@@ -270,7 +270,7 @@ namespace Editor
 
     void ViewportSettings::onBonesInput()
     {
-        setFeature(Chicane::Renderer::RendererFeature::Skeletons, bShowBones);
+        setFeature(Chicane::Renderer::RendererFeature::Skeletons, bShouldShowBones);
     }
 
     void ViewportSettings::onBonesColorInput()
@@ -280,7 +280,7 @@ namespace Editor
 
     void ViewportSettings::onTracerInput()
     {
-        setFeature(Chicane::Renderer::RendererFeature::Traces, bShowTracer);
+        setFeature(Chicane::Renderer::RendererFeature::Traces, bShouldShowTracer);
     }
 
     void ViewportSettings::onTracerColorInput()
@@ -297,24 +297,24 @@ namespace Editor
     {
         const Chicane::Renderer::Instance* renderer = getRenderer();
 
-        bShowFill      = renderer && renderer->hasFeature(Chicane::Renderer::RendererFeature::Fill);
-        bShowLit       = renderer && renderer->hasFeature(Chicane::Renderer::RendererFeature::Light);
-        bShowHdr       = renderer && renderer->hasFeature(Chicane::Renderer::RendererFeature::HDR);
-        bShowWireframe = renderer && renderer->hasFeature(Chicane::Renderer::RendererFeature::Wireframe);
-        bShowBounds    = renderer && renderer->hasFeature(Chicane::Renderer::RendererFeature::Bounds);
-        bShowOutline   = renderer && renderer->hasFeature(Chicane::Renderer::RendererFeature::Outline);
-        bShowCollider  = renderer && renderer->hasFeature(Chicane::Renderer::RendererFeature::Colliders);
-        bShowBones     = renderer && renderer->hasFeature(Chicane::Renderer::RendererFeature::Skeletons);
-        bShowTracer    = renderer && renderer->hasFeature(Chicane::Renderer::RendererFeature::Traces);
+        bShouldShowFill      = renderer && renderer->hasFeature(Chicane::Renderer::RendererFeature::Fill);
+        bShouldShowLit       = renderer && renderer->hasFeature(Chicane::Renderer::RendererFeature::Light);
+        bShouldShowHdr       = renderer && renderer->hasFeature(Chicane::Renderer::RendererFeature::HDR);
+        bShouldShowWireframe = renderer && renderer->hasFeature(Chicane::Renderer::RendererFeature::Wireframe);
+        bShouldShowBounds    = renderer && renderer->hasFeature(Chicane::Renderer::RendererFeature::Bounds);
+        bShouldShowOutline   = renderer && renderer->hasFeature(Chicane::Renderer::RendererFeature::Outline);
+        bShouldShowCollider  = renderer && renderer->hasFeature(Chicane::Renderer::RendererFeature::Colliders);
+        bShouldShowBones     = renderer && renderer->hasFeature(Chicane::Renderer::RendererFeature::Skeletons);
+        bShouldShowTracer    = renderer && renderer->hasFeature(Chicane::Renderer::RendererFeature::Traces);
     }
 
     void ViewportSettings::applyOverlay()
     {
         ViewportOverlay& overlay = ViewportOverlay::sInstance();
-        overlay.bGridEnabled     = bGridEnabled;
-        overlay.bGridAxisX       = bGridAxisX;
-        overlay.bGridAxisY       = bGridAxisY;
-        overlay.bGridAxisZ       = bGridAxisZ;
+        overlay.bIsGridEnabled     = bIsGridEnabled;
+        overlay.bIsGridAxisX       = bIsGridAxisX;
+        overlay.bIsGridAxisY       = bIsGridAxisY;
+        overlay.bIsGridAxisZ       = bIsGridAxisZ;
         overlay.gridColor        = gridColor;
         overlay.gridScale        = std::max(gridScale, 0.001f);
         overlay.gridDivisions    = std::max(gridDivisions, 1.0f);
@@ -325,7 +325,7 @@ namespace Editor
         overlay.tracerColor      = tracerColor;
     }
 
-    void ViewportSettings::setFeature(Chicane::Renderer::RendererFeature inFeature, bool inEnabled)
+    void ViewportSettings::setFeature(Chicane::Renderer::RendererFeature inFeature, bool bInIsEnabled)
     {
         Chicane::Renderer::Instance* renderer = getRenderer();
         if (!renderer)
@@ -333,7 +333,7 @@ namespace Editor
             return;
         }
 
-        const bool bHasEnabled = static_cast<bool>(inEnabled);
+        const bool bHasEnabled = static_cast<bool>(bInIsEnabled);
 
         if (bHasEnabled)
         {
@@ -354,8 +354,8 @@ namespace Editor
 
     void ViewportSettings::refreshAxisState()
     {
-        axisXState = bGridAxisX ? "on" : "off";
-        axisYState = bGridAxisY ? "on" : "off";
-        axisZState = bGridAxisZ ? "on" : "off";
+        axisXState = bIsGridAxisX ? "on" : "off";
+        axisYState = bIsGridAxisY ? "on" : "off";
+        axisZState = bIsGridAxisZ ? "on" : "off";
     }
 }

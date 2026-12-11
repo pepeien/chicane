@@ -98,15 +98,15 @@ namespace Chicane
                     times.erase(std::unique(times.begin(), times.end()), times.end());
 
                     AnimationTrack track(inDocument.nodeName(nodeIndex));
-                    const bool     step = (nodeCurves.translation.times.empty() || nodeCurves.translation.step) &&
-                                      (nodeCurves.rotation.times.empty() || nodeCurves.rotation.step) &&
-                                      (nodeCurves.scale.times.empty() || nodeCurves.scale.step);
+                    const bool bIsStep = (nodeCurves.translation.times.empty() || nodeCurves.translation.bIsStep) &&
+                                      (nodeCurves.rotation.times.empty() || nodeCurves.rotation.bIsStep) &&
+                                      (nodeCurves.scale.times.empty() || nodeCurves.scale.bIsStep);
 
                     for (const float time : times)
                     {
                         AnimationKeyframe keyframe;
                         keyframe.time   = Time::sFromSeconds(time);
-                        keyframe.easing = step ? "Step" : "";
+                        keyframe.easing = bIsStep ? "Step" : "";
                         keyframe.transform.setTranslation(
                             sampleVector(nodeCurves.translation, rest.getTranslation(), time)
                         );

@@ -8,7 +8,7 @@ namespace Editor
         : label(Chicane::String::sEmpty()),
           shortcut(Chicane::String::sEmpty()),
           action(Chicane::String::sEmpty()),
-          isChecked(false),
+          bIsChecked(false),
           children({})
     {}
 }

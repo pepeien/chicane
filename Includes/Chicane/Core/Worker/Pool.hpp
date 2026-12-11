@@ -41,8 +41,8 @@ namespace Chicane
         std::condition_variable m_signal;
         std::queue<Job>         m_jobs;
         std::thread             m_coordinator;
-        bool                    m_bCoordinator = false;
-        bool                    m_bShutdown    = false;
+        bool                    m_bIsCoordinator = false;
+        bool                    m_bIsShutdown    = false;
 
         WorkerPoolParallel      m_parallel;
     };

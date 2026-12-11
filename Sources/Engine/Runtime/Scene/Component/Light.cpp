@@ -70,19 +70,19 @@ namespace Chicane
 
     bool CLight::canCastShadows() const
     {
-        return castShadows;
+        return bCanCastShadows;
     }
 
-    void CLight::setCanCastShadows(bool inValue)
+    void CLight::setCanCastShadows(bool bInCanCastShadows)
     {
-        castShadows = inValue;
+        bCanCastShadows = bInCanCastShadows;
     }
 
     Renderer::Light CLight::getLight() const
     {
         Renderer::Light light = {};
         light.type            = type;
-        light.castShadows     = type == LightType::Environment ? false : castShadows;
+        light.bCanCastShadows     = type == LightType::Environment ? false : bCanCastShadows;
         light.color           = color;
         light.intensity       = intensity;
         light.range           = range;

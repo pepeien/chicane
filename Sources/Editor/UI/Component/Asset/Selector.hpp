@@ -50,12 +50,12 @@ namespace Editor
         Chicane::String label;
 
         CH_FIELD()
-        bool hasPreview;
+        bool bHasPreview;
 
         CH_FIELD()
-        bool isEmpty;
+        bool bIsEmpty;
 
         CH_FIELD()
-        bool hasValue;
+        bool bHasValue;
     };
 }

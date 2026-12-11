@@ -9,7 +9,7 @@ namespace Chicane
         public:
             float g      = 0.0f;
             int   parent = -1;
-            bool  closed = false;
+            bool  bIsClosed = false;
         };
     }
 }

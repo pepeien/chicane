@@ -55,7 +55,7 @@ namespace Chicane
             Script::Context                          m_context;
             int                                      m_onLoad;
             int                                      m_onTick;
-            bool                                     m_bClosing;
+            bool                                     m_bIsClosing;
             std::vector<ComponentScriptSubscription> m_subscriptions;
         };
     }

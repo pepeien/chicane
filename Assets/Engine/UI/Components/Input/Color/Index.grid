@@ -2,7 +2,7 @@
     <Button class="input-color__swatch" onClick="{{ toggle() }}">
         <Container class="input-color__swatch__fill" />
     </Button>
-    <Container dir:if="{{ isOpen }}" class="input-color__popup">
+    <Container dir:if="{{ bIsOpen }}" class="input-color__popup">
         <Container class="input-color__body">
             <Container class="input-color__picker">
                 <Container id="colorWheel" class="input-color__wheel">
@@ -25,7 +25,7 @@
                     <Text>HSV</Text>
                 </Button>
             </Container>
-            <Container dir:if="{{ isHsv }}" class="input-color__channels">
+            <Container dir:if="{{ bIsHsv }}" class="input-color__channels">
                 <Input::ButtonSlider
                     label="Hue"
                     value="{{ hue }}"
@@ -54,7 +54,7 @@
                     onInput="{{ commitHsv() }}"
                 />
             </Container>
-            <Container dir:if="{{ isRgb }}" class="input-color__channels">
+            <Container dir:if="{{ bIsRgb }}" class="input-color__channels">
                 <Input::ButtonSlider
                     label="Red"
                     value="{{ red }}"
@@ -83,7 +83,7 @@
                     onInput="{{ commitRgb() }}"
                 />
             </Container>
-            <Container dir:if="{{ isRgba }}" class="input-color__channels">
+            <Container dir:if="{{ bIsRgba }}" class="input-color__channels">
                 <Input::ButtonSlider
                     label="Red"
                     value="{{ red }}"

@@ -82,7 +82,7 @@ namespace Chicane
             }
         }
 
-        void setCustomLayerPair(ObjectLayer inLayer, ObjectLayer inOther, bool bInCollide)
+        void setCustomLayerPair(ObjectLayer inLayer, ObjectLayer inOther, bool bInShouldCollide)
         {
             const auto rank = [](ObjectLayer inValue) { return static_cast<std::uint8_t>(inValue); };
 
@@ -93,17 +93,17 @@ namespace Chicane
 
             const std::uint8_t a = rank(inLayer);
             const std::uint8_t b = rank(inOther);
-            if (g_customPairs[a][b] == bInCollide)
+            if (g_customPairs[a][b] == bInShouldCollide)
             {
                 return;
             }
 
-            g_customPairs[a][b] = bInCollide;
-            g_customPairs[b][a] = bInCollide;
+            g_customPairs[a][b] = bInShouldCollide;
+            g_customPairs[b][a] = bInShouldCollide;
 
             if (g_pairCallback)
             {
-                g_pairCallback(inLayer, inOther, bInCollide);
+                g_pairCallback(inLayer, inOther, bInShouldCollide);
             }
         }
 

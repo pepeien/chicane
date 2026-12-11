@@ -531,7 +531,7 @@ namespace Chicane
 
         RHI::Viewport VulkanBackend::getRHIViewport(Layer* inLayer) const
         {
-            if (m_bPreviewPass)
+            if (m_bIsPreviewPass)
             {
                 return m_previewViewport;
             }
@@ -548,7 +548,7 @@ namespace Chicane
 
         RHI::Scissor VulkanBackend::getRHIScissor(Layer* inLayer) const
         {
-            if (m_bPreviewPass)
+            if (m_bIsPreviewPass)
             {
                 return previewScissor();
             }
@@ -1205,7 +1205,7 @@ namespace Chicane
             Renderer::VulkanRHIImageData* presentColor =
                 static_cast<VulkanRHIImageData*>(m_rhiFrame.presentColor.handle);
             presentColor->bHasColor = true;
-            presentColor->bPresent  = true;
+            presentColor->bIsPresent  = true;
         }
     }
 }

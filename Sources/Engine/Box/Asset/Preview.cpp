@@ -146,12 +146,12 @@ namespace Chicane
             return FileSystem::Path(TRACK_PATH);
         }
 
-        String AssetPreview::sEventName(AssetType inType, bool bBake)
+        String AssetPreview::sEventName(AssetType inType, bool bInShouldBake)
         {
             String       result = EVENT_PREFIX;
             const String type   = toString(inType);
             result.append(type.isEmpty() ? "Undefined" : type);
-            if (bBake)
+            if (bInShouldBake)
             {
                 result.append(EVENT_BAKE_SUFFIX);
             }

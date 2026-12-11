@@ -248,9 +248,9 @@ namespace Chicane
         return Xml::parseFloat(*this, inName, inFallback);
     }
 
-    bool XmlNode::parseBool(const String& inName, bool inFallback) const
+    bool XmlNode::parseBool(const String& inName, bool bInFallback) const
     {
-        return Xml::parseBool(*this, inName, inFallback);
+        return Xml::parseBool(*this, inName, bInFallback);
     }
 
     std::uint32_t XmlNode::parseUint(const String& inName, std::uint32_t inFallback) const

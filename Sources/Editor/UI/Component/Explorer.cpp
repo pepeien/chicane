@@ -64,7 +64,7 @@ namespace Editor
           gridItems({}),
           treeEntries({}),
           searchQuery(Chicane::String::sEmpty()),
-          isSearchEmpty(true),
+          bIsSearchEmpty(true),
           filterLabel("All Resources"),
           layout(LAYOUT_HORIZONTAL),
           layoutHorizontalState(STATE_ACTIVE),
@@ -91,8 +91,8 @@ namespace Editor
           m_dragSource(nullptr),
           m_dragItem({}),
           m_dragOrigin(Chicane::Vec2::sZero()),
-          m_bDragArmed(false),
-          m_bDragGhostVisible(false)
+          m_bIsDragArmed(false),
+          m_bIsDragGhostVisible(false)
     {
         import <DockHeader>();
         import <ExplorerItem>();
@@ -184,7 +184,7 @@ namespace Editor
 
         Prop::copy(this, ORIENTATION_ATTRIBUTE, orientation);
 
-        isSearchEmpty = searchQuery.isEmpty();
+        bIsSearchEmpty = searchQuery.isEmpty();
 
         ensureListed(m_rootFolder);
         pumpListings();
@@ -192,7 +192,7 @@ namespace Editor
 
     void Explorer::onSearch()
     {
-        isSearchEmpty = searchQuery.isEmpty();
+        bIsSearchEmpty = searchQuery.isEmpty();
 
         refreshGrid();
     }
@@ -321,20 +321,20 @@ namespace Editor
         m_dragSource        = inSource;
         m_dragOrigin        = inPointer;
         m_pointer           = inPointer;
-        m_bDragArmed        = true;
-        m_bDragGhostVisible = false;
+        m_bIsDragArmed        = true;
+        m_bIsDragGhostVisible = false;
     }
 
     void Explorer::updateItemDrag(const Chicane::Vec2& inPointer)
     {
-        if (!m_bDragArmed || !m_dragSource)
+        if (!m_bIsDragArmed || !m_dragSource)
         {
             return;
         }
 
         m_pointer = inPointer;
 
-        if (!m_bDragGhostVisible)
+        if (!m_bIsDragGhostVisible)
         {
             const float dx = inPointer.x - m_dragOrigin.x;
             const float dy = inPointer.y - m_dragOrigin.y;
@@ -359,8 +359,8 @@ namespace Editor
         hideDragGhost();
 
         m_dragSource        = nullptr;
-        m_bDragArmed        = false;
-        m_bDragGhostVisible = false;
+        m_bIsDragArmed        = false;
+        m_bIsDragGhostVisible = false;
         m_dragOrigin        = Chicane::Vec2::sZero();
     }
 
@@ -395,7 +395,7 @@ namespace Editor
         }
 
         m_dragGhost->showGhost(*inSource, m_dragItem, inPointer);
-        m_bDragGhostVisible = true;
+        m_bIsDragGhostVisible = true;
     }
 
     void Explorer::hideDragGhost()
@@ -405,7 +405,7 @@ namespace Editor
             m_dragGhost->hideGhost();
         }
 
-        m_bDragGhostVisible = false;
+        m_bIsDragGhostVisible = false;
         m_dragItem          = {};
     }
 

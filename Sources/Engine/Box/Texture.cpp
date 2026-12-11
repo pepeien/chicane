@@ -19,7 +19,7 @@ namespace Chicane
         Texture::Texture(const FileSystem::Path& inFilepath)
             : Asset(inFilepath),
               m_vendor(ImageVendor::Undefined),
-              m_bNormal(false),
+              m_bIsNormal(false),
               m_data(std::make_shared<Image>()),
               m_frames({}),
               m_delays({}),
@@ -97,13 +97,13 @@ namespace Chicane
 
         bool Texture::isNormal() const
         {
-            return m_bNormal;
+            return m_bIsNormal;
         }
 
-        void Texture::setNormal(bool inValue)
+        void Texture::setNormal(bool bInIsNormal)
         {
-            m_bNormal = inValue;
-            setAttribute(NORMAL_ATTRIBUTE_NAME, inValue ? "true" : "false");
+            m_bIsNormal = bInIsNormal;
+            setAttribute(NORMAL_ATTRIBUTE_NAME, bInIsNormal ? "true" : "false");
         }
 
         std::shared_ptr<ImageMipChain> Texture::getMipChain(std::size_t inIndex) const
@@ -150,7 +150,7 @@ namespace Chicane
             }
 
             std::shared_ptr<ImageMipChain> chain = std::make_shared<ImageMipChain>(
-                Image::sMakeMipChain(*source, Image::MAX_SIZE, m_bNormal || looksLikeNormal())
+                Image::sMakeMipChain(*source, Image::MAX_SIZE, m_bIsNormal || looksLikeNormal())
             );
             if (chain->isEmpty())
             {
@@ -214,7 +214,7 @@ namespace Chicane
             }
 
             m_vendor  = Image::sParseVendor(getAttribute(VENDOR_ATTRIBUTE_NAME));
-            m_bNormal = String(getAttribute(NORMAL_ATTRIBUTE_NAME)).toLower().equals("true") || looksLikeNormal();
+            m_bIsNormal = String(getAttribute(NORMAL_ATTRIBUTE_NAME)).toLower().equals("true") || looksLikeNormal();
         }
 
         void Texture::fetchDataFromXML()
@@ -287,11 +287,11 @@ namespace Chicane
         {
             m_chains.clear();
 
-            const bool bNormal = m_bNormal || looksLikeNormal();
+            const bool bIsNormal = m_bIsNormal || looksLikeNormal();
             if (m_frames.empty() && m_data)
             {
                 m_chains.push_back(
-                    std::make_shared<ImageMipChain>(Image::sMakeMipChain(*m_data, Image::MAX_SIZE, bNormal))
+                    std::make_shared<ImageMipChain>(Image::sMakeMipChain(*m_data, Image::MAX_SIZE, bIsNormal))
                 );
                 m_chains.back()->ensureDecoded(m_chains.back()->streamTailMinMip());
 
@@ -308,7 +308,7 @@ namespace Chicane
                 }
 
                 std::shared_ptr<ImageMipChain> chain =
-                    std::make_shared<ImageMipChain>(Image::sMakeMipChain(*frame, Image::MAX_SIZE, bNormal));
+                    std::make_shared<ImageMipChain>(Image::sMakeMipChain(*frame, Image::MAX_SIZE, bIsNormal));
                 chain->ensureDecoded(chain->streamTailMinMip());
                 m_chains.push_back(std::move(chain));
             }
@@ -335,7 +335,7 @@ namespace Chicane
             setAttribute(WIDTH_ATTRIBUTE_NAME, String(std::to_string(inChain.getWidth())));
             setAttribute(HEIGHT_ATTRIBUTE_NAME, String(std::to_string(inChain.getHeight())));
             setAttribute(MIPS_ATTRIBUTE_NAME, String(std::to_string(inChain.getCount())));
-            if (m_bNormal || looksLikeNormal())
+            if (m_bIsNormal || looksLikeNormal())
             {
                 setNormal(true);
             }
@@ -382,7 +382,7 @@ namespace Chicane
             }
 
             std::shared_ptr<ImageMipChain> chain = std::make_shared<ImageMipChain>();
-            chain->bNormal                       = m_bNormal || looksLikeNormal();
+            chain->bIsNormal                       = m_bIsNormal || looksLikeNormal();
 
             std::uint32_t width  = getUint(WIDTH_ATTRIBUTE_NAME, 0);
             std::uint32_t height = getUint(HEIGHT_ATTRIBUTE_NAME, 0);

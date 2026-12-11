@@ -36,14 +36,14 @@ namespace Chicane
             return style.escape.get();
         }
 
-        void Component::setEscapesOverflow(bool inValue)
+        void Component::setEscapesOverflow(bool bInShouldEscapeOverflow)
         {
-            if (style.escape.get() == inValue)
+            if (style.escape.get() == bInShouldEscapeOverflow)
             {
                 return;
             }
 
-            style.escape.set(inValue);
+            style.escape.set(bInShouldEscapeOverflow);
 
             markPaintDirty();
         }
@@ -102,7 +102,7 @@ namespace Chicane
 
             if (!m_paintChildren.empty())
             {
-                m_bDescendantPaintDirty = true;
+                m_bIsDescendantPaintDirty = true;
             }
 
             for (Component* child : m_paintChildren)
@@ -116,8 +116,8 @@ namespace Chicane
 
         bool Component::consumeCommandsDirty()
         {
-            const bool bDirty = m_bCommandsDirty;
-            m_bCommandsDirty  = false;
+            const bool bDirty = m_bIsCommandsDirty;
+            m_bIsCommandsDirty  = false;
 
             return bDirty;
         }
@@ -125,17 +125,17 @@ namespace Chicane
         void Component::publishPaintDirty()
         {
             Component* root        = m_root ? m_root : this;
-            root->m_bCommandsDirty = true;
+            root->m_bIsCommandsDirty = true;
 
             for (Component* ancestor = (!isRoot() && m_parent && m_parent != this) ? m_parent : nullptr; ancestor;
                  ancestor = (ancestor->isRoot() || ancestor->m_parent == ancestor) ? nullptr : ancestor->m_parent)
             {
-                if (ancestor->m_bDescendantPaintDirty)
+                if (ancestor->m_bIsDescendantPaintDirty)
                 {
                     break;
                 }
 
-                ancestor->m_bDescendantPaintDirty = true;
+                ancestor->m_bIsDescendantPaintDirty = true;
             }
         }
 
@@ -145,7 +145,7 @@ namespace Chicane
 
             if (!m_paintChildren.empty())
             {
-                m_bDescendantPaintDirty = true;
+                m_bIsDescendantPaintDirty = true;
             }
 
             for (Component* child : m_paintChildren)
@@ -160,14 +160,14 @@ namespace Chicane
         void Component::paint(const ComponentPaintContext& inContext)
         {
             const bool bSelf    = hasFlag(ComponentDirty::Paint);
-            const bool bDescend = m_bDescendantPaintDirty;
+            const bool bDescend = m_bIsDescendantPaintDirty;
 
             if (!bSelf && !bDescend)
             {
                 return;
             }
 
-            m_bDescendantPaintDirty = false;
+            m_bIsDescendantPaintDirty = false;
 
             if (style.isDisplay(StyleDisplay::None))
             {
@@ -260,13 +260,13 @@ namespace Chicane
                     continue;
                 }
 
-                if (!child->hasFlag(ComponentDirty::Paint) && !child->m_bDescendantPaintDirty)
+                if (!child->hasFlag(ComponentDirty::Paint) && !child->m_bIsDescendantPaintDirty)
                 {
                     continue;
                 }
 
-                const bool bPinned = scroller && scroller->isScrollPinned(child);
-                child->paint(bPinned ? pinned : context);
+                const bool bIsPinned = scroller && scroller->isScrollPinned(child);
+                child->paint(bIsPinned ? pinned : context);
             }
         }
 
@@ -291,33 +291,33 @@ namespace Chicane
 
                 const auto flush = [eps](float inLeft, float inRight) { return std::abs(inLeft - inRight) <= eps; };
 
-                const bool flushLeft =
+                const bool bIsFlushLeft =
                     flush(m_draw.bounds.left, box.left) || flush(m_draw.bounds.left, box.left + insetL);
-                const bool flushRight =
+                const bool bIsFlushRight =
                     flush(m_draw.bounds.right, box.right) || flush(m_draw.bounds.right, box.right - insetR);
-                const bool flushTop = flush(m_draw.bounds.top, box.top) || flush(m_draw.bounds.top, box.top + insetT);
-                const bool flushBottom =
+                const bool bIsFlushTop = flush(m_draw.bounds.top, box.top) || flush(m_draw.bounds.top, box.top + insetT);
+                const bool bIsFlushBottom =
                     flush(m_draw.bounds.bottom, box.bottom) || flush(m_draw.bounds.bottom, box.bottom - insetB);
 
-                if (flushTop && flushLeft)
+                if (bIsFlushTop && bIsFlushLeft)
                 {
                     m_draw.radiusX.x = std::max(m_draw.radiusX.x, radiusX.x);
                     m_draw.radiusY.x = std::max(m_draw.radiusY.x, radiusY.x);
                 }
 
-                if (flushTop && flushRight)
+                if (bIsFlushTop && bIsFlushRight)
                 {
                     m_draw.radiusX.y = std::max(m_draw.radiusX.y, radiusX.y);
                     m_draw.radiusY.y = std::max(m_draw.radiusY.y, radiusY.y);
                 }
 
-                if (flushBottom && flushRight)
+                if (bIsFlushBottom && bIsFlushRight)
                 {
                     m_draw.radiusX.z = std::max(m_draw.radiusX.z, radiusX.z);
                     m_draw.radiusY.z = std::max(m_draw.radiusY.z, radiusY.z);
                 }
 
-                if (flushBottom && flushLeft)
+                if (bIsFlushBottom && bIsFlushLeft)
                 {
                     m_draw.radiusX.w = std::max(m_draw.radiusX.w, radiusX.w);
                     m_draw.radiusY.w = std::max(m_draw.radiusY.w, radiusY.w);

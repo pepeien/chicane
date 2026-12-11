@@ -41,7 +41,7 @@ namespace Chicane
         };
 
     public:
-        void setIsAsobute(bool inValue);
+        void setIsAsobute(bool bInIsAbsolute);
         void setFontSize(float inValue);
         void setRoot(const Vec2& inValue);
         void setParent(const Vec2& inValue);

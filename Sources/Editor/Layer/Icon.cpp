@@ -56,7 +56,7 @@ namespace Editor
         data.reference   = inTexture->getId();
         data.image       = inTexture->getFrame(0).lock();
         data.mips        = inTexture->getMipChain(0);
-        data.bStreamable = false;
+        data.bIsStreamable = false;
         renderer->loadTexture(data);
     }
 

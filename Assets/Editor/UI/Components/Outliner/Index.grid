@@ -19,7 +19,7 @@
                 class="outliner__item__caret --leaf"
             />
             <Button
-                dir:if="{{ node.bShowLabel }}"
+                dir:if="{{ node.bShouldShowLabel }}"
                 class="outliner__item__body"
                 onClick="{{ onItemSelection(node.item) }}"
             >

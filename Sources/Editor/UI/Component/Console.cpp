@@ -152,7 +152,7 @@ namespace Editor
         m_commands.clear();
         m_commandIndex.clear();
 
-        auto add = [this](const Chicane::String& inName, const Chicane::String& inMethod, bool bTakesArgument)
+        auto add = [this](const Chicane::String& inName, const Chicane::String& inMethod, bool bInHasArgument)
         {
             if (inName.isEmpty() || m_commandIndex.find(inName) != m_commandIndex.end())
             {
@@ -160,7 +160,7 @@ namespace Editor
             }
 
             m_commandIndex[inName] = m_commands.size();
-            m_commands.push_back({inName, inMethod, bTakesArgument});
+            m_commands.push_back({inName, inMethod, bInHasArgument});
         };
 
         add("help", Chicane::String::sEmpty(), false);
@@ -302,7 +302,7 @@ namespace Editor
             Chicane::Log::emmit(
                 Chicane::Color::HEX_COLOR_WHITE,
                 CONSOLE_ID,
-                entry.bTakesArgument ? entry.name + " <argument>" : entry.name
+                entry.bHasArgument ? entry.name + " <argument>" : entry.name
             );
         }
     }
@@ -324,7 +324,7 @@ namespace Editor
             return;
         }
 
-        if (inCommand.bTakesArgument && inArgument.isEmpty())
+        if (inCommand.bHasArgument && inArgument.isEmpty())
         {
             Chicane::Log::error("Command [%s] expects an argument.", inCommand.name.toChar());
 
@@ -333,7 +333,7 @@ namespace Editor
 
         Chicane::ReflectionTypeMethod call(method);
         call.bind(view);
-        if (inCommand.bTakesArgument)
+        if (inCommand.bHasArgument)
         {
             call.addParam(inArgument);
         }

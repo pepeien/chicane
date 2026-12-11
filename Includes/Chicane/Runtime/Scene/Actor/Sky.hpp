@@ -42,7 +42,7 @@ namespace Chicane
         void setExposure(float inValue);
 
         bool isVisible() const;
-        void setVisible(bool inValue);
+        void setVisible(bool bInIsVisible);
 
     protected:
         void placeEnvironmentLightAtSun();

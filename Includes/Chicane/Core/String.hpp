@@ -81,8 +81,8 @@ namespace Chicane
             : m_value(p.string())
         {}
 
-        inline explicit String(bool value)
-            : m_value(value ? "true" : "false")
+        inline explicit String(bool bInValue)
+            : m_value(bInValue ? "true" : "false")
         {}
 
         template <

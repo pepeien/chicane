@@ -378,7 +378,7 @@ namespace Chicane
                 Input::MouseButtonEvent event = *static_cast<Input::MouseButtonEvent*>(inEvent.data);
                 Component*              hit   = resolveHit(getHitAt(event.location));
                 syncHovered(hit);
-                const bool consumed = bubbleEvent(inEvent, event.location);
+                const bool bWasConsumed = bubbleEvent(inEvent, event.location);
 
                 Component* node = hit;
                 while (node && node != this)
@@ -400,7 +400,7 @@ namespace Chicane
                     syncDragging(hit);
                 }
 
-                if (!consumed)
+                if (!bWasConsumed)
                 {
                     onEvent(inEvent);
                 }

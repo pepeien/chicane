@@ -102,35 +102,35 @@ namespace Editor
         Chicane::Renderer::Instance* getRenderer() const;
         void syncFlags();
         void applyOverlay();
-        void setFeature(Chicane::Renderer::RendererFeature inFeature, bool inEnabled);
+        void setFeature(Chicane::Renderer::RendererFeature inFeature, bool bInIsEnabled);
         void refreshFieldText();
         void refreshAxisState();
         Chicane::Grid::Component* findAnchor() const;
 
     public:
         CH_FIELD()
-        bool isVisible;
+        bool bIsVisible;
 
         CH_FIELD()
-        bool bShowFill;
+        bool bShouldShowFill;
 
         CH_FIELD()
-        bool bShowLit;
+        bool bShouldShowLit;
 
         CH_FIELD()
-        bool bShowHdr;
+        bool bShouldShowHdr;
 
         CH_FIELD()
-        bool bGridEnabled;
+        bool bIsGridEnabled;
 
         CH_FIELD()
-        bool bGridAxisX;
+        bool bIsGridAxisX;
 
         CH_FIELD()
-        bool bGridAxisY;
+        bool bIsGridAxisY;
 
         CH_FIELD()
-        bool bGridAxisZ;
+        bool bIsGridAxisZ;
 
         CH_FIELD()
         Chicane::String axisXState;
@@ -157,34 +157,34 @@ namespace Editor
         Chicane::String gridDivisionsText;
 
         CH_FIELD()
-        bool bShowWireframe;
+        bool bShouldShowWireframe;
 
         CH_FIELD()
-        bool bShowBounds;
+        bool bShouldShowBounds;
 
         CH_FIELD()
         Chicane::Vec4 geometryColor;
 
         CH_FIELD()
-        bool bShowOutline;
+        bool bShouldShowOutline;
 
         CH_FIELD()
         Chicane::Vec3 outlinerColor;
 
         CH_FIELD()
-        bool bShowCollider;
+        bool bShouldShowCollider;
 
         CH_FIELD()
         Chicane::Vec4 physicsColor;
 
         CH_FIELD()
-        bool bShowBones;
+        bool bShouldShowBones;
 
         CH_FIELD()
         Chicane::Vec3 boneColor;
 
         CH_FIELD()
-        bool bShowTracer;
+        bool bShouldShowTracer;
 
         CH_FIELD()
         Chicane::Vec4 tracerColor;

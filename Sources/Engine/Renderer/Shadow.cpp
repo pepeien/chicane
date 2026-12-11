@@ -195,7 +195,7 @@ namespace Chicane
                 for (std::uint32_t index = 0; index < inCount; index++)
                 {
                     const Light& light = inLights.at(index);
-                    if (!light.castShadows || light.type == LightType::Environment)
+                    if (!light.bCanCastShadows || light.type == LightType::Environment)
                     {
                         continue;
                     }
@@ -228,10 +228,10 @@ namespace Chicane
                     return 0;
 
                 case LightType::Directional:
-                    return inLight.castShadows ? 1 : 2;
+                    return inLight.bCanCastShadows ? 1 : 2;
 
                 default:
-                    return inLight.castShadows ? 3 : 4;
+                    return inLight.bCanCastShadows ? 3 : 4;
                 }
             }
 
@@ -329,7 +329,7 @@ namespace Chicane
                 return -1;
             }
 
-            ShadowLight build(const View& inCamera, const Light::List& inLights, bool bInCastShadows)
+            ShadowLight build(const View& inCamera, const Light::List& inLights, bool bInCanCastShadows)
             {
                 ShadowLight result = {};
                 result.info.z      = -1.0f;
@@ -362,7 +362,7 @@ namespace Chicane
 
                 result.info.w = static_cast<float>(findEnvironmentLight(lights, count));
 
-                if (!bInCastShadows)
+                if (!bInCanCastShadows)
                 {
                     return result;
                 }

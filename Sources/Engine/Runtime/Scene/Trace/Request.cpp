@@ -35,7 +35,7 @@ namespace Chicane
 
     static Kerb::ObjectLayer physicsLayer(const CPhysics& inPhysics)
     {
-        if (inPhysics.body.bUsePreset)
+        if (inPhysics.body.bShouldUsePreset)
         {
             const Kerb::ObjectLayer layer =
                 Kerb::resolveCollisionPreset(inPhysics.body.preset, inPhysics.body.motion).layer;

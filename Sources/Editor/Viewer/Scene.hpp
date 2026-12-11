@@ -49,7 +49,7 @@ namespace Editor
         void syncGroups();
         void frameCamera();
         void appendOutline(
-            Chicane::Object* inParent, const std::vector<Chicane::Box::MeshGroup>& inGroups, bool bGroups
+            Chicane::Object* inParent, const std::vector<Chicane::Box::MeshGroup>& inGroups, bool bInHasGroups
         );
         Chicane::String uniqueLabel(const Chicane::String& inBase) const;
 

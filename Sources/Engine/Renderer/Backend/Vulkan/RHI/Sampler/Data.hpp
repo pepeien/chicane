@@ -12,7 +12,7 @@ namespace Chicane
         {
         public:
             vk::Sampler sampler = nullptr;
-            bool        bOwned  = true;
+            bool        bIsOwned  = true;
         };
     }
 }

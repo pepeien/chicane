@@ -373,7 +373,7 @@ namespace Chicane
                 const int rawGoalX  = cellOf(inQuery.to.x, inGrid.originX, inGrid.cellSize);
                 const int rawGoalY  = cellOf(inQuery.to.y, inGrid.originY, inGrid.cellSize);
 
-                const bool goalInside =
+                const bool bIsGoalInside =
                     rawGoalX >= 0 && rawGoalY >= 0 && rawGoalX < inGrid.width && rawGoalY < inGrid.height;
 
                 int startX = clampCell(rawStartX, inGrid.width);
@@ -391,14 +391,14 @@ namespace Chicane
                     return path;
                 }
 
-                const bool startMoved = startX != originalStartX || startY != originalStartY;
-                const bool goalMoved  = goalX != originalGoalX || goalY != originalGoalY;
-                const bool goalExact  = goalInside && !goalMoved;
+                const bool bHasStartMoved = startX != originalStartX || startY != originalStartY;
+                const bool bHasGoalMoved  = goalX != originalGoalX || goalY != originalGoalY;
+                const bool bIsGoalExact  = bIsGoalInside && !bHasGoalMoved;
 
                 if (startX == goalX && startY == goalY)
                 {
                     path.bWasFound = true;
-                    path.points.push_back(goalExact ? inQuery.to : cellCenter(inGrid, goalX, goalY, inQuery.to.z));
+                    path.points.push_back(bIsGoalExact ? inQuery.to : cellCenter(inGrid, goalX, goalY, inQuery.to.z));
 
                     return path;
                 }
@@ -419,7 +419,7 @@ namespace Chicane
                 std::priority_queue<OpenNode, std::vector<OpenNode>, std::greater<OpenNode>> open;
                 open.push({heuristic(startX, startY, goalX, goalY), startIndex});
 
-                bool reached = false;
+                bool bHasReached = false;
 
                 constexpr int DX[8] = {1, -1, 0, 0, 1, 1, -1, -1};
                 constexpr int DY[8] = {0, 0, 1, -1, 1, -1, 1, -1};
@@ -430,15 +430,15 @@ namespace Chicane
                     open.pop();
 
                     Node& node = nodes[static_cast<std::size_t>(current.index)];
-                    if (node.closed)
+                    if (node.bIsClosed)
                     {
                         continue;
                     }
 
-                    node.closed = true;
+                    node.bIsClosed = true;
                     if (current.index == goalIndex)
                     {
-                        reached = true;
+                        bHasReached = true;
 
                         break;
                     }
@@ -463,7 +463,7 @@ namespace Chicane
 
                         const int nextIndex = cellIndex(inGrid, nextX, nextY);
                         Node&     next      = nodes[static_cast<std::size_t>(nextIndex)];
-                        if (next.closed)
+                        if (next.bIsClosed)
                         {
                             continue;
                         }
@@ -481,7 +481,7 @@ namespace Chicane
                     }
                 }
 
-                if (!reached)
+                if (!bHasReached)
                 {
                     return path;
                 }
@@ -496,12 +496,12 @@ namespace Chicane
 
                 std::reverse(points.begin(), points.end());
 
-                if (!startMoved && !points.empty())
+                if (!bHasStartMoved && !points.empty())
                 {
                     points.front() = inQuery.from;
                 }
 
-                if (goalExact && !points.empty())
+                if (bIsGoalExact && !points.empty())
                 {
                     points.back() = inQuery.to;
                 }

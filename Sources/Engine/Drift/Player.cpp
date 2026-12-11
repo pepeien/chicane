@@ -205,9 +205,9 @@ namespace Chicane
             return m_direction;
         }
 
-        void Player::setFillBackwards(bool inValue)
+        void Player::setFillBackwards(bool bInShouldFillBackwards)
         {
-            m_bShouldFillBackwards = inValue;
+            m_bShouldFillBackwards = bInShouldFillBackwards;
         }
 
         bool Player::fillsBackwards() const
@@ -215,9 +215,9 @@ namespace Chicane
             return m_bShouldFillBackwards;
         }
 
-        void Player::setFillForwards(bool inValue)
+        void Player::setFillForwards(bool bInShouldFillForwards)
         {
-            m_bShouldFillForwards = inValue;
+            m_bShouldFillForwards = bInShouldFillForwards;
         }
 
         bool Player::fillsForwards() const

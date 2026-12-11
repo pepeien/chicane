@@ -70,18 +70,18 @@ namespace Chicane
                 }
 
                 const Time::Point now  = Time::Clock::now();
-                bool              bDue = false;
+                bool              bIsDue = false;
                 for (const PressablePressed<B>& entry : m_pressed)
                 {
                     if (Time::sMiliseconds(now - entry.lastFire) >= REPEAT_INTERVAL_MS)
                     {
-                        bDue = true;
+                        bIsDue = true;
 
                         break;
                     }
                 }
 
-                if (!bDue)
+                if (!bIsDue)
                 {
                     return;
                 }

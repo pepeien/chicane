@@ -16,7 +16,7 @@ namespace Chicane
               value(String::sEmpty()),
               label(String::sEmpty()),
               placeholder(String::sEmpty()),
-              isOpen(false),
+              bIsOpen(false),
               items({}),
               m_bIsEdited(false),
               m_highlighted(INVALID_HIGHLIGHT)
@@ -45,7 +45,7 @@ namespace Chicane
 
             if (event.button == Input::KeyboardButton::Escape)
             {
-                if (!isOpen)
+                if (!bIsOpen)
                 {
                     return false;
                 }
@@ -57,7 +57,7 @@ namespace Chicane
 
             if (event.button == Input::KeyboardButton::Return || event.button == Input::KeyboardButton::Space)
             {
-                if (!isOpen)
+                if (!bIsOpen)
                 {
                     open();
 
@@ -71,7 +71,7 @@ namespace Chicane
 
             if (event.button == Input::KeyboardButton::Down)
             {
-                if (!isOpen)
+                if (!bIsOpen)
                 {
                     open();
 
@@ -85,7 +85,7 @@ namespace Chicane
 
             if (event.button == Input::KeyboardButton::Up)
             {
-                if (!isOpen)
+                if (!bIsOpen)
                 {
                     open();
 
@@ -178,7 +178,7 @@ namespace Chicane
 
         void InputSelect::toggle()
         {
-            if (isOpen)
+            if (bIsOpen)
             {
                 close();
 
@@ -190,12 +190,12 @@ namespace Chicane
 
         void InputSelect::open()
         {
-            if (isOpen)
+            if (bIsOpen)
             {
                 return;
             }
 
-            isOpen = true;
+            bIsOpen = true;
             refreshHighlight();
             refreshStyleSubtree();
             setEscapesOverflow(true);
@@ -204,17 +204,17 @@ namespace Chicane
 
         void InputSelect::onRefresh()
         {
-            setEscapesOverflow(isOpen);
+            setEscapesOverflow(bIsOpen);
         }
 
         void InputSelect::close()
         {
-            if (!isOpen)
+            if (!bIsOpen)
             {
                 return;
             }
 
-            isOpen        = false;
+            bIsOpen        = false;
             m_highlighted = INVALID_HIGHLIGHT;
 
             refreshStyleSubtree();
@@ -252,7 +252,7 @@ namespace Chicane
         void InputSelect::refreshValue()
         {
             const String raw = getAttribute(VALUE_ATTRIBUTE_NAME);
-            if (raw.isEmpty() || isOpen)
+            if (raw.isEmpty() || bIsOpen)
             {
                 return;
             }
@@ -354,7 +354,7 @@ namespace Chicane
 
         void InputSelect::refreshHighlight()
         {
-            if (!isOpen)
+            if (!bIsOpen)
             {
                 m_highlighted = INVALID_HIGHLIGHT;
 

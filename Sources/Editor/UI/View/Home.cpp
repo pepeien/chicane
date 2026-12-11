@@ -73,9 +73,9 @@ namespace Editor
         return Application::sInstance().getHomeScene();
     }
 
-    static std::shared_ptr<Scene> workspaceScene(bool bIsAssetsWorkspace)
+    static std::shared_ptr<Scene> workspaceScene(bool bInIsAssetsWorkspace)
     {
-        if (bIsAssetsWorkspace)
+        if (bInIsAssetsWorkspace)
         {
             return Application::sInstance().getViewerScene();
         }
@@ -231,7 +231,7 @@ namespace Editor
           m_expandedOutlinerItems({}),
           m_editingOutlinerItem(nullptr),
           m_outlinerEditId(Chicane::String::sEmpty()),
-          m_bOutlinerDirty(false),
+          m_bIsOutlinerDirty(false),
           m_actorOutlinerSignature(0),
           m_componentOutlinerSignature(0),
           m_bIsListening(nullptr),
@@ -806,7 +806,7 @@ namespace Editor
     }
 
     void HomeView::appendOutlinerNode(
-        Chicane::Object* inObject, int inDepth, bool inIsVisible, std::unordered_set<Chicane::Object*>& outLive
+        Chicane::Object* inObject, int inDepth, bool bInIsVisible, std::unordered_set<Chicane::Object*>& outLive
     )
     {
         if (!inObject)
@@ -819,7 +819,7 @@ namespace Editor
         const bool bHasChildren = hasOutlinerChildren(inObject);
         const bool bIsExpanded  = m_expandedOutlinerItems.find(inObject) != m_expandedOutlinerItems.end();
 
-        if (inIsVisible)
+        if (bInIsVisible)
         {
             OutlinerNode node;
             node.item          = inObject;
@@ -832,7 +832,7 @@ namespace Editor
             node.bHasChildren  = bHasChildren;
             node.bIsLeaf       = !bHasChildren;
             node.bIsEditing    = inObject == m_editingOutlinerItem;
-            node.bShowLabel    = !node.bIsEditing;
+            node.bShouldShowLabel    = !node.bIsEditing;
             node.selectedState = inObject == selectedItem ? OUTLINER_SELECTED : STATE_IDLE;
             outlinerNodes.push_back(node);
         }
@@ -844,7 +844,7 @@ namespace Editor
                 continue;
             }
 
-            appendOutlinerNode(attachment, inDepth + 1, inIsVisible && bIsExpanded, outLive);
+            appendOutlinerNode(attachment, inDepth + 1, bInIsVisible && bIsExpanded, outLive);
         }
     }
 
@@ -895,7 +895,7 @@ namespace Editor
         }
     }
 
-    void HomeView::commitOutlinerEdit(bool bShouldRebuild)
+    void HomeView::commitOutlinerEdit(bool bInShouldRebuild)
     {
         Chicane::Object* item = m_editingOutlinerItem;
         if (!item)
@@ -927,7 +927,7 @@ namespace Editor
             }
         }
 
-        if (bShouldRebuild)
+        if (bInShouldRebuild)
         {
             requestOutlinerRebuild();
         }
@@ -935,12 +935,12 @@ namespace Editor
 
     void HomeView::requestOutlinerRebuild()
     {
-        m_bOutlinerDirty.store(true, std::memory_order_release);
+        m_bIsOutlinerDirty.store(true, std::memory_order_release);
     }
 
     void HomeView::flushPendingRebuilds()
     {
-        if (m_bOutlinerDirty.exchange(false, std::memory_order_acq_rel))
+        if (m_bIsOutlinerDirty.exchange(false, std::memory_order_acq_rel))
         {
             rebuildOutliner();
         }

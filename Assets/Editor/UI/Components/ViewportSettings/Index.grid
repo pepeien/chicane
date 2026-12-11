@@ -3,7 +3,7 @@
         <Container class="viewport-settings__cols">
             <Text class="viewport-settings__section-title">Grid</Text>
             <Container class="viewport-settings__row">
-                <Button::Check class="viewport-settings__check" checked="{{ bGridEnabled }}" onInput="{{ onGridInput() }}">
+                <Button::Check class="viewport-settings__check" checked="{{ bIsGridEnabled }}" onInput="{{ onGridInput() }}">
                     <Text>Floor</Text>
                 </Button::Check>
                 <Container class="viewport-settings__axes">
@@ -45,33 +45,33 @@
         <Container class="viewport-settings__cols">
             <Text class="viewport-settings__section-title">Object</Text>
             <Container class="viewport-settings__checks">
-                <Button::Check checked="{{ bShowFill }}" onInput="{{ onFillInput() }}">
+                <Button::Check checked="{{ bShouldShowFill }}" onInput="{{ onFillInput() }}">
                     <Text>Fill</Text>
                 </Button::Check>
-                <Button::Check checked="{{ bShowLit }}" onInput="{{ onLitInput() }}">
+                <Button::Check checked="{{ bShouldShowLit }}" onInput="{{ onLitInput() }}">
                     <Text>Lit</Text>
                 </Button::Check>
-                <Button::Check checked="{{ bShowBounds }}" onInput="{{ onBoundsInput() }}">
+                <Button::Check checked="{{ bShouldShowBounds }}" onInput="{{ onBoundsInput() }}">
                     <Text>Bounds</Text>
                 </Button::Check>
             </Container>
         </Container>
         <Container class="viewport-settings__cols">
             <Text class="viewport-settings__section-title">Lightning</Text>
-            <Button::Check checked="{{ bShowHdr }}" onInput="{{ onHdrInput() }}">
+            <Button::Check checked="{{ bShouldShowHdr }}" onInput="{{ onHdrInput() }}">
                 <Text>HDR</Text>
             </Button::Check>
         </Container>
         <Container class="viewport-settings__cols">
             <Text class="viewport-settings__section-title">Geometry</Text>
             <Container class="viewport-settings__row">
-                <Button::Check checked="{{ bShowWireframe }}" onInput="{{ onWireframeInput() }}">
+                <Button::Check checked="{{ bShouldShowWireframe }}" onInput="{{ onWireframeInput() }}">
                     <Text>Wireframe</Text>
                 </Button::Check>
                 <Input::Color value="{{ geometryColor }}" onInput="{{ onGeometryColorInput() }}" />
             </Container>
             <Container class="viewport-settings__row">
-                <Button::Check checked="{{ bShowOutline }}" onInput="{{ onOutlineInput() }}">
+                <Button::Check checked="{{ bShouldShowOutline }}" onInput="{{ onOutlineInput() }}">
                     <Text>Outline</Text>
                 </Button::Check>
                 <Input::Color value="{{ outlinerColor }}" onInput="{{ onOutlinerColorInput() }}" />
@@ -80,13 +80,13 @@
         <Container class="viewport-settings__cols">
             <Text class="viewport-settings__section-title">Physics</Text>
             <Container class="viewport-settings__row">
-                <Button::Check checked="{{ bShowCollider }}" onInput="{{ onColliderInput() }}">
+                <Button::Check checked="{{ bShouldShowCollider }}" onInput="{{ onColliderInput() }}">
                     <Text>Collider</Text>
                 </Button::Check>
                 <Input::Color value="{{ physicsColor }}" onInput="{{ onPhysicsColorInput() }}" />
             </Container>
             <Container class="viewport-settings__row">
-                <Button::Check checked="{{ bShowTracer }}" onInput="{{ onTracerInput() }}">
+                <Button::Check checked="{{ bShouldShowTracer }}" onInput="{{ onTracerInput() }}">
                     <Text>Tracer</Text>
                 </Button::Check>
                 <Input::Color value="{{ tracerColor }}" onInput="{{ onTracerColorInput() }}" />
@@ -95,7 +95,7 @@
         <Container class="viewport-settings__cols">
             <Text class="viewport-settings__section-title">Animation</Text>
             <Container class="viewport-settings__row">
-                <Button::Check checked="{{ bShowBones }}" onInput="{{ onBonesInput() }}">
+                <Button::Check checked="{{ bShouldShowBones }}" onInput="{{ onBonesInput() }}">
                     <Text>Bones</Text>
                 </Button::Check>
                 <Input::Color value="{{ boneColor }}" onInput="{{ onBonesColorInput() }}" />

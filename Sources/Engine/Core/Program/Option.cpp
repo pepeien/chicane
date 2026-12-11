@@ -22,9 +22,9 @@ namespace Chicane
         return m_bIsRequired;
     }
 
-    void ProgramOption::setIsRequired(bool inValue)
+    void ProgramOption::setIsRequired(bool bInIsRequired)
     {
-        m_bIsRequired = inValue;
+        m_bIsRequired = bInIsRequired;
     }
 
     bool ProgramOption::isName(const String& inValue) const

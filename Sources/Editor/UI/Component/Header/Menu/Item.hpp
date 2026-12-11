@@ -27,7 +27,7 @@ namespace Editor
         Chicane::String action;
 
         CH_FIELD()
-        bool isChecked;
+        bool bIsChecked;
 
         CH_FIELD()
         List children;

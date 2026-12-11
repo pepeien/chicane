@@ -100,7 +100,7 @@ namespace Chicane
         void steer();
         void halt();
         void drive(const Vec3& inDirection);
-        void advancePatrol(bool bInArrived);
+        void advancePatrol(bool bInHasArrived);
         bool claimWaypoint(std::size_t inIndex);
         bool atGoal() const;
         float halfHeight() const;

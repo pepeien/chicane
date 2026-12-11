@@ -7,9 +7,9 @@
 namespace Chicane
 {
 
-    void Size::setIsAsobute(bool inValue)
+    void Size::setIsAsobute(bool bInIsAbsolute)
     {
-        m_bIsAbsolute = inValue;
+        m_bIsAbsolute = bInIsAbsolute;
     }
 
     void Size::setFontSize(float inValue)

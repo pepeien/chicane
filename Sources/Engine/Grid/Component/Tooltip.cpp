@@ -17,9 +17,9 @@ namespace Chicane
             : Container(inNode),
               anchorId(String::sEmpty()),
               title(String::sEmpty()),
-              hasTitle(false),
-              hasContent(false),
-              isVisible(false),
+              bHasTitle(false),
+              bHasContent(false),
+              bIsVisible(false),
               panelState("hint"),
               contentDelay(DEFAULT_CONTENT_DELAY_IN_MS)
         {
@@ -27,13 +27,13 @@ namespace Chicane
             {
                 if (child.isElement())
                 {
-                    hasContent = true;
+                    bHasContent = true;
 
                     break;
                 }
             }
 
-            panelState = hasContent ? "panel" : "hint";
+            panelState = bHasContent ? "panel" : "hint";
 
             load("Assets/Engine/UI/Components/Tooltip/Index.grid", "Assets/Engine/UI/Components/Tooltip/Index.decal");
 
@@ -47,14 +47,14 @@ namespace Chicane
                 [this](const String& inValue)
                 {
                     title    = parseText(inValue).trim();
-                    hasTitle = !title.isEmpty();
+                    bHasTitle = !title.isEmpty();
                 }
             );
         }
 
         bool Tooltip::onEvent(const WindowEvent& inEvent)
         {
-            if (!isPinned() || !isVisible || inEvent.type != WindowEventType::MouseButtonUp || !inEvent.data)
+            if (!isPinned() || !bIsVisible || inEvent.type != WindowEventType::MouseButtonUp || !inEvent.data)
             {
                 return false;
             }
@@ -94,7 +94,7 @@ namespace Chicane
             refreshAttributes();
             refreshVisibility();
 
-            if (isVisible)
+            if (bIsVisible)
             {
                 refreshPosition();
             }
@@ -106,7 +106,7 @@ namespace Chicane
         {
             Container::refreshPosition();
 
-            if (!isVisible)
+            if (!bIsVisible)
             {
                 return;
             }
@@ -136,12 +136,12 @@ namespace Chicane
 
         void Tooltip::dismiss()
         {
-            if (!isVisible)
+            if (!bIsVisible)
             {
                 return;
             }
 
-            isVisible = false;
+            bIsVisible = false;
             getMethod(getAttribute(ON_CLOSE_ATTRIBUTE_NAME)).invoke();
         }
 
@@ -161,8 +161,8 @@ namespace Chicane
                 title = nextTitle;
             }
 
-            hasTitle   = !title.isEmpty();
-            panelState = hasContent ? "panel" : "hint";
+            bHasTitle   = !title.isEmpty();
+            panelState = bHasContent ? "panel" : "hint";
 
             const String delayRaw  = getAttribute(DESCRIPTION_DELAY_ATTRIBUTE_NAME);
             const String delayText = hasParent() ? getParent()->parseText(delayRaw).trim() : parseText(delayRaw).trim();
@@ -174,9 +174,9 @@ namespace Chicane
         {
             bool bReveal = false;
 
-            const bool bPinned = static_cast<bool>(isPinned());
+            const bool bIsPinned = static_cast<bool>(isPinned());
 
-            if (bPinned)
+            if (bIsPinned)
             {
                 const String raw    = getAttribute(IS_OPEN_ATTRIBUTE_NAME);
                 const String parsed = hasParent() ? getParent()->parseText(raw).trim() : parseText(raw).trim();
@@ -184,26 +184,26 @@ namespace Chicane
                 bReveal = Xml::parseBool(parsed, false);
             }
 
-            const bool bHasTitleOrHasContent = !bPinned && (hasTitle || hasContent);
+            const bool bHasTitleOrHasContent = !bIsPinned && (bHasTitle || bHasContent);
 
             if (bHasTitleOrHasContent)
             {
-                bReveal = isAnchorHovered(findAnchor()) || (isVisible && isHovered());
+                bReveal = isAnchorHovered(findAnchor()) || (bIsVisible && isHovered());
             }
 
-            if (isVisible == bReveal)
+            if (bIsVisible == bReveal)
             {
                 return;
             }
 
-            isVisible = bReveal;
-            setEscapesOverflow(isVisible);
+            bIsVisible = bReveal;
+            setEscapesOverflow(bIsVisible);
             markLayoutDirtySubtree();
         }
 
         void Tooltip::onRefresh()
         {
-            setEscapesOverflow(isVisible);
+            setEscapesOverflow(bIsVisible);
         }
 
         bool Tooltip::isPinned() const

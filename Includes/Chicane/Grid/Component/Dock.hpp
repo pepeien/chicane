@@ -67,7 +67,7 @@ namespace Chicane
             void sortEdges(std::vector<DockPanel*>& inOutEdges) const;
 
             void layout();
-            void claim(DockPanel* inPanel, Bounds2D& outRemaining, const Vec2& inContent, bool inHasFill);
+            void claim(DockPanel* inPanel, Bounds2D& outRemaining, const Vec2& inContent, bool bInHasFill);
             void assignFill(const std::vector<DockPanel*>& inPanels, const Bounds2D& inRemaining);
             void assignFloat(DockPanel* inPanel);
             void refreshDrop();
@@ -94,7 +94,7 @@ namespace Chicane
 
             float resolveGap(DockSide inSide, float inLeftover) const;
             float resolveExtent(
-                DockPanel* inPanel, const Bounds2D& inRemaining, const Vec2& inContent, bool inHasFill
+                DockPanel* inPanel, const Bounds2D& inRemaining, const Vec2& inContent, bool bInHasFill
             ) const;
             float resolveLimit(
                 const String& inValue, SizeDirection inDirection, const Vec2& inContent, float inFallback

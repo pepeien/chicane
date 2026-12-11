@@ -54,10 +54,10 @@ namespace Chicane
 
         public:
             bool isGrabbable() const;
-            void setGrabbable(bool inValue);
+            void setGrabbable(bool bInIsGrabbable);
 
             bool isResizable() const;
-            void setResizable(bool inValue);
+            void setResizable(bool bInIsResizable);
 
             bool hasAssignedHandle() const;
             bool isAssignedHandle(const Component* inComponent) const;
@@ -88,7 +88,7 @@ namespace Chicane
             bool bIsVisible;
 
             CH_FIELD()
-            bool hasTitle;
+            bool bHasTitle;
 
             CH_FIELD()
             String title;

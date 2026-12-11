@@ -51,6 +51,6 @@ namespace Editor
 
     private:
         bool m_bShouldFocusRename;
-        bool m_bRenameFocused;
+        bool m_bIsRenameFocused;
     };
 }

@@ -79,7 +79,7 @@ namespace Chicane
         {
             m_skyInstance.model    = inResource.getDraw().model;
             m_skyInstance.exposure = inResource.exposure;
-            m_skyInstance.bVisible = inResource.bVisible;
+            m_skyInstance.bIsVisible = inResource.bIsVisible;
         }
 
         const View& Frame::getCamera() const
@@ -297,7 +297,7 @@ namespace Chicane
         {
             for (const Light& light : m_lights)
             {
-                if (light.castShadows && light.type != LightType::Environment)
+                if (light.bCanCastShadows && light.type != LightType::Environment)
                 {
                     return true;
                 }

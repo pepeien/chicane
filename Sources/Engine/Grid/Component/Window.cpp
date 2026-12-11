@@ -27,7 +27,7 @@ namespace Chicane
         Window::Window(const XmlNode& inNode)
             : Container(inNode),
               bIsVisible(true),
-              hasTitle(false),
+              bHasTitle(false),
               title(String::sEmpty()),
               m_handleId(String::sEmpty()),
               m_bIsGrabbable(true),
@@ -273,10 +273,10 @@ namespace Chicane
             return m_bIsGrabbable;
         }
 
-        void Window::setGrabbable(bool inValue)
+        void Window::setGrabbable(bool bInIsGrabbable)
         {
-            m_bIsGrabbable = inValue;
-            setAttribute(IS_GRABBABLE_ATTRIBUTE_NAME, inValue ? "true" : "false");
+            m_bIsGrabbable = bInIsGrabbable;
+            setAttribute(IS_GRABBABLE_ATTRIBUTE_NAME, bInIsGrabbable ? "true" : "false");
         }
 
         bool Window::isResizable() const
@@ -284,10 +284,10 @@ namespace Chicane
             return m_bIsResizable;
         }
 
-        void Window::setResizable(bool inValue)
+        void Window::setResizable(bool bInIsResizable)
         {
-            m_bIsResizable = inValue;
-            setAttribute(IS_RESIZABLE_ATTRIBUTE_NAME, inValue ? "true" : "false");
+            m_bIsResizable = bInIsResizable;
+            setAttribute(IS_RESIZABLE_ATTRIBUTE_NAME, bInIsResizable ? "true" : "false");
         }
 
         bool Window::hasAssignedHandle() const
@@ -349,7 +349,7 @@ namespace Chicane
 
         void Window::refreshTitleVisibility()
         {
-            hasTitle = !title.isEmpty() && !hasAssignedHandle();
+            bHasTitle = !title.isEmpty() && !hasAssignedHandle();
         }
 
         bool Window::canMoveFrom(Component* inHit) const
@@ -378,7 +378,7 @@ namespace Chicane
 
                 if (node == this)
                 {
-                    return !hasAssignedHandle() && !hasTitle;
+                    return !hasAssignedHandle() && !bHasTitle;
                 }
 
                 if (node->isRoot())

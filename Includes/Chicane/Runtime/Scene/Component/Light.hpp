@@ -40,7 +40,7 @@ namespace Chicane
         void setOuterAngle(float inAngle);
 
         bool canCastShadows() const;
-        void setCanCastShadows(bool inValue);
+        void setCanCastShadows(bool bInCanCastShadows);
 
         Renderer::Light getLight() const;
 
@@ -64,6 +64,6 @@ namespace Chicane
         float outerAngle = 40.0f;
 
         CH_FIELD()
-        bool castShadows = false;
+        bool bCanCastShadows = false;
     };
 }

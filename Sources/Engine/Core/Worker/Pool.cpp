@@ -24,7 +24,7 @@ namespace Chicane
     {
         {
             std::lock_guard<std::mutex> lock(m_mutex);
-            m_bShutdown = true;
+            m_bIsShutdown = true;
         }
 
         m_signal.notify_all();
@@ -45,15 +45,15 @@ namespace Chicane
         bool bShouldStart = false;
         {
             std::lock_guard<std::mutex> lock(m_mutex);
-            if (m_bShutdown)
+            if (m_bIsShutdown)
             {
                 return;
             }
 
             m_jobs.push(std::move(inJob));
-            if (!m_bCoordinator)
+            if (!m_bIsCoordinator)
             {
-                m_bCoordinator = true;
+                m_bIsCoordinator = true;
                 bShouldStart   = true;
             }
         }
@@ -76,9 +76,9 @@ namespace Chicane
 
             {
                 std::unique_lock<std::mutex> lock(m_mutex);
-                m_signal.wait(lock, [this]() { return m_bShutdown || !m_jobs.empty(); });
+                m_signal.wait(lock, [this]() { return m_bIsShutdown || !m_jobs.empty(); });
 
-                if (m_bShutdown && m_jobs.empty())
+                if (m_bIsShutdown && m_jobs.empty())
                 {
                     return;
                 }

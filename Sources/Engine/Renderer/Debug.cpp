@@ -44,7 +44,7 @@ namespace Chicane
                                 return false;
                             }
 
-                            if (inTrace.bInWillExpireOneFrame)
+                            if (inTrace.bWillExpireOneFrame)
                             {
                                 return bInWillExpireOneFrame;
                             }
@@ -101,7 +101,7 @@ namespace Chicane
 
                 if (bDurationNonPositive)
                 {
-                    trace.bInWillExpireOneFrame = true;
+                    trace.bWillExpireOneFrame = true;
                 }
 
                 if (!bDurationNonPositive)
@@ -118,7 +118,7 @@ namespace Chicane
                 {
                     if (command.kind == TraceCommandKind::Prune)
                     {
-                        pruneLocked(command.bExpireOneFrame);
+                        pruneLocked(command.bWillExpireOneFrame);
 
                         continue;
                     }

@@ -333,7 +333,7 @@ namespace Chicane
             m_commands.beginRenderPass(&begin, vk::SubpassContents::eInline);
             m_pass        = pass;
             m_framebuffer = fb;
-            m_bInPass     = true;
+            m_bIsInPass     = true;
 
             if (m_passColor)
             {
@@ -348,10 +348,10 @@ namespace Chicane
 
         void VulkanRHICommandList::endPass()
         {
-            if (m_bInPass)
+            if (m_bIsInPass)
             {
                 m_commands.endRenderPass();
-                m_bInPass = false;
+                m_bIsInPass = false;
             }
 
             if (m_pass || m_framebuffer)
@@ -361,7 +361,7 @@ namespace Chicane
                 m_framebuffer = nullptr;
             }
 
-            if (m_passColor && m_passColor->bIsSampled && !m_passColor->bPresent)
+            if (m_passColor && m_passColor->bIsSampled && !m_passColor->bIsPresent)
             {
                 setLayout(m_passColor, shaderReadLayout(m_passColor));
             }

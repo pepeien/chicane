@@ -43,9 +43,9 @@ namespace Chicane
 
             auto makeMesh = [&](RHI::FillMode                            inFill,
                                 RHI::PrimitiveTopology                   inTopology,
-                                bool                                     inDepth,
+                                bool                                     bInHasDepth,
                                 RHI::StencilMode                         inStencil,
-                                bool                                     inColorWrite,
+                                bool                                     bInHasColorWrite,
                                 std::uint32_t                            inPush,
                                 const String&                            inVertex,
                                 const String&                            inFragment,
@@ -59,12 +59,12 @@ namespace Chicane
                 desc.topology         = inTopology;
                 desc.fill             = inFill;
                 desc.cull             = CullingMode::None;
-                desc.bHasDepthTest    = inDepth;
+                desc.bHasDepthTest    = bInHasDepth;
                 desc.bHasDepthWrite   = false;
                 desc.depthCompare     = DepthCompare::LessOrEqual;
                 desc.stencil          = inStencil;
                 desc.blend            = RHI::BlendMode::None;
-                desc.bHasColorWrite   = inColorWrite;
+                desc.bHasColorWrite   = bInHasColorWrite;
                 desc.bHasColor        = true;
                 desc.bHasDepth        = true;
                 desc.colorFormat      = device->sceneColorFormat();

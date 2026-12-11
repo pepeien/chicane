@@ -16,7 +16,7 @@ namespace Chicane
             Draw::ReferenceList textures = {};
             DrawSkyKind         kind     = DrawSkyKind::Cube;
             float               exposure = 1.0f;
-            bool                bVisible = true;
+            bool                bIsVisible = true;
         };
     }
 }

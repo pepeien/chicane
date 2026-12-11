@@ -94,11 +94,11 @@ namespace Editor
         void rebuildOutliner();
 
         void appendOutlinerNode(
-            Chicane::Object* inObject, int inDepth, bool inIsVisible, std::unordered_set<Chicane::Object*>& outLive
+            Chicane::Object* inObject, int inDepth, bool bInIsVisible, std::unordered_set<Chicane::Object*>& outLive
         );
         void expandOutlinerAncestors(Chicane::Object* inItem);
         void syncOutlinerSelection();
-        void commitOutlinerEdit(bool bShouldRebuild = true);
+        void commitOutlinerEdit(bool bInShouldRebuild = true);
 
         void setWorkspace(const Chicane::String& inValue);
 
@@ -138,7 +138,7 @@ namespace Editor
         std::unordered_set<Chicane::Object*>  m_expandedOutlinerItems;
         Chicane::Object*                      m_editingOutlinerItem;
         Chicane::String                       m_outlinerEditId;
-        std::atomic<bool>                     m_bOutlinerDirty;
+        std::atomic<bool>                     m_bIsOutlinerDirty;
         std::uint64_t                         m_actorOutlinerSignature;
         std::uint64_t                         m_componentOutlinerSignature;
         std::shared_ptr<bool>                 m_bIsListening;

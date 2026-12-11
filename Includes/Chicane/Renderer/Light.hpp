@@ -19,7 +19,7 @@ namespace Chicane
 
         public:
             LightType          type        = LightType::Directional;
-            bool               castShadows = false;
+            bool               bCanCastShadows = false;
             Vec3               color       = Vec3(1.0f);
             float              intensity   = 1.0f;
             float              range       = 50.0f;

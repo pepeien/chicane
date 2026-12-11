@@ -48,16 +48,16 @@ namespace Chicane
             void uncheck();
 
         private:
-            void setChecked(bool inValue);
+            void setChecked(bool bInIsChecked);
             void refreshChecked();
             void refreshState();
             void commit();
             void emitInput();
-            bool parseChecked(const String& inValue, bool inFallback) const;
+            bool parseChecked(const String& inValue, bool bInFallback) const;
 
         public:
             CH_FIELD()
-            bool isChecked;
+            bool bIsChecked;
 
             CH_FIELD()
             String checkState;

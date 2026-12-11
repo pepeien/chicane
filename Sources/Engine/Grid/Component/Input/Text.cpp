@@ -594,7 +594,7 @@ namespace Chicane
             getMethod(getAttribute(ON_INPUT_ATTRIBUTE_NAME)).invoke();
         }
 
-        void InputText::setTextInputActive(bool inValue)
+        void InputText::setTextInputActive(bool bInIsActive)
         {
             Window* window = Window::sGetCurrent();
             if (!window)
@@ -602,7 +602,7 @@ namespace Chicane
                 return;
             }
 
-            if (inValue)
+            if (bInIsActive)
             {
                 window->startTextInput();
 
@@ -612,10 +612,10 @@ namespace Chicane
             window->stopTextInput();
         }
 
-        void InputText::setCaret(std::size_t inIndex, bool inShouldSelect)
+        void InputText::setCaret(std::size_t inIndex, bool bInShouldSelect)
         {
             m_caret = std::min(inIndex, codepointCount());
-            if (!inShouldSelect)
+            if (!bInShouldSelect)
             {
                 m_anchor = m_caret;
             }
@@ -623,9 +623,9 @@ namespace Chicane
             refreshChrome();
         }
 
-        bool InputText::moveCaret(int inDelta, bool inShouldSelect)
+        bool InputText::moveCaret(int inDelta, bool bInShouldSelect)
         {
-            if (!inShouldSelect && hasSelection() && (inDelta < 0 || inDelta > 0))
+            if (!bInShouldSelect && hasSelection() && (inDelta < 0 || inDelta > 0))
             {
                 const std::size_t edge = inDelta < 0 ? std::min(m_caret, m_anchor) : std::max(m_caret, m_anchor);
                 setCaret(edge, false);
@@ -634,7 +634,7 @@ namespace Chicane
             }
 
             const int next = std::max(0, static_cast<int>(m_caret) + inDelta);
-            setCaret(static_cast<std::size_t>(next), inShouldSelect);
+            setCaret(static_cast<std::size_t>(next), bInShouldSelect);
 
             return true;
         }
@@ -701,10 +701,10 @@ namespace Chicane
             m_anchor = start;
         }
 
-        bool InputText::beginSelect(const Vec2& inLocation, bool inShouldExtend)
+        bool InputText::beginSelect(const Vec2& inLocation, bool bInShouldExtend)
         {
             m_bIsSelecting = true;
-            setCaret(hitIndex(inLocation), inShouldExtend);
+            setCaret(hitIndex(inLocation), bInShouldExtend);
 
             return true;
         }

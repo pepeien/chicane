@@ -27,7 +27,7 @@ namespace Chicane
 
             inline bool isVolatile() const { return m_bIsVolatile; }
 
-            inline void setIsVolatile(bool inValue) { m_bIsVolatile = inValue; }
+            inline void setIsVolatile(bool bInIsVolatile) { m_bIsVolatile = bInIsVolatile; }
 
         protected:
             inline Draw::Id findHash(

@@ -73,7 +73,7 @@ namespace Chicane
             bool isFloating() const;
             bool isResizable() const;
             bool isGrabbable() const;
-            void setGrabbable(bool inValue);
+            void setGrabbable(bool bInIsGrabbable);
             bool hasAssignedHandle() const;
             bool isAssignedHandle(const Component* inComponent) const;
 
@@ -105,7 +105,7 @@ namespace Chicane
             const DockRegion* region() const;
             DockSide parseSide(const String& inValue) const;
             String toSideString(DockSide inSide) const;
-            bool parseFlag(const String& inValue, bool inFallback) const;
+            bool parseFlag(const String& inValue, bool bInFallback) const;
 
         private:
             DockSide    m_side;

@@ -83,7 +83,7 @@ namespace Editor
         void unbindController();
         void bindInput(Chicane::Controller* inController);
 
-        void setHandleActive(Chicane::CMesh* inMesh, bool inValue);
+        void setHandleActive(Chicane::CMesh* inMesh, bool bInIsActive);
         void refreshHandleVisibility();
         GizmoAxis axisFromHandle(const Chicane::CMesh* inHandle) const;
         Chicane::CMesh* createHandle(const Chicane::FileSystem::Path& inMesh);

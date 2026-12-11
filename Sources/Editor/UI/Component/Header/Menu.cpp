@@ -158,7 +158,7 @@ namespace Editor
     {
         const HeaderMenuItem* item = getItem();
 
-        return item && item->isChecked;
+        return item && item->bIsChecked;
     }
 
     bool HeaderMenu::isNested() const
@@ -298,7 +298,7 @@ namespace Editor
 
         bShouldShowChevron = isNested() && item && !item->children.empty();
         bHasShortcut       = item && !item->shortcut.isEmpty();
-        bIsChecked         = item && item->isChecked;
+        bIsChecked         = item && item->bIsChecked;
         checkState         = bIsChecked ? "checked" : "idle";
         label              = item ? item->label : Chicane::String::sEmpty();
         shortcut           = item ? item->shortcut : Chicane::String::sEmpty();

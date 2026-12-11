@@ -161,7 +161,7 @@ namespace Chicane
             void present();
 
             Draw::Id resolvePolyId(const Draw::Reference& inReference);
-            Draw::Id resolveTextureId(const Draw::Reference& inReference, bool inUseDefault);
+            Draw::Id resolveTextureId(const Draw::Reference& inReference, bool bInShouldUseDefault);
 
             DrawPolyResource& getPolyResource(DrawPolyType inType);
 

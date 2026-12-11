@@ -9,7 +9,7 @@ namespace Chicane
     {
         ButtonCheck::ButtonCheck(const XmlNode& inNode)
             : Container(inNode),
-              isChecked(false),
+              bIsChecked(false),
               checkState(STATE_IDLE),
               m_bIsEdited(false)
         {
@@ -53,7 +53,7 @@ namespace Chicane
 
         void ButtonCheck::toggle()
         {
-            setChecked(!isChecked);
+            setChecked(!bIsChecked);
         }
 
         void ButtonCheck::check()
@@ -66,16 +66,16 @@ namespace Chicane
             setChecked(false);
         }
 
-        void ButtonCheck::setChecked(bool inValue)
+        void ButtonCheck::setChecked(bool bInIsChecked)
         {
-            if (isChecked == inValue)
+            if (bIsChecked == bInIsChecked)
             {
                 refreshState();
 
                 return;
             }
 
-            isChecked   = inValue;
+            bIsChecked   = bInIsChecked;
             m_bIsEdited = true;
             refreshState();
             commit();
@@ -99,13 +99,13 @@ namespace Chicane
                 return;
             }
 
-            isChecked = parseChecked(raw, isChecked);
+            bIsChecked = parseChecked(raw, bIsChecked);
             refreshState();
         }
 
         void ButtonCheck::refreshState()
         {
-            checkState = isChecked ? STATE_CHECKED : STATE_IDLE;
+            checkState = bIsChecked ? STATE_CHECKED : STATE_IDLE;
         }
 
         void ButtonCheck::commit()
@@ -132,7 +132,7 @@ namespace Chicane
 
                     if (bool* target = accessor.getValue<bool>(instance))
                     {
-                        *target = isChecked;
+                        *target = bIsChecked;
                     }
 
                     return;
@@ -150,12 +150,12 @@ namespace Chicane
             getMethod(getAttribute(ON_INPUT_ATTRIBUTE_NAME)).invoke();
         }
 
-        bool ButtonCheck::parseChecked(const String& inValue, bool inFallback) const
+        bool ButtonCheck::parseChecked(const String& inValue, bool bInFallback) const
         {
             const String value = parseText(inValue).trim().toLower();
             if (value.isEmpty())
             {
-                return inFallback;
+                return bInFallback;
             }
 
             if (value.equals("true", "1", "yes", "checked"))
@@ -168,7 +168,7 @@ namespace Chicane
                 return false;
             }
 
-            return inFallback;
+            return bInFallback;
         }
     }
 }

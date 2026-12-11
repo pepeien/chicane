@@ -138,9 +138,9 @@ namespace Chicane
             return has(m_flags, inFlag);
         }
 
-        void Component::setFlag(ComponentDirty inFlag, bool inEnabled)
+        void Component::setFlag(ComponentDirty inFlag, bool bInIsEnabled)
         {
-            const bool bHasEnabled = static_cast<bool>(inEnabled);
+            const bool bHasEnabled = static_cast<bool>(bInIsEnabled);
 
             if (bHasEnabled)
             {
@@ -202,14 +202,14 @@ namespace Chicane
             getMethod(getAttribute(ON_DRAG_END_ATTRIBUTE_NAME)).invoke();
         }
 
-        void Component::setHovered(bool inValue, bool bShouldInvalidateSubtree)
+        void Component::setHovered(bool bInIsHovered, bool bInShouldInvalidateSubtree)
         {
-            if (isHovered() == inValue)
+            if (isHovered() == bInIsHovered)
             {
                 return;
             }
 
-            const bool bHasValue = static_cast<bool>(inValue);
+            const bool bHasValue = static_cast<bool>(bInIsHovered);
 
             if (bHasValue)
             {
@@ -221,7 +221,7 @@ namespace Chicane
                 m_status &= ~ComponentStatus::Hovered;
             }
 
-            const bool bInvalidateSubtree = static_cast<bool>(bShouldInvalidateSubtree);
+            const bool bInvalidateSubtree = static_cast<bool>(bInShouldInvalidateSubtree);
 
             if (bInvalidateSubtree)
             {
@@ -233,7 +233,7 @@ namespace Chicane
                 markStyleDirty();
             }
 
-            if (inValue)
+            if (bInIsHovered)
             {
                 hover();
 
@@ -243,14 +243,14 @@ namespace Chicane
             leave();
         }
 
-        void Component::setFocused(bool inValue, bool bShouldInvalidateSubtree)
+        void Component::setFocused(bool bInIsFocused, bool bInShouldInvalidateSubtree)
         {
-            if (isFocused() == inValue)
+            if (isFocused() == bInIsFocused)
             {
                 return;
             }
 
-            const bool bHasValue = static_cast<bool>(inValue);
+            const bool bHasValue = static_cast<bool>(bInIsFocused);
 
             if (bHasValue)
             {
@@ -262,7 +262,7 @@ namespace Chicane
                 m_status &= ~ComponentStatus::Focused;
             }
 
-            const bool bInvalidateSubtree = static_cast<bool>(bShouldInvalidateSubtree);
+            const bool bInvalidateSubtree = static_cast<bool>(bInShouldInvalidateSubtree);
 
             if (bInvalidateSubtree)
             {
@@ -274,7 +274,7 @@ namespace Chicane
                 markStyleDirty();
             }
 
-            if (inValue)
+            if (bInIsFocused)
             {
                 focus();
 
@@ -284,14 +284,14 @@ namespace Chicane
             blur();
         }
 
-        void Component::setDragging(bool inValue, bool bShouldInvalidateSubtree)
+        void Component::setDragging(bool bInIsDragging, bool bInShouldInvalidateSubtree)
         {
-            if (isDragging() == inValue)
+            if (isDragging() == bInIsDragging)
             {
                 return;
             }
 
-            const bool bHasValue = static_cast<bool>(inValue);
+            const bool bHasValue = static_cast<bool>(bInIsDragging);
 
             if (bHasValue)
             {
@@ -303,7 +303,7 @@ namespace Chicane
                 m_status &= ~ComponentStatus::Dragging;
             }
 
-            const bool bInvalidateSubtree = static_cast<bool>(bShouldInvalidateSubtree);
+            const bool bInvalidateSubtree = static_cast<bool>(bInShouldInvalidateSubtree);
 
             if (bInvalidateSubtree)
             {
@@ -315,7 +315,7 @@ namespace Chicane
                 markStyleDirty();
             }
 
-            if (inValue)
+            if (bInIsDragging)
             {
                 drag();
 
@@ -325,14 +325,14 @@ namespace Chicane
             endDrag();
         }
 
-        void Component::setSelected(bool inValue, bool bShouldInvalidateSubtree)
+        void Component::setSelected(bool bInIsSelected, bool bInShouldInvalidateSubtree)
         {
-            if (isSelected() == inValue)
+            if (isSelected() == bInIsSelected)
             {
                 return;
             }
 
-            const bool bHasValue = static_cast<bool>(inValue);
+            const bool bHasValue = static_cast<bool>(bInIsSelected);
 
             if (bHasValue)
             {
@@ -344,7 +344,7 @@ namespace Chicane
                 m_status &= ~ComponentStatus::Selected;
             }
 
-            const bool bInvalidateSubtree = static_cast<bool>(bShouldInvalidateSubtree);
+            const bool bInvalidateSubtree = static_cast<bool>(bInShouldInvalidateSubtree);
 
             if (bInvalidateSubtree)
             {
@@ -357,14 +357,14 @@ namespace Chicane
             }
         }
 
-        void Component::setCulled(bool inValue)
+        void Component::setCulled(bool bInIsCulled)
         {
-            if (isCulled() == inValue)
+            if (isCulled() == bInIsCulled)
             {
                 return;
             }
 
-            const bool bHasValue = static_cast<bool>(inValue);
+            const bool bHasValue = static_cast<bool>(bInIsCulled);
 
             if (bHasValue)
             {

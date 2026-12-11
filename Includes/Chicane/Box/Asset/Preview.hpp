@@ -97,7 +97,7 @@ namespace Chicane
         public:
             static String sTextureIdOf(const FileSystem::Path& inAsset);
             static FileSystem::Path sTrackPath();
-            static String sEventName(AssetType inType, bool bBake = false);
+            static String sEventName(AssetType inType, bool bInShouldBake = false);
             static float sCameraDistance(float inRadius, float inFieldOfView = 45.0f, float inAspectRatio = 1.0f);
             static Vec3 sCameraStart(const Vec3& inTarget, const Vec3& inFrom);
             static Vec3 sCameraStart(const Vec3& inTarget, const Vec3& inFrom, float inDistance);
@@ -146,6 +146,6 @@ namespace Chicane
             Image::Instance  image;
         };
 
-        std::unique_ptr<AssetPreview> decodePreview(const FileSystem::Path& inFilePath, bool inShouldUseStored = true);
+        std::unique_ptr<AssetPreview> decodePreview(const FileSystem::Path& inFilePath, bool bInShouldUseStored = true);
     }
 }

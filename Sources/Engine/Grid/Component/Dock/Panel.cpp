@@ -88,10 +88,10 @@ namespace Chicane
             return m_bIsGrabbable;
         }
 
-        void DockPanel::setGrabbable(bool inValue)
+        void DockPanel::setGrabbable(bool bInIsGrabbable)
         {
-            m_bIsGrabbable = inValue;
-            setAttribute(IS_GRABBABLE_ATTRIBUTE_NAME, inValue ? "true" : "false");
+            m_bIsGrabbable = bInIsGrabbable;
+            setAttribute(IS_GRABBABLE_ATTRIBUTE_NAME, bInIsGrabbable ? "true" : "false");
 
             refreshHandle();
         }
@@ -446,12 +446,12 @@ namespace Chicane
             }
         }
 
-        bool DockPanel::parseFlag(const String& inValue, bool inFallback) const
+        bool DockPanel::parseFlag(const String& inValue, bool bInFallback) const
         {
             const String value = parseText(inValue).trim().toLower();
             if (value.isEmpty())
             {
-                return inFallback;
+                return bInFallback;
             }
 
             if (value.equals("true", "1", "yes"))
@@ -464,7 +464,7 @@ namespace Chicane
                 return false;
             }
 
-            return inFallback;
+            return bInFallback;
         }
     }
 }

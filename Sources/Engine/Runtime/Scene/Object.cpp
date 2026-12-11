@@ -428,9 +428,9 @@ namespace Chicane
         return getBounds().getSize();
     }
 
-    void Object::setCanTick(bool inCanTick)
+    void Object::setCanTick(bool bInCanTick)
     {
-        m_bCanTick = inCanTick;
+        m_bCanTick = bInCanTick;
     }
 
     void Object::tick(float inDeltaTime)
@@ -443,9 +443,9 @@ namespace Chicane
         onTick(inDeltaTime);
     }
 
-    void Object::setIsTransient(bool inValue)
+    void Object::setIsTransient(bool bInIsTransient)
     {
-        if (inValue)
+        if (bInIsTransient)
         {
             m_origin = ObjectOrigin::Transient;
 

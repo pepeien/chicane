@@ -120,7 +120,7 @@ namespace Chicane
 
             VulkanImageSamplerCreateInfo createInfo;
             createInfo.mipLevels     = m_mipLevels;
-            createInfo.bAnisotropy   = features.samplerAnisotropy;
+            createInfo.bHasAnisotropy   = features.samplerAnisotropy;
             createInfo.maxAnisotropy = properties.limits.maxSamplerAnisotropy;
             createInfo.addressMode   = vk::SamplerAddressMode::eRepeat;
             createInfo.borderColor   = vk::BorderColor::eIntTransparentBlack;

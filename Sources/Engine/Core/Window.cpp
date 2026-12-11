@@ -85,7 +85,7 @@ namespace Chicane
 
     void Window::init(const WindowSettings& inSettings)
     {
-        const bool bMaximize = inSettings.size.x == 0 && inSettings.size.y == 0;
+        const bool bShouldMaximize = inSettings.size.x == 0 && inSettings.size.y == 0;
 
         m_settings.bIsHidden = inSettings.bIsHidden;
         m_settings.type      = inSettings.type;
@@ -97,7 +97,7 @@ namespace Chicane
         setDisplay(inSettings.display);
         setType(inSettings.type);
 
-        if (bMaximize && inSettings.type != WindowType::Fullscreen)
+        if (bShouldMaximize && inSettings.type != WindowType::Fullscreen)
         {
             maximize();
         }
@@ -492,14 +492,14 @@ namespace Chicane
     {
         m_settings.backend = inBackend;
 
-        const bool bNoInstance = static_cast<bool>(!hasInstance());
+        const bool bHasNoInstance = static_cast<bool>(!hasInstance());
 
-        if (bNoInstance)
+        if (bHasNoInstance)
         {
             initInstance();
         }
 
-        if (!bNoInstance)
+        if (!bHasNoInstance)
         {
             restart();
         }
@@ -622,14 +622,14 @@ namespace Chicane
             return;
         }
 
-        const bool bFocused = static_cast<bool>(isFocused());
+        const bool bIsFocused = static_cast<bool>(isFocused());
 
-        if (bFocused)
+        if (bIsFocused)
         {
             blur();
         }
 
-        if (!bFocused)
+        if (!bIsFocused)
         {
             focus();
         }
@@ -640,17 +640,17 @@ namespace Chicane
         setRelativeMouse(false);
     }
 
-    void Window::setRelativeMouse(bool bInCapture)
+    void Window::setRelativeMouse(bool bInShouldCapture)
     {
         if (!hasInstance())
         {
             return;
         }
 
-        m_worker.push([this, bInCapture]() { applyRelativeMouse(bInCapture); });
+        m_worker.push([this, bInShouldCapture]() { applyRelativeMouse(bInShouldCapture); });
     }
 
-    void Window::applyRelativeMouse(bool bInCapture)
+    void Window::applyRelativeMouse(bool bInShouldCapture)
     {
         if (!hasInstance())
         {
@@ -658,19 +658,19 @@ namespace Chicane
         }
 
         SDL_Window* const window = static_cast<SDL_Window*>(m_instance);
-        if (!SDL_SetWindowRelativeMouseMode(window, bInCapture))
+        if (!SDL_SetWindowRelativeMouseMode(window, bInShouldCapture))
         {
-            emmitWarning(bInCapture ? "Failed to focus the window" : "Failed to blur the window");
+            emmitWarning(bInShouldCapture ? "Failed to focus the window" : "Failed to blur the window");
         }
 
-        if (!bInCapture)
+        if (!bInShouldCapture)
         {
             SDL_SetWindowMouseGrab(window, false);
             SDL_CaptureMouse(false);
             SDL_ShowCursor();
         }
 
-        m_bIsFocused = bInCapture && SDL_GetWindowRelativeMouseMode(window);
+        m_bIsFocused = bInShouldCapture && SDL_GetWindowRelativeMouseMode(window);
     }
 
     void Window::drainWorker()
@@ -923,14 +923,14 @@ namespace Chicane
             return;
         }
 
-        const bool bMaximizeWindow = static_cast<bool>(SDL_MaximizeWindow(static_cast<SDL_Window*>(m_instance)));
+        const bool bDidMaximizeWindow = static_cast<bool>(SDL_MaximizeWindow(static_cast<SDL_Window*>(m_instance)));
 
-        if (bMaximizeWindow)
+        if (bDidMaximizeWindow)
         {
             SDL_SyncWindow(static_cast<SDL_Window*>(m_instance));
         }
 
-        if (!bMaximizeWindow)
+        if (!bDidMaximizeWindow)
         {
             emmitWarning("Failed to maximize the window");
         }

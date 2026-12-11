@@ -16,7 +16,7 @@ namespace Chicane
             std::uint32_t    id     = 0;
             std::size_t      size   = 0;
             RHI::BufferUsage usage  = RHI::BufferUsage::Vertex;
-            bool             bOwned = true;
+            bool             bIsOwned = true;
         };
     }
 }

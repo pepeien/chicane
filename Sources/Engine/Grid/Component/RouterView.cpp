@@ -80,10 +80,10 @@ namespace Chicane
                     continue;
                 }
 
-                const bool bVisible = page.path.equals(m_mounted);
+                const bool bIsVisible = page.path.equals(m_mounted);
                 const bool bHidden  = page.page->style.display.isRaw(Style::DISPLAY_TYPE_NONE);
 
-                if (bVisible)
+                if (bIsVisible)
                 {
                     if (!bHidden)
                     {

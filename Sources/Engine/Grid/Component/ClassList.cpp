@@ -21,7 +21,7 @@ namespace Chicane
         void ClassList::sInsertTokens(Source& outSource, const String& inValue)
         {
             String token;
-            bool   bInReference = false;
+            bool   bIsInReference = false;
 
             const auto flush = [&]()
             {
@@ -38,22 +38,22 @@ namespace Chicane
             {
                 const char c = inValue.at(i);
 
-                if (!bInReference && c == '{' && i + 1 < inValue.size() && inValue.at(i + 1) == '{')
+                if (!bIsInReference && c == '{' && i + 1 < inValue.size() && inValue.at(i + 1) == '{')
                 {
-                    bInReference = true;
+                    bIsInReference = true;
                     token.append(c);
                     continue;
                 }
 
-                if (bInReference && c == '}' && i + 1 < inValue.size() && inValue.at(i + 1) == '}')
+                if (bIsInReference && c == '}' && i + 1 < inValue.size() && inValue.at(i + 1) == '}')
                 {
                     token.append(c);
                     token.append(inValue.at(++i));
-                    bInReference = false;
+                    bIsInReference = false;
                     continue;
                 }
 
-                if (!bInReference && c == SEPARATOR)
+                if (!bIsInReference && c == SEPARATOR)
                 {
                     flush();
                     continue;
@@ -155,9 +155,9 @@ namespace Chicane
             return true;
         }
 
-        bool ClassList::toggle(const String& inValue, bool inForce)
+        bool ClassList::toggle(const String& inValue, bool bInForce)
         {
-            if (inForce)
+            if (bInForce)
             {
                 add(inValue);
 

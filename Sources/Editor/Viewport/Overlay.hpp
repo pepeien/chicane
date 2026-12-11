@@ -16,10 +16,10 @@ namespace Editor
         }
 
     public:
-        bool bGridEnabled = true;
-        bool bGridAxisX   = true;
-        bool bGridAxisY   = true;
-        bool bGridAxisZ   = false;
+        bool bIsGridEnabled = true;
+        bool bIsGridAxisX   = true;
+        bool bIsGridAxisY   = true;
+        bool bIsGridAxisZ   = false;
 
         Chicane::Vec3 gridColor     = Chicane::Vec3(0.3294f, 0.3294f, 0.3294f);
         float         gridScale     = 0.5f;

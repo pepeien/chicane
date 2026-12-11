@@ -158,14 +158,14 @@ namespace Chicane
         return Xml::parseFloat(getAttribute(inName), inFallback);
     }
 
-    bool Serializable::getBool(const String& inName, bool inFallback) const
+    bool Serializable::getBool(const String& inName, bool bInFallback) const
     {
         if (!hasAttribute(inName))
         {
-            return inFallback;
+            return bInFallback;
         }
 
-        return Xml::parseBool(getAttribute(inName), inFallback);
+        return Xml::parseBool(getAttribute(inName), bInFallback);
     }
 
     std::uint32_t Serializable::getUint(const String& inName, std::uint32_t inFallback) const

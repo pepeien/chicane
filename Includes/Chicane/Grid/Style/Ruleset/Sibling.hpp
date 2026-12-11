@@ -9,8 +9,8 @@ namespace Chicane
         struct CHICANE_GRID StyleSiblingSelector
         {
         public:
-            bool bOfType  = false;
-            bool bFromEnd = false;
+            bool bIsOfType  = false;
+            bool bIsFromEnd = false;
             int  step     = 0;
             int  offset   = 1;
         };

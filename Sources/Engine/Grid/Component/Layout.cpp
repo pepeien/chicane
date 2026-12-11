@@ -66,7 +66,7 @@ namespace Chicane
             return inStyle.isDisplay(StyleDisplay::Flex) && inStyle.flex.wrap.get() == StyleFlexWrap::NoWrap;
         }
 
-        static bool isMainFillPercent(const Component* inComponent, bool bIsRow)
+        static bool isMainFillPercent(const Component* inComponent, bool bInIsRow)
         {
             if (!inComponent)
             {
@@ -75,8 +75,8 @@ namespace Chicane
 
             const Style& style = inComponent->getStyle();
 
-            return bIsRow ? style.isFillPercent(style.width.value.getRaw())
-                          : style.isFillPercent(style.height.value.getRaw());
+            return bInIsRow ? style.isFillPercent(style.width.value.getRaw())
+                            : style.isFillPercent(style.height.value.getRaw());
         }
 
         static void applyLaidOutRadius(Style& outStyle, const Vec2& inSize)
@@ -143,7 +143,7 @@ namespace Chicane
             return !style.margin.left.isRaw(Size::AUTO_KEYWORD) && !style.margin.right.isRaw(Size::AUTO_KEYWORD);
         }
 
-        static float flexWrapMainSize(const Component* inBox, bool bIsRow)
+        static float flexWrapMainSize(const Component* inBox, bool bInIsRow)
         {
             if (!inBox)
             {
@@ -151,7 +151,7 @@ namespace Chicane
             }
 
             const Vec2  inner = innerLayoutSize(inBox);
-            const float main  = bIsRow ? inner.x : inner.y;
+            const float main  = bInIsRow ? inner.x : inner.y;
             if (main > 0.01f)
             {
                 return main;
@@ -164,10 +164,10 @@ namespace Chicane
             }
 
             const Vec2   available = innerLayoutSize(containing);
-            float        basis     = bIsRow ? available.x : available.y;
+            float        basis     = bInIsRow ? available.x : available.y;
             const Style& style     = inBox->getStyle();
 
-            const bool bRow = static_cast<bool>(bIsRow);
+            const bool bRow = static_cast<bool>(bInIsRow);
 
             if (bRow)
             {
@@ -634,7 +634,7 @@ namespace Chicane
             // LaidOut stays set across frames that do not change layout. Clearing it
             // every tick makes parents look unpositioned, so icons and glyphs stay at
             // (0, 0) until a later event dirties layout.
-            const bool bLayoutRequested = hasFlag(ComponentDirty::Layout) || m_bDeferFlowPosition;
+            const bool bLayoutRequested = hasFlag(ComponentDirty::Layout) || m_bShouldDeferFlowPosition;
             if (hasFlag(ComponentDirty::Layout))
             {
                 setFlag(ComponentDirty::LaidOut, false);
@@ -955,9 +955,9 @@ namespace Chicane
 
             // Sized while the parent was still unpositioned. Run placement once the
             // parent is laid out, instead of leaving the node at (0, 0).
-            if (m_bDeferFlowPosition && !bIsFlowLocked)
+            if (m_bShouldDeferFlowPosition && !bIsFlowLocked)
             {
-                m_bDeferFlowPosition = false;
+                m_bShouldDeferFlowPosition = false;
                 markLayoutDirty();
             }
 
@@ -996,7 +996,7 @@ namespace Chicane
 
                 // Parent is not laid out yet, so skip flow placement. The parent
                 // reflows from a reset cursor once it is ready.
-                m_bDeferFlowPosition = true;
+                m_bShouldDeferFlowPosition = true;
                 if (hasParent())
                 {
                     m_parent->m_bIsFlowDirty = true;

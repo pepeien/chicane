@@ -197,14 +197,14 @@ namespace Chicane
             void assignViewTargetTexture(std::uint32_t inSlot, Draw::Id inTexture);
 
             void prepareViewTargets();
-            void renderViewTargets(RHI::Frame& ioFrame, bool bFlipY);
+            void renderViewTargets(RHI::Frame& ioFrame, bool bInShouldFlipY);
             void destroyViewTargets();
 
             virtual void discardViewTarget(RHI::Image inImage);
 
             void ensureViewPlaceholder();
             void ensureViewTarget(std::uint32_t inSlot, std::uint32_t inWidth, std::uint32_t inHeight);
-            void uploadViewTarget(std::uint32_t inSlot, const Frame& inFrame, bool bFlipY);
+            void uploadViewTarget(std::uint32_t inSlot, const Frame& inFrame, bool bInShouldFlipY);
             void drawViewTarget(std::uint32_t inSlot, const Frame& inFrame, RHI::Frame& ioFrame);
             RHI::Scissor previewScissor() const;
 
@@ -218,7 +218,7 @@ namespace Chicane
             std::size_t                                        m_VRAM;
             float                                              m_gpuDelta;
 
-            bool                                               m_bPreviewPass;
+            bool                                               m_bIsPreviewPass;
             RHI::Viewport                                      m_previewViewport;
             std::array<BackendViewTargetSlot, VIEW_TARGET_MAX> m_viewSlots;
             std::uint32_t                                      m_viewSlotCount;

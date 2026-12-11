@@ -83,7 +83,7 @@ namespace Chicane
             String placeholder;
 
             CH_FIELD()
-            bool isOpen;
+            bool bIsOpen;
 
             CH_FIELD()
             std::vector<String> items;

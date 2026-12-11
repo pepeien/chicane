@@ -66,7 +66,7 @@ namespace Chicane
         void removeAttribute(const String& inName);
 
         float parseFloat(const String& inName, float inFallback) const;
-        bool parseBool(const String& inName, bool inFallback) const;
+        bool parseBool(const String& inName, bool bInFallback) const;
         std::uint32_t parseUint(const String& inName, std::uint32_t inFallback) const;
         String parseString(const String& inName, const String& inFallback) const;
         Vec3 parseVec3(const String& inName, const Vec3& inFallback) const;

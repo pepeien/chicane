@@ -43,7 +43,7 @@ namespace Chicane
 
         CHICANE_KERB bool hasCustomPreset(CollisionPreset inPreset);
         CHICANE_KERB void defineCollisionPreset(
-            CollisionPreset inPreset, bool bInSensor, const std::vector<ObjectLayer>& inLayers
+            CollisionPreset inPreset, bool bInIsSensor, const std::vector<ObjectLayer>& inLayers
         );
     }
 

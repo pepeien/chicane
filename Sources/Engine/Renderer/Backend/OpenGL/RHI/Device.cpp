@@ -127,7 +127,7 @@ namespace Chicane
                 return;
             }
 
-            if (data->bOwned && data->id)
+            if (data->bIsOwned && data->id)
             {
                 glDeleteBuffers(1, &data->id);
             }
@@ -155,7 +155,7 @@ namespace Chicane
                     glCopyNamedBufferSubData(data->id, grown, 0, 0, static_cast<GLsizeiptr>(data->size));
                 }
 
-                if (data->bOwned && data->id)
+                if (data->bIsOwned && data->id)
                 {
                     glDeleteBuffers(1, &data->id);
                 }
@@ -184,7 +184,7 @@ namespace Chicane
             data->height                       = inCreateInfo.height;
             data->layers                       = inCreateInfo.layers;
             data->mips                         = inCreateInfo.mipLevels;
-            data->bOwned                       = true;
+            data->bIsOwned                       = true;
 
             const GLenum internal  = toGLInternal(inCreateInfo.format, inCreateInfo.kind);
             const bool   bKindCube = static_cast<bool>(inCreateInfo.kind == RHI::ImageKind::Cube);
@@ -246,14 +246,14 @@ namespace Chicane
                 return;
             }
 
-            if (data->bOwned)
+            if (data->bIsOwned)
             {
                 if (data->fbo)
                 {
                     glDeleteFramebuffers(1, &data->fbo);
                 }
 
-                if (data->texture && !data->bView)
+                if (data->texture && !data->bIsView)
                 {
                     glDeleteTextures(1, &data->texture);
                 }
@@ -309,8 +309,8 @@ namespace Chicane
         {
             Renderer::OpenGLRHIImageData* source = static_cast<OpenGLRHIImageData*>(inImage.handle);
             Renderer::OpenGLRHIImageData* data   = new OpenGLRHIImageData(*source);
-            data->bOwned                         = true;
-            data->bView                          = true;
+            data->bIsOwned                         = true;
+            data->bIsView                          = true;
             data->layer                          = inLayer;
             data->kind                           = RHI::ImageKind::Depth2D;
             data->fbo                            = 0;
@@ -494,7 +494,7 @@ namespace Chicane
             data->format                       = inFormat;
             data->width                        = inWidth;
             data->height                       = inHeight;
-            data->bOwned                       = false;
+            data->bIsOwned                       = false;
             return {data};
         }
 
@@ -504,7 +504,7 @@ namespace Chicane
             data->id                            = inId;
             data->size                          = inSize;
             data->usage                         = inUsage;
-            data->bOwned                        = false;
+            data->bIsOwned                        = false;
             return {data};
         }
 

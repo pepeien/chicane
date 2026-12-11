@@ -232,7 +232,7 @@ namespace Chicane
 
             DrawTextureData data;
             data.reference   = inName;
-            data.bStreamable = false;
+            data.bIsStreamable = false;
             loadTexture(data);
         }
 
@@ -351,7 +351,7 @@ namespace Chicane
             }
 
             m_skyResource.exposure = inData.exposure;
-            m_skyResource.bVisible = inData.bVisible;
+            m_skyResource.bIsVisible = inData.bIsVisible;
 
             DrawSky sky;
             sky.reference = inData.reference;
@@ -379,9 +379,9 @@ namespace Chicane
             if (existing != Draw::InvalidId)
             {
                 const DrawSky& current = m_skyResource.getDraw();
-                bool           bSame   = current.kind == sky.kind && current.model.id == sky.model.id &&
+                bool           bIsSame   = current.kind == sky.kind && current.model.id == sky.model.id &&
                              current.textures.size() == sky.textures.size();
-                if (bSame)
+                if (bIsSame)
                 {
                     for (std::size_t index = 0; index < current.textures.size(); index++)
                     {
@@ -389,14 +389,14 @@ namespace Chicane
                             current.textures[index].width != sky.textures[index].width ||
                             current.textures[index].height != sky.textures[index].height)
                         {
-                            bSame = false;
+                            bIsSame = false;
 
                             break;
                         }
                     }
                 }
 
-                if (bSame)
+                if (bIsSame)
                 {
                     return existing;
                 }
@@ -563,7 +563,7 @@ namespace Chicane
 
             DrawTextureData screen;
             screen.reference   = SCREEN_TARGET_ID;
-            screen.bStreamable = false;
+            screen.bIsStreamable = false;
             loadTexture(screen);
 
             markResourcesAsDirty();
@@ -637,7 +637,7 @@ namespace Chicane
             return findPoly(DrawPolyType::e3D, m_fallbackPoly);
         }
 
-        Draw::Id Instance::resolveTextureId(const Draw::Reference& inReference, bool inUseDefault)
+        Draw::Id Instance::resolveTextureId(const Draw::Reference& inReference, bool bInShouldUseDefault)
         {
             if (!inReference.isEmpty())
             {
@@ -648,7 +648,7 @@ namespace Chicane
                 }
             }
 
-            if (!inUseDefault || m_fallbackTexture.isEmpty())
+            if (!bInShouldUseDefault || m_fallbackTexture.isEmpty())
             {
                 return Draw::InvalidId;
             }

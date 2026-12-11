@@ -85,7 +85,7 @@ namespace Editor
         bool bIsSettingsOpen;
 
         CH_FIELD()
-        bool bShowSettingsHint;
+        bool bShouldShowSettingsHint;
 
         CH_FIELD()
         Chicane::String settingsState;
@@ -94,7 +94,7 @@ namespace Editor
         bool bIsAddOpen;
 
         CH_FIELD()
-        bool bShowAddHint;
+        bool bShouldShowAddHint;
 
         CH_FIELD()
         Chicane::String addState;

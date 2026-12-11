@@ -188,9 +188,9 @@ namespace Chicane
             return;
         }
 
-        if (name.equals("bUsePreset"))
+        if (name.equals("bShouldUsePreset"))
         {
-            if (body.bUsePreset)
+            if (body.bShouldUsePreset)
             {
                 setCollisionPreset(body.preset);
 
@@ -354,7 +354,7 @@ namespace Chicane
     void CPhysics::setObjectLayer(Kerb::ObjectLayer inLayer)
     {
         body.layer      = inLayer;
-        body.bUsePreset = false;
+        body.bShouldUsePreset = false;
 
         if (hasBody())
         {
@@ -366,7 +366,7 @@ namespace Chicane
     {
         const bool bWasSensor = body.bIsSensor;
         body.preset           = inPreset;
-        body.bUsePreset       = true;
+        body.bShouldUsePreset       = true;
 
         const Kerb::CollisionPresetInfo info = Kerb::resolveCollisionPreset(inPreset, body.motion);
         if (info.layer != Kerb::ObjectLayer::Auto)
@@ -400,14 +400,14 @@ namespace Chicane
         }
     }
 
-    void CPhysics::setSensor(bool bInSensor)
+    void CPhysics::setSensor(bool bInIsSensor)
     {
-        if (body.bIsSensor == bInSensor)
+        if (body.bIsSensor == bInIsSensor)
         {
             return;
         }
 
-        body.bIsSensor = bInSensor;
+        body.bIsSensor = bInIsSensor;
 
         if (hasBody())
         {
@@ -625,7 +625,7 @@ namespace Chicane
         }
 
         Kerb::ObjectLayer resolved = Kerb::resolveObjectLayer(body.layer, body.motion);
-        if (body.bUsePreset)
+        if (body.bShouldUsePreset)
         {
             const Kerb::ObjectLayer presetLayer = Kerb::resolveCollisionPreset(body.preset, body.motion).layer;
             if (presetLayer != Kerb::ObjectLayer::Auto)

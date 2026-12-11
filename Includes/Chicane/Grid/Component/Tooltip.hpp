@@ -61,13 +61,13 @@ namespace Chicane
             String title;
 
             CH_FIELD()
-            bool hasTitle;
+            bool bHasTitle;
 
             CH_FIELD()
-            bool hasContent;
+            bool bHasContent;
 
             CH_FIELD()
-            bool isVisible;
+            bool bIsVisible;
 
             CH_FIELD()
             String panelState;

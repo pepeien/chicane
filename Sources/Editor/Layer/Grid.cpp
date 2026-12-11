@@ -69,7 +69,7 @@ namespace Editor
 
     bool LGrid::onBeginRender(const Chicane::Renderer::Frame&)
     {
-        if (!ViewportOverlay::sInstance().bGridEnabled)
+        if (!ViewportOverlay::sInstance().bIsGridEnabled)
         {
             return false;
         }
@@ -105,9 +105,9 @@ namespace Editor
         push.color[3] = 1.0f;
         push.cells[0] = std::max(overlay.gridScale, 0.001f);
         push.cells[1] = std::max(overlay.gridScale, 0.001f) * std::max(overlay.gridDivisions, 1.0f);
-        push.cells[2] = overlay.bGridAxisX ? 1.0f : 0.0f;
-        push.cells[3] = overlay.bGridAxisY ? 1.0f : 0.0f;
-        push.extra[0] = overlay.bGridAxisZ ? 1.0f : 0.0f;
+        push.cells[2] = overlay.bIsGridAxisX ? 1.0f : 0.0f;
+        push.cells[3] = overlay.bIsGridAxisY ? 1.0f : 0.0f;
+        push.extra[0] = overlay.bIsGridAxisZ ? 1.0f : 0.0f;
 
         rhi->commands->beginPass(
             Chicane::Renderer::rhiScenePass(

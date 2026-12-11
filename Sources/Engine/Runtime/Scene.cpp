@@ -59,7 +59,7 @@ namespace Chicane
     {
         if (m_localSink)
         {
-            m_localSink->bOpen.store(false, std::memory_order_release);
+            m_localSink->bIsOpen.store(false, std::memory_order_release);
         }
 
         claim();

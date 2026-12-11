@@ -168,28 +168,28 @@ namespace Chicane
 
                 if (startsWithToken(inSelector, index, Style::PSEUDO_LAST_CHILD))
                 {
-                    selector.bFromEnd = true;
+                    selector.bIsFromEnd = true;
                     consider(index, std::strlen(Style::PSEUDO_LAST_CHILD), selector);
                     continue;
                 }
 
                 if (startsWithToken(inSelector, index, Style::PSEUDO_FIRST_OF_TYPE))
                 {
-                    selector.bOfType = true;
+                    selector.bIsOfType = true;
                     consider(index, std::strlen(Style::PSEUDO_FIRST_OF_TYPE), selector);
                     continue;
                 }
 
                 if (startsWithToken(inSelector, index, Style::PSEUDO_LAST_OF_TYPE))
                 {
-                    selector.bOfType  = true;
-                    selector.bFromEnd = true;
+                    selector.bIsOfType  = true;
+                    selector.bIsFromEnd = true;
                     consider(index, std::strlen(Style::PSEUDO_LAST_OF_TYPE), selector);
                     continue;
                 }
 
                 const char* nthTokens[] = {Style::PSEUDO_NTH_CHILD, Style::PSEUDO_NTH_OF_TYPE};
-                const bool  ofType[]    = {false, true};
+                const bool bIsOfTypeToken[]    = {false, true};
 
                 for (std::size_t token = 0; token < 2; token++)
                 {
@@ -213,7 +213,7 @@ namespace Chicane
                         continue;
                     }
 
-                    selector.bOfType = ofType[token];
+                    selector.bIsOfType = bIsOfTypeToken[token];
                     consider(index, close - index + 1, selector);
                 }
             }
@@ -1769,13 +1769,13 @@ namespace Chicane
             String xToken = tokens.at(0);
             String yToken = tokens.at(1);
 
-            const bool firstIsTopBottom  = isTop(xToken) || isBottom(xToken);
-            const bool secondIsTopBottom = isTop(yToken) || isBottom(yToken);
-            const bool firstIsLeftRight  = isLeft(xToken) || isRight(xToken);
-            const bool secondIsLeftRight = isLeft(yToken) || isRight(yToken);
+            const bool bIsFirstTopBottom  = isTop(xToken) || isBottom(xToken);
+            const bool bIsSecondTopBottom = isTop(yToken) || isBottom(yToken);
+            const bool bIsFirstLeftRight  = isLeft(xToken) || isRight(xToken);
+            const bool bIsSecondLeftRight = isLeft(yToken) || isRight(yToken);
 
-            if ((firstIsTopBottom && !secondIsTopBottom) ||
-                (secondIsLeftRight && !firstIsLeftRight && !firstIsTopBottom))
+            if ((bIsFirstTopBottom && !bIsSecondTopBottom) ||
+                (bIsSecondLeftRight && !bIsFirstLeftRight && !bIsFirstTopBottom))
             {
                 std::swap(xToken, yToken);
             }

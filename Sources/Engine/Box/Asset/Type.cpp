@@ -145,13 +145,13 @@ namespace Chicane
             return found->second;
         }
 
-        std::vector<String> getExtensions(bool bHasDots)
+        std::vector<String> getExtensions(bool bInHasDots)
         {
             std::vector<String> result;
 
             for (const auto& [type, extension] : EXTENSIONS)
             {
-                if (bHasDots || extension.size() == 0 || !extension.startsWith('.'))
+                if (bInHasDots || extension.size() == 0 || !extension.startsWith('.'))
                 {
                     result.push_back(extension);
 

@@ -25,7 +25,7 @@
                 <Button::Check
                     dir:if="{{ attribute.type == Bool }}"
                     checked="{{ attribute.bIsChecked }}"
-                    onInput="{{ onAttributeCommit(attribute.name, isChecked) }}"
+                    onInput="{{ onAttributeCommit(attribute.name, bIsChecked) }}"
                 />
                 <Input::Select
                     dir:if="{{ attribute.type == Enum }}"

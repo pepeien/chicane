@@ -33,7 +33,7 @@ namespace Chicane
             std::uint32_t                  height         = 0;
             std::uint32_t                  residentMinMip = 0;
             std::uint32_t                  desiredMinMip  = 0;
-            bool                           bStreamable    = true;
+            bool                           bIsStreamable    = true;
 
             std::uint32_t getMipCount() const
             {
@@ -47,7 +47,7 @@ namespace Chicane
 
             std::uint32_t getStreamTailMinMip() const
             {
-                if (!bStreamable)
+                if (!bIsStreamable)
                 {
                     return 0;
                 }

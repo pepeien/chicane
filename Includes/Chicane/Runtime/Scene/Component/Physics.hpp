@@ -64,7 +64,7 @@ namespace Chicane
         void setObjectLayer(Kerb::ObjectLayer inLayer);
         void setCollisionPreset(Kerb::CollisionPreset inPreset);
         void setCollisionGroup(const Kerb::CollisionGroup& inGroup);
-        void setSensor(bool bInSensor);
+        void setSensor(bool bInIsSensor);
 
         CH_FUNCTION()
         void moveTo(const Vec3& inLocation);

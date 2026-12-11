@@ -165,13 +165,13 @@ namespace Chicane
             bool isCulled() const;
             bool isSelected() const;
             bool escapesOverflow() const;
-            void setEscapesOverflow(bool inValue);
+            void setEscapesOverflow(bool bInShouldEscapeOverflow);
 
             ComponentStatus getStatus() const;
             bool hasStatus(ComponentStatus inStatus) const;
 
             bool hasFlag(ComponentDirty inFlag) const;
-            void setFlag(ComponentDirty inFlag, bool inEnabled = true);
+            void setFlag(ComponentDirty inFlag, bool bInIsEnabled = true);
 
             bool canAdopt(Component* inComponent) const;
 
@@ -184,11 +184,11 @@ namespace Chicane
             void drag();
             void endDrag();
 
-            void setHovered(bool inValue, bool bShouldInvalidateSubtree = true);
-            void setFocused(bool inValue, bool bShouldInvalidateSubtree = true);
-            void setDragging(bool inValue, bool bShouldInvalidateSubtree = true);
-            void setCulled(bool inValue);
-            void setSelected(bool inValue, bool bShouldInvalidateSubtree = true);
+            void setHovered(bool bInIsHovered, bool bInShouldInvalidateSubtree = true);
+            void setFocused(bool bInIsFocused, bool bInShouldInvalidateSubtree = true);
+            void setDragging(bool bInIsDragging, bool bInShouldInvalidateSubtree = true);
+            void setCulled(bool bInIsCulled);
+            void setSelected(bool bInIsSelected, bool bInShouldInvalidateSubtree = true);
 
             // Properties
             const String& getTag() const;
@@ -437,8 +437,8 @@ namespace Chicane
             // Status
             ComponentStatus                  m_status;
             ComponentDirty                   m_flags;
-            bool                             m_bDescendantPaintDirty;
-            bool                             m_bCommandsDirty;
+            bool                             m_bIsDescendantPaintDirty;
+            bool                             m_bIsCommandsDirty;
 
             // Hash
             String                           m_live;
@@ -475,7 +475,7 @@ namespace Chicane
             float                            m_scratch;
             Vec2                             m_layoutParentSize;
             float                            m_layoutParentFontSize;
-            bool                             m_bDeferFlowPosition;
+            bool                             m_bShouldDeferFlowPosition;
             bool                             m_bIsFlowDirty;
 
             // Draw

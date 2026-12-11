@@ -118,7 +118,7 @@ namespace Editor
             const Chicane::ReflectionTypeInfo*     m_attributesType;
             Chicane::Vec2                          m_cursor;
             Chicane::Input::KeyboardButtonModifier m_modifiers;
-            bool                                   m_bLeft;
+            bool                                   m_bIsLeft;
         };
 
         Viewport* findViewport(Chicane::Grid::Component* inComponent);

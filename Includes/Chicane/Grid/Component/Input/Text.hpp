@@ -50,10 +50,10 @@ namespace Chicane
             void commit();
             void emitInput();
 
-            void setTextInputActive(bool inValue);
+            void setTextInputActive(bool bInIsActive);
 
-            void setCaret(std::size_t inIndex, bool inShouldSelect);
-            bool moveCaret(int inDelta, bool inShouldSelect);
+            void setCaret(std::size_t inIndex, bool bInShouldSelect);
+            bool moveCaret(int inDelta, bool bInShouldSelect);
 
             std::size_t codepointCount() const;
 
@@ -64,7 +64,7 @@ namespace Chicane
             void selectAll();
             void collapseSelection();
             void deleteSelection();
-            bool beginSelect(const Vec2& inLocation, bool inShouldExtend);
+            bool beginSelect(const Vec2& inLocation, bool bInShouldExtend);
             bool updateSelect(const Vec2& inLocation);
 
         public:

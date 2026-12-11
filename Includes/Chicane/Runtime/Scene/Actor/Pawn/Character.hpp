@@ -49,6 +49,6 @@ namespace Chicane
         float       m_rightInput;
         float       m_upInput;
         Time::Point m_lastInputTime;
-        bool        m_bMoving;
+        bool        m_bIsMoving;
     };
 }

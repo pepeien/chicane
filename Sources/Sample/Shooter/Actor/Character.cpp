@@ -256,27 +256,27 @@ void Character::onRightClick()
     Chicane::Instance::sInstance().getWindow()->switchFocus();
 }
 
-void Character::onMoveKey(Chicane::Input::KeyboardButton inButton, bool inHeld)
+void Character::onMoveKey(Chicane::Input::KeyboardButton inButton, bool bInIsHeld)
 {
     switch (inButton)
     {
     case Chicane::Input::KeyboardButton::W:
-        m_bIsMovingForward = inHeld;
+        m_bIsMovingForward = bInIsHeld;
 
         break;
 
     case Chicane::Input::KeyboardButton::S:
-        m_bIsMovingBackward = inHeld;
+        m_bIsMovingBackward = bInIsHeld;
 
         break;
 
     case Chicane::Input::KeyboardButton::A:
-        m_bIsMovingLeft = inHeld;
+        m_bIsMovingLeft = bInIsHeld;
 
         break;
 
     case Chicane::Input::KeyboardButton::D:
-        m_bIsMovingRight = inHeld;
+        m_bIsMovingRight = bInIsHeld;
 
         break;
 

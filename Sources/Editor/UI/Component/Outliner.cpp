@@ -15,7 +15,7 @@ namespace Editor
     Outliner::Outliner(const Chicane::XmlNode& inNode)
         : Chicane::Grid::Container(inNode),
           m_bShouldFocusRename(false),
-          m_bRenameFocused(false)
+          m_bIsRenameFocused(false)
     {
         import <DockHeader>();
 
@@ -72,21 +72,21 @@ namespace Editor
 
         if (!hasEditingNode())
         {
-            m_bRenameFocused = false;
+            m_bIsRenameFocused = false;
 
             return;
         }
 
         Chicane::Grid::Component* input    = findRenameInput();
-        const bool                bFocused = input && input->isFocused();
-        if (bFocused)
+        const bool                bIsFocused = input && input->isFocused();
+        if (bIsFocused)
         {
-            m_bRenameFocused = true;
+            m_bIsRenameFocused = true;
 
             return;
         }
 
-        if (m_bRenameFocused)
+        if (m_bIsRenameFocused)
         {
             commitRename();
         }
@@ -234,14 +234,14 @@ namespace Editor
     void Outliner::beginRename()
     {
         m_bShouldFocusRename = true;
-        m_bRenameFocused     = false;
+        m_bIsRenameFocused     = false;
         Prop::invoke(this, ON_ITEM_EDIT_ATTRIBUTE);
     }
 
     void Outliner::commitRename()
     {
         m_bShouldFocusRename = false;
-        m_bRenameFocused     = false;
+        m_bIsRenameFocused     = false;
         Prop::invoke(this, ON_ITEM_ID_COMMIT_ATTRIBUTE);
     }
 
@@ -261,6 +261,6 @@ namespace Editor
 
         view->focusOn(input);
         m_bShouldFocusRename = false;
-        m_bRenameFocused     = true;
+        m_bIsRenameFocused     = true;
     }
 }

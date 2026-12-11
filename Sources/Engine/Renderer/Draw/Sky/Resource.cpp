@@ -49,7 +49,7 @@ namespace Chicane
 
         void DrawSkyResource::clear()
         {
-            bVisible = false;
+            bIsVisible = false;
 
             if (isEmpty())
             {

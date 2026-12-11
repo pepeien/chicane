@@ -213,7 +213,7 @@ namespace Chicane
                     bDefault = true;
                 }
 
-                const bool bNotOwnedAndFbo = !bNotHasColorOrFbo && (!color->bOwned && color->fbo);
+                const bool bNotOwnedAndFbo = !bNotHasColorOrFbo && (!color->bIsOwned && color->fbo);
 
                 if (bNotOwnedAndFbo)
                 {
@@ -241,11 +241,11 @@ namespace Chicane
                     glReadBuffer(GL_NONE);
                 }
                 const bool bOwnedColor =
-                    inCreateInfo.bHasColor && static_cast<OpenGLRHIImageData*>(inCreateInfo.color.image.handle)->bOwned;
+                    inCreateInfo.bHasColor && static_cast<OpenGLRHIImageData*>(inCreateInfo.color.image.handle)->bIsOwned;
                 if (!inCreateInfo.bHasColor || bOwnedColor)
                 {
                     const bool bKindDepth2DArrayOrLayerPositive = static_cast<bool>(
-                        depth->kind == RHI::ImageKind::Depth2DArray || depth->layer > 0 || depth->bView
+                        depth->kind == RHI::ImageKind::Depth2DArray || depth->layer > 0 || depth->bIsView
                     );
 
                     if (bKindDepth2DArrayOrLayerPositive)

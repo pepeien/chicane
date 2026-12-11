@@ -50,8 +50,8 @@ namespace Chicane
         const String& getShape() const;
         const char* shapeModel() const;
 
-        void show(Scene& inScene, const FileSystem::Path& inAsset, bool bBake = false);
-        void notify(Scene& inScene, Box::AssetType inType, bool bBake = false);
+        void show(Scene& inScene, const FileSystem::Path& inAsset, bool bInShouldBake = false);
+        void notify(Scene& inScene, Box::AssetType inType, bool bInShouldBake = false);
         void clear(Scene& inScene);
         void detach(Actor* inActor);
         void bindAsset(const FileSystem::Path& inAsset);
@@ -65,7 +65,7 @@ namespace Chicane
         );
 
         Actor* spawnMeshActor(
-            Scene& inScene, const FileSystem::Path& inMesh, const String& inId, bool bTransient = true
+            Scene& inScene, const FileSystem::Path& inMesh, const String& inId, bool bInIsTransient = true
         );
 
     private:

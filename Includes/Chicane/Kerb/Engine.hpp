@@ -85,13 +85,13 @@ namespace Chicane
             void setBodyLinearVelocity(Body inBody, const Vec3& inVelocity);
             void setBodyHorizontalVelocity(Body inBody, const Vec3& inVelocity);
 
-            Transform getBodyTransform(Body inBody, bool bInInterpolate = false) const;
+            Transform getBodyTransform(Body inBody, bool bInShouldInterpolate = false) const;
             void setBodyTransform(Body inBody, const Transform& inValue);
 
             BodyPolygon getBodyPolygon(Body inBody) const;
 
         private:
-            void applyObjectLayerPair(ObjectLayer inA, ObjectLayer inB, bool bInCollide);
+            void applyObjectLayerPair(ObjectLayer inA, ObjectLayer inB, bool bInShouldCollide);
 
             std::unique_ptr<Implementation> m_implementation;
         };

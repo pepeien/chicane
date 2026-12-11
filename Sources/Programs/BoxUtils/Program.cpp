@@ -81,9 +81,9 @@ Program::Program()
 void Program::onExec(const Chicane::ProgramParam& inParam)
 {
     const Chicane::ProgramOption* bakeOption = inParam.getOption(BAKE_OPTION_NAME);
-    const bool bBake = inParam.hasFlag(BAKE_OPTION_NAME) || (bakeOption && !bakeOption->getValue().isEmpty());
+    const bool bShouldBake = inParam.hasFlag(BAKE_OPTION_NAME) || (bakeOption && !bakeOption->getValue().isEmpty());
 
-    if (bBake)
+    if (bShouldBake)
     {
         Chicane::FileSystem::Path bakePath =
             bakeOption ? Chicane::FileSystem::Path(bakeOption->getValue()) : Chicane::FileSystem::Path();

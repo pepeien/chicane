@@ -282,7 +282,7 @@ namespace Chicane
 
         RHI::Viewport OpenGLBackend::getRHIViewport(Layer* inLayer) const
         {
-            if (m_bPreviewPass)
+            if (m_bIsPreviewPass)
             {
                 return m_previewViewport;
             }
@@ -298,7 +298,7 @@ namespace Chicane
 
         RHI::Scissor OpenGLBackend::getRHIScissor(Layer* inLayer) const
         {
-            if (m_bPreviewPass)
+            if (m_bIsPreviewPass)
             {
                 return previewScissor();
             }

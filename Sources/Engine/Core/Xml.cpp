@@ -70,12 +70,12 @@ namespace Chicane
             }
         }
 
-        bool parseBool(const String& inValue, bool inFallback)
+        bool parseBool(const String& inValue, bool bInFallback)
         {
             const String value = inValue.trim();
             if (value.isEmpty())
             {
-                return inFallback;
+                return bInFallback;
             }
 
             return value.equals(BOOLEAN_TRUE_VALUE, BOOLEAN_TRUE_ONE_VALUE, BOOLEAN_TRUE_YES_VALUE);
@@ -203,14 +203,14 @@ namespace Chicane
             return parseFloat(inNode.getAttribute(inName), inFallback);
         }
 
-        bool parseBool(const XmlNode& inNode, const String& inName, bool inFallback)
+        bool parseBool(const XmlNode& inNode, const String& inName, bool bInFallback)
         {
             if (!inNode.hasAttribute(inName))
             {
-                return inFallback;
+                return bInFallback;
             }
 
-            return parseBool(inNode.getAttribute(inName), inFallback);
+            return parseBool(inNode.getAttribute(inName), bInFallback);
         }
 
         std::uint32_t parseUint(const XmlNode& inNode, const String& inName, std::uint32_t inFallback)

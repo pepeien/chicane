@@ -12,6 +12,6 @@ namespace Editor
           bHasChildren(false),
           bIsLeaf(true),
           bIsEditing(false),
-          bShowLabel(true)
+          bShouldShowLabel(true)
     {}
 }

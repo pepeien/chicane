@@ -67,7 +67,7 @@ namespace Chicane
                 createInfo.addressModeU            = inCreateInfo.addressMode;
                 createInfo.addressModeV            = inCreateInfo.addressMode;
                 createInfo.addressModeW            = inCreateInfo.addressMode;
-                createInfo.anisotropyEnable        = inCreateInfo.bAnisotropy && inCreateInfo.maxAnisotropy > 1.0f;
+                createInfo.anisotropyEnable        = inCreateInfo.bHasAnisotropy && inCreateInfo.maxAnisotropy > 1.0f;
                 createInfo.maxAnisotropy           = std::max(1.0f, inCreateInfo.maxAnisotropy);
                 createInfo.borderColor             = inCreateInfo.borderColor;
                 createInfo.unnormalizedCoordinates = false;

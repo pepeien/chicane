@@ -25,14 +25,14 @@ namespace Chicane
         CHICANE_CORE void addText(XmlNode& outNode, const String& inText);
 
         CHICANE_CORE float parseFloat(const String& inValue, float inFallback);
-        CHICANE_CORE bool parseBool(const String& inValue, bool inFallback);
+        CHICANE_CORE bool parseBool(const String& inValue, bool bInFallback);
         CHICANE_CORE int parseInt(const String& inValue, int inFallback);
         CHICANE_CORE std::uint32_t parseUint(const String& inValue, std::uint32_t inFallback);
         CHICANE_CORE Vec3 parseVec3(const String& inValue, const Vec3& inFallback);
         CHICANE_CORE Vec4 parseColor(const String& inValue, const Vec4& inFallback);
 
         CHICANE_CORE float parseFloat(const XmlNode& inNode, const String& inName, float inFallback);
-        CHICANE_CORE bool parseBool(const XmlNode& inNode, const String& inName, bool inFallback);
+        CHICANE_CORE bool parseBool(const XmlNode& inNode, const String& inName, bool bInFallback);
         CHICANE_CORE std::uint32_t parseUint(const XmlNode& inNode, const String& inName, std::uint32_t inFallback);
         CHICANE_CORE String parseString(const XmlNode& inNode, const String& inName, const String& inFallback);
         CHICANE_CORE Vec3 parseVec3(const XmlNode& inNode, const String& inName, const Vec3& inFallback);

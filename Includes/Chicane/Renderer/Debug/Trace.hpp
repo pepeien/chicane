@@ -25,7 +25,7 @@ namespace Chicane
                 Vertex::List vertices              = {};
                 Time         expireAt              = {};
                 bool         bIsPersistant         = false;
-                bool         bInWillExpireOneFrame = false;
+                bool         bWillExpireOneFrame = false;
             };
         }
     }

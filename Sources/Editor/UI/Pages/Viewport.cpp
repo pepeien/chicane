@@ -64,7 +64,7 @@ namespace Editor
               m_attributesType(nullptr),
               m_cursor(Chicane::Vec2::sZero()),
               m_modifiers(Chicane::Input::KeyboardButtonModifier::None),
-              m_bLeft(false)
+              m_bIsLeft(false)
         {
             m_tag = Chicane::Grid::Dock::TAG_ID;
             markStyleDirty();
@@ -128,12 +128,12 @@ namespace Editor
             controller->bindEvent(
                 Chicane::Input::MouseButton::Left,
                 Chicane::Input::Status::Pressed,
-                [this]() { m_bLeft = true; }
+                [this]() { m_bIsLeft = true; }
             );
             controller->bindEvent(
                 Chicane::Input::MouseButton::Left,
                 Chicane::Input::Status::Released,
-                [this]() { m_bLeft = false; }
+                [this]() { m_bIsLeft = false; }
             );
         }
 
@@ -299,7 +299,7 @@ namespace Editor
                 return;
             }
 
-            if (!m_bLeft)
+            if (!m_bIsLeft)
             {
                 return;
             }
@@ -321,28 +321,28 @@ namespace Editor
                 return;
             }
 
-            const bool bTranslate = inKind.equals("translate");
-            const bool bRotate    = !bTranslate && inKind.equals("rotate");
-            const bool bScale     = !bTranslate && !bRotate && inKind.equals("scale");
+            const bool bIsTranslate = inKind.equals("translate");
+            const bool bIsRotate    = !bIsTranslate && inKind.equals("rotate");
+            const bool bIsScale     = !bIsTranslate && !bIsRotate && inKind.equals("scale");
 
-            if (bTranslate)
+            if (bIsTranslate)
             {
                 scene->setGizmoType(GizmoType::Translation);
             }
 
-            if (bRotate)
+            if (bIsRotate)
             {
                 scene->setGizmoType(GizmoType::Rotation);
             }
 
-            if (bScale)
+            if (bIsScale)
             {
                 scene->setGizmoType(GizmoType::Scale);
             }
 
-            translateState = bTranslate ? HomeView::STATE_ACTIVE : HomeView::STATE_IDLE;
-            rotateState    = bRotate ? HomeView::STATE_ACTIVE : HomeView::STATE_IDLE;
-            scaleState     = bScale ? HomeView::STATE_ACTIVE : HomeView::STATE_IDLE;
+            translateState = bIsTranslate ? HomeView::STATE_ACTIVE : HomeView::STATE_IDLE;
+            rotateState    = bIsRotate ? HomeView::STATE_ACTIVE : HomeView::STATE_IDLE;
+            scaleState     = bIsScale ? HomeView::STATE_ACTIVE : HomeView::STATE_IDLE;
         }
 
         void Viewport::onGizmoTranslate()

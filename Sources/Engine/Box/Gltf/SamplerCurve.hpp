@@ -14,7 +14,7 @@ namespace Chicane
             std::vector<float>     times;
             std::vector<Vec3>      vectors;
             std::vector<QuatFloat> rotations;
-            bool                   step = false;
+            bool                   bIsStep = false;
         };
 
     }

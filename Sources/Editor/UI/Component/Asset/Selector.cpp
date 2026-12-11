@@ -13,9 +13,9 @@ namespace Editor
           value(Chicane::String::sEmpty()),
           kind(Chicane::String::sEmpty()),
           label("None"),
-          hasPreview(false),
-          isEmpty(true),
-          hasValue(false)
+          bHasPreview(false),
+          bIsEmpty(true),
+          bHasValue(false)
     {
         load(
             "Assets/Editor/UI/Components/Asset/Selector/Index.grid",
@@ -188,18 +188,18 @@ namespace Editor
 
     void AssetSelector::refreshPreview()
     {
-        isEmpty    = value.isEmpty();
-        hasValue   = !isEmpty;
-        hasPreview = false;
-        label      = isEmpty ? "None" : Chicane::FileSystem::Path(value).filename().toString();
+        bIsEmpty    = value.isEmpty();
+        bHasValue   = !bIsEmpty;
+        bHasPreview = false;
+        label      = bIsEmpty ? "None" : Chicane::FileSystem::Path(value).filename().toString();
 
-        if (isEmpty)
+        if (bIsEmpty)
         {
             return;
         }
 
         const Chicane::FileSystem::Path path(value);
-        hasPreview = Chicane::FileSystem::exists(path) && Chicane::Box::isFileAsset(path);
+        bHasPreview = Chicane::FileSystem::exists(path) && Chicane::Box::isFileAsset(path);
     }
 
     Chicane::Box::AssetType AssetSelector::assetType() const

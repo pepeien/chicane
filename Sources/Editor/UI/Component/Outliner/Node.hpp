@@ -46,6 +46,6 @@ namespace Editor
         bool bIsEditing;
 
         CH_FIELD()
-        bool bShowLabel;
+        bool bShouldShowLabel;
     };
 }

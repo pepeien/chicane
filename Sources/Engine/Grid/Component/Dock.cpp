@@ -292,10 +292,10 @@ namespace Chicane
             }
         }
 
-        void Dock::claim(DockPanel* inPanel, Bounds2D& outRemaining, const Vec2& inContent, bool inHasFill)
+        void Dock::claim(DockPanel* inPanel, Bounds2D& outRemaining, const Vec2& inContent, bool bInHasFill)
         {
             const DockSide side   = inPanel->getSide();
-            const float    extent = resolveExtent(inPanel, outRemaining, inContent, inHasFill);
+            const float    extent = resolveExtent(inPanel, outRemaining, inContent, bInHasFill);
 
             DockRegion region;
 
@@ -906,14 +906,14 @@ namespace Chicane
         }
 
         float Dock::resolveExtent(
-            DockPanel* inPanel, const Bounds2D& inRemaining, const Vec2& inContent, bool inHasFill
+            DockPanel* inPanel, const Bounds2D& inRemaining, const Vec2& inContent, bool bInHasFill
         ) const
         {
             const SizeDirection direction = axisOf(inPanel->getSide());
             float               available = isHorizontal(inPanel->getSide()) ? (inRemaining.right - inRemaining.left)
                                                                              : (inRemaining.bottom - inRemaining.top);
 
-            if (inHasFill)
+            if (bInHasFill)
             {
                 available = std::max(0.0f, available - parseExtent(DockPanel::DEFAULT_MIN_SIZE, direction, inContent));
             }

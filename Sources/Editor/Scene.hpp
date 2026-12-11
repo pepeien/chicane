@@ -74,7 +74,7 @@ namespace Editor
         ComponentsSubscription                            m_helperSubscription;
         std::unordered_map<Chicane::Object*, SceneHelper> m_helpers;
         std::vector<Chicane::CMesh*>                      m_outlined;
-        bool                                              m_bSyncingHelpers;
-        bool                                              m_bSelectionUsesHelpers;
+        bool                                              m_bIsSyncingHelpers;
+        bool                                              m_bDoesSelectionUseHelpers;
     };
 }

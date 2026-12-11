@@ -24,9 +24,9 @@ namespace Chicane
                     Image         inOutput,
                     std::uint32_t inWidth,
                     std::uint32_t inHeight,
-                    bool          bHdr,
+                    bool          bInIsHdr,
                     std::uint32_t inFrameIndex,
-                    bool          bBloom = true
+                    bool          bInHasBloom = true
                 );
 
                 void destroyImages();

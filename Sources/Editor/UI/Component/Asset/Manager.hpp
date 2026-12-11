@@ -104,6 +104,6 @@ namespace Editor
 
     private:
         Chicane::String m_viewerAsset;
-        bool            m_bEditSource;
+        bool            m_bIsEditingSource;
     };
 }

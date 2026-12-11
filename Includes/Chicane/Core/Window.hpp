@@ -132,8 +132,8 @@ namespace Chicane
         void emmitWarning(const String& inMessage);
         void emmitError(const String& inMessage);
 
-        void setRelativeMouse(bool bCapture);
-        void applyRelativeMouse(bool bCapture);
+        void setRelativeMouse(bool bInShouldCapture);
+        void applyRelativeMouse(bool bInShouldCapture);
 
         void drainWorker();
 

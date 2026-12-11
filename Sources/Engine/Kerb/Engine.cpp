@@ -121,7 +121,7 @@ namespace Chicane
 
         static ObjectLayer resolveCreateLayer(const BodyCreateInfo& inCreateInfo)
         {
-            if (inCreateInfo.bUsePreset)
+            if (inCreateInfo.bShouldUsePreset)
             {
                 const ObjectLayer layer = resolveCollisionPreset(inCreateInfo.preset, inCreateInfo.motion).layer;
                 if (layer != ObjectLayer::Auto)
@@ -135,7 +135,7 @@ namespace Chicane
 
         static bool resolveCreateSensor(const BodyCreateInfo& inCreateInfo)
         {
-            if (inCreateInfo.bUsePreset)
+            if (inCreateInfo.bShouldUsePreset)
             {
                 const CollisionPresetInfo info = resolveCollisionPreset(inCreateInfo.preset, inCreateInfo.motion);
                 if (info.layer != ObjectLayer::Auto)
@@ -509,14 +509,14 @@ namespace Chicane
             engine.m_implementation->applyGravity(inValue);
         }
 
-        void Engine::applyObjectLayerPair(ObjectLayer inA, ObjectLayer inB, bool bInCollide)
+        void Engine::applyObjectLayerPair(ObjectLayer inA, ObjectLayer inB, bool bInShouldCollide)
         {
             if (!m_implementation)
             {
                 return;
             }
 
-            if (bInCollide)
+            if (bInShouldCollide)
             {
                 enableLayerPair(m_implementation->objectLayer, inA, inB);
 
@@ -529,8 +529,8 @@ namespace Chicane
         Engine::Engine()
             : m_implementation(std::make_unique<Implementation>())
         {
-            setObjectLayerPairCallback([this](ObjectLayer inA, ObjectLayer inB, bool bInCollide)
-                                       { applyObjectLayerPair(inA, inB, bInCollide); });
+            setObjectLayerPairCallback([this](ObjectLayer inA, ObjectLayer inB, bool bInShouldCollide)
+                                       { applyObjectLayerPair(inA, inB, bInShouldCollide); });
         }
 
         Engine::~Engine()
@@ -998,7 +998,7 @@ namespace Chicane
             );
         }
 
-        Transform Engine::getBodyTransform(Body inBody, bool bInInterpolate) const
+        Transform Engine::getBodyTransform(Body inBody, bool bInShouldInterpolate) const
         {
             const JPH::BodyID id = toId(inBody);
             if (id.IsInvalid() || !m_implementation)
@@ -1010,7 +1010,7 @@ namespace Chicane
             const JPH::RMat44         transform = interface.GetWorldTransform(id);
             JPH::RVec3                position  = transform.GetTranslation();
 
-            if (bInInterpolate)
+            if (bInShouldInterpolate)
             {
                 const auto found = m_implementation->previousPosition.find(id.GetIndexAndSequenceNumber());
                 if (found != m_implementation->previousPosition.end())

@@ -11,7 +11,7 @@ namespace Chicane
     struct SceneEventSink
     {
     public:
-        std::atomic<bool>      bOpen = true;
+        std::atomic<bool>      bIsOpen = true;
         Mailbox<SceneEventHit> hits  = {};
     };
 }

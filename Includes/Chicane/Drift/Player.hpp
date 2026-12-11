@@ -52,10 +52,10 @@ namespace Chicane
             void setDirection(Direction inValue);
             Direction getDirection() const;
 
-            void setFillBackwards(bool inValue);
+            void setFillBackwards(bool bInShouldFillBackwards);
             bool fillsBackwards() const;
 
-            void setFillForwards(bool inValue);
+            void setFillForwards(bool bInShouldFillForwards);
             bool fillsForwards() const;
 
             float getElapsed() const;

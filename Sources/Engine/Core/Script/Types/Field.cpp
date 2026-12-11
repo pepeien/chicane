@@ -52,9 +52,9 @@ namespace Chicane
             static const ReflectionEnumInfo* findEnum(const String& inTypeName)
             {
                 ReflectionEnumRegistry& registry = ReflectionEnumRegistry::sInstance();
-                if (const ReflectionEnumInfo* found = registry.find(inTypeName))
+                if (const ReflectionEnumInfo* bWasFound = registry.find(inTypeName))
                 {
-                    return found;
+                    return bWasFound;
                 }
 
                 return registry.find(typeTail(inTypeName));
@@ -102,7 +102,7 @@ namespace Chicane
                 if (bTypeString)
                 {
                     const String name  = lua_tostring(inState, inIndex);
-                    bool         found = false;
+                    bool bWasFound = false;
                     for (const ReflectionEnumeratorInfo& enumerator : info->enumerators)
                     {
                         if (!enumerator.name.equals(name) && !typeTail(enumerator.name).equals(name))
@@ -111,12 +111,12 @@ namespace Chicane
                         }
 
                         value = enumerator.value;
-                        found = true;
+                        bWasFound = true;
 
                         break;
                     }
 
-                    if (!found)
+                    if (!bWasFound)
                     {
                         return false;
                     }

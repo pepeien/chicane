@@ -87,7 +87,7 @@ namespace Editor
           selectedFolderPath(Chicane::String::sEmpty()),
           selectedAssetName(Chicane::String::sEmpty()),
           m_viewerAsset(Chicane::String::sEmpty()),
-          m_bEditSource(false)
+          m_bIsEditingSource(false)
     {
         import <DockHeader>();
 
@@ -163,7 +163,7 @@ namespace Editor
             asset.setId(assetId);
         }
 
-        if (m_bEditSource && !assetSource.isEmpty())
+        if (m_bIsEditingSource && !assetSource.isEmpty())
         {
             asset.setPayload(assetSource);
         }
@@ -365,7 +365,7 @@ namespace Editor
                 assetId          = Chicane::String::sEmpty();
                 assetSource      = Chicane::String::sEmpty();
                 assetType        = Chicane::String::sEmpty();
-                m_bEditSource    = false;
+                m_bIsEditingSource    = false;
                 syncViewer();
             }
 
@@ -393,14 +393,14 @@ namespace Editor
 
         if (bSizeSourceLimit)
         {
-            m_bEditSource          = false;
+            m_bIsEditingSource          = false;
             const double megabytes = static_cast<double>(payload.size()) / (1024.0 * 1024.0);
             assetSource            = Chicane::String::sSprint("%.1f MB", megabytes);
         }
 
         if (!bSizeSourceLimit)
         {
-            m_bEditSource = true;
+            m_bIsEditingSource = true;
             assetSource   = payload;
         }
 

@@ -34,7 +34,7 @@ private:
     void onLeftClick();
     void onRightClick();
 
-    void onMoveKey(Chicane::Input::KeyboardButton inButton, bool inHeld);
+    void onMoveKey(Chicane::Input::KeyboardButton inButton, bool bInIsHeld);
 
     // Actions
     void onShoot();

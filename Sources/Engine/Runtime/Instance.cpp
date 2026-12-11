@@ -129,10 +129,10 @@ namespace Chicane
         view.clip.x        = inView.getNearClip();
         view.clip.y        = inView.getFarClip();
 
-        const bool bProjectionTypeOrthographic =
+        const bool bIsOrthographic =
             static_cast<bool>(inView.getProjectionType() == ViewProjectionType::Orthographic);
 
-        if (bProjectionTypeOrthographic)
+        if (bIsOrthographic)
         {
             view.projection = Mat4::sOrtho(
                 -static_cast<float>(inWidth),
@@ -144,7 +144,7 @@ namespace Chicane
             );
         }
 
-        if (!bProjectionTypeOrthographic)
+        if (!bIsOrthographic)
         {
             view.projection =
                 Mat4::sPerspective(inView.getFieldOfView() * Math::DEG_TO_RAD, aspect, view.clip.x, view.clip.y);
@@ -502,7 +502,7 @@ namespace Chicane
             Renderer::DrawTextureData data;
             data.reference   = upload.reference;
             data.image       = upload.image;
-            data.bStreamable = false;
+            data.bIsStreamable = false;
 
             m_renderer->queueTexture(data);
         }
@@ -811,7 +811,7 @@ namespace Chicane
                         data.reference   = texture->getFrameId(i);
                         data.image       = texture->getFrame(i).lock();
                         data.mips        = texture->getMipChain(i);
-                        data.bStreamable = true;
+                        data.bIsStreamable = true;
 
                         if (m_renderer)
                         {
@@ -1103,8 +1103,8 @@ namespace Chicane
                 return;
             }
 
-            const bool bAttachedToCamera = activeCamera != nullptr && mesh->isDescendantOf(activeCamera);
-            const bool bIsCulled         = !has(mesh->rendering, MeshRendering::Uncullable) && !bAttachedToCamera &&
+            const bool bIsAttachedToCamera = activeCamera != nullptr && mesh->isDescendantOf(activeCamera);
+            const bool bIsCulled         = !has(mesh->rendering, MeshRendering::Uncullable) && !bIsAttachedToCamera &&
                                    activeCamera != nullptr && !activeCamera->canSee(mesh);
             if (bIsCulled)
             {
@@ -1142,8 +1142,8 @@ namespace Chicane
                             continue;
                         }
 
-                        const bool bAttachedToCamera = activeCamera != nullptr && mesh->isDescendantOf(activeCamera);
-                        const bool bIsCulled = !has(mesh->rendering, MeshRendering::Uncullable) && !bAttachedToCamera &&
+                        const bool bIsAttachedToCamera = activeCamera != nullptr && mesh->isDescendantOf(activeCamera);
+                        const bool bIsCulled = !has(mesh->rendering, MeshRendering::Uncullable) && !bIsAttachedToCamera &&
                                                activeCamera != nullptr && !activeCamera->canSee(mesh);
                         if (bIsCulled)
                         {
@@ -1191,7 +1191,7 @@ namespace Chicane
             data.kind      = asset->getKind() == Box::SkyKind::Panorama ? Renderer::DrawSkyKind::Panorama
                                                                         : Renderer::DrawSkyKind::Cube;
             data.exposure  = sky->getExposure();
-            data.bVisible  = sky->isVisible();
+            data.bIsVisible  = sky->isVisible();
 
             for (const Box::AssetReference& texture : asset->getTextures())
             {
@@ -1856,19 +1856,19 @@ namespace Chicane
                 }
             }
 
-            const bool bPaintSolid = !bColorGradient && style.background.color.get().a > 0.0f;
+            const bool bShouldPaintSolid = !bColorGradient && style.background.color.get().a > 0.0f;
 
-            const bool bLayersEmpty = static_cast<bool>(layers.empty());
+            const bool bIsLayersEmpty = static_cast<bool>(layers.empty());
 
-            if (bLayersEmpty)
+            if (bIsLayersEmpty)
             {
                 applyOpacity(subcommand);
                 command.fills.emplace_back(std::move(subcommand));
             }
 
-            if (!bLayersEmpty)
+            if (!bIsLayersEmpty)
             {
-                if (bPaintSolid)
+                if (bShouldPaintSolid)
                 {
                     Renderer::DrawPoly2DCommandFill fill = subcommand;
                     fill.bHasTexture                     = false;

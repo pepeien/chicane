@@ -701,9 +701,9 @@ namespace Chicane
         object->addAbsoluteTranslation(flat.normalize() * speed * m_delta);
     }
 
-    void CInstructor::advancePatrol(bool bInArrived)
+    void CInstructor::advancePatrol(bool bInHasArrived)
     {
-        if (bInArrived)
+        if (bInHasArrived)
         {
             publish(EVENT_ARRIVED, goalLabel());
         }

@@ -805,9 +805,9 @@ namespace Chicane
         return Renderer::has(m_flags, Renderer::DrawPoly3DFlag::Shadow);
     }
 
-    void CMesh::setCanCastShadows(bool inValue)
+    void CMesh::setCanCastShadows(bool bInCanCastShadows)
     {
-        setFlag(Renderer::DrawPoly3DFlag::Shadow, inValue);
+        setFlag(Renderer::DrawPoly3DFlag::Shadow, bInCanCastShadows);
     }
 
     bool CMesh::isLit() const
@@ -815,9 +815,9 @@ namespace Chicane
         return Renderer::has(m_flags, Renderer::DrawPoly3DFlag::Lit);
     }
 
-    void CMesh::setIsLit(bool inValue)
+    void CMesh::setIsLit(bool bInIsLit)
     {
-        setFlag(Renderer::DrawPoly3DFlag::Lit, inValue);
+        setFlag(Renderer::DrawPoly3DFlag::Lit, bInIsLit);
     }
 
     bool CMesh::isForeground() const
@@ -825,9 +825,9 @@ namespace Chicane
         return Renderer::has(m_flags, Renderer::DrawPoly3DFlag::Foreground);
     }
 
-    void CMesh::setIsForeground(bool inValue)
+    void CMesh::setIsForeground(bool bInIsForeground)
     {
-        setFlag(Renderer::DrawPoly3DFlag::Foreground, inValue);
+        setFlag(Renderer::DrawPoly3DFlag::Foreground, bInIsForeground);
     }
 
     bool CMesh::isOutlined() const
@@ -835,9 +835,9 @@ namespace Chicane
         return Renderer::has(m_flags, Renderer::DrawPoly3DFlag::Outlined);
     }
 
-    void CMesh::setIsOutlined(bool inValue)
+    void CMesh::setIsOutlined(bool bInIsOutlined)
     {
-        setFlag(Renderer::DrawPoly3DFlag::Outlined, inValue);
+        setFlag(Renderer::DrawPoly3DFlag::Outlined, bInIsOutlined);
     }
 
     float CMesh::getEmissiveStrength() const
@@ -850,9 +850,9 @@ namespace Chicane
         m_emissiveStrength = std::max(0.0f, inValue);
     }
 
-    void CMesh::setFlag(Renderer::DrawPoly3DFlag inFlag, bool inValue)
+    void CMesh::setFlag(Renderer::DrawPoly3DFlag inFlag, bool bInIsEnabled)
     {
-        if (inValue)
+        if (bInIsEnabled)
         {
             m_flags |= inFlag;
 

@@ -31,7 +31,7 @@ namespace Chicane
             float age        = 0.0f;
             float lifetime   = 1.0f;
             float additive   = 1.0f;
-            bool  bAlive     = true;
+            bool  bIsAlive     = true;
         };
     }
 }

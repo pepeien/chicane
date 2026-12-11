@@ -253,13 +253,13 @@ namespace Chicane
               m_context(),
               m_onLoad(LUA_NOREF),
               m_onTick(LUA_NOREF),
-              m_bClosing(false),
+              m_bIsClosing(false),
               m_subscriptions({})
         {}
 
         ComponentScript::~ComponentScript()
         {
-            m_bClosing = true;
+            m_bIsClosing = true;
             clearSubscriptions();
             m_context.close();
         }
@@ -338,7 +338,7 @@ namespace Chicane
 
         bool ComponentScript::isBound() const
         {
-            return !m_bClosing && m_context.isOpen();
+            return !m_bIsClosing && m_context.isOpen();
         }
 
         std::uint64_t ComponentScript::subscribe(const String& inName, int inRef)

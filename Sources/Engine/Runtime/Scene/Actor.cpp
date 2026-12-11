@@ -14,9 +14,9 @@ namespace Chicane
         return m_bCanCollide;
     }
 
-    void Actor::setCanCollide(bool inCanCollide)
+    void Actor::setCanCollide(bool bInCanCollide)
     {
-        m_bCanCollide = inCanCollide;
+        m_bCanCollide = bInCanCollide;
     }
 
     bool Actor::isCollidingWith(const Actor* inSubject) const

@@ -23,7 +23,7 @@ namespace Chicane
 
     public:
         bool canCollide() const;
-        void setCanCollide(bool inCanCollide);
+        void setCanCollide(bool bInCanCollide);
         bool isCollidingWith(const Actor* inSubject) const;
         bool isCollidingWith(const Bounds3D& inBounds) const;
         bool isCollidingWith(const Vec3& inPoint) const;

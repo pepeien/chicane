@@ -575,8 +575,8 @@ namespace Chicane
             const Vec2& inFrom,
             const Vec2& inRadius,
             float       inXAngle,
-            bool        inIsLarge,
-            bool        inIsSweep,
+            bool        bInIsLarge,
+            bool        bInIsSweep,
             const Vec2& inTo
         )
         {
@@ -614,7 +614,7 @@ namespace Chicane
                 c               = std::sqrt(std::max(0.0f, num / den));
             }
 
-            if (inIsLarge == inIsSweep)
+            if (bInIsLarge == bInIsSweep)
             {
                 c = -c;
             }
@@ -647,12 +647,12 @@ namespace Chicane
             const float theta1 = vectorAngle(Vec2(1.0f, 0.0f), startDir);
             float       dTheta = vectorAngle(startDir, endDir);
 
-            if (!inIsSweep && dTheta > 0.0f)
+            if (!bInIsSweep && dTheta > 0.0f)
             {
                 dTheta -= Math::TWO_PI;
             }
 
-            if (inIsSweep && dTheta < 0.0f)
+            if (bInIsSweep && dTheta < 0.0f)
             {
                 dTheta += Math::TWO_PI;
             }

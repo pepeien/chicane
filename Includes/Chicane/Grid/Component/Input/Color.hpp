@@ -139,19 +139,19 @@ namespace Chicane
             std::vector<String> models;
 
             CH_FIELD()
-            bool isHsl;
+            bool bIsHsl;
 
             CH_FIELD()
-            bool isHsv;
+            bool bIsHsv;
 
             CH_FIELD()
-            bool isRgb;
+            bool bIsRgb;
 
             CH_FIELD()
-            bool isRgba;
+            bool bIsRgba;
 
             CH_FIELD()
-            bool isOpen;
+            bool bIsOpen;
 
             CH_FIELD()
             String openState;

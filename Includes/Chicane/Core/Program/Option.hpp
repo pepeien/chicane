@@ -22,7 +22,7 @@ namespace Chicane
         bool isValueValid() const;
 
         bool isRequired() const;
-        void setIsRequired(bool inValue);
+        void setIsRequired(bool bInIsRequired);
 
         bool isName(const String& inValue) const;
         const String& getName() const;

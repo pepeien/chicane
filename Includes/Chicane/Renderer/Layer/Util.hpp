@@ -37,7 +37,7 @@ namespace Chicane
             };
         }
 
-        inline std::vector<RHI::VertexAttribute> rhiPoly3DAttributes(bool inTangent = true)
+        inline std::vector<RHI::VertexAttribute> rhiPoly3DAttributes(bool bInHasTangent = true)
         {
             std::vector<RHI::VertexAttribute> attributes = {
                 {0, RHI::VertexFormat::Float3, static_cast<std::uint32_t>(offsetof(Vertex, position))},
@@ -45,7 +45,7 @@ namespace Chicane
                 {2, RHI::VertexFormat::Float2, static_cast<std::uint32_t>(offsetof(Vertex, uv))      },
                 {3, RHI::VertexFormat::Float3, static_cast<std::uint32_t>(offsetof(Vertex, normal))  }
             };
-            if (inTangent)
+            if (bInHasTangent)
             {
                 attributes.push_back(
                     {4, RHI::VertexFormat::Float4, static_cast<std::uint32_t>(offsetof(Vertex, tangent))}
@@ -94,7 +94,7 @@ namespace Chicane
         }
 
         inline RHI::PassCreateInfo rhiScenePass(
-            const RHI::Frame& inFrame, bool inDepth, RHI::LoadOp inColorLoad, RHI::LoadOp inDepthLoad
+            const RHI::Frame& inFrame, bool bInHasDepth, RHI::LoadOp inColorLoad, RHI::LoadOp inDepthLoad
         )
         {
             RHI::PassCreateInfo pass;
@@ -104,7 +104,7 @@ namespace Chicane
             pass.color.store = RHI::StoreOp::Store;
             pass.width       = inFrame.width;
             pass.height      = inFrame.height;
-            if (inDepth)
+            if (bInHasDepth)
             {
                 pass.bHasDepth   = true;
                 pass.depth.image = inFrame.sceneDepth;

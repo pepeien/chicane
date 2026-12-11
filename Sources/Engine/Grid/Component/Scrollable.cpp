@@ -22,8 +22,8 @@ namespace Chicane
               m_currentPosition(Vec2::sZero()),
               m_virtualContentSize(Vec2::sZero()),
               m_bHasVirtualContent(false),
-              m_bReserveHorizontalBar(false),
-              m_bReserveVerticalBar(false),
+              m_bShouldReserveHorizontalBar(false),
+              m_bShouldReserveVerticalBar(false),
               m_horizontalBar({}),
               m_verticalBar({}),
               m_pinnedPeripherals({})
@@ -34,8 +34,8 @@ namespace Chicane
               m_currentPosition(Vec2::sZero()),
               m_virtualContentSize(Vec2::sZero()),
               m_bHasVirtualContent(false),
-              m_bReserveHorizontalBar(false),
-              m_bReserveVerticalBar(false),
+              m_bShouldReserveHorizontalBar(false),
+              m_bShouldReserveVerticalBar(false),
               m_horizontalBar({}),
               m_verticalBar({}),
               m_pinnedPeripherals({})
@@ -203,7 +203,7 @@ namespace Chicane
         {
             const float slot = scrollBarThickness() + scrollBarMargin();
 
-            return Vec2(m_bReserveVerticalBar ? slot : 0.0f, m_bReserveHorizontalBar ? slot : 0.0f);
+            return Vec2(m_bShouldReserveVerticalBar ? slot : 0.0f, m_bShouldReserveHorizontalBar ? slot : 0.0f);
         }
 
         Vec2 Scrollable::getScrollMax() const
@@ -502,13 +502,13 @@ namespace Chicane
 
             if (!canReserveX && !canReserveY)
             {
-                if (!m_bReserveHorizontalBar && !m_bReserveVerticalBar)
+                if (!m_bShouldReserveHorizontalBar && !m_bShouldReserveVerticalBar)
                 {
                     return;
                 }
 
-                m_bReserveHorizontalBar = false;
-                m_bReserveVerticalBar   = false;
+                m_bShouldReserveHorizontalBar = false;
+                m_bShouldReserveVerticalBar   = false;
                 markLayoutDirty();
 
                 return;
@@ -533,16 +533,16 @@ namespace Chicane
                 return false;
             };
 
-            const bool reserveY = canReserveY && needsBar(overflowY, content.y, paddingBox.y);
-            const bool reserveX = canReserveX && needsBar(overflowX, content.x, paddingBox.x);
+            const bool bShouldReserveY = canReserveY && needsBar(overflowY, content.y, paddingBox.y);
+            const bool bShouldReserveX = canReserveX && needsBar(overflowX, content.x, paddingBox.x);
 
-            if (reserveY == m_bReserveVerticalBar && reserveX == m_bReserveHorizontalBar)
+            if (bShouldReserveY == m_bShouldReserveVerticalBar && bShouldReserveX == m_bShouldReserveHorizontalBar)
             {
                 return;
             }
 
-            m_bReserveVerticalBar   = reserveY;
-            m_bReserveHorizontalBar = reserveX;
+            m_bShouldReserveVerticalBar   = bShouldReserveY;
+            m_bShouldReserveHorizontalBar = bShouldReserveX;
             markLayoutDirty();
         }
 
@@ -658,15 +658,15 @@ namespace Chicane
                 m_verticalBar.thumbBar->hide();
             }
 
-            const bool bVisible = static_cast<bool>(m_horizontalBar.bIsVisible);
+            const bool bIsVisible = static_cast<bool>(m_horizontalBar.bIsVisible);
 
-            if (bVisible)
+            if (bIsVisible)
             {
                 syncScrollBarPart(m_horizontalBar.trackBar, m_horizontalBar.track, SCROLL_BAR_TRACK_COLOR, 0.0f);
                 syncScrollBarPart(m_horizontalBar.thumbBar, m_horizontalBar.thumb, SCROLL_BAR_THUMB_COLOR, 0.1f);
             }
 
-            const bool bTrackBar = !bVisible && (m_horizontalBar.trackBar);
+            const bool bTrackBar = !bIsVisible && (m_horizontalBar.trackBar);
 
             if (bTrackBar)
             {

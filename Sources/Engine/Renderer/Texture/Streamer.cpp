@@ -49,7 +49,7 @@ namespace Chicane
             pumpDecoded(inResources);
 
             std::unordered_map<Draw::Id, TextureStreamerPriority> priorities;
-            auto consider = [&](Draw::Id inId, float inScreenPx, bool inPinned)
+            auto consider = [&](Draw::Id inId, float inScreenPx, bool bInIsPinned)
             {
                 if (inId <= Draw::InvalidId)
                 {
@@ -58,7 +58,7 @@ namespace Chicane
 
                 TextureStreamerPriority& entry = priorities[inId];
                 entry.id                       = inId;
-                entry.bPinned                  = entry.bPinned || inPinned;
+                entry.bIsPinned                  = entry.bIsPinned || bInIsPinned;
                 entry.screenPx                 = std::max(entry.screenPx, inScreenPx);
             };
 
@@ -97,7 +97,7 @@ namespace Chicane
             for (const DrawTexture& draw : inResources.getDraws())
             {
                 used += draw.getResidentBytes();
-                if (draw.id <= Draw::InvalidId || !draw.bStreamable)
+                if (draw.id <= Draw::InvalidId || !draw.bIsStreamable)
                 {
                     continue;
                 }
@@ -154,9 +154,9 @@ namespace Chicane
                 ranked.end(),
                 [](const TextureStreamerPriority& inLeft, const TextureStreamerPriority& inRight)
                 {
-                    if (inLeft.bPinned != inRight.bPinned)
+                    if (inLeft.bIsPinned != inRight.bIsPinned)
                     {
-                        return inLeft.bPinned;
+                        return inLeft.bIsPinned;
                     }
 
                     return inLeft.screenPx > inRight.screenPx;
@@ -167,12 +167,12 @@ namespace Chicane
             for (const TextureStreamerPriority& priority : ranked)
             {
                 DrawTexture* texture = inResources.getDrawMutable(priority.id);
-                if (!texture || !texture->bStreamable || texture->getMipCount() == 0)
+                if (!texture || !texture->bIsStreamable || texture->getMipCount() == 0)
                 {
                     continue;
                 }
 
-                const std::uint32_t want = priority.bPinned ? 0 : mipFromScreen(*texture, priority.screenPx);
+                const std::uint32_t want = priority.bIsPinned ? 0 : mipFromScreen(*texture, priority.screenPx);
                 texture->desiredMinMip   = want;
                 if (want >= texture->residentMinMip)
                 {
@@ -222,9 +222,9 @@ namespace Chicane
                     eviction.end(),
                     [](const TextureStreamerPriority& inLeft, const TextureStreamerPriority& inRight)
                     {
-                        if (inLeft.bPinned != inRight.bPinned)
+                        if (inLeft.bIsPinned != inRight.bIsPinned)
                         {
-                            return !inLeft.bPinned && inRight.bPinned;
+                            return !inLeft.bIsPinned && inRight.bIsPinned;
                         }
 
                         return inLeft.screenPx < inRight.screenPx;
@@ -239,7 +239,7 @@ namespace Chicane
                     }
 
                     DrawTexture* texture = inResources.getDrawMutable(priority.id);
-                    if (!texture || !texture->bStreamable || priority.bPinned)
+                    if (!texture || !texture->bIsStreamable || priority.bIsPinned)
                     {
                         continue;
                     }

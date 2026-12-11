@@ -126,10 +126,10 @@ namespace Chicane
         std::uint64_t listen(const String& inName, std::function<void(const SceneEvent&)> inCallback);
         void unlisten(std::uint64_t inToken);
 
-        void setCanTick(bool inCanTick);
+        void setCanTick(bool bInCanTick);
         void tick(float inDeltaTime);
 
-        void setIsTransient(bool inValue);
+        void setIsTransient(bool bInIsTransient);
 
         void notifyPropertyEdited(const String& inName);
         bool applySerializedField(const String& inName, const String& inValue);

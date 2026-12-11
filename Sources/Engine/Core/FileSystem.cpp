@@ -68,13 +68,13 @@ namespace Chicane
 
             if (inPath.isAbsolute())
             {
-                const Path found = existing(inPath);
-                return found.isEmpty() ? inPath : found;
+                const Path bWasFound = existing(inPath);
+                return bWasFound.isEmpty() ? inPath : bWasFound;
             }
 
-            if (const Path found = existing(inPath); !found.isEmpty())
+            if (const Path bWasFound = existing(inPath); !bWasFound.isEmpty())
             {
-                return found;
+                return bWasFound;
             }
 
             const String pathText      = inPath.toString();
@@ -90,9 +90,9 @@ namespace Chicane
                         break;
                     }
 
-                    if (const Path found = existing(probe / inPath); !found.isEmpty())
+                    if (const Path bWasFound = existing(probe / inPath); !bWasFound.isEmpty())
                     {
-                        return found;
+                        return bWasFound;
                     }
 
                     const Path parent = probe.parent();
@@ -109,14 +109,14 @@ namespace Chicane
 
             if (bRootRelative)
             {
-                if (const Path found = searchAncestors(Path(std::filesystem::current_path())); !found.isEmpty())
+                if (const Path bWasFound = searchAncestors(Path(std::filesystem::current_path())); !bWasFound.isEmpty())
                 {
-                    return found;
+                    return bWasFound;
                 }
 
-                if (const Path found = searchAncestors(executableDirectory()); !found.isEmpty())
+                if (const Path bWasFound = searchAncestors(executableDirectory()); !bWasFound.isEmpty())
                 {
-                    return found;
+                    return bWasFound;
                 }
 
                 return inPath.lexicallyNormal();
@@ -132,15 +132,15 @@ namespace Chicane
 
             if (!base.isEmpty())
             {
-                if (const Path found = existing(base / inPath); !found.isEmpty())
+                if (const Path bWasFound = existing(base / inPath); !bWasFound.isEmpty())
                 {
-                    return found;
+                    return bWasFound;
                 }
             }
 
-            if (const Path found = existing(executableDirectory() / inPath); !found.isEmpty())
+            if (const Path bWasFound = existing(executableDirectory() / inPath); !bWasFound.isEmpty())
             {
-                return found;
+                return bWasFound;
             }
 
             if (!base.isEmpty())
@@ -179,23 +179,23 @@ namespace Chicane
             }
 
             std::filesystem::path fromAssets;
-            bool                  found = false;
+            bool bWasFound = false;
             for (const std::filesystem::path& part : absolute)
             {
-                if (!found)
+                if (!bWasFound)
                 {
                     if (part != "Assets")
                     {
                         continue;
                     }
 
-                    found = true;
+                    bWasFound = true;
                 }
 
                 fromAssets /= part;
             }
 
-            if (found)
+            if (bWasFound)
             {
                 return Path(String(fromAssets.generic_string()));
             }

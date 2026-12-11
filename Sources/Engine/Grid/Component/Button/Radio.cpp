@@ -9,7 +9,7 @@ namespace Chicane
     {
         ButtonRadio::ButtonRadio(const XmlNode& inNode)
             : Container(inNode),
-              isChecked(false),
+              bIsChecked(false),
               group(String::sEmpty()),
               value(String::sEmpty()),
               checkState(STATE_IDLE),
@@ -55,7 +55,7 @@ namespace Chicane
 
         void ButtonRadio::select()
         {
-            if (isChecked)
+            if (bIsChecked)
             {
                 refreshState();
 
@@ -66,21 +66,21 @@ namespace Chicane
             setChecked(true, true);
         }
 
-        void ButtonRadio::setChecked(bool inValue, bool bShouldEmit)
+        void ButtonRadio::setChecked(bool bInIsChecked, bool bInShouldEmit)
         {
-            if (isChecked == inValue)
+            if (bIsChecked == bInIsChecked)
             {
                 refreshState();
 
                 return;
             }
 
-            isChecked   = inValue;
+            bIsChecked   = bInIsChecked;
             m_bIsEdited = true;
             refreshState();
             commit();
 
-            if (bShouldEmit)
+            if (bInShouldEmit)
             {
                 emitInput();
             }
@@ -106,13 +106,13 @@ namespace Chicane
                 return;
             }
 
-            isChecked = parseChecked(raw, isChecked);
+            bIsChecked = parseChecked(raw, bIsChecked);
             refreshState();
         }
 
         void ButtonRadio::refreshState()
         {
-            checkState = isChecked ? STATE_CHECKED : STATE_IDLE;
+            checkState = bIsChecked ? STATE_CHECKED : STATE_IDLE;
         }
 
         void ButtonRadio::clearGroup()
@@ -176,7 +176,7 @@ namespace Chicane
 
                     if (bool* target = accessor.getValue<bool>(instance))
                     {
-                        *target = isChecked;
+                        *target = bIsChecked;
                     }
 
                     return;
@@ -194,12 +194,12 @@ namespace Chicane
             getMethod(getAttribute(ON_INPUT_ATTRIBUTE_NAME)).invoke();
         }
 
-        bool ButtonRadio::parseChecked(const String& inValue, bool inFallback) const
+        bool ButtonRadio::parseChecked(const String& inValue, bool bInFallback) const
         {
             const String value = parseText(inValue).trim().toLower();
             if (value.isEmpty())
             {
-                return inFallback;
+                return bInFallback;
             }
 
             if (value.equals("true", "1", "yes", "checked"))
@@ -212,7 +212,7 @@ namespace Chicane
                 return false;
             }
 
-            return inFallback;
+            return bInFallback;
         }
     }
 }

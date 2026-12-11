@@ -10,6 +10,6 @@ namespace Editor
         Chicane::String name;
         Chicane::String method;
 
-        bool bTakesArgument = false;
+        bool bHasArgument = false;
     };
 }

@@ -44,18 +44,18 @@ namespace Chicane
             void select();
 
         private:
-            void setChecked(bool inValue, bool bShouldEmit);
+            void setChecked(bool bInIsChecked, bool bInShouldEmit);
             void refreshAttributes();
             void refreshState();
             void clearGroup();
             void clearGroupFrom(Component* inNode);
             void commit();
             void emitInput();
-            bool parseChecked(const String& inValue, bool inFallback) const;
+            bool parseChecked(const String& inValue, bool bInFallback) const;
 
         public:
             CH_FIELD()
-            bool isChecked;
+            bool bIsChecked;
 
             CH_FIELD()
             String group;

@@ -100,8 +100,8 @@ namespace Chicane
         {
             Renderer::VulkanRHIBufferData* data = new VulkanRHIBufferData();
             data->size                          = inCreateInfo.size;
-            data->bHost                         = inCreateInfo.bHasHostAccess;
-            data->bOwned                        = true;
+            data->bIsHost                         = inCreateInfo.bHasHostAccess;
+            data->bIsOwned                        = true;
 
             VulkanBufferCreateInfo info;
             info.logicalDevice      = m_backend->logicalDevice;
@@ -167,7 +167,7 @@ namespace Chicane
                 return;
             }
 
-            if (data->bOwned)
+            if (data->bIsOwned)
             {
                 data->mapped = nullptr;
                 data->buffer.destroy();
@@ -196,20 +196,20 @@ namespace Chicane
                 info.size           = std::max(inOffset + inSize, data->size * 2);
                 info.usage          = data->usage;
                 info.memoryProperties =
-                    data->bHost ? vk::MemoryPropertyFlagBits::eHostVisible | vk::MemoryPropertyFlagBits::eHostCoherent
+                    data->bIsHost ? vk::MemoryPropertyFlagBits::eHostVisible | vk::MemoryPropertyFlagBits::eHostCoherent
                                 : vk::MemoryPropertyFlagBits::eDeviceLocal;
 
                 VulkanBuffer grown;
                 grown.init(info);
                 const bool bHostAndMappedAndSizePositive =
-                    static_cast<bool>(data->bHost && data->mapped && data->size > 0);
+                    static_cast<bool>(data->bIsHost && data->mapped && data->size > 0);
 
                 if (bHostAndMappedAndSizePositive)
                 {
                     std::memcpy(grown.map(), data->mapped, static_cast<std::size_t>(data->size));
                 }
 
-                const bool bNotHostAndSizePositive = !bHostAndMappedAndSizePositive && (!data->bHost && data->size > 0);
+                const bool bNotHostAndSizePositive = !bHostAndMappedAndSizePositive && (!data->bIsHost && data->size > 0);
 
                 if (bNotHostAndSizePositive)
                 {
@@ -219,7 +219,7 @@ namespace Chicane
                 data->buffer.destroy();
                 data->buffer = grown;
                 data->size   = info.size;
-                data->mapped = data->bHost ? data->buffer.map() : nullptr;
+                data->mapped = data->bIsHost ? data->buffer.map() : nullptr;
             }
 
             if (data->mapped)
@@ -245,7 +245,7 @@ namespace Chicane
             data->format                       = inCreateInfo.format;
             data->layers                       = inCreateInfo.layers;
             data->mips                         = inCreateInfo.mipLevels;
-            data->bOwned                       = true;
+            data->bIsOwned                       = true;
             data->info.format                  = toVkFormat(inCreateInfo.format);
             data->info.extent                  = vk::Extent2D{inCreateInfo.width, inCreateInfo.height};
 
@@ -351,9 +351,9 @@ namespace Chicane
                 return;
             }
 
-            if (data->bOwned)
+            if (data->bIsOwned)
             {
-                if (!data->bViewOnly)
+                if (!data->bIsViewOnly)
                 {
                     m_imageLayouts.erase(imageKey(data));
                 }
@@ -363,7 +363,7 @@ namespace Chicane
                     m_backend->logicalDevice.destroyImageView(data->info.view);
                 }
 
-                if (!data->bViewOnly)
+                if (!data->bIsViewOnly)
                 {
                     VulkanAllocator::sDestroyImage(data->info);
                     if (data->info.sampler)
@@ -457,8 +457,8 @@ namespace Chicane
             data->format                         = source->format;
             data->layers                         = 1;
             data->mips                           = 1;
-            data->bOwned                         = true;
-            data->bViewOnly                      = true;
+            data->bIsOwned                         = true;
+            data->bIsViewOnly                      = true;
             data->bIsSampled                     = source->bIsSampled;
             data->bHasColor                      = source->bHasColor;
             data->bHasDepth                      = source->bHasDepth;
@@ -519,7 +519,7 @@ namespace Chicane
                 return;
             }
 
-            if (data->bOwned && data->sampler)
+            if (data->bIsOwned && data->sampler)
             {
                 m_backend->logicalDevice.destroySampler(data->sampler);
             }
@@ -645,7 +645,7 @@ namespace Chicane
             Renderer::VulkanRHILayoutData* layout = static_cast<VulkanRHILayoutData*>(inLayout.handle);
             Renderer::VulkanRHIGroupData*  data   = new VulkanRHIGroupData();
             data->layout                          = layout->layout;
-            data->bOwned                          = true;
+            data->bIsOwned                          = true;
 
             VulkanDescriptorPoolCreateInfo poolInfo;
             poolInfo.maxSets = 1;
@@ -676,7 +676,7 @@ namespace Chicane
                 return;
             }
 
-            if (data->bOwned && data->pool)
+            if (data->bIsOwned && data->pool)
             {
                 m_backend->logicalDevice.destroyDescriptorPool(data->pool);
             }
@@ -983,8 +983,8 @@ namespace Chicane
             Renderer::VulkanRHIBufferData* data = new VulkanRHIBufferData();
             data->buffer                        = inBuffer;
             data->size                          = inSize;
-            data->bHost                         = inMapped != nullptr;
-            data->bOwned                        = false;
+            data->bIsHost                         = inMapped != nullptr;
+            data->bIsOwned                        = false;
             data->mapped                        = inMapped;
             return {data};
         }
@@ -998,7 +998,7 @@ namespace Chicane
             data->kind                         = inKind;
             data->format                       = inFormat;
             data->layers                       = inLayers;
-            data->bOwned                       = false;
+            data->bIsOwned                       = false;
             data->layout                       = rememberedLayout(data);
             return {data};
         }
@@ -1007,7 +1007,7 @@ namespace Chicane
         {
             Renderer::VulkanRHIGroupData* data = new VulkanRHIGroupData();
             data->set                          = inSet;
-            data->bOwned                       = false;
+            data->bIsOwned                       = false;
             return {data};
         }
 

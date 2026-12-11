@@ -126,9 +126,9 @@ namespace Chicane
                 before
             );
 
-            const bool bPresentToWindow = static_cast<bool>(bInShouldPresentToWindow);
+            const bool bShouldPresentToWindow = static_cast<bool>(bInShouldPresentToWindow);
 
-            if (bPresentToWindow)
+            if (bShouldPresentToWindow)
             {
                 vk::ImageCopy region;
                 region.srcSubresource.aspectMask     = vk::ImageAspectFlagBits::eColor;
@@ -147,7 +147,7 @@ namespace Chicane
                 );
             }
 
-            if (!bPresentToWindow)
+            if (!bShouldPresentToWindow)
             {
                 vk::ClearColorValue clear;
                 clear.setFloat32({0.0f, 0.0f, 0.0f, 1.0f});

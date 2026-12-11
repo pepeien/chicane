@@ -366,7 +366,7 @@ namespace Editor
     }
 
     void ViewerScene::appendOutline(
-        Chicane::Object* inParent, const std::vector<Chicane::Box::MeshGroup>& inGroups, bool bGroups
+        Chicane::Object* inParent, const std::vector<Chicane::Box::MeshGroup>& inGroups, bool bInHasGroups
     )
     {
         if (!inParent)
@@ -382,7 +382,7 @@ namespace Editor
             }
 
             Chicane::Object* materialParent = inParent;
-            if (bGroups)
+            if (bInHasGroups)
             {
                 Chicane::Component* node = createComponent<Chicane::Component>();
                 node->setId(uniqueLabel(group.getId()));

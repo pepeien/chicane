@@ -182,9 +182,9 @@ namespace Chicane
         return bIsVisible;
     }
 
-    void ASky::setVisible(bool inValue)
+    void ASky::setVisible(bool bInIsVisible)
     {
-        bIsVisible = inValue;
+        bIsVisible = bInIsVisible;
     }
 
     void ASky::placeEnvironmentLightAtSun()

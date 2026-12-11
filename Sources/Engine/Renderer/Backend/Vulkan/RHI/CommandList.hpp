@@ -65,7 +65,7 @@ namespace Chicane
             VulkanRHIDevice*                                                     m_device;
             vk::CommandBuffer                                                    m_commands    = nullptr;
             VulkanRHIPipelineData*                                               m_pipeline    = nullptr;
-            bool                                                                 m_bInPass     = false;
+            bool                                                                 m_bIsInPass     = false;
             vk::RenderPass                                                       m_pass        = nullptr;
             vk::Framebuffer                                                      m_framebuffer = nullptr;
             VulkanRHIImageData*                                                  m_passColor   = nullptr;

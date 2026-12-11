@@ -96,18 +96,18 @@ namespace Chicane
         bool canCastShadows() const;
 
         CH_FUNCTION()
-        void setCanCastShadows(bool inValue);
+        void setCanCastShadows(bool bInCanCastShadows);
 
         bool isLit() const;
 
         CH_FUNCTION()
-        void setIsLit(bool inValue);
+        void setIsLit(bool bInIsLit);
 
         bool isForeground() const;
-        void setIsForeground(bool inValue);
+        void setIsForeground(bool bInIsForeground);
 
         bool isOutlined() const;
-        void setIsOutlined(bool inValue);
+        void setIsOutlined(bool bInIsOutlined);
 
         float getEmissiveStrength() const;
         void setEmissiveStrength(float inValue);
@@ -132,7 +132,7 @@ namespace Chicane
         std::int32_t findBoundBone(const Box::MeshGroup& inGroup) const;
         Mat4 getGroupMatrix(const DrawGroup& inGroup) const;
 
-        void setFlag(Renderer::DrawPoly3DFlag inFlag, bool inValue);
+        void setFlag(Renderer::DrawPoly3DFlag inFlag, bool bInIsEnabled);
 
     public:
         CH_FIELD()

@@ -38,7 +38,7 @@ namespace Chicane
                 m_compositeLayout = m_device->createBindGroupLayout(compositeLayout);
 
                 auto makePipeline =
-                    [&](const String& inFragment, BindGroupLayout inLayout, std::uint32_t inPush, bool bPresent)
+                    [&](const String& inFragment, BindGroupLayout inLayout, std::uint32_t inPush, bool bInIsPresent)
                 {
                     PipelineCreateInfo desc;
                     desc.vertexPath       = "Assets/Engine/Shaders/Post/Fullscreen";
@@ -47,7 +47,7 @@ namespace Chicane
                     desc.blend            = BlendMode::None;
                     desc.bHasColor        = true;
                     desc.bHasDepth        = false;
-                    desc.colorFormat      = bPresent ? m_device->presentColorFormat() : m_device->sceneColorFormat();
+                    desc.colorFormat      = bInIsPresent ? m_device->presentColorFormat() : m_device->sceneColorFormat();
                     desc.pushConstantSize = inPush;
                     desc.bHasPushFragment = inPush > 0;
                     desc.layouts.push_back(inLayout);
@@ -148,9 +148,9 @@ namespace Chicane
                 Image         inOutput,
                 std::uint32_t inWidth,
                 std::uint32_t inHeight,
-                bool          bHdr,
+                bool          bInIsHdr,
                 std::uint32_t inFrameIndex,
-                bool          bBloom
+                bool          bInHasBloom
             )
             {
                 auto writeGroup = [&](std::vector<BindGroup>&          outGroups,
@@ -190,7 +190,7 @@ namespace Chicane
                 }
                 );
 
-                if (bBloom)
+                if (bInHasBloom)
                 {
                     PassCreateInfo extractPass;
                     extractPass.bHasColor   = true;
@@ -246,8 +246,8 @@ namespace Chicane
                 inCommands->bindPipeline(m_composite);
                 inCommands->bindGroup(0, m_compositeGroups[inFrameIndex]);
                 HdrPush hdr;
-                hdr.enabled = bHdr ? 1 : 0;
-                hdr.bloom   = bBloom ? 1 : 0;
+                hdr.enabled = bInIsHdr ? 1 : 0;
+                hdr.bloom   = bInHasBloom ? 1 : 0;
                 inCommands->pushConstants(&hdr, sizeof(hdr));
                 inCommands->setViewport({Vec2(static_cast<float>(inWidth), static_cast<float>(inHeight))});
                 inCommands->setScissor({0, 0, inWidth, inHeight});

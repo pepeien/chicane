@@ -25,7 +25,7 @@ PreviewScene::PreviewScene(const std::vector<Chicane::FileSystem::Path>& inAsset
       m_index(0),
       m_frames(0),
       m_phase(PreviewScenePhase::Load),
-      m_bCameraActive(false)
+      m_bIsCameraActive(false)
 {}
 
 PreviewScene::~PreviewScene()
@@ -185,10 +185,10 @@ void PreviewScene::sEnsurePresentable()
 void PreviewScene::loadCurrent()
 {
     Chicane::PreviewService& preview = Chicane::PreviewService::sInstance();
-    if (!m_bCameraActive)
+    if (!m_bIsCameraActive)
     {
         preview.activateCamera(*this);
-        m_bCameraActive = true;
+        m_bIsCameraActive = true;
     }
 
     preview.show(*this, m_assets.at(m_index), true);

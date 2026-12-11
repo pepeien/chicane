@@ -12,7 +12,7 @@ namespace Chicane
             outDraw.bIsVolatile = inData.bIsVolatile;
             outDraw.image       = inData.image;
             outDraw.mips        = inData.mips;
-            outDraw.bStreamable = inData.bStreamable;
+            outDraw.bIsStreamable = inData.bIsStreamable;
 
             if (!outDraw.mips && inData.image)
             {
@@ -37,7 +37,7 @@ namespace Chicane
             }
 
             outDraw.residentMinMip = outDraw.getStreamTailMinMip();
-            outDraw.desiredMinMip  = outDraw.bStreamable ? outDraw.residentMinMip : 0;
+            outDraw.desiredMinMip  = outDraw.bIsStreamable ? outDraw.residentMinMip : 0;
 
             if (outDraw.mips)
             {

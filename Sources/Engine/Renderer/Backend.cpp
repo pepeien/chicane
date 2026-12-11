@@ -19,7 +19,7 @@ namespace Chicane
               m_rhi(nullptr),
               m_VRAM(0U),
               m_gpuDelta(0.0f),
-              m_bPreviewPass(false),
+              m_bIsPreviewPass(false),
               m_previewViewport({}),
               m_viewSlots({}),
               m_viewSlotCount(0),
@@ -574,7 +574,7 @@ namespace Chicane
             }
         }
 
-        void Backend::renderViewTargets(RHI::Frame& ioFrame, bool bFlipY)
+        void Backend::renderViewTargets(RHI::Frame& ioFrame, bool bInShouldFlipY)
         {
             if (!m_renderer)
             {
@@ -592,12 +592,12 @@ namespace Chicane
                 const std::uint32_t index = static_cast<std::uint32_t>(slot);
                 discardViewTarget(m_viewSlots[index].color);
                 discardViewTarget(m_viewSlots[index].depth);
-                uploadViewTarget(index, target.frame, bFlipY);
+                uploadViewTarget(index, target.frame, bInShouldFlipY);
                 drawViewTarget(index, target.frame, ioFrame);
             }
         }
 
-        void Backend::uploadViewTarget(std::uint32_t inSlot, const Frame& inFrame, bool bFlipY)
+        void Backend::uploadViewTarget(std::uint32_t inSlot, const Frame& inFrame, bool bInShouldFlipY)
         {
             if (!m_rhi || inSlot >= m_viewSlotCount || !m_viewSlots[inSlot].camera.handle)
             {
@@ -607,7 +607,7 @@ namespace Chicane
             BackendViewTargetSlot& slot = m_viewSlots[inSlot];
 
             View camera = inFrame.getCamera();
-            if (bFlipY)
+            if (bInShouldFlipY)
             {
                 camera.flipY();
             }
@@ -618,7 +618,7 @@ namespace Chicane
                 Shadow::build(inFrame.getCamera(), inFrame.getLights(), inFrame.hasFeature(RendererFeature::Light));
             for (std::uint32_t cascade = 0; cascade < SHADOW_CASCADE_COUNT; cascade++)
             {
-                if (bFlipY)
+                if (bInShouldFlipY)
                 {
                     light.projections[cascade][1][1] *= -1.0f;
                 }
@@ -697,7 +697,7 @@ namespace Chicane
 
                 ~Restore()
                 {
-                    backend->m_bPreviewPass = false;
+                    backend->m_bIsPreviewPass = false;
                     frame.frameIndex        = index;
                     frame.width             = width;
                     frame.height            = height;
@@ -735,7 +735,7 @@ namespace Chicane
             m_previewViewport.position = Vec2::sZero();
             m_previewViewport.size     = Vec2(static_cast<float>(width), static_cast<float>(height));
             m_previewViewport.depth    = Vec2(0.0f, 1.0f);
-            m_bPreviewPass             = true;
+            m_bIsPreviewPass             = true;
 
             renderLayers(
                 inFrame,

@@ -62,7 +62,7 @@ namespace Chicane
             applyPose(inTarget, inQueue.sample(track->name));
         }
 
-        static Queue* binding(Transformable& inTarget, bool bInCreate)
+        static Queue* binding(Transformable& inTarget, bool bInShouldCreate)
         {
             Engine& state = engine();
             auto    found = state.bindings.find(&inTarget);
@@ -71,7 +71,7 @@ namespace Chicane
                 return found->second.get();
             }
 
-            if (!bInCreate)
+            if (!bInShouldCreate)
             {
                 return nullptr;
             }

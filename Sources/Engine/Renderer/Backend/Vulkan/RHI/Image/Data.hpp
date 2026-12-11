@@ -20,12 +20,12 @@ namespace Chicane
             std::uint32_t       layers     = 1;
             std::uint32_t       mips       = 1;
             vk::ImageLayout     layout     = vk::ImageLayout::eUndefined;
-            bool                bOwned     = true;
-            bool                bViewOnly  = false;
+            bool                bIsOwned     = true;
+            bool                bIsViewOnly  = false;
             bool                bIsSampled = false;
             bool                bHasColor  = false;
             bool                bHasDepth  = false;
-            bool                bPresent   = false;
+            bool                bIsPresent   = false;
             VulkanRHIImageData* parent     = nullptr;
         };
     }

@@ -63,7 +63,7 @@ namespace Chicane
         void removeAttribute(const String& inName);
 
         float getFloat(const String& inName, float inFallback) const;
-        bool getBool(const String& inName, bool inFallback) const;
+        bool getBool(const String& inName, bool bInFallback) const;
         std::uint32_t getUint(const String& inName, std::uint32_t inFallback) const;
         String getString(const String& inName, const String& inFallback) const;
         Vec3 getVec3(const String& inName, const Vec3& inFallback) const;

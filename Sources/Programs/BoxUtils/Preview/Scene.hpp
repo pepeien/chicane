@@ -29,5 +29,5 @@ private:
     std::size_t                            m_index;
     std::atomic<std::uint32_t>             m_frames;
     std::atomic<PreviewScenePhase>         m_phase;
-    bool                                   m_bCameraActive;
+    bool                                   m_bIsCameraActive;
 };

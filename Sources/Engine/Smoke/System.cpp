@@ -13,7 +13,7 @@ namespace Chicane
     {
         static bool isDeadParticle(const Particle& inParticle)
         {
-            return !inParticle.bAlive;
+            return !inParticle.bIsAlive;
         }
 
         System::System(const XmlNode& inNode)
@@ -40,18 +40,18 @@ namespace Chicane
             m_tag    = getSource().getName();
             name     = getString(NAME_ATTRIBUTE_NAME, name);
             duration = getFloat(DURATION_ATTRIBUTE_NAME, duration);
-            looping  = getBool(LOOPING_ATTRIBUTE_NAME, looping);
+            bIsLooping = getBool(LOOPING_ATTRIBUTE_NAME, bIsLooping);
         }
 
         System::System()
             : Module(),
               name(""),
               duration(0.0f),
-              looping(false),
+              bIsLooping(false),
               m_play({}),
               m_age(0.0f),
               m_spawnAccumulator(0.0f),
-              m_bBurst(false)
+              m_bIsBurst(false)
         {
             watchRefresh(NAME_ATTRIBUTE_NAME);
             watchRefresh(DURATION_ATTRIBUTE_NAME);
@@ -67,7 +67,7 @@ namespace Chicane
 
         bool System::isAlive() const
         {
-            if (looping)
+            if (bIsLooping)
             {
                 return true;
             }
@@ -79,7 +79,7 @@ namespace Chicane
 
             for (const Particle& particle : m_particles)
             {
-                if (particle.bAlive)
+                if (particle.bIsAlive)
                 {
                     return true;
                 }
@@ -116,7 +116,7 @@ namespace Chicane
             {
                 for (const Particle& particle : m_particles)
                 {
-                    if (particle.bAlive)
+                    if (particle.bIsAlive)
                     {
                         outDraws.push_back(particle);
                     }
@@ -146,13 +146,13 @@ namespace Chicane
 
             if (bHasSpawn)
             {
-                if (!m_bBurst && spawn->burst > 0)
+                if (!m_bIsBurst && spawn->burst > 0)
                 {
                     spawn->emit(outParticles, inPlay, spawn->burst);
-                    m_bBurst = true;
+                    m_bIsBurst = true;
                 }
 
-                const bool bCanSpawn = looping || duration <= 0.0f || m_age <= duration;
+                const bool bCanSpawn = bIsLooping || duration <= 0.0f || m_age <= duration;
                 if (bCanSpawn && spawn->rate > 0.0f)
                 {
                     m_spawnAccumulator += spawn->rate * inDeltaTime;
@@ -167,7 +167,7 @@ namespace Chicane
 
             if (!bHasSpawn)
             {
-                m_bBurst = true;
+                m_bIsBurst = true;
             }
 
             for (std::unique_ptr<Module>& module : m_modules)
@@ -185,7 +185,7 @@ namespace Chicane
                 [&outParticles, inDeltaTime](std::size_t index)
                 {
                     Particle& particle = outParticles.at(index);
-                    if (!particle.bAlive)
+                    if (!particle.bIsAlive)
                     {
                         return;
                     }
@@ -193,7 +193,7 @@ namespace Chicane
                     particle.age += inDeltaTime;
                     if (particle.age >= particle.lifetime)
                     {
-                        particle.bAlive = false;
+                        particle.bIsAlive = false;
 
                         return;
                     }

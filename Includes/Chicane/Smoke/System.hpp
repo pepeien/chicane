@@ -63,7 +63,7 @@ namespace Chicane
             float duration;
 
             CH_FIELD()
-            bool looping;
+            bool bIsLooping;
 
         private:
             PlayInfo       m_play;
@@ -71,7 +71,7 @@ namespace Chicane
             Particle::List m_particles;
             float          m_age;
             float          m_spawnAccumulator;
-            bool           m_bBurst;
+            bool           m_bIsBurst;
         };
     }
 }

@@ -12,7 +12,7 @@ namespace Chicane
         public:
             Draw::Id id       = Draw::InvalidId;
             float    screenPx = 0.0f;
-            bool     bPinned  = false;
+            bool     bIsPinned  = false;
         };
     }
 }

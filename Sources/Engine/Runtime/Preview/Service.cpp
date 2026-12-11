@@ -115,7 +115,7 @@ namespace Chicane
         return m_shapeModel.toChar();
     }
 
-    void PreviewService::show(Scene& inScene, const FileSystem::Path& inAsset, bool bBake)
+    void PreviewService::show(Scene& inScene, const FileSystem::Path& inAsset, bool bInShouldBake)
     {
         clear(inScene);
         openStage(inScene);
@@ -123,7 +123,7 @@ namespace Chicane
         m_asset = inAsset;
         if (m_asset.isEmpty() || !FileSystem::exists(m_asset))
         {
-            notify(inScene, Box::AssetType::Undefined, bBake);
+            notify(inScene, Box::AssetType::Undefined, bInShouldBake);
 
             return;
         }
@@ -155,13 +155,13 @@ namespace Chicane
             break;
         }
 
-        notify(inScene, type, bBake);
+        notify(inScene, type, bInShouldBake);
     }
 
-    void PreviewService::notify(Scene& inScene, Box::AssetType inType, bool bBake)
+    void PreviewService::notify(Scene& inScene, Box::AssetType inType, bool bInShouldBake)
     {
         openStage(inScene);
-        inScene.receive(Box::AssetPreview::sEventName(inType, bBake), m_asset.toString());
+        inScene.receive(Box::AssetPreview::sEventName(inType, bInShouldBake), m_asset.toString());
     }
 
     void PreviewService::clear(Scene& inScene)
@@ -265,7 +265,7 @@ namespace Chicane
     }
 
     Actor* PreviewService::spawnMeshActor(
-        Scene& inScene, const FileSystem::Path& inMesh, const String& inId, bool bTransient
+        Scene& inScene, const FileSystem::Path& inMesh, const String& inId, bool bInIsTransient
     )
     {
         Actor* actor = inScene.createActor<Actor>();
@@ -292,7 +292,7 @@ namespace Chicane
             actor->setId(actorId);
 
             CMesh* mesh = inScene.createComponent<CMesh>();
-            if (bTransient)
+            if (bInIsTransient)
             {
                 mesh->setIsTransient(true);
             }

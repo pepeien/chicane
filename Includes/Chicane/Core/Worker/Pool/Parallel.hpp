@@ -52,6 +52,6 @@ namespace Chicane
         std::condition_variable            m_signal;
         std::deque<std::shared_ptr<Batch>> m_batches;
         std::vector<std::thread>           m_workers;
-        bool                               m_bShutdown = false;
+        bool                               m_bIsShutdown = false;
     };
 }

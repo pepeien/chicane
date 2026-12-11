@@ -77,10 +77,10 @@ namespace Editor
           rotateState(Chicane::String::sEmpty()),
           scaleState(Chicane::String::sEmpty()),
           bIsSettingsOpen(false),
-          bShowSettingsHint(true),
+          bShouldShowSettingsHint(true),
           settingsState("idle"),
           bIsAddOpen(false),
-          bShowAddHint(true),
+          bShouldShowAddHint(true),
           addState("idle"),
           menus({})
     {
@@ -147,9 +147,9 @@ namespace Editor
         Prop::copy(this, SCALE_STATE_ATTRIBUTE, scaleState);
 
         settingsState     = bIsSettingsOpen ? "active" : "idle";
-        bShowSettingsHint = !bIsSettingsOpen;
+        bShouldShowSettingsHint = !bIsSettingsOpen;
         addState          = bIsAddOpen ? "active" : "idle";
-        bShowAddHint      = !bIsAddOpen;
+        bShouldShowAddHint      = !bIsAddOpen;
     }
 
     void Toolbar::onBlur()

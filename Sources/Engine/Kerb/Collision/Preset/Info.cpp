@@ -37,7 +37,7 @@ namespace Chicane
             return g_customPresets[customIndex(inPreset)].bDefined;
         }
 
-        void defineCollisionPreset(CollisionPreset inPreset, bool bInSensor, const std::vector<ObjectLayer>& inLayers)
+        void defineCollisionPreset(CollisionPreset inPreset, bool bInIsSensor, const std::vector<ObjectLayer>& inLayers)
         {
             if (!isCustomPreset(inPreset))
             {
@@ -50,7 +50,7 @@ namespace Chicane
             clearCustomLayerPairs(layer);
 
             g_customPresets[index].bDefined  = true;
-            g_customPresets[index].bIsSensor = bInSensor;
+            g_customPresets[index].bIsSensor = bInIsSensor;
 
             for (const ObjectLayer other : inLayers)
             {

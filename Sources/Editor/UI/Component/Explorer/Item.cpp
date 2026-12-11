@@ -97,7 +97,7 @@ namespace Editor
     }
 
     void ExplorerItem::bind(
-        const Chicane::FileSystem::Item* inItem, int inIndex, const Chicane::Vec2& inSlot, bool inShouldRestyle
+        const Chicane::FileSystem::Item* inItem, int inIndex, const Chicane::Vec2& inSlot, bool bInShouldRestyle
     )
     {
         if (m_bIsGhost || ghostClass.equals(Chicane::Grid::Style::DISPLAY_TYPE_HIDDEN))
@@ -107,7 +107,7 @@ namespace Editor
 
         const Chicane::String nextPath = inItem ? inItem->path.lexicallyNormal().toString() : Chicane::String::sEmpty();
 
-        if (!inShouldRestyle && itemPath.equals(nextPath) && m_boundIndex == inIndex && m_slot.x == inSlot.x &&
+        if (!bInShouldRestyle && itemPath.equals(nextPath) && m_boundIndex == inIndex && m_slot.x == inSlot.x &&
             m_slot.y == inSlot.y)
         {
             return;
@@ -132,7 +132,7 @@ namespace Editor
         setCulled(false);
 
         const bool bHasShouldRestyleOrPreviousKindDiffers =
-            static_cast<bool>(inShouldRestyle || previousKind != kind || !previousType.equals(typeClass));
+            static_cast<bool>(bInShouldRestyle || previousKind != kind || !previousType.equals(typeClass));
 
         if (bHasShouldRestyleOrPreviousKindDiffers)
         {

@@ -43,7 +43,7 @@ namespace Editor
             const Chicane::FileSystem::Item* inItem,
             int                              inIndex,
             const Chicane::Vec2&             inSlot,
-            bool                             inShouldRestyle = false
+            bool                             bInShouldRestyle = false
         );
         void unbind();
         int boundIndex() const;

@@ -404,7 +404,7 @@ namespace Editor
             return;
         }
 
-        bool overHandle = false;
+        bool bIsOverHandle = false;
 
         const bool bNotFocused =
             static_cast<bool>(!window->isFocused() && !window->isTextInputActive() && isViewportHovered());
@@ -417,7 +417,7 @@ namespace Editor
             if (bCursorTrace)
             {
                 setHoveredHandle(hoveredHandle(trace));
-                overHandle = m_hovered != nullptr;
+                bIsOverHandle = m_hovered != nullptr;
             }
 
             if (!bCursorTrace)
@@ -431,7 +431,7 @@ namespace Editor
             setHoveredHandle(nullptr);
         }
 
-        if (overHandle)
+        if (bIsOverHandle)
         {
             window->setCursor(Chicane::WindowCursor::Pointer);
 
@@ -670,19 +670,19 @@ namespace Editor
         );
     }
 
-    void Gizmo::setHandleActive(Chicane::CMesh* inMesh, bool inValue)
+    void Gizmo::setHandleActive(Chicane::CMesh* inMesh, bool bInIsActive)
     {
         if (!inMesh)
         {
             return;
         }
 
-        if (!inValue && m_hovered == inMesh)
+        if (!bInIsActive && m_hovered == inMesh)
         {
             setHoveredHandle(nullptr);
         }
 
-        if (inValue)
+        if (bInIsActive)
         {
             inMesh->activate();
 

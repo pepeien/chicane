@@ -62,7 +62,7 @@ namespace Chicane
 
             for (const Particle& particle : inParticles)
             {
-                if (!particle.bAlive)
+                if (!particle.bIsAlive)
                 {
                     continue;
                 }

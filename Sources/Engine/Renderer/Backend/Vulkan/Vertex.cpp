@@ -18,7 +18,7 @@ namespace Chicane
                 return bindingDescription;
             }
 
-            std::vector<vk::VertexInputAttributeDescription> getAttributeDescriptions(bool bIncludeTangent)
+            std::vector<vk::VertexInputAttributeDescription> getAttributeDescriptions(bool bInHasTangent)
             {
                 std::vector<vk::VertexInputAttributeDescription> attributeDescriptions;
 
@@ -58,7 +58,7 @@ namespace Chicane
 
                 attributeDescriptions.push_back(normalsDescription);
 
-                if (!bIncludeTangent)
+                if (!bInHasTangent)
                 {
                     return attributeDescriptions;
                 }

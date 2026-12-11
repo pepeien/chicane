@@ -13,8 +13,8 @@ namespace Chicane
             VulkanBuffer         buffer = {};
             vk::DeviceSize       size   = 0;
             vk::BufferUsageFlags usage  = {};
-            bool                 bHost  = false;
-            bool                 bOwned = true;
+            bool                 bIsHost  = false;
+            bool                 bIsOwned = true;
             void*                mapped = nullptr;
         };
     }

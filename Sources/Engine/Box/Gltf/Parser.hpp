@@ -175,9 +175,9 @@ namespace Chicane
             return inTimes.size() - 1;
         }
 
-        inline float mixAmount(const std::vector<float>& inTimes, std::size_t inIndex, float inTime, bool inStep)
+        inline float mixAmount(const std::vector<float>& inTimes, std::size_t inIndex, float inTime, bool bInIsStep)
         {
-            if (inStep || inIndex + 1 >= inTimes.size())
+            if (bInIsStep || inIndex + 1 >= inTimes.size())
             {
                 return 0.0f;
             }
@@ -196,7 +196,7 @@ namespace Chicane
         )
         {
             SamplerCurve curve;
-            curve.step = equals(inSampler.interpolation, "STEP");
+            curve.bIsStep = equals(inSampler.interpolation, "STEP");
 
             std::vector<float> times;
             std::int32_t       timeComponents = 0;
@@ -212,8 +212,8 @@ namespace Chicane
                 return curve;
             }
 
-            const bool        cubic  = equals(inSampler.interpolation, "CUBICSPLINE");
-            const std::size_t stride = cubic ? 3 : 1;
+            const bool bIsCubic  = equals(inSampler.interpolation, "CUBICSPLINE");
+            const std::size_t stride = bIsCubic ? 3 : 1;
             if (values.size() < times.size() * stride * static_cast<std::size_t>(valueComponents))
             {
                 return curve;
@@ -223,7 +223,7 @@ namespace Chicane
             for (std::size_t i = 0; i < times.size(); i++)
             {
                 const std::size_t valueIndex =
-                    (i * stride + (cubic ? 1 : 0)) * static_cast<std::size_t>(valueComponents);
+                    (i * stride + (bIsCubic ? 1 : 0)) * static_cast<std::size_t>(valueComponents);
                 if (inPath == ChannelPath::Rotation)
                 {
                     const float x = valueIndex < values.size() ? values[valueIndex] : 0.0f;
@@ -260,7 +260,7 @@ namespace Chicane
             }
 
             const std::size_t index  = findSample(inCurve.times, inTime);
-            const float       amount = mixAmount(inCurve.times, index, inTime, inCurve.step);
+            const float       amount = mixAmount(inCurve.times, index, inTime, inCurve.bIsStep);
             if (amount <= 0.0f || index + 1 >= inCurve.vectors.size())
             {
                 return inCurve.vectors[index];
@@ -284,7 +284,7 @@ namespace Chicane
             }
 
             const std::size_t index  = findSample(inCurve.times, inTime);
-            const float       amount = mixAmount(inCurve.times, index, inTime, inCurve.step);
+            const float       amount = mixAmount(inCurve.times, index, inTime, inCurve.bIsStep);
             if (amount <= 0.0f || index + 1 >= inCurve.rotations.size())
             {
                 return inCurve.rotations[index];

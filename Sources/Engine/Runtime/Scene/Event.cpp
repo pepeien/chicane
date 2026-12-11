@@ -64,7 +64,7 @@ namespace Chicane
         }
 
         std::vector<SceneEventSlot>& slots  = m_local[inObject][inName];
-        const bool                   bFirst = slots.empty();
+        const bool                   bIsFirst = slots.empty();
 
         SceneEventSlot slot;
         slot.token    = inToken;
@@ -73,7 +73,7 @@ namespace Chicane
 
         m_localTokens[inToken] = {inObject, inName};
 
-        if (bFirst)
+        if (bIsFirst)
         {
             m_localNames[inName].push_back(inObject);
         }
@@ -234,7 +234,7 @@ namespace Chicane
         const int  maxY   = static_cast<int>(std::floor((origin.y + maxRange) / m_cellSize));
         const int  minZ   = static_cast<int>(std::floor((origin.z - maxRange) / m_cellSize));
         const int  maxZ   = static_cast<int>(std::floor((origin.z + maxRange) / m_cellSize));
-        const bool bProbe =
+        const bool bIsProbe =
             (maxX - minX) <= MAX_CELL_PROBE && (maxY - minY) <= MAX_CELL_PROBE && (maxZ - minZ) <= MAX_CELL_PROBE;
 
         std::unordered_set<Object*> seen;
@@ -276,7 +276,7 @@ namespace Chicane
             snapshot.candidates.push_back(std::move(candidate));
         };
 
-        if (bProbe)
+        if (bIsProbe)
         {
             for (int x = minX; x <= maxX; x++)
             {
@@ -347,7 +347,7 @@ namespace Chicane
         WorkerPool::sDetach(
             [sink, snapshot = std::move(snapshot)]() mutable
             {
-                if (!sink || !sink->bOpen.load(std::memory_order_acquire))
+                if (!sink || !sink->bIsOpen.load(std::memory_order_acquire))
                 {
                     return;
                 }
@@ -363,7 +363,7 @@ namespace Chicane
 
                     for (std::uint64_t token : candidate.tokens)
                     {
-                        if (!sink->bOpen.load(std::memory_order_acquire))
+                        if (!sink->bIsOpen.load(std::memory_order_acquire))
                         {
                             return;
                         }

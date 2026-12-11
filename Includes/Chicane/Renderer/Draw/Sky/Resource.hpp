@@ -24,7 +24,7 @@ namespace Chicane
 
         public:
             float exposure = 1.0f;
-            bool  bVisible = true;
+            bool  bIsVisible = true;
 
         private:
             DrawSky m_draw = {};

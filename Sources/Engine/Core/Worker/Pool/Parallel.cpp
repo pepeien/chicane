@@ -5,11 +5,11 @@
 
 namespace Chicane
 {
-    static thread_local bool g_bWorkerPoolParallel = false;
+    static thread_local bool g_bIsWorkerPoolParallel = false;
 
     bool WorkerPoolParallel::sIsWorker()
     {
-        return g_bWorkerPoolParallel;
+        return g_bIsWorkerPoolParallel;
     }
 
     WorkerPoolParallel::~WorkerPoolParallel()
@@ -24,7 +24,7 @@ namespace Chicane
             return;
         }
 
-        if (inCount == 1 || g_bWorkerPoolParallel)
+        if (inCount == 1 || g_bIsWorkerPoolParallel)
         {
             for (std::size_t index = 0; index < inCount; index++)
             {
@@ -44,7 +44,7 @@ namespace Chicane
         bool bSerial = false;
         {
             std::lock_guard<std::mutex> lock(m_mutex);
-            const bool                  bWorkersEmptyOrShutdown = static_cast<bool>(m_workers.empty() || m_bShutdown);
+            const bool                  bWorkersEmptyOrShutdown = static_cast<bool>(m_workers.empty() || m_bIsShutdown);
 
             if (bWorkersEmptyOrShutdown)
             {
@@ -89,7 +89,7 @@ namespace Chicane
             return;
         }
 
-        const bool bInline = g_bWorkerPoolParallel;
+        const bool bInline = g_bIsWorkerPoolParallel;
         if (bInline)
         {
             inJob();
@@ -107,7 +107,7 @@ namespace Chicane
         bool bRunHere = false;
         {
             std::lock_guard<std::mutex> lock(m_mutex);
-            const bool                  bWorkersEmptyOrShutdown = static_cast<bool>(m_workers.empty() || m_bShutdown);
+            const bool                  bWorkersEmptyOrShutdown = static_cast<bool>(m_workers.empty() || m_bIsShutdown);
 
             if (bWorkersEmptyOrShutdown)
             {
@@ -134,7 +134,7 @@ namespace Chicane
     {
         {
             std::lock_guard<std::mutex> lock(m_mutex);
-            m_bShutdown = true;
+            m_bIsShutdown = true;
         }
 
         m_signal.notify_all();
@@ -151,7 +151,7 @@ namespace Chicane
     void WorkerPoolParallel::ensureWorkers()
     {
         std::lock_guard<std::mutex> lock(m_mutex);
-        if (!m_workers.empty() || m_bShutdown)
+        if (!m_workers.empty() || m_bIsShutdown)
         {
             return;
         }
@@ -186,7 +186,7 @@ namespace Chicane
     {
         Tracer::sSetThreadName("Parallel");
 
-        g_bWorkerPoolParallel = true;
+        g_bIsWorkerPoolParallel = true;
 
         while (true)
         {
@@ -197,11 +197,11 @@ namespace Chicane
 
             {
                 std::unique_lock<std::mutex> lock(m_mutex);
-                m_signal.wait(lock, [this]() { return m_bShutdown || hasWork(); });
+                m_signal.wait(lock, [this]() { return m_bIsShutdown || hasWork(); });
 
                 if (!hasWork())
                 {
-                    if (m_bShutdown)
+                    if (m_bIsShutdown)
                     {
                         return;
                     }

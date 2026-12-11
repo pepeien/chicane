@@ -31,7 +31,7 @@ namespace Chicane
         {
             for (Particle& particle : outParticles)
             {
-                if (!particle.bAlive)
+                if (!particle.bIsAlive)
                 {
                     continue;
                 }

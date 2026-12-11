@@ -264,11 +264,11 @@ namespace Chicane
               blue(255.0f),
               model("HSV"),
               models({"RGB", "RGBA", "HSV"}),
-              isHsl(false),
-              isHsv(true),
-              isRgb(false),
-              isRgba(false),
-              isOpen(false),
+              bIsHsl(false),
+              bIsHsv(true),
+              bIsRgb(false),
+              bIsRgba(false),
+              bIsOpen(false),
               openState("closed"),
               rgbState("idle"),
               rgbaState("idle"),
@@ -301,7 +301,7 @@ namespace Chicane
                     return true;
                 }
 
-                if (isOpen && inEvent.data)
+                if (bIsOpen && inEvent.data)
                 {
                     const Input::MouseButtonEvent event = *static_cast<Input::MouseButtonEvent*>(inEvent.data);
                     if (event.button == Input::MouseButton::Left)
@@ -391,7 +391,7 @@ namespace Chicane
 
         void InputColor::toggle()
         {
-            if (isOpen)
+            if (bIsOpen)
             {
                 close();
 
@@ -403,12 +403,12 @@ namespace Chicane
 
         void InputColor::open()
         {
-            if (isOpen)
+            if (bIsOpen)
             {
                 return;
             }
 
-            isOpen    = true;
+            bIsOpen    = true;
             openState = "open";
             refreshStyleSubtree();
             setEscapesOverflow(true);
@@ -416,17 +416,17 @@ namespace Chicane
 
         void InputColor::onRefresh()
         {
-            setEscapesOverflow(isOpen);
+            setEscapesOverflow(bIsOpen);
         }
 
         void InputColor::close()
         {
-            if (!isOpen)
+            if (!bIsOpen)
             {
                 return;
             }
 
-            isOpen    = false;
+            bIsOpen    = false;
             openState = "closed";
             refreshStyleSubtree();
             setEscapesOverflow(false);
@@ -556,7 +556,7 @@ namespace Chicane
 
         bool InputColor::isEditing() const
         {
-            if (isOpen || isFocused())
+            if (bIsOpen || isFocused())
             {
                 return true;
             }
@@ -695,7 +695,7 @@ namespace Chicane
             red       = r * 255.0f;
             green     = g * 255.0f;
             blue      = b * 255.0f;
-            hex       = isRgba ? toHexRgba(toByte(r), toByte(g), toByte(b), toByte(a))
+            hex       = bIsRgba ? toHexRgba(toByte(r), toByte(g), toByte(b), toByte(a))
                                : toHexRgb(toByte(r), toByte(g), toByte(b));
             swatchHex = toHexRgb(toByte(r), toByte(g), toByte(b));
 
@@ -719,10 +719,10 @@ namespace Chicane
             float hsvV = 0.0f;
             rgbToHsv(r, g, b, hsvH, hsvS, hsvV);
 
-            if ((isHsv ? hsvS : hslS) > Math::EPSILON)
+            if ((bIsHsv ? hsvS : hslS) > Math::EPSILON)
             {
-                hue        = isHsv ? hsvH : hslH;
-                saturation = (isHsv ? hsvS : hslS) * 100.0f;
+                hue        = bIsHsv ? hsvH : hslH;
+                saturation = (bIsHsv ? hsvS : hslS) * 100.0f;
             }
 
             lightness  = hslL * 100.0f;
@@ -742,7 +742,7 @@ namespace Chicane
             float grayR = 0.0f;
             float grayG = 0.0f;
             float grayB = 0.0f;
-            hslToRgb(hue, 0.0f, isHsv ? brightness / 100.0f : lightness / 100.0f, grayR, grayG, grayB);
+            hslToRgb(hue, 0.0f, bIsHsv ? brightness / 100.0f : lightness / 100.0f, grayR, grayG, grayB);
             grayHex = toHexRgb(toByte(grayR), toByte(grayG), toByte(grayB));
 
             float toneR = 0.0f;
@@ -754,15 +754,15 @@ namespace Chicane
 
         void InputColor::refreshModelFlags()
         {
-            isHsl  = model.equals("HSL");
-            isHsv  = model.equals("HSV");
-            isRgb  = model.equals("RGB");
-            isRgba = model.equals("RGBA");
+            bIsHsl  = model.equals("HSL");
+            bIsHsv  = model.equals("HSV");
+            bIsRgb  = model.equals("RGB");
+            bIsRgba = model.equals("RGBA");
 
-            if (!isHsl && !isHsv && !isRgb && !isRgba)
+            if (!bIsHsl && !bIsHsv && !bIsRgb && !bIsRgba)
             {
                 model = "HSV";
-                isHsv = true;
+                bIsHsv = true;
             }
 
             refreshTabState();
@@ -781,9 +781,9 @@ namespace Chicane
 
         void InputColor::refreshTabState()
         {
-            rgbState  = isRgb ? "active" : "idle";
-            rgbaState = isRgba ? "active" : "idle";
-            hsvState  = isHsv ? "active" : "idle";
+            rgbState  = bIsRgb ? "active" : "idle";
+            rgbaState = bIsRgba ? "active" : "idle";
+            hsvState  = bIsHsv ? "active" : "idle";
         }
 
         Color::Rgba InputColor::currentRgba() const

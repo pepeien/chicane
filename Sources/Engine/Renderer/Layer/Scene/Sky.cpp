@@ -402,7 +402,7 @@ namespace Chicane
             );
 
             RHI::PassCreateInfo pass = rhiScenePass(*rhi, false, RHI::LoadOp::Clear, RHI::LoadOp::DontCare);
-            if (!inFrame.getSkyInstance().bVisible)
+            if (!inFrame.getSkyInstance().bIsVisible)
             {
                 pass.color.clear = Vec4::sZero();
             }
@@ -410,7 +410,7 @@ namespace Chicane
             rhiApplyView(rhi->commands, m_backend, this);
 
             const DrawPoly& draw = inFrame.getSkyInstance().model;
-            if (m_bHasSky && inFrame.getSkyInstance().bVisible && draw.id > Draw::InvalidId)
+            if (m_bHasSky && inFrame.getSkyInstance().bIsVisible && draw.id > Draw::InvalidId)
             {
                 rhi->commands->bindPipeline(m_bIsPanorama ? m_panoramaPipeline : m_pipeline);
                 rhi->commands->bindGroup(0, m_frameGroups[rhi->frameIndex]);

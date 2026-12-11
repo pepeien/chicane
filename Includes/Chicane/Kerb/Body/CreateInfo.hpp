@@ -44,7 +44,7 @@ namespace Chicane
             CollisionPreset preset = CollisionPreset::Default;
 
             CH_FIELD()
-            bool bUsePreset = true;
+            bool bShouldUsePreset = true;
 
             CH_FIELD()
             bool bIsSensor = false;

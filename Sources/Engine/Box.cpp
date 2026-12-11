@@ -194,7 +194,7 @@ namespace Chicane
         }
 
         static std::unique_ptr<AssetPreview> decodeTexturePreview(
-            const FileSystem::Path& inFilePath, bool inShouldUseStored
+            const FileSystem::Path& inFilePath, bool bInShouldUseStored
         )
         {
             if (!FileSystem::exists(inFilePath))
@@ -202,7 +202,7 @@ namespace Chicane
                 return nullptr;
             }
 
-            if (inShouldUseStored)
+            if (bInShouldUseStored)
             {
                 if (std::unique_ptr<AssetPreview> preview = AssetPreview::sRead(inFilePath))
                 {
@@ -237,7 +237,7 @@ namespace Chicane
         }
 
         static std::unique_ptr<AssetPreview> decodeMaterialPreview(
-            const FileSystem::Path& inFilePath, bool inShouldUseStored
+            const FileSystem::Path& inFilePath, bool bInShouldUseStored
         )
         {
             if (!FileSystem::exists(inFilePath))
@@ -245,7 +245,7 @@ namespace Chicane
                 return nullptr;
             }
 
-            if (inShouldUseStored)
+            if (bInShouldUseStored)
             {
                 if (std::unique_ptr<AssetPreview> preview = AssetPreview::sRead(inFilePath))
                 {
@@ -317,15 +317,15 @@ namespace Chicane
             return preview;
         }
 
-        std::unique_ptr<AssetPreview> decodePreview(const FileSystem::Path& inFilePath, bool inShouldUseStored)
+        std::unique_ptr<AssetPreview> decodePreview(const FileSystem::Path& inFilePath, bool bInShouldUseStored)
         {
             switch (getTypeFromExtension(inFilePath))
             {
             case AssetType::Texture:
-                return decodeTexturePreview(inFilePath, inShouldUseStored);
+                return decodeTexturePreview(inFilePath, bInShouldUseStored);
 
             case AssetType::Material:
-                return decodeMaterialPreview(inFilePath, inShouldUseStored);
+                return decodeMaterialPreview(inFilePath, bInShouldUseStored);
 
             case AssetType::Mesh: {
                 if (!FileSystem::exists(inFilePath))
@@ -333,7 +333,7 @@ namespace Chicane
                     return nullptr;
                 }
 
-                if (inShouldUseStored)
+                if (bInShouldUseStored)
                 {
                     if (std::unique_ptr<AssetPreview> preview = AssetPreview::sRead(inFilePath))
                     {
@@ -400,7 +400,7 @@ namespace Chicane
                     return nullptr;
                 }
 
-                if (inShouldUseStored)
+                if (bInShouldUseStored)
                 {
                     if (std::unique_ptr<AssetPreview> preview = AssetPreview::sRead(inFilePath))
                     {
@@ -432,7 +432,7 @@ namespace Chicane
                     return nullptr;
                 }
 
-                if (inShouldUseStored)
+                if (bInShouldUseStored)
                 {
                     if (std::unique_ptr<AssetPreview> preview = AssetPreview::sRead(inFilePath))
                     {
@@ -454,7 +454,7 @@ namespace Chicane
                     return nullptr;
                 }
 
-                if (inShouldUseStored)
+                if (bInShouldUseStored)
                 {
                     if (std::unique_ptr<AssetPreview> preview = AssetPreview::sRead(inFilePath))
                     {
@@ -487,7 +487,7 @@ namespace Chicane
                     return nullptr;
                 }
 
-                if (inShouldUseStored)
+                if (bInShouldUseStored)
                 {
                     if (std::unique_ptr<AssetPreview> preview = AssetPreview::sRead(inFilePath))
                     {

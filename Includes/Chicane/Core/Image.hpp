@@ -41,7 +41,7 @@ namespace Chicane
         );
         static std::size_t sMipChainBytes(std::uint32_t inWidth, std::uint32_t inHeight);
         static ImageMipChain sMakeMipChain(
-            const Image& inSource, std::uint32_t inMaxSize = MAX_SIZE, bool inIsNormal = false
+            const Image& inSource, std::uint32_t inMaxSize = MAX_SIZE, bool bInIsNormal = false
         );
         static ImageMipChain sMakeMipChain(
             const Pixel*  inPixels,
@@ -49,7 +49,7 @@ namespace Chicane
             int           inHeight,
             int           inChannel,
             std::uint32_t inMaxSize  = MAX_SIZE,
-            bool          inIsNormal = false
+            bool          bInIsNormal = false
         );
         static void sFlipY(Pixels inPixels, int inWidth, int inHeight, int inChannel);
 

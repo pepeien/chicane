@@ -37,8 +37,8 @@ namespace Editor
           m_helperSubscription({}),
           m_helpers({}),
           m_outlined({}),
-          m_bSyncingHelpers(false),
-          m_bSelectionUsesHelpers(false)
+          m_bIsSyncingHelpers(false),
+          m_bDoesSelectionUseHelpers(false)
     {}
 
     Scene::~Scene()
@@ -107,12 +107,12 @@ namespace Editor
     void Scene::applySelection()
     {
         const bool bUsesHelpers = selectionUsesHelpers(m_selected);
-        if (m_bSelectionUsesHelpers || bUsesHelpers)
+        if (m_bDoesSelectionUseHelpers || bUsesHelpers)
         {
             syncHelpers();
         }
 
-        m_bSelectionUsesHelpers = bUsesHelpers;
+        m_bDoesSelectionUseHelpers = bUsesHelpers;
         updateSelectionOutline();
 
         if (!m_gizmo)
@@ -338,12 +338,12 @@ namespace Editor
             return;
         }
 
-        if (m_bSyncingHelpers)
+        if (m_bIsSyncingHelpers)
         {
             return;
         }
 
-        m_bSyncingHelpers = true;
+        m_bIsSyncingHelpers = true;
 
         std::unordered_map<Chicane::Object*, SceneHelper> next;
 
@@ -400,7 +400,7 @@ namespace Editor
         }
 
         m_helpers         = std::move(next);
-        m_bSyncingHelpers = false;
+        m_bIsSyncingHelpers = false;
     }
 
     void Scene::poseHelper(Chicane::Object* inTarget)

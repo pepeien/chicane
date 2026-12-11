@@ -246,7 +246,7 @@ namespace Chicane
             const Object*             inBaseline
         )
         {
-            bool dirty = false;
+            bool bIsDirty = false;
 
             for (const ReflectionFieldInfo& field : inType.fields)
             {
@@ -272,7 +272,7 @@ namespace Chicane
                 {
                     if (const ReflectionTypeInfo* nested = nestedFieldType(field))
                     {
-                        dirty = writeFields(outNode, inObject, inRoot, *nested, path, inBaseline) || dirty;
+                        bIsDirty = writeFields(outNode, inObject, inRoot, *nested, path, inBaseline) || bIsDirty;
                     }
 
                     continue;
@@ -303,10 +303,10 @@ namespace Chicane
                 }
 
                 Xml::addAttribute(outNode, path, value);
-                dirty = true;
+                bIsDirty = true;
             }
 
-            return dirty;
+            return bIsDirty;
         }
 
         static bool writeFields(XmlNode& outNode, const Object& inObject, const Object* inBaseline)
@@ -322,10 +322,10 @@ namespace Chicane
 
         static bool writeTransforms(XmlNode& outNode, const Object& inObject, const Object* inBaseline)
         {
-            bool dirty = false;
+            bool bIsDirty = false;
 
             const auto writeAxis =
-                [&](const char* inName, const String& inValue, const String& inBaselineValue, bool bIdentity)
+                [&](const char* inName, const String& inValue, const String& inBaselineValue, bool bInIsIdentity)
             {
                 const bool bHasBaseline = static_cast<bool>(inBaseline);
 
@@ -337,7 +337,7 @@ namespace Chicane
                     }
                 }
 
-                const bool bIdentity2 = !bHasBaseline && (bIdentity);
+                const bool bIdentity2 = !bHasBaseline && (bInIsIdentity);
 
                 if (bIdentity2)
                 {
@@ -345,14 +345,14 @@ namespace Chicane
                 }
 
                 Xml::addAttribute(outNode, inName, inValue);
-                dirty = true;
+                bIsDirty = true;
             };
 
             const bool bAttached = static_cast<bool>(inObject.isAttached());
 
             if (bAttached)
             {
-                const bool   identity    = isRelativeIdentity(inObject);
+                const bool bIsIdentity    = isRelativeIdentity(inObject);
                 const String translation = formatVec3(inObject.getRelativeTranslation());
                 const String rotation    = formatVec3(inObject.getRelativeRotation().getAngles());
                 const String scale       = formatVec3(inObject.getRelativeScale());
@@ -362,14 +362,14 @@ namespace Chicane
                     inBaseline ? formatVec3(inBaseline->getRelativeRotation().getAngles()) : String::sEmpty();
                 const String baselineScale = inBaseline ? formatVec3(inBaseline->getRelativeScale()) : String::sEmpty();
 
-                writeAxis(RELATIVE_TRANSLATION_ATTRIBUTE_NAME, translation, baselineTranslation, identity);
-                writeAxis(RELATIVE_ROTATION_ATTRIBUTE_NAME, rotation, baselineRotation, identity);
-                writeAxis(RELATIVE_SCALE_ATTRIBUTE_NAME, scale, baselineScale, identity);
+                writeAxis(RELATIVE_TRANSLATION_ATTRIBUTE_NAME, translation, baselineTranslation, bIsIdentity);
+                writeAxis(RELATIVE_ROTATION_ATTRIBUTE_NAME, rotation, baselineRotation, bIsIdentity);
+                writeAxis(RELATIVE_SCALE_ATTRIBUTE_NAME, scale, baselineScale, bIsIdentity);
             }
 
             if (!bAttached)
             {
-                const bool   identity    = isAbsoluteIdentity(inObject);
+                const bool bIsIdentity    = isAbsoluteIdentity(inObject);
                 const String translation = formatVec3(inObject.getTranslation());
                 const String rotation    = formatVec3(inObject.getRotation().getAngles());
                 const String scale       = formatVec3(inObject.getScale());
@@ -379,12 +379,12 @@ namespace Chicane
                     inBaseline ? formatVec3(inBaseline->getRotation().getAngles()) : String::sEmpty();
                 const String baselineScale = inBaseline ? formatVec3(inBaseline->getScale()) : String::sEmpty();
 
-                writeAxis(ABSOLUTE_TRANSLATION_ATTRIBUTE_NAME, translation, baselineTranslation, identity);
-                writeAxis(ABSOLUTE_ROTATION_ATTRIBUTE_NAME, rotation, baselineRotation, identity);
-                writeAxis(ABSOLUTE_SCALE_ATTRIBUTE_NAME, scale, baselineScale, identity);
+                writeAxis(ABSOLUTE_TRANSLATION_ATTRIBUTE_NAME, translation, baselineTranslation, bIsIdentity);
+                writeAxis(ABSOLUTE_ROTATION_ATTRIBUTE_NAME, rotation, baselineRotation, bIsIdentity);
+                writeAxis(ABSOLUTE_SCALE_ATTRIBUTE_NAME, scale, baselineScale, bIsIdentity);
             }
 
-            return dirty;
+            return bIsDirty;
         }
 
         static bool writeObject(XmlNode& outParent, const Object& inObject, const Object* inBaseline)
@@ -410,8 +410,8 @@ namespace Chicane
             XmlNode node = outParent.appendChild(tag.toChar());
             Xml::addAttribute(node, ID_ATTRIBUTE_NAME, inObject.getId());
 
-            bool dirty = writeTransforms(node, inObject, inBaseline);
-            dirty      = writeFields(node, inObject, inBaseline) || dirty;
+            bool bIsDirty = writeTransforms(node, inObject, inBaseline);
+            bIsDirty      = writeFields(node, inObject, inBaseline) || bIsDirty;
 
             for (Object* attachment : inObject.getAttachments())
             {
@@ -433,10 +433,10 @@ namespace Chicane
                     childBaseline = classDefaultObject(*attachment);
                 }
 
-                dirty = writeObject(node, *attachment, childBaseline) || dirty;
+                bIsDirty = writeObject(node, *attachment, childBaseline) || bIsDirty;
             }
 
-            if (inObject.isNative() && !dirty)
+            if (inObject.isNative() && !bIsDirty)
             {
                 outParent.removeChild(node);
 

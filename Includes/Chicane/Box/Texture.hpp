@@ -65,7 +65,7 @@ namespace Chicane
             void setData(const Image::Raw& inData);
 
             bool isNormal() const;
-            void setNormal(bool inValue);
+            void setNormal(bool bInIsNormal);
 
             std::shared_ptr<ImageMipChain> getMipChain(std::size_t inIndex = 0) const;
             bool bakeMips();
@@ -87,7 +87,7 @@ namespace Chicane
 
         private:
             ImageVendor                                 m_vendor;
-            bool                                        m_bNormal;
+            bool                                        m_bIsNormal;
             Image::Instance                             m_data;
             std::vector<Image::Instance>                m_frames;
             std::vector<int>                            m_delays;

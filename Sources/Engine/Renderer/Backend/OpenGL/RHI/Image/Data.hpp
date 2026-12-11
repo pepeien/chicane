@@ -21,8 +21,8 @@ namespace Chicane
             std::uint32_t    height  = 1;
             std::uint32_t    layers  = 1;
             std::uint32_t    mips    = 1;
-            bool             bOwned  = true;
-            bool             bView   = false;
+            bool             bIsOwned  = true;
+            bool             bIsView   = false;
             std::uint32_t    layer   = 0;
         };
     }

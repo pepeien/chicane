@@ -78,7 +78,7 @@ namespace Chicane
             bool toggle(const String& inValue);
 
             CH_FUNCTION()
-            bool toggle(const String& inValue, bool inForce);
+            bool toggle(const String& inValue, bool bInForce);
 
             CH_FUNCTION()
             bool contains(const String& inValue) const;
