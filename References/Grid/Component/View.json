@@ -140,6 +140,32 @@
                     "path": "",
                     "templates": []
                 },
+                "name": "setAdvanceTicks",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "bool",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "bAdvance"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_GRID_VIEW_SETADVANCETICKS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
                 "name": "post",
                 "parameters": [
                     {
@@ -1298,6 +1324,19 @@
                 },
                 "name": "m_box",
                 "description": "CHICANE_GRID_VIEW_M_BOX_DESCRIPTION"
+            },
+            {
+                "accessor": "protected",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_bAdvanceTicks",
+                "description": "CHICANE_GRID_VIEW_M_BADVANCETICKS_DESCRIPTION"
             }
         ],
         "description": "CHICANE_GRID_VIEW_DESCRIPTION"

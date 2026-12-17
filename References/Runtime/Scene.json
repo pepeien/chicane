@@ -196,6 +196,67 @@
             },
             {
                 "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "setDirector",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "String",
+                            "suffix": "&",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        "name": "inTypeName"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_SCENE_SETDIRECTOR_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Director",
+                    "suffix": "*",
+                    "path": "Runtime/Scene/Director",
+                    "templates": []
+                },
+                "name": "getDirector",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_SCENE_GETDIRECTOR_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "T",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "getDirector",
+                "parameters": [],
+                "modifiers": [
+                    "inline",
+                    "const"
+                ],
+                "description": "CHICANE_SCENE_GETDIRECTOR_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
                 "type": "virtual",
                 "return": {
                     "prefix": "",
@@ -3027,6 +3088,23 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_SCENE_UNLINKCOMPONENT_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "isSimulationPaused",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_SCENE_ISSIMULATIONPAUSED_DESCRIPTION"
             }
         ],
         "members": [
@@ -3055,6 +3133,27 @@
                 },
                 "name": "m_instance",
                 "description": "CHICANE_SCENE_M_INSTANCE_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::unique_ptr",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "Director",
+                            "suffix": "",
+                            "path": "Runtime/Scene/Director",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "m_director",
+                "description": "CHICANE_SCENE_M_DIRECTOR_DESCRIPTION"
             },
             {
                 "accessor": "private",

@@ -236,6 +236,21 @@
                     "path": "",
                     "templates": []
                 },
+                "name": "resume",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_SCREECH_SOUND_RESUME_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
                 "name": "isStopped",
                 "parameters": [],
                 "modifiers": [

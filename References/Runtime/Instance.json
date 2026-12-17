@@ -558,6 +558,42 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "transport",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "TransportState",
+                            "suffix": "",
+                            "path": "Runtime/Instance/Transport",
+                            "templates": []
+                        },
+                        "name": "inState"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "TransportSystem",
+                            "suffix": "",
+                            "path": "Runtime/Instance/Transport",
+                            "templates": []
+                        },
+                        "name": "inSystem"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_INSTANCE_TRANSPORT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "bool",
                     "suffix": "",
                     "path": "",

@@ -8679,6 +8679,23 @@
                         "children": []
                     },
                     {
+                        "title": "TransportSystem",
+                        "filename": "Transport",
+                        "path": "Runtime/Instance/Transport",
+                        "source": {
+                            "header": "Includes/Chicane/Runtime/Instance/Transport.hpp",
+                            "namespace": "Chicane::TransportSystem",
+                            "types": [],
+                            "enums": [],
+                            "constructors": [],
+                            "destructors": [],
+                            "functions": [],
+                            "members": [],
+                            "description": null
+                        },
+                        "children": []
+                    },
+                    {
                         "title": "ViewTargetBinding",
                         "filename": "ViewTargetBinding",
                         "path": "Runtime/Instance/ViewTargetBinding",
@@ -9058,6 +9075,23 @@
                                 "children": []
                             }
                         ]
+                    },
+                    {
+                        "title": "Director",
+                        "filename": "Director",
+                        "path": "Runtime/Scene/Director",
+                        "source": {
+                            "header": "Includes/Chicane/Runtime/Scene/Director.hpp",
+                            "namespace": "Chicane::Director::Session",
+                            "types": [],
+                            "enums": [],
+                            "constructors": [],
+                            "destructors": [],
+                            "functions": [],
+                            "members": [],
+                            "description": null
+                        },
+                        "children": []
                     },
                     {
                         "title": "Event",

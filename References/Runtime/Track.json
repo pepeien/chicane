@@ -413,6 +413,22 @@
                     "path": "",
                     "templates": []
                 },
+                "name": "DIRECTOR_ATTRIBUTE_NAME",
+                "description": "CHICANE_TRACK_DIRECTOR_ATTRIBUTE_NAME_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
                 "name": "RELATIVE_TRANSLATION_ATTRIBUTE_NAME",
                 "description": "CHICANE_TRACK_RELATIVE_TRANSLATION_ATTRIBUTE_NAME_DESCRIPTION"
             },

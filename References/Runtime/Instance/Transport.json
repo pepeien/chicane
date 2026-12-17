@@ -1,0 +1,117 @@
+{
+    "title": "TransportSystem",
+    "filename": "Transport",
+    "path": "Runtime/Instance/Transport",
+    "source": {
+        "header": "Includes/Chicane/Runtime/Instance/Transport.hpp",
+        "namespace": "Chicane::TransportSystem",
+        "types": [],
+        "enums": [
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Play",
+                "description": "CHICANE_TRANSPORTSTATE_PLAY_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Pause",
+                "description": "CHICANE_TRANSPORTSTATE_PAUSE_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Stop",
+                "description": "CHICANE_TRANSPORTSTATE_STOP_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "All",
+                "description": "CHICANE_TRANSPORTSYSTEM_ALL_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Scene",
+                "description": "CHICANE_TRANSPORTSYSTEM_SCENE_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Physics",
+                "description": "CHICANE_TRANSPORTSYSTEM_PHYSICS_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Animation",
+                "description": "CHICANE_TRANSPORTSYSTEM_ANIMATION_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Audio",
+                "description": "CHICANE_TRANSPORTSYSTEM_AUDIO_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "UI",
+                "description": "CHICANE_TRANSPORTSYSTEM_UI_DESCRIPTION"
+            }
+        ],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [],
+        "description": "CHICANE_TRANSPORTSYSTEM_DESCRIPTION"
+    },
+    "children": []
+}
