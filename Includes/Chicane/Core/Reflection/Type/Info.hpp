@@ -30,9 +30,6 @@ namespace Chicane
         using AnyUnpacker    = std::function<const void*(const std::any&)>;
 
     public:
-        static constexpr inline const char OBJECT_SEPARATOR = '.';
-
-    public:
         ReflectionTypeInfo(
             ReflectionProperty  inProperty,
             std::size_t         inSize,
@@ -46,41 +43,33 @@ namespace Chicane
         );
         ReflectionTypeInfo();
 
+    public:
+        bool containsName(const String& inValue) const;
+        bool isTransient() const;
         template <typename T>
         static Stringifier sMakeStringifier()
         {
             return sMakeStringifier<T>(std::bool_constant<std::is_convertible_v<const T&, String>>{});
         }
-
         template <typename T>
         static AnyStringifier sMakeAnyStringifier()
         {
             return sMakeAnyStringifier<T>(std::bool_constant<std::is_convertible_v<const T&, String>>{});
         }
-
         template <typename T>
         static AnyUnpacker sMakeAnyUnpacker()
         {
             return [](const std::any& inValue) -> const void* { return std::any_cast<T>(&inValue); };
         }
-
-    public:
-        bool containsName(const String& inValue) const;
         const String& getName() const;
         const Names& getNames() const;
         const String& getGroup() const;
         const String& getDescription() const;
-        bool isTransient() const;
-
         const ReflectionFieldInfo* findField(const String& inName) const;
-
         const ReflectionTypeMethodInfo* findMethod(const String& inName) const;
-
         ReflectionFieldAccessor resolve(const String& inAccessor) const;
-
         const void* unpack(const std::any& inValue) const;
         String stringify(const std::any& inValue) const;
-
         template <typename T>
         T* create(std::vector<std::any> inArgs = {}) const
         {
@@ -118,7 +107,6 @@ namespace Chicane
         {
             return static_cast<String>(*static_cast<const T*>(inInstance));
         }
-
         template <typename T>
         static String sStringifyAny(const std::any& inValue)
         {
@@ -130,25 +118,21 @@ namespace Chicane
 
             return static_cast<String>(*value);
         }
-
         template <typename T>
         static Stringifier sMakeStringifier(std::true_type)
         {
             return [](const void* inInstance) { return sStringify<T>(inInstance); };
         }
-
         template <typename T>
         static Stringifier sMakeStringifier(std::false_type)
         {
             return {};
         }
-
         template <typename T>
         static AnyStringifier sMakeAnyStringifier(std::true_type)
         {
             return [](const std::any& inValue) { return sStringifyAny<T>(inValue); };
         }
-
         template <typename T>
         static AnyStringifier sMakeAnyStringifier(std::false_type)
         {
@@ -156,6 +140,7 @@ namespace Chicane
         }
 
     public:
+        static constexpr inline const char OBJECT_SEPARATOR = '.';
         ReflectionProperty property;
         std::size_t        size;
         TypeIdex           typeIndex;

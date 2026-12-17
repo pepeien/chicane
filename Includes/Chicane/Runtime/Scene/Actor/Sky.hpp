@@ -15,15 +15,6 @@ namespace Chicane
     class CHICANE_RUNTIME ASky : public Actor
     {
     public:
-        // Tag
-        static constexpr inline const char* TAG_ID = "ASky";
-
-        // Attributes
-        static constexpr inline const char* SKY_ATTRIBUTE_NAME       = "sky";
-        static constexpr inline const char* INTENSITY_ATTRIBUTE_NAME = "intensity";
-        static constexpr inline const char* EXPOSURE_ATTRIBUTE_NAME  = "exposure";
-
-    public:
         CH_CONSTRUCTOR()
         ASky();
 
@@ -32,16 +23,13 @@ namespace Chicane
         void onPropertyEdited(const String& inName) override;
 
     public:
+        bool isVisible() const;
         const Box::Sky* getSky() const;
         void setSky(const Box::Sky* inSky);
-
         float getIntensity() const;
         void setIntensity(float inValue);
-
         float getExposure() const;
         void setExposure(float inValue);
-
-        bool isVisible() const;
         void setVisible(bool bInIsVisible);
 
     protected:
@@ -49,16 +37,19 @@ namespace Chicane
 
     public:
         CH_FIELD()
+        bool bIsVisible;
+        // Tag
+        static constexpr inline const char* TAG_ID = "ASky";
+        // Attributes
+        static constexpr inline const char* SKY_ATTRIBUTE_NAME       = "sky";
+        static constexpr inline const char* INTENSITY_ATTRIBUTE_NAME = "intensity";
+        static constexpr inline const char* EXPOSURE_ATTRIBUTE_NAME  = "exposure";
+        CH_FIELD()
         FileSystem::Path sky;
-
         CH_FIELD()
         float intensity;
-
         CH_FIELD()
         float exposure;
-
-        CH_FIELD()
-        bool bIsVisible;
 
     protected:
         const Box::Sky* m_asset;

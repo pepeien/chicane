@@ -25,16 +25,15 @@ namespace Chicane
             LSceneLine();
             explicit LSceneLine(const String& inId);
 
-        public:
-            void onInit() override;
-            void onDestruction() override;
-
-            bool onBeginRender(const Frame& inFrame) override;
-            void onRender(const Frame& inFrame, void* inData) override;
-
         protected:
             virtual Vec4 getWireframeColor() const;
             virtual Vec4 getOutlineColor() const;
+
+        public:
+            bool onBeginRender(const Frame& inFrame) override;
+            void onInit() override;
+            void onDestruction() override;
+            void onRender(const Frame& inFrame, void* inData) override;
 
         private:
             bool shouldDrawMeshWireframe(const Frame& inFrame) const;

@@ -11,9 +11,9 @@ namespace Chicane
         struct CHICANE_RENDERER DrawSkyInstance
         {
         public:
+            bool     bIsVisible = true;
             DrawPoly model    = {};
             float    exposure = 1.0f;
-            bool     bIsVisible = true;
         };
     }
 }

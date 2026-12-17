@@ -6,19 +6,17 @@
 
 namespace Chicane
 {
-    ReflectionTypeMethodInfo::ReflectionTypeMethodInfo(
-        ReflectionProperty      inProperty,
-        String                  inReturnType,
-        std::vector<String>     inParamTypes,
-        Invoker                 inInvoker,
-        bool                    bInIsIterable,
-        TypeIndex               inReturnTypeIndex,
-        TypeIndex               inElementIndex,
-        std::size_t             inReturnSize,
-        ReflectionFieldIterable inIterable,
-        ContainerResolver       inContainerResolver,
-        bool                    bInIsStatic
-    )
+    ReflectionTypeMethodInfo::ReflectionTypeMethodInfo(ReflectionProperty      inProperty,
+                                                       String                  inReturnType,
+                                                       std::vector<String>     inParamTypes,
+                                                       Invoker                 inInvoker,
+                                                       bool                    bInIsIterable,
+                                                       TypeIndex               inReturnTypeIndex,
+                                                       TypeIndex               inElementIndex,
+                                                       std::size_t             inReturnSize,
+                                                       ReflectionFieldIterable inIterable,
+                                                       ContainerResolver       inContainerResolver,
+                                                       bool                    bInIsStatic)
         : property(std::move(inProperty)),
           returnType(std::move(inReturnType)),
           paramTypes(std::move(inParamTypes)),
@@ -236,20 +234,18 @@ namespace Chicane
             return {};
         }
 
-        return {
-            0,
-            0,
-            returnSize > 0 ? returnSize : 1,
-            {},
-            returnType,
-            returnTypeIndex,
-            false,
-            true,
-            elementIndex,
-            iterable,
-            container,
-            property.isTransient()
-        };
+        return {0,
+                0,
+                returnSize > 0 ? returnSize : 1,
+                {},
+                returnType,
+                returnTypeIndex,
+                false,
+                true,
+                elementIndex,
+                iterable,
+                container,
+                property.isTransient()};
     }
 
     bool ReflectionTypeMethodInfo::containsName(const String& inValue) const

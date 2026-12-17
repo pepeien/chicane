@@ -20,27 +20,26 @@ namespace Chicane
         using Job = std::function<void(std::size_t)>;
 
     public:
-        static bool sIsWorker();
-
-    public:
         WorkerPoolParallel() = default;
         ~WorkerPoolParallel();
 
     public:
+        static bool sIsWorker();
         void run(std::size_t inCount, const Job& inJob);
         void detach(std::function<void()> inJob);
 
     private:
+        bool hasWork() const;
         void shutdown();
         void ensureWorkers();
         void loop();
-        bool hasWork() const;
 
     private:
-        std::mutex                         m_mutex;
-        std::condition_variable            m_signal;
+        bool                                                 m_bIsShutdown = false;
+        std::mutex                                           m_runMutex;
+        std::mutex                                           m_mutex;
+        std::condition_variable                              m_signal;
         std::deque<std::shared_ptr<WorkerPoolParallelBatch>> m_batches;
-        std::vector<std::thread>           m_workers;
-        bool                               m_bIsShutdown = false;
+        std::vector<std::thread>                             m_workers;
     };
 }

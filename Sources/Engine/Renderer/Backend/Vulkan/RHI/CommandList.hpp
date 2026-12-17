@@ -18,8 +18,7 @@ namespace Chicane
             explicit VulkanRHICommandList(VulkanRHIDevice* inDevice);
             ~VulkanRHICommandList() override;
 
-            void setCommandBuffer(vk::CommandBuffer inCommandBuffer);
-
+        public:
             void beginPass(const RHI::PassCreateInfo& inCreateInfo) override;
             void endPass() override;
             void bindPipeline(RHI::Pipeline inPipeline) override;
@@ -54,6 +53,9 @@ namespace Chicane
             void prepareShaderRead(RHI::Image inImage) override;
             void preparePresent(RHI::Image inImage) override;
 
+        public:
+            void setCommandBuffer(vk::CommandBuffer inCommandBuffer);
+
         private:
             vk::RenderPass framebufferPass(const RHI::PassCreateInfo& inCreateInfo);
             vk::Framebuffer framebuffer(const RHI::PassCreateInfo& inCreateInfo, vk::RenderPass inPass);
@@ -62,10 +64,10 @@ namespace Chicane
             std::uint64_t commandKey(vk::CommandBuffer inCommandBuffer) const;
 
         private:
+            bool                                                                 m_bIsInPass     = false;
             VulkanRHIDevice*                                                     m_device;
             vk::CommandBuffer                                                    m_commands    = nullptr;
             VulkanRHIPipelineData*                                               m_pipeline    = nullptr;
-            bool                                                                 m_bIsInPass     = false;
             vk::RenderPass                                                       m_pass        = nullptr;
             vk::Framebuffer                                                      m_framebuffer = nullptr;
             VulkanRHIImageData*                                                  m_passColor   = nullptr;

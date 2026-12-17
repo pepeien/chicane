@@ -18,13 +18,11 @@ namespace Chicane
             using ReferenceList = std::vector<Reference>;
 
         public:
+            bool      bIsVolatile = false;
             static constexpr inline const Id    InvalidId        = -1;
             static constexpr inline const char* InvalidReference = "";
-
-        public:
             Id        id          = InvalidId;
             Reference reference   = InvalidReference;
-            bool      bIsVolatile = false;
         };
     }
 }

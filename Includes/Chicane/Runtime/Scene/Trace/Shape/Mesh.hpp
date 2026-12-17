@@ -37,9 +37,9 @@ namespace Chicane
         Box::Engine*     box  = nullptr;
 
     private:
+        mutable bool            m_bHasGeometry = false;
         mutable Vertex::List    m_vertices     = {};
         mutable Vertex::Indices m_indices      = {};
         mutable Bounds3D        m_bounds       = {};
-        mutable bool            m_bHasGeometry = false;
     };
 }

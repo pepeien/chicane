@@ -13,17 +13,13 @@
 #include "Chicane/Kerb/Motion/Type.hpp"
 #include "Chicane/Kerb/Object/Layer.hpp"
 
+#include "Chicane/Kerb/Engine.hpp"
 #include "Chicane/Runtime.hpp"
+#include "Chicane/Runtime/Scene/Actor.hpp"
 #include "Chicane/Runtime/Scene/Component.hpp"
 
 namespace Chicane
 {
-    class Actor;
-
-    namespace Kerb
-    {
-        class Engine;
-    }
 
     CH_TYPE(Manual, Group = "Component | Physics")
     class CHICANE_RUNTIME CPhysics : public Component
@@ -44,53 +40,37 @@ namespace Chicane
 
     public:
         bool hasBody() const;
-
         static void dispatchContacts(Kerb::Engine& inKerb);
-
         void setShape(Kerb::BodyShape inType);
         void setShape(const Kerb::BodyPolygon& inPolygon);
-
         Kerb::BodyShape getShape() const;
         void appendDebugWireframe(Vertex::List& outVertices, const Vec4& inColor) const;
-
         void setMotion(Kerb::MotionType inType);
-
         CH_FUNCTION()
         void setMass(float inMass);
-
         void setMassScale(float inScale);
-
         CH_FUNCTION()
         void setGravityFactor(float inFactor);
-
         CH_FUNCTION()
         float getGravityFactor() const;
-
         void setObjectLayer(Kerb::ObjectLayer inLayer);
         void setCollisionPreset(Kerb::CollisionPreset inPreset);
         void setCollisionGroup(const Kerb::CollisionGroup& inGroup);
         void setSensor(bool bInIsSensor);
-
         CH_FUNCTION()
         void moveTo(const Vec3& inLocation);
-
         CH_FUNCTION()
         void moveBy(const Vec3& inOffset);
-
         CH_FUNCTION()
         Vec3 getLinearVelocity() const;
-
         CH_FUNCTION()
         void setLinearVelocity(const Vec3& inVelocity);
-
         void setHorizontalVelocity(const Vec3& inVelocity);
-
         CH_FUNCTION()
         void addImpulse(const Vec3& inDirection, float inForce, const Vec3& inLocation);
 
     protected:
         bool canCollide() const;
-
         void ensureBody();
         void destroyBody();
         void rebuildBody();
@@ -103,10 +83,10 @@ namespace Chicane
         Transform makeBodyTransform(const Vec3& inLocation) const;
 
     public:
+        bool       m_bIsSyncingBody;
+        bool       m_bIsPullingActor;
         CH_FIELD(Group = "Body")
         Kerb::BodyCreateInfo body;
-
-    public:
         Kerb::Body m_body;
         Vec3       m_syncedScale;
         Vec3       m_syncedLocalSize;
@@ -115,7 +95,5 @@ namespace Chicane
         Vec3       m_syncedParentTranslation;
         Vec3       m_syncedParentRotation;
         Vec3       m_actorToBody;
-        bool       m_bIsSyncingBody;
-        bool       m_bIsPullingActor;
     };
 }

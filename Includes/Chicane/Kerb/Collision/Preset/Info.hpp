@@ -12,8 +12,8 @@ namespace Chicane
         struct CHICANE_KERB CollisionPresetInfo
         {
         public:
-            ObjectLayer layer     = ObjectLayer::Auto;
             bool        bIsSensor = false;
+            ObjectLayer layer     = ObjectLayer::Auto;
         };
 
         CHICANE_KERB CollisionPresetInfo resolveCollisionPreset(CollisionPreset inPreset, MotionType inMotion);

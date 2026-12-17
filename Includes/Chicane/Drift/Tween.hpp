@@ -24,46 +24,34 @@ namespace Chicane
             Tween();
 
         public:
-            void play();
-            void pause();
-            void stop();
-            void reset();
-
-            void tick(float inDeltaTime);
-
             bool isPlaying() const;
             bool isPaused() const;
             bool isStopped() const;
             bool isFinished() const;
             bool hasStarted() const;
-
+            void play();
+            void pause();
+            void stop();
+            void reset();
+            void tick(float inDeltaTime);
             Status getStatus() const;
-
             void setFrom(const std::vector<float>& inValue);
             const std::vector<float>& getFrom() const;
-
             void setTo(const std::vector<float>& inValue);
             const std::vector<float>& getTo() const;
-
             void setDuration(float inValue);
             float getDuration() const;
-
             void setDelay(float inValue);
             float getDelay() const;
-
             void setSpeed(float inValue);
             float getSpeed() const;
-
             void setLoop(Loop inValue);
             Loop getLoop() const;
-
             void setEasing(const EasingCurve& inValue);
             const EasingCurve& getEasing() const;
-
             float getElapsed() const;
             float getProgress() const;
             std::vector<float> getValue() const;
-
             CompleteSubscription watchComplete(
                 CompleteSubscription::EmptyCallback    inNext,
                 CompleteSubscription::ErrorCallback    inError    = nullptr,
@@ -75,6 +63,7 @@ namespace Chicane
             float easedProgress() const;
 
         private:
+            bool               m_bIsFinished;
             std::vector<float> m_from;
             std::vector<float> m_to;
             float              m_duration;
@@ -84,7 +73,6 @@ namespace Chicane
             Loop               m_loop;
             Status             m_status;
             EasingCurve        m_easing;
-            bool               m_bIsFinished;
             CompleteObservable m_onComplete;
         };
     }

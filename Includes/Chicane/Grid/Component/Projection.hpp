@@ -3,15 +3,16 @@
 #include <vector>
 
 #include "Chicane/Grid.hpp"
+#include "Chicane/Grid/Component.hpp"
 
 namespace Chicane
 {
     namespace Grid
     {
-        class Component;
 
         struct CHICANE_GRID Projection
         {
+
         public:
             explicit Projection(std::vector<Component*>& inChildren);
 

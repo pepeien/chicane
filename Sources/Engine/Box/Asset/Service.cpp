@@ -22,8 +22,8 @@ namespace Chicane
                 m_inFlight.insert(inFilePath);
             }
 
-            Engine*         engine  = &inEngine;
-            AssetService*   service = this;
+            Engine*       engine  = &inEngine;
+            AssetService* service = this;
             WorkerPool::sDetach(
                 [engine, service, inFilePath]()
                 {
@@ -41,8 +41,7 @@ namespace Chicane
                     }
 
                     service->finish(inFilePath);
-                }
-            );
+                });
         }
 
         bool AssetService::isPending(const FileSystem::Path& inFilePath) const

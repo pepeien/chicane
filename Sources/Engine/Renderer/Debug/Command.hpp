@@ -13,10 +13,10 @@ namespace Chicane
             struct TraceCommand
             {
             public:
+                bool             bWillExpireOneFrame = false;
                 TraceCommandKind kind            = TraceCommandKind::Push;
                 Vertex::List     vertices        = {};
                 float            duration        = 0.0f;
-                bool             bWillExpireOneFrame = false;
             };
         }
     }

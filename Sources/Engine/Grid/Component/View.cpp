@@ -31,6 +31,7 @@ namespace Chicane
               m_dragging(nullptr),
               m_inputs(std::make_unique<ViewInputQueue>()),
               m_pointer(WindowCursor::Default),
+              m_cursor(Vec2::sZero()),
               m_roundedAncestors({}),
               m_bus()
         {
@@ -81,6 +82,21 @@ namespace Chicane
             m_box = inBox;
         }
 
+        Instance* View::getInstance() const
+        {
+            return m_instance;
+        }
+
+        void View::setInstance(Instance* inInstance)
+        {
+            m_instance = inInstance;
+        }
+
+        void View::enqueueFromScene(const Script::Event& inEvent)
+        {
+            m_fromScene.push(inEvent);
+        }
+
         void View::setAdvanceTicks(bool bAdvance)
         {
             m_bAdvanceTicks = bAdvance;
@@ -91,6 +107,7 @@ namespace Chicane
             if (getRoot() != this)
             {
                 Container::tick(inDelta);
+                pumpEvents();
 
                 return;
             }
@@ -177,9 +194,9 @@ namespace Chicane
             return m_bus.subscribe(inName, std::move(inCallback));
         }
 
-        std::uint64_t View::subscribe(
-            const String& inId, const String& inName, std::function<void(const String&)> inCallback
-        )
+        std::uint64_t View::subscribe(const String&                      inId,
+                                      const String&                      inName,
+                                      std::function<void(const String&)> inCallback)
         {
             return m_bus.subscribe(inId, inName, std::move(inCallback));
         }
@@ -192,7 +209,8 @@ namespace Chicane
         void View::send(const String& inName, const String& inData)
         {
             receive(inName, inData);
-            Script::Channel::sToScene().push({inName, inData});
+
+            Script::Channel::pushToScene(getInstance(), {inName, inData});
         }
 
         void View::sendTo(const String& inId, const String& inName, const String& inData)
@@ -205,7 +223,8 @@ namespace Chicane
             }
 
             receive(inId, inName, inData);
-            Script::Channel::sToScene().push({inName, inData, inId});
+
+            Script::Channel::pushToScene(getInstance(), {inName, inData, inId});
         }
 
         void View::receive(const String& inName, const String& inData)
@@ -220,7 +239,7 @@ namespace Chicane
 
         void View::pumpEvents()
         {
-            for (const Script::Event& event : Script::Channel::sToView().drain())
+            for (const Script::Event& event : m_fromScene.drain())
             {
                 if (event.id.isEmpty())
                 {
@@ -301,11 +320,9 @@ namespace Chicane
                 contenders.push_back(child);
             }
 
-            std::sort(
-                contenders.begin(),
-                contenders.end(),
-                [](Component* inA, Component* inB) { return inA->getDepth() > inB->getDepth(); }
-            );
+            std::sort(contenders.begin(),
+                      contenders.end(),
+                      [](Component* inA, Component* inB) { return inA->getDepth() > inB->getDepth(); });
 
             return contenders;
         }
@@ -395,6 +412,7 @@ namespace Chicane
                 if (inEvent.type == WindowEventType::MouseMotion && inEvent.data)
                 {
                     const Input::MouseMotionEvent event = *static_cast<Input::MouseMotionEvent*>(inEvent.data);
+                    m_cursor                            = event.location;
                     syncHovered(resolveHit(getHitAt(event.location)));
                 }
 
@@ -407,7 +425,8 @@ namespace Chicane
             if (inEvent.type == WindowEventType::MouseButtonDown)
             {
                 Input::MouseButtonEvent event = *static_cast<Input::MouseButtonEvent*>(inEvent.data);
-                Component*              hit   = resolveHit(getHitAt(event.location));
+                m_cursor                      = event.location;
+                Component* hit                = resolveHit(getHitAt(event.location));
                 syncHovered(hit);
                 syncFocused(resolveFocus(hit));
                 const bool bWasConsumed = bubbleEvent(inEvent, event.location);
@@ -485,6 +504,11 @@ namespace Chicane
         WindowCursor View::getPointer() const
         {
             return m_pointer.load(std::memory_order_relaxed);
+        }
+
+        const Vec2& View::getCursor() const
+        {
+            return m_cursor;
         }
 
         Component* View::getHovered() const

@@ -30,8 +30,7 @@ namespace Chicane
                     }
 
                     service->finish(inFilePath, std::move(preview));
-                }
-            );
+                });
         }
 
         void PreviewService::drain(std::vector<std::unique_ptr<AssetPreview>>& outReady)

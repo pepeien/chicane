@@ -26,14 +26,12 @@ namespace Chicane
     {
         static bool isTransformAttribute(const String& inName)
         {
-            return inName.equals(
-                RELATIVE_TRANSLATION_ATTRIBUTE_NAME,
-                RELATIVE_ROTATION_ATTRIBUTE_NAME,
-                RELATIVE_SCALE_ATTRIBUTE_NAME,
-                ABSOLUTE_TRANSLATION_ATTRIBUTE_NAME,
-                ABSOLUTE_ROTATION_ATTRIBUTE_NAME,
-                ABSOLUTE_SCALE_ATTRIBUTE_NAME
-            );
+            return inName.equals(RELATIVE_TRANSLATION_ATTRIBUTE_NAME,
+                                 RELATIVE_ROTATION_ATTRIBUTE_NAME,
+                                 RELATIVE_SCALE_ATTRIBUTE_NAME,
+                                 ABSOLUTE_TRANSLATION_ATTRIBUTE_NAME,
+                                 ABSOLUTE_ROTATION_ATTRIBUTE_NAME,
+                                 ABSOLUTE_SCALE_ATTRIBUTE_NAME);
         }
 
         static bool isRelativeIdentity(const Object& inObject)
@@ -237,14 +235,12 @@ namespace Chicane
             return nullptr;
         }
 
-        static bool writeFields(
-            XmlNode&                  outNode,
-            const Object&             inObject,
-            const ReflectionTypeInfo& inRoot,
-            const ReflectionTypeInfo& inType,
-            const String&             inPrefix,
-            const Object*             inBaseline
-        )
+        static bool writeFields(XmlNode&                  outNode,
+                                const Object&             inObject,
+                                const ReflectionTypeInfo& inRoot,
+                                const ReflectionTypeInfo& inType,
+                                const String&             inPrefix,
+                                const Object*             inBaseline)
         {
             bool bIsDirty = false;
 
@@ -352,7 +348,7 @@ namespace Chicane
 
             if (bAttached)
             {
-                const bool bIsIdentity    = isRelativeIdentity(inObject);
+                const bool   bIsIdentity = isRelativeIdentity(inObject);
                 const String translation = formatVec3(inObject.getRelativeTranslation());
                 const String rotation    = formatVec3(inObject.getRelativeRotation().getAngles());
                 const String scale       = formatVec3(inObject.getRelativeScale());
@@ -369,7 +365,7 @@ namespace Chicane
 
             if (!bAttached)
             {
-                const bool bIsIdentity    = isAbsoluteIdentity(inObject);
+                const bool   bIsIdentity = isAbsoluteIdentity(inObject);
                 const String translation = formatVec3(inObject.getTranslation());
                 const String rotation    = formatVec3(inObject.getRotation().getAngles());
                 const String scale       = formatVec3(inObject.getScale());
@@ -482,9 +478,9 @@ namespace Chicane
             inObject.parse(inNode);
         }
 
-        static Object* findNativeMatch(
-            Object& inParent, const XmlNode& inNode, const std::unordered_set<Object*>& inConsumed
-        )
+        static Object* findNativeMatch(Object&                            inParent,
+                                       const XmlNode&                     inNode,
+                                       const std::unordered_set<Object*>& inConsumed)
         {
             const String id = inNode.getAttribute(ID_ATTRIBUTE_NAME);
             if (!id.isEmpty())
@@ -535,9 +531,10 @@ namespace Chicane
             return count == 1 ? unique : nullptr;
         }
 
-        static Object* spawnObject(
-            Scene& inScene, const XmlNode& inNode, Object* inParent, std::unordered_set<Object*>& ioConsumed
-        )
+        static Object* spawnObject(Scene&                       inScene,
+                                   const XmlNode&               inNode,
+                                   Object*                      inParent,
+                                   std::unordered_set<Object*>& ioConsumed)
         {
             if (inNode.empty() || !inNode.isElement())
             {
@@ -637,9 +634,24 @@ namespace Chicane
             return dynamic_cast<Component*>(spawnObject(inScene, inNode, inParent));
         }
 
+        struct DeferredLoad
+        {
+        public:
+            explicit DeferredLoad(Scene& inScene)
+                : scene(inScene)
+            {
+                scene.beginDeferredLoad();
+            }
+            ~DeferredLoad() { scene.endDeferredLoad(); }
+
+        public:
+            Scene& scene;
+        };
+
         void open(Scene& inScene, const FileSystem::Path& inFilepath)
         {
-            const bool bExists = !inFilepath.isEmpty() && FileSystem::exists(inFilepath);
+            const DeferredLoad deferred(inScene);
+            const bool         bExists = !inFilepath.isEmpty() && FileSystem::exists(inFilepath);
             if (!bExists)
             {
                 inScene.clearSerializable();
@@ -655,10 +667,10 @@ namespace Chicane
                 throw std::runtime_error("Track root element must be " + String(TAG_ID));
             }
 
-            const String director = root.getAttribute(DIRECTOR_ATTRIBUTE_NAME);
-            if (!director.isEmpty())
+            const String directorName = root.getAttribute(DIRECTOR_ATTRIBUTE_NAME);
+            if (!directorName.isEmpty())
             {
-                inScene.setDirector(director);
+                inScene.setDirector(directorName);
             }
 
             inScene.clearSerializable();
@@ -670,18 +682,13 @@ namespace Chicane
             }
         }
 
-        void save(const Scene& inScene, const FileSystem::Path& inFilepath)
+        static XmlDocument build(const Scene& inScene, const FileSystem::Path& inIdPath)
         {
-            if (inFilepath.isEmpty())
-            {
-                throw std::runtime_error("The track path is empty");
-            }
-
             XmlDocument document;
             XmlNode     root = document.appendChild(TAG_ID);
             Xml::addAttribute(root, VERSION_ATTRIBUTE_NAME, String::sSprint("%u", CURRENT_VERSION));
 
-            const String id = inFilepath.stem().toString();
+            const String id = inIdPath.stem().toString();
             if (!id.isEmpty())
             {
                 Xml::addAttribute(root, ID_ATTRIBUTE_NAME, id);
@@ -706,7 +713,197 @@ namespace Chicane
                 writeObject(root, *actor);
             }
 
+            return document;
+        }
+
+        void save(const Scene& inScene, const FileSystem::Path& inFilepath)
+        {
+            if (inFilepath.isEmpty())
+            {
+                throw std::runtime_error("The track path is empty");
+            }
+
+            XmlDocument document = build(inScene, inFilepath);
             Xml::save(document, inFilepath);
+        }
+
+        XmlDocument capture(const Scene& inScene)
+        {
+            return build(inScene, inScene.getFilepath());
+        }
+
+        static bool containsId(const std::vector<String>& inIds, const String& inId)
+        {
+            for (const String& id : inIds)
+            {
+                if (id.equals(inId))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        static void destroyRestored(Scene& inScene, Object* inObject)
+        {
+            if (!inObject || inObject->isTransient())
+            {
+                return;
+            }
+
+            const std::vector<Object*> attachments = inObject->getAttachments();
+            for (Object* child : attachments)
+            {
+                destroyRestored(inScene, child);
+            }
+
+            inObject->detach();
+
+            if (Actor* actor = dynamic_cast<Actor*>(inObject))
+            {
+                inScene.removeActor(actor);
+                delete actor;
+
+                return;
+            }
+
+            if (Component* component = dynamic_cast<Component*>(inObject))
+            {
+                inScene.removeComponent(component);
+                delete component;
+            }
+        }
+
+        static Object* findAttachment(Object& inParent, const String& inId)
+        {
+            if (inId.isEmpty())
+            {
+                return nullptr;
+            }
+
+            for (Object* child : inParent.getAttachments())
+            {
+                if (child && child->getId().equals(inId))
+                {
+                    return child;
+                }
+            }
+
+            return nullptr;
+        }
+
+        static void syncRestoredChildren(Scene& inScene, Object& inParent, const XmlNode& inNode)
+        {
+            std::vector<String> kept;
+
+            for (XmlNode child : inNode.getChildren())
+            {
+                if (child.empty() || !child.isElement())
+                {
+                    continue;
+                }
+
+                const String id = child.getAttribute(ID_ATTRIBUTE_NAME);
+                if (!id.isEmpty())
+                {
+                    kept.push_back(id);
+                }
+
+                Object* existing = findAttachment(inParent, id);
+                if (existing && !existing->isTransient() && !id.isEmpty())
+                {
+                    applyAttributes(*existing, child);
+                    syncRestoredChildren(inScene, *existing, child);
+
+                    continue;
+                }
+
+                spawnObject(inScene, child, &inParent);
+            }
+
+            const std::vector<Object*> attachments = inParent.getAttachments();
+            for (Object* child : attachments)
+            {
+                if (!child || child->isTransient() || child->isNative())
+                {
+                    continue;
+                }
+
+                if (containsId(kept, child->getId()))
+                {
+                    continue;
+                }
+
+                destroyRestored(inScene, child);
+            }
+        }
+
+        void restore(Scene& inScene, const XmlDocument& inDocument)
+        {
+            const DeferredLoad deferred(inScene);
+            const XmlNode      root = inDocument.getFirstChild();
+            if (root.empty() || !String(root.getName()).equals(TAG_ID))
+            {
+                throw std::runtime_error("Track root element must be " + String(TAG_ID));
+            }
+
+            const String director = root.getAttribute(DIRECTOR_ATTRIBUTE_NAME);
+            if (!director.isEmpty())
+            {
+                inScene.setDirector(director);
+            }
+
+            std::vector<String> kept;
+            for (XmlNode child : root.getChildren())
+            {
+                if (child.empty() || !child.isElement())
+                {
+                    continue;
+                }
+
+                const String id = child.getAttribute(ID_ATTRIBUTE_NAME);
+                if (!id.isEmpty())
+                {
+                    kept.push_back(id);
+                }
+            }
+
+            const std::vector<Actor*> actors = inScene.getActors();
+            for (Actor* actor : actors)
+            {
+                if (!actor || actor->isTransient() || actor->isNative())
+                {
+                    continue;
+                }
+
+                if (containsId(kept, actor->getId()))
+                {
+                    continue;
+                }
+
+                destroyRestored(inScene, actor);
+            }
+
+            for (XmlNode child : root.getChildren())
+            {
+                if (child.empty() || !child.isElement())
+                {
+                    continue;
+                }
+
+                const String id       = child.getAttribute(ID_ATTRIBUTE_NAME);
+                Actor*       existing = id.isEmpty() ? nullptr : inScene.getActor(id);
+                if (existing && !existing->isTransient())
+                {
+                    applyAttributes(*existing, child);
+                    syncRestoredChildren(inScene, *existing, child);
+
+                    continue;
+                }
+
+                spawnObject(inScene, child, nullptr);
+            }
         }
     }
 }

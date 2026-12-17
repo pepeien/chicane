@@ -160,7 +160,7 @@ namespace Editor
             }
 
             m_commandIndex[inName] = m_commands.size();
-            m_commands.push_back({inName, inMethod, bInHasArgument});
+            m_commands.push_back({bInHasArgument, inName, inMethod});
         };
 
         add("help", Chicane::String::sEmpty(), false);
@@ -299,11 +299,9 @@ namespace Editor
         Chicane::Log::info("Commands:");
         for (const ConsoleCommand& entry : m_commands)
         {
-            Chicane::Log::emmit(
-                Chicane::Color::HEX_COLOR_WHITE,
-                CONSOLE_ID,
-                entry.bHasArgument ? entry.name + " <argument>" : entry.name
-            );
+            Chicane::Log::emmit(Chicane::Color::HEX_COLOR_WHITE,
+                                CONSOLE_ID,
+                                entry.bHasArgument ? entry.name + " <argument>" : entry.name);
         }
     }
 

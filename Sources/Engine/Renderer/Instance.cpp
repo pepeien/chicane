@@ -44,8 +44,6 @@ namespace Chicane
     {
         Instance::Instance()
             : m_window(nullptr),
-              m_overlayWindow(nullptr),
-              m_overlayFrame({}),
               m_settings({}),
               m_frames({}),
               m_currentFrame(0U),
@@ -105,11 +103,6 @@ namespace Chicane
             if (inSubmit.ui)
             {
                 submitUI(*inSubmit.ui);
-            }
-
-            if (inSubmit.overlayUi)
-            {
-                submitOverlayUI(*inSubmit.overlayUi);
             }
 
             present();
@@ -179,12 +172,10 @@ namespace Chicane
             {
                 CH_TRACER_SCOPE_NAMED("Texture Stream");
 
-                m_textureStreamer.tick(
-                    currentFrame,
-                    m_textureResources,
-                    m_backend->getResourceBudget(Resource::Texture),
-                    getResolution().y
-                );
+                m_textureStreamer.tick(currentFrame,
+                                       m_textureResources,
+                                       m_backend->getResourceBudget(Resource::Texture),
+                                       getResolution().y);
             }
 
             if (m_textureResources.isDirty())
@@ -205,14 +196,6 @@ namespace Chicane
 
                 m_backend->onBeginRender();
                 m_backend->onRender(currentFrame);
-                if (m_overlayWindow)
-                {
-                    m_overlayFrame.setFeature(getFeature());
-                    m_overlayFrame.setup(m_polyResources);
-                    m_overlayFrame.setup(m_skyResource);
-                    m_backend->onRenderOverlay(m_overlayFrame);
-                    m_overlayFrame.reset();
-                }
                 m_backend->onEndRender();
             }
 
@@ -247,7 +230,7 @@ namespace Chicane
             }
 
             DrawTextureData data;
-            data.reference   = inName;
+            data.reference     = inName;
             data.bIsStreamable = false;
             loadTexture(data);
         }
@@ -366,7 +349,7 @@ namespace Chicane
                 return Draw::InvalidId;
             }
 
-            m_skyResource.exposure = inData.exposure;
+            m_skyResource.exposure   = inData.exposure;
             m_skyResource.bIsVisible = inData.bIsVisible;
 
             DrawSky sky;
@@ -395,8 +378,8 @@ namespace Chicane
             if (existing != Draw::InvalidId)
             {
                 const DrawSky& current = m_skyResource.getDraw();
-                bool           bIsSame   = current.kind == sky.kind && current.model.id == sky.model.id &&
-                             current.textures.size() == sky.textures.size();
+                bool           bIsSame = current.kind == sky.kind && current.model.id == sky.model.id &&
+                                         current.textures.size() == sky.textures.size();
                 if (bIsSame)
                 {
                     for (std::size_t index = 0; index < current.textures.size(); index++)
@@ -440,10 +423,8 @@ namespace Chicane
 
         void Instance::disableFeature(RendererFeature inFeature)
         {
-            m_features.fetch_and(
-                static_cast<std::uint16_t>(~static_cast<std::uint16_t>(inFeature)),
-                std::memory_order_relaxed
-            );
+            m_features.fetch_and(static_cast<std::uint16_t>(~static_cast<std::uint16_t>(inFeature)),
+                                 std::memory_order_relaxed);
         }
 
         void Instance::toggleFeature(RendererFeature inFeature)
@@ -493,29 +474,6 @@ namespace Chicane
             m_window = inWindow;
 
             reloadBackend();
-        }
-
-        const Window* Instance::getOverlayWindow() const
-        {
-            return m_overlayWindow;
-        }
-
-        void Instance::setOverlayWindow(const Window* inWindow)
-        {
-            m_overlayWindow = inWindow;
-
-            if (hasBackend())
-            {
-                m_backend->setOverlayWindow(inWindow);
-            }
-        }
-
-        void Instance::resizeOverlay()
-        {
-            if (hasBackend())
-            {
-                m_backend->onResizeOverlay();
-            }
         }
 
         void Instance::removeBackendLayer(const String& inId)
@@ -608,13 +566,8 @@ namespace Chicane
 
             m_backend->onInit();
 
-            if (m_overlayWindow)
-            {
-                m_backend->setOverlayWindow(m_overlayWindow);
-            }
-
             DrawTextureData screen;
-            screen.reference   = SCREEN_TARGET_ID;
+            screen.reference     = SCREEN_TARGET_ID;
             screen.bIsStreamable = false;
             loadTexture(screen);
 
@@ -743,10 +696,9 @@ namespace Chicane
                         }
                         for (std::uint8_t slot = 0; slot < TEXTURE_MATERIAL_COUNT; slot++)
                         {
-                            instance.textures[slot] = resolveTextureId(
-                                mesh.textures[slot],
-                                slot == static_cast<std::uint8_t>(TextureMaterial::Albedo)
-                            );
+                            instance.textures[slot] =
+                                resolveTextureId(mesh.textures[slot],
+                                                 slot == static_cast<std::uint8_t>(TextureMaterial::Albedo));
                         }
 
                         frame.draw(resolvePolyId(mesh.model), instance);
@@ -789,10 +741,9 @@ namespace Chicane
                 }
                 for (std::uint8_t slot = 0; slot < TEXTURE_MATERIAL_COUNT; slot++)
                 {
-                    instance.textures[slot] = resolveTextureId(
-                        mesh.textures[slot],
-                        slot == static_cast<std::uint8_t>(TextureMaterial::Albedo)
-                    );
+                    instance.textures[slot] =
+                        resolveTextureId(mesh.textures[slot],
+                                         slot == static_cast<std::uint8_t>(TextureMaterial::Albedo));
                 }
 
                 drawPoly(resolvePolyId(mesh.model), instance);
@@ -874,61 +825,6 @@ namespace Chicane
                 }
 
                 drawPoly(polygon, instance);
-            }
-        }
-
-        void Instance::submitOverlayUI(const DrawPoly2DCommand& inCommand)
-        {
-            CH_TRACER_SCOPE_NAMED("Overlay UI Submit");
-
-            for (const DrawPoly2DCommandFill& fill : inCommand.fills)
-            {
-                DrawPoly2DInstance instance = fill.instance;
-
-                if (fill.bHasTexture)
-                {
-                    instance.texture = findTexture(fill.texture);
-
-                    if (instance.texture <= Draw::InvalidId)
-                    {
-                        instance.texture = resolveTextureId(fill.texture, true);
-                    }
-                }
-
-                instance.glyph = findGlyph(fill.glyph);
-
-                if (instance.glyph <= Draw::InvalidId && fill.glyphOutline && !fill.glyphOutline->empty())
-                {
-                    DrawGlyphData data;
-                    data.reference = fill.glyph;
-                    data.boundsMin = fill.glyphMin;
-                    data.boundsMax = fill.glyphMax;
-                    data.points    = *fill.glyphOutline;
-
-                    instance.glyph = loadGlyph(data);
-                }
-
-                Draw::Id polygon = findPoly(DrawPolyType::e2D, fill.polygon);
-
-                if (polygon <= Draw::InvalidId)
-                {
-                    DrawPolyData data;
-                    data.reference = fill.polygon;
-
-                    if (fill.vertices)
-                    {
-                        data.vertices = *fill.vertices;
-                    }
-
-                    if (fill.indices)
-                    {
-                        data.indices = *fill.indices;
-                    }
-
-                    polygon = loadPoly(DrawPolyType::e2D, data);
-                }
-
-                m_overlayFrame.draw(polygon, instance);
             }
         }
 

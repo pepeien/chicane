@@ -13,7 +13,7 @@ void Scene::onLoad()
 
     if (Chicane::Director* director = getDirector())
     {
-        director->play();
+        director->load();
     }
 }
 

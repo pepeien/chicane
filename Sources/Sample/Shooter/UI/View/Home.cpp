@@ -1,6 +1,5 @@
 #include "Sample/Shooter/UI/View/Home.reflected.hpp"
 
-#include <Chicane/Runtime/Application.hpp>
 #include <Chicane/Runtime/Instance.hpp>
 #include <Chicane/Runtime/Scene.hpp>
 
@@ -19,7 +18,13 @@ HomeView::HomeView(Chicane::Box::Engine* inBox)
 
 void HomeView::onRestart()
 {
-    const std::shared_ptr<Chicane::Scene> scene = Chicane::Application::sInstance().getInstance().getScene();
+    Chicane::Instance* instance = getInstance();
+    if (!instance)
+    {
+        return;
+    }
+
+    const std::shared_ptr<Chicane::Scene> scene = instance->getScene();
     if (!scene)
     {
         return;

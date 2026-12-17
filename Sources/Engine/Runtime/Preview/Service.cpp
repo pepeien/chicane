@@ -228,9 +228,9 @@ namespace Chicane
         return path;
     }
 
-    FileSystem::Path PreviewService::writeGroupMesh(
-        const Box::Mesh& inSource, const Box::MeshGroup& inGroup, const FileSystem::Path& inAsset
-    )
+    FileSystem::Path PreviewService::writeGroupMesh(const Box::Mesh&        inSource,
+                                                    const Box::MeshGroup&   inGroup,
+                                                    const FileSystem::Path& inAsset)
     {
         std::error_code             error;
         const std::filesystem::path directory = std::filesystem::temp_directory_path() / "chicane-preview";
@@ -264,9 +264,10 @@ namespace Chicane
         return path;
     }
 
-    Actor* PreviewService::spawnMeshActor(
-        Scene& inScene, const FileSystem::Path& inMesh, const String& inId, bool bInIsTransient
-    )
+    Actor* PreviewService::spawnMeshActor(Scene&                  inScene,
+                                          const FileSystem::Path& inMesh,
+                                          const String&           inId,
+                                          bool                    bInIsTransient)
     {
         Actor* actor = inScene.createActor<Actor>();
 
@@ -454,8 +455,7 @@ namespace Chicane
                     inScene.removeActor(actor);
                     delete actor;
                 }
-            }
-        );
+            });
     }
 
     void PreviewService::removeTempFiles()

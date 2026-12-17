@@ -23,16 +23,15 @@ namespace Editor
         LIcon();
 
     protected:
+        bool onBeginRender(const Chicane::Renderer::Frame&) override;
         void onInit() override;
         void onDestruction() override;
-
-        bool onBeginRender(const Chicane::Renderer::Frame&) override;
         void onRender(const Chicane::Renderer::Frame& inFrame, void* inData = nullptr) override;
 
     private:
+        bool shouldDraw(const Chicane::Component* inComponent) const;
         void loadTextures();
         Chicane::Renderer::Draw::Id findIcon(const Chicane::String& inReference) const;
-        bool shouldDraw(const Chicane::Component* inComponent) const;
         float iconSize(const Chicane::Object* inComponent) const;
         void drawIcon(
             Chicane::Renderer::RHI::Frame* inFrame,

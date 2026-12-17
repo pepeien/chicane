@@ -27,14 +27,14 @@ namespace Chicane
             using Slots = std::array<std::size_t, StylePropertyTable::COUNT>;
 
         public:
-            static constexpr inline const std::size_t INVALID_SLOT = static_cast<std::size_t>(-1);
-
-        public:
             StyleAnimator();
 
         public:
+            bool hasTween(StylePropertyId inId) const;
+            bool readTween(StylePropertyId inId, float* outValues) const;
+            bool hasPlayer() const;
+            bool isIdle() const;
             void tick(float inDeltaTime);
-
             void tween(
                 StylePropertyId           inId,
                 const float*              inFrom,
@@ -43,39 +43,30 @@ namespace Chicane
                 float                     inDelay,
                 const Drift::EasingCurve& inEasing
             );
-
-            bool hasTween(StylePropertyId inId) const;
-            bool readTween(StylePropertyId inId, float* outValues) const;
             void stopTween(StylePropertyId inId);
             void stopTweens();
-
             const std::vector<StyleAnimatorTween>& getTweens() const;
-
             void play(const Drift::Clip& inClip);
-            bool hasPlayer() const;
             Drift::Player* getPlayer();
             const Drift::Player* getPlayer() const;
             void stopPlayer();
-
             const std::vector<StyleAnimatorTrack>& getPlayerTracks() const;
-
             void stop();
-            bool isIdle() const;
-
             StylePropertyDirty getDirty() const;
 
         private:
             void refreshDirty();
 
+        public:
+            static constexpr inline const std::size_t INVALID_SLOT = static_cast<std::size_t>(-1);
+
         private:
+            bool                            m_bHasPlayer;
             Mask                            m_active;
             Slots                           m_slots;
             std::vector<StyleAnimatorTween> m_tweens;
-
             Drift::Player                   m_player;
             std::vector<StyleAnimatorTrack> m_playerTracks;
-            bool                            m_bHasPlayer;
-
             StylePropertyDirty              m_dirty;
         };
     }

@@ -21,37 +21,19 @@ namespace Chicane
         class CHICANE_BOX Font : public Asset
         {
         public:
-            // File
-            static constexpr inline const char* EXTENSION = ".bfon";
-
-            // Tag
-            static constexpr inline const char* TAG = "Font";
-
-            // Attributes
-            static constexpr inline const char* VENDOR_ATTRIBUTE_NAME = "vendor";
-            static constexpr inline const char* DEFAULT_SOURCE        = "Assets/Engine/Fonts/Lexend.bfon";
-
-            // Value
-            static constexpr inline const float BASE_SIZE = 16.0f;
-
-        public:
-            static FontVendor sParseVendor(const String& inValue);
-            static const String& sGetVendorExtension(FontVendor inValue);
-
-        public:
             Font(const FileSystem::Path& inFilepath);
             virtual ~Font() = default;
 
         public:
+            static FontVendor sParseVendor(const String& inValue);
+            static const String& sGetVendorExtension(FontVendor inValue);
             FontVendor getVendor() const;
             void setVendor(const String& inValue);
             void setVendor(FontVendor inValue);
-
             const FontFamily& getData() const;
             const FontFamily& getData(float inWeight) const;
             void setData(const FileSystem::Path& inFilepath);
             void setData(const FontRaw& inValue);
-
             std::vector<const FontFamily*> getInstances() const;
 
         private:
@@ -59,9 +41,19 @@ namespace Chicane
             void fetchDataFromXML();
             void rebuildInstances();
             void bakePreview();
-
             FontFamily parseData(const FontRaw& inValue) const;
             FontFamily parseData(const FontRaw& inValue, float inWeight) const;
+
+        public:
+            // File
+            static constexpr inline const char* EXTENSION = ".bfon";
+            // Tag
+            static constexpr inline const char* TAG = "Font";
+            // Attributes
+            static constexpr inline const char* VENDOR_ATTRIBUTE_NAME = "vendor";
+            static constexpr inline const char* DEFAULT_SOURCE        = "Assets/Engine/Fonts/Lexend.bfon";
+            // Value
+            static constexpr inline const float BASE_SIZE = 16.0f;
 
         private:
             FontVendor                          m_vendor;

@@ -85,13 +85,11 @@ namespace Chicane
             return true;
         }
 
-        bool intersectsRadial(
-            const Vec3&     inOrigin,
-            const Vec3&     inDestination,
-            const Bounds3D& inBounds,
-            float           inRadiusAtFraction,
-            float&          outEnter
-        )
+        bool intersectsRadial(const Vec3&     inOrigin,
+                              const Vec3&     inDestination,
+                              const Bounds3D& inBounds,
+                              float           inRadiusAtFraction,
+                              float&          outEnter)
         {
             const Vec3 center   = inBounds.getCenter();
             float      fraction = 0.0f;
@@ -106,13 +104,11 @@ namespace Chicane
             return true;
         }
 
-        void fillResponse(
-            SceneTraceResponse& outResponse,
-            const Vec3&         inOrigin,
-            const Vec3&         inDestination,
-            const Bounds3D&     inBounds,
-            float               inEnter
-        )
+        void fillResponse(SceneTraceResponse& outResponse,
+                          const Vec3&         inOrigin,
+                          const Vec3&         inDestination,
+                          const Bounds3D&     inBounds,
+                          float               inEnter)
         {
             const Vec3  delta  = inDestination - inOrigin;
             const float length = std::sqrt(lengthSquared(delta));

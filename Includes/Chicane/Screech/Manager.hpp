@@ -4,16 +4,17 @@
 #include <vector>
 
 #include "Chicane/Screech.hpp"
+#include "Chicane/Screech/Device.hpp"
 
 namespace Chicane
 {
     namespace Screech
     {
-        class Device;
         struct Sound;
 
         class CHICANE_SCREECH Manager
         {
+
             friend struct Sound;
 
         public:

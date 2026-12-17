@@ -15,10 +15,10 @@ namespace Chicane
             struct CHICANE_RENDERER SamplerCreateInfo
             {
             public:
+                bool           bHasMip     = false;
                 SamplerFilter  minFilter   = SamplerFilter::Linear;
                 SamplerFilter  magFilter   = SamplerFilter::Linear;
                 SamplerAddress address     = SamplerAddress::ClampToEdge;
-                bool           bHasMip     = false;
                 Color::Rgba    borderColor = {};
             };
         }

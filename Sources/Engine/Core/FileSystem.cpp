@@ -179,7 +179,7 @@ namespace Chicane
             }
 
             std::filesystem::path fromAssets;
-            bool bWasFound = false;
+            bool                  bWasFound = false;
             for (const std::filesystem::path& part : absolute)
             {
                 if (!bWasFound)
@@ -366,12 +366,10 @@ namespace Chicane
             std::filesystem::rename(tempPath.toStandard(), target.toStandard(), error);
             if (error)
             {
-                std::filesystem::copy_file(
-                    tempPath.toStandard(),
-                    target.toStandard(),
-                    std::filesystem::copy_options::overwrite_existing,
-                    error
-                );
+                std::filesystem::copy_file(tempPath.toStandard(),
+                                           target.toStandard(),
+                                           std::filesystem::copy_options::overwrite_existing,
+                                           error);
                 std::error_code removeError;
                 std::filesystem::remove(tempPath.toStandard(), removeError);
                 if (error)

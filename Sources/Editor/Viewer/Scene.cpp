@@ -379,18 +379,17 @@ namespace Editor
         }
 
         const float         distance = Chicane::Box::AssetPreview::sCameraDistance(projectedSpan(size), fov, aspect);
-        const Chicane::Vec3 start    = Chicane::Box::AssetPreview::sCameraStart(
-            pivot,
-            Chicane::Box::AssetPreview::VIEW_DIRECTION * -1.0f,
-            distance
-        );
+        const Chicane::Vec3 start =
+            Chicane::Box::AssetPreview::sCameraStart(pivot,
+                                                     Chicane::Box::AssetPreview::VIEW_DIRECTION * -1.0f,
+                                                     distance);
 
         character->frame(start, pivot);
     }
 
-    void ViewerScene::appendOutline(
-        Chicane::Object* inParent, const std::vector<Chicane::Box::MeshGroup>& inGroups, bool bInHasGroups
-    )
+    void ViewerScene::appendOutline(Chicane::Object*                            inParent,
+                                    const std::vector<Chicane::Box::MeshGroup>& inGroups,
+                                    bool                                        bInHasGroups)
     {
         if (!inParent)
         {

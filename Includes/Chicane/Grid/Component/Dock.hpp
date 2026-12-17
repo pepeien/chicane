@@ -27,63 +27,45 @@ namespace Chicane
         class CHICANE_GRID Dock : public Container
         {
         public:
-            // Tag
-            static constexpr inline const char* TAG_ID = "Dock";
-
-            // Values
-            static constexpr inline const float HANDLE_THICKNESS = 10.0f;
-            static constexpr inline const float DRAG_THRESHOLD   = 6.0f;
-            static constexpr inline const float DROP_BAND_MIN    = 36.0f;
-            static constexpr inline const float DROP_BAND_RATIO  = 0.22f;
-
-            static constexpr inline const char* DEFAULT_WIDTH_SIZE  = "20em";
-            static constexpr inline const char* DEFAULT_HEIGHT_SIZE = "16em";
-
-        public:
             CH_CONSTRUCTOR()
             Dock(const XmlNode& inNode);
-
             ~Dock() override;
 
         public:
             bool onEvent(const WindowEvent& inEvent) override;
-
             void tick(float inDeltaTime) override;
 
         protected:
-            void refreshPeripherals();
             void refreshSize() override;
 
         public:
             const DockRegion* findRegion(const DockPanel* inPanel) const;
 
+        protected:
+            void refreshPeripherals();
+
         private:
             bool isHorizontal(DockSide inSide) const;
-
+            bool hitHandle(const Vec2& inLocation, DockPanel*& outPanel) const;
+            bool hitResize(const Vec2& inLocation, DockPanel*& outPanel) const;
             DockPanel* asPanel(Component* inComponent) const;
             void collectPanels(
                 std::vector<DockPanel*>& outEdges, std::vector<DockPanel*>& outFills, std::vector<DockPanel*>& outFloats
             ) const;
             void sortEdges(std::vector<DockPanel*>& inOutEdges) const;
-
             void layout();
             void claim(DockPanel* inPanel, Bounds2D& outRemaining, const Vec2& inContent, bool bInHasFill);
             void assignFill(const std::vector<DockPanel*>& inPanels, const Bounds2D& inRemaining);
             void assignFloat(DockPanel* inPanel);
             void refreshDrop();
-
-            bool hitHandle(const Vec2& inLocation, DockPanel*& outPanel) const;
-            bool hitResize(const Vec2& inLocation, DockPanel*& outPanel) const;
             Bounds2D getGapBounds(const DockRegion& inRegion) const;
             Bounds2D getContentBounds() const;
             Bounds2D getDropPreview(DockSide inSide) const;
-
             void beginResize(DockPanel* inPanel, const Vec2& inLocation);
             void updateResize(const Vec2& inLocation);
             void endResize();
             void applyResizeCursor(DockSide inSide);
             void refreshResizeCursor(const Vec2& inLocation);
-
             void beginDrag(DockPanel* inPanel, const Vec2& inLocation);
             void updateDrag(const Vec2& inLocation);
             void endDrag();
@@ -91,7 +73,6 @@ namespace Chicane
             void clearCursor();
             void raise(DockPanel* inPanel);
             DockSide pickDropSide(const Vec2& inLocation) const;
-
             float resolveGap(DockSide inSide, float inLeftover) const;
             float resolveExtent(
                 DockPanel* inPanel, const Bounds2D& inRemaining, const Vec2& inContent, bool bInHasFill
@@ -101,6 +82,17 @@ namespace Chicane
             ) const;
             float parseExtent(const String& inValue, SizeDirection inDirection, const Vec2& inContent) const;
             SizeDirection axisOf(DockSide inSide) const;
+
+        public:
+            // Tag
+            static constexpr inline const char* TAG_ID = "Dock";
+            // Values
+            static constexpr inline const float HANDLE_THICKNESS = 10.0f;
+            static constexpr inline const float DRAG_THRESHOLD   = 6.0f;
+            static constexpr inline const float DROP_BAND_MIN    = 36.0f;
+            static constexpr inline const float DROP_BAND_RATIO  = 0.22f;
+            static constexpr inline const char* DEFAULT_WIDTH_SIZE  = "20em";
+            static constexpr inline const char* DEFAULT_HEIGHT_SIZE = "16em";
 
         private:
             std::unordered_map<const DockPanel*, DockRegion> m_regions;

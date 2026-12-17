@@ -20,16 +20,11 @@ namespace Chicane
 
     public:
         bool isEmpty() const;
-
-        void addOption(const ProgramOptionSetting& inSetting);
-
-        void parse(int inParamCount, char* inParamValue[]);
-
         bool hasFlag(const String& inValue) const;
+        void addOption(const ProgramOptionSetting& inSetting);
+        void parse(int inParamCount, char* inParamValue[]);
         const Flags& getFlags() const;
-
         const Positionals& getPositionals() const;
-
         const ProgramOption::List& getOptions() const;
         const ProgramOption* getOption(const String& inName) const;
 

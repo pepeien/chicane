@@ -186,9 +186,9 @@ namespace Chicane
             return static_cast<DockPanel*>(inComponent);
         }
 
-        void Dock::collectPanels(
-            std::vector<DockPanel*>& outEdges, std::vector<DockPanel*>& outFills, std::vector<DockPanel*>& outFloats
-        ) const
+        void Dock::collectPanels(std::vector<DockPanel*>& outEdges,
+                                 std::vector<DockPanel*>& outFills,
+                                 std::vector<DockPanel*>& outFloats) const
         {
             outEdges.clear();
             outFills.clear();
@@ -243,22 +243,18 @@ namespace Chicane
                 }
             };
 
-            std::stable_sort(
-                inOutEdges.begin(),
-                inOutEdges.end(),
-                [&rank](const DockPanel* inLeft, const DockPanel* inRight)
-                { return rank(inLeft->getSide()) < rank(inRight->getSide()); }
-            );
+            std::stable_sort(inOutEdges.begin(),
+                             inOutEdges.end(),
+                             [&rank](const DockPanel* inLeft, const DockPanel* inRight)
+                             { return rank(inLeft->getSide()) < rank(inRight->getSide()); });
         }
 
         void Dock::layout()
         {
             m_regions.clear();
 
-            const Vec2 content(
-                std::max(0.0f, m_size.x - style.insetHorizontal()),
-                std::max(0.0f, m_size.y - style.insetVertical())
-            );
+            const Vec2 content(std::max(0.0f, m_size.x - style.insetHorizontal()),
+                               std::max(0.0f, m_size.y - style.insetVertical()));
 
             Bounds2D remaining;
             remaining.set(0.0f, 0.0f, content.y, content.x);
@@ -341,8 +337,10 @@ namespace Chicane
                 const float leftover = std::max(0.0f, (outRemaining.bottom - extent) - outRemaining.top);
                 const float gap      = resolveGap(side, leftover);
 
-                region.box
-                    .set(outRemaining.bottom - extent, outRemaining.left, outRemaining.bottom, outRemaining.right);
+                region.box.set(outRemaining.bottom - extent,
+                               outRemaining.left,
+                               outRemaining.bottom,
+                               outRemaining.right);
                 region.gap.set(region.box.top - gap, outRemaining.left, region.box.top, outRemaining.right);
                 region.bCanResize   = inPanel->isResizable() && gap > 0.0f;
                 outRemaining.bottom = region.box.top - gap;
@@ -368,12 +366,10 @@ namespace Chicane
             const float height        = inRemaining.bottom - inRemaining.top;
             const bool  bShouldSplitX = width >= height;
             const float gap           = std::max(0.0f, bShouldSplitX ? style.gap.left.get() : style.gap.top.get());
-            const float usable        = std::max(
-                0.0f,
-                (bShouldSplitX ? width : height) -
-                    gap * static_cast<float>(inPanels.size() > 0 ? inPanels.size() - 1 : 0)
-            );
-            const float slice = usable / static_cast<float>(inPanels.size());
+            const float usable = std::max(0.0f,
+                                          (bShouldSplitX ? width : height) -
+                                              gap * static_cast<float>(inPanels.size() > 0 ? inPanels.size() - 1 : 0));
+            const float slice  = usable / static_cast<float>(inPanels.size());
 
             for (std::size_t i = 0; i < inPanels.size(); i++)
             {
@@ -542,27 +538,21 @@ namespace Chicane
             const Vec2 origin = getDrawPosition();
 
             Bounds2D result;
-            result.set(
-                origin.y + style.insetTop(),
-                origin.x + style.insetLeft(),
-                origin.y + style.insetTop() + std::max(0.0f, m_size.y - style.insetVertical()),
-                origin.x + style.insetLeft() + std::max(0.0f, m_size.x - style.insetHorizontal())
-            );
+            result.set(origin.y + style.insetTop(),
+                       origin.x + style.insetLeft(),
+                       origin.y + style.insetTop() + std::max(0.0f, m_size.y - style.insetVertical()),
+                       origin.x + style.insetLeft() + std::max(0.0f, m_size.x - style.insetHorizontal()));
 
             return result;
         }
 
         Bounds2D Dock::getDropPreview(DockSide inSide) const
         {
-            const Vec2 content(
-                std::max(0.0f, m_size.x - style.insetHorizontal()),
-                std::max(0.0f, m_size.y - style.insetVertical())
-            );
+            const Vec2 content(std::max(0.0f, m_size.x - style.insetHorizontal()),
+                               std::max(0.0f, m_size.y - style.insetVertical()));
 
-            const Vec2 band(
-                std::max(DROP_BAND_MIN, content.x * DROP_BAND_RATIO),
-                std::max(DROP_BAND_MIN, content.y * DROP_BAND_RATIO)
-            );
+            const Vec2 band(std::max(DROP_BAND_MIN, content.x * DROP_BAND_RATIO),
+                            std::max(DROP_BAND_MIN, content.y * DROP_BAND_RATIO));
 
             Bounds2D result;
             result.set(0.0f, 0.0f, content.y, content.x);
@@ -742,10 +732,8 @@ namespace Chicane
             }
 
             const Vec2 origin(getDrawPosition().x + style.insetLeft(), getDrawPosition().y + style.insetTop());
-            const Vec2 content(
-                std::max(0.0f, m_size.x - style.insetHorizontal()),
-                std::max(0.0f, m_size.y - style.insetVertical())
-            );
+            const Vec2 content(std::max(0.0f, m_size.x - style.insetHorizontal()),
+                               std::max(0.0f, m_size.y - style.insetVertical()));
 
             Vec2 size = m_drag.panel->getFloatSize();
             if (size.x <= 0.0f || size.y <= 0.0f)
@@ -840,10 +828,8 @@ namespace Chicane
             }
 
             const Vec2 size(content.right - content.left, content.bottom - content.top);
-            const Vec2 band(
-                std::max(DROP_BAND_MIN, size.x * DROP_BAND_RATIO),
-                std::max(DROP_BAND_MIN, size.y * DROP_BAND_RATIO)
-            );
+            const Vec2 band(std::max(DROP_BAND_MIN, size.x * DROP_BAND_RATIO),
+                            std::max(DROP_BAND_MIN, size.y * DROP_BAND_RATIO));
 
             const float left   = inLocation.x - content.left;
             const float right  = content.right - inLocation.x;
@@ -905,9 +891,10 @@ namespace Chicane
             return std::clamp(gap, 0.0f, std::max(0.0f, inLeftover));
         }
 
-        float Dock::resolveExtent(
-            DockPanel* inPanel, const Bounds2D& inRemaining, const Vec2& inContent, bool bInHasFill
-        ) const
+        float Dock::resolveExtent(DockPanel*      inPanel,
+                                  const Bounds2D& inRemaining,
+                                  const Vec2&     inContent,
+                                  bool            bInHasFill) const
         {
             const SizeDirection direction = axisOf(inPanel->getSide());
             float               available = isHorizontal(inPanel->getSide()) ? (inRemaining.right - inRemaining.left)
@@ -918,12 +905,10 @@ namespace Chicane
                 available = std::max(0.0f, available - parseExtent(DockPanel::DEFAULT_MIN_SIZE, direction, inContent));
             }
 
-            const float minExtent = resolveLimit(
-                inPanel->getMinSizeValue(),
-                direction,
-                inContent,
-                parseExtent(DockPanel::DEFAULT_MIN_SIZE, direction, inContent)
-            );
+            const float minExtent = resolveLimit(inPanel->getMinSizeValue(),
+                                                 direction,
+                                                 inContent,
+                                                 parseExtent(DockPanel::DEFAULT_MIN_SIZE, direction, inContent));
             const float maxExtent = resolveLimit(inPanel->getMaxSizeValue(), direction, inContent, available);
 
             float extent = available;
@@ -945,9 +930,10 @@ namespace Chicane
             return std::clamp(extent, std::min(minExtent, available), std::min(maxExtent, available));
         }
 
-        float Dock::resolveLimit(
-            const String& inValue, SizeDirection inDirection, const Vec2& inContent, float inFallback
-        ) const
+        float Dock::resolveLimit(const String& inValue,
+                                 SizeDirection inDirection,
+                                 const Vec2&   inContent,
+                                 float         inFallback) const
         {
             if (inValue.isEmpty())
             {

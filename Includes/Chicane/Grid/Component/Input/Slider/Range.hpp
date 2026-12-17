@@ -19,17 +19,6 @@ namespace Chicane
         class CHICANE_GRID InputRangeSlider : public Container
         {
         public:
-            static constexpr inline const char* TAG_ID = "Input::RangeSlider";
-
-            static constexpr inline const char* LOW_ATTRIBUTE_NAME       = "low";
-            static constexpr inline const char* HIGH_ATTRIBUTE_NAME      = "high";
-            static constexpr inline const char* MIN_ATTRIBUTE_NAME       = "min";
-            static constexpr inline const char* MAX_ATTRIBUTE_NAME       = "max";
-            static constexpr inline const char* STEP_ATTRIBUTE_NAME      = "step";
-            static constexpr inline const char* PRECISION_ATTRIBUTE_NAME = "precision";
-            static constexpr inline const char* ON_INPUT_ATTRIBUTE_NAME  = "onInput";
-
-        public:
             CH_CONSTRUCTOR()
             InputRangeSlider(const XmlNode& inNode);
 
@@ -42,17 +31,17 @@ namespace Chicane
         public:
             CH_FUNCTION()
             void setLow(float inValue);
-
             CH_FUNCTION()
             void setHigh(float inValue);
-
             CH_FUNCTION()
             void commitLowText();
-
             CH_FUNCTION()
             void commitHighText();
 
         private:
+            bool isEditing() const;
+            bool isEditingLow() const;
+            bool isEditingHigh() const;
             void refreshRange();
             void applyAt(const Vec2& inLocation);
             void applyRange(float inLow, float inHigh, InputRangeSliderDrag inMode);
@@ -62,47 +51,43 @@ namespace Chicane
             void refreshPercents();
             void refreshValueText();
             InputRangeSliderDrag hitDrag(const Vec2& inLocation) const;
-            bool isEditing() const;
-            bool isEditingLow() const;
-            bool isEditingHigh() const;
             float gap() const;
 
         public:
+            static constexpr inline const char* TAG_ID = "Input::RangeSlider";
+            static constexpr inline const char* LOW_ATTRIBUTE_NAME       = "low";
+            static constexpr inline const char* HIGH_ATTRIBUTE_NAME      = "high";
+            static constexpr inline const char* MIN_ATTRIBUTE_NAME       = "min";
+            static constexpr inline const char* MAX_ATTRIBUTE_NAME       = "max";
+            static constexpr inline const char* STEP_ATTRIBUTE_NAME      = "step";
+            static constexpr inline const char* PRECISION_ATTRIBUTE_NAME = "precision";
+            static constexpr inline const char* ON_INPUT_ATTRIBUTE_NAME  = "onInput";
             CH_FIELD()
             float low;
-
             CH_FIELD()
             float high;
-
             CH_FIELD()
             float min;
-
             CH_FIELD()
             float max;
-
             CH_FIELD()
             float step;
-
             CH_FIELD()
             float lowPercent;
-
             CH_FIELD()
             float spanPercent;
-
             CH_FIELD()
             int precision;
-
             CH_FIELD()
             String lowText;
-
             CH_FIELD()
             String highText;
 
         private:
+            bool                 m_bIsEdited;
             InputRangeSliderDrag m_drag;
             float                m_spanWidth;
             float                m_grabOffset;
-            bool                 m_bIsEdited;
         };
     }
 }

@@ -19,18 +19,7 @@ namespace Chicane
         public:
             void onInit() override;
             void onDestruction() override;
-
             void onLoad(DrawPolyType inType, const DrawPolyResource& inResource) override;
-
-            RHI::Buffer                                  modelVertexBuffer;
-            RHI::Buffer                                  modelIndexBuffer;
-            RHI::Image                                   shadowImage;
-            std::array<RHI::Image, SHADOW_CASCADE_COUNT> shadowLayerViews = {};
-            RHI::Sampler                                 shadowSampler;
-            RHI::Image                                   skyImage;
-            RHI::Sampler                                 skySampler;
-            RHI::Image                                   skyPanoramaImage;
-            RHI::Sampler                                 skyPanoramaSampler;
 
         private:
             void buildModelBuffers();
@@ -42,6 +31,17 @@ namespace Chicane
             void buildSkyPanoramaImage();
             void destroySkyPanoramaImage();
             void buildLayers();
+
+        public:
+            RHI::Buffer                                  modelVertexBuffer;
+            RHI::Buffer                                  modelIndexBuffer;
+            RHI::Image                                   shadowImage;
+            std::array<RHI::Image, SHADOW_CASCADE_COUNT> shadowLayerViews = {};
+            RHI::Sampler                                 shadowSampler;
+            RHI::Image                                   skyImage;
+            RHI::Sampler                                 skySampler;
+            RHI::Image                                   skyPanoramaImage;
+            RHI::Sampler                                 skyPanoramaSampler;
         };
     }
 }

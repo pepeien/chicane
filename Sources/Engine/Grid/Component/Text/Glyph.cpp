@@ -81,14 +81,12 @@ namespace Chicane
             return m_glyph != nullptr;
         }
 
-        void TextGlyph::configure(
-            const Box::FontGlyph* inGlyph,
-            float                 inFontSize,
-            float                 inLetterSpacing,
-            const Color::Rgba&    inColor,
-            const Vec2&           inRelative,
-            float                 inAscender
-        )
+        void TextGlyph::configure(const Box::FontGlyph* inGlyph,
+                                  float                 inFontSize,
+                                  float                 inLetterSpacing,
+                                  const Color::Rgba&    inColor,
+                                  const Vec2&           inRelative,
+                                  float                 inAscender)
         {
             m_glyph = inGlyph;
 
@@ -113,10 +111,8 @@ namespace Chicane
 
             setScale((max.x - min.x) * scale, (max.y - min.y) * scale);
             setSize(advance, height);
-            setOffset(
-                ((min.x + max.x) * 0.5f * scale) - (advance * 0.5f),
-                (height * 0.5f) - ascender + ((min.y + max.y) * 0.5f * scale)
-            );
+            setOffset(((min.x + max.x) * 0.5f * scale) - (advance * 0.5f),
+                      (height * 0.5f) - ascender + ((min.y + max.y) * 0.5f * scale));
 
             style.width.value.set(advance);
             style.height.value.set(height);

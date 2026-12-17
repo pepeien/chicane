@@ -22,18 +22,10 @@ namespace Chicane
             using List = std::vector<std::unique_ptr<Module>>;
 
         public:
-            static Module* sCreate(const XmlNode& inNode);
-
-        public:
             Module();
-
             CH_CONSTRUCTOR()
             Module(const XmlNode& inNode);
-
             virtual ~Module();
-
-        public:
-            void onAttributeSync() override;
 
         public:
             virtual void onAttributeRefresh();
@@ -43,14 +35,18 @@ namespace Chicane
             ) const;
 
         public:
+            void onAttributeSync() override;
+
+        public:
+            static Module* sCreate(const XmlNode& inNode);
             const String& getTag() const;
 
         protected:
             void watchRefresh(const String& inName);
 
         protected:
-            String m_tag;
             bool   m_bIsRefreshing;
+            String m_tag;
         };
     }
 }

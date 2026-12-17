@@ -42,26 +42,23 @@ namespace Chicane
         ReflectionTypeMethodInfo();
 
     public:
+        bool isIterable() const;
+        bool containsName(const String& inValue) const;
+        bool isTransient() const;
         std::any invoke(void* inInstance, Params inParams = {}) const;
         String toString(const std::any& inValue) const;
         String toString(const std::any& inValue, const String& inPath) const;
-
         const ReflectionTypeInfo* findReturnType() const;
         const void* unpack(const std::any& inValue) const;
-
-        bool isIterable() const;
         ReflectionFieldAccessor makeAccessor(const std::any& inValue) const;
-
-        bool containsName(const String& inValue) const;
         const String& getName() const;
-        bool isTransient() const;
 
     public:
+        bool                    bIsIterable;
+        bool                    bIsStatic;
         ReflectionProperty      property;
         String                  returnType;
         std::vector<String>     paramTypes;
-        bool                    bIsIterable;
-        bool                    bIsStatic;
         TypeIndex               returnTypeIndex;
         TypeIndex               elementIndex;
         std::size_t             returnSize;

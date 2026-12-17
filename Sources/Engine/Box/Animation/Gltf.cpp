@@ -27,9 +27,9 @@ namespace Chicane
                 return String::sSprint("Animation_%u", inIndex);
             }
 
-            static AnimationClip parseAnimation(
-                const Document& inDocument, const tg3_animation& inAnimation, const String& inId
-            )
+            static AnimationClip parseAnimation(const Document&      inDocument,
+                                                const tg3_animation& inAnimation,
+                                                const String&        inId)
             {
                 const tg3_model& model = inDocument.get();
 
@@ -73,9 +73,8 @@ namespace Chicane
 
                 if (curves.empty())
                 {
-                    throw std::runtime_error(
-                        "The glTF animation [" + toString(inAnimation.name).toStandard() + "] has no bone tracks"
-                    );
+                    throw std::runtime_error("The glTF animation [" + toString(inAnimation.name).toStandard() +
+                                             "] has no bone tracks");
                 }
 
                 AnimationClip clip(inId.isEmpty() ? toString(inAnimation.name) : inId);
@@ -98,9 +97,9 @@ namespace Chicane
                     times.erase(std::unique(times.begin(), times.end()), times.end());
 
                     AnimationTrack track(inDocument.nodeName(nodeIndex));
-                    const bool bIsStep = (nodeCurves.translation.times.empty() || nodeCurves.translation.bIsStep) &&
-                                      (nodeCurves.rotation.times.empty() || nodeCurves.rotation.bIsStep) &&
-                                      (nodeCurves.scale.times.empty() || nodeCurves.scale.bIsStep);
+                    const bool     bIsStep = (nodeCurves.translation.times.empty() || nodeCurves.translation.bIsStep) &&
+                                             (nodeCurves.rotation.times.empty() || nodeCurves.rotation.bIsStep) &&
+                                             (nodeCurves.scale.times.empty() || nodeCurves.scale.bIsStep);
 
                     for (const float time : times)
                     {
@@ -108,11 +107,9 @@ namespace Chicane
                         keyframe.time   = Time::sFromSeconds(time);
                         keyframe.easing = bIsStep ? "Step" : "";
                         keyframe.transform.setTranslation(
-                            sampleVector(nodeCurves.translation, rest.getTranslation(), time)
-                        );
+                            sampleVector(nodeCurves.translation, rest.getTranslation(), time));
                         keyframe.transform.setRotation(
-                            sampleRotation(nodeCurves.rotation, rest.getRotation().get(), time)
-                        );
+                            sampleRotation(nodeCurves.rotation, rest.getRotation().get(), time));
                         keyframe.transform.setScale(sampleVector(nodeCurves.scale, rest.getScale(), time));
                         track.addKeyframe(keyframe);
 
@@ -127,9 +124,8 @@ namespace Chicane
 
                 if (clip.tracks.empty())
                 {
-                    throw std::runtime_error(
-                        "The glTF animation [" + toString(inAnimation.name).toStandard() + "] has no bone tracks"
-                    );
+                    throw std::runtime_error("The glTF animation [" + toString(inAnimation.name).toStandard() +
+                                             "] has no bone tracks");
                 }
 
                 return clip;
@@ -157,9 +153,8 @@ namespace Chicane
                 const tg3_animation* animation = findAnimation(document.get(), inId);
                 if (!animation)
                 {
-                    throw std::runtime_error(
-                        "The glTF file [" + inFilepath.toString().toStandard() + "] has no animations"
-                    );
+                    throw std::runtime_error("The glTF file [" + inFilepath.toString().toStandard() +
+                                             "] has no animations");
                 }
 
                 return parseAnimation(document, *animation, inId);
@@ -171,10 +166,8 @@ namespace Chicane
                 const tg3_model& model = document.get();
                 if (inIndex >= model.animations_count)
                 {
-                    throw std::runtime_error(
-                        "The glTF file [" + inFilepath.toString().toStandard() + "] has no animation at index " +
-                        std::to_string(inIndex)
-                    );
+                    throw std::runtime_error("The glTF file [" + inFilepath.toString().toStandard() +
+                                             "] has no animation at index " + std::to_string(inIndex));
                 }
 
                 const tg3_animation& animation = model.animations[inIndex];

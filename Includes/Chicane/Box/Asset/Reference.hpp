@@ -18,22 +18,19 @@ namespace Chicane
             using List = std::vector<AssetReference>;
 
         public:
-            static constexpr inline const char* ASSET_SOURCE_ATTRIBUTE_NAME = "source";
-
-        public:
             AssetReference();
 
         public:
             bool isValid() const;
-
             void saveTo(XmlNode& outNode) const;
             void setFrom(const XmlNode& inNode, const FileSystem::Path& inBase = {});
-
             const FileSystem::Path& getSource() const;
             void setSource(const FileSystem::Path& inValue);
-
             const String& getReference() const;
             void setReference(const String& inValue);
+
+        public:
+            static constexpr inline const char* ASSET_SOURCE_ATTRIBUTE_NAME = "source";
 
         private:
             FileSystem::Path m_source;

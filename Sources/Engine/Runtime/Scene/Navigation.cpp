@@ -168,12 +168,10 @@ namespace Chicane
                         const Vec3  point  = actor->getTranslation();
                         const float radius = std::max(0.25f, inQuery.agentRadius);
                         const float height = std::max(1.0f, inQuery.agentHalfHeight);
-                        addBox(
-                            outObstacles,
-                            point - Vec3(radius, radius, 0.0f),
-                            point + Vec3(radius, radius, height),
-                            inQuery
-                        );
+                        addBox(outObstacles,
+                               point - Vec3(radius, radius, 0.0f),
+                               point + Vec3(radius, radius, height),
+                               inQuery);
 
                         continue;
                     }
@@ -303,11 +301,9 @@ namespace Chicane
 
             Vec3 cellCenter(const Grid& inGrid, int inX, int inY, float inZ)
             {
-                return Vec3(
-                    inGrid.originX + (static_cast<float>(inX) + 0.5f) * inGrid.cellSize,
-                    inGrid.originY + (static_cast<float>(inY) + 0.5f) * inGrid.cellSize,
-                    inZ
-                );
+                return Vec3(inGrid.originX + (static_cast<float>(inX) + 0.5f) * inGrid.cellSize,
+                            inGrid.originY + (static_cast<float>(inY) + 0.5f) * inGrid.cellSize,
+                            inZ);
             }
 
             bool gridClear(const Grid& inGrid, const Vec3& inFrom, const Vec3& inTo)
@@ -393,7 +389,7 @@ namespace Chicane
 
                 const bool bHasStartMoved = startX != originalStartX || startY != originalStartY;
                 const bool bHasGoalMoved  = goalX != originalGoalX || goalY != originalGoalY;
-                const bool bIsGoalExact  = bIsGoalInside && !bHasGoalMoved;
+                const bool bIsGoalExact   = bIsGoalInside && !bHasGoalMoved;
 
                 if (startX == goalX && startY == goalY)
                 {

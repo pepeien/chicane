@@ -6,6 +6,7 @@ namespace Chicane
 {
     class CHICANE_RUNTIME SceneTraceShapeSphere : public SceneTraceShape
     {
+
     public:
         explicit SceneTraceShapeSphere(float inRadius);
         SceneTraceShapeSphere() = default;

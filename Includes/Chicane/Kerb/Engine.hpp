@@ -26,6 +26,18 @@ namespace Chicane
             struct Implementation;
 
         public:
+            Engine();
+            ~Engine();
+            Engine(const Engine&)            = delete;
+            Engine(Engine&&)            = delete;
+
+        public:
+            Engine& operator=(const Engine&) = delete;
+            Engine& operator=(Engine&&) = delete;
+
+        public:
+            bool hasCustomPreset(CollisionPreset inPreset) const;
+            bool canCollide(ObjectLayer inA, ObjectLayer inB) const;
             // Gravity
             static const Vec3& sGetZeroGravity();
             static const Vec3& sGetMercuryGravity();
@@ -39,61 +51,39 @@ namespace Chicane
             static const Vec3& sGetNeptuneGravity();
             static const Vec3& sGetPlutoGravity();
             static const Vec3& sGetPlanetGravity(Planet inPlanet);
-
-        public:
-            Engine();
-            ~Engine();
-
-            Engine(const Engine&)            = delete;
-            Engine& operator=(const Engine&) = delete;
-
-            Engine(Engine&&)            = delete;
-            Engine& operator=(Engine&&) = delete;
-
-        public:
             void tick(float inDeltaTime); // seconds
-
             const Vec3& getGravity() const;
             void setZeroGravity();
             void setGravity(Planet inPlanet);
             void setGravity(const Vec3& inValue);
-
-            bool hasCustomPreset(CollisionPreset inPreset) const;
             void defineCollisionPreset(
                 CollisionPreset inPreset, bool bInIsSensor, const std::vector<ObjectLayer>& inLayers
             );
             CollisionPresetInfo resolveCollisionPreset(CollisionPreset inPreset, MotionType inMotion) const;
-            bool canCollide(ObjectLayer inA, ObjectLayer inB) const;
-
             Body createBody(const BodyCreateInfo& inCreateInfo);
             void setBodyOwner(Body inBody, void* inOwner);
             void* getBodyOwner(Body inBody) const;
             std::vector<BodyContact> drainBodyContacts();
-
             void activateBody(Body inBody);
             void deactivateBody(Body inBody);
             void destroyBody(Body inBody);
-
             void setBodyMotion(Body inBody, MotionType inType);
             void setBodyObjectLayer(Body inBody, ObjectLayer inLayer);
             void setBodyMass(Body inBody, float inMass, float inMassScale = 1.0f);
             void setBodyGravityFactor(Body inBody, float inFactor);
             float getBodyGravityFactor(Body inBody) const;
-
             void addBodyImpulse(Body inBody, const Vec3& inDirection, float inForce, const Vec3& inLocation);
-
             Vec3 getBodyLinearVelocity(Body inBody) const;
             void setBodyLinearVelocity(Body inBody, const Vec3& inVelocity);
             void setBodyHorizontalVelocity(Body inBody, const Vec3& inVelocity);
-
             Transform getBodyTransform(Body inBody, bool bInShouldInterpolate = false) const;
             void setBodyTransform(Body inBody, const Transform& inValue);
-
             BodyPolygon getBodyPolygon(Body inBody) const;
 
         private:
             void applyObjectLayerPair(ObjectLayer inA, ObjectLayer inB, bool bInShouldCollide);
 
+        private:
             std::unique_ptr<Implementation> m_implementation;
         };
     }

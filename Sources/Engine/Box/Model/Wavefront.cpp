@@ -9,12 +9,10 @@ namespace Chicane
     {
         namespace ModelWavefront
         {
-            void parseDataset(
-                ModelParsed&                               outResult,
-                std::unordered_map<String, std::uint32_t>& outMap,
-                const fastObjMesh*                         inMesh,
-                std::uint32_t                              inIndex
-            )
+            void parseDataset(ModelParsed&                               outResult,
+                              std::unordered_map<String, std::uint32_t>& outMap,
+                              const fastObjMesh*                         inMesh,
+                              std::uint32_t                              inIndex)
             {
                 if (!inMesh || inIndex >= inMesh->index_count)
                 {

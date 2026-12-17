@@ -26,44 +26,35 @@ namespace Chicane
             using GlyphOutlines = std::vector<float>;
 
         public:
-            static constexpr inline const Draw::Id GlyphHeaderSize = 6;
-            static constexpr inline const Draw::Id GlyphCurveSize  = 6;
-
-        public:
             bool isEmpty() const;
-
             const Draws& getDraws() const;
             const Vertex::List& getVertices() const;
             const Vertex::Indices& getIndices() const;
             const GlyphOutlines& getGlyphOutlines() const;
-
             Draw::Id findId(const DrawPolyData& inData);
             Draw::Id findId(const Draw::Reference& inReference);
-
             const DrawPoly& getDraw(const Draw::Reference& inReference);
             const DrawPoly& getDraw(Draw::Id inId);
-
             Draw::Id add(DrawPolyType inType, const DrawPolyData& inData);
-
             std::size_t getStableVertexCount() const { return m_stableVertexCount; }
             std::size_t getStableIndexCount() const { return m_stableIndexCount; }
-
             Draw::Id findGlyph(const Draw::Reference& inReference) const;
             Draw::Id addGlyph(const DrawGlyphData& inData);
-
             void reset();
 
         private:
             String generateInternalReference(DrawPolyMode inMode, Draw::Id inId) const;
 
+        public:
+            static constexpr inline const Draw::Id GlyphHeaderSize = 6;
+            static constexpr inline const Draw::Id GlyphCurveSize  = 6;
+
         private:
             Draws           m_draws    = {};
             Vertex::List    m_vertices = {};
             Vertex::Indices m_indices  = {};
-
             std::size_t     m_stableVertexCount = 0;
             std::size_t     m_stableIndexCount  = 0;
-
             Glyphs          m_glyphs        = {};
             GlyphOutlines   m_glyphOutlines = {};
         };

@@ -24,23 +24,27 @@ namespace Chicane
     public:
         XmlNode();
 
-        bool empty() const;
-        bool isEmpty() const;
-        explicit operator bool() const;
+    private:
+        explicit XmlNode(void* inNode);
 
+    public:
         bool operator==(const XmlNode& inOther) const;
         bool operator!=(const XmlNode& inOther) const;
+        explicit operator bool() const;
 
-        XmlNodeType getType() const;
+    public:
+        bool empty() const;
+        bool isEmpty() const;
         bool isElement() const;
         bool isText() const;
         bool isCData() const;
-
+        bool hasAttribute(const String& inName) const;
+        bool parseBool(const String& inName, bool bInFallback) const;
+        XmlNodeType getType() const;
         String getName() const;
         String getValue() const;
         String getText() const;
         void setText(const String& inText);
-
         XmlNode getParent() const;
         XmlNode getRoot() const;
         XmlNode getFirstChild() const;
@@ -49,32 +53,24 @@ namespace Chicane
         XmlNode getNextSibling(const String& inName) const;
         XmlNode getChild(const String& inName) const;
         XmlNode findChildByAttribute(const String& inName, const String& inValue) const;
-
         std::vector<XmlNode> getChildren() const;
         std::vector<XmlNode> getChildren(const String& inName) const;
-
         XmlNode appendChild(const String& inName);
         XmlNode prependChild(const String& inName);
         XmlNode insertChildAfter(const String& inName, const XmlNode& inAfter);
         XmlNode appendCopy(const XmlNode& inNode);
         void removeChild(const XmlNode& inNode);
-
-        bool hasAttribute(const String& inName) const;
         Attributes getAttributes() const;
         String getAttribute(const String& inName) const;
         void setAttribute(const String& inName, const String& inValue);
         void removeAttribute(const String& inName);
-
         float parseFloat(const String& inName, float inFallback) const;
-        bool parseBool(const String& inName, bool bInFallback) const;
         std::uint32_t parseUint(const String& inName, std::uint32_t inFallback) const;
         String parseString(const String& inName, const String& inFallback) const;
         Vec3 parseVec3(const String& inName, const Vec3& inFallback) const;
         Vec4 parseColor(const String& inName, const Vec4& inFallback) const;
 
     private:
-        explicit XmlNode(void* inNode);
-
         void* handle() const;
 
     private:

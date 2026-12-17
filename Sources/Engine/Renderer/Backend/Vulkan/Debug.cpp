@@ -10,12 +10,10 @@ namespace Chicane
     {
         namespace VulkanDebug
         {
-            static VKAPI_ATTR VkBool32 VKAPI_CALL callback(
-                VkDebugUtilsMessageSeverityFlagBitsEXT      inMessageSeverity,
-                VkDebugUtilsMessageTypeFlagsEXT             inMessageType,
-                const VkDebugUtilsMessengerCallbackDataEXT* inData,
-                void*                                       inUser
-            )
+            static VKAPI_ATTR VkBool32 VKAPI_CALL callback(VkDebugUtilsMessageSeverityFlagBitsEXT inMessageSeverity,
+                                                           VkDebugUtilsMessageTypeFlagsEXT        inMessageType,
+                                                           const VkDebugUtilsMessengerCallbackDataEXT* inData,
+                                                           void*                                       inUser)
             {
                 if (!inData->pMessage)
                 {
@@ -24,8 +22,8 @@ namespace Chicane
 
                 String     prefix                  = "General";
                 const bool bMessageTypePerformance = static_cast<bool>(
-                    inMessageType == VkDebugUtilsMessageTypeFlagBitsEXT::VK_DEBUG_UTILS_MESSAGE_TYPE_PERFORMANCE_BIT_EXT
-                );
+                    inMessageType ==
+                    VkDebugUtilsMessageTypeFlagBitsEXT::VK_DEBUG_UTILS_MESSAGE_TYPE_PERFORMANCE_BIT_EXT);
 
                 if (bMessageTypePerformance)
                 {
@@ -55,8 +53,7 @@ namespace Chicane
                 String     color                   = Color::HEX_COLOR_WHITE;
                 const bool bMessageSeverityWarning = static_cast<bool>(
                     inMessageSeverity ==
-                    VkDebugUtilsMessageSeverityFlagBitsEXT::VK_DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT
-                );
+                    VkDebugUtilsMessageSeverityFlagBitsEXT::VK_DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT);
 
                 if (bMessageSeverityWarning)
                 {
@@ -78,11 +75,9 @@ namespace Chicane
                 return VK_FALSE;
             }
 
-            void initMessenger(
-                vk::DebugUtilsMessengerEXT&      outDebugMessenger,
-                const vk::Instance&              inInstance,
-                const vk::DispatchLoaderDynamic& inDispatcher
-            )
+            void initMessenger(vk::DebugUtilsMessengerEXT&      outDebugMessenger,
+                               const vk::Instance&              inInstance,
+                               const vk::DispatchLoaderDynamic& inDispatcher)
             {
                 if (!IS_DEBUGGING)
                 {
@@ -103,17 +98,14 @@ namespace Chicane
                         vk::DebugUtilsMessageTypeFlagBitsEXT::ePerformance,
 
                     // Callback
-                    callback
-                );
+                    callback);
 
                 outDebugMessenger = inInstance.createDebugUtilsMessengerEXT(createInfo, nullptr, inDispatcher);
             }
 
-            void destroyMessenger(
-                vk::DebugUtilsMessengerEXT&      outDebugMessenger,
-                const vk::Instance&              inInstance,
-                const vk::DispatchLoaderDynamic& inDispatcher
-            )
+            void destroyMessenger(vk::DebugUtilsMessengerEXT&      outDebugMessenger,
+                                  const vk::Instance&              inInstance,
+                                  const vk::DispatchLoaderDynamic& inDispatcher)
             {
                 if (!IS_DEBUGGING)
                 {

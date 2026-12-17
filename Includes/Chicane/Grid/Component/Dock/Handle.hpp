@@ -14,10 +14,6 @@ namespace Chicane
         class CHICANE_GRID DockHandle : public Component
         {
         public:
-            // Tag
-            static constexpr inline const char* TAG_ID = "DockHandle";
-
-        public:
             DockHandle();
 
         public:
@@ -27,6 +23,10 @@ namespace Chicane
         public:
             void configure(const Bounds2D& inBox, const Color::Rgba& inColor);
             void hide();
+
+        public:
+            // Tag
+            static constexpr inline const char* TAG_ID = "DockHandle";
 
         private:
             float m_depthBias;

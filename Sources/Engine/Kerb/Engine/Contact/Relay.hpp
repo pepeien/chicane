@@ -15,6 +15,7 @@ namespace Chicane
     {
         class ContactRelay final : public JPH::ContactListener
         {
+
         public:
             void OnContactAdded(
                 const JPH::Body& inBody1, const JPH::Body& inBody2, const JPH::ContactManifold&, JPH::ContactSettings&

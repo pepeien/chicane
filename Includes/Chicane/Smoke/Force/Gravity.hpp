@@ -22,29 +22,22 @@ namespace Chicane
         class CHICANE_SMOKE ForceGravity : public Module
         {
         public:
-            // Tag
-            static constexpr inline const char* TAG_ID = "Force::Gravity";
-
-            // Attributes
-            static constexpr inline const char* VALUE_ATTRIBUTE_NAME = "value";
-            static constexpr inline const char* Z_ATTRIBUTE_NAME     = "z";
-
-            // Values
-            static constexpr inline const float Z_DEFAULT_VALUE = -9.8f;
-
-        public:
             ForceGravity();
-
             CH_CONSTRUCTOR()
             ForceGravity(const XmlNode& inNode);
 
         public:
             void onAttributeRefresh() override;
-
-        public:
             void tick(float inDeltaTime, Particle::List& outParticles, const PlayInfo& inPlay) override;
 
         public:
+            // Tag
+            static constexpr inline const char* TAG_ID = "Force::Gravity";
+            // Attributes
+            static constexpr inline const char* VALUE_ATTRIBUTE_NAME = "value";
+            static constexpr inline const char* Z_ATTRIBUTE_NAME     = "z";
+            // Values
+            static constexpr inline const float Z_DEFAULT_VALUE = -9.8f;
             CH_FIELD()
             Vec3 value;
         };

@@ -15,6 +15,7 @@ namespace Chicane
 {
     struct XmlDocumentImpl
     {
+
     public:
         pugi::xml_document document;
     };
@@ -145,11 +146,9 @@ namespace Chicane
                                           : FileSystem::Path(std::filesystem::absolute(inFilepath));
 
         XmlDocumentWriter writer;
-        m_impl->document.save(
-            writer,
-            "    ",
-            pugi::format_default | pugi::format_no_empty_element_tags | pugi::format_no_declaration
-        );
+        m_impl->document.save(writer,
+                              "    ",
+                              pugi::format_default | pugi::format_no_empty_element_tags | pugi::format_no_declaration);
 
         const std::size_t close = writer.data.rfind("</");
         if (close != std::string::npos && close > 0 && writer.data[close - 1] != '\n')

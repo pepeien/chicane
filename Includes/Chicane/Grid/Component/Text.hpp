@@ -17,52 +17,45 @@ namespace Chicane
         class CHICANE_GRID Text : public Scrollable
         {
         public:
-            // Tag
-            static constexpr inline const char* TAG_ID = "Text";
-
-        public:
             CH_CONSTRUCTOR()
             Text(const XmlNode& inNode);
-
             ~Text() override;
 
         public:
             void refresh() override;
-
             Vec2 getTransformPivot() const override;
 
         protected:
-            void refreshPeripherals();
             void onRefresh() override;
-
             void refreshSize() override;
             void refreshPosition() override;
 
         public:
             CH_FUNCTION()
             const String& getText() const;
-
             CH_FUNCTION()
             void setText(const String& inValue);
-
             const Vec2& getContentSize() const;
-
             std::size_t getGlyphCount() const;
             float getInsertionX(std::size_t inIndex) const;
             std::size_t getInsertionIndexAt(float inLocalX) const;
 
+        protected:
+            void refreshPeripherals();
+
         private:
             bool hasFont() const;
             bool getGlyphVisualBounds(Vec2& outMin, Vec2& outMax) const;
-
             void refreshFont();
             void refreshText();
-
             void applyContentSize();
             void applyTextAlignment(std::size_t inStart, std::size_t inEnd, float inLineWidth);
-
             void syncGlyphs();
             TextGlyph* acquireGlyph(std::size_t inIndex);
+
+        public:
+            // Tag
+            static constexpr inline const char* TAG_ID = "Text";
 
         private:
             String                  m_text;

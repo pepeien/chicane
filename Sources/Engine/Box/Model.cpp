@@ -459,14 +459,12 @@ namespace Chicane
             return false;
         }
 
-        static void accumulateTriangleTangent(
-            std::vector<Vec3>&  outTangents,
-            std::vector<Vec3>&  outBitangents,
-            const Vertex::List& inVertices,
-            Vertex::Index       inFirst,
-            Vertex::Index       inSecond,
-            Vertex::Index       inThird
-        )
+        static void accumulateTriangleTangent(std::vector<Vec3>&  outTangents,
+                                              std::vector<Vec3>&  outBitangents,
+                                              const Vertex::List& inVertices,
+                                              Vertex::Index       inFirst,
+                                              Vertex::Index       inSecond,
+                                              Vertex::Index       inThird)
         {
             if (inFirst >= inVertices.size() || inSecond >= inVertices.size() || inThird >= inVertices.size())
             {
@@ -516,14 +514,12 @@ namespace Chicane
             {
                 for (std::size_t i = 0; i + 2 < outModel.indices.size(); i += 3)
                 {
-                    accumulateTriangleTangent(
-                        tangents,
-                        bitangents,
-                        outModel.vertices,
-                        outModel.indices[i],
-                        outModel.indices[i + 1],
-                        outModel.indices[i + 2]
-                    );
+                    accumulateTriangleTangent(tangents,
+                                              bitangents,
+                                              outModel.vertices,
+                                              outModel.indices[i],
+                                              outModel.indices[i + 1],
+                                              outModel.indices[i + 2]);
                 }
             }
 
@@ -561,10 +557,8 @@ namespace Chicane
 
             std::vector<std::pair<String, ModelParsed>> entries(inValue.begin(), inValue.end());
 
-            WorkerPool::sParallel(
-                entries.size(),
-                [&entries](std::size_t index) { Model::sGenerateTangents(entries[index].second); }
-            );
+            WorkerPool::sParallel(entries.size(),
+                                  [&entries](std::size_t index) { Model::sGenerateTangents(entries[index].second); });
 
             ModelParsed::Map result;
             for (auto& [name, model] : entries)

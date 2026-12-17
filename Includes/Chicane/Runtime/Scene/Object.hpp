@@ -11,6 +11,12 @@
 #include "Chicane/Core/String.hpp"
 #include "Chicane/Core/Transformable.hpp"
 
+#include "Chicane/Box/Engine.hpp"
+#include "Chicane/Drift/Engine.hpp"
+#include "Chicane/Kerb/Engine.hpp"
+#include "Chicane/Screech/Manager.hpp"
+#include "Chicane/Smoke/Engine.hpp"
+
 #include "Chicane/Runtime.hpp"
 #include "Chicane/Runtime/Scene/Event.hpp"
 #include "Chicane/Runtime/Scene/Object/Origin.hpp"
@@ -19,26 +25,6 @@ namespace Chicane
 {
     class Instance;
     class Scene;
-    namespace Box
-    {
-        class Engine;
-    }
-    namespace Drift
-    {
-        class Engine;
-    }
-    namespace Kerb
-    {
-        class Engine;
-    }
-    namespace Screech
-    {
-        class Manager;
-    }
-    namespace Smoke
-    {
-        class Engine;
-    }
 
     CH_TYPE(Manual)
     class CHICANE_RUNTIME Object : public Transformable, public Serializable
@@ -46,28 +32,8 @@ namespace Chicane
         friend Scene;
 
     public:
-        using SpatialTransform::setRelativeTranslation;
-
-    public:
-        static constexpr inline const char* ID_ATTRIBUTE_NAME                   = "id";
-        static constexpr inline const char* RELATIVE_TRANSLATION_ATTRIBUTE_NAME = "relativeTranslation";
-        static constexpr inline const char* RELATIVE_ROTATION_ATTRIBUTE_NAME    = "relativeRotation";
-        static constexpr inline const char* RELATIVE_SCALE_ATTRIBUTE_NAME       = "relativeScale";
-        static constexpr inline const char* ABSOLUTE_TRANSLATION_ATTRIBUTE_NAME = "absoluteTranslation";
-        static constexpr inline const char* ABSOLUTE_ROTATION_ATTRIBUTE_NAME    = "absoluteRotation";
-        static constexpr inline const char* ABSOLUTE_SCALE_ATTRIBUTE_NAME       = "absoluteScale";
-
-        static constexpr inline const float DEFAULT_BOUNDS_SIZE = 1.0f;
-
-    public:
         Object();
         virtual ~Object();
-
-    protected:
-        bool beginRefresh() override;
-        void endRefresh() override;
-        void onRefresh() override;
-        void onAttributeChange(const String& inName, const String& inValue) override;
 
     protected:
         inline virtual void onLoad() { return; }
@@ -76,85 +42,65 @@ namespace Chicane
         inline virtual void onPropertyEdited(const String& inName) { return; }
         inline virtual void onAttachment(Object* inParent) { return; }
 
+    protected:
+        bool beginRefresh() override;
+        void endRefresh() override;
+        void onRefresh() override;
+        void onAttributeChange(const String& inName, const String& inValue) override;
+
     public:
         CH_FUNCTION()
         bool canTick() const;
-
-        CH_FUNCTION()
-        const String& getId() const;
-
-        CH_FUNCTION()
-        void setId(const String& inId);
-
-        CH_FUNCTION()
-        String getTypeName() const;
-
         CH_FUNCTION()
         bool isTransient() const;
-
         CH_FUNCTION()
         bool isNative() const;
-
-        ObjectOrigin getOrigin() const;
-        void setOrigin(ObjectOrigin inOrigin);
-
         CH_FUNCTION()
         bool isAttached() const;
-
         CH_FUNCTION()
         bool isDescendantOf(const Object* inAncestor) const;
-
+        bool applySerializedField(const String& inName, const String& inValue);
+        using SpatialTransform::setRelativeTranslation;
+        CH_FUNCTION()
+        const String& getId() const;
+        CH_FUNCTION()
+        void setId(const String& inId);
+        CH_FUNCTION()
+        String getTypeName() const;
+        ObjectOrigin getOrigin() const;
+        void setOrigin(ObjectOrigin inOrigin);
         CH_FUNCTION()
         Object* getParent() const;
-
         CH_FUNCTION()
         const std::vector<Object*>& getAttachments() const;
-
         CH_FUNCTION()
         void attachTo(Object* inParent);
-
         CH_FUNCTION()
         void detach();
-
         CH_FUNCTION()
         const Vec3& getTranslation() const;
-
         CH_FUNCTION()
         void setTranslation(const Vec3& inValue);
-
         CH_FUNCTION()
         void setRelativeTranslation(const Vec3& inValue);
-
         CH_FUNCTION()
         void lookAt(const Vec3& inTarget);
-
         CH_FUNCTION()
         void emit(const String& inName, const String& inData, float inMinRange, float inMaxRange);
-
         CH_FUNCTION()
         const Vec3& getCenter() const;
-
         CH_FUNCTION()
         const Vec3& getTop() const;
-
         CH_FUNCTION()
         const Vec3& getBottom() const;
-
         CH_FUNCTION()
         const Vec3& getSize() const;
-
-    public:
         std::uint64_t listen(const String& inName, std::function<void(const SceneEvent&)> inCallback);
         void unlisten(std::uint64_t inToken);
-
         void setCanTick(bool bInCanTick);
         void tick(float inDeltaTime);
-
         void setIsTransient(bool bInIsTransient);
-
         void notifyPropertyEdited(const String& inName);
-        bool applySerializedField(const String& inName, const String& inValue);
-
         template <typename T = Scene>
         T* getScene() const
         {
@@ -165,7 +111,6 @@ namespace Chicane
 
             return static_cast<T*>(m_scene);
         }
-
         Instance* getInstance() const;
         Box::Engine* getBox() const;
         Kerb::Engine* getKerb() const;
@@ -178,28 +123,35 @@ namespace Chicane
         void applyDefaultBounds();
 
     private:
-        void setScene(Scene* inScene);
-
-        void markSpatialDirty();
         bool consumeSpatialDirty();
-
+        bool isAncestorOf(const Object* inObject) const;
+        void setScene(Scene* inScene);
+        void markSpatialDirty();
         void addAttachment(Object* inObject);
         void removeAttachment(Object* inObject);
-        bool isAncestorOf(const Object* inObject) const;
+
+    public:
+        static constexpr inline const char* ID_ATTRIBUTE_NAME                   = "id";
+        static constexpr inline const char* RELATIVE_TRANSLATION_ATTRIBUTE_NAME = "relativeTranslation";
+        static constexpr inline const char* RELATIVE_ROTATION_ATTRIBUTE_NAME    = "relativeRotation";
+        static constexpr inline const char* RELATIVE_SCALE_ATTRIBUTE_NAME       = "relativeScale";
+        static constexpr inline const char* ABSOLUTE_TRANSLATION_ATTRIBUTE_NAME = "absoluteTranslation";
+        static constexpr inline const char* ABSOLUTE_ROTATION_ATTRIBUTE_NAME    = "absoluteRotation";
+        static constexpr inline const char* ABSOLUTE_SCALE_ATTRIBUTE_NAME       = "absoluteScale";
+        static constexpr inline const float DEFAULT_BOUNDS_SIZE = 1.0f;
 
     protected:
+        bool                 m_bHasLoaded;
         bool                 m_bCanTick;
         bool                 m_bCanCollide;
         ObjectOrigin         m_origin;
-
         String               m_id;
-
         Object*              m_parent;
         EventSubscription<>  m_parentSubscription;
         std::vector<Object*> m_attachments;
 
     private:
-        Scene*            m_scene;
         std::atomic<bool> m_bIsSpatialDirty;
+        Scene*            m_scene;
     };
 }

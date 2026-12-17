@@ -19,21 +19,18 @@ namespace Chicane
             StyleSize();
 
         public:
+            bool isAuto() const;
+            bool hasMin() const;
+            bool hasMax() const;
             void refresh();
-
             void setProperties(
                 const StyleRuleset::Properties& inProperties,
                 const String&                   inValueName,
                 const String&                   inMinName,
                 const String&                   inMaxName
             );
-
             void parseWith(Parser inValueParser, Parser inLimitParser);
             void copyValue(const StyleSize& inOther);
-
-            bool isAuto() const;
-            bool hasMin() const;
-            bool hasMax() const;
             void clamp(float& outValue) const;
 
         public:

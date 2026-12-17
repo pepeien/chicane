@@ -212,9 +212,8 @@ namespace Chicane
             return;
         }
 
-        const Box::Texture* texture =
-            getBox() ? getBox()->load<Box::Texture>(textures.front().getSource()) : nullptr;
-        const Image::Instance image     = texture ? texture->getData().lock() : Image::Instance();
+        const Box::Texture*   texture = getBox() ? getBox()->load<Box::Texture>(textures.front().getSource()) : nullptr;
+        const Image::Instance image   = texture ? texture->getData().lock() : Image::Instance();
         const Vec3            direction = image ? brightestPanoramaDirection(*image) : Vec3::sZero();
         if (direction.dot(direction) <= 1e-8f)
         {

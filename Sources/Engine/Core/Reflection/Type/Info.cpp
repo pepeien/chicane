@@ -6,17 +6,15 @@
 
 namespace Chicane
 {
-    ReflectionTypeInfo::ReflectionTypeInfo(
-        ReflectionProperty  inProperty,
-        std::size_t         inSize,
-        TypeIdex            inTypeIndex,
-        const Constructors& inConstructors,
-        const Methods&      inMethods,
-        const Fields&       inFields,
-        Stringifier         inStringifier,
-        AnyStringifier      inAnyStringifier,
-        AnyUnpacker         inAnyUnpacker
-    )
+    ReflectionTypeInfo::ReflectionTypeInfo(ReflectionProperty  inProperty,
+                                           std::size_t         inSize,
+                                           TypeIdex            inTypeIndex,
+                                           const Constructors& inConstructors,
+                                           const Methods&      inMethods,
+                                           const Fields&       inFields,
+                                           Stringifier         inStringifier,
+                                           AnyStringifier      inAnyStringifier,
+                                           AnyUnpacker         inAnyUnpacker)
         : property(std::move(inProperty)),
           size(inSize),
           typeIndex(inTypeIndex),
@@ -156,20 +154,18 @@ namespace Chicane
             }
         }
 
-        return {
-            offset,
-            ptrOffset,
-            field->size,
-            field->getNames(),
-            field->typeName,
-            field->typeIndex,
-            bHasCrossedPointer,
-            field->bIsIterable,
-            field->elementIndex,
-            field->iterable,
-            nullptr,
-            field->isTransient()
-        };
+        return {offset,
+                ptrOffset,
+                field->size,
+                field->getNames(),
+                field->typeName,
+                field->typeIndex,
+                bHasCrossedPointer,
+                field->bIsIterable,
+                field->elementIndex,
+                field->iterable,
+                nullptr,
+                field->isTransient()};
     }
 
     const void* ReflectionTypeInfo::unpack(const std::any& inValue) const

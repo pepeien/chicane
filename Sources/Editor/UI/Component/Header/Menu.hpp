@@ -15,10 +15,6 @@ namespace Editor
     class HeaderMenu : public Chicane::Grid::Container
     {
     public:
-        // Tag
-        static constexpr inline const char* TAG_ID = "Editor::HeaderMenu";
-
-    public:
         CH_CONSTRUCTOR()
         HeaderMenu(const Chicane::XmlNode& inNode);
 
@@ -29,39 +25,29 @@ namespace Editor
 
     public:
         CH_FUNCTION()
-        void onActivate();
-
-        CH_FUNCTION()
-        void toggle();
-
-        CH_FUNCTION()
-        void open();
-
-        CH_FUNCTION()
-        void close();
-
-        CH_FUNCTION()
         bool hasSubmenu() const;
-
         CH_FUNCTION()
         bool showChevron() const;
-
         CH_FUNCTION()
         bool hasShortcut() const;
-
         CH_FUNCTION()
         bool isChecked() const;
+        CH_FUNCTION()
+        void onActivate();
+        CH_FUNCTION()
+        void toggle();
+        CH_FUNCTION()
+        void open();
+        CH_FUNCTION()
+        void close();
 
     private:
         bool isNested() const;
         bool hasOpenSibling() const;
-
         const HeaderMenuItem* getItem() const;
         HeaderMenu* findParentMenu() const;
-
         void closeSiblings();
         void closeRoot();
-
         void ensureSubmenu();
         void refreshItem();
         void bindSubmenu();
@@ -69,22 +55,18 @@ namespace Editor
     public:
         CH_FIELD()
         bool bIsOpen;
-
         CH_FIELD()
         bool bShouldShowChevron;
-
         CH_FIELD()
         bool bHasShortcut;
-
         CH_FIELD()
         bool bIsChecked;
-
+        // Tag
+        static constexpr inline const char* TAG_ID = "Editor::HeaderMenu";
         CH_FIELD()
         Chicane::String label;
-
         CH_FIELD()
         Chicane::String shortcut;
-
         CH_FIELD()
         Chicane::String checkState;
 

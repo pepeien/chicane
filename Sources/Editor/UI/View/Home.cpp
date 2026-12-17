@@ -1,5 +1,7 @@
 #include "Editor/UI/View/Home.reflected.hpp"
 
+#include "Editor/Actor/Character.hpp"
+
 #include <cstdlib>
 #include <exception>
 
@@ -21,6 +23,7 @@
 #include <Chicane/Core/Window.hpp>
 #include <Chicane/Grid/Component/Viewport.hpp>
 #include <Chicane/Runtime/Instance.hpp>
+#include <Chicane/Runtime/Scene/Director.hpp>
 #include <Chicane/Runtime/Scene/Trace/Request.hpp>
 #include <Chicane/Runtime/Scene/Actor/Camera.hpp>
 #include <Chicane/Runtime/Scene/Actor/Light.hpp>
@@ -38,7 +41,7 @@
 #include <Chicane/Runtime/Track.hpp>
 
 #include "Editor/Scene.hpp"
-#include "Editor/Application.hpp"
+#include "Editor/Tool.hpp"
 #include "Editor/Viewer/Scene.hpp"
 #include "Editor/UI/Component/Asset/Manager.hpp"
 #include "Editor/UI/Component/Attributes.hpp"
@@ -70,7 +73,7 @@ namespace Editor
 
     static std::shared_ptr<Chicane::Scene> editorScene()
     {
-        return Application::sInstance().getHomeScene();
+        return Tool::sInstance().getHomeScene();
     }
 
     static void restoreEditorControl(const std::shared_ptr<Chicane::Scene>& inScene)
@@ -80,23 +83,30 @@ namespace Editor
             return;
         }
 
+        if (Chicane::Director* director = inScene->getDirector())
+        {
+            if (director->isPlaying() || director->isPaused())
+            {
+                return;
+            }
+        }
+
         inScene->runOnOwner(
             [inScene]()
             {
-                Application::sInstance().possess(inScene);
-                Application::sInstance().bindViewTarget(inScene, inScene.get());
-            }
-        );
+                Tool::sInstance().possess(inScene);
+                Tool::sInstance().bindViewTarget(inScene, inScene.get());
+            });
     }
 
     static std::shared_ptr<Chicane::Scene> workspaceScene(bool bInIsAssetsWorkspace)
     {
         if (bInIsAssetsWorkspace)
         {
-            return Application::sInstance().getViewerScene();
+            return Tool::sInstance().getViewerScene();
         }
 
-        return Application::sInstance().getHomeScene();
+        return Tool::sInstance().getHomeScene();
     }
 
     static Chicane::String outlinerIcon(const Chicane::Object* inObject)
@@ -248,8 +258,16 @@ namespace Editor
           m_editingOutlinerItem(nullptr),
           m_outlinerEditId(Chicane::String::sEmpty()),
           m_bIsOutlinerDirty(false),
-          m_actorOutlinerSignature(0),
-          m_componentOutlinerSignature(0),
+          m_watchedHomeScene(nullptr),
+          m_watchedViewerScene(nullptr),
+          m_homeActorSubscription({}),
+          m_homeComponentSubscription({}),
+          m_viewerActorSubscription({}),
+          m_viewerComponentSubscription({}),
+          m_homeActorSignature(0),
+          m_homeComponentSignature(0),
+          m_viewerActorSignature(0),
+          m_viewerComponentSignature(0),
           m_bIsListening(nullptr),
           m_pawnSubscription({})
     {
@@ -268,17 +286,21 @@ namespace Editor
 
         load("Assets/Editor/UI/Views/Home/Index.grid", "Assets/Editor/UI/Views/Home/Index.decal");
 
-        bindScene();
         bindController();
     }
 
     HomeView::~HomeView()
     {
+        m_homeActorSubscription.complete();
+        m_homeComponentSubscription.complete();
+        m_viewerActorSubscription.complete();
+        m_viewerComponentSubscription.complete();
         unbindController();
     }
 
     void HomeView::tick(float inDeltaTime)
     {
+        watchOutliner();
         flushPendingRebuilds();
 
         Chicane::Grid::View::tick(inDeltaTime);
@@ -308,52 +330,77 @@ namespace Editor
         return hash;
     }
 
-    void HomeView::bindScene()
+    void HomeView::watchOutliner()
     {
-        auto bind = [this](const std::shared_ptr<Chicane::Scene>& scene)
+        const auto watch = [this](const std::shared_ptr<Chicane::Scene>&  inScene,
+                                  Chicane::Scene*&                        outWatched,
+                                  Chicane::Scene::ActorsSubscription&     outActors,
+                                  Chicane::Scene::ComponentsSubscription& outComponents,
+                                  std::uint64_t&                          outActorSignature,
+                                  std::uint64_t&                          outComponentSignature)
         {
+            Chicane::Scene* scene = inScene.get();
+            if (scene == outWatched)
+            {
+                return;
+            }
+
+            outActors.complete();
+            outComponents.complete();
+            outWatched            = scene;
+            outActorSignature     = 0;
+            outComponentSignature = 0;
+
             if (!scene)
             {
                 return;
             }
 
-            scene->watchActors(
-                [this](std::vector<Chicane::Actor*> inActors)
+            outActors = scene->watchActors(
+                [this, &outActorSignature](std::vector<Chicane::Actor*> inActors)
                 {
                     const std::uint64_t signature = outlinerSignature(inActors);
-                    if (signature == m_actorOutlinerSignature)
+                    if (signature == outActorSignature)
                     {
                         return;
                     }
 
-                    m_actorOutlinerSignature = signature;
+                    outActorSignature = signature;
                     requestOutlinerRebuild();
-                }
-            );
-            scene->watchComponents(
-                [this](std::vector<Chicane::Component*> inComponents)
+                });
+            outComponents = scene->watchComponents(
+                [this, &outComponentSignature](std::vector<Chicane::Component*> inComponents)
                 {
                     const std::uint64_t signature = outlinerSignature(inComponents);
-                    if (signature == m_componentOutlinerSignature)
+                    if (signature == outComponentSignature)
                     {
                         return;
                     }
 
-                    m_componentOutlinerSignature = signature;
+                    outComponentSignature = signature;
                     requestOutlinerRebuild();
-                }
-            );
+                });
         };
 
-        bind(Application::sInstance().getHomeScene());
-        bind(Application::sInstance().getViewerScene());
+        watch(Tool::sInstance().getHomeScene(),
+              m_watchedHomeScene,
+              m_homeActorSubscription,
+              m_homeComponentSubscription,
+              m_homeActorSignature,
+              m_homeComponentSignature);
+        watch(Tool::sInstance().getViewerScene(),
+              m_watchedViewerScene,
+              m_viewerActorSubscription,
+              m_viewerComponentSubscription,
+              m_viewerActorSignature,
+              m_viewerComponentSignature);
     }
 
     void HomeView::bindController()
     {
         unbindController();
 
-        Chicane::Controller* controller = Application::sInstance().getInstance().getController();
+        Chicane::Controller* controller = Tool::sInstance().getController();
         if (!controller)
         {
             return;
@@ -365,14 +412,13 @@ namespace Editor
         m_pawnSubscription = controller->watchAttachment(
             [this, listening](Chicane::APawn* inPawn)
             {
-                if (!listening || !*listening || !inPawn)
+                if (!listening || !*listening || !dynamic_cast<Character*>(inPawn))
                 {
                     return;
                 }
 
-                bindInput(Application::sInstance().getInstance().getController());
-            }
-        );
+                bindInput(Tool::sInstance().getController());
+            });
     }
 
     void HomeView::unbindController()
@@ -394,30 +440,28 @@ namespace Editor
 
         std::shared_ptr<bool> listening = m_bIsListening;
 
-        inController->bindEvent(
-            Chicane::Input::KeyboardButton::Delete,
-            Chicane::Input::Status::Pressed,
-            [this, listening]()
-            {
-                if (!listening || !*listening)
-                {
-                    return;
-                }
+        inController->bindEvent(Chicane::Input::KeyboardButton::Delete,
+                                Chicane::Input::Status::Pressed,
+                                [this, listening]()
+                                {
+                                    if (!listening || !*listening)
+                                    {
+                                        return;
+                                    }
 
-                Chicane::Window* window = Application::sInstance().getWindow();
-                if (window && window->isTextInputActive())
-                {
-                    return;
-                }
+                                    Chicane::Window* window = Tool::sInstance().getWindow();
+                                    if (window && window->isTextInputActive())
+                                    {
+                                        return;
+                                    }
 
-                if (m_editingOutlinerItem)
-                {
-                    return;
-                }
+                                    if (m_editingOutlinerItem)
+                                    {
+                                        return;
+                                    }
 
-                onItemDelete();
-            }
-        );
+                                    onItemDelete();
+                                });
     }
 
     void HomeView::onAssetImport()
@@ -455,8 +499,7 @@ namespace Editor
                         editor->spawnMeshActor(item.path);
                     }
                 }
-            }
-        );
+            });
     }
 
     void HomeView::onThemeSwitch(Chicane::String inValue)
@@ -614,12 +657,12 @@ namespace Editor
 
         m_activeWorkspace = inValue;
 
-        if (std::shared_ptr<Scene> home = asEditorScene(Application::sInstance().getHomeScene()))
+        if (std::shared_ptr<Scene> home = asEditorScene(Tool::sInstance().getHomeScene()))
         {
             home->setSelection(nullptr);
         }
 
-        if (std::shared_ptr<ViewerScene> viewer = Application::sInstance().getViewerScene())
+        if (std::shared_ptr<ViewerScene> viewer = Tool::sInstance().getViewerScene())
         {
             viewer->setSelection(nullptr);
         }
@@ -631,12 +674,12 @@ namespace Editor
 
         if (bAssetsWorkspace)
         {
-            Application::sInstance().activateViewerScene();
+            Tool::sInstance().activateViewerScene();
         }
 
         if (!bAssetsWorkspace)
         {
-            Application::sInstance().activateHomeScene();
+            Tool::sInstance().activateHomeScene();
         }
 
         requestOutlinerRebuild();
@@ -646,11 +689,14 @@ namespace Editor
     {
         if (std::shared_ptr<Chicane::Scene> scene = editorScene())
         {
-            scene->open({});
+            scene->runOnOwner(
+                [scene]()
+                {
+                    scene->open({});
+                    restoreEditorControl(scene);
+                });
 
             onItemSelection(nullptr);
-
-            restoreEditorControl(scene);
         }
     }
 
@@ -677,16 +723,19 @@ namespace Editor
                         continue;
                     }
 
-                    scene->open(item.path);
+                    const Chicane::FileSystem::Path path = item.path;
+                    scene->runOnOwner(
+                        [scene, path]()
+                        {
+                            scene->open(path);
+                            restoreEditorControl(scene);
+                        });
 
                     onItemSelection(nullptr);
 
-                    restoreEditorControl(scene);
-
                     return;
                 }
-            }
-        );
+            });
     }
 
     void HomeView::onTrackSave()
@@ -736,8 +785,7 @@ namespace Editor
 
                     return;
                 }
-            }
-        );
+            });
     }
 
     void HomeView::onExplorerAssetDrop(Chicane::String inPath)
@@ -836,9 +884,10 @@ namespace Editor
         }
     }
 
-    void HomeView::appendOutlinerNode(
-        Chicane::Object* inObject, int inDepth, bool bInIsVisible, std::unordered_set<Chicane::Object*>& outLive
-    )
+    void HomeView::appendOutlinerNode(Chicane::Object*                      inObject,
+                                      int                                   inDepth,
+                                      bool                                  bInIsVisible,
+                                      std::unordered_set<Chicane::Object*>& outLive)
     {
         if (!inObject)
         {
@@ -853,18 +902,18 @@ namespace Editor
         if (bInIsVisible)
         {
             OutlinerNode node;
-            node.item          = inObject;
-            node.label         = inObject == m_editingOutlinerItem ? m_outlinerEditId : inObject->getId();
-            node.icon          = outlinerIcon(inObject);
-            node.indent        = Chicane::String::sSprint("%.2fem", static_cast<float>(inDepth) * 0.85f);
-            node.expandState   = !bHasChildren ? OUTLINER_EXPAND_LEAF
-                                 : bIsExpanded ? OUTLINER_EXPAND_EXPANDED
-                                               : OUTLINER_EXPAND_COLLAPSED;
-            node.bHasChildren  = bHasChildren;
-            node.bIsLeaf       = !bHasChildren;
-            node.bIsEditing    = inObject == m_editingOutlinerItem;
-            node.bShouldShowLabel    = !node.bIsEditing;
-            node.selectedState = inObject == selectedItem ? OUTLINER_SELECTED : STATE_IDLE;
+            node.item             = inObject;
+            node.label            = inObject == m_editingOutlinerItem ? m_outlinerEditId : inObject->getId();
+            node.icon             = outlinerIcon(inObject);
+            node.indent           = Chicane::String::sSprint("%.2fem", static_cast<float>(inDepth) * 0.85f);
+            node.expandState      = !bHasChildren ? OUTLINER_EXPAND_LEAF
+                                    : bIsExpanded ? OUTLINER_EXPAND_EXPANDED
+                                                  : OUTLINER_EXPAND_COLLAPSED;
+            node.bHasChildren     = bHasChildren;
+            node.bIsLeaf          = !bHasChildren;
+            node.bIsEditing       = inObject == m_editingOutlinerItem;
+            node.bShouldShowLabel = !node.bIsEditing;
+            node.selectedState    = inObject == selectedItem ? OUTLINER_SELECTED : STATE_IDLE;
             outlinerNodes.push_back(node);
         }
 
@@ -941,7 +990,7 @@ namespace Editor
         if (!id.isEmpty() && !id.equals(item->getId()))
         {
             std::shared_ptr<Chicane::Scene> scene     = workspaceScene(bIsAssetsWorkspace);
-            const bool             bHasScene = static_cast<bool>(scene);
+            const bool                      bHasScene = static_cast<bool>(scene);
 
             if (bHasScene)
             {

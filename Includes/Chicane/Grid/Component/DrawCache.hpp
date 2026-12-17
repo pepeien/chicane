@@ -13,6 +13,7 @@ namespace Chicane
     {
         struct CHICANE_GRID DrawCache
         {
+
         public:
             Vec2     position = Vec2::sZero();
             Mat3     matrix   = Mat3(1.0f);

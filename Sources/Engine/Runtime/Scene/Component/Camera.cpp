@@ -11,9 +11,9 @@ namespace Chicane
         setViewport(inSize);
     }
 
-    Transform2D CCamera::projectToScreenSpace(
-        const Object* inTarget, const Vec2& inViewport, const Vec3& inOffset
-    ) const
+    Transform2D CCamera::projectToScreenSpace(const Object* inTarget,
+                                              const Vec2&   inViewport,
+                                              const Vec3&   inOffset) const
     {
         if (inTarget == nullptr)
         {

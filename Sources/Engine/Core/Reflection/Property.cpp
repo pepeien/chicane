@@ -11,11 +11,9 @@ namespace Chicane
 
     bool ReflectionProperty::containsName(const String& inValue) const
     {
-        return std::find_if(
-                   names.begin(),
-                   names.end(),
-                   [&inValue](const String& inName) { return inName.equals(inValue); }
-               ) != names.end();
+        return std::find_if(names.begin(),
+                            names.end(),
+                            [&inValue](const String& inName) { return inName.equals(inValue); }) != names.end();
     }
 
     const String& ReflectionProperty::getName() const

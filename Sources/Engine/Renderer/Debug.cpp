@@ -33,27 +33,23 @@ namespace Chicane
 
                 const Time now;
 
-                g_traces.erase(
-                    std::remove_if(
-                        g_traces.begin(),
-                        g_traces.end(),
-                        [&](const Trace& inTrace)
-                        {
-                            if (inTrace.bIsPersistant)
-                            {
-                                return false;
-                            }
+                g_traces.erase(std::remove_if(g_traces.begin(),
+                                              g_traces.end(),
+                                              [&](const Trace& inTrace)
+                                              {
+                                                  if (inTrace.bIsPersistant)
+                                                  {
+                                                      return false;
+                                                  }
 
-                            if (inTrace.bWillExpireOneFrame)
-                            {
-                                return bInWillExpireOneFrame;
-                            }
+                                                  if (inTrace.bWillExpireOneFrame)
+                                                  {
+                                                      return bInWillExpireOneFrame;
+                                                  }
 
-                            return now >= inTrace.expireAt;
-                        }
-                    ),
-                    g_traces.end()
-                );
+                                                  return now >= inTrace.expireAt;
+                                              }),
+                               g_traces.end());
             }
 
             static void applyPush(Vertex::List inVertices, float inDuration)
@@ -62,14 +58,10 @@ namespace Chicane
 
                 if (inDuration < 0.0f)
                 {
-                    g_traces.erase(
-                        std::remove_if(
-                            g_traces.begin(),
-                            g_traces.end(),
-                            [](const Trace& inTrace) { return inTrace.bIsPersistant; }
-                        ),
-                        g_traces.end()
-                    );
+                    g_traces.erase(std::remove_if(g_traces.begin(),
+                                                  g_traces.end(),
+                                                  [](const Trace& inTrace) { return inTrace.bIsPersistant; }),
+                                   g_traces.end());
 
                     if (inVertices.empty())
                     {
@@ -143,12 +135,12 @@ namespace Chicane
 
             void push(const Vertex::List& inVertices, float inDuration)
             {
-                g_commands.push({TraceCommandKind::Push, inVertices, inDuration, false});
+                g_commands.push({false, TraceCommandKind::Push, inVertices, inDuration});
             }
 
             void prune(bool bInWillExpireOneFrame)
             {
-                g_commands.push({TraceCommandKind::Prune, {}, 0.0f, bInWillExpireOneFrame});
+                g_commands.push({bInWillExpireOneFrame, TraceCommandKind::Prune, {}, 0.0f});
                 applyCommands();
             }
 
@@ -184,8 +176,7 @@ namespace Chicane
             }
 
             static void appendTriangle(
-                Vertex::List& outVertices, const Vec3& inA, const Vec3& inB, const Vec3& inC, const Vec4& inColor
-            )
+                Vertex::List& outVertices, const Vec3& inA, const Vec3& inB, const Vec3& inC, const Vec4& inColor)
             {
                 const Vec3  edgeB  = inB - inA;
                 const Vec3  edgeC  = inC - inA;
@@ -241,20 +232,18 @@ namespace Chicane
             {
                 constexpr float kGolden = 1.6180339887498948482f;
 
-                const std::array<Vec3, 12> poles = {
-                    normalized(Vec3(-1.0f, kGolden, 0.0f)),
-                    normalized(Vec3(1.0f, kGolden, 0.0f)),
-                    normalized(Vec3(-1.0f, -kGolden, 0.0f)),
-                    normalized(Vec3(1.0f, -kGolden, 0.0f)),
-                    normalized(Vec3(0.0f, -1.0f, kGolden)),
-                    normalized(Vec3(0.0f, 1.0f, kGolden)),
-                    normalized(Vec3(0.0f, -1.0f, -kGolden)),
-                    normalized(Vec3(0.0f, 1.0f, -kGolden)),
-                    normalized(Vec3(kGolden, 0.0f, -1.0f)),
-                    normalized(Vec3(kGolden, 0.0f, 1.0f)),
-                    normalized(Vec3(-kGolden, 0.0f, -1.0f)),
-                    normalized(Vec3(-kGolden, 0.0f, 1.0f))
-                };
+                const std::array<Vec3, 12> poles = {normalized(Vec3(-1.0f, kGolden, 0.0f)),
+                                                    normalized(Vec3(1.0f, kGolden, 0.0f)),
+                                                    normalized(Vec3(-1.0f, -kGolden, 0.0f)),
+                                                    normalized(Vec3(1.0f, -kGolden, 0.0f)),
+                                                    normalized(Vec3(0.0f, -1.0f, kGolden)),
+                                                    normalized(Vec3(0.0f, 1.0f, kGolden)),
+                                                    normalized(Vec3(0.0f, -1.0f, -kGolden)),
+                                                    normalized(Vec3(0.0f, 1.0f, -kGolden)),
+                                                    normalized(Vec3(kGolden, 0.0f, -1.0f)),
+                                                    normalized(Vec3(kGolden, 0.0f, 1.0f)),
+                                                    normalized(Vec3(-kGolden, 0.0f, -1.0f)),
+                                                    normalized(Vec3(-kGolden, 0.0f, 1.0f))};
 
                 constexpr std::array<std::array<int, 3>, 20> faces = {
                     {{0, 11, 5},  {0, 5, 1},  {0, 1, 7},  {0, 7, 10}, {0, 10, 11}, {1, 5, 9}, {5, 11, 4},
@@ -306,29 +295,22 @@ namespace Chicane
 
             void appendAxes(Vertex::List& outVertices, const Vec3& inCenter, float inSize, const Vec4& inColor)
             {
-                appendSegment(
-                    outVertices,
-                    inCenter - Vec3(inSize, 0.0f, 0.0f),
-                    inCenter + Vec3(inSize, 0.0f, 0.0f),
-                    inColor
-                );
-                appendSegment(
-                    outVertices,
-                    inCenter - Vec3(0.0f, inSize, 0.0f),
-                    inCenter + Vec3(0.0f, inSize, 0.0f),
-                    inColor
-                );
-                appendSegment(
-                    outVertices,
-                    inCenter - Vec3(0.0f, 0.0f, inSize),
-                    inCenter + Vec3(0.0f, 0.0f, inSize),
-                    inColor
-                );
+                appendSegment(outVertices,
+                              inCenter - Vec3(inSize, 0.0f, 0.0f),
+                              inCenter + Vec3(inSize, 0.0f, 0.0f),
+                              inColor);
+                appendSegment(outVertices,
+                              inCenter - Vec3(0.0f, inSize, 0.0f),
+                              inCenter + Vec3(0.0f, inSize, 0.0f),
+                              inColor);
+                appendSegment(outVertices,
+                              inCenter - Vec3(0.0f, 0.0f, inSize),
+                              inCenter + Vec3(0.0f, 0.0f, inSize),
+                              inColor);
             }
 
             void appendBone(
-                Vertex::List& outVertices, const Vec3& inStart, const Vec3& inEnd, float inRadius, const Vec4& inColor
-            )
+                Vertex::List& outVertices, const Vec3& inStart, const Vec3& inEnd, float inRadius, const Vec4& inColor)
             {
                 appendSegment(outVertices, inStart, inEnd, inColor);
 
@@ -372,15 +354,13 @@ namespace Chicane
                 }
             }
 
-            void appendRing(
-                Vertex::List& outVertices,
-                const Vec3&   inCenter,
-                const Vec3&   inRight,
-                const Vec3&   inUp,
-                float         inRadius,
-                const Vec4&   inColor,
-                std::uint32_t inSegmentCount
-            )
+            void appendRing(Vertex::List& outVertices,
+                            const Vec3&   inCenter,
+                            const Vec3&   inRight,
+                            const Vec3&   inUp,
+                            float         inRadius,
+                            const Vec4&   inColor,
+                            std::uint32_t inSegmentCount)
             {
                 if (inRadius <= 0.0f)
                 {
@@ -403,15 +383,13 @@ namespace Chicane
                 }
             }
 
-            void appendRadial(
-                Vertex::List& outVertices,
-                const Vec3&   inOrigin,
-                const Vec3&   inDestination,
-                float         inStartRadius,
-                float         inEndRadius,
-                const Vec4&   inColor,
-                std::uint32_t inSegmentCount
-            )
+            void appendRadial(Vertex::List& outVertices,
+                              const Vec3&   inOrigin,
+                              const Vec3&   inDestination,
+                              float         inStartRadius,
+                              float         inEndRadius,
+                              const Vec4&   inColor,
+                              std::uint32_t inSegmentCount)
             {
                 const Vec3  direction = inDestination - inOrigin;
                 const float length    = std::sqrt(lengthSquared(direction));
@@ -445,22 +423,18 @@ namespace Chicane
                     const float angle  = (Math::TWO_PI * static_cast<float>(i)) / static_cast<float>(segments);
                     const Vec3  offset = right * std::cos(angle) + up * std::sin(angle);
 
-                    appendSegment(
-                        outVertices,
-                        inOrigin + offset * inStartRadius,
-                        inDestination + offset * inEndRadius,
-                        inColor
-                    );
+                    appendSegment(outVertices,
+                                  inOrigin + offset * inStartRadius,
+                                  inDestination + offset * inEndRadius,
+                                  inColor);
                 }
             }
 
-            void appendRectangle(
-                Vertex::List& outVertices,
-                const Vec3&   inOrigin,
-                const Vec3&   inDestination,
-                const Vec2&   inHalfExtent,
-                const Vec4&   inColor
-            )
+            void appendRectangle(Vertex::List& outVertices,
+                                 const Vec3&   inOrigin,
+                                 const Vec3&   inDestination,
+                                 const Vec2&   inHalfExtent,
+                                 const Vec4&   inColor)
             {
                 const Vec3  direction = inDestination - inOrigin;
                 const float length    = std::sqrt(lengthSquared(direction));
@@ -479,18 +453,14 @@ namespace Chicane
                 const float hx = std::max(0.0f, inHalfExtent.x);
                 const float hy = std::max(0.0f, inHalfExtent.y);
 
-                const std::array<Vec3, 4> startCorners = {
-                    inOrigin + right * hx + up * hy,
-                    inOrigin + right * hx - up * hy,
-                    inOrigin - right * hx - up * hy,
-                    inOrigin - right * hx + up * hy
-                };
-                const std::array<Vec3, 4> endCorners = {
-                    inDestination + right * hx + up * hy,
-                    inDestination + right * hx - up * hy,
-                    inDestination - right * hx - up * hy,
-                    inDestination - right * hx + up * hy
-                };
+                const std::array<Vec3, 4> startCorners = {inOrigin + right * hx + up * hy,
+                                                          inOrigin + right * hx - up * hy,
+                                                          inOrigin - right * hx - up * hy,
+                                                          inOrigin - right * hx + up * hy};
+                const std::array<Vec3, 4> endCorners   = {inDestination + right * hx + up * hy,
+                                                          inDestination + right * hx - up * hy,
+                                                          inDestination - right * hx - up * hy,
+                                                          inDestination - right * hx + up * hy};
 
                 for (int i = 0; i < 4; i++)
                 {
@@ -502,13 +472,11 @@ namespace Chicane
                 }
             }
 
-            void appendPyramid(
-                Vertex::List& outVertices,
-                const Vec3&   inOrigin,
-                const Vec3&   inDestination,
-                const Vec2&   inHalfExtent,
-                const Vec4&   inColor
-            )
+            void appendPyramid(Vertex::List& outVertices,
+                               const Vec3&   inOrigin,
+                               const Vec3&   inDestination,
+                               const Vec2&   inHalfExtent,
+                               const Vec4&   inColor)
             {
                 const Vec3  direction = inDestination - inOrigin;
                 const float length    = std::sqrt(lengthSquared(direction));
@@ -531,12 +499,10 @@ namespace Chicane
                     return;
                 }
 
-                const std::array<Vec3, 4> corners = {
-                    inDestination + right * hx + up * hy,
-                    inDestination + right * hx - up * hy,
-                    inDestination - right * hx - up * hy,
-                    inDestination - right * hx + up * hy
-                };
+                const std::array<Vec3, 4> corners = {inDestination + right * hx + up * hy,
+                                                     inDestination + right * hx - up * hy,
+                                                     inDestination - right * hx - up * hy,
+                                                     inDestination - right * hx + up * hy};
 
                 for (int i = 0; i < 4; i++)
                 {
@@ -547,14 +513,12 @@ namespace Chicane
                 }
             }
 
-            void appendMesh(
-                Vertex::List&          outVertices,
-                const Vec3&            inOrigin,
-                const Vec3&            inDestination,
-                const Vertex::List&    inVertices,
-                const Vertex::Indices& inIndices,
-                const Vec4&            inColor
-            )
+            void appendMesh(Vertex::List&          outVertices,
+                            const Vec3&            inOrigin,
+                            const Vec3&            inDestination,
+                            const Vertex::List&    inVertices,
+                            const Vertex::Indices& inIndices,
+                            const Vec4&            inColor)
             {
                 const float scale = std::sqrt(lengthSquared(inDestination - inOrigin));
                 if (scale <= 0.0f)
@@ -567,13 +531,11 @@ namespace Chicane
                 appendMesh(outVertices, transform, inVertices, inIndices, inColor);
             }
 
-            void appendMesh(
-                Vertex::List&          outVertices,
-                const Mat4&            inTransform,
-                const Vertex::List&    inVertices,
-                const Vertex::Indices& inIndices,
-                const Vec4&            inColor
-            )
+            void appendMesh(Vertex::List&          outVertices,
+                            const Mat4&            inTransform,
+                            const Vertex::List&    inVertices,
+                            const Vertex::Indices& inIndices,
+                            const Vec4&            inColor)
             {
                 if (inVertices.empty())
                 {
@@ -613,30 +575,24 @@ namespace Chicane
                 }
             }
 
-            void appendBox(
-                Vertex::List&    outVertices,
-                const Vec3&      inCenter,
-                const QuatFloat& inRotation,
-                const Vec3&      inHalfExtents,
-                const Vec4&      inColor
-            )
+            void appendBox(Vertex::List&    outVertices,
+                           const Vec3&      inCenter,
+                           const QuatFloat& inRotation,
+                           const Vec3&      inHalfExtents,
+                           const Vec4&      inColor)
             {
-                const Vec3 half = Vec3(
-                    std::max(0.05f, inHalfExtents.x),
-                    std::max(0.05f, inHalfExtents.y),
-                    std::max(0.05f, inHalfExtents.z)
-                );
+                const Vec3 half = Vec3(std::max(0.05f, inHalfExtents.x),
+                                       std::max(0.05f, inHalfExtents.y),
+                                       std::max(0.05f, inHalfExtents.z));
 
-                const std::array<Vec3, 8> corners = {
-                    toWorld(inCenter, inRotation, Vec3(-half.x, -half.y, -half.z)),
-                    toWorld(inCenter, inRotation, Vec3(half.x, -half.y, -half.z)),
-                    toWorld(inCenter, inRotation, Vec3(half.x, half.y, -half.z)),
-                    toWorld(inCenter, inRotation, Vec3(-half.x, half.y, -half.z)),
-                    toWorld(inCenter, inRotation, Vec3(-half.x, -half.y, half.z)),
-                    toWorld(inCenter, inRotation, Vec3(half.x, -half.y, half.z)),
-                    toWorld(inCenter, inRotation, Vec3(half.x, half.y, half.z)),
-                    toWorld(inCenter, inRotation, Vec3(-half.x, half.y, half.z))
-                };
+                const std::array<Vec3, 8> corners = {toWorld(inCenter, inRotation, Vec3(-half.x, -half.y, -half.z)),
+                                                     toWorld(inCenter, inRotation, Vec3(half.x, -half.y, -half.z)),
+                                                     toWorld(inCenter, inRotation, Vec3(half.x, half.y, -half.z)),
+                                                     toWorld(inCenter, inRotation, Vec3(-half.x, half.y, -half.z)),
+                                                     toWorld(inCenter, inRotation, Vec3(-half.x, -half.y, half.z)),
+                                                     toWorld(inCenter, inRotation, Vec3(half.x, -half.y, half.z)),
+                                                     toWorld(inCenter, inRotation, Vec3(half.x, half.y, half.z)),
+                                                     toWorld(inCenter, inRotation, Vec3(-half.x, half.y, half.z))};
 
                 static constexpr std::array<std::array<int, 2>, 12> edges = {
                     {{0, 1}, {1, 2}, {2, 3}, {3, 0}, {4, 5}, {5, 6}, {6, 7}, {7, 4}, {0, 4}, {1, 5}, {2, 6}, {3, 7}}
@@ -648,14 +604,12 @@ namespace Chicane
                 }
             }
 
-            void appendCapsule(
-                Vertex::List&    outVertices,
-                const Vec3&      inCenter,
-                const QuatFloat& inRotation,
-                float            inRadius,
-                float            inHalfHeight,
-                const Vec4&      inColor
-            )
+            void appendCapsule(Vertex::List&    outVertices,
+                               const Vec3&      inCenter,
+                               const QuatFloat& inRotation,
+                               float            inRadius,
+                               float            inHalfHeight,
+                               const Vec4&      inColor)
             {
                 const float radius     = std::max(0.05f, inRadius);
                 const float halfHeight = std::max(0.0f, inHalfHeight);

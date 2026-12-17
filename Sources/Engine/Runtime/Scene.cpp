@@ -2,13 +2,17 @@
 #include "Chicane/Runtime/Instance.hpp"
 
 #include <stdexcept>
+#include <typeindex>
+#include <typeinfo>
 
 #include "Chicane/Core/FileSystem.hpp"
+#include "Chicane/Core/Log.hpp"
 #include "Chicane/Core/Tracer.hpp"
 #include "Chicane/Core/Reflection/Type/Registry.hpp"
 #include "Chicane/Core/Script/Channel.hpp"
 #include "Chicane/Core/Worker/Pool.hpp"
 
+#include "Chicane/Runtime/Controller.hpp"
 #include "Chicane/Runtime/Scene/Component/Mesh.hpp"
 #include "Chicane/Runtime/Scene/Component/Physics.hpp"
 #include "Chicane/Runtime/Scene/Event/Sink.hpp"
@@ -55,13 +59,24 @@ namespace Chicane
         const ReflectionTypeInfo* type = Track::findType(inTypeName);
         if (!type)
         {
+            Log::error("Track director [" + inTypeName + "] is not registered");
+
             return;
         }
 
-        if (m_director && type->typeIndex.has_value() &&
-            type->typeIndex.value() == std::type_index(typeid(*m_director)))
+        const bool bSameType = m_director && type->typeIndex.has_value() &&
+                               std::type_index(typeid(*m_director)) == type->typeIndex.value();
+        if (bSameType)
         {
             return;
+        }
+
+        std::map<String, std::unique_ptr<Controller>> controllers;
+        String                                        ownedId;
+        if (m_director)
+        {
+            controllers = m_director->detachControllers(ownedId);
+            m_director->unload();
         }
 
         m_director.reset(type->create<Director>());
@@ -70,7 +85,38 @@ namespace Chicane
             return;
         }
 
+        m_director->attachControllers(std::move(controllers), ownedId);
         m_director->setScene(this);
+    }
+
+    void Scene::syncTrackDirector()
+    {
+        if (!ownsObjects())
+        {
+            runOnOwner([this]() { syncTrackDirector(); });
+
+            return;
+        }
+
+        if (m_filepath.isEmpty() || !FileSystem::exists(m_filepath))
+        {
+            return;
+        }
+
+        const XmlDocument document = Xml::load(m_filepath);
+        const XmlNode     root     = document.getFirstChild();
+        if (root.empty())
+        {
+            return;
+        }
+
+        const String director = root.getAttribute("director");
+        if (director.isEmpty())
+        {
+            return;
+        }
+
+        setDirector(director);
     }
 
     Director* Scene::getDirector() const
@@ -82,6 +128,7 @@ namespace Chicane
         : m_instance(nullptr),
           m_director(),
           m_bIsLoaded(false),
+          m_deferredLoads(0),
           m_actorCount(0),
           m_actors({}),
           m_actorsObservable({}),
@@ -105,6 +152,11 @@ namespace Chicane
 
     Scene::~Scene()
     {
+        if (m_director)
+        {
+            m_director->unload();
+        }
+
         m_director.reset();
 
         if (m_localSink)
@@ -141,19 +193,13 @@ namespace Chicane
         const std::vector<Actor*> actors = getActors();
         for (Actor* actor : actors)
         {
-            if (actor)
-            {
-                actor->onLoad();
-            }
+            loadObject(actor);
         }
 
         const std::vector<Component*> components = getComponents();
         for (Component* component : components)
         {
-            if (component)
-            {
-                component->onLoad();
-            }
+            loadObject(component);
         }
 
         m_bIsLoaded = true;
@@ -164,6 +210,11 @@ namespace Chicane
     void Scene::unload()
     {
         CH_TRACER_SCOPE_NAMED("Scene Unload");
+
+        if (m_director)
+        {
+            m_director->unload();
+        }
 
         m_bIsLoaded = false;
 
@@ -273,9 +324,9 @@ namespace Chicane
         return m_bus.subscribe(inName, std::move(inCallback));
     }
 
-    std::uint64_t Scene::subscribe(
-        const String& inId, const String& inName, std::function<void(const String&)> inCallback
-    )
+    std::uint64_t Scene::subscribe(const String&                      inId,
+                                   const String&                      inName,
+                                   std::function<void(const String&)> inCallback)
     {
         return m_bus.subscribe(inId, inName, std::move(inCallback));
     }
@@ -293,7 +344,11 @@ namespace Chicane
     void Scene::send(const String& inName, const String& inData)
     {
         receive(inName, inData);
-        Script::Channel::sToView().push({inName, inData});
+
+        if (Instance* instance = getInstance())
+        {
+            instance->publishToViews({inName, inData});
+        }
     }
 
     void Scene::sendTo(const String& inId, const String& inName, const String& inData)
@@ -306,7 +361,16 @@ namespace Chicane
         }
 
         receive(inId, inName, inData);
-        Script::Channel::sToView().push({inName, inData, inId});
+
+        if (Instance* instance = getInstance())
+        {
+            instance->publishToViews({inName, inData, inId});
+        }
+    }
+
+    void Scene::enqueueFromView(const Script::Event& inEvent)
+    {
+        m_fromViews.push(inEvent);
     }
 
     void Scene::receive(const String& inName, const String& inData)
@@ -321,7 +385,7 @@ namespace Chicane
 
     void Scene::pumpEvents()
     {
-        for (const Script::Event& event : Script::Channel::sToScene().drain())
+        for (const Script::Event& event : m_fromViews.drain())
         {
             if (event.id.isEmpty())
             {
@@ -368,6 +432,26 @@ namespace Chicane
         Track::save(*this, m_filepath);
     }
 
+    XmlDocument Scene::capture() const
+    {
+        if (!ownsObjects())
+        {
+            throw std::runtime_error("Scene capture must run on the owner thread");
+        }
+
+        return Track::capture(*this);
+    }
+
+    void Scene::restore(const XmlDocument& inDocument)
+    {
+        if (!ownsObjects())
+        {
+            throw std::runtime_error("Scene restore must run on the owner thread");
+        }
+
+        Track::restore(*this, inDocument);
+    }
+
     const FileSystem::Path& Scene::getFilepath() const
     {
         return m_filepath;
@@ -376,6 +460,48 @@ namespace Chicane
     void Scene::setFilepath(const FileSystem::Path& inFilepath)
     {
         m_filepath = inFilepath;
+    }
+
+    void Scene::loadObject(Object* inObject)
+    {
+        if (!inObject || inObject->m_bHasLoaded)
+        {
+            return;
+        }
+
+        inObject->m_bHasLoaded = true;
+        inObject->onLoad();
+    }
+
+    void Scene::beginDeferredLoad()
+    {
+        m_deferredLoads++;
+    }
+
+    void Scene::endDeferredLoad()
+    {
+        if (m_deferredLoads == 0)
+        {
+            return;
+        }
+
+        m_deferredLoads--;
+        if (m_deferredLoads > 0 || !isLoaded())
+        {
+            return;
+        }
+
+        const std::vector<Actor*> actors = getActors();
+        for (Actor* actor : actors)
+        {
+            loadObject(actor);
+        }
+
+        const std::vector<Component*> components = getComponents();
+        for (Component* component : components)
+        {
+            loadObject(component);
+        }
     }
 
     void Scene::clearSerializable()
@@ -500,9 +626,9 @@ namespace Chicane
 
         attachObject(inActor, Actor::TAG_ID);
 
-        if (isLoaded())
+        if (isLoaded() && m_deferredLoads == 0)
         {
-            inActor->onLoad();
+            loadObject(inActor);
         }
 
         if (!m_actorsObservable.isEmpty())
@@ -534,9 +660,9 @@ namespace Chicane
 
         attachObject(inComponent, Component::TAG_ID);
 
-        if (isLoaded())
+        if (isLoaded() && m_deferredLoads == 0)
         {
-            inComponent->onLoad();
+            loadObject(inComponent);
         }
 
         if (!m_componentsObservable.isEmpty())
@@ -622,11 +748,9 @@ namespace Chicane
         }
     }
 
-    Scene::ActorsSubscription Scene::watchActors(
-        ActorsSubscription::NextCallback     inNext,
-        ActorsSubscription::ErrorCallback    inError,
-        ActorsSubscription::CompleteCallback inComplete
-    )
+    Scene::ActorsSubscription Scene::watchActors(ActorsSubscription::NextCallback     inNext,
+                                                 ActorsSubscription::ErrorCallback    inError,
+                                                 ActorsSubscription::CompleteCallback inComplete)
     {
         return m_actorsObservable.subscribe(inNext, inError, inComplete).next(getActors());
     }
@@ -701,11 +825,9 @@ namespace Chicane
         }
     }
 
-    Scene::ComponentsSubscription Scene::watchComponents(
-        ComponentsSubscription::NextCallback     inNext,
-        ComponentsSubscription::ErrorCallback    inError,
-        ComponentsSubscription::CompleteCallback inComplete
-    )
+    Scene::ComponentsSubscription Scene::watchComponents(ComponentsSubscription::NextCallback     inNext,
+                                                         ComponentsSubscription::ErrorCallback    inError,
+                                                         ComponentsSubscription::CompleteCallback inComplete)
     {
         return m_componentsObservable.subscribe(inNext, inError, inComplete).next(getComponents());
     }
@@ -1066,11 +1188,9 @@ namespace Chicane
 
     std::uint64_t Scene::makeCellKey(const Vec3& inPosition) const
     {
-        return makeCellKey(
-            static_cast<int>(std::floor(inPosition.x / m_cellSize)),
-            static_cast<int>(std::floor(inPosition.y / m_cellSize)),
-            static_cast<int>(std::floor(inPosition.z / m_cellSize))
-        );
+        return makeCellKey(static_cast<int>(std::floor(inPosition.x / m_cellSize)),
+                           static_cast<int>(std::floor(inPosition.y / m_cellSize)),
+                           static_cast<int>(std::floor(inPosition.z / m_cellSize)));
     }
 
     void Scene::collectCellKeys(const Object* inObject, std::vector<std::uint64_t>& outKeys) const
@@ -1110,10 +1230,8 @@ namespace Chicane
         maxY                          = std::min(maxY, minY + MAX_SPAN);
         maxZ                          = std::min(maxZ, minZ + MAX_SPAN);
 
-        outKeys.reserve(
-            static_cast<std::size_t>(maxX - minX + 1) * static_cast<std::size_t>(maxY - minY + 1) *
-            static_cast<std::size_t>(maxZ - minZ + 1)
-        );
+        outKeys.reserve(static_cast<std::size_t>(maxX - minX + 1) * static_cast<std::size_t>(maxY - minY + 1) *
+                        static_cast<std::size_t>(maxZ - minZ + 1));
 
         for (int x = minX; x <= maxX; x++)
         {
@@ -1143,11 +1261,9 @@ namespace Chicane
             const int cellY = restore(y);
             const int cellZ = restore(z);
 
-            cell.min = Vec3(
-                static_cast<float>(cellX) * m_cellSize,
-                static_cast<float>(cellY) * m_cellSize,
-                static_cast<float>(cellZ) * m_cellSize
-            );
+            cell.min = Vec3(static_cast<float>(cellX) * m_cellSize,
+                            static_cast<float>(cellY) * m_cellSize,
+                            static_cast<float>(cellZ) * m_cellSize);
             cell.max = Vec3(cell.min.x + m_cellSize, cell.min.y + m_cellSize, cell.min.z + m_cellSize);
         }
 

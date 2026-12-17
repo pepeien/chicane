@@ -16,6 +16,7 @@ namespace Chicane
 
         struct CHICANE_RENDERER VulkanBuffer
         {
+
         public:
             VulkanBuffer();
 

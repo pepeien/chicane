@@ -95,15 +95,13 @@ namespace Chicane
             }
         }
 
-        static void samplePanorama(
-            const std::vector<float>& inPixels,
-            std::uint32_t             inWidth,
-            std::uint32_t             inHeight,
-            float                     inX,
-            float                     inY,
-            float                     inZ,
-            float*                    outRgba
-        )
+        static void samplePanorama(const std::vector<float>& inPixels,
+                                   std::uint32_t             inWidth,
+                                   std::uint32_t             inHeight,
+                                   float                     inX,
+                                   float                     inY,
+                                   float                     inZ,
+                                   float*                    outRgba)
         {
             const float length = std::sqrt(inX * inX + inY * inY + inZ * inZ);
             if (length <= 0.00000001f || inWidth == 0 || inHeight == 0 || inPixels.empty())
@@ -152,9 +150,9 @@ namespace Chicane
             }
         }
 
-        static void fillCubeFaceFromPanorama(
-            const std::vector<float>& inPanorama, std::vector<std::uint16_t>& outLinear, std::uint32_t inFace
-        )
+        static void fillCubeFaceFromPanorama(const std::vector<float>&   inPanorama,
+                                             std::vector<std::uint16_t>& outLinear,
+                                             std::uint32_t               inFace)
         {
             for (std::uint32_t y = 0; y < SKY_TEXTURE_SIZE; y++)
             {
@@ -179,12 +177,10 @@ namespace Chicane
             }
         }
 
-        static void fillHalfImage(
-            const Image::Instance&      inImage,
-            std::vector<std::uint16_t>& outLinear,
-            std::uint32_t               inWidth,
-            std::uint32_t               inHeight
-        )
+        static void fillHalfImage(const Image::Instance&      inImage,
+                                  std::vector<std::uint16_t>& outLinear,
+                                  std::uint32_t               inWidth,
+                                  std::uint32_t               inHeight)
         {
             if (!inImage || inImage->getWidth() <= 0 || inImage->getHeight() <= 0 ||
                 (inImage->getPixels() == nullptr && inImage->getFloatPixels() == nullptr))
@@ -265,14 +261,12 @@ namespace Chicane
                 m_textureLayout,
                 {
                     {0, RHI::BindingType::SampledImage, {}, parent->skyImage, parent->skySampler, 0}
-            }
-            );
+            });
             m_panoramaGroup = device->createBindGroup(
                 m_textureLayout,
                 {
                     {0, RHI::BindingType::SampledImage, {}, parent->skyPanoramaImage, parent->skyPanoramaSampler, 0}
-            }
-            );
+            });
         }
 
         void LSceneSky::onDestruction()
@@ -316,29 +310,27 @@ namespace Chicane
                 const Image::Instance image =
                     sky.textures.empty() ? Image::Instance() : sky.textures.front().getSampleImage();
 
-                std::vector<std::uint16_t> panorama(
-                    static_cast<std::size_t>(SKY_PANORAMA_WIDTH) * SKY_PANORAMA_HEIGHT * 4u
-                );
+                std::vector<std::uint16_t> panorama(static_cast<std::size_t>(SKY_PANORAMA_WIDTH) * SKY_PANORAMA_HEIGHT *
+                                                    4u);
                 fillHalfImage(image, panorama, SKY_PANORAMA_WIDTH, SKY_PANORAMA_HEIGHT);
                 device->updateImage(parent->skyPanoramaImage, panorama.data(), SKY_PANORAMA_WIDTH, SKY_PANORAMA_HEIGHT);
-                device->updateBindGroup(
-                    m_panoramaGroup,
-                    {
-                        {0, RHI::BindingType::SampledImage, {}, parent->skyPanoramaImage, parent->skyPanoramaSampler, 0}
-                }
-                );
+                device->updateBindGroup(m_panoramaGroup,
+                                        {
+                                            {0,
+                                             RHI::BindingType::SampledImage,
+                                             {},
+                                             parent->skyPanoramaImage,
+                                             parent->skyPanoramaSampler,
+                                             0}
+                });
 
-                std::vector<float> source(
-                    static_cast<std::size_t>(SKY_PANORAMA_WIDTH) * SKY_PANORAMA_HEIGHT * 4u,
-                    0.0f
-                );
+                std::vector<float> source(static_cast<std::size_t>(SKY_PANORAMA_WIDTH) * SKY_PANORAMA_HEIGHT * 4u,
+                                          0.0f);
                 if (image)
                 {
-                    image->blitFloat(
-                        source.data(),
-                        static_cast<int>(SKY_PANORAMA_WIDTH),
-                        static_cast<int>(SKY_PANORAMA_HEIGHT)
-                    );
+                    image->blitFloat(source.data(),
+                                     static_cast<int>(SKY_PANORAMA_WIDTH),
+                                     static_cast<int>(SKY_PANORAMA_HEIGHT));
                 }
 
                 std::vector<std::uint16_t> face(static_cast<std::size_t>(SKY_TEXTURE_SIZE) * SKY_TEXTURE_SIZE * 4u);
@@ -352,8 +344,7 @@ namespace Chicane
                     m_textureGroup,
                     {
                         {0, RHI::BindingType::SampledImage, {}, parent->skyImage, parent->skySampler, 0}
-                }
-                );
+                });
             }
 
             if (!bPanorama)
@@ -371,8 +362,7 @@ namespace Chicane
                     m_textureGroup,
                     {
                         {0, RHI::BindingType::SampledImage, {}, parent->skyImage, parent->skySampler, 0}
-                }
-                );
+                });
             }
 
             m_bHasSky = true;
@@ -391,15 +381,13 @@ namespace Chicane
             LScene*      parent = m_backend->getLayer<LScene>(SCENE_LAYER_ID);
             RHI::Device* device = m_backend->getRHIDevice();
 
-            rhiReplaceGroup(
-                device,
-                m_frameGroups,
-                rhi->frameIndex,
-                m_frameLayout,
-                {
-                    {RHI_BINDING_CAMERA, RHI::BindingType::UniformBuffer, rhi->cameraBuffer, {}, {}, 0}
-            }
-            );
+            rhiReplaceGroup(device,
+                            m_frameGroups,
+                            rhi->frameIndex,
+                            m_frameLayout,
+                            {
+                                {RHI_BINDING_CAMERA, RHI::BindingType::UniformBuffer, rhi->cameraBuffer, {}, {}, 0}
+            });
 
             RHI::PassCreateInfo pass = rhiScenePass(*rhi, false, RHI::LoadOp::Clear, RHI::LoadOp::DontCare);
             if (!inFrame.getSkyInstance().bIsVisible)

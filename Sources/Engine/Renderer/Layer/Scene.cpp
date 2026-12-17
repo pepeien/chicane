@@ -44,16 +44,12 @@ namespace Chicane
             }
 
             RHI::Device* device = m_backend->getRHIDevice();
-            device->updateBuffer(
-                modelVertexBuffer,
-                inResource.getVertices().data(),
-                sizeof(Vertex) * inResource.getVertices().size()
-            );
-            device->updateBuffer(
-                modelIndexBuffer,
-                inResource.getIndices().data(),
-                sizeof(Vertex::Index) * inResource.getIndices().size()
-            );
+            device->updateBuffer(modelVertexBuffer,
+                                 inResource.getVertices().data(),
+                                 sizeof(Vertex) * inResource.getVertices().size());
+            device->updateBuffer(modelIndexBuffer,
+                                 inResource.getIndices().data(),
+                                 sizeof(Vertex::Index) * inResource.getIndices().size());
         }
 
         void LScene::buildModelBuffers()

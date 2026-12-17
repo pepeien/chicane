@@ -119,125 +119,122 @@ namespace Chicane
 
             addChildren(getSource());
 
-            setDirective(
-                IF_DIRECTIVE_KEYWORD,
-                [&](const String& inValue)
-                {
-                    if (inValue.isEmpty())
-                    {
-                        return;
-                    }
+            setDirective(IF_DIRECTIVE_KEYWORD,
+                         [&](const String& inValue)
+                         {
+                             if (inValue.isEmpty())
+                             {
+                                 return;
+                             }
 
-                    if (parseText(inValue).equals("true", "1"))
-                    {
-                        const bool bDisplayEmpty = static_cast<bool>(style.display.getRaw().isEmpty());
+                             if (parseText(inValue).equals("true", "1"))
+                             {
+                                 const bool bDisplayEmpty = static_cast<bool>(style.display.getRaw().isEmpty());
 
-                        if (bDisplayEmpty)
-                        {
-                            style.display.set(StyleDisplay::Block);
-                        }
+                                 if (bDisplayEmpty)
+                                 {
+                                     style.display.set(StyleDisplay::Block);
+                                 }
 
-                        if (!bDisplayEmpty)
-                        {
-                            style.display.refresh();
-                        }
+                                 if (!bDisplayEmpty)
+                                 {
+                                     style.display.refresh();
+                                 }
 
-                        return;
-                    }
+                                 return;
+                             }
 
-                    style.display.set(StyleDisplay::None);
-                }
-            );
+                             style.display.set(StyleDisplay::None);
+                         });
 
-            setDirective(
-                FOR_DIRECTIVE_KEYWORD,
-                [&](const String& inValue)
-                {
-                    if (inValue.isEmpty())
-                    {
-                        return;
-                    }
+            setDirective(FOR_DIRECTIVE_KEYWORD,
+                         [&](const String& inValue)
+                         {
+                             if (inValue.isEmpty())
+                             {
+                                 return;
+                             }
 
-                    const std::vector<String> values = inValue.trim().split(':');
-                    if (values.size() < 2)
-                    {
-                        return;
-                    }
+                             const std::vector<String> values = inValue.trim().split(':');
+                             if (values.size() < 2)
+                             {
+                                 return;
+                             }
 
-                    const String variableId = values.at(0).trim();
-                    const String accessorId = values.at(1).trim();
+                             const String variableId = values.at(0).trim();
+                             const String accessorId = values.at(1).trim();
 
-                    Component* owner = hasParent() ? getParent() : this;
-                    while (owner)
-                    {
-                        ReflectionFieldAccessor accessor = owner->getField(accessorId);
+                             Component* owner = hasParent() ? getParent() : this;
+                             while (owner)
+                             {
+                                 ReflectionFieldAccessor accessor = owner->getField(accessorId);
 
-                        if (accessor.isValid() && accessor.bIsIterable)
-                        {
-                            m_forVariable = variableId;
+                                 if (accessor.isValid() && accessor.bIsIterable)
+                                 {
+                                     m_forVariable = variableId;
 
-                            if (accessor.iterable.snapshotFunction)
-                            {
-                                const void* container = accessor.address(owner);
-                                const void* frozen =
-                                    container ? accessor.iterable.snapshotFunction(container, m_forSource) : nullptr;
+                                     if (accessor.iterable.snapshotFunction)
+                                     {
+                                         const void* container = accessor.address(owner);
+                                         const void* frozen =
+                                             container ? accessor.iterable.snapshotFunction(container, m_forSource)
+                                                       : nullptr;
 
-                                if (frozen)
-                                {
-                                    ReflectionFieldAccessor frozenAccessor = accessor;
-                                    frozenAccessor.offset                  = 0;
-                                    frozenAccessor.ptrOffset               = 0;
-                                    frozenAccessor.bNeedsDeref             = false;
-                                    frozenAccessor.boundInstance           = frozen;
+                                         if (frozen)
+                                         {
+                                             ReflectionFieldAccessor frozenAccessor = accessor;
+                                             frozenAccessor.offset                  = 0;
+                                             frozenAccessor.ptrOffset               = 0;
+                                             frozenAccessor.bNeedsDeref             = false;
+                                             frozenAccessor.boundInstance           = frozen;
 
-                                    syncForLoop(variableId, frozenAccessor, nullptr);
+                                             syncForLoop(variableId, frozenAccessor, nullptr);
 
-                                    return;
-                                }
-                            }
+                                             return;
+                                         }
+                                     }
 
-                            m_forSource = {};
+                                     m_forSource = {};
 
-                            syncForLoop(variableId, accessor, owner);
+                                     syncForLoop(variableId, accessor, owner);
 
-                            return;
-                        }
+                                     return;
+                                 }
 
-                        if (!owner->hasParent())
-                        {
-                            break;
-                        }
+                                 if (!owner->hasParent())
+                                 {
+                                     break;
+                                 }
 
-                        owner = owner->getParent();
-                    }
+                                 owner = owner->getParent();
+                             }
 
-                    if (!isMethod(accessorId) && !isReference(accessorId))
-                    {
-                        return;
-                    }
+                             if (!isMethod(accessorId) && !isReference(accessorId))
+                             {
+                                 return;
+                             }
 
-                    ReflectionTypeMethod            method     = getMethod(accessorId);
-                    const ReflectionTypeMethodInfo* methodInfo = method.getInfo();
+                             ReflectionTypeMethod            method     = getMethod(accessorId);
+                             const ReflectionTypeMethodInfo* methodInfo = method.getInfo();
 
-                    if (!method.isValid() || !methodInfo || !methodInfo->isIterable())
-                    {
-                        return;
-                    }
+                             if (!method.isValid() || !methodInfo || !methodInfo->isIterable())
+                             {
+                                 return;
+                             }
 
-                    m_forSource                      = method.invoke();
-                    ReflectionFieldAccessor accessor = methodInfo->makeAccessor(m_forSource);
+                             m_forSource                      = method.invoke();
+                             ReflectionFieldAccessor accessor = methodInfo->makeAccessor(m_forSource);
 
-                    if (!accessor.isValid())
-                    {
-                        m_forSource = {};
+                             if (!accessor.isValid())
+                             {
+                                 m_forSource = {};
 
-                        return;
-                    }
+                                 return;
+                             }
 
-                    m_forVariable = variableId;
-                    syncForLoop(variableId, accessor, nullptr);
-                }
-            );
+                             m_forVariable = variableId;
+                             syncForLoop(variableId, accessor, nullptr);
+                         });
         }
 
         Component::Component(const String& inTag)

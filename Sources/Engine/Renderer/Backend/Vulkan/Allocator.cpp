@@ -79,11 +79,9 @@ namespace Chicane
             return dedicated > 0 ? dedicated : deviceLocal;
         }
 
-        void VulkanAllocator::init(
-            const vk::Instance&       inInstance,
-            const vk::PhysicalDevice& inPhysicalDevice,
-            const vk::Device&         inLogicalDevice
-        )
+        void VulkanAllocator::init(const vk::Instance&       inInstance,
+                                   const vk::PhysicalDevice& inPhysicalDevice,
+                                   const vk::Device&         inLogicalDevice)
         {
             destroy();
 
@@ -191,11 +189,9 @@ namespace Chicane
             inBuffer = {};
         }
 
-        void VulkanAllocator::createImage(
-            VulkanImageInfo&                   outImage,
-            const VulkanImageCreateInfo&       inCreateInfo,
-            const VulkanImageMemoryCreateInfo& inMemoryCreateInfo
-        )
+        void VulkanAllocator::createImage(VulkanImageInfo&                   outImage,
+                                          const VulkanImageCreateInfo&       inCreateInfo,
+                                          const VulkanImageMemoryCreateInfo& inMemoryCreateInfo)
         {
             sDestroyImage(outImage);
 
@@ -299,14 +295,12 @@ namespace Chicane
             m_stagingSize   = size;
         }
 
-        void VulkanAllocator::upload(
-            const vk::Buffer&        inDestination,
-            vk::DeviceSize           inOffset,
-            const void*              inData,
-            vk::DeviceSize           inSize,
-            const vk::CommandBuffer& inCommandBuffer,
-            const vk::Queue&         inQueue
-        )
+        void VulkanAllocator::upload(const vk::Buffer&        inDestination,
+                                     vk::DeviceSize           inOffset,
+                                     const void*              inData,
+                                     vk::DeviceSize           inSize,
+                                     const vk::CommandBuffer& inCommandBuffer,
+                                     const vk::Queue&         inQueue)
         {
             if (!inData || inSize == 0)
             {

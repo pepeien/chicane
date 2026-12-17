@@ -13,10 +13,12 @@
 #include <Chicane/Runtime/Scene.hpp>
 #include <Chicane/Runtime/Scene/Actor/Pawn.hpp>
 #include <Chicane/Runtime/Scene/Component/Camera.hpp>
+#include <Chicane/Runtime/Scene/Component/Sound.hpp>
 #include <Chicane/Runtime/Scene/Object/Origin.hpp>
 
 #include "Sample/Shooter/Actor/Apple.hpp"
 #include "Sample/Shooter/Actor/Character.hpp"
+#include "Sample/Shooter/UI/View/Home.hpp"
 
 static constexpr inline const std::uint32_t APPLE_DEPTH_COUNT   = 2;
 static constexpr inline const std::uint32_t APPLE_COLUMN_COUNT  = 5;
@@ -45,6 +47,53 @@ ShooterDirector::~ShooterDirector()
     }
 }
 
+void ShooterDirector::load()
+{
+    Chicane::Scene* scene = getScene();
+    if (!scene)
+    {
+        return;
+    }
+
+    configureWorld();
+
+    if (m_restartToken == 0)
+    {
+        m_restartToken = scene->subscribe("restart",
+                                          [this](const Chicane::String&)
+                                          {
+                                              stop();
+                                              play();
+                                          });
+    }
+
+    if (Chicane::Instance* instance = scene->getInstance())
+    {
+        if (!instance->getView())
+        {
+            instance->setView<HomeView>();
+        }
+    }
+
+    publishScore();
+    Chicane::Director::load();
+}
+
+void ShooterDirector::unload()
+{
+    if (m_restartToken != 0)
+    {
+        if (Chicane::Scene* scene = getScene())
+        {
+            scene->unsubscribe(m_restartToken);
+        }
+
+        m_restartToken = 0;
+    }
+
+    Chicane::Director::unload();
+}
+
 void ShooterDirector::play()
 {
     Chicane::Scene* scene = getScene();
@@ -71,6 +120,17 @@ void ShooterDirector::play()
     }
 
     commitPlay();
+}
+
+void ShooterDirector::onPlayEnded()
+{
+    blurWindow();
+    releasePlayer();
+}
+
+std::unique_ptr<Chicane::Grid::View> ShooterDirector::createSessionView(Chicane::Box::Engine* inBox)
+{
+    return std::make_unique<HomeView>(inBox);
 }
 
 void ShooterDirector::stop()
@@ -152,29 +212,17 @@ void ShooterDirector::publishScore()
     blurWindow();
 }
 
-void ShooterDirector::onAttached()
-{
-    configureWorld();
-
-    Chicane::Scene* scene = getScene();
-    if (!scene)
-    {
-        return;
-    }
-
-    m_restartToken = scene->subscribe(
-        "restart",
-        [this](const Chicane::String&)
-        {
-            stop();
-            play();
-        }
-    );
-}
-
 void ShooterDirector::beginMatch()
 {
     m_score = 0;
+
+    if (Chicane::Scene* scene = getScene())
+    {
+        if (Chicane::CSound* victory = scene->getComponent<Chicane::CSound>("Victory"))
+        {
+            victory->stop();
+        }
+    }
 
     spawnApples();
     publishScore();
@@ -190,12 +238,10 @@ void ShooterDirector::spawnApples()
         return;
     }
 
-    const Chicane::Vec3 startPosition(
-        -(APPLE_COLUMN_COUNT * APPLE_STEP) * 0.5f,
-        (APPLE_DEPTH_COUNT * APPLE_STEP) * 0.5f,
-        (APPLE_ROW_COUNT * APPLE_STEP) * 0.5f
-    );
-    Chicane::Vec3 position = startPosition;
+    const Chicane::Vec3 startPosition(-(APPLE_COLUMN_COUNT * APPLE_STEP) * 0.5f,
+                                      (APPLE_DEPTH_COUNT * APPLE_STEP) * 0.5f,
+                                      (APPLE_ROW_COUNT * APPLE_STEP) * 0.5f);
+    Chicane::Vec3       position = startPosition;
 
     m_maxScore = APPLE_ROW_COUNT * APPLE_COLUMN_COUNT * APPLE_DEPTH_COUNT;
 
@@ -235,7 +281,7 @@ void ShooterDirector::possessPlayer()
         return;
     }
 
-    Chicane::Controller* controller = instance->getController();
+    Chicane::Controller* controller = controllerFor(instance->getWindow());
     if (!controller)
     {
         return;
@@ -260,10 +306,11 @@ void ShooterDirector::possessPlayer()
         return;
     }
 
-    controller->attachTo(player);
+    controller->pushPawn(player);
 
-    for (Chicane::CCamera* camera : scene->getComponents<Chicane::CCamera>())
+    for (Chicane::Component* component : scene->getComponents())
     {
+        Chicane::CCamera* camera = dynamic_cast<Chicane::CCamera*>(component);
         if (!camera)
         {
             continue;
@@ -271,8 +318,6 @@ void ShooterDirector::possessPlayer()
 
         camera->deactivate();
     }
-
-    controller->attachTo(player);
 
     for (Chicane::Object* attachment : player->getAttachments())
     {
@@ -300,7 +345,7 @@ void ShooterDirector::releasePlayer()
         return;
     }
 
-    Chicane::Controller* controller = instance->getController();
+    Chicane::Controller* controller = controllerFor(instance->getWindow());
     if (!controller || !controller->isAttached())
     {
         return;
@@ -308,7 +353,7 @@ void ShooterDirector::releasePlayer()
 
     if (dynamic_cast<const Character*>(controller->getPawn()))
     {
-        controller->deattach();
+        controller->popPawn();
     }
 }
 
@@ -326,10 +371,18 @@ void ShooterDirector::focusWindow()
         return;
     }
 
-    if (Chicane::Window* window = instance->getWindow())
+    Chicane::Window* window = instance->getWindow();
+    if (!window)
     {
-        window->focus();
+        return;
     }
+
+    if (instance == &instance->getHost() && instance->hasTools())
+    {
+        return;
+    }
+
+    window->focus();
 }
 
 void ShooterDirector::blurWindow()
@@ -367,10 +420,8 @@ void ShooterDirector::configureWorld()
     }
 
     Chicane::Kerb::Engine& kerb = instance->getKerb();
-    kerb.defineCollisionPreset(
-        Chicane::Kerb::CollisionPreset::Custom_0,
-        false,
-        {Chicane::Kerb::ObjectLayer::NonMoving, Chicane::Kerb::ObjectLayer::Custom_0}
-    );
+    kerb.defineCollisionPreset(Chicane::Kerb::CollisionPreset::Custom_0,
+                               false,
+                               {Chicane::Kerb::ObjectLayer::NonMoving, Chicane::Kerb::ObjectLayer::Custom_0});
     kerb.setGravity(Chicane::Kerb::Gravity::sDown(Chicane::Kerb::Gravity::Earth * WORLD_GRAVITY_SCALE));
 }

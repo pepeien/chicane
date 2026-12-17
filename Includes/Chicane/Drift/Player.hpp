@@ -25,44 +25,32 @@ namespace Chicane
             Player();
 
         public:
-            void play();
-            void pause();
-            void stop();
-            void reset();
-
-            void tick(float inDeltaTime);
-
             bool isPlaying() const;
             bool isPaused() const;
             bool isStopped() const;
             bool isWaiting() const;
             bool isFinished() const;
-
+            bool fillsBackwards() const;
+            bool fillsForwards() const;
+            void play();
+            void pause();
+            void stop();
+            void reset();
+            void tick(float inDeltaTime);
             Status getStatus() const;
-
             void setClip(const Clip& inValue);
             const Clip& getClip() const;
-
             void setSpeed(float inValue);
             float getSpeed() const;
-
             void setDelay(float inValue);
             float getDelay() const;
-
             void setDirection(Direction inValue);
             Direction getDirection() const;
-
             void setFillBackwards(bool bInShouldFillBackwards);
-            bool fillsBackwards() const;
-
             void setFillForwards(bool bInShouldFillForwards);
-            bool fillsForwards() const;
-
             float getElapsed() const;
             float getProgress() const;
-
             std::vector<float> sample(const String& inTrack) const;
-
             CompleteSubscription watchComplete(
                 CompleteSubscription::EmptyCallback    inNext,
                 CompleteSubscription::ErrorCallback    inError    = nullptr,
@@ -74,6 +62,9 @@ namespace Chicane
             float playbackTime() const;
 
         private:
+            bool               m_bShouldFillBackwards;
+            bool               m_bShouldFillForwards;
+            bool               m_bIsFinished;
             Clip               m_clip;
             float              m_elapsed;
             float              m_delay;
@@ -82,9 +73,6 @@ namespace Chicane
             int                m_iteration;
             Direction          m_direction;
             Status             m_status;
-            bool               m_bShouldFillBackwards;
-            bool               m_bShouldFillForwards;
-            bool               m_bIsFinished;
             CompleteObservable m_onComplete;
         };
     }

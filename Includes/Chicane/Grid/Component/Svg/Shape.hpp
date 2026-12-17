@@ -13,10 +13,6 @@ namespace Chicane
         class CHICANE_GRID SvgShape : public Component
         {
         public:
-            // Tag
-            static constexpr inline const char* TAG_ID = "SvgShape";
-
-        public:
             SvgShape();
 
         public:
@@ -29,6 +25,10 @@ namespace Chicane
             void configure(const Primitive& inPrimitive, const Color::Rgba& inColor);
             void sync(const Component* inParent, float inScale);
             void clear();
+
+        public:
+            // Tag
+            static constexpr inline const char* TAG_ID = "SvgShape";
         };
     }
 }

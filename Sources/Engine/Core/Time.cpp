@@ -36,11 +36,8 @@ namespace Chicane
 
     Time Time::sFromMilliseconds(float inValue)
     {
-        return Time(
-            std::chrono::duration_cast<Clock::duration>(
-                std::chrono::duration<float, std::milli>(inValue < 0.0f ? 0.0f : inValue)
-            )
-        );
+        return Time(std::chrono::duration_cast<Clock::duration>(
+            std::chrono::duration<float, std::milli>(inValue < 0.0f ? 0.0f : inValue)));
     }
 
     Time Time::sFromSeconds(float inValue)

@@ -34,14 +34,12 @@ namespace Chicane
         {
             Entries entries = {};
 
-            auto set = [&entries](
-                           StylePropertyId           inId,
-                           const char*               inName,
-                           std::uint8_t              inArity,
-                           StylePropertyDirty        inDirty,
-                           StylePropertyEntry::Read  inRead,
-                           StylePropertyEntry::Write inWrite
-                       )
+            auto set = [&entries](StylePropertyId           inId,
+                                  const char*               inName,
+                                  std::uint8_t              inArity,
+                                  StylePropertyDirty        inDirty,
+                                  StylePropertyEntry::Read  inRead,
+                                  StylePropertyEntry::Write inWrite)
             {
                 StylePropertyEntry& entry = entries.at(static_cast<std::size_t>(inId));
                 entry.name                = inName;
@@ -62,8 +60,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.opacity.set(inValues[0]); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.opacity.set(inValues[0]); });
 
             set(
                 StylePropertyId::Width,
@@ -81,8 +78,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.width.value.set(inValues[0]); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.width.value.set(inValues[0]); });
 
             set(
                 StylePropertyId::Height,
@@ -100,8 +96,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.height.value.set(inValues[0]); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.height.value.set(inValues[0]); });
 
             set(
                 StylePropertyId::MinWidth,
@@ -119,8 +114,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.width.min.set(inValues[0]); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.width.min.set(inValues[0]); });
 
             set(
                 StylePropertyId::MinHeight,
@@ -138,8 +132,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.height.min.set(inValues[0]); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.height.min.set(inValues[0]); });
 
             set(
                 StylePropertyId::MaxWidth,
@@ -157,8 +150,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.width.max.set(inValues[0]); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.width.max.set(inValues[0]); });
 
             set(
                 StylePropertyId::MaxHeight,
@@ -176,8 +168,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.height.max.set(inValues[0]); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.height.max.set(inValues[0]); });
 
             set(
                 StylePropertyId::ZIndex,
@@ -190,8 +181,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.zIndex.set(inValues[0]); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.zIndex.set(inValues[0]); });
 
             set(
                 StylePropertyId::ForegroundColor,
@@ -204,8 +194,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.foregroundColor.set(writeColor(inValues)); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.foregroundColor.set(writeColor(inValues)); });
 
             set(
                 StylePropertyId::BackgroundColor,
@@ -218,8 +207,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.background.color.set(writeColor(inValues)); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.background.color.set(writeColor(inValues)); });
 
             set(
                 StylePropertyId::FontSize,
@@ -232,8 +220,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.font.size.set(inValues[0]); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.font.size.set(inValues[0]); });
 
             set(
                 StylePropertyId::LetterSpacing,
@@ -246,8 +233,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.letterSpacing.set(inValues[0]); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.letterSpacing.set(inValues[0]); });
 
             set(
                 StylePropertyId::Filter,
@@ -260,8 +246,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.filter.blur.set(inValues[0]); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.filter.blur.set(inValues[0]); });
 
             set(
                 StylePropertyId::BackdropFilter,
@@ -274,8 +259,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.backdrop.blur.set(inValues[0]); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.backdrop.blur.set(inValues[0]); });
 
             set(
                 StylePropertyId::Transform,
@@ -304,8 +288,7 @@ namespace Chicane
                     value.scale.y        = inValues[4];
 
                     outStyle.transform.set(value);
-                }
-            );
+                });
 
             set(
                 StylePropertyId::Translate,
@@ -321,8 +304,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.translate.set(Vec2(inValues[0], inValues[1])); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.translate.set(Vec2(inValues[0], inValues[1])); });
 
             set(
                 StylePropertyId::Rotate,
@@ -335,8 +317,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.rotate.set(inValues[0]); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.rotate.set(inValues[0]); });
 
             set(
                 StylePropertyId::Scale,
@@ -352,8 +333,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.scale.set(Vec2(inValues[0], inValues[1])); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.scale.set(Vec2(inValues[0], inValues[1])); });
 
             set(
                 StylePropertyId::TransformOrigin,
@@ -375,8 +355,7 @@ namespace Chicane
                     return true;
                 },
                 [](Style& outStyle, const float* inValues)
-                { outStyle.transformOrigin.set(Vec2(inValues[0], inValues[1])); }
-            );
+                { outStyle.transformOrigin.set(Vec2(inValues[0], inValues[1])); });
 
             set(
                 StylePropertyId::MarginTop,
@@ -389,8 +368,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.margin.top.set(inValues[0]); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.margin.top.set(inValues[0]); });
 
             set(
                 StylePropertyId::MarginBottom,
@@ -403,8 +381,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.margin.bottom.set(inValues[0]); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.margin.bottom.set(inValues[0]); });
 
             set(
                 StylePropertyId::MarginLeft,
@@ -417,8 +394,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.margin.left.set(inValues[0]); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.margin.left.set(inValues[0]); });
 
             set(
                 StylePropertyId::MarginRight,
@@ -431,8 +407,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.margin.right.set(inValues[0]); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.margin.right.set(inValues[0]); });
 
             set(
                 StylePropertyId::PaddingTop,
@@ -445,8 +420,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.padding.top.set(inValues[0]); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.padding.top.set(inValues[0]); });
 
             set(
                 StylePropertyId::PaddingBottom,
@@ -459,8 +433,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.padding.bottom.set(inValues[0]); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.padding.bottom.set(inValues[0]); });
 
             set(
                 StylePropertyId::PaddingLeft,
@@ -473,8 +446,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.padding.left.set(inValues[0]); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.padding.left.set(inValues[0]); });
 
             set(
                 StylePropertyId::PaddingRight,
@@ -487,8 +459,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.padding.right.set(inValues[0]); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.padding.right.set(inValues[0]); });
 
             set(
                 StylePropertyId::BorderTopWidth,
@@ -501,8 +472,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.border.width.top.set(inValues[0]); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.border.width.top.set(inValues[0]); });
 
             set(
                 StylePropertyId::BorderRightWidth,
@@ -515,8 +485,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.border.width.right.set(inValues[0]); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.border.width.right.set(inValues[0]); });
 
             set(
                 StylePropertyId::BorderBottomWidth,
@@ -529,8 +498,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.border.width.bottom.set(inValues[0]); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.border.width.bottom.set(inValues[0]); });
 
             set(
                 StylePropertyId::BorderLeftWidth,
@@ -543,8 +511,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.border.width.left.set(inValues[0]); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.border.width.left.set(inValues[0]); });
 
             set(
                 StylePropertyId::BorderTopColor,
@@ -557,8 +524,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.border.colorTop.set(writeColor(inValues)); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.border.colorTop.set(writeColor(inValues)); });
 
             set(
                 StylePropertyId::BorderRightColor,
@@ -571,8 +537,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.border.colorRight.set(writeColor(inValues)); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.border.colorRight.set(writeColor(inValues)); });
 
             set(
                 StylePropertyId::BorderBottomColor,
@@ -585,8 +550,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.border.colorBottom.set(writeColor(inValues)); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.border.colorBottom.set(writeColor(inValues)); });
 
             set(
                 StylePropertyId::BorderLeftColor,
@@ -599,8 +563,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.border.colorLeft.set(writeColor(inValues)); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.border.colorLeft.set(writeColor(inValues)); });
 
             set(
                 StylePropertyId::GapTop,
@@ -613,8 +576,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.gap.top.set(inValues[0]); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.gap.top.set(inValues[0]); });
 
             set(
                 StylePropertyId::GapBottom,
@@ -627,8 +589,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.gap.bottom.set(inValues[0]); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.gap.bottom.set(inValues[0]); });
 
             set(
                 StylePropertyId::GapLeft,
@@ -641,8 +602,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.gap.left.set(inValues[0]); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.gap.left.set(inValues[0]); });
 
             set(
                 StylePropertyId::GapRight,
@@ -655,8 +615,7 @@ namespace Chicane
 
                     return true;
                 },
-                [](Style& outStyle, const float* inValues) { outStyle.gap.right.set(inValues[0]); }
-            );
+                [](Style& outStyle, const float* inValues) { outStyle.gap.right.set(inValues[0]); });
 
             set(
                 StylePropertyId::Display,
@@ -675,8 +634,7 @@ namespace Chicane
                     const int index = std::clamp(static_cast<int>(std::lround(inValues[0])), 0, count - 1);
 
                     outStyle.display.set(static_cast<StyleDisplay>(index));
-                }
-            );
+                });
 
             return entries;
         }

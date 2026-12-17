@@ -13,8 +13,8 @@ namespace Chicane
         struct CHICANE_RUNTIME Path
         {
         public:
-            std::vector<Vec3> points    = {};
             bool              bWasFound = false;
+            std::vector<Vec3> points    = {};
         };
     }
 }

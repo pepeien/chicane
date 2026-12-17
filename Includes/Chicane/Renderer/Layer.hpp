@@ -22,7 +22,6 @@ namespace Chicane
 
         class CHICANE_RENDERER Layer
         {
-        public:
             friend Backend;
 
         public:
@@ -33,29 +32,25 @@ namespace Chicane
             Layer();
 
         public:
+            // Render
+            virtual bool onBeginRender(const Frame& inFrame) { return true; }
             // Lifecycle
             virtual void onInit() { return; }
             virtual void onShutdown() { return; }
             virtual void onRestart() { return; }
             virtual void onDestruction() { return; }
-
             // Event
             virtual void onLoad(DrawPolyType inType, const DrawPolyResource& inResource) { return; }
             virtual void onLoad(const DrawTextureResource& inResources) { return; }
             virtual void onLoad(const DrawSkyResource& inResource) { return; }
-
-            // Render
-            virtual bool onBeginRender(const Frame& inFrame) { return true; }
             virtual void onRender(const Frame& inFrame, void* inData = nullptr) { return; }
             virtual void onEndRender() { return; }
 
         public:
             // Settings
             const String& getId() const;
-
             const ViewportSettings& getViewport() const;
             void setViewport(const ViewportSettings& inValue);
-
             template <typename T = Backend>
             inline T* getBackend() const
             {

@@ -24,12 +24,10 @@ namespace Chicane
                 return false;
             }
 
-            return std::all_of(
-                inValue.begin(),
-                inValue.end(),
-                [](char inCharacter)
-                { return inCharacter == '_' || std::isalnum(static_cast<unsigned char>(inCharacter)); }
-            );
+            return std::all_of(inValue.begin(),
+                               inValue.end(),
+                               [](char inCharacter)
+                               { return inCharacter == '_' || std::isalnum(static_cast<unsigned char>(inCharacter)); });
         }
 
         static std::string toBlockName(const std::string& inInstance)
@@ -40,12 +38,11 @@ namespace Chicane
                 return inInstance + "_block";
             }
 
-            const std::string suffix   = inInstance.substr(separator + 1);
-            const bool        bIsDedup = std::all_of(
-                suffix.begin(),
-                suffix.end(),
-                [](char inCharacter) { return std::isdigit(static_cast<unsigned char>(inCharacter)); }
-            );
+            const std::string suffix = inInstance.substr(separator + 1);
+            const bool        bIsDedup =
+                std::all_of(suffix.begin(),
+                            suffix.end(),
+                            [](char inCharacter) { return std::isdigit(static_cast<unsigned char>(inCharacter)); });
 
             return (bIsDedup ? inInstance.substr(0, separator) : inInstance) + "_block";
         }
@@ -134,9 +131,10 @@ namespace Chicane
             delete data;
         }
 
-        void OpenGLRHIDevice::updateBuffer(
-            RHI::Buffer inBuffer, const void* inData, std::size_t inSize, std::size_t inOffset
-        )
+        void OpenGLRHIDevice::updateBuffer(RHI::Buffer inBuffer,
+                                           const void* inData,
+                                           std::size_t inSize,
+                                           std::size_t inOffset)
         {
             Renderer::OpenGLRHIBufferData* data = static_cast<OpenGLRHIBufferData*>(inBuffer.handle);
             if (!data || !inData)
@@ -184,7 +182,7 @@ namespace Chicane
             data->height                       = inCreateInfo.height;
             data->layers                       = inCreateInfo.layers;
             data->mips                         = inCreateInfo.mipLevels;
-            data->bIsOwned                       = true;
+            data->bIsOwned                     = true;
 
             const GLenum internal  = toGLInternal(inCreateInfo.format, inCreateInfo.kind);
             const bool   bKindCube = static_cast<bool>(inCreateInfo.kind == RHI::ImageKind::Cube);
@@ -192,13 +190,11 @@ namespace Chicane
             if (bKindCube)
             {
                 glCreateTextures(GL_TEXTURE_CUBE_MAP, 1, &data->texture);
-                glTextureStorage2D(
-                    data->texture,
-                    static_cast<GLsizei>(inCreateInfo.mipLevels),
-                    internal,
-                    inCreateInfo.width,
-                    inCreateInfo.height
-                );
+                glTextureStorage2D(data->texture,
+                                   static_cast<GLsizei>(inCreateInfo.mipLevels),
+                                   internal,
+                                   inCreateInfo.width,
+                                   inCreateInfo.height);
             }
 
             const bool bKindDepth2DArray = !bKindCube && (inCreateInfo.kind == RHI::ImageKind::Depth2DArray);
@@ -206,26 +202,22 @@ namespace Chicane
             if (bKindDepth2DArray)
             {
                 glCreateTextures(GL_TEXTURE_2D_ARRAY, 1, &data->texture);
-                glTextureStorage3D(
-                    data->texture,
-                    1,
-                    internal,
-                    inCreateInfo.width,
-                    inCreateInfo.height,
-                    inCreateInfo.layers
-                );
+                glTextureStorage3D(data->texture,
+                                   1,
+                                   internal,
+                                   inCreateInfo.width,
+                                   inCreateInfo.height,
+                                   inCreateInfo.layers);
             }
 
             if (!bKindCube && !bKindDepth2DArray)
             {
                 glCreateTextures(GL_TEXTURE_2D, 1, &data->texture);
-                glTextureStorage2D(
-                    data->texture,
-                    static_cast<GLsizei>(inCreateInfo.mipLevels),
-                    internal,
-                    inCreateInfo.width,
-                    inCreateInfo.height
-                );
+                glTextureStorage2D(data->texture,
+                                   static_cast<GLsizei>(inCreateInfo.mipLevels),
+                                   internal,
+                                   inCreateInfo.width,
+                                   inCreateInfo.height);
             }
 
             glCreateFramebuffers(1, &data->fbo);
@@ -261,9 +253,11 @@ namespace Chicane
             delete data;
         }
 
-        void OpenGLRHIDevice::updateImage(
-            RHI::Image inImage, const void* inData, std::uint32_t inWidth, std::uint32_t inHeight, std::uint32_t inLayer
-        )
+        void OpenGLRHIDevice::updateImage(RHI::Image    inImage,
+                                          const void*   inData,
+                                          std::uint32_t inWidth,
+                                          std::uint32_t inHeight,
+                                          std::uint32_t inLayer)
         {
             Renderer::OpenGLRHIImageData* data = static_cast<OpenGLRHIImageData*>(inImage.handle);
             if (!data || !inData)
@@ -275,19 +269,17 @@ namespace Chicane
 
             if (bKindCube)
             {
-                glTextureSubImage3D(
-                    data->texture,
-                    0,
-                    0,
-                    0,
-                    static_cast<GLint>(inLayer),
-                    inWidth,
-                    inHeight,
-                    1,
-                    GL_RGBA,
-                    type,
-                    inData
-                );
+                glTextureSubImage3D(data->texture,
+                                    0,
+                                    0,
+                                    0,
+                                    static_cast<GLint>(inLayer),
+                                    inWidth,
+                                    inHeight,
+                                    1,
+                                    GL_RGBA,
+                                    type,
+                                    inData);
             }
 
             if (!bKindCube)
@@ -309,8 +301,8 @@ namespace Chicane
         {
             Renderer::OpenGLRHIImageData* source = static_cast<OpenGLRHIImageData*>(inImage.handle);
             Renderer::OpenGLRHIImageData* data   = new OpenGLRHIImageData(*source);
-            data->bIsOwned                         = true;
-            data->bIsView                          = true;
+            data->bIsOwned                       = true;
+            data->bIsView                        = true;
             data->layer                          = inLayer;
             data->kind                           = RHI::ImageKind::Depth2D;
             data->fbo                            = 0;
@@ -339,9 +331,8 @@ namespace Chicane
             delete static_cast<OpenGLRHILayoutData*>(inLayout.handle);
         }
 
-        RHI::BindGroup OpenGLRHIDevice::createBindGroup(
-            RHI::BindGroupLayout, const std::vector<RHI::BindResource>& inResources
-        )
+        RHI::BindGroup OpenGLRHIDevice::createBindGroup(RHI::BindGroupLayout,
+                                                        const std::vector<RHI::BindResource>& inResources)
         {
             return {new OpenGLRHIGroupData{inResources}};
         }
@@ -384,9 +375,8 @@ namespace Chicane
                     std::string log(std::max(logSize, 1), '\0');
                     glGetShaderInfoLog(shader, logSize, nullptr, log.data());
                     glDeleteShader(shader);
-                    throw std::runtime_error(
-                        "Failed to compile shader " + path.toStandard() + ": " + log + "\n" + patched
-                    );
+                    throw std::runtime_error("Failed to compile shader " + path.toStandard() + ": " + log + "\n" +
+                                             patched);
                 }
                 return shader;
             };
@@ -425,11 +415,10 @@ namespace Chicane
         {
             Renderer::OpenGLRHIPipelineData* data = new OpenGLRHIPipelineData();
             data->createInfo                      = inCreateInfo;
-            data->program                         = compileProgram(
-                shaderPath(inCreateInfo.vertexPath, ShaderType::Vertex),
-                inCreateInfo.fragmentPath.isEmpty() ? String()
-                                                                            : shaderPath(inCreateInfo.fragmentPath, ShaderType::Fragment)
-            );
+            data->program = compileProgram(shaderPath(inCreateInfo.vertexPath, ShaderType::Vertex),
+                                           inCreateInfo.fragmentPath.isEmpty()
+                                               ? String()
+                                               : shaderPath(inCreateInfo.fragmentPath, ShaderType::Fragment));
             glCreateVertexArrays(1, &data->vao);
             for (const RHI::VertexAttribute& attribute : inCreateInfo.vertexAttributes)
             {
@@ -478,14 +467,12 @@ namespace Chicane
             return RHI::ImageFormat::RGBA8;
         }
 
-        RHI::Image OpenGLRHIDevice::wrapTexture(
-            std::uint32_t    inTexture,
-            RHI::ImageKind   inKind,
-            RHI::ImageFormat inFormat,
-            std::uint32_t    inWidth,
-            std::uint32_t    inHeight,
-            std::uint32_t    inFbo
-        )
+        RHI::Image OpenGLRHIDevice::wrapTexture(std::uint32_t    inTexture,
+                                                RHI::ImageKind   inKind,
+                                                RHI::ImageFormat inFormat,
+                                                std::uint32_t    inWidth,
+                                                std::uint32_t    inHeight,
+                                                std::uint32_t    inFbo)
         {
             Renderer::OpenGLRHIImageData* data = new OpenGLRHIImageData();
             data->texture                      = inTexture;
@@ -494,7 +481,7 @@ namespace Chicane
             data->format                       = inFormat;
             data->width                        = inWidth;
             data->height                       = inHeight;
-            data->bIsOwned                       = false;
+            data->bIsOwned                     = false;
             return {data};
         }
 
@@ -504,7 +491,7 @@ namespace Chicane
             data->id                            = inId;
             data->size                          = inSize;
             data->usage                         = inUsage;
-            data->bIsOwned                        = false;
+            data->bIsOwned                      = false;
             return {data};
         }
 

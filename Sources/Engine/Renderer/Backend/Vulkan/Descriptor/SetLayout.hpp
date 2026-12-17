@@ -13,18 +13,14 @@ namespace Chicane
     {
         namespace VulkanDescriptorSetLayout
         {
-            CHICANE_RENDERER void init(
-                vk::DescriptorSetLayout&                          outDescriptorSetLayout,
-                const vk::Device&                                 inLogicalDevice,
-                const VulkanDescriptorSetLayoutBidingsCreateInfo& inBidingsCreateInfo
-            );
+            CHICANE_RENDERER void init(vk::DescriptorSetLayout&                          outDescriptorSetLayout,
+                                       const vk::Device&                                 inLogicalDevice,
+                                       const VulkanDescriptorSetLayoutBidingsCreateInfo& inBidingsCreateInfo);
 
-            CHICANE_RENDERER void allocate(
-                vk::DescriptorSet&             outDescriptorSet,
-                const vk::Device&              inLogicalDevice,
-                const vk::DescriptorSetLayout& inLayout,
-                const vk::DescriptorPool&      inPool
-            );
+            CHICANE_RENDERER void allocate(vk::DescriptorSet&             outDescriptorSet,
+                                           const vk::Device&              inLogicalDevice,
+                                           const vk::DescriptorSetLayout& inLayout,
+                                           const vk::DescriptorPool&      inPool);
         }
     }
 }

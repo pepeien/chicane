@@ -1264,10 +1264,8 @@ namespace Chicane
 
         Vec2 Component::getContentSize() const
         {
-            return Vec2(
-                std::max(0.0f, m_size.x - style.insetHorizontal()),
-                std::max(0.0f, m_size.y - style.insetVertical())
-            );
+            return Vec2(std::max(0.0f, m_size.x - style.insetHorizontal()),
+                        std::max(0.0f, m_size.y - style.insetVertical()));
         }
 
         Vec2 Component::getInnerLayoutSize() const

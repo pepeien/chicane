@@ -15,6 +15,7 @@ namespace Chicane
 
         struct CHICANE_RENDERER VulkanBloom
         {
+
         public:
             using Images       = std::array<VulkanImageInfo, 2>;
             using Framebuffers = std::array<vk::Framebuffer, 2>;

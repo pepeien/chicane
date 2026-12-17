@@ -23,12 +23,10 @@ namespace Chicane
             LUI();
 
         public:
+            bool onBeginRender(const Frame& inFrame) override;
             void onInit() override;
             void onDestruction() override;
-
             void onLoad(DrawPolyType inType, const DrawPolyResource& inResource) override;
-
-            bool onBeginRender(const Frame& inFrame) override;
             void onRender(const Frame& inFrame, void* inData) override;
 
         private:

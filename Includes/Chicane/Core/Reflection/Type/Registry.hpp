@@ -14,23 +14,20 @@ namespace Chicane
         using Indices = std::unordered_map<std::type_index, ReflectionTypeInfo>;
         using Names   = std::unordered_map<String, ReflectionTypeInfo>;
 
-    public:
-        static ReflectionTypeRegistry& sInstance();
-
     private:
         ReflectionTypeRegistry();
         ~ReflectionTypeRegistry() = default;
-
         ReflectionTypeRegistry(const ReflectionTypeRegistry&)            = delete;
+
+    private:
         ReflectionTypeRegistry& operator=(const ReflectionTypeRegistry&) = delete;
 
     public:
+        static ReflectionTypeRegistry& sInstance();
         const Names& getAll() const;
-
         const ReflectionTypeInfo* find(const std::type_info& inValue);
         const ReflectionTypeInfo* find(std::type_index inValue) const;
         const ReflectionTypeInfo* find(const String& inValue) const;
-
         void add(const ReflectionTypeInfo& inValue);
 
     private:

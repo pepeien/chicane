@@ -11,16 +11,17 @@ namespace Editor
     class Studio : public Chicane::Actor
     {
     public:
-        static constexpr inline std::size_t LIGHT_COUNT = 4;
-
-    public:
         Studio();
 
     protected:
         void onLoad() override;
         void onTick(float inDeltaTime) override;
 
+    protected:
         void syncLights();
+
+    public:
+        static constexpr inline std::size_t LIGHT_COUNT = 4;
 
     private:
         std::array<Chicane::CLight*, LIGHT_COUNT> m_lights;

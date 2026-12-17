@@ -76,15 +76,14 @@ namespace Chicane
             depthToAttachment.subresourceRange.layerCount     = 1;
 
             std::array<vk::ImageMemoryBarrier, 2> barriers = {targetToColor, depthToAttachment};
-            commandBuffer.pipelineBarrier(
-                vk::PipelineStageFlagBits::eTopOfPipe,
-                vk::PipelineStageFlagBits::eColorAttachmentOutput | vk::PipelineStageFlagBits::eEarlyFragmentTests |
-                    vk::PipelineStageFlagBits::eLateFragmentTests,
-                vk::DependencyFlags(),
-                nullptr,
-                nullptr,
-                barriers
-            );
+            commandBuffer.pipelineBarrier(vk::PipelineStageFlagBits::eTopOfPipe,
+                                          vk::PipelineStageFlagBits::eColorAttachmentOutput |
+                                              vk::PipelineStageFlagBits::eEarlyFragmentTests |
+                                              vk::PipelineStageFlagBits::eLateFragmentTests,
+                                          vk::DependencyFlags(),
+                                          nullptr,
+                                          nullptr,
+                                          barriers);
         }
 
         void VulkanFrame::flushTarget(bool bInShouldPresentToWindow)
@@ -117,14 +116,12 @@ namespace Chicane
             swapchainToTransfer.subresourceRange    = range;
 
             std::array<vk::ImageMemoryBarrier, 2> before = {targetToTransfer, swapchainToTransfer};
-            commandBuffer.pipelineBarrier(
-                vk::PipelineStageFlagBits::eColorAttachmentOutput,
-                vk::PipelineStageFlagBits::eTransfer,
-                vk::DependencyFlags(),
-                nullptr,
-                nullptr,
-                before
-            );
+            commandBuffer.pipelineBarrier(vk::PipelineStageFlagBits::eColorAttachmentOutput,
+                                          vk::PipelineStageFlagBits::eTransfer,
+                                          vk::DependencyFlags(),
+                                          nullptr,
+                                          nullptr,
+                                          before);
 
             const bool bShouldPresentToWindow = static_cast<bool>(bInShouldPresentToWindow);
 
@@ -138,13 +135,11 @@ namespace Chicane
                 region.dstSubresource                = region.srcSubresource;
                 region.extent = vk::Extent3D(image.targetImage.extent.width, image.targetImage.extent.height, 1);
 
-                commandBuffer.copyImage(
-                    image.targetImage.instance,
-                    vk::ImageLayout::eTransferSrcOptimal,
-                    image.colorImage.instance,
-                    vk::ImageLayout::eTransferDstOptimal,
-                    region
-                );
+                commandBuffer.copyImage(image.targetImage.instance,
+                                        vk::ImageLayout::eTransferSrcOptimal,
+                                        image.colorImage.instance,
+                                        vk::ImageLayout::eTransferDstOptimal,
+                                        region);
             }
 
             if (!bShouldPresentToWindow)
@@ -152,8 +147,10 @@ namespace Chicane
                 vk::ClearColorValue clear;
                 clear.setFloat32({0.0f, 0.0f, 0.0f, 1.0f});
 
-                commandBuffer
-                    .clearColorImage(image.colorImage.instance, vk::ImageLayout::eTransferDstOptimal, clear, range);
+                commandBuffer.clearColorImage(image.colorImage.instance,
+                                              vk::ImageLayout::eTransferDstOptimal,
+                                              clear,
+                                              range);
             }
 
             vk::ImageMemoryBarrier swapchainToColor = swapchainToTransfer;
@@ -170,14 +167,13 @@ namespace Chicane
             targetToSample.dstAccessMask          = vk::AccessFlagBits::eShaderRead;
 
             std::array<vk::ImageMemoryBarrier, 2> after = {swapchainToColor, targetToSample};
-            commandBuffer.pipelineBarrier(
-                vk::PipelineStageFlagBits::eTransfer,
-                vk::PipelineStageFlagBits::eColorAttachmentOutput | vk::PipelineStageFlagBits::eFragmentShader,
-                vk::DependencyFlags(),
-                nullptr,
-                nullptr,
-                after
-            );
+            commandBuffer.pipelineBarrier(vk::PipelineStageFlagBits::eTransfer,
+                                          vk::PipelineStageFlagBits::eColorAttachmentOutput |
+                                              vk::PipelineStageFlagBits::eFragmentShader,
+                                          vk::DependencyFlags(),
+                                          nullptr,
+                                          nullptr,
+                                          after);
         }
 
         void VulkanFrame::end()

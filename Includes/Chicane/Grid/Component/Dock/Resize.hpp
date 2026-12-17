@@ -12,6 +12,7 @@ namespace Chicane
 
         struct CHICANE_GRID DockResize
         {
+
         public:
             DockPanel* panel       = nullptr;
             Vec2       cursor      = Vec2::sZero();

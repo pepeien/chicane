@@ -95,13 +95,13 @@ namespace Chicane
         void VulkanTexture::initInstance()
         {
             VulkanImageCreateInfo createInfo;
-            createInfo.width     = extent.width;
-            createInfo.height    = extent.height;
-            createInfo.count     = 1;
-            createInfo.mipLevels = m_mipLevels;
-            createInfo.tiling    = vk::ImageTiling::eOptimal;
-            createInfo.usage     = vk::ImageUsageFlagBits::eTransferSrc | vk::ImageUsageFlagBits::eTransferDst |
-                               vk::ImageUsageFlagBits::eSampled;
+            createInfo.width         = extent.width;
+            createInfo.height        = extent.height;
+            createInfo.count         = 1;
+            createInfo.mipLevels     = m_mipLevels;
+            createInfo.tiling        = vk::ImageTiling::eOptimal;
+            createInfo.usage         = vk::ImageUsageFlagBits::eTransferSrc | vk::ImageUsageFlagBits::eTransferDst |
+                                       vk::ImageUsageFlagBits::eSampled;
             createInfo.format        = vk::Format::eR8G8B8A8Unorm;
             createInfo.logicalDevice = m_logicalDevice;
 
@@ -119,12 +119,12 @@ namespace Chicane
             const vk::PhysicalDeviceFeatures   features   = m_physicalDevice.getFeatures();
 
             VulkanImageSamplerCreateInfo createInfo;
-            createInfo.mipLevels     = m_mipLevels;
-            createInfo.bHasAnisotropy   = features.samplerAnisotropy;
-            createInfo.maxAnisotropy = properties.limits.maxSamplerAnisotropy;
-            createInfo.addressMode   = vk::SamplerAddressMode::eRepeat;
-            createInfo.borderColor   = vk::BorderColor::eIntTransparentBlack;
-            createInfo.logicalDevice = m_logicalDevice;
+            createInfo.mipLevels      = m_mipLevels;
+            createInfo.bHasAnisotropy = features.samplerAnisotropy;
+            createInfo.maxAnisotropy  = properties.limits.maxSamplerAnisotropy;
+            createInfo.addressMode    = vk::SamplerAddressMode::eRepeat;
+            createInfo.borderColor    = vk::BorderColor::eIntTransparentBlack;
+            createInfo.logicalDevice  = m_logicalDevice;
             VulkanImage::initSampler(sampler, createInfo);
         }
 
@@ -186,11 +186,10 @@ namespace Chicane
                 VulkanBuffer stagingBuffer;
                 stagingBuffer.init(bufferCreateInfo);
 
-                void*      writeLocation    = stagingBuffer.map();
-                const bool bWidthLevelWidth = static_cast<bool>(
-                    image->getWidth() == static_cast<int>(levelWidth) &&
-                    image->getHeight() == static_cast<int>(levelHeight) && image->getPixels()
-                );
+                void*      writeLocation = stagingBuffer.map();
+                const bool bWidthLevelWidth =
+                    static_cast<bool>(image->getWidth() == static_cast<int>(levelWidth) &&
+                                      image->getHeight() == static_cast<int>(levelHeight) && image->getPixels());
 
                 if (bWidthLevelWidth)
                 {
@@ -206,27 +205,23 @@ namespace Chicane
 
                 if (gpuLevel == 0)
                 {
-                    VulkanImage::transitionLayout(
-                        m_commandBuffer,
-                        m_queue,
-                        instance,
-                        vk::ImageLayout::eUndefined,
-                        vk::ImageLayout::eTransferDstOptimal,
-                        1,
-                        m_mipLevels
-                    );
+                    VulkanImage::transitionLayout(m_commandBuffer,
+                                                  m_queue,
+                                                  instance,
+                                                  vk::ImageLayout::eUndefined,
+                                                  vk::ImageLayout::eTransferDstOptimal,
+                                                  1,
+                                                  m_mipLevels);
                 }
 
-                VulkanImage::copyBufferToImage(
-                    m_commandBuffer,
-                    m_queue,
-                    stagingBuffer.instance,
-                    instance,
-                    levelWidth,
-                    levelHeight,
-                    1,
-                    gpuLevel
-                );
+                VulkanImage::copyBufferToImage(m_commandBuffer,
+                                               m_queue,
+                                               stagingBuffer.instance,
+                                               instance,
+                                               levelWidth,
+                                               levelHeight,
+                                               1,
+                                               gpuLevel);
 
                 stagingBuffer.destroy();
                 uploaded++;
@@ -234,43 +229,37 @@ namespace Chicane
 
             if (uploaded == 0)
             {
-                VulkanImage::transitionLayout(
-                    m_commandBuffer,
-                    m_queue,
-                    instance,
-                    vk::ImageLayout::eUndefined,
-                    vk::ImageLayout::eShaderReadOnlyOptimal,
-                    1,
-                    m_mipLevels
-                );
+                VulkanImage::transitionLayout(m_commandBuffer,
+                                              m_queue,
+                                              instance,
+                                              vk::ImageLayout::eUndefined,
+                                              vk::ImageLayout::eShaderReadOnlyOptimal,
+                                              1,
+                                              m_mipLevels);
 
                 return;
             }
 
             if (uploaded < m_mipLevels)
             {
-                VulkanImage::generateMipmaps(
-                    m_commandBuffer,
-                    m_queue,
-                    instance,
-                    extent.width,
-                    extent.height,
-                    1,
-                    m_mipLevels
-                );
+                VulkanImage::generateMipmaps(m_commandBuffer,
+                                             m_queue,
+                                             instance,
+                                             extent.width,
+                                             extent.height,
+                                             1,
+                                             m_mipLevels);
 
                 return;
             }
 
-            VulkanImage::transitionLayout(
-                m_commandBuffer,
-                m_queue,
-                instance,
-                vk::ImageLayout::eTransferDstOptimal,
-                vk::ImageLayout::eShaderReadOnlyOptimal,
-                1,
-                m_mipLevels
-            );
+            VulkanImage::transitionLayout(m_commandBuffer,
+                                          m_queue,
+                                          instance,
+                                          vk::ImageLayout::eTransferDstOptimal,
+                                          vk::ImageLayout::eShaderReadOnlyOptimal,
+                                          1,
+                                          m_mipLevels);
         }
     }
 }

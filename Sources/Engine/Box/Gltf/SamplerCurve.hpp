@@ -11,10 +11,11 @@ namespace Chicane
     {
         struct SamplerCurve
         {
+        public:
+            bool                   bIsStep = false;
             std::vector<float>     times;
             std::vector<Vec3>      vectors;
             std::vector<QuatFloat> rotations;
-            bool                   bIsStep = false;
         };
 
     }

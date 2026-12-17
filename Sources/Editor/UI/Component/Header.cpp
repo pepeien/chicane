@@ -9,7 +9,7 @@
 #include <Chicane/Grid/Component/Input/Select/Option.hpp>
 #include <Chicane/Runtime/Instance.hpp>
 
-#include "Editor/Application.hpp"
+#include "Editor/Tool.hpp"
 #include "Editor/UI/Component/Header/Menu.hpp"
 #include "Editor/UI/Component/Logo.hpp"
 #include "Editor/UI/Prop.hpp"
@@ -94,7 +94,7 @@ namespace Editor
     {
         Chicane::Grid::Container::onTick(inDeltaTime);
 
-        Chicane::Window* window = Application::sInstance().getWindow();
+        Chicane::Window* window = Tool::sInstance().getWindow();
         maximizeState           = window && window->isMaximized() ? "maximized" : "restored";
 
         Prop::copy(this, THEME_ATTRIBUTE, theme);
@@ -112,7 +112,7 @@ namespace Editor
 
     void Header::onMinimize()
     {
-        if (Chicane::Window* window = Application::sInstance().getWindow())
+        if (Chicane::Window* window = Tool::sInstance().getWindow())
         {
             window->minimize();
         }
@@ -120,7 +120,7 @@ namespace Editor
 
     void Header::onMaximize()
     {
-        if (Chicane::Window* window = Application::sInstance().getWindow())
+        if (Chicane::Window* window = Tool::sInstance().getWindow())
         {
             window->maximize();
         }
@@ -128,7 +128,7 @@ namespace Editor
 
     void Header::onClose()
     {
-        if (Chicane::Window* window = Application::sInstance().getWindow())
+        if (Chicane::Window* window = Tool::sInstance().getWindow())
         {
             window->close();
         }
@@ -151,12 +151,10 @@ namespace Editor
             return false;
         }
 
-        return inComponent->getTag().equals(
-            Chicane::Grid::Button::TAG_ID,
-            Chicane::Grid::InputSelect::TAG_ID,
-            Chicane::Grid::InputSelectOption::TAG_ID,
-            HeaderMenu::TAG_ID
-        );
+        return inComponent->getTag().equals(Chicane::Grid::Button::TAG_ID,
+                                            Chicane::Grid::InputSelect::TAG_ID,
+                                            Chicane::Grid::InputSelectOption::TAG_ID,
+                                            HeaderMenu::TAG_ID);
     }
 
     bool Header::isControlHit(const Chicane::Vec2& inLocation) const
@@ -284,7 +282,7 @@ namespace Editor
 
     void Header::bindMoveHitTest()
     {
-        Chicane::Window* window = Application::sInstance().getWindow();
+        Chicane::Window* window = Tool::sInstance().getWindow();
         if (!window || window->getInstance() == m_moveWindow)
         {
             return;
@@ -297,7 +295,7 @@ namespace Editor
 
     void Header::unbindMoveHitTest()
     {
-        Chicane::Window* window = Application::sInstance().getWindow();
+        Chicane::Window* window = Tool::sInstance().getWindow();
 
         if (window && window->getInstance() == m_moveWindow)
         {

@@ -1,19 +1,19 @@
 #pragma once
 
+#include "Chicane/Core/Reflection/Type/Info.hpp"
 #include "Chicane/Grid.hpp"
+#include "Chicane/Grid/Component.hpp"
 
 namespace Chicane
 {
-    struct ReflectionTypeInfo;
-
     namespace Grid
     {
-        class Component;
 
         namespace Types
         {
             struct CHICANE_GRID ComponentBox
             {
+
             public:
                 void*                     instance = nullptr;
                 const ReflectionTypeInfo* type     = nullptr;

@@ -15,11 +15,9 @@ namespace Chicane
             {
             public:
                 bool          bHasColor = false;
-                Attachment    color     = {};
-
                 bool          bHasDepth = false;
+                Attachment    color     = {};
                 Attachment    depth     = {};
-
                 std::uint32_t width  = 0;
                 std::uint32_t height = 0;
             };

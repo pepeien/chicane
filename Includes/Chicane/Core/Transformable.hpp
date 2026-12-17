@@ -14,16 +14,15 @@ namespace Chicane
         Transformable();
 
     protected:
-        void onRefresh() override;
+        inline virtual void onTransform() { return; }
 
     protected:
-        inline virtual void onTransform() { return; }
+        void onRefresh() override;
 
     public:
         // Bounds
         const Bounds3D& getBounds() const;
         void addBounds(const Bounds3D& inBounds);
-
         const Vec3& getTop() const;
         const Vec3& getCenter() const;
         const Vec3& getBottom() const;

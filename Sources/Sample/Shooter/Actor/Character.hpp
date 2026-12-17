@@ -11,11 +11,6 @@ CH_TYPE(Type = (Manual), Alias = (Character))
 class Character : public Chicane::ACharacter
 {
 public:
-    static constexpr inline const char* CAMERA_ID        = "First Person";
-    static constexpr inline const char* VICTORY_SOUND_ID = "Victory";
-    static constexpr inline const char* HIT_SOUND_ID     = "Hit";
-
-public:
     CH_CONSTRUCTOR()
     Character();
     ~Character() override;
@@ -28,22 +23,22 @@ protected:
 private:
     // Gamepad
     void onGamepadMotion(const Chicane::Input::GamepadMotionEvent& inEvent);
-
     // Mouse
     void onMouseMotion(const Chicane::Input::MouseMotionEvent& inEvent);
-
     void onLeftClick();
     void onRightClick();
-
     void onMoveKey(Chicane::Input::KeyboardButton inButton, bool bInIsHeld);
-
     // Actions
     void onShoot();
     void onLook(float inX, float inY);
     void onJump();
     void refreshMoveInput();
-
     Chicane::CCamera* camera();
+
+public:
+    static constexpr inline const char* CAMERA_ID        = "First Person";
+    static constexpr inline const char* VICTORY_SOUND_ID = "Victory";
+    static constexpr inline const char* HIT_SOUND_ID     = "Hit";
 
 private:
     bool  m_bIsMovingForward;
@@ -52,10 +47,8 @@ private:
     bool  m_bIsMovingRight;
     float m_padForward;
     float m_padRight;
-
     Chicane::CCamera* m_camera;
     Chicane::CSound*  m_victorySound;
     Chicane::CSound*  m_hitSound;
-
     Chicane::EventSubscription<std::uint32_t> m_scoreWatch;
 };

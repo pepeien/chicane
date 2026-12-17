@@ -34,12 +34,10 @@ namespace Chicane
                     {
                         for (std::uint32_t x = 0; x < 2; x++)
                         {
-                            const Vec4 corner = inInverseViewProjection * Vec4(
-                                                                              2.0f * static_cast<float>(x) - 1.0f,
-                                                                              2.0f * static_cast<float>(y) - 1.0f,
-                                                                              2.0f * static_cast<float>(z) - 1.0f,
-                                                                              1.0f
-                                                                          );
+                            const Vec4 corner = inInverseViewProjection * Vec4(2.0f * static_cast<float>(x) - 1.0f,
+                                                                               2.0f * static_cast<float>(y) - 1.0f,
+                                                                               2.0f * static_cast<float>(z) - 1.0f,
+                                                                               1.0f);
 
                             outCorners[index++] = Vec3(corner.x, corner.y, corner.z) * (1.0f / corner.w);
                         }
@@ -267,25 +265,23 @@ namespace Chicane
 
                 if (indices.size() > MAX_LIGHTS)
                 {
-                    std::stable_sort(
-                        indices.begin(),
-                        indices.end(),
-                        [&](std::uint32_t inLeft, std::uint32_t inRight)
-                        {
-                            const Light& left  = inLights.at(inLeft);
-                            const Light& right = inLights.at(inRight);
+                    std::stable_sort(indices.begin(),
+                                     indices.end(),
+                                     [&](std::uint32_t inLeft, std::uint32_t inRight)
+                                     {
+                                         const Light& left  = inLights.at(inLeft);
+                                         const Light& right = inLights.at(inRight);
 
-                            const std::uint32_t leftPriority  = getPriority(left);
-                            const std::uint32_t rightPriority = getPriority(right);
-                            if (leftPriority != rightPriority)
-                            {
-                                return leftPriority < rightPriority;
-                            }
+                                         const std::uint32_t leftPriority  = getPriority(left);
+                                         const std::uint32_t rightPriority = getPriority(right);
+                                         if (leftPriority != rightPriority)
+                                         {
+                                             return leftPriority < rightPriority;
+                                         }
 
-                            return length(left.translation - cameraTranslation) - left.range <
-                                   length(right.translation - cameraTranslation) - right.range;
-                        }
-                    );
+                                         return length(left.translation - cameraTranslation) - left.range <
+                                                length(right.translation - cameraTranslation) - right.range;
+                                     });
 
                     indices.resize(MAX_LIGHTS);
                 }
@@ -373,11 +369,9 @@ namespace Chicane
                 if (caster >= 0)
                 {
                     const Light& source           = lights.at(static_cast<std::uint32_t>(caster));
-                    const Vec3   cascadeDirection = Vec3(
-                        result.lights[caster].direction.x,
-                        result.lights[caster].direction.y,
-                        result.lights[caster].direction.z
-                    );
+                    const Vec3   cascadeDirection = Vec3(result.lights[caster].direction.x,
+                                                         result.lights[caster].direction.y,
+                                                         result.lights[caster].direction.z);
 
                     const bool bProjectionPerspective =
                         static_cast<bool>(source.projection == ViewProjectionType::Perspective);

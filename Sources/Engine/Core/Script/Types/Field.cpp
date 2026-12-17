@@ -86,9 +86,10 @@ namespace Chicane
                 }
             }
 
-            static bool setEnum(
-                const ReflectionFieldAccessor& inAccessor, void* inInstance, lua_State* inState, int inIndex
-            )
+            static bool setEnum(const ReflectionFieldAccessor& inAccessor,
+                                void*                          inInstance,
+                                lua_State*                     inState,
+                                int                            inIndex)
             {
                 const ReflectionEnumInfo* info = findEnum(inAccessor.typeName);
                 if (!info)
@@ -101,8 +102,8 @@ namespace Chicane
 
                 if (bTypeString)
                 {
-                    const String name  = lua_tostring(inState, inIndex);
-                    bool bWasFound = false;
+                    const String name      = lua_tostring(inState, inIndex);
+                    bool         bWasFound = false;
                     for (const ReflectionEnumeratorInfo& enumerator : info->enumerators)
                     {
                         if (!enumerator.name.equals(name) && !typeTail(enumerator.name).equals(name))
@@ -110,7 +111,7 @@ namespace Chicane
                             continue;
                         }
 
-                        value = enumerator.value;
+                        value     = enumerator.value;
                         bWasFound = true;
 
                         break;

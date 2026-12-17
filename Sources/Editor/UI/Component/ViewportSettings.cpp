@@ -12,7 +12,7 @@
 #include <Chicane/Runtime/Application.hpp>
 #include <Chicane/Runtime/Instance.hpp>
 
-#include "Editor/Application.hpp"
+#include "Editor/Tool.hpp"
 #include "Editor/UI/Prop.hpp"
 #include "Editor/Viewport/Overlay.hpp"
 
@@ -59,10 +59,10 @@ namespace Editor
           tracerColor(Chicane::Vec4::sZero())
     {
         const ViewportOverlay& overlay = ViewportOverlay::sInstance();
-        bIsGridEnabled                   = overlay.bIsGridEnabled;
-        bIsGridAxisX                     = overlay.bIsGridAxisX;
-        bIsGridAxisY                     = overlay.bIsGridAxisY;
-        bIsGridAxisZ                     = overlay.bIsGridAxisZ;
+        bIsGridEnabled                 = overlay.bIsGridEnabled;
+        bIsGridAxisX                   = overlay.bIsGridAxisX;
+        bIsGridAxisY                   = overlay.bIsGridAxisY;
+        bIsGridAxisZ                   = overlay.bIsGridAxisZ;
         gridColor                      = overlay.gridColor;
         gridScale                      = overlay.gridScale;
         gridDivisions                  = overlay.gridDivisions;
@@ -72,10 +72,8 @@ namespace Editor
         boneColor                      = overlay.boneColor;
         tracerColor                    = overlay.tracerColor;
 
-        load(
-            "Assets/Editor/UI/Components/ViewportSettings/Index.grid",
-            "Assets/Editor/UI/Components/ViewportSettings/Index.decal"
-        );
+        load("Assets/Editor/UI/Components/ViewportSettings/Index.grid",
+             "Assets/Editor/UI/Components/ViewportSettings/Index.decal");
 
         Prop::bind(this, IS_OPEN_ATTRIBUTE, bIsVisible);
         refreshFieldText();
@@ -292,7 +290,7 @@ namespace Editor
 
     Chicane::Renderer::Instance* ViewportSettings::getRenderer() const
     {
-        return Application::sInstance().getInstance().getRenderer();
+        return Tool::sInstance().getInstance().getRenderer();
     }
 
     void ViewportSettings::syncFlags()
@@ -313,10 +311,10 @@ namespace Editor
     void ViewportSettings::applyOverlay()
     {
         ViewportOverlay& overlay = ViewportOverlay::sInstance();
-        overlay.bIsGridEnabled     = bIsGridEnabled;
-        overlay.bIsGridAxisX       = bIsGridAxisX;
-        overlay.bIsGridAxisY       = bIsGridAxisY;
-        overlay.bIsGridAxisZ       = bIsGridAxisZ;
+        overlay.bIsGridEnabled   = bIsGridEnabled;
+        overlay.bIsGridAxisX     = bIsGridAxisX;
+        overlay.bIsGridAxisY     = bIsGridAxisY;
+        overlay.bIsGridAxisZ     = bIsGridAxisZ;
         overlay.gridColor        = gridColor;
         overlay.gridScale        = std::max(gridScale, 0.001f);
         overlay.gridDivisions    = std::max(gridDivisions, 1.0f);

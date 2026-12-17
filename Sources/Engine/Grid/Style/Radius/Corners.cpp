@@ -8,13 +8,11 @@ namespace Chicane
 {
     namespace Grid
     {
-        static void assignCorners(
-            const std::vector<String>& inValues,
-            String&                    outTopLeft,
-            String&                    outTopRight,
-            String&                    outBottomRight,
-            String&                    outBottomLeft
-        )
+        static void assignCorners(const std::vector<String>& inValues,
+                                  String&                    outTopLeft,
+                                  String&                    outTopRight,
+                                  String&                    outBottomRight,
+                                  String&                    outBottomLeft)
         {
             if (inValues.empty())
             {
@@ -57,9 +55,8 @@ namespace Chicane
             outBottomLeft  = inValues.at(3);
         }
 
-        void StyleRadiusCorners::parseWith(
-            std::function<float(const String&, SizeDirection)> inParser, SizeDirection inDirection
-        )
+        void StyleRadiusCorners::parseWith(std::function<float(const String&, SizeDirection)> inParser,
+                                           SizeDirection                                      inDirection)
         {
             const auto parser = [inParser, inDirection](const String& inValue)
             { return std::max(0.0f, inParser(inValue, inDirection)); };

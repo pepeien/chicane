@@ -6,11 +6,9 @@ namespace Chicane
     {
         namespace VulkanDescriptorPool
         {
-            void init(
-                vk::DescriptorPool&                   outDescriptorPool,
-                const vk::Device&                     inLogicalDevice,
-                const VulkanDescriptorPoolCreateInfo& inCreateInfo
-            )
+            void init(vk::DescriptorPool&                   outDescriptorPool,
+                      const vk::Device&                     inLogicalDevice,
+                      const VulkanDescriptorPoolCreateInfo& inCreateInfo)
             {
                 std::vector<vk::DescriptorPoolSize> poolSizes;
 

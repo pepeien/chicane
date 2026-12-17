@@ -76,18 +76,14 @@ namespace Chicane
 
             if (inGroup.getEmissiveStrength() != 1.0f)
             {
-                groupNode.setAttribute(
-                    MeshGroup::EMISSIVE_STRENGTH_ATTRIBUTE_NAME,
-                    String::sSprint("%g", inGroup.getEmissiveStrength())
-                );
+                groupNode.setAttribute(MeshGroup::EMISSIVE_STRENGTH_ATTRIBUTE_NAME,
+                                       String::sSprint("%g", inGroup.getEmissiveStrength()));
             }
 
             if (inGroup.getTileSize() > 0.0f)
             {
-                groupNode.setAttribute(
-                    MeshGroup::TILE_SIZE_ATTRIBUTE_NAME,
-                    String::sSprint("%g", inGroup.getTileSize())
-                );
+                groupNode.setAttribute(MeshGroup::TILE_SIZE_ATTRIBUTE_NAME,
+                                       String::sSprint("%g", inGroup.getTileSize()));
             }
 
             // Model
@@ -108,11 +104,10 @@ namespace Chicane
                 return;
             }
 
-            auto foundGroupEntry = std::find_if(
-                m_groups.begin(),
-                m_groups.end(),
-                [inGroup](const MeshGroup& inValue) { return inGroup.getId().equals(inValue.getId()); }
-            );
+            auto foundGroupEntry =
+                std::find_if(m_groups.begin(),
+                             m_groups.end(),
+                             [inGroup](const MeshGroup& inValue) { return inGroup.getId().equals(inValue.getId()); });
 
             if (foundGroupEntry == m_groups.end())
             {
@@ -154,10 +149,8 @@ namespace Chicane
 
             if (!bEmissiveStrengthEqual1)
             {
-                foundGroupNode.setAttribute(
-                    MeshGroup::EMISSIVE_STRENGTH_ATTRIBUTE_NAME,
-                    String::sSprint("%g", inGroup.getEmissiveStrength())
-                );
+                foundGroupNode.setAttribute(MeshGroup::EMISSIVE_STRENGTH_ATTRIBUTE_NAME,
+                                            String::sSprint("%g", inGroup.getEmissiveStrength()));
             }
 
             const bool bTileSizeNonPositive = static_cast<bool>(inGroup.getTileSize() <= 0.0f);
@@ -169,10 +162,8 @@ namespace Chicane
 
             if (!bTileSizeNonPositive)
             {
-                foundGroupNode.setAttribute(
-                    MeshGroup::TILE_SIZE_ATTRIBUTE_NAME,
-                    String::sSprint("%g", inGroup.getTileSize())
-                );
+                foundGroupNode.setAttribute(MeshGroup::TILE_SIZE_ATTRIBUTE_NAME,
+                                            String::sSprint("%g", inGroup.getTileSize()));
             }
 
             // Model

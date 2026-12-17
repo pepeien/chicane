@@ -275,13 +275,11 @@ namespace Chicane
             return;
         }
 
-        Renderer::Debug::appendBox(
-            outVertices,
-            center,
-            rotation,
-            Vec3(size.x * 0.5f, size.y * 0.5f, size.z * 0.5f),
-            inColor
-        );
+        Renderer::Debug::appendBox(outVertices,
+                                   center,
+                                   rotation,
+                                   Vec3(size.x * 0.5f, size.y * 0.5f, size.z * 0.5f),
+                                   inColor);
     }
 
     void CPhysics::setShape(Kerb::BodyShape inType)
@@ -360,7 +358,7 @@ namespace Chicane
 
     void CPhysics::setObjectLayer(Kerb::ObjectLayer inLayer)
     {
-        body.layer      = inLayer;
+        body.layer            = inLayer;
         body.bShouldUsePreset = false;
 
         if (hasBody())
@@ -373,11 +371,10 @@ namespace Chicane
     {
         const bool bWasSensor = body.bIsSensor;
         body.preset           = inPreset;
-        body.bShouldUsePreset       = true;
+        body.bShouldUsePreset = true;
 
-        const Kerb::CollisionPresetInfo info =
-            getKerb() ? getKerb()->resolveCollisionPreset(inPreset, body.motion)
-                      : Kerb::resolveCollisionPreset(inPreset, body.motion);
+        const Kerb::CollisionPresetInfo info = getKerb() ? getKerb()->resolveCollisionPreset(inPreset, body.motion)
+                                                         : Kerb::resolveCollisionPreset(inPreset, body.motion);
         if (info.layer != Kerb::ObjectLayer::Auto)
         {
             body.layer     = info.layer;
@@ -616,9 +613,9 @@ namespace Chicane
 
         const bool bRelativeMoved = changed(getRelativeTranslation(), m_syncedRelativeTranslation) ||
                                     changed(getRelativeRotation().getAngles(), m_syncedRelativeRotation);
-        const bool bParentMoved = m_parent &&
-                                  (changed(m_parent->getTranslation(), m_syncedParentTranslation) ||
-                                   changed(m_parent->getAbsoluteRotation().getAngles(), m_syncedParentRotation));
+        const bool bParentMoved =
+            m_parent && (changed(m_parent->getTranslation(), m_syncedParentTranslation) ||
+                         changed(m_parent->getAbsoluteRotation().getAngles(), m_syncedParentRotation));
         const bool bAuthoredMove = bParentMoved && !m_bIsPullingActor;
         const bool bPushBody     = body.motion != Kerb::MotionType::Dynamic || bRelativeMoved || bAuthoredMove;
 

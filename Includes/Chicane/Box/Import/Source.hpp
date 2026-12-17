@@ -10,8 +10,8 @@ namespace Chicane
 {
     namespace Box
     {
-        CHICANE_BOX ImportResult importSource(
-            const FileSystem::Path& inSource, const FileSystem::Path& inDirectory = {}, const String& inId = {}
-        );
+        CHICANE_BOX ImportResult importSource(const FileSystem::Path& inSource,
+                                              const FileSystem::Path& inDirectory = {},
+                                              const String&           inId        = {});
     }
 }

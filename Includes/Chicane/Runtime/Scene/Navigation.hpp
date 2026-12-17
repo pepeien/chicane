@@ -1,11 +1,11 @@
 #pragma once
 
+#include "Chicane/Runtime/Scene.hpp"
 #include "Chicane/Runtime/Scene/Navigation/Path.hpp"
 #include "Chicane/Runtime/Scene/Navigation/Query.hpp"
 
 namespace Chicane
 {
-    class Scene;
 
     namespace Navigation
     {

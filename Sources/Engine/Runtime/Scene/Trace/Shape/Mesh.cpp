@@ -28,9 +28,10 @@ namespace Chicane
         return mesh && !m_vertices.empty();
     }
 
-    bool SceneTraceShapeMesh::intersects(
-        const Vec3& inOrigin, const Vec3& inDestination, const Bounds3D& inBounds, float& outEnter
-    ) const
+    bool SceneTraceShapeMesh::intersects(const Vec3&     inOrigin,
+                                         const Vec3&     inDestination,
+                                         const Bounds3D& inBounds,
+                                         float&          outEnter) const
     {
         if (!isValid())
         {
@@ -155,9 +156,10 @@ namespace Chicane
         return request;
     }
 
-    SceneTraceRequest SceneTraceRequest::sMesh(
-        const Vec3& inOrigin, const Vec3& inDestination, const Box::Mesh* inMesh, float inCellSize
-    )
+    SceneTraceRequest SceneTraceRequest::sMesh(const Vec3&      inOrigin,
+                                               const Vec3&      inDestination,
+                                               const Box::Mesh* inMesh,
+                                               float            inCellSize)
     {
         SceneTraceRequest request = sMesh(inMesh, inCellSize);
         request.origin            = inOrigin;
@@ -167,12 +169,7 @@ namespace Chicane
     }
 
     SceneTraceRequest SceneTraceRequest::sMesh(
-        Box::Engine&     inBox,
-        const Vec3&      inOrigin,
-        const Vec3&      inDestination,
-        const Box::Mesh* inMesh,
-        float            inCellSize
-    )
+        Box::Engine& inBox, const Vec3& inOrigin, const Vec3& inDestination, const Box::Mesh* inMesh, float inCellSize)
     {
         SceneTraceRequest request = sMesh(inBox, inMesh, inCellSize);
         request.origin            = inOrigin;
@@ -181,9 +178,7 @@ namespace Chicane
         return request;
     }
 
-    SceneTraceRequest SceneTraceRequest::sMesh(
-        Box::Engine& inBox, const FileSystem::Path& inMesh, float inCellSize
-    )
+    SceneTraceRequest SceneTraceRequest::sMesh(Box::Engine& inBox, const FileSystem::Path& inMesh, float inCellSize)
     {
         SceneTraceRequest request;
         request.shape    = std::make_shared<SceneTraceShapeMesh>(inBox, inMesh);
@@ -192,13 +187,11 @@ namespace Chicane
         return request;
     }
 
-    SceneTraceRequest SceneTraceRequest::sMesh(
-        Box::Engine&            inBox,
-        const Vec3&             inOrigin,
-        const Vec3&             inDestination,
-        const FileSystem::Path& inMesh,
-        float                   inCellSize
-    )
+    SceneTraceRequest SceneTraceRequest::sMesh(Box::Engine&            inBox,
+                                               const Vec3&             inOrigin,
+                                               const Vec3&             inDestination,
+                                               const FileSystem::Path& inMesh,
+                                               float                   inCellSize)
     {
         SceneTraceRequest request = sMesh(inBox, inMesh, inCellSize);
         request.origin            = inOrigin;

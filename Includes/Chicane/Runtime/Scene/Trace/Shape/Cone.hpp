@@ -9,9 +9,6 @@ namespace Chicane
     class CHICANE_RUNTIME SceneTraceShapeCone : public SceneTraceShape
     {
     public:
-        static constexpr inline const std::uint32_t DEFAULT_SEGEMENT_COUNT = 16;
-
-    public:
         explicit SceneTraceShapeCone(
             float inAngle, float inRadius = 0.0f, std::uint32_t inSegmentCount = DEFAULT_SEGEMENT_COUNT
         );
@@ -27,6 +24,7 @@ namespace Chicane
         float getRadiusAt(float inFraction, float inAxisLength) const;
 
     public:
+        static constexpr inline const std::uint32_t DEFAULT_SEGEMENT_COUNT = 16;
         float         angle        = 0.0f; // Used when `radius` is zero.
         float         radius       = 0.0f;
         std::uint32_t segmentCount = DEFAULT_SEGEMENT_COUNT;

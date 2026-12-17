@@ -36,11 +36,9 @@ namespace Chicane
 
         static void writeRgba(std::vector<unsigned char>& outPixels, std::size_t inIndex, const unsigned char* inColor)
         {
-            std::memcpy(
-                outPixels.data() + (inIndex * static_cast<std::size_t>(AssetPreview::CHANNELS)),
-                inColor,
-                static_cast<std::size_t>(AssetPreview::CHANNELS)
-            );
+            std::memcpy(outPixels.data() + (inIndex * static_cast<std::size_t>(AssetPreview::CHANNELS)),
+                        inColor,
+                        static_cast<std::size_t>(AssetPreview::CHANNELS));
         }
 
         static Color::Rgba scaledRgb(const Color::Rgba& inColor, float inScale)
@@ -48,8 +46,7 @@ namespace Chicane
             auto channel = [inScale](std::uint8_t inValue)
             {
                 return static_cast<std::uint8_t>(
-                    std::clamp(static_cast<float>(inValue) * inScale, 0.0f, AssetPreview::CHANNEL_MAX)
-                );
+                    std::clamp(static_cast<float>(inValue) * inScale, 0.0f, AssetPreview::CHANNEL_MAX));
             };
 
             return Color::Rgba(channel(inColor.r), channel(inColor.g), channel(inColor.b), inColor.a);
@@ -111,13 +108,11 @@ namespace Chicane
                     return nullptr;
                 }
 
-                image = std::make_shared<Image>(
-                    encoded.data(),
-                    width,
-                    height,
-                    AssetPreview::CHANNELS,
-                    AssetPreview::CHANNELS
-                );
+                image = std::make_shared<Image>(encoded.data(),
+                                                width,
+                                                height,
+                                                AssetPreview::CHANNELS,
+                                                AssetPreview::CHANNELS);
             }
 
             if (!image || image->getPixels() == nullptr)
@@ -165,11 +160,9 @@ namespace Chicane
             if (hint.z <= AssetPreview::EXTENT_EPSILON)
             {
                 const float horiz     = std::sqrt(hint.x * hint.x + hint.y * hint.y);
-                const float viewHoriz = std::sqrt(
-                    AssetPreview::VIEW_DIRECTION.x * AssetPreview::VIEW_DIRECTION.x +
-                    AssetPreview::VIEW_DIRECTION.y * AssetPreview::VIEW_DIRECTION.y
-                );
-                const bool bHorizExtentEpsilon =
+                const float viewHoriz = std::sqrt(AssetPreview::VIEW_DIRECTION.x * AssetPreview::VIEW_DIRECTION.x +
+                                                  AssetPreview::VIEW_DIRECTION.y * AssetPreview::VIEW_DIRECTION.y);
+                const bool  bHorizExtentEpsilon =
                     static_cast<bool>(horiz > AssetPreview::EXTENT_EPSILON && viewHoriz > AssetPreview::EXTENT_EPSILON);
 
                 if (bHorizExtentEpsilon)
@@ -233,18 +226,17 @@ namespace Chicane
             outLight = AssetPreview::LIGHT_DIRECTION.normalize();
         }
 
-        std::unique_ptr<AssetPreview> AssetPreview::sCreate(
-            const FileSystem::Path& inAsset, AssetType inType, const Image& inImage
-        )
+        std::unique_ptr<AssetPreview> AssetPreview::sCreate(const FileSystem::Path& inAsset,
+                                                            AssetType               inType,
+                                                            const Image&            inImage)
         {
             if (inImage.getPixels() == nullptr || inImage.getWidth() <= 0 || inImage.getHeight() <= 0)
             {
                 return nullptr;
             }
 
-            std::vector<unsigned char> pixels(
-                static_cast<std::size_t>(SIZE) * static_cast<std::size_t>(SIZE) * static_cast<std::size_t>(CHANNELS)
-            );
+            std::vector<unsigned char> pixels(static_cast<std::size_t>(SIZE) * static_cast<std::size_t>(SIZE) *
+                                              static_cast<std::size_t>(CHANNELS));
             inImage.blit(pixels.data(), SIZE, SIZE, 0);
 
             std::unique_ptr<AssetPreview> result = std::make_unique<AssetPreview>();
@@ -255,9 +247,9 @@ namespace Chicane
             return result;
         }
 
-        static void sampleCubemap(
-            const std::vector<Image::Instance>& inFaces, const Vec3& inDirection, unsigned char* outRgba
-        )
+        static void sampleCubemap(const std::vector<Image::Instance>& inFaces,
+                                  const Vec3&                         inDirection,
+                                  unsigned char*                      outRgba)
         {
             writeRgba(outRgba, AssetPreview::BACKGROUND_COLOR);
 
@@ -371,16 +363,14 @@ namespace Chicane
         static void appendUnitCube(Vertex::List& outVertices, Vertex::Indices& outIndices)
         {
             const Vertex::Index       base    = static_cast<Vertex::Index>(outVertices.size());
-            const std::array<Vec3, 8> corners = {
-                Vec3(-1.0f, -1.0f, -1.0f),
-                Vec3(1.0f, -1.0f, -1.0f),
-                Vec3(1.0f, 1.0f, -1.0f),
-                Vec3(-1.0f, 1.0f, -1.0f),
-                Vec3(-1.0f, -1.0f, 1.0f),
-                Vec3(1.0f, -1.0f, 1.0f),
-                Vec3(1.0f, 1.0f, 1.0f),
-                Vec3(-1.0f, 1.0f, 1.0f)
-            };
+            const std::array<Vec3, 8> corners = {Vec3(-1.0f, -1.0f, -1.0f),
+                                                 Vec3(1.0f, -1.0f, -1.0f),
+                                                 Vec3(1.0f, 1.0f, -1.0f),
+                                                 Vec3(-1.0f, 1.0f, -1.0f),
+                                                 Vec3(-1.0f, -1.0f, 1.0f),
+                                                 Vec3(1.0f, -1.0f, 1.0f),
+                                                 Vec3(1.0f, 1.0f, 1.0f),
+                                                 Vec3(-1.0f, 1.0f, 1.0f)};
 
             for (const Vec3& corner : corners)
             {
@@ -419,20 +409,16 @@ namespace Chicane
                 ((static_cast<std::size_t>(y) * static_cast<std::size_t>(width)) + static_cast<std::size_t>(x)) *
                 static_cast<std::size_t>(channels);
 
-            return Color::Rgba(
-                pixels[offset],
-                channels > 1 ? pixels[offset + 1] : pixels[offset],
-                channels > 2 ? pixels[offset + 2] : pixels[offset],
-                channels > 3 ? pixels[offset + 3] : 255
-            );
+            return Color::Rgba(pixels[offset],
+                               channels > 1 ? pixels[offset + 1] : pixels[offset],
+                               channels > 2 ? pixels[offset + 2] : pixels[offset],
+                               channels > 3 ? pixels[offset + 3] : 255);
         }
 
-        static std::unique_ptr<AssetPreview> rasterPreview(
-            const FileSystem::Path&             inAsset,
-            AssetType                           inType,
-            std::vector<PreviewGeometryBatch>   inBatches,
-            const std::vector<Image::Instance>& inFaces
-        )
+        static std::unique_ptr<AssetPreview> rasterPreview(const FileSystem::Path&             inAsset,
+                                                           AssetType                           inType,
+                                                           std::vector<PreviewGeometryBatch>   inBatches,
+                                                           const std::vector<Image::Instance>& inFaces)
         {
             if (inAsset.isEmpty())
             {
@@ -536,10 +522,8 @@ namespace Chicane
                 }
             }
 
-            const Vec2 span(
-                std::max(max.x - min.x, AssetPreview::AREA_EPSILON),
-                std::max(max.y - min.y, AssetPreview::AREA_EPSILON)
-            );
+            const Vec2  span(std::max(max.x - min.x, AssetPreview::AREA_EPSILON),
+                             std::max(max.y - min.y, AssetPreview::AREA_EPSILON));
             const float scale =
                 (static_cast<float>(AssetPreview::SIZE) * AssetPreview::GEOMETRY_FIT) / std::max(span.x, span.y);
             const Vec2 mid    = (min + max) * Vec2(AssetPreview::HALF);
@@ -606,25 +590,21 @@ namespace Chicane
 
                     const int minPx =
                         std::max(0, static_cast<int>(std::floor(std::min({screenA.x, screenB.x, screenC.x}))));
-                    const int maxPx = std::min(
-                        AssetPreview::SIZE - 1,
-                        static_cast<int>(std::ceil(std::max({screenA.x, screenB.x, screenC.x})))
-                    );
+                    const int maxPx =
+                        std::min(AssetPreview::SIZE - 1,
+                                 static_cast<int>(std::ceil(std::max({screenA.x, screenB.x, screenC.x}))));
                     const int minPy =
                         std::max(0, static_cast<int>(std::floor(std::min({screenA.y, screenB.y, screenC.y}))));
-                    const int maxPy = std::min(
-                        AssetPreview::SIZE - 1,
-                        static_cast<int>(std::ceil(std::max({screenA.y, screenB.y, screenC.y})))
-                    );
+                    const int maxPy =
+                        std::min(AssetPreview::SIZE - 1,
+                                 static_cast<int>(std::ceil(std::max({screenA.y, screenB.y, screenC.y}))));
 
                     for (int py = minPy; py <= maxPy; py++)
                     {
                         for (int px = minPx; px <= maxPx; px++)
                         {
-                            const Vec2 sample(
-                                static_cast<float>(px) + AssetPreview::PIXEL_CENTER,
-                                static_cast<float>(py) + AssetPreview::PIXEL_CENTER
-                            );
+                            const Vec2  sample(static_cast<float>(px) + AssetPreview::PIXEL_CENTER,
+                                               static_cast<float>(py) + AssetPreview::PIXEL_CENTER);
                             const float w0 = edge(screenB, screenC, sample);
                             const float w1 = edge(screenC, screenA, sample);
                             const float w2 = edge(screenA, screenB, sample);
@@ -672,9 +652,9 @@ namespace Chicane
                             Color::Rgba lit = scaledRgb(albedo, shade);
                             if (!inFaces.empty())
                             {
-                                Vec3 sampleNormal = (batch.vertices.at(i0).normal * w0) +
-                                                    (batch.vertices.at(i1).normal * w1) +
-                                                    (batch.vertices.at(i2).normal * w2);
+                                Vec3       sampleNormal = (batch.vertices.at(i0).normal * w0) +
+                                                          (batch.vertices.at(i1).normal * w1) +
+                                                          (batch.vertices.at(i2).normal * w2);
                                 const bool bSampleNormalNormalEpsilon =
                                     static_cast<bool>(sampleNormal.dot(sampleNormal) < AssetPreview::NORMAL_EPSILON);
 
@@ -691,27 +671,22 @@ namespace Chicane
                                 unsigned char environment[AssetPreview::CHANNELS] = {};
                                 sampleCubemap(inFaces, sampleNormal, environment);
                                 const float envWeight = 0.35f;
-                                lit                   = Color::Rgba(
-                                    static_cast<std::uint8_t>(std::clamp(
-                                        (static_cast<float>(lit.r) * (1.0f - envWeight)) +
-                                            (static_cast<float>(environment[0]) * envWeight),
-                                        0.0f,
-                                        AssetPreview::CHANNEL_MAX
-                                    )),
-                                    static_cast<std::uint8_t>(std::clamp(
-                                        (static_cast<float>(lit.g) * (1.0f - envWeight)) +
-                                            (static_cast<float>(environment[1]) * envWeight),
-                                        0.0f,
-                                        AssetPreview::CHANNEL_MAX
-                                    )),
-                                    static_cast<std::uint8_t>(std::clamp(
-                                        (static_cast<float>(lit.b) * (1.0f - envWeight)) +
-                                            (static_cast<float>(environment[2]) * envWeight),
-                                        0.0f,
-                                        AssetPreview::CHANNEL_MAX
-                                    )),
-                                    albedo.a
-                                );
+                                lit = Color::Rgba(static_cast<std::uint8_t>(
+                                                      std::clamp((static_cast<float>(lit.r) * (1.0f - envWeight)) +
+                                                                     (static_cast<float>(environment[0]) * envWeight),
+                                                                 0.0f,
+                                                                 AssetPreview::CHANNEL_MAX)),
+                                                  static_cast<std::uint8_t>(
+                                                      std::clamp((static_cast<float>(lit.g) * (1.0f - envWeight)) +
+                                                                     (static_cast<float>(environment[1]) * envWeight),
+                                                                 0.0f,
+                                                                 AssetPreview::CHANNEL_MAX)),
+                                                  static_cast<std::uint8_t>(
+                                                      std::clamp((static_cast<float>(lit.b) * (1.0f - envWeight)) +
+                                                                     (static_cast<float>(environment[2]) * envWeight),
+                                                                 0.0f,
+                                                                 AssetPreview::CHANNEL_MAX)),
+                                                  albedo.a);
                             }
 
                             writeRgba(pixels, index, lit);
@@ -723,13 +698,11 @@ namespace Chicane
             std::unique_ptr<AssetPreview> result = std::make_unique<AssetPreview>();
             result->path                         = inAsset;
             result->type                         = inType;
-            result->image                        = std::make_shared<Image>(
-                pixels.data(),
-                AssetPreview::SIZE,
-                AssetPreview::SIZE,
-                AssetPreview::CHANNELS,
-                AssetPreview::CHANNELS
-            );
+            result->image                        = std::make_shared<Image>(pixels.data(),
+                                                                           AssetPreview::SIZE,
+                                                                           AssetPreview::SIZE,
+                                                                           AssetPreview::CHANNELS,
+                                                                           AssetPreview::CHANNELS);
 
             return result;
         }
@@ -737,8 +710,7 @@ namespace Chicane
         std::unique_ptr<AssetPreview> AssetPreview::sCreateFromGeometry(
             const FileSystem::Path&                  inAsset,
             const std::vector<PreviewGeometryBatch>& inBatches,
-            const std::vector<Image::Instance>&      inFaces
-        )
+            const std::vector<Image::Instance>&      inFaces)
         {
             AssetType type = getTypeFromExtension(inAsset);
             if (type == AssetType::Undefined)
@@ -749,13 +721,11 @@ namespace Chicane
             return rasterPreview(inAsset, type, inBatches, inFaces);
         }
 
-        std::unique_ptr<AssetPreview> AssetPreview::sCreateFromGeometry(
-            const FileSystem::Path&             inAsset,
-            const Vertex::List&                 inVertices,
-            const Vertex::Indices&              inIndices,
-            const Image::Instance&              inTexture,
-            const std::vector<Image::Instance>& inFaces
-        )
+        std::unique_ptr<AssetPreview> AssetPreview::sCreateFromGeometry(const FileSystem::Path&             inAsset,
+                                                                        const Vertex::List&                 inVertices,
+                                                                        const Vertex::Indices&              inIndices,
+                                                                        const Image::Instance&              inTexture,
+                                                                        const std::vector<Image::Instance>& inFaces)
         {
             PreviewGeometryBatch batch;
             batch.vertices = inVertices;
@@ -765,12 +735,10 @@ namespace Chicane
             return sCreateFromGeometry(inAsset, std::vector<PreviewGeometryBatch>{std::move(batch)}, inFaces);
         }
 
-        std::unique_ptr<AssetPreview> AssetPreview::sCreateFromSky(
-            const FileSystem::Path&             inAsset,
-            const Vertex::List&                 inVertices,
-            const Vertex::Indices&              inIndices,
-            const std::vector<Image::Instance>& inFaces
-        )
+        std::unique_ptr<AssetPreview> AssetPreview::sCreateFromSky(const FileSystem::Path&             inAsset,
+                                                                   const Vertex::List&                 inVertices,
+                                                                   const Vertex::Indices&              inIndices,
+                                                                   const std::vector<Image::Instance>& inFaces)
         {
             PreviewGeometryBatch batch;
             batch.vertices = inVertices;
@@ -779,9 +747,9 @@ namespace Chicane
             return rasterPreview(inAsset, AssetType::Sky, {std::move(batch)}, inFaces);
         }
 
-        std::unique_ptr<AssetPreview> AssetPreview::sCreateFromFont(
-            const FileSystem::Path& inAsset, const FontFamily& inFamily, const String& inLabel
-        )
+        std::unique_ptr<AssetPreview> AssetPreview::sCreateFromFont(const FileSystem::Path& inAsset,
+                                                                    const FontFamily&       inFamily,
+                                                                    const String&           inLabel)
         {
             if (inAsset.isEmpty())
             {
@@ -982,10 +950,8 @@ namespace Chicane
                 {
                     for (int px = minPx; px <= maxPx; px++)
                     {
-                        const Vec2 sample(
-                            static_cast<float>(px) + AssetPreview::PIXEL_CENTER,
-                            static_cast<float>(py) + AssetPreview::PIXEL_CENTER
-                        );
+                        const Vec2  sample(static_cast<float>(px) + AssetPreview::PIXEL_CENTER,
+                                           static_cast<float>(py) + AssetPreview::PIXEL_CENTER);
                         const float w0 = edge(screenB, screenC, sample);
                         const float w1 = edge(screenC, screenA, sample);
                         const float w2 = edge(screenA, screenB, sample);
@@ -1009,9 +975,8 @@ namespace Chicane
             return result;
         }
 
-        std::unique_ptr<AssetPreview> AssetPreview::sCreateFromSound(
-            const FileSystem::Path& inAsset, const std::vector<unsigned char>& inData
-        )
+        std::unique_ptr<AssetPreview> AssetPreview::sCreateFromSound(const FileSystem::Path&           inAsset,
+                                                                     const std::vector<unsigned char>& inData)
         {
             if (inData.empty())
             {
@@ -1022,10 +987,9 @@ namespace Chicane
             { return static_cast<std::uint16_t>(inBytes[0] | (static_cast<std::uint16_t>(inBytes[1]) << 8)); };
             auto readU32 = [](const unsigned char* inBytes)
             {
-                return static_cast<std::uint32_t>(
-                    inBytes[0] | (static_cast<std::uint32_t>(inBytes[1]) << 8) |
-                    (static_cast<std::uint32_t>(inBytes[2]) << 16) | (static_cast<std::uint32_t>(inBytes[3]) << 24)
-                );
+                return static_cast<std::uint32_t>(inBytes[0] | (static_cast<std::uint32_t>(inBytes[1]) << 8) |
+                                                  (static_cast<std::uint32_t>(inBytes[2]) << 16) |
+                                                  (static_cast<std::uint32_t>(inBytes[3]) << 24));
             };
 
             std::vector<float>   samples;
@@ -1053,9 +1017,8 @@ namespace Chicane
                         break;
                     }
 
-                    const bool bFmtChunk = static_cast<bool>(
-                        chunkId[0] == 'f' && chunkId[1] == 'm' && chunkId[2] == 't' && chunkId[3] == ' '
-                    );
+                    const bool bFmtChunk = static_cast<bool>(chunkId[0] == 'f' && chunkId[1] == 'm' &&
+                                                             chunkId[2] == 't' && chunkId[3] == ' ');
 
                     if (bFmtChunk)
                     {
@@ -1189,12 +1152,9 @@ namespace Chicane
                 const std::size_t start = static_cast<std::size_t>(t * static_cast<float>(count));
                 const std::size_t end   = std::min(
                     count,
-                    static_cast<std::size_t>(
-                        ((static_cast<float>(x - WAVEFORM_MARGIN + 1) / std::max(inner, 1.0f)) *
-                         static_cast<float>(count)) +
-                        1.0f
-                    )
-                );
+                    static_cast<std::size_t>(((static_cast<float>(x - WAVEFORM_MARGIN + 1) / std::max(inner, 1.0f)) *
+                                              static_cast<float>(count)) +
+                                             1.0f));
 
                 float peak = 0.0f;
                 for (std::size_t i = start; i < end; i++)
@@ -1259,11 +1219,9 @@ namespace Chicane
                 const int           height   = image.getHeight();
                 const int           channels = std::max(1, image.getChannel());
                 const Image::Pixels pixels   = image.getPixels();
-                encoded.assign(
-                    pixels,
-                    pixels + (static_cast<std::size_t>(width) * static_cast<std::size_t>(height) *
-                              static_cast<std::size_t>(channels))
-                );
+                encoded.assign(pixels,
+                               pixels + (static_cast<std::size_t>(width) * static_cast<std::size_t>(height) *
+                                         static_cast<std::size_t>(channels)));
             }
 
             const String payload = Base64::encode(encoded);

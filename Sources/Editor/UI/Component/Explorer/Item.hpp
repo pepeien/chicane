@@ -20,10 +20,6 @@ namespace Editor
     class ExplorerItem : public Chicane::Grid::Button
     {
     public:
-        // Tag
-        static constexpr inline const char* TAG_ID = "Editor::ExplorerItem";
-
-    public:
         CH_CONSTRUCTOR()
         ExplorerItem(const Chicane::XmlNode& inNode);
 
@@ -39,6 +35,7 @@ namespace Editor
         void refreshPosition() override;
 
     public:
+        bool isGhost() const;
         void bind(
             const Chicane::FileSystem::Item* inItem,
             int                              inIndex,
@@ -47,54 +44,47 @@ namespace Editor
         );
         void unbind();
         int boundIndex() const;
-
         void showGhost(
             const ExplorerItem& inSource, Chicane::FileSystem::Item& ioStorage, const Chicane::Vec2& inPointer
         );
         void moveGhost(const Chicane::Vec2& inPointer);
         void hideGhost();
-        bool isGhost() const;
 
     private:
-        void refreshState();
         bool isDroppableAsset() const;
+        void refreshState();
         Explorer* findExplorer() const;
         void applyGhostShown();
         void applyGhostHidden();
         void restyleChildren();
 
     public:
+        // Tag
+        static constexpr inline const char* TAG_ID = "Editor::ExplorerItem";
         CH_FIELD()
         ExplorerItemKind kind;
-
         CH_FIELD()
         Chicane::String typeClass;
-
         CH_FIELD()
         Chicane::String dragClass;
-
         CH_FIELD()
         Chicane::String ghostClass;
-
         CH_FIELD()
         Chicane::String selectionState;
-
         CH_FIELD()
         Chicane::String itemName;
-
         CH_FIELD()
         Chicane::String itemPath;
-
         CH_FIELD()
         std::function<void()> onClick;
 
     private:
+        bool                             m_bIsGhost;
         const Chicane::FileSystem::Item* m_item;
         int                              m_boundIndex;
         Chicane::Vec2                    m_slot;
         Chicane::Vec2                    m_pointer;
         Chicane::Vec2                    m_grab;
         Chicane::Vec2                    m_ghostSize;
-        bool                             m_bIsGhost;
     };
 }

@@ -127,12 +127,10 @@ namespace Chicane
                 int      consumed = 1;
                 if (!readReflectedValue(inState, cursor, method->paramTypes[i], value, consumed))
                 {
-                    return luaL_error(
-                        inState,
-                        "invalid argument %d for %s",
-                        static_cast<int>(i) + 1,
-                        method->getName().toChar()
-                    );
+                    return luaL_error(inState,
+                                      "invalid argument %d for %s",
+                                      static_cast<int>(i) + 1,
+                                      method->getName().toChar());
                 }
 
                 cursor += consumed;
@@ -144,8 +142,7 @@ namespace Chicane
                 return pushReflectedValue(
                     inState,
                     *method,
-                    method->invoke(reflectedValueData(const_cast<ReflectedValueBox*>(box)), params)
-                );
+                    method->invoke(reflectedValueData(const_cast<ReflectedValueBox*>(box)), params));
             }
             catch (const std::exception& error)
             {
@@ -171,12 +168,10 @@ namespace Chicane
                 int      consumed = 1;
                 if (!readReflectedValue(inState, cursor, method->paramTypes[i], value, consumed))
                 {
-                    return luaL_error(
-                        inState,
-                        "invalid argument %d for %s",
-                        static_cast<int>(i) + 1,
-                        method->getName().toChar()
-                    );
+                    return luaL_error(inState,
+                                      "invalid argument %d for %s",
+                                      static_cast<int>(i) + 1,
+                                      method->getName().toChar());
                 }
 
                 cursor += consumed;
@@ -360,11 +355,9 @@ namespace Chicane
             Object* object = liveObject(inState, inIndex);
             if (!object)
             {
-                luaL_error(
-                    inState,
-                    lua_type(inState, inIndex) == LUA_TUSERDATA ? "object is no longer valid"
-                                                                : "expected a scene object"
-                );
+                luaL_error(inState,
+                           lua_type(inState, inIndex) == LUA_TUSERDATA ? "object is no longer valid"
+                                                                       : "expected a scene object");
 
                 return nullptr;
             }

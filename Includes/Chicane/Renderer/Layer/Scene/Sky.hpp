@@ -18,18 +18,15 @@ namespace Chicane
             LSceneSky();
 
         public:
+            bool onBeginRender(const Frame& inFrame) override;
             void onInit() override;
             void onDestruction() override;
-
             void onLoad(const DrawSkyResource& inResource) override;
-
-            bool onBeginRender(const Frame& inFrame) override;
             void onRender(const Frame& inFrame, void* inData) override;
 
         private:
             bool                        m_bHasSky     = false;
             bool                        m_bIsPanorama = false;
-
             RHI::Pipeline               m_pipeline;
             RHI::Pipeline               m_panoramaPipeline;
             RHI::BindGroupLayout        m_frameLayout;

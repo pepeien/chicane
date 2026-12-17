@@ -21,29 +21,26 @@ namespace Chicane
         {
         public:
             struct Implementation;
-
             using Raw = std::vector<unsigned char>;
 
         public:
             Sound();
             ~Sound();
-
             Sound(const Sound&)            = delete;
+
+        public:
             Sound& operator=(const Sound&) = delete;
 
         public:
-            void setData(const Raw& inValue, Manager& inManager);
-            void shutdown();
-
             bool isPlaying() const;
             bool play(std::function<void()> inCallback = nullptr);
-
             bool isPaused() const;
             bool pause();
             bool resume();
-
             bool isStopped() const;
             bool stop();
+            void setData(const Raw& inValue, Manager& inManager);
+            void shutdown();
 
         private:
             std::atomic<bool>               m_bAlive;

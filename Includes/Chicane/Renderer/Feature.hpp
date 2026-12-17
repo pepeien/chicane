@@ -29,16 +29,14 @@ namespace Chicane
 
         inline RendererFeature operator|(RendererFeature inLeft, RendererFeature inRight)
         {
-            return static_cast<RendererFeature>(
-                static_cast<std::uint16_t>(inLeft) | static_cast<std::uint16_t>(inRight)
-            );
+            return static_cast<RendererFeature>(static_cast<std::uint16_t>(inLeft) |
+                                                static_cast<std::uint16_t>(inRight));
         }
 
         inline RendererFeature operator&(RendererFeature inLeft, RendererFeature inRight)
         {
-            return static_cast<RendererFeature>(
-                static_cast<std::uint16_t>(inLeft) & static_cast<std::uint16_t>(inRight)
-            );
+            return static_cast<RendererFeature>(static_cast<std::uint16_t>(inLeft) &
+                                                static_cast<std::uint16_t>(inRight));
         }
 
         inline RendererFeature& operator|=(RendererFeature& inLeft, RendererFeature inRight)

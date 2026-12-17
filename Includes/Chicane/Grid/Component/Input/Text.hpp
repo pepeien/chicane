@@ -15,14 +15,6 @@ namespace Chicane
         class CHICANE_GRID InputText : public Text
         {
         public:
-            // Tag
-            static constexpr inline const char* TAG_ID = "Input::Text";
-
-            // Attributes
-            static constexpr inline const char* VALUE_ATTRIBUTE_NAME    = "value";
-            static constexpr inline const char* ON_INPUT_ATTRIBUTE_NAME = "onInput";
-
-        public:
             CH_CONSTRUCTOR()
             InputText(const XmlNode& inNode);
 
@@ -38,48 +30,40 @@ namespace Chicane
 
         private:
             bool hasSelection() const;
-
+            bool moveCaret(int inDelta, bool bInShouldSelect);
+            bool beginSelect(const Vec2& inLocation, bool bInShouldExtend);
+            bool updateSelect(const Vec2& inLocation);
             void refreshValue();
-
             void refreshChrome();
             void hoistChrome();
-
             void insert(const String& inText);
             void erase();
             void eraseForward();
             void commit();
             void emitInput();
-
             void setTextInputActive(bool bInIsActive);
-
             void setCaret(std::size_t inIndex, bool bInShouldSelect);
-            bool moveCaret(int inDelta, bool bInShouldSelect);
-
             std::size_t codepointCount() const;
-
             Vec2 toContentPoint(const Vec2& inLocation) const;
-
             std::size_t hitIndex(const Vec2& inLocation) const;
-
             void selectAll();
             void collapseSelection();
             void deleteSelection();
-            bool beginSelect(const Vec2& inLocation, bool bInShouldExtend);
-            bool updateSelect(const Vec2& inLocation);
 
         public:
+            // Tag
+            static constexpr inline const char* TAG_ID = "Input::Text";
+            // Attributes
+            static constexpr inline const char* VALUE_ATTRIBUTE_NAME    = "value";
+            static constexpr inline const char* ON_INPUT_ATTRIBUTE_NAME = "onInput";
             CH_FIELD()
             String value;
-
             CH_FIELD()
             Vec2 caret;
-
             CH_FIELD()
             Vec2 selection;
-
             CH_FIELD()
             float selectionWidth;
-
             CH_FIELD()
             String caretColor;
 

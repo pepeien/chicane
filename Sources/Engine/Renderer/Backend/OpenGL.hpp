@@ -40,15 +40,15 @@ namespace Chicane
             bool captureScreen(
                 std::uint32_t& outWidth, std::uint32_t& outHeight, std::vector<unsigned char>& outRgba
             ) override;
+            RHI::Viewport getRHIViewport(Layer* inLayer) const override;
+            RHI::Scissor getRHIScissor(Layer* inLayer) const override;
 
         protected:
             // Lifecycle
             void onInit() override;
             void onShutdown() override;
-
             // Event
             void onLoad(const DrawTextureResource& inResources) override;
-
             // Render
             void onBeginRender() override;
             void onRender(const Frame& inFrame) override;
@@ -57,35 +57,25 @@ namespace Chicane
         public:
             // Layer
             Viewport getGLViewport(Layer* inLayer) const;
-            RHI::Viewport getRHIViewport(Layer* inLayer) const override;
-            RHI::Scissor getRHIScissor(Layer* inLayer) const override;
             void useViewport(Layer* inLayer) const;
-
             // Program
             void useProgram(std::uint32_t inId) const;
             void destroyProgram(std::uint32_t inId) const;
-
             // Shader
             std::uint32_t initShader(const Shader::List& inShaders) const;
-
             // Vertex Array
             std::uint32_t initVertexArray(std::uint32_t inCount) const;
             void bindVertexArray(std::uint32_t inId) const;
             void destroyVertexArray(std::uint32_t& inId) const;
-
             // Function
             void enableDepth(const Depth& inSettings) const;
             void disableDepth() const;
-
             void enableCulling(const Culling& inSettings) const;
             void disableCulling() const;
-
             void enableBlending(const Blending& inSettings) const;
             void disableBlending() const;
-
             // Draw
             void drawPolyArrays(const DrawPoly& inSettings, std::uint32_t inVertexArrayId) const;
-
             // Target
             void bindTarget() const;
             std::uint32_t getTargetColor() const;
@@ -96,7 +86,6 @@ namespace Chicane
             void buildGlad();
             void enableFeatures();
             void updateResourcesBudget();
-
             void buildTextureData();
             void destroyTextureData();
             void bindTextureTable() const;
@@ -114,30 +103,24 @@ namespace Chicane
             void growClass(std::uint32_t inClass, std::uint32_t inLayers);
             void createClassArray(OpenGLTextureSizeClass& inClass, std::uint32_t inLayers);
             void fillWhiteLayer(const OpenGLTextureSizeClass& inClass, std::uint32_t inLayer) const;
-
             void buildTarget();
             void destroyTarget();
             void presentTarget(const Frame& inFrame);
-
             void buildTextureBindGroup();
             void wrapTargetImages();
             void fillRhiFrame(const Frame& inFrame);
             void destroyRhiResources();
-
             // GPU timing
             void buildGpuQueries();
             void destroyGpuQueries();
             void beginGpuQuery();
             void endGpuQuery();
             void resolveGpuQuery(std::uint32_t inSlot);
-
             // Frame
             void buildFrames();
             void destroyFrames();
-
             // Layer
             void buildLayers();
-
             // Function
             std::uint16_t toGLDepthCompare(DepthCompare inValue) const;
             std::uint16_t toGLFrontFace(CullingFrontFace inValue) const;
@@ -151,7 +134,6 @@ namespace Chicane
 
         private:
             std::uint32_t m_currentFrameIndex;
-
             std::vector<OpenGLTextureSlot>                          m_textures;
             std::array<OpenGLTextureSizeClass, TEXTURE_CLASS_COUNT> m_classes;
             std::uint32_t                                           m_textureTable;
@@ -162,7 +144,6 @@ namespace Chicane
             std::uint32_t                                           m_targetWidth;
             std::uint32_t                                           m_targetHeight;
             std::uint32_t                                           m_screenBlitFramebuffer;
-
             RHI::FullscreenPass                         m_bloomPass;
             RHI::Buffer                                 m_cameraBuffer;
             RHI::Buffer                                 m_lightBuffer;
@@ -178,7 +159,6 @@ namespace Chicane
             RHI::Image                                  m_sceneDepth;
             RHI::Image                                  m_presentColor;
             RHI::Frame                                  m_rhiFrame;
-
             // GPU timing
             GpuQueries        m_gpuQueries;
             std::vector<bool> m_gpuQueryPending;

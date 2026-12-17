@@ -13,7 +13,6 @@ namespace Chicane
             {
                 parse(inData, inBaseDirectory, inLabel);
             }
-
             Document(const FileSystem::Path& inPath)
             {
                 if (!FileSystem::exists(inPath))
@@ -24,8 +23,81 @@ namespace Chicane
                 parse(FileSystem::readUnsigned(inPath), inPath.parent().toString(), inPath.toString());
             }
 
-            const tg3_model& get() const { return *m_model.get(); }
+        public:
+            bool readFloats(std::int32_t inAccessor, std::vector<float>& outValues, std::int32_t& outComponents) const
+            {
+                const tg3_model& model = get();
+                if (inAccessor < 0 || static_cast<std::uint32_t>(inAccessor) >= model.accessors_count)
+                {
+                    return false;
+                }
 
+                const tg3_accessor& accessor = model.accessors[inAccessor];
+                outComponents                = tg3_num_components(accessor.type);
+                if (outComponents <= 0)
+                {
+                    return false;
+                }
+
+                std::int32_t   stride = 0;
+                const uint8_t* bytes  = accessorBytes(inAccessor, stride);
+                if (!bytes)
+                {
+                    return false;
+                }
+
+                const std::int32_t componentSize = tg3_component_size(accessor.component_type);
+                if (componentSize <= 0)
+                {
+                    return false;
+                }
+
+                outValues.resize(static_cast<std::size_t>(accessor.count) * static_cast<std::size_t>(outComponents));
+                for (std::uint64_t i = 0; i < accessor.count; i++)
+                {
+                    const uint8_t* element = bytes + (i * static_cast<std::uint64_t>(stride));
+                    for (std::int32_t c = 0; c < outComponents; c++)
+                    {
+                        outValues
+                            [static_cast<std::size_t>(i) * static_cast<std::size_t>(outComponents) +
+                             static_cast<std::size_t>(c)] =
+                                readComponent(
+                                    element + (c * componentSize),
+                                    accessor.component_type,
+                                    accessor.normalized
+                                );
+                    }
+                }
+
+                return true;
+            }
+            bool readIndices(std::int32_t inAccessor, std::vector<std::uint32_t>& outIndices) const
+            {
+                const tg3_model& model = get();
+                if (inAccessor < 0 || static_cast<std::uint32_t>(inAccessor) >= model.accessors_count)
+                {
+                    return false;
+                }
+
+                const tg3_accessor& accessor = model.accessors[inAccessor];
+                std::int32_t        stride   = 0;
+                const uint8_t*      bytes    = accessorBytes(inAccessor, stride);
+                if (!bytes)
+                {
+                    return false;
+                }
+
+                outIndices.resize(static_cast<std::size_t>(accessor.count));
+                for (std::uint64_t i = 0; i < accessor.count; i++)
+                {
+                    outIndices[static_cast<std::size_t>(i)] = static_cast<std::uint32_t>(
+                        readComponent(bytes + (i * static_cast<std::uint64_t>(stride)), accessor.component_type, 0)
+                    );
+                }
+
+                return true;
+            }
+            const tg3_model& get() const { return *m_model.get(); }
             String nodeName(std::int32_t inIndex) const
             {
                 const tg3_model& model = get();
@@ -42,7 +114,6 @@ namespace Chicane
 
                 return String::sSprint("Node_%d", inIndex);
             }
-
             std::vector<std::int32_t> parents() const
             {
                 const tg3_model&          model = get();
@@ -65,7 +136,6 @@ namespace Chicane
 
                 return result;
             }
-
             const uint8_t* accessorBytes(std::int32_t inAccessor, std::int32_t& outStride) const
             {
                 const tg3_model& model = get();
@@ -107,7 +177,6 @@ namespace Chicane
 
                 return buffer.data.data + offset;
             }
-
             float readComponent(const uint8_t* inBytes, std::int32_t inType, std::int32_t inNormalized) const
             {
                 switch (inType)
@@ -162,82 +231,6 @@ namespace Chicane
                     return 0.0f;
                 }
             }
-
-            bool readFloats(std::int32_t inAccessor, std::vector<float>& outValues, std::int32_t& outComponents) const
-            {
-                const tg3_model& model = get();
-                if (inAccessor < 0 || static_cast<std::uint32_t>(inAccessor) >= model.accessors_count)
-                {
-                    return false;
-                }
-
-                const tg3_accessor& accessor = model.accessors[inAccessor];
-                outComponents                = tg3_num_components(accessor.type);
-                if (outComponents <= 0)
-                {
-                    return false;
-                }
-
-                std::int32_t   stride = 0;
-                const uint8_t* bytes  = accessorBytes(inAccessor, stride);
-                if (!bytes)
-                {
-                    return false;
-                }
-
-                const std::int32_t componentSize = tg3_component_size(accessor.component_type);
-                if (componentSize <= 0)
-                {
-                    return false;
-                }
-
-                outValues.resize(static_cast<std::size_t>(accessor.count) * static_cast<std::size_t>(outComponents));
-                for (std::uint64_t i = 0; i < accessor.count; i++)
-                {
-                    const uint8_t* element = bytes + (i * static_cast<std::uint64_t>(stride));
-                    for (std::int32_t c = 0; c < outComponents; c++)
-                    {
-                        outValues
-                            [static_cast<std::size_t>(i) * static_cast<std::size_t>(outComponents) +
-                             static_cast<std::size_t>(c)] =
-                                readComponent(
-                                    element + (c * componentSize),
-                                    accessor.component_type,
-                                    accessor.normalized
-                                );
-                    }
-                }
-
-                return true;
-            }
-
-            bool readIndices(std::int32_t inAccessor, std::vector<std::uint32_t>& outIndices) const
-            {
-                const tg3_model& model = get();
-                if (inAccessor < 0 || static_cast<std::uint32_t>(inAccessor) >= model.accessors_count)
-                {
-                    return false;
-                }
-
-                const tg3_accessor& accessor = model.accessors[inAccessor];
-                std::int32_t        stride   = 0;
-                const uint8_t*      bytes    = accessorBytes(inAccessor, stride);
-                if (!bytes)
-                {
-                    return false;
-                }
-
-                outIndices.resize(static_cast<std::size_t>(accessor.count));
-                for (std::uint64_t i = 0; i < accessor.count; i++)
-                {
-                    outIndices[static_cast<std::size_t>(i)] = static_cast<std::uint32_t>(
-                        readComponent(bytes + (i * static_cast<std::uint64_t>(stride)), accessor.component_type, 0)
-                    );
-                }
-
-                return true;
-            }
-
             std::int32_t findAttribute(const tg3_primitive& inPrimitive, const char* inName) const
             {
                 for (std::uint32_t i = 0; i < inPrimitive.attributes_count; i++)

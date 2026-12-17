@@ -21,10 +21,6 @@ namespace Chicane
             using List       = std::vector<StyleRuleset>;
 
         public:
-            static String sNormalizeData(const String& inValue);
-            static Properties sParseProperties(const String& inValue);
-
-        public:
             StyleRuleset();
 
         public:
@@ -48,10 +44,10 @@ namespace Chicane
 
         public:
             bool isEmpty() const;
-
+            static String sNormalizeData(const String& inValue);
+            static Properties sParseProperties(const String& inValue);
             void addSelectors(const String& inValue);
             void compileSelectors();
-
             void addProperties(const String& inValue);
             void addProperties(const Properties& inProperties);
 

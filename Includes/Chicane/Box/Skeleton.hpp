@@ -19,29 +19,27 @@ namespace Chicane
         class CHICANE_BOX Skeleton : public Asset
         {
         public:
-            // File
-            static constexpr inline const char* EXTENSION = ".bskl";
-
-            // Tag
-            static constexpr inline const char* TAG = "Skeleton";
-
-        public:
             Skeleton(const FileSystem::Path& inFilepath);
             virtual ~Skeleton() = default;
 
         public:
+            bool hasBone(const String& inId) const;
             const SkeletonBone::List& getBones() const;
             void setBones(const SkeletonBone::List& inBones);
-
             const SkeletonBoneEntry::List& getEntries() const;
             const SkeletonBone* getBone(const String& inId) const;
             std::int32_t findIndex(const String& inId) const;
-            bool hasBone(const String& inId) const;
 
         private:
             void fetchBones();
             void rebuildEntries();
             void writeBones();
+
+        public:
+            // File
+            static constexpr inline const char* EXTENSION = ".bskl";
+            // Tag
+            static constexpr inline const char* TAG = "Skeleton";
 
         private:
             SkeletonBone::List      m_bones;

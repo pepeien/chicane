@@ -14,14 +14,6 @@ namespace Chicane
         class Viewport : public Container
         {
         public:
-            // Tag
-            static constexpr inline const char* TAG_ID = "Viewport";
-
-            // Attributes
-            static constexpr inline const char* TARGET_ATTRIBUTE_NAME = "target";
-            static constexpr inline const char* DEFAULT_TARGET        = "Screen";
-
-        public:
             CH_CONSTRUCTOR()
             Viewport(const XmlNode& inNode);
 
@@ -35,6 +27,11 @@ namespace Chicane
             void refreshTarget();
 
         public:
+            // Tag
+            static constexpr inline const char* TAG_ID = "Viewport";
+            // Attributes
+            static constexpr inline const char* TARGET_ATTRIBUTE_NAME = "target";
+            static constexpr inline const char* DEFAULT_TARGET        = "Screen";
             CH_FIELD()
             String target;
         };

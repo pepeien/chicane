@@ -17,13 +17,6 @@ namespace Chicane
             using List = std::vector<AnimationTrack>;
 
         public:
-            // Tag
-            static constexpr inline const char* TAG = "Track";
-
-            // Attributes
-            static constexpr inline const char* NAME_ATTRIBUTE_NAME = "name";
-
-        public:
             AnimationTrack();
             AnimationTrack(const String& inName);
 
@@ -31,6 +24,10 @@ namespace Chicane
             void addKeyframe(const AnimationKeyframe& inValue);
 
         public:
+            // Tag
+            static constexpr inline const char* TAG = "Track";
+            // Attributes
+            static constexpr inline const char* NAME_ATTRIBUTE_NAME = "name";
             String                  name;
             AnimationKeyframe::List keyframes;
         };

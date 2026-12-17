@@ -25,12 +25,10 @@ namespace Chicane
             return nullptr;
         }
 
-        static void flattenBone(
-            const SkeletonBone&         inBone,
-            std::int32_t                inParentIndex,
-            SkeletonBoneEntry::List&    outEntries,
-            std::unordered_set<String>& outIds
-        )
+        static void flattenBone(const SkeletonBone&         inBone,
+                                std::int32_t                inParentIndex,
+                                SkeletonBoneEntry::List&    outEntries,
+                                std::unordered_set<String>& outIds)
         {
             if (inBone.id.isEmpty())
             {

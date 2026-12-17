@@ -47,12 +47,10 @@ namespace Chicane
                 int      consumed = 1;
                 if (!readReflectedValue(inState, cursor, box->method->paramTypes[i], value, consumed))
                 {
-                    return luaL_error(
-                        inState,
-                        "invalid argument %d for %s",
-                        static_cast<int>(i) + 1,
-                        box->method->getName().toChar()
-                    );
+                    return luaL_error(inState,
+                                      "invalid argument %d for %s",
+                                      static_cast<int>(i) + 1,
+                                      box->method->getName().toChar());
                 }
 
                 cursor += consumed;

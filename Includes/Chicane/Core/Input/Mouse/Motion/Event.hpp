@@ -11,6 +11,7 @@ namespace Chicane
     {
         struct CHICANE_CORE MouseMotionEvent : public DeviceEvent
         {
+
         public:
             MouseMotionEvent(void* inData); // From `SDL_MouseMotionEvent`
             MouseMotionEvent();

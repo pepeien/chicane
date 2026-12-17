@@ -12,13 +12,11 @@ namespace Chicane
 {
     namespace Renderer
     {
-        void VulkanBloom::setup(
-            vk::Device          inLogicalDevice,
-            vk::PhysicalDevice  inPhysicalDevice,
-            VulkanAllocator*    inAllocator,
-            vk::Format          inFormat,
-            const vk::Extent2D& inExtent
-        )
+        void VulkanBloom::setup(vk::Device          inLogicalDevice,
+                                vk::PhysicalDevice  inPhysicalDevice,
+                                VulkanAllocator*    inAllocator,
+                                vk::Format          inFormat,
+                                const vk::Extent2D& inExtent)
         {
             const vk::Extent2D bloomExtent = {std::max(1u, inExtent.width / 2u), std::max(1u, inExtent.height / 2u)};
 
@@ -75,9 +73,10 @@ namespace Chicane
             inFramebuffer = nullptr;
         }
 
-        vk::Framebuffer VulkanBloom::sMakeFramebuffer(
-            vk::Device inLogicalDevice, vk::RenderPass inPass, vk::ImageView inView, vk::Extent2D inExtent
-        )
+        vk::Framebuffer VulkanBloom::sMakeFramebuffer(vk::Device     inLogicalDevice,
+                                                      vk::RenderPass inPass,
+                                                      vk::ImageView  inView,
+                                                      vk::Extent2D   inExtent)
         {
             vk::FramebufferCreateInfo info;
             info.renderPass      = inPass;
@@ -116,13 +115,11 @@ namespace Chicane
             }
         }
 
-        void VulkanBloom::rebuildFramebuffers(
-            vk::Device             inLogicalDevice,
-            vk::RenderPass         inExtractPass,
-            vk::RenderPass         inBlurPass,
-            vk::RenderPass         inCompositePass,
-            const VulkanImageInfo& inColorImage
-        )
+        void VulkanBloom::rebuildFramebuffers(vk::Device             inLogicalDevice,
+                                              vk::RenderPass         inExtractPass,
+                                              vk::RenderPass         inBlurPass,
+                                              vk::RenderPass         inCompositePass,
+                                              const VulkanImageInfo& inColorImage)
         {
             sDestroyFramebuffer(inLogicalDevice, extractFramebuffer);
             for (vk::Framebuffer& framebuffer : framebuffers)

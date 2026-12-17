@@ -8,9 +8,8 @@ namespace Chicane
 {
     namespace Renderer
     {
-        vk::Viewport VulkanGraphicsPipeline::sCreateViewport(
-            const Vec<2, std::uint32_t>& inSize, const Vec2& inPosition
-        )
+        vk::Viewport VulkanGraphicsPipeline::sCreateViewport(const Vec<2, std::uint32_t>& inSize,
+                                                             const Vec2&                  inPosition)
         {
             vk::Viewport viewport;
             viewport.x        = inPosition.x;
@@ -55,9 +54,8 @@ namespace Chicane
             return createInfo;
         }
 
-        vk::PipelineViewportStateCreateInfo VulkanGraphicsPipeline::sCreateViewportState(
-            const vk::Viewport& inViewport, const vk::Rect2D& inScissor
-        )
+        vk::PipelineViewportStateCreateInfo VulkanGraphicsPipeline::sCreateViewportState(const vk::Viewport& inViewport,
+                                                                                         const vk::Rect2D&   inScissor)
         {
             vk::PipelineViewportStateCreateInfo createInfo;
             createInfo.flags         = vk::PipelineViewportStateCreateFlags();
@@ -70,8 +68,7 @@ namespace Chicane
         }
 
         vk::PipelineDynamicStateCreateInfo VulkanGraphicsPipeline::sCreateDynamicState(
-            const std::vector<vk::DynamicState>& inDynamicStates
-        )
+            const std::vector<vk::DynamicState>& inDynamicStates)
         {
             vk::PipelineDynamicStateCreateInfo createInfo;
             createInfo.dynamicStateCount = static_cast<std::uint32_t>(inDynamicStates.size());
@@ -81,8 +78,7 @@ namespace Chicane
         }
 
         vk::PipelineRasterizationStateCreateInfo VulkanGraphicsPipeline::sCreateRasterizationState(
-            vk::PolygonMode inPolygonMode
-        )
+            vk::PolygonMode inPolygonMode)
         {
             vk::PipelineRasterizationStateCreateInfo createInfo;
             createInfo.flags                   = vk::PipelineRasterizationStateCreateFlags();
@@ -116,8 +112,8 @@ namespace Chicane
         vk::PipelineColorBlendAttachmentState VulkanGraphicsPipeline::sCreateBlendAttachmentState(bool bInIsEnabled)
         {
             vk::PipelineColorBlendAttachmentState createInfo;
-            createInfo.colorWriteMask = vk::ColorComponentFlagBits::eR | vk::ColorComponentFlagBits::eG |
-                                        vk::ColorComponentFlagBits::eB | vk::ColorComponentFlagBits::eA;
+            createInfo.colorWriteMask      = vk::ColorComponentFlagBits::eR | vk::ColorComponentFlagBits::eG |
+                                             vk::ColorComponentFlagBits::eB | vk::ColorComponentFlagBits::eA;
             createInfo.srcColorBlendFactor = vk::BlendFactor::eSrcAlpha;
             createInfo.dstColorBlendFactor = vk::BlendFactor::eOneMinusSrcAlpha;
             createInfo.colorBlendOp        = vk::BlendOp::eAdd;
@@ -170,8 +166,7 @@ namespace Chicane
         vk::PipelineLayout VulkanGraphicsPipeline::sCreateLayout(
             const std::vector<vk::DescriptorSetLayout>& inDescriptorSetLayouts,
             const std::vector<vk::PushConstantRange>&   inPushConstants,
-            const vk::Device&                           inLogicalDevice
-        )
+            const vk::Device&                           inLogicalDevice)
         {
             vk::PipelineLayoutCreateInfo createInfo;
             createInfo.flags                  = vk::PipelineLayoutCreateFlags();
@@ -184,8 +179,7 @@ namespace Chicane
         }
 
         vk::AttachmentDescription VulkanGraphicsPipeline::sCreateColorAttachment(
-            const VulkanGraphicsPipelineAttachment& inAttachment
-        )
+            const VulkanGraphicsPipelineAttachment& inAttachment)
         {
             vk::AttachmentDescription createInfo;
             createInfo.flags          = vk::AttachmentDescriptionFlags();
@@ -216,8 +210,7 @@ namespace Chicane
         }
 
         vk::AttachmentDescription VulkanGraphicsPipeline::sCreateDepthAttachment(
-            const VulkanGraphicsPipelineAttachment& inAttachment
-        )
+            const VulkanGraphicsPipelineAttachment& inAttachment)
         {
             vk::AttachmentDescription attachmentDescription;
             attachmentDescription.flags          = vk::AttachmentDescriptionFlags();
@@ -253,8 +246,7 @@ namespace Chicane
             const std::vector<vk::AttachmentDescription>& inAttachments,
             const std::vector<vk::SubpassDependency>&     inSubpassDepedencies,
             const std::vector<vk::SubpassDescription>&    inSubpasses,
-            const vk::Device&                             inLogicalDevice
-        )
+            const vk::Device&                             inLogicalDevice)
         {
             vk::RenderPassCreateInfo createInfo;
             createInfo.flags           = vk::RenderPassCreateFlags();
@@ -268,9 +260,8 @@ namespace Chicane
             return inLogicalDevice.createRenderPass(createInfo);
         }
 
-        void VulkanGraphicsPipeline::init(
-            const vk::Device& inLogicalDevice, const vk::GraphicsPipelineCreateInfo& inCreateInfo
-        )
+        void VulkanGraphicsPipeline::init(const vk::Device&                     inLogicalDevice,
+                                          const vk::GraphicsPipelineCreateInfo& inCreateInfo)
         {
             layout     = inCreateInfo.layout;
             renderPass = inCreateInfo.renderPass;
@@ -284,12 +275,15 @@ namespace Chicane
             inCommandBuffer.bindPipeline(vk::PipelineBindPoint::eGraphics, instance);
         }
 
-        void VulkanGraphicsPipeline::bind(
-            vk::CommandBuffer& inCommandBuffer, std::uint32_t inIndex, vk::DescriptorSet inDescriptorSet
-        )
+        void VulkanGraphicsPipeline::bind(vk::CommandBuffer& inCommandBuffer,
+                                          std::uint32_t      inIndex,
+                                          vk::DescriptorSet  inDescriptorSet)
         {
-            inCommandBuffer
-                .bindDescriptorSets(vk::PipelineBindPoint::eGraphics, layout, inIndex, inDescriptorSet, nullptr);
+            inCommandBuffer.bindDescriptorSets(vk::PipelineBindPoint::eGraphics,
+                                               layout,
+                                               inIndex,
+                                               inDescriptorSet,
+                                               nullptr);
         }
 
         void VulkanGraphicsPipeline::destroy()

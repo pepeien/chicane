@@ -14,12 +14,10 @@ namespace Chicane
             using Id = std::uint32_t;
 
         public:
-            static constexpr Id Invalid = ~Id(0);
-
-        public:
             bool isValid() const;
 
         public:
+            static constexpr Id Invalid = ~Id(0);
             Id group    = Invalid;
             Id subGroup = Invalid;
         };

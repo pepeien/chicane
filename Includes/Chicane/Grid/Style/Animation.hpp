@@ -16,16 +16,16 @@ namespace Chicane
             StyleAnimation();
 
         public:
-            String             name;
-            float              duration;
-            float              delay;
-            int                iterations;
-            Drift::EasingCurve easing;
             bool               bIsReverse;
             bool               bIsAlternate;
             bool               bIsPaused;
             bool               bShouldFillForwards;
             bool               bShouldFillBackwards;
+            String             name;
+            float              duration;
+            float              delay;
+            int                iterations;
+            Drift::EasingCurve easing;
         };
     }
 }

@@ -15,10 +15,11 @@
 #include <Chicane/Renderer/Shader/Bindings.hpp>
 #include <Chicane/Runtime/Instance.hpp>
 #include <Chicane/Runtime/Scene.hpp>
+#include <Chicane/Runtime/Scene/Director.hpp>
 #include <Chicane/Runtime/Scene/Component/Camera.hpp>
 #include <Chicane/Runtime/Scene/Component/Sound.hpp>
 
-#include "Editor/Application.hpp"
+#include "Editor/Tool.hpp"
 #include "Editor/Viewer/Scene.hpp"
 
 namespace Editor
@@ -48,16 +49,16 @@ namespace Editor
             return;
         }
 
-        Chicane::Renderer::Instance* renderer = Application::sInstance().getInstance().getRenderer();
+        Chicane::Renderer::Instance* renderer = Tool::sInstance().getInstance().getRenderer();
         if (!renderer)
         {
             return;
         }
 
         Chicane::Renderer::DrawTextureData data;
-        data.reference   = inTexture->getId();
-        data.image       = inTexture->getFrame(0).lock();
-        data.mips        = inTexture->getMipChain(0);
+        data.reference     = inTexture->getId();
+        data.image         = inTexture->getFrame(0).lock();
+        data.mips          = inTexture->getMipChain(0);
         data.bIsStreamable = false;
         renderer->loadTexture(data);
     }
@@ -140,12 +141,26 @@ namespace Editor
             return false;
         }
 
-        return dynamic_cast<ViewerScene*>(Application::sInstance().getActiveWorld().get()) == nullptr;
+        Chicane::Scene* world = Tool::sInstance().getActiveWorld().get();
+        if (dynamic_cast<ViewerScene*>(world))
+        {
+            return false;
+        }
+
+        if (Chicane::Director* director = world ? world->getDirector() : nullptr)
+        {
+            if (director->isPlaying() || director->isPaused())
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     void LIcon::onRender(const Chicane::Renderer::Frame& inFrame, void* inData)
     {
-        Chicane::Scene* scene = Application::sInstance().getActiveWorld().get();
+        Chicane::Scene* scene = Tool::sInstance().getActiveWorld().get();
         if (!scene)
         {
             return;
@@ -154,32 +169,26 @@ namespace Editor
         Chicane::Renderer::RHI::Frame*  rhi    = static_cast<Chicane::Renderer::RHI::Frame*>(inData);
         Chicane::Renderer::RHI::Device* device = m_backend->getRHIDevice();
 
-        Chicane::Renderer::rhiReplaceGroup(
-            device,
-            m_groups,
-            rhi->frameIndex,
-            m_layout,
-            {
-                {Chicane::Renderer::RHI_BINDING_CAMERA,
-                 Chicane::Renderer::RHI::BindingType::UniformBuffer,
-                 rhi->cameraBuffer,
-                 {},
-                 {},
-                 0}
-        }
-        );
+        Chicane::Renderer::rhiReplaceGroup(device,
+                                           m_groups,
+                                           rhi->frameIndex,
+                                           m_layout,
+                                           {
+                                               {Chicane::Renderer::RHI_BINDING_CAMERA,
+                                                Chicane::Renderer::RHI::BindingType::UniformBuffer,
+                                                rhi->cameraBuffer,
+                                                {},
+                                                {},
+                                                0}
+        });
 
-        rhi->commands->beginPass(
-            Chicane::Renderer::rhiScenePass(
-                *rhi,
-                true,
-                Chicane::Renderer::RHI::LoadOp::Load,
-                Chicane::Renderer::RHI::LoadOp::Load
-            )
-        );
+        rhi->commands->beginPass(Chicane::Renderer::rhiScenePass(*rhi,
+                                                                 true,
+                                                                 Chicane::Renderer::RHI::LoadOp::Load,
+                                                                 Chicane::Renderer::RHI::LoadOp::Load));
         Chicane::Renderer::rhiApplyView(rhi->commands, m_backend, this);
         rhi->commands->bindPipeline(m_pipeline);
-        rhi->commands->bindGroup(0, m_groups[rhi->frameIndex]);
+        rhi->commands->bindGroup(0, m_groups.at(rhi->frameIndex));
         rhi->commands->bindGroup(1, rhi->textureTable);
 
         const Chicane::Renderer::Draw::Id point       = findIcon(ICON_LIGHT_POINT);
@@ -244,7 +253,7 @@ namespace Editor
 
     void LIcon::loadTextures()
     {
-        Chicane::Box::Engine& box = Application::sInstance().getInstance().getBox();
+        Chicane::Box::Engine& box = Tool::sInstance().getInstance().getBox();
         uploadTexture(box.load<Chicane::Box::Texture>(PATH_LIGHT_POINT));
         uploadTexture(box.load<Chicane::Box::Texture>(PATH_LIGHT_SPOT));
         uploadTexture(box.load<Chicane::Box::Texture>(PATH_LIGHT_DIRECTIONAL));
@@ -255,7 +264,7 @@ namespace Editor
 
     Chicane::Renderer::Draw::Id LIcon::findIcon(const Chicane::String& inReference) const
     {
-        Chicane::Renderer::Instance* renderer = Application::sInstance().getInstance().getRenderer();
+        Chicane::Renderer::Instance* renderer = Tool::sInstance().getInstance().getRenderer();
         if (!renderer)
         {
             return Chicane::Renderer::Draw::InvalidId;
@@ -281,10 +290,10 @@ namespace Editor
 
     float LIcon::iconSize(const Chicane::Object* inComponent) const
     {
-        Chicane::Scene* scene = Application::sInstance().getViewerScene().get();
+        Chicane::Scene* scene = Tool::sInstance().getViewerScene().get();
         if (!scene)
         {
-            scene = Application::sInstance().getActiveWorld().get();
+            scene = Tool::sInstance().getActiveWorld().get();
         }
         if (!scene || !inComponent)
         {
@@ -303,13 +312,11 @@ namespace Editor
         return std::clamp(distance * ICON_SIZE_SCALE, ICON_SIZE_MIN, ICON_SIZE_MAX);
     }
 
-    void LIcon::drawIcon(
-        Chicane::Renderer::RHI::Frame* inFrame,
-        const Chicane::Vec3&           inPosition,
-        float                          inSize,
-        const Chicane::Vec4&           inColor,
-        Chicane::Renderer::Draw::Id    inTexture
-    ) const
+    void LIcon::drawIcon(Chicane::Renderer::RHI::Frame* inFrame,
+                         const Chicane::Vec3&           inPosition,
+                         float                          inSize,
+                         const Chicane::Vec4&           inColor,
+                         Chicane::Renderer::Draw::Id    inTexture) const
     {
         if (!inFrame || inTexture <= Chicane::Renderer::Draw::InvalidId)
         {
@@ -317,15 +324,15 @@ namespace Editor
         }
 
         IconPush push;
-        push.positionSize[0] = inPosition.x;
-        push.positionSize[1] = inPosition.y;
-        push.positionSize[2] = inPosition.z;
-        push.positionSize[3] = inSize;
-        push.color[0]        = inColor.x;
-        push.color[1]        = inColor.y;
-        push.color[2]        = inColor.z;
-        push.color[3]        = inColor.w;
-        push.extra[0]        = inTexture;
+        push.positionSize.at(0) = inPosition.x;
+        push.positionSize.at(1) = inPosition.y;
+        push.positionSize.at(2) = inPosition.z;
+        push.positionSize.at(3) = inSize;
+        push.color.at(0)        = inColor.x;
+        push.color.at(1)        = inColor.y;
+        push.color.at(2)        = inColor.z;
+        push.color.at(3)        = inColor.w;
+        push.extra.at(0)        = inTexture;
 
         inFrame->commands->pushConstants(&push, sizeof(push));
         inFrame->commands->draw(4, 1, 0, 0);

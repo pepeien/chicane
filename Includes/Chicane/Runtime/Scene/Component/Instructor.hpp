@@ -19,17 +19,8 @@ namespace Chicane
     class CHICANE_RUNTIME CInstructor : public Component
     {
     public:
-        static constexpr inline const char* EVENT_MOVE    = "move";
-        static constexpr inline const char* EVENT_PATROL  = "patrol";
-        static constexpr inline const char* EVENT_IDLE    = "idle";
-        static constexpr inline const char* EVENT_STOP    = "stop";
-        static constexpr inline const char* EVENT_ARRIVED = "arrived";
-        static constexpr inline const char* EVENT_STATE   = "state";
-
-    public:
         CH_CONSTRUCTOR()
         CInstructor();
-
         ~CInstructor() override;
 
     protected:
@@ -43,70 +34,62 @@ namespace Chicane
     public:
         CH_FUNCTION()
         void setMoveScale(float inScale);
-
         CH_FUNCTION()
         void setCellSize(float inSize);
-
         CH_FUNCTION()
         void setAgentRadius(float inRadius);
-
         CH_FUNCTION()
         void setAcceptance(float inRadius);
-
         CH_FUNCTION()
         void addWaypoint(const Vec3& inPoint);
-
         CH_FUNCTION()
         void clearWaypoints();
-
         CH_FUNCTION()
         void moveTo(const Vec3& inPoint);
-
         CH_FUNCTION()
         void patrol();
-
         CH_FUNCTION()
         void idle();
-
         CH_FUNCTION()
         String getStateName() const;
-
         void collectPath(std::vector<Vec3>& outPoints) const;
-
-    public:
         void addWaypoint(const String& inActorId);
-
         void moveTo(const String& inActorId);
-
         InstructorState getState() const;
-
         std::uint64_t watch(const String& inName, std::function<void(const String&)> inCallback);
 
     private:
+        bool resolveMark(const InstructorMark& inMark, Vec3& outPoint) const;
+        bool syncGoal();
+        bool claimWaypoint(std::size_t inIndex);
+        bool atGoal() const;
         Object* host() const;
         const String& listenId() const;
-
         void ensureEvents();
         void bind(const String& inId);
         void clearEvents();
         void onAddressedEvent(const String& inName, const String& inData);
         void publish(const String& inName, const String& inData) const;
         void setState(InstructorState inState);
-
-        bool resolveMark(const InstructorMark& inMark, Vec3& outPoint) const;
-        bool syncGoal();
         void rebuildPath();
         void consumePath();
         void steer();
         void halt();
         void drive(const Vec3& inDirection);
         void advancePatrol(bool bInHasArrived);
-        bool claimWaypoint(std::size_t inIndex);
-        bool atGoal() const;
         float halfHeight() const;
         String goalLabel() const;
 
+    public:
+        static constexpr inline const char* EVENT_MOVE    = "move";
+        static constexpr inline const char* EVENT_PATROL  = "patrol";
+        static constexpr inline const char* EVENT_IDLE    = "idle";
+        static constexpr inline const char* EVENT_STOP    = "stop";
+        static constexpr inline const char* EVENT_ARRIVED = "arrived";
+        static constexpr inline const char* EVENT_STATE   = "state";
+
     private:
+        bool                        m_bIsPathDirty;
         InstructorState             m_state;
         InstructorMark              m_goal;
         std::vector<InstructorMark> m_waypoints;
@@ -114,7 +97,6 @@ namespace Chicane
         Navigation::Path            m_path;
         std::size_t                 m_pathIndex;
         float                       m_sinceRepath;
-        bool                        m_bIsPathDirty;
         float                       m_moveScale;
         float                       m_cellSize;
         float                       m_agentRadius;

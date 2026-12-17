@@ -14,10 +14,6 @@ namespace Chicane
     class CHICANE_RUNTIME CSound : public Component
     {
     public:
-        // Attributes
-        static constexpr inline const char* SOUND_ATTRIBUTE_NAME = "sound";
-
-    public:
         CH_CONSTRUCTOR()
         CSound();
 
@@ -29,19 +25,19 @@ namespace Chicane
     public:
         CH_FUNCTION()
         void load(const FileSystem::Path& inFilePath);
-
         CH_FUNCTION()
         void play();
-
         CH_FUNCTION()
         void stop();
 
     public:
+        // Attributes
+        static constexpr inline const char* SOUND_ATTRIBUTE_NAME = "sound";
         CH_FIELD()
         FileSystem::Path sound;
 
     protected:
-        Screech::Sound m_instance;
         bool           m_bIsLoaded;
+        Screech::Sound m_instance;
     };
 }

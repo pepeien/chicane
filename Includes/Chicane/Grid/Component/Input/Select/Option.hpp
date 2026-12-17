@@ -17,13 +17,6 @@ namespace Chicane
         class CHICANE_GRID InputSelectOption : public Button
         {
         public:
-            // Tag
-            static constexpr inline const char* TAG_ID = "Input::Select::Option";
-
-            // Properties
-            static constexpr inline const char* VALUE_ATTRIBUTE_NAME = "value";
-
-        public:
             CH_CONSTRUCTOR()
             InputSelectOption(const XmlNode& inNode);
 
@@ -41,6 +34,10 @@ namespace Chicane
             InputSelect* findInputSelect() const;
 
         public:
+            // Tag
+            static constexpr inline const char* TAG_ID = "Input::Select::Option";
+            // Properties
+            static constexpr inline const char* VALUE_ATTRIBUTE_NAME = "value";
             CH_FIELD()
             String value;
         };

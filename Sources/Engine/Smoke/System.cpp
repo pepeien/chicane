@@ -37,9 +37,9 @@ namespace Chicane
 
         void System::onAttributeRefresh()
         {
-            m_tag    = getSource().getName();
-            name     = getString(NAME_ATTRIBUTE_NAME, name);
-            duration = getFloat(DURATION_ATTRIBUTE_NAME, duration);
+            m_tag      = getSource().getName();
+            name       = getString(NAME_ATTRIBUTE_NAME, name);
+            duration   = getFloat(DURATION_ATTRIBUTE_NAME, duration);
             bIsLooping = getBool(LOOPING_ATTRIBUTE_NAME, bIsLooping);
         }
 
@@ -201,24 +201,18 @@ namespace Chicane
                     const float alpha =
                         particle.lifetime > 0.0f ? std::min(particle.age / particle.lifetime, 1.0f) : 1.0f;
                     particle.position = particle.position + particle.velocity * inDeltaTime;
-                    particle.size     = Vec2(
-                        particle.sizeStart.x + (particle.sizeEnd.x - particle.sizeStart.x) * alpha,
-                        particle.sizeStart.y + (particle.sizeEnd.y - particle.sizeStart.y) * alpha
-                    );
+                    particle.size = Vec2(particle.sizeStart.x + (particle.sizeEnd.x - particle.sizeStart.x) * alpha,
+                                         particle.sizeStart.y + (particle.sizeEnd.y - particle.sizeStart.y) * alpha);
 
-                    particle.color = Vec4(
-                        particle.colorStart.x + (particle.colorEnd.x - particle.colorStart.x) * alpha,
-                        particle.colorStart.y + (particle.colorEnd.y - particle.colorStart.y) * alpha,
-                        particle.colorStart.z + (particle.colorEnd.z - particle.colorStart.z) * alpha,
-                        particle.colorStart.w + (particle.colorEnd.w - particle.colorStart.w) * alpha
-                    );
-                }
-            );
+                    particle.color =
+                        Vec4(particle.colorStart.x + (particle.colorEnd.x - particle.colorStart.x) * alpha,
+                             particle.colorStart.y + (particle.colorEnd.y - particle.colorStart.y) * alpha,
+                             particle.colorStart.z + (particle.colorEnd.z - particle.colorStart.z) * alpha,
+                             particle.colorStart.w + (particle.colorEnd.w - particle.colorStart.w) * alpha);
+                });
 
-            outParticles.erase(
-                std::remove_if(outParticles.begin(), outParticles.end(), isDeadParticle),
-                outParticles.end()
-            );
+            outParticles.erase(std::remove_if(outParticles.begin(), outParticles.end(), isDeadParticle),
+                               outParticles.end());
         }
     }
 }

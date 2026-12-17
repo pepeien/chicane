@@ -22,18 +22,15 @@ namespace Chicane
             using ColorParser = std::function<Color::Rgba(const String&)>;
             using List        = std::vector<StyleGradient>;
 
-            static constexpr inline const std::uint32_t MAX_STOPS = 8;
-
         public:
             static bool sIsDeclaration(const String& inValue);
             static bool sIsActive(const List& inLayers);
+            bool isActive() const;
             static StyleGradient sParse(const String& inValue, const ColorParser& inParseColor);
             static List sParseList(const String& inValue, const ColorParser& inParseColor);
 
         public:
-            bool isActive() const;
-
-        public:
+            static constexpr inline const std::uint32_t MAX_STOPS = 8;
             StyleGradientType              type = StyleGradientType::None;
             Vec2                           axis = Vec2(0.0f, 1.0f);
             std::vector<StyleGradientStop> stops;

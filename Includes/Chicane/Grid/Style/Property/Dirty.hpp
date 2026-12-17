@@ -20,16 +20,14 @@ namespace Chicane
 
         inline constexpr StylePropertyDirty operator|(StylePropertyDirty inLeft, StylePropertyDirty inRight)
         {
-            return static_cast<StylePropertyDirty>(
-                static_cast<std::uint8_t>(inLeft) | static_cast<std::uint8_t>(inRight)
-            );
+            return static_cast<StylePropertyDirty>(static_cast<std::uint8_t>(inLeft) |
+                                                   static_cast<std::uint8_t>(inRight));
         }
 
         inline constexpr StylePropertyDirty operator&(StylePropertyDirty inLeft, StylePropertyDirty inRight)
         {
-            return static_cast<StylePropertyDirty>(
-                static_cast<std::uint8_t>(inLeft) & static_cast<std::uint8_t>(inRight)
-            );
+            return static_cast<StylePropertyDirty>(static_cast<std::uint8_t>(inLeft) &
+                                                   static_cast<std::uint8_t>(inRight));
         }
 
         inline StylePropertyDirty& operator|=(StylePropertyDirty& inLeft, StylePropertyDirty inRight)

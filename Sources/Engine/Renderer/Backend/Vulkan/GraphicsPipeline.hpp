@@ -14,6 +14,7 @@ namespace Chicane
     {
         class CHICANE_RENDERER VulkanGraphicsPipeline
         {
+
         public:
             static vk::Viewport sCreateViewport(
                 const Vec<2, std::uint32_t>& inSize = Vec<2, std::uint32_t>(0), const Vec2& inPosition = Vec2::sZero()

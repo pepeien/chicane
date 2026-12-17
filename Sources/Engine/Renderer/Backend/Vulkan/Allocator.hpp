@@ -23,37 +23,28 @@ namespace Chicane
         class CHICANE_RENDERER VulkanAllocator
         {
         public:
-            static std::size_t sQueryDedicatedHeapSize(const vk::PhysicalDevice& inPhysicalDevice);
-
-        public:
-            static void sDestroyImage(VulkanImageInfo& inImage);
-
-        public:
             VulkanAllocator();
 
         public:
+            bool isValid() const;
+            static std::size_t sQueryDedicatedHeapSize(const vk::PhysicalDevice& inPhysicalDevice);
+            static void sDestroyImage(VulkanImageInfo& inImage);
             void init(
                 const vk::Instance&       inInstance,
                 const vk::PhysicalDevice& inPhysicalDevice,
                 const vk::Device&         inLogicalDevice
             );
             void destroy();
-
-            bool isValid() const;
             VmaAllocator_T* handle() const;
-
             void createBuffer(VulkanBuffer& outBuffer, const VulkanBufferCreateInfo& inCreateInfo);
             void destroyBuffer(VulkanBuffer& inBuffer);
-
             void createImage(
                 VulkanImageInfo&                   outImage,
                 const VulkanImageCreateInfo&       inCreateInfo,
                 const VulkanImageMemoryCreateInfo& inMemoryCreateInfo
             );
-
             void* map(VulkanBuffer& inBuffer);
             void unmap(VulkanBuffer& inBuffer);
-
             void upload(
                 const vk::Buffer&        inDestination,
                 vk::DeviceSize           inOffset,

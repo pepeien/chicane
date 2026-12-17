@@ -22,18 +22,6 @@ namespace Chicane
         class CHICANE_BOX Animation : public Asset
         {
         public:
-            // File
-            static constexpr inline const char* EXTENSION = ".bani";
-
-            // Tag
-            static constexpr inline const char* TAG = "Animation";
-
-            // Attributes
-            static constexpr inline const char* TRANSLATION_ATTRIBUTE_NAME = "translation";
-            static constexpr inline const char* ROTATION_ATTRIBUTE_NAME    = "rotation";
-            static constexpr inline const char* SCALE_ATTRIBUTE_NAME       = "scale";
-
-        public:
             Animation(const FileSystem::Path& inFilepath);
             virtual ~Animation() = default;
 
@@ -42,7 +30,6 @@ namespace Chicane
             const AssetReference& getSkeleton() const;
             void setSkeleton(const FileSystem::Path& inSource);
             void setSkeleton(const AssetReference& inValue);
-
             const AnimationClip& getClip() const;
             void setClip(const AnimationClip& inClip);
 
@@ -51,6 +38,16 @@ namespace Chicane
             void fetchClip();
             void writeSkeleton();
             void writeClip();
+
+        public:
+            // File
+            static constexpr inline const char* EXTENSION = ".bani";
+            // Tag
+            static constexpr inline const char* TAG = "Animation";
+            // Attributes
+            static constexpr inline const char* TRANSLATION_ATTRIBUTE_NAME = "translation";
+            static constexpr inline const char* ROTATION_ATTRIBUTE_NAME    = "rotation";
+            static constexpr inline const char* SCALE_ATTRIBUTE_NAME       = "scale";
 
         private:
             AssetReference m_skeleton;

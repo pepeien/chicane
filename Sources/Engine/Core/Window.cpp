@@ -25,9 +25,9 @@ namespace Chicane
     static constexpr int                      DEFAULT_WINDOW_HEIGHT = 800;
 
     static std::unordered_map<std::uint32_t, Window*> g_windows;
-    static Window*                                    g_current     = nullptr;
-    static int                                        g_sdlUsers    = 0;
-    static bool                                       g_bWantsQuit  = false;
+    static Window*                                    g_current    = nullptr;
+    static int                                        g_sdlUsers   = 0;
+    static bool                                       g_bWantsQuit = false;
 
     Window* Window::sFind(std::uint32_t inId)
     {
@@ -128,11 +128,22 @@ namespace Chicane
         return !g_bWantsQuit;
     }
 
+    std::unique_ptr<Window> Window::open(const WindowSettings& inSettings)
+    {
+        std::unique_ptr<Window> window = std::make_unique<Window>();
+        window->init(inSettings);
+
+        return window;
+    }
+
     Window::Window()
-        : m_instance(nullptr),
+        : m_parent(nullptr),
+          m_children({}),
+          m_instance(nullptr),
           m_id(0),
           m_settings({}),
           m_bIsFocused(false),
+          m_bFocusesOnClick(true),
           m_bMouseClipped(false),
           m_mouseClip({}),
           m_bWantsClose(false),
@@ -179,6 +190,28 @@ namespace Chicane
 
     Window::~Window()
     {
+        std::vector<Window*> children = m_children;
+        m_children.clear();
+
+        for (Window* child : children)
+        {
+            if (!child)
+            {
+                continue;
+            }
+
+            child->m_parent = nullptr;
+
+            if (child->hasInstance() && hasInstance())
+            {
+                SDL_SetWindowParent(static_cast<SDL_Window*>(child->m_instance), nullptr);
+            }
+
+            child->requestClose();
+        }
+
+        detachFromParent();
+
         unregisterInstance();
 
         if (g_current == this)
@@ -215,6 +248,8 @@ namespace Chicane
         m_settings.bIsHidden = inSettings.bIsHidden;
         m_settings.type      = inSettings.type;
         m_settings.title     = inSettings.title;
+        m_settings.size      = inSettings.size;
+        m_settings.position  = inSettings.position;
 
         setBackend(inSettings.backend);
         setTitle(inSettings.title);
@@ -232,6 +267,33 @@ namespace Chicane
         {
             hide();
         }
+    }
+
+    std::unique_ptr<Window> Window::spawn(const WindowSettings& inSettings)
+    {
+        WindowSettings settings = inSettings;
+
+        if (settings.backend == WindowBackend::Undefined)
+        {
+            settings.backend = getBackend();
+        }
+
+        std::unique_ptr<Window> child = std::make_unique<Window>();
+        child->m_parent               = this;
+        m_children.push_back(child.get());
+        child->init(settings);
+
+        return child;
+    }
+
+    Window* Window::parent() const
+    {
+        return m_parent;
+    }
+
+    const std::vector<Window*>& Window::children() const
+    {
+        return m_children;
     }
 
     bool Window::run()
@@ -257,7 +319,21 @@ namespace Chicane
 
     void Window::requestClose()
     {
+        if (m_bWantsClose)
+        {
+            return;
+        }
+
         m_bWantsClose = true;
+
+        const std::vector<Window*> children = m_children;
+        for (Window* child : children)
+        {
+            if (child)
+            {
+                child->requestClose();
+            }
+        }
     }
 
     std::uint32_t Window::getId() const
@@ -376,6 +452,17 @@ namespace Chicane
         case WindowEventType::KeyUp:
             keyboardEvent = Input::KeyboardEvent(&data.key);
             event.data    = &keyboardEvent;
+
+            if (keyboardEvent.button == Input::KeyboardButton::Escape &&
+                keyboardEvent.status == Input::Status::Released && !keyboardEvent.bIsRepeating &&
+                (static_cast<std::uint16_t>(keyboardEvent.modifier) &
+                 static_cast<std::uint16_t>(Input::KeyboardButtonModifier::Shift)) != 0)
+            {
+                blur();
+                setMouseClip({}, false);
+
+                return;
+            }
 
             break;
 
@@ -527,13 +614,11 @@ namespace Chicane
 
         const Image image(inPath);
 
-        SDL_Surface* icon = SDL_CreateSurfaceFrom(
-            image.getWidth(),
-            image.getHeight(),
-            SDL_PIXELFORMAT_RGBA32,
-            image.getPixels(),
-            image.getPitch()
-        );
+        SDL_Surface* icon = SDL_CreateSurfaceFrom(image.getWidth(),
+                                                  image.getHeight(),
+                                                  SDL_PIXELFORMAT_RGBA32,
+                                                  image.getPixels(),
+                                                  image.getPitch());
 
         if (!icon || !SDL_SetWindowIcon(static_cast<SDL_Window*>(m_instance), icon))
         {
@@ -579,10 +664,8 @@ namespace Chicane
         const std::uint32_t defaultWidth  = static_cast<std::uint32_t>(DEFAULT_WINDOW_WIDTH);
         const std::uint32_t defaultHeight = static_cast<std::uint32_t>(DEFAULT_WINDOW_HEIGHT);
 
-        setSize(
-            std::min(m_settings.size.x == 0 ? defaultWidth : m_settings.size.x, displayWidth),
-            std::min(m_settings.size.y == 0 ? defaultHeight : m_settings.size.y, displayHeight)
-        );
+        setSize(std::min(m_settings.size.x == 0 ? defaultWidth : m_settings.size.x, displayWidth),
+                std::min(m_settings.size.y == 0 ? defaultHeight : m_settings.size.y, displayHeight));
 
         setPosition(SDL_WINDOWPOS_CENTERED_DISPLAY(display), SDL_WINDOWPOS_CENTERED_DISPLAY(display));
 
@@ -731,7 +814,26 @@ namespace Chicane
             flag |= SDL_WINDOW_HIDDEN;
         }
 
-        m_instance = SDL_CreateWindow(m_settings.title.toChar(), 0, 0, flag);
+        if (m_parent && m_parent->hasInstance())
+        {
+            SDL_PropertiesID properties = SDL_CreateProperties();
+            SDL_SetStringProperty(properties, SDL_PROP_WINDOW_CREATE_TITLE_STRING, m_settings.title.toChar());
+            SDL_SetNumberProperty(properties,
+                                  SDL_PROP_WINDOW_CREATE_WIDTH_NUMBER,
+                                  m_settings.size.x > 0 ? static_cast<Sint64>(m_settings.size.x) : 1280);
+            SDL_SetNumberProperty(properties,
+                                  SDL_PROP_WINDOW_CREATE_HEIGHT_NUMBER,
+                                  m_settings.size.y > 0 ? static_cast<Sint64>(m_settings.size.y) : 720);
+            SDL_SetNumberProperty(properties, SDL_PROP_WINDOW_CREATE_FLAGS_NUMBER, static_cast<Sint64>(flag));
+            SDL_SetPointerProperty(properties, SDL_PROP_WINDOW_CREATE_PARENT_POINTER, m_parent->m_instance);
+            m_instance = SDL_CreateWindowWithProperties(properties);
+            SDL_DestroyProperties(properties);
+        }
+
+        if (!m_parent)
+        {
+            m_instance = SDL_CreateWindow(m_settings.title.toChar(), 0, 0, flag);
+        }
 
         if (!m_instance)
         {
@@ -802,8 +904,19 @@ namespace Chicane
         return m_bIsFocused;
     }
 
+    void Window::raise()
+    {
+        if (!hasInstance())
+        {
+            return;
+        }
+
+        SDL_RaiseWindow(static_cast<SDL_Window*>(m_instance));
+    }
+
     void Window::focus()
     {
+        raise();
         setRelativeMouse(true);
     }
 
@@ -830,6 +943,16 @@ namespace Chicane
     void Window::blur()
     {
         setRelativeMouse(false);
+    }
+
+    bool Window::focusesOnClick() const
+    {
+        return m_bFocusesOnClick;
+    }
+
+    void Window::setFocusesOnClick(bool bInValue)
+    {
+        m_bFocusesOnClick = bInValue;
     }
 
     void Window::setRelativeMouse(bool bInShouldCapture)
@@ -892,9 +1015,9 @@ namespace Chicane
 
         const bool bSameEnabled = static_cast<bool>(m_bMouseClipped == bEnabled);
         const bool bSameRect    = std::lround(m_mouseClip.left) == std::lround(inRect.left) &&
-                               std::lround(m_mouseClip.top) == std::lround(inRect.top) &&
-                               std::lround(m_mouseClip.right) == std::lround(inRect.right) &&
-                               std::lround(m_mouseClip.bottom) == std::lround(inRect.bottom);
+                                  std::lround(m_mouseClip.top) == std::lround(inRect.top) &&
+                                  std::lround(m_mouseClip.right) == std::lround(inRect.right) &&
+                                  std::lround(m_mouseClip.bottom) == std::lround(inRect.bottom);
 
         if (bSameEnabled && bSameRect)
         {
@@ -937,6 +1060,18 @@ namespace Chicane
     bool Window::hidesCursor() const
     {
         return m_bIsFocused || m_bMouseClipped;
+    }
+
+    void Window::detachFromParent()
+    {
+        if (!m_parent)
+        {
+            return;
+        }
+
+        std::vector<Window*>& children = m_parent->m_children;
+        children.erase(std::remove(children.begin(), children.end(), this), children.end());
+        m_parent = nullptr;
     }
 
     void Window::drainWorker()
@@ -1306,36 +1441,29 @@ namespace Chicane
 
                     return SDL_HITTEST_NORMAL;
                 },
-                this
-            ))
+                this))
         {
             emmitWarning("Failed to set the window move hit test");
         }
     }
 
-    WindowEventSubscription Window::watchEvent(
-        WindowEventSubscription::NextCallback     inNext,
-        WindowEventSubscription::ErrorCallback    inError,
-        WindowEventSubscription::CompleteCallback inComplete
-    )
+    WindowEventSubscription Window::watchEvent(WindowEventSubscription::NextCallback     inNext,
+                                               WindowEventSubscription::ErrorCallback    inError,
+                                               WindowEventSubscription::CompleteCallback inComplete)
     {
         return m_eventObservable.subscribe(inNext, inError, inComplete);
     }
 
-    WindowSizeSubscription Window::watchSize(
-        WindowSizeSubscription::NextCallback     inNext,
-        WindowSizeSubscription::ErrorCallback    inError,
-        WindowSizeSubscription::CompleteCallback inComplete
-    )
+    WindowSizeSubscription Window::watchSize(WindowSizeSubscription::NextCallback     inNext,
+                                             WindowSizeSubscription::ErrorCallback    inError,
+                                             WindowSizeSubscription::CompleteCallback inComplete)
     {
         return m_sizeObservable.subscribe(inNext, inError, inComplete).next(m_settings.size);
     }
 
-    WindowBackendSubscription Window::watchBackend(
-        WindowBackendSubscription::NextCallback     inNext,
-        WindowBackendSubscription::ErrorCallback    inError,
-        WindowBackendSubscription::CompleteCallback inComplete
-    )
+    WindowBackendSubscription Window::watchBackend(WindowBackendSubscription::NextCallback     inNext,
+                                                   WindowBackendSubscription::ErrorCallback    inError,
+                                                   WindowBackendSubscription::CompleteCallback inComplete)
     {
         return m_backendObservable.subscribe(inNext, inError, inComplete).next(m_settings.backend);
     }

@@ -12,12 +12,10 @@ namespace Chicane
     {
         namespace VulkanImage
         {
-            vk::Format findSupportedFormat(
-                const vk::PhysicalDevice&      inPhysicalDevice,
-                const std::vector<vk::Format>& inCandidates,
-                const vk::ImageTiling&         inTiling,
-                const vk::FormatFeatureFlags&  inFeatures
-            )
+            vk::Format findSupportedFormat(const vk::PhysicalDevice&      inPhysicalDevice,
+                                           const std::vector<vk::Format>& inCandidates,
+                                           const vk::ImageTiling&         inTiling,
+                                           const vk::FormatFeatureFlags&  inFeatures)
             {
                 for (vk::Format format : inCandidates)
                 {
@@ -44,11 +42,9 @@ namespace Chicane
                 throw std::runtime_error("Unable to select suitable format");
             }
 
-            void init(
-                VulkanImageInfo&                   outImage,
-                const VulkanImageCreateInfo&       inCreateInfo,
-                const VulkanImageMemoryCreateInfo& inMemoryCreateInfo
-            )
+            void init(VulkanImageInfo&                   outImage,
+                      const VulkanImageCreateInfo&       inCreateInfo,
+                      const VulkanImageMemoryCreateInfo& inMemoryCreateInfo)
             {
                 if (!inMemoryCreateInfo.allocator)
                 {
@@ -81,9 +77,9 @@ namespace Chicane
                 outSampler = inCreateInfo.logicalDevice.createSampler(createInfo);
             }
 
-            void initView(
-                vk::ImageView& outView, const vk::Image& inInstance, const VulkanImageViewCreateInfo& inCreateInfo
-            )
+            void initView(vk::ImageView&                   outView,
+                          const vk::Image&                 inInstance,
+                          const VulkanImageViewCreateInfo& inCreateInfo)
             {
                 vk::ImageViewCreateInfo createInfo;
                 createInfo.image                           = inInstance;
@@ -102,16 +98,14 @@ namespace Chicane
                 outView = inCreateInfo.logicalDevice.createImageView(createInfo);
             }
 
-            void transitionLayout(
-                const vk::CommandBuffer& inCommandBuffer,
-                const vk::Queue&         inQueue,
-                const vk::Image&         inImage,
-                const vk::ImageLayout&   inOldLayout,
-                const vk::ImageLayout&   inNewLayout,
-                std::uint32_t            inCount,
-                std::uint32_t            inLevelCount,
-                vk::ImageAspectFlags     inAspect
-            )
+            void transitionLayout(const vk::CommandBuffer& inCommandBuffer,
+                                  const vk::Queue&         inQueue,
+                                  const vk::Image&         inImage,
+                                  const vk::ImageLayout&   inOldLayout,
+                                  const vk::ImageLayout&   inNewLayout,
+                                  std::uint32_t            inCount,
+                                  std::uint32_t            inLevelCount,
+                                  vk::ImageAspectFlags     inAspect)
             {
                 VulkanCommandBufferWorker::startJob(inCommandBuffer);
 
@@ -133,8 +127,7 @@ namespace Chicane
                 vk::PipelineStageFlags destinationStage = vk::PipelineStageFlagBits::eFragmentShader;
 
                 const bool bToTransferDstOptimal = static_cast<bool>(
-                    inOldLayout == vk::ImageLayout::eUndefined && inNewLayout == vk::ImageLayout::eTransferDstOptimal
-                );
+                    inOldLayout == vk::ImageLayout::eUndefined && inNewLayout == vk::ImageLayout::eTransferDstOptimal);
 
                 if (bToTransferDstOptimal)
                 {
@@ -167,15 +160,13 @@ namespace Chicane
                 VulkanCommandBufferWorker::endJob(inCommandBuffer, inQueue, "Transition Image Layout");
             }
 
-            void generateMipmaps(
-                const vk::CommandBuffer& inCommandBuffer,
-                const vk::Queue&         inQueue,
-                const vk::Image&         inImage,
-                std::uint32_t            inWidth,
-                std::uint32_t            inHeight,
-                std::uint32_t            inCount,
-                std::uint32_t            inLevelCount
-            )
+            void generateMipmaps(const vk::CommandBuffer& inCommandBuffer,
+                                 const vk::Queue&         inQueue,
+                                 const vk::Image&         inImage,
+                                 std::uint32_t            inWidth,
+                                 std::uint32_t            inHeight,
+                                 std::uint32_t            inCount,
+                                 std::uint32_t            inLevelCount)
             {
                 const std::uint32_t levels = std::max(1u, inLevelCount);
 
@@ -203,27 +194,23 @@ namespace Chicane
                     barrier.subresourceRange.baseArrayLayer = 0;
                     barrier.subresourceRange.layerCount     = inCount;
 
-                    inCommandBuffer.pipelineBarrier(
-                        inSourceStage,
-                        inDestinationStage,
-                        vk::DependencyFlags(),
-                        nullptr,
-                        nullptr,
-                        barrier
-                    );
+                    inCommandBuffer.pipelineBarrier(inSourceStage,
+                                                    inDestinationStage,
+                                                    vk::DependencyFlags(),
+                                                    nullptr,
+                                                    nullptr,
+                                                    barrier);
                 };
 
                 if (levels == 1)
                 {
-                    transition(
-                        0,
-                        vk::ImageLayout::eTransferDstOptimal,
-                        vk::ImageLayout::eShaderReadOnlyOptimal,
-                        vk::AccessFlagBits::eTransferWrite,
-                        vk::AccessFlagBits::eShaderRead,
-                        vk::PipelineStageFlagBits::eTransfer,
-                        vk::PipelineStageFlagBits::eFragmentShader
-                    );
+                    transition(0,
+                               vk::ImageLayout::eTransferDstOptimal,
+                               vk::ImageLayout::eShaderReadOnlyOptimal,
+                               vk::AccessFlagBits::eTransferWrite,
+                               vk::AccessFlagBits::eShaderRead,
+                               vk::PipelineStageFlagBits::eTransfer,
+                               vk::PipelineStageFlagBits::eFragmentShader);
                     VulkanCommandBufferWorker::endJob(inCommandBuffer, inQueue, "Generate Image Mipmaps");
 
                     return;
@@ -234,15 +221,13 @@ namespace Chicane
 
                 for (std::uint32_t level = 1; level < levels; level++)
                 {
-                    transition(
-                        level - 1,
-                        vk::ImageLayout::eTransferDstOptimal,
-                        vk::ImageLayout::eTransferSrcOptimal,
-                        vk::AccessFlagBits::eTransferWrite,
-                        vk::AccessFlagBits::eTransferRead,
-                        vk::PipelineStageFlagBits::eTransfer,
-                        vk::PipelineStageFlagBits::eTransfer
-                    );
+                    transition(level - 1,
+                               vk::ImageLayout::eTransferDstOptimal,
+                               vk::ImageLayout::eTransferSrcOptimal,
+                               vk::AccessFlagBits::eTransferWrite,
+                               vk::AccessFlagBits::eTransferRead,
+                               vk::PipelineStageFlagBits::eTransfer,
+                               vk::PipelineStageFlagBits::eTransfer);
 
                     const std::uint32_t nextWidth  = std::max(1u, width / 2);
                     const std::uint32_t nextHeight = std::max(1u, height / 2);
@@ -263,52 +248,44 @@ namespace Chicane
                     blit.dstOffsets[1] =
                         vk::Offset3D(static_cast<std::int32_t>(nextWidth), static_cast<std::int32_t>(nextHeight), 1);
 
-                    inCommandBuffer.blitImage(
-                        inImage,
-                        vk::ImageLayout::eTransferSrcOptimal,
-                        inImage,
-                        vk::ImageLayout::eTransferDstOptimal,
-                        blit,
-                        vk::Filter::eLinear
-                    );
+                    inCommandBuffer.blitImage(inImage,
+                                              vk::ImageLayout::eTransferSrcOptimal,
+                                              inImage,
+                                              vk::ImageLayout::eTransferDstOptimal,
+                                              blit,
+                                              vk::Filter::eLinear);
 
-                    transition(
-                        level - 1,
-                        vk::ImageLayout::eTransferSrcOptimal,
-                        vk::ImageLayout::eShaderReadOnlyOptimal,
-                        vk::AccessFlagBits::eTransferRead,
-                        vk::AccessFlagBits::eShaderRead,
-                        vk::PipelineStageFlagBits::eTransfer,
-                        vk::PipelineStageFlagBits::eFragmentShader
-                    );
+                    transition(level - 1,
+                               vk::ImageLayout::eTransferSrcOptimal,
+                               vk::ImageLayout::eShaderReadOnlyOptimal,
+                               vk::AccessFlagBits::eTransferRead,
+                               vk::AccessFlagBits::eShaderRead,
+                               vk::PipelineStageFlagBits::eTransfer,
+                               vk::PipelineStageFlagBits::eFragmentShader);
 
                     width  = nextWidth;
                     height = nextHeight;
                 }
 
-                transition(
-                    levels - 1,
-                    vk::ImageLayout::eTransferDstOptimal,
-                    vk::ImageLayout::eShaderReadOnlyOptimal,
-                    vk::AccessFlagBits::eTransferWrite,
-                    vk::AccessFlagBits::eShaderRead,
-                    vk::PipelineStageFlagBits::eTransfer,
-                    vk::PipelineStageFlagBits::eFragmentShader
-                );
+                transition(levels - 1,
+                           vk::ImageLayout::eTransferDstOptimal,
+                           vk::ImageLayout::eShaderReadOnlyOptimal,
+                           vk::AccessFlagBits::eTransferWrite,
+                           vk::AccessFlagBits::eShaderRead,
+                           vk::PipelineStageFlagBits::eTransfer,
+                           vk::PipelineStageFlagBits::eFragmentShader);
 
                 VulkanCommandBufferWorker::endJob(inCommandBuffer, inQueue, "Generate Image Mipmaps");
             }
 
-            void copyBufferToImage(
-                const vk::CommandBuffer& inCommandBuffer,
-                const vk::Queue&         inQueue,
-                const vk::Buffer&        inSourceBuffer,
-                const vk::Image&         inDestinationImage,
-                std::uint32_t            inWidth,
-                std::uint32_t            inHeight,
-                std::uint32_t            inCount,
-                std::uint32_t            inMipLevel
-            )
+            void copyBufferToImage(const vk::CommandBuffer& inCommandBuffer,
+                                   const vk::Queue&         inQueue,
+                                   const vk::Buffer&        inSourceBuffer,
+                                   const vk::Image&         inDestinationImage,
+                                   std::uint32_t            inWidth,
+                                   std::uint32_t            inHeight,
+                                   std::uint32_t            inCount,
+                                   std::uint32_t            inMipLevel)
             {
                 VulkanCommandBufferWorker::startJob(inCommandBuffer);
 
@@ -326,12 +303,10 @@ namespace Chicane
                 bufferImageCopy.imageOffset       = vk::Offset3D(0, 0, 0);
                 bufferImageCopy.imageExtent       = vk::Extent3D(inWidth, inHeight, 1);
 
-                inCommandBuffer.copyBufferToImage(
-                    inSourceBuffer,
-                    inDestinationImage,
-                    vk::ImageLayout::eTransferDstOptimal,
-                    bufferImageCopy
-                );
+                inCommandBuffer.copyBufferToImage(inSourceBuffer,
+                                                  inDestinationImage,
+                                                  vk::ImageLayout::eTransferDstOptimal,
+                                                  bufferImageCopy);
 
                 VulkanCommandBufferWorker::endJob(inCommandBuffer, inQueue, "Copy Buffer To Image");
             }

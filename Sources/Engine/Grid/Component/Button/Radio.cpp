@@ -15,10 +15,8 @@ namespace Chicane
               checkState(STATE_IDLE),
               m_bIsEdited(false)
         {
-            load(
-                "Assets/Engine/UI/Components/Button/Radio/Index.grid",
-                "Assets/Engine/UI/Components/Button/Radio/Index.decal"
-            );
+            load("Assets/Engine/UI/Components/Button/Radio/Index.grid",
+                 "Assets/Engine/UI/Components/Button/Radio/Index.decal");
 
             setAttribute(FOCUSABLE_ATTRIBUTE_NAME, "true");
         }
@@ -75,7 +73,7 @@ namespace Chicane
                 return;
             }
 
-            bIsChecked   = bInIsChecked;
+            bIsChecked  = bInIsChecked;
             m_bIsEdited = true;
             refreshState();
             commit();

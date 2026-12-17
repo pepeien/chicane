@@ -25,15 +25,11 @@ namespace Chicane
             void* getInstance() const;
 
         private:
-            void*      m_instance;
-
             bool       m_bIsSystemDefault;
-
+            void*      m_instance;
             String     m_name;
-
             DeviceId   m_id;
             DeviceType m_type;
-
             Formats    m_formats;
         };
     }

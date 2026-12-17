@@ -24,11 +24,9 @@ namespace Chicane
             return g_history;
         }
 
-        LogsSubscription watch(
-            LogsSubscription::NextCallback     inNext,
-            LogsSubscription::ErrorCallback    inError,
-            LogsSubscription::CompleteCallback inComplete
-        )
+        LogsSubscription watch(LogsSubscription::NextCallback     inNext,
+                               LogsSubscription::ErrorCallback    inError,
+                               LogsSubscription::CompleteCallback inComplete)
         {
             return g_observable.subscribe(inNext, inError, inComplete).next(g_history);
         }
@@ -42,13 +40,9 @@ namespace Chicane
             {
                 Color::Rgba rgbColor = Color::toRgba(inHexColor);
 
-                g_colors.insert(
-                    std::make_pair(
-                        color,
-                        "38;2;" + std::to_string(rgbColor.r) + ";" + std::to_string(rgbColor.g) + ";" +
-                            std::to_string(rgbColor.b) + "m"
-                    )
-                );
+                g_colors.insert(std::make_pair(color,
+                                               "38;2;" + std::to_string(rgbColor.r) + ";" + std::to_string(rgbColor.g) +
+                                                   ";" + std::to_string(rgbColor.b) + "m"));
             }
 
             const String& terminalColor = g_colors.at(color);

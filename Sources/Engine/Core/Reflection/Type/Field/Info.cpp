@@ -2,18 +2,16 @@
 
 namespace Chicane
 {
-    ReflectionFieldInfo::ReflectionFieldInfo(
-        ReflectionProperty      inProperty,
-        String                  inTypeName,
-        std::size_t             inOffset,
-        std::size_t             inSize,
-        TypeIndex               inTypeIndex,
-        bool                    bInIsReflected,
-        bool                    bInIsPointer,
-        bool                    bInIsIterable,
-        TypeIndex               inElementIndex,
-        ReflectionFieldIterable inIterable
-    )
+    ReflectionFieldInfo::ReflectionFieldInfo(ReflectionProperty      inProperty,
+                                             String                  inTypeName,
+                                             std::size_t             inOffset,
+                                             std::size_t             inSize,
+                                             TypeIndex               inTypeIndex,
+                                             bool                    bInIsReflected,
+                                             bool                    bInIsPointer,
+                                             bool                    bInIsIterable,
+                                             TypeIndex               inElementIndex,
+                                             ReflectionFieldIterable inIterable)
         : property(std::move(inProperty)),
           typeName(std::move(inTypeName)),
           offset(inOffset),

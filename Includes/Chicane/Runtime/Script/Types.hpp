@@ -1,14 +1,14 @@
 #pragma once
 
 #include "Chicane/Runtime.hpp"
+#include "Chicane/Runtime/Scene/Actor.hpp"
+#include "Chicane/Runtime/Scene/Component.hpp"
+#include "Chicane/Runtime/Scene/Object.hpp"
 
 struct lua_State;
 
 namespace Chicane
 {
-    class Actor;
-    class Component;
-    class Object;
 
     namespace Types
     {

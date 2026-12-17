@@ -2,13 +2,15 @@
 
 #include <cstdint>
 
+#include "Chicane/Runtime/Scene.hpp"
+#include "Chicane/Runtime/Scene/Component/View.hpp"
+
 namespace Chicane
 {
-    class CView;
-    class Scene;
 
     struct CHICANE_RUNTIME InstanceViewTargetBinding
     {
+
     public:
         CView*        view   = nullptr;
         Scene*        world  = nullptr;

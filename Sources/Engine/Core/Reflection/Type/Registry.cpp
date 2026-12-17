@@ -1,5 +1,7 @@
 #include "Chicane/Core/Reflection/Type/Registry.hpp"
 
+#include <cstring>
+
 namespace Chicane
 {
 
@@ -28,8 +30,20 @@ namespace Chicane
     const ReflectionTypeInfo* ReflectionTypeRegistry::find(std::type_index inValue) const
     {
         const auto found = m_indices.find(inValue);
+        if (found != m_indices.end())
+        {
+            return &found->second;
+        }
 
-        return found != m_indices.end() ? &found->second : nullptr;
+        for (const auto& [index, type] : m_indices)
+        {
+            if (std::strcmp(index.name(), inValue.name()) == 0)
+            {
+                return &type;
+            }
+        }
+
+        return nullptr;
     }
 
     const ReflectionTypeInfo* ReflectionTypeRegistry::find(const String& inValue) const

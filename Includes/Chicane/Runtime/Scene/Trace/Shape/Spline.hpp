@@ -10,6 +10,7 @@ namespace Chicane
 {
     class CHICANE_RUNTIME SceneTraceShapeSpline : public SceneTraceShape
     {
+
     public:
         SceneTraceShapeSpline() = default;
         explicit SceneTraceShapeSpline(const std::vector<Vec3>& inPoints);

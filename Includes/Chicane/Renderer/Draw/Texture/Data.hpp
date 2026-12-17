@@ -15,9 +15,9 @@ namespace Chicane
         struct CHICANE_RENDERER DrawTextureData : public DrawData
         {
         public:
+            bool                           bIsStreamable = true;
             Image::Instance                image;
             std::shared_ptr<ImageMipChain> mips;
-            bool                           bIsStreamable = true;
         };
     }
 }

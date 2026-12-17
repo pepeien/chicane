@@ -2,6 +2,7 @@
 
 #include <cmath>
 
+#include <Chicane/Runtime/Scene/Component/Camera.hpp>
 #include <Chicane/Smoke/Engine.hpp>
 
 constexpr inline const char* FIRE_EFFECT   = "Assets/Sample/Shooter/Effects/Wand/Fire.bvfx";
@@ -9,7 +10,22 @@ constexpr inline float       TIP_CLEARANCE = 0.03f;
 
 Wand::Wand()
     : Chicane::CMesh()
-{}
+{
+    rendering |= Chicane::MeshRendering::Depthless;
+}
+
+void Wand::onAttachment(Chicane::Object* inParent)
+{
+    Chicane::CMesh::onAttachment(inParent);
+
+    Chicane::CCamera* camera = dynamic_cast<Chicane::CCamera*>(inParent);
+    if (!camera || camera->getNearClip() <= 0.02f)
+    {
+        return;
+    }
+
+    camera->setNearClip(0.02f);
+}
 
 void Wand::playFire(const Chicane::Vec3& inAim, const Chicane::Vec3& inImpact) const
 {

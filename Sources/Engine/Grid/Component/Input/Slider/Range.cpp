@@ -36,10 +36,8 @@ namespace Chicane
               m_grabOffset(0.0f),
               m_bIsEdited(false)
         {
-            load(
-                "Assets/Engine/UI/Components/Input/Slider/Range/Index.grid",
-                "Assets/Engine/UI/Components/Input/Slider/Range/Index.decal"
-            );
+            load("Assets/Engine/UI/Components/Input/Slider/Range/Index.grid",
+                 "Assets/Engine/UI/Components/Input/Slider/Range/Index.decal");
 
             setAttribute(FOCUSABLE_ATTRIBUTE_NAME, "true");
         }
@@ -213,8 +211,7 @@ namespace Chicane
             precision = std::clamp(
                 static_cast<int>(SliderMath::parseNumber(parseText(getAttribute(PRECISION_ATTRIBUTE_NAME)), 3.0f)),
                 0,
-                6
-            );
+                6);
 
             if (max < min)
             {

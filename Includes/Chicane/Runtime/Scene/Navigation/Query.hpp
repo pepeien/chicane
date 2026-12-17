@@ -3,15 +3,16 @@
 #include "Chicane/Core/Math/Vec/Vec3.hpp"
 
 #include "Chicane/Runtime.hpp"
+#include "Chicane/Runtime/Scene/Object.hpp"
 
 namespace Chicane
 {
-    class Object;
 
     namespace Navigation
     {
         struct CHICANE_RUNTIME Query
         {
+
         public:
             Vec3          from            = Vec3::sZero();
             Vec3          to              = Vec3::sZero();

@@ -66,8 +66,7 @@ void PreviewScene::onTick(float)
         const Chicane::FileSystem::Path& asset = m_assets.at(m_index);
         Chicane::PreviewService::sInstance().clear(*this);
 
-        const bool bAsset =
-            static_cast<bool>(Chicane::Application::sInstance().getInstance().getBox().embedPreview(asset));
+        const bool bAsset = static_cast<bool>(Chicane::Application::sInstance().getHost().getBox().embedPreview(asset));
 
         if (bAsset)
         {
@@ -81,10 +80,8 @@ void PreviewScene::onTick(float)
         }
 
         m_index++;
-        m_phase.store(
-            m_index >= m_assets.size() ? PreviewScenePhase::Done : PreviewScenePhase::Load,
-            std::memory_order_release
-        );
+        m_phase.store(m_index >= m_assets.size() ? PreviewScenePhase::Done : PreviewScenePhase::Load,
+                      std::memory_order_release);
     }
 }
 
@@ -111,7 +108,7 @@ void PreviewScene::onFrame()
         return;
     }
 
-    Chicane::Renderer::Instance*    renderer = Chicane::Application::sInstance().getInstance().getRenderer();
+    Chicane::Renderer::Instance*    renderer = Chicane::Application::sInstance().getHost().getRenderer();
     std::unique_ptr<Chicane::Image> image    = renderer ? renderer->captureScreen() : nullptr;
     if (!image && frames < WARMUP_FRAMES + CAPTURE_RETRIES)
     {
@@ -123,8 +120,7 @@ void PreviewScene::onFrame()
     try
     {
         const bool bHasImageAndImage = static_cast<bool>(
-            image && Chicane::Box::AssetPreview::sBake(asset, Chicane::Box::getTypeFromExtension(asset), *image)
-        );
+            image && Chicane::Box::AssetPreview::sBake(asset, Chicane::Box::getTypeFromExtension(asset), *image));
 
         if (bHasImageAndImage)
         {
@@ -132,7 +128,7 @@ void PreviewScene::onFrame()
         }
 
         const bool bAsset =
-            !bHasImageAndImage && (Chicane::Application::sInstance().getInstance().getBox().embedPreview(asset));
+            !bHasImageAndImage && (Chicane::Application::sInstance().getHost().getBox().embedPreview(asset));
 
         if (bAsset)
         {
@@ -159,10 +155,8 @@ void PreviewScene::onFrame()
     }
 
     m_index++;
-    m_phase.store(
-        m_index >= m_assets.size() ? PreviewScenePhase::Done : PreviewScenePhase::Load,
-        std::memory_order_release
-    );
+    m_phase.store(m_index >= m_assets.size() ? PreviewScenePhase::Done : PreviewScenePhase::Load,
+                  std::memory_order_release);
 }
 
 void PreviewScene::sEnsurePresentable()

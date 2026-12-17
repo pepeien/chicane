@@ -11,10 +11,10 @@ namespace Chicane
         struct CHICANE_RENDERER VulkanRHIGroupData
         {
         public:
+            bool                    bIsOwned = true;
             vk::DescriptorPool      pool   = nullptr;
             vk::DescriptorSet       set    = nullptr;
             vk::DescriptorSetLayout layout = nullptr;
-            bool                    bIsOwned = true;
         };
     }
 }

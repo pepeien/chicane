@@ -23,28 +23,9 @@ namespace Chicane
         inline EventObservable()
             : m_subscriptions({})
         {}
-
         inline ~EventObservable() { m_subscriptions.clear(); }
 
     public:
-        inline EventSubscription<T> subscribe(
-            EmptyCallback inNext, ErrorCallback inError = nullptr, CompleteCallback inComplete = nullptr
-        )
-        {
-            m_subscriptions.push_back(EventSubscription<T>(inNext, inError, inComplete));
-
-            return m_subscriptions.back();
-        }
-
-        inline EventSubscription<T> subscribe(
-            NextCallback inNext, ErrorCallback inError = nullptr, CompleteCallback inComplete = nullptr
-        )
-        {
-            m_subscriptions.push_back(EventSubscription<T>(inNext, inError, inComplete));
-
-            return m_subscriptions.back();
-        }
-
         inline bool isEmpty() const
         {
             for (const EventSubscription<T>& subscription : m_subscriptions)
@@ -57,9 +38,23 @@ namespace Chicane
 
             return true;
         }
+        inline EventSubscription<T> subscribe(
+            EmptyCallback inNext, ErrorCallback inError = nullptr, CompleteCallback inComplete = nullptr
+        )
+        {
+            m_subscriptions.push_back(EventSubscription<T>(inNext, inError, inComplete));
 
+            return m_subscriptions.back();
+        }
+        inline EventSubscription<T> subscribe(
+            NextCallback inNext, ErrorCallback inError = nullptr, CompleteCallback inComplete = nullptr
+        )
+        {
+            m_subscriptions.push_back(EventSubscription<T>(inNext, inError, inComplete));
+
+            return m_subscriptions.back();
+        }
         inline void next() { next(nullptr); }
-
         inline void next(const T& inData)
         {
             if (m_subscriptions.empty())
@@ -77,7 +72,6 @@ namespace Chicane
 
             compact();
         }
-
         inline void error(const String& inMessage)
         {
             for (EventSubscription<T>& subscription : m_subscriptions)
@@ -90,7 +84,6 @@ namespace Chicane
 
             compact();
         }
-
         inline void complete()
         {
             for (EventSubscription<T>& subscription : m_subscriptions)

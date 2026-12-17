@@ -78,11 +78,9 @@ namespace Chicane
                         return 0;
                     }
 
-                    contours->back().addBezierPoint(
-                        Vec2(inControlA->x, inControlA->y),
-                        Vec2(inControlB->x, inControlB->y),
-                        Vec2(inPoint->x, inPoint->y)
-                    );
+                    contours->back().addBezierPoint(Vec2(inControlA->x, inControlA->y),
+                                                    Vec2(inControlB->x, inControlB->y),
+                                                    Vec2(inPoint->x, inPoint->y));
 
                     return 0;
                 };
@@ -113,21 +111,17 @@ namespace Chicane
                 };
                 funcs.conic_to = [](const FT_Vector* inControl, const FT_Vector* inPoint, void* inData)
                 {
-                    static_cast<FontGlyphCurveCollector*>(inData)->quadraticTo(
-                        Vec2(inControl->x, inControl->y),
-                        Vec2(inPoint->x, inPoint->y)
-                    );
+                    static_cast<FontGlyphCurveCollector*>(inData)->quadraticTo(Vec2(inControl->x, inControl->y),
+                                                                               Vec2(inPoint->x, inPoint->y));
 
                     return 0;
                 };
                 funcs.cubic_to =
                     [](const FT_Vector* inControlA, const FT_Vector* inControlB, const FT_Vector* inPoint, void* inData)
                 {
-                    static_cast<FontGlyphCurveCollector*>(inData)->cubicTo(
-                        Vec2(inControlA->x, inControlA->y),
-                        Vec2(inControlB->x, inControlB->y),
-                        Vec2(inPoint->x, inPoint->y)
-                    );
+                    static_cast<FontGlyphCurveCollector*>(inData)->cubicTo(Vec2(inControlA->x, inControlA->y),
+                                                                           Vec2(inControlB->x, inControlB->y),
+                                                                           Vec2(inPoint->x, inPoint->y));
 
                     return 0;
                 };
@@ -316,12 +310,10 @@ namespace Chicane
                 {
                     indexToCode[glyphIndex] = static_cast<char32_t>(code);
 
-                    if (FT_Load_Glyph(
-                            face,
-                            glyphIndex,
-                            FT_LOAD_NO_BITMAP | FT_LOAD_NO_HINTING | FT_LOAD_NO_AUTOHINT | FT_LOAD_NO_SCALE |
-                                FT_LOAD_LINEAR_DESIGN | FT_LOAD_IGNORE_TRANSFORM
-                        ) == 0)
+                    if (FT_Load_Glyph(face,
+                                      glyphIndex,
+                                      FT_LOAD_NO_BITMAP | FT_LOAD_NO_HINTING | FT_LOAD_NO_AUTOHINT | FT_LOAD_NO_SCALE |
+                                          FT_LOAD_LINEAR_DESIGN | FT_LOAD_IGNORE_TRANSFORM) == 0)
                     {
                         result.addGlyph(parseGlyph(code, face->glyph));
                     }

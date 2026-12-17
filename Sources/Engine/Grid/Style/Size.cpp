@@ -23,12 +23,10 @@ namespace Chicane
             max.refresh();
         }
 
-        void StyleSize::setProperties(
-            const StyleRuleset::Properties& inProperties,
-            const String&                   inValueName,
-            const String&                   inMinName,
-            const String&                   inMaxName
-        )
+        void StyleSize::setProperties(const StyleRuleset::Properties& inProperties,
+                                      const String&                   inValueName,
+                                      const String&                   inMinName,
+                                      const String&                   inMaxName)
         {
             if (inProperties.find(inValueName) != inProperties.end())
             {

@@ -112,9 +112,10 @@ namespace Chicane
         }
 
         template <typename T>
-        static ImportResult importSingle(
-            const FileSystem::Path& inSource, const FileSystem::Path& inDirectory, const String& inId, AssetType inType
-        )
+        static ImportResult importSingle(const FileSystem::Path& inSource,
+                                         const FileSystem::Path& inDirectory,
+                                         const String&           inId,
+                                         AssetType               inType)
         {
             const FileSystem::Path output = inDirectory / (inId + getTypeExtension(inType));
             ensureParent(output);
@@ -140,15 +141,13 @@ namespace Chicane
                 models.push_back(&model);
             }
 
-            WorkerPool::sParallel(
-                models.size(),
-                [&models](std::size_t inIndex) { Model::sGenerateTangents(*models[inIndex]); }
-            );
+            WorkerPool::sParallel(models.size(),
+                                  [&models](std::size_t inIndex) { Model::sGenerateTangents(*models[inIndex]); });
         }
 
-        static ImportResult importGltf(
-            const FileSystem::Path& inSource, const FileSystem::Path& inDirectory, const String& inId
-        )
+        static ImportResult importGltf(const FileSystem::Path& inSource,
+                                       const FileSystem::Path& inDirectory,
+                                       const String&           inId)
         {
             ModelGltf::Scene scene = ModelGltf::parseScene(FileSystem::readUnsigned(inSource));
             if (scene.geometry.empty())
@@ -197,28 +196,26 @@ namespace Chicane
                 ensureParent(written[index].path);
             }
 
-            WorkerPool::sParallel(
-                written.size(),
-                [&textures, &written](std::size_t inIndex)
-                {
-                    const TextureGltf::Entry& image = textures.images[inIndex];
-                    if (image.data.empty() || written[inIndex].path.isEmpty())
-                    {
-                        return;
-                    }
+            WorkerPool::sParallel(written.size(),
+                                  [&textures, &written](std::size_t inIndex)
+                                  {
+                                      const TextureGltf::Entry& image = textures.images[inIndex];
+                                      if (image.data.empty() || written[inIndex].path.isEmpty())
+                                      {
+                                          return;
+                                      }
 
-                    Texture asset(written[inIndex].path);
-                    asset.setId(written[inIndex].id);
-                    asset.setVendor(image.vendor);
-                    asset.setData(image.data);
-                    asset.saveXML();
+                                      Texture asset(written[inIndex].path);
+                                      asset.setId(written[inIndex].id);
+                                      asset.setVendor(image.vendor);
+                                      asset.setData(image.data);
+                                      asset.saveXML();
 
-                    if (Image::Instance data = asset.getData().lock())
-                    {
-                        written[inIndex].image = data;
-                    }
-                }
-            );
+                                      if (Image::Instance data = asset.getData().lock())
+                                      {
+                                          written[inIndex].image = data;
+                                      }
+                                  });
 
             for (const ImportTexture& texture : written)
             {
@@ -440,10 +437,10 @@ namespace Chicane
                     continue;
                 }
 
-                const ModelParsed& data      = found->second;
-                const String       groupName = instance.bone.isEmpty()
-                                                   ? instance.id
-                                                   : String::sSprint("%s_%s", instance.id.toChar(), instance.bone.toChar());
+                const ModelParsed& data = found->second;
+                const String groupName  = instance.bone.isEmpty()
+                                              ? instance.id
+                                              : String::sSprint("%s_%s", instance.id.toChar(), instance.bone.toChar());
 
                 MeshGroup group;
                 group.setId(uniqueName(groupName, usedGroups));
@@ -540,9 +537,9 @@ namespace Chicane
             return result;
         }
 
-        ImportResult importSource(
-            const FileSystem::Path& inSource, const FileSystem::Path& inDirectory, const String& inId
-        )
+        ImportResult importSource(const FileSystem::Path& inSource,
+                                  const FileSystem::Path& inDirectory,
+                                  const String&           inId)
         {
             if (inSource.isEmpty() || !FileSystem::exists(inSource))
             {

@@ -15,6 +15,7 @@ namespace Chicane
     CH_TYPE(Manual, Group = "Transform")
     struct CHICANE_CORE Transform : public Changeable
     {
+
     public:
         Transform();
 

@@ -41,13 +41,13 @@ namespace Chicane
                     [&](const String& inFragment, BindGroupLayout inLayout, std::uint32_t inPush, bool bInIsPresent)
                 {
                     PipelineCreateInfo desc;
-                    desc.vertexPath       = "Assets/Engine/Shaders/Post/Fullscreen";
-                    desc.fragmentPath     = inFragment;
-                    desc.cull             = CullingMode::None;
-                    desc.blend            = BlendMode::None;
-                    desc.bHasColor        = true;
-                    desc.bHasDepth        = false;
-                    desc.colorFormat      = bInIsPresent ? m_device->presentColorFormat() : m_device->sceneColorFormat();
+                    desc.vertexPath   = "Assets/Engine/Shaders/Post/Fullscreen";
+                    desc.fragmentPath = inFragment;
+                    desc.cull         = CullingMode::None;
+                    desc.blend        = BlendMode::None;
+                    desc.bHasColor    = true;
+                    desc.bHasDepth    = false;
+                    desc.colorFormat  = bInIsPresent ? m_device->presentColorFormat() : m_device->sceneColorFormat();
                     desc.pushConstantSize = inPush;
                     desc.bHasPushFragment = inPush > 0;
                     desc.layouts.push_back(inLayout);
@@ -142,16 +142,14 @@ namespace Chicane
                 m_blurGroup[1] = m_device->createBindGroup(m_sampleLayout, sample(m_bloom[1]));
             }
 
-            void FullscreenPass::apply(
-                CommandList*  inCommands,
-                Image         inSceneColor,
-                Image         inOutput,
-                std::uint32_t inWidth,
-                std::uint32_t inHeight,
-                bool          bInIsHdr,
-                std::uint32_t inFrameIndex,
-                bool          bInHasBloom
-            )
+            void FullscreenPass::apply(CommandList*  inCommands,
+                                       Image         inSceneColor,
+                                       Image         inOutput,
+                                       std::uint32_t inWidth,
+                                       std::uint32_t inHeight,
+                                       bool          bInIsHdr,
+                                       std::uint32_t inFrameIndex,
+                                       bool          bInHasBloom)
             {
                 auto writeGroup = [&](std::vector<BindGroup>&          outGroups,
                                       BindGroupLayout                  inLayout,
@@ -174,21 +172,17 @@ namespace Chicane
                     }
                 };
 
-                writeGroup(
-                    m_extractGroups,
-                    m_sampleLayout,
-                    {
-                        {RHI_BINDING_POST_SOURCE, BindingType::SampledImage, {}, inSceneColor, m_sampler, 0}
-                }
-                );
-                writeGroup(
-                    m_compositeGroups,
-                    m_compositeLayout,
-                    {
-                        {RHI_BINDING_POST_SOURCE, BindingType::SampledImage, {}, inSceneColor, m_sampler, 0},
-                        {RHI_BINDING_POST_BLOOM,  BindingType::SampledImage, {}, m_bloom[0],   m_sampler, 0}
-                }
-                );
+                writeGroup(m_extractGroups,
+                           m_sampleLayout,
+                           {
+                               {RHI_BINDING_POST_SOURCE, BindingType::SampledImage, {}, inSceneColor, m_sampler, 0}
+                });
+                writeGroup(m_compositeGroups,
+                           m_compositeLayout,
+                           {
+                               {RHI_BINDING_POST_SOURCE, BindingType::SampledImage, {}, inSceneColor, m_sampler, 0},
+                               {RHI_BINDING_POST_BLOOM,  BindingType::SampledImage, {}, m_bloom[0],   m_sampler, 0}
+                });
 
                 if (bInHasBloom)
                 {

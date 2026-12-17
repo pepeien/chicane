@@ -12,8 +12,9 @@ namespace Chicane
     {
         namespace Shadow
         {
-            CHICANE_RENDERER ShadowLight
-            build(const View& inCamera, const Light::List& inLights, bool bInCanCastShadows = true);
+            CHICANE_RENDERER ShadowLight build(const View&        inCamera,
+                                               const Light::List& inLights,
+                                               bool               bInCanCastShadows = true);
         }
     }
 }

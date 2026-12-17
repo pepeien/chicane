@@ -42,53 +42,45 @@ namespace Chicane
         {
             load("Assets/Engine/UI/Components/Window/Index.grid", "Assets/Engine/UI/Components/Window/Index.decal");
 
-            watchAttribute(
-                IS_OPEN_ATTRIBUTE_NAME,
-                [this](const String& inValue)
-                {
-                    const bool bValueEmpty = static_cast<bool>(inValue.isEmpty());
+            watchAttribute(IS_OPEN_ATTRIBUTE_NAME,
+                           [this](const String& inValue)
+                           {
+                               const bool bValueEmpty = static_cast<bool>(inValue.isEmpty());
 
-                    if (bValueEmpty)
-                    {
-                        bIsVisible = true;
-                    }
+                               if (bValueEmpty)
+                               {
+                                   bIsVisible = true;
+                               }
 
-                    if (!bValueEmpty)
-                    {
-                        bIsVisible = Xml::parseBool(parseText(inValue).trim(), true);
-                    }
-                }
-            );
+                               if (!bValueEmpty)
+                               {
+                                   bIsVisible = Xml::parseBool(parseText(inValue).trim(), true);
+                               }
+                           });
 
-            watchAttribute(
-                TITLE_ATTRIBUTE_NAME,
-                [this](const String& inValue)
-                {
-                    title = parseText(inValue).trim();
+            watchAttribute(TITLE_ATTRIBUTE_NAME,
+                           [this](const String& inValue)
+                           {
+                               title = parseText(inValue).trim();
 
-                    refreshTitleVisibility();
-                }
-            );
+                               refreshTitleVisibility();
+                           });
 
-            watchAttribute(
-                HANDLE_ATTRIBUTE_NAME,
-                [this](const String& inValue)
-                {
-                    m_handleId = parseText(inValue).trim();
+            watchAttribute(HANDLE_ATTRIBUTE_NAME,
+                           [this](const String& inValue)
+                           {
+                               m_handleId = parseText(inValue).trim();
 
-                    refreshTitleVisibility();
-                }
-            );
+                               refreshTitleVisibility();
+                           });
 
-            watchAttribute(
-                IS_GRABBABLE_ATTRIBUTE_NAME,
-                [this](const String& inValue) { m_bIsGrabbable = Xml::parseBool(parseText(inValue).trim(), true); }
-            );
+            watchAttribute(IS_GRABBABLE_ATTRIBUTE_NAME,
+                           [this](const String& inValue)
+                           { m_bIsGrabbable = Xml::parseBool(parseText(inValue).trim(), true); });
 
-            watchAttribute(
-                IS_RESIZABLE_ATTRIBUTE_NAME,
-                [this](const String& inValue) { m_bIsResizable = Xml::parseBool(parseText(inValue).trim(), false); }
-            );
+            watchAttribute(IS_RESIZABLE_ATTRIBUTE_NAME,
+                           [this](const String& inValue)
+                           { m_bIsResizable = Xml::parseBool(parseText(inValue).trim(), false); });
         }
 
         Window* Window::sFindFrom(Component* inComponent)

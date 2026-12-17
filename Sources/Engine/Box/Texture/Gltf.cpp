@@ -63,10 +63,8 @@ namespace Chicane
                     return fromUri;
                 }
 
-                const ImageVendor fromBytes = vendorFromBytes(
-                    inData.empty() ? nullptr : inData.data(),
-                    static_cast<std::uint64_t>(inData.size())
-                );
+                const ImageVendor fromBytes = vendorFromBytes(inData.empty() ? nullptr : inData.data(),
+                                                              static_cast<std::uint64_t>(inData.size()));
                 if (fromBytes != ImageVendor::Undefined)
                 {
                     return fromBytes;
@@ -158,9 +156,9 @@ namespace Chicane
                 return FileSystem::readUnsigned(path);
             }
 
-            static Image::Raw readImageData(
-                const tg3_model& inModel, const FileSystem::Path& inFilepath, const tg3_image& inImage
-            )
+            static Image::Raw readImageData(const tg3_model&        inModel,
+                                            const FileSystem::Path& inFilepath,
+                                            const tg3_image&        inImage)
             {
                 if (inImage.as_is && inImage.image.data && inImage.image.count > 0)
                 {
@@ -211,12 +209,10 @@ namespace Chicane
                 return source;
             }
 
-            static void assignMap(
-                std::map<TextureMaterial, std::int32_t>& outMaps,
-                TextureMaterial                          inType,
-                const tg3_model&                         inModel,
-                std::int32_t                             inTextureIndex
-            )
+            static void assignMap(std::map<TextureMaterial, std::int32_t>& outMaps,
+                                  TextureMaterial                          inType,
+                                  const tg3_model&                         inModel,
+                                  std::int32_t                             inTextureIndex)
             {
                 const std::int32_t index = imageIndex(inModel, inTextureIndex);
                 if (index < 0)
@@ -292,25 +288,19 @@ namespace Chicane
                     const tg3_material&                      material = model.materials[i];
                     std::map<TextureMaterial, std::int32_t>& maps     = result.materials[static_cast<std::int32_t>(i)];
 
-                    assignMap(
-                        maps,
-                        TextureMaterial::Albedo,
-                        model,
-                        material.pbr_metallic_roughness.base_color_texture.index
-                    );
+                    assignMap(maps,
+                              TextureMaterial::Albedo,
+                              model,
+                              material.pbr_metallic_roughness.base_color_texture.index);
                     assignMap(maps, TextureMaterial::Normal, model, material.normal_texture.index);
-                    assignMap(
-                        maps,
-                        TextureMaterial::Roughness,
-                        model,
-                        material.pbr_metallic_roughness.metallic_roughness_texture.index
-                    );
-                    assignMap(
-                        maps,
-                        TextureMaterial::Metalness,
-                        model,
-                        material.pbr_metallic_roughness.metallic_roughness_texture.index
-                    );
+                    assignMap(maps,
+                              TextureMaterial::Roughness,
+                              model,
+                              material.pbr_metallic_roughness.metallic_roughness_texture.index);
+                    assignMap(maps,
+                              TextureMaterial::Metalness,
+                              model,
+                              material.pbr_metallic_roughness.metallic_roughness_texture.index);
                     assignMap(maps, TextureMaterial::AmbientOcclusion, model, material.occlusion_texture.index);
                     assignMap(maps, TextureMaterial::SelfIllumination, model, material.emissive_texture.index);
 

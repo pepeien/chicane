@@ -288,10 +288,8 @@ namespace Chicane
 
                 if (bHasSlot)
                 {
-                    setSize(
-                        std::max(0.0f, slot->box.right - slot->box.left),
-                        std::max(0.0f, slot->box.bottom - slot->box.top)
-                    );
+                    setSize(std::max(0.0f, slot->box.right - slot->box.left),
+                            std::max(0.0f, slot->box.bottom - slot->box.top));
                 }
 
                 if (!bHasSlot)
@@ -315,10 +313,8 @@ namespace Chicane
             }
 
             const Style& parentStyle = m_parent->getStyle();
-            setPosition(
-                m_parent->getPosition().x + parentStyle.insetLeft() + slot->box.left,
-                m_parent->getPosition().y + parentStyle.insetTop() + slot->box.top
-            );
+            setPosition(m_parent->getPosition().x + parentStyle.insetLeft() + slot->box.left,
+                        m_parent->getPosition().y + parentStyle.insetTop() + slot->box.top);
             addCursor(style.insetLeft(), style.insetTop());
 
             style.zIndex.set(isFloating() ? 100.0f : 0.0f);

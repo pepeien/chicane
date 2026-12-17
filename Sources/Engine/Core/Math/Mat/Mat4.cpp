@@ -8,13 +8,11 @@
 namespace Chicane
 {
 
-    bool Mat4::sToPosition(
-        const Vec3& inWorldPosition,
-        const Mat4& inView,
-        const Mat4& inProjection,
-        const Vec2& inViewport,
-        Vec2&       outPosition
-    )
+    bool Mat4::sToPosition(const Vec3& inWorldPosition,
+                           const Mat4& inView,
+                           const Mat4& inProjection,
+                           const Vec2& inViewport,
+                           Vec2&       outPosition)
     {
         const Vec4 clip = inProjection * inView * Vec4(inWorldPosition, 1.0f);
 
@@ -34,9 +32,10 @@ namespace Chicane
         return clip.w > 0.0f;
     }
 
-    Vec2 Mat4::sToPosition(
-        const Vec3& inWorldPosition, const Mat4& inView, const Mat4& inProjection, const Vec2& inViewport
-    )
+    Vec2 Mat4::sToPosition(const Vec3& inWorldPosition,
+                           const Mat4& inView,
+                           const Mat4& inProjection,
+                           const Vec2& inViewport)
     {
         Vec2 result = Vec2::sZero();
         sToPosition(inWorldPosition, inView, inProjection, inViewport, result);
@@ -64,14 +63,12 @@ namespace Chicane
         return sToPosition(getTranslation(), inView, inProjection, inViewport);
     }
 
-    bool Mat4::sFromPosition(
-        const Vec2& inPosition,
-        const Mat4& inView,
-        const Mat4& inProjection,
-        const Vec2& inViewport,
-        Vec3&       outNear,
-        Vec3&       outFar
-    )
+    bool Mat4::sFromPosition(const Vec2& inPosition,
+                             const Mat4& inView,
+                             const Mat4& inProjection,
+                             const Vec2& inViewport,
+                             Vec3&       outNear,
+                             Vec3&       outFar)
     {
         outNear = Vec3::sZero();
         outFar  = Vec3::sZero();

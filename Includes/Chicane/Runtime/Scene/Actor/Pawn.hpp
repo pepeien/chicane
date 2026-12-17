@@ -3,12 +3,12 @@
 #include "Chicane/Core/Reflection.hpp"
 
 #include "Chicane/Runtime.hpp"
+#include "Chicane/Runtime/Controller.hpp"
 #include "Chicane/Runtime/Scene/Actor.hpp"
 #include "Chicane/Runtime/Scene/Component/Physics.hpp"
 
 namespace Chicane
 {
-    class Controller;
 
     CH_TYPE(Manual)
     class CHICANE_RUNTIME APawn : public Actor
@@ -19,16 +19,16 @@ namespace Chicane
         APawn();
 
     protected:
-        void onLoad() override;
-
         virtual void onControlAttachment() { return; }
         virtual void onControleDeattachment() { return; }
         virtual void onInput() { return; }
 
+    protected:
+        void onLoad() override;
+
     public:
         CH_FUNCTION()
         bool isControlled() const;
-
         template <class T = Controller>
         T* getController() const
         {
@@ -45,7 +45,6 @@ namespace Chicane
 
     protected:
         Controller* m_controller;
-
         CPhysics*   m_physics;
     };
 }

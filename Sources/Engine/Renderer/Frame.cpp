@@ -77,8 +77,8 @@ namespace Chicane
 
         void Frame::setup(const DrawSkyResource& inResource)
         {
-            m_skyInstance.model    = inResource.getDraw().model;
-            m_skyInstance.exposure = inResource.exposure;
+            m_skyInstance.model      = inResource.getDraw().model;
+            m_skyInstance.exposure   = inResource.exposure;
             m_skyInstance.bIsVisible = inResource.bIsVisible;
         }
 
@@ -153,48 +153,46 @@ namespace Chicane
         {
             return anyInstance3D(
                 [](const DrawPoly3DInstance& inInstance)
-                { return inInstance.has(DrawPoly3DFlag::Shadow) && !inInstance.has(DrawPoly3DFlag::Foreground); }
-            );
+                { return inInstance.has(DrawPoly3DFlag::Shadow) && !inInstance.has(DrawPoly3DFlag::Foreground); });
         }
 
         DrawPoly::List Frame::getShadowDraws() const
         {
             return splitDraws(
                 [](const DrawPoly3DInstance& inInstance)
-                { return inInstance.has(DrawPoly3DFlag::Shadow) && !inInstance.has(DrawPoly3DFlag::Foreground); }
-            );
+                { return inInstance.has(DrawPoly3DFlag::Shadow) && !inInstance.has(DrawPoly3DFlag::Foreground); });
         }
 
         bool Frame::hasSceneDraws() const
         {
             return anyInstance3D(
                 [](const DrawPoly3DInstance& inInstance)
-                { return !inInstance.has(DrawPoly3DFlag::Foreground) && !inInstance.has(DrawPoly3DFlag::IgnoreDepth); }
-            );
+                {
+                    return !inInstance.has(DrawPoly3DFlag::Foreground) && !inInstance.has(DrawPoly3DFlag::IgnoreDepth);
+                });
         }
 
         DrawPoly::List Frame::getSceneDraws() const
         {
             return splitDraws(
                 [](const DrawPoly3DInstance& inInstance)
-                { return !inInstance.has(DrawPoly3DFlag::Foreground) && !inInstance.has(DrawPoly3DFlag::IgnoreDepth); }
-            );
+                {
+                    return !inInstance.has(DrawPoly3DFlag::Foreground) && !inInstance.has(DrawPoly3DFlag::IgnoreDepth);
+                });
         }
 
         bool Frame::hasIgnoreDepthDraws() const
         {
             return anyInstance3D(
                 [](const DrawPoly3DInstance& inInstance)
-                { return inInstance.has(DrawPoly3DFlag::IgnoreDepth) && !inInstance.has(DrawPoly3DFlag::Foreground); }
-            );
+                { return inInstance.has(DrawPoly3DFlag::IgnoreDepth) && !inInstance.has(DrawPoly3DFlag::Foreground); });
         }
 
         DrawPoly::List Frame::getIgnoreDepthDraws() const
         {
             return splitDraws(
                 [](const DrawPoly3DInstance& inInstance)
-                { return inInstance.has(DrawPoly3DFlag::IgnoreDepth) && !inInstance.has(DrawPoly3DFlag::Foreground); }
-            );
+                { return inInstance.has(DrawPoly3DFlag::IgnoreDepth) && !inInstance.has(DrawPoly3DFlag::Foreground); });
         }
 
         bool Frame::hasForegroundDraws() const
@@ -207,32 +205,28 @@ namespace Chicane
         {
             return splitDraws(
                 [](const DrawPoly3DInstance& inInstance)
-                { return inInstance.has(DrawPoly3DFlag::Foreground) && !inInstance.has(DrawPoly3DFlag::IgnoreDepth); }
-            );
+                { return inInstance.has(DrawPoly3DFlag::Foreground) && !inInstance.has(DrawPoly3DFlag::IgnoreDepth); });
         }
 
         DrawPoly::List Frame::getDepthlessForegroundDraws() const
         {
             return splitDraws(
                 [](const DrawPoly3DInstance& inInstance)
-                { return inInstance.has(DrawPoly3DFlag::Foreground) && inInstance.has(DrawPoly3DFlag::IgnoreDepth); }
-            );
+                { return inInstance.has(DrawPoly3DFlag::Foreground) && inInstance.has(DrawPoly3DFlag::IgnoreDepth); });
         }
 
         bool Frame::hasOutlineDraws() const
         {
             return anyInstance3D(
                 [](const DrawPoly3DInstance& inInstance)
-                { return inInstance.has(DrawPoly3DFlag::Outlined) && !inInstance.has(DrawPoly3DFlag::Foreground); }
-            );
+                { return inInstance.has(DrawPoly3DFlag::Outlined) && !inInstance.has(DrawPoly3DFlag::Foreground); });
         }
 
         DrawPoly::List Frame::getOutlineDraws() const
         {
             return splitDraws(
                 [](const DrawPoly3DInstance& inInstance)
-                { return inInstance.has(DrawPoly3DFlag::Outlined) && !inInstance.has(DrawPoly3DFlag::Foreground); }
-            );
+                { return inInstance.has(DrawPoly3DFlag::Outlined) && !inInstance.has(DrawPoly3DFlag::Foreground); });
         }
 
         bool Frame::anyInstance3D(bool (*inPredicate)(const DrawPoly3DInstance&)) const

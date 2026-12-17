@@ -24,8 +24,11 @@ namespace Chicane
 
         struct ReflectedValueBox
         {
-            const ReflectionTypeInfo* type;
+        public:
             void (*destroy)(void*);
+
+        public:
+            const ReflectionTypeInfo* type;
         };
 
         std::size_t reflectedValueDataOffset();

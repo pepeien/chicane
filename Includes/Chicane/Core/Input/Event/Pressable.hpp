@@ -23,9 +23,6 @@ namespace Chicane
             using Events = std::unordered_map<B, std::unordered_map<Status, std::vector<std::function<void()>>>>;
 
         public:
-            static constexpr float REPEAT_INTERVAL_MS = 16.0f;
-
-        public:
             inline PressableEvents()
                 : m_pressed({}),
                   m_events({})
@@ -55,21 +52,18 @@ namespace Chicane
 
                 events.at(inStatus).push_back(std::move(inExec));
             }
-
             inline void exec(B inButton, Status inStatus)
             {
                 const std::vector<std::function<void()>> callbacks = collect(inButton, inStatus);
 
                 invoke(callbacks);
             }
-
             inline void repeat()
             {
                 const std::vector<std::function<void()>> callbacks = collectRepeat();
 
                 invoke(callbacks);
             }
-
             inline void clear()
             {
                 std::lock_guard<std::mutex> lock(m_mutex);
@@ -95,7 +89,6 @@ namespace Chicane
 
                 return status->second;
             }
-
             inline std::vector<std::function<void()>> collect(B inButton, Status inStatus)
             {
                 std::lock_guard<std::mutex> lock(m_mutex);
@@ -109,7 +102,6 @@ namespace Chicane
 
                 return takePressed();
             }
-
             inline std::vector<std::function<void()>> collectRepeat()
             {
                 std::lock_guard<std::mutex> lock(m_mutex);
@@ -138,7 +130,6 @@ namespace Chicane
 
                 return takePressed();
             }
-
             inline std::vector<std::function<void()>> takePressed()
             {
                 const Time::Point now = Time::Clock::now();
@@ -154,7 +145,6 @@ namespace Chicane
 
                 return callbacks;
             }
-
             inline void invoke(const std::vector<std::function<void()>>& inCallbacks) const
             {
                 for (const std::function<void()>& function : inCallbacks)
@@ -167,7 +157,6 @@ namespace Chicane
                     function();
                 }
             }
-
             inline typename std::vector<PressablePressed<B>>::iterator findPressed(B inButton)
             {
                 return std::find_if(
@@ -176,7 +165,6 @@ namespace Chicane
                     [inButton](const PressablePressed<B>& inEntry) { return inEntry.button == inButton; }
                 );
             }
-
             inline void store(B inButton, Status inStatus)
             {
                 auto foundButton = findPressed(inButton);
@@ -198,6 +186,9 @@ namespace Chicane
 
                 m_pressed.erase(foundButton);
             }
+
+        public:
+            static constexpr float REPEAT_INTERVAL_MS = 16.0f;
 
         private:
             std::mutex                       m_mutex;

@@ -19,26 +19,20 @@ namespace Chicane
     class CHICANE_RUNTIME SceneScript
     {
     public:
-        static constexpr inline const char* EXTENSION = ".stew";
-
-    public:
         explicit SceneScript(Scene* inScene);
         ~SceneScript();
 
     public:
         bool load(const FileSystem::Path& inPath);
-        void tick(float inDelta);
         bool callGlobal(const String& inName);
-
+        bool isBound() const;
+        void tick(float inDelta);
         void setOnLoad(int inRef);
         void setOnTick(int inRef);
-
-        bool isBound() const;
         std::uint64_t subscribe(const String& inName, int inRef);
         std::uint64_t subscribe(const String& inId, const String& inName, int inRef);
         std::uint64_t listen(const String& inId, const String& inName, int inRef);
         void unsubscribe(std::uint64_t inToken);
-
         Scene* scene() const;
         Script::Context& context();
 
@@ -46,12 +40,15 @@ namespace Chicane
         void bind();
         void clearSubscriptions();
 
+    public:
+        static constexpr inline const char* EXTENSION = ".stew";
+
     private:
+        bool                                 m_bIsClosing;
         Scene*                               m_scene;
         Script::Context                      m_context;
         int                                  m_onLoad;
         int                                  m_onTick;
-        bool                                 m_bIsClosing;
         std::vector<SceneScriptSubscription> m_subscriptions;
     };
 }

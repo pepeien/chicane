@@ -8,7 +8,7 @@
 #include "Sample/Shooter/Game.hpp"
 
 #if defined(CHICANE_EDITOR)
-    #include "Editor/Application.hpp"
+    #include "Editor/Tool.hpp"
 #endif
 
 Application::Application(int inArgCount, char* inArgValues[])
@@ -24,29 +24,15 @@ Application::Application(int inArgCount, char* inArgValues[])
     createInfo.modules        = getArgPaths("module");
 
     // Setup
-    createInfo.onSetup = [this]()
-    {
-        initController();
-        initScene();
+    createInfo.onSetup = []() { Game::boot(); };
+
+    // Tools
 #if defined(CHICANE_EDITOR)
-        if (hasArg("editor"))
-        {
-            Editor::attach({});
-        }
+    if (hasArg("editor"))
+    {
+        getHost().addTool<Editor::Tool>(Editor::Tool::ID);
+    }
 #endif
-    };
 
-    getInstance().run(createInfo);
-}
-
-void Application::initController()
-{
-    m_controller = std::make_unique<Chicane::Controller>();
-    m_controller->bindWindow(getInstance().getWindow());
-    getInstance().setController(m_controller.get());
-}
-
-void Application::initScene()
-{
-    Game::boot();
+    getHost().run(createInfo);
 }

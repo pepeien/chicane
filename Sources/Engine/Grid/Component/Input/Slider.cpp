@@ -29,10 +29,8 @@ namespace Chicane
               m_bIsSliding(false),
               m_bIsEdited(false)
         {
-            load(
-                "Assets/Engine/UI/Components/Input/Slider/Index.grid",
-                "Assets/Engine/UI/Components/Input/Slider/Index.decal"
-            );
+            load("Assets/Engine/UI/Components/Input/Slider/Index.grid",
+                 "Assets/Engine/UI/Components/Input/Slider/Index.decal");
 
             setAttribute(FOCUSABLE_ATTRIBUTE_NAME, "true");
         }

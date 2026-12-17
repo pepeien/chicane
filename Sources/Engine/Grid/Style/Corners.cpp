@@ -21,14 +21,12 @@ namespace Chicane
             right.refresh();
         }
 
-        void StyleCorners::setProperties(
-            const StyleRuleset::Properties& inProperties,
-            const String&                   inOnelineAttributeName,
-            const String&                   inTopAttributeName,
-            const String&                   inBottomAttributeName,
-            const String&                   inLeftAttributeName,
-            const String&                   inRightAttributeName
-        )
+        void StyleCorners::setProperties(const StyleRuleset::Properties& inProperties,
+                                         const String&                   inOnelineAttributeName,
+                                         const String&                   inTopAttributeName,
+                                         const String&                   inBottomAttributeName,
+                                         const String&                   inLeftAttributeName,
+                                         const String&                   inRightAttributeName)
         {
             if (inProperties.find(inOnelineAttributeName) != inProperties.end())
             {

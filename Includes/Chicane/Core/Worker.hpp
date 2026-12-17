@@ -16,30 +16,27 @@ namespace Chicane
         using Job = std::function<void()>;
 
     public:
+        Worker();
+        ~Worker();
+
+    public:
         static inline Worker& sInstance()
         {
             static Worker result;
 
             return result;
         }
-
         static void sSubmit(Job inJob);
-
-    public:
-        Worker();
-        ~Worker();
-
-    public:
         void enqueue(Job inJob);
 
     private:
         void loop();
 
     private:
+        bool                    m_bIsRunning;
         std::mutex              m_mutex;
         std::condition_variable m_signal;
         std::queue<Job>         m_pending;
         std::thread             m_thread;
-        bool                    m_bIsRunning;
     };
 }

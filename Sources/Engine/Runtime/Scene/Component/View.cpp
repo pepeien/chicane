@@ -187,14 +187,12 @@ namespace Chicane
         switch (projection)
         {
         case ViewProjectionType::Orthographic:
-            m_data.projection = Mat4::sOrtho(
-                -static_cast<float>(viewport.x),
-                static_cast<float>(viewport.x),
-                -static_cast<float>(viewport.y),
-                static_cast<float>(viewport.y),
-                m_data.clip.x,
-                m_data.clip.y
-            );
+            m_data.projection = Mat4::sOrtho(-static_cast<float>(viewport.x),
+                                             static_cast<float>(viewport.x),
+                                             -static_cast<float>(viewport.y),
+                                             static_cast<float>(viewport.y),
+                                             m_data.clip.x,
+                                             m_data.clip.y);
 
             break;
 

@@ -17,10 +17,6 @@ namespace Chicane
     {
         struct CHICANE_GRID StyleCorners
         {
-        public:
-            StyleCorners();
-
-        public:
             friend inline bool operator==(const StyleCorners& inLeft, const StyleCorners& inRight)
             {
                 return (
@@ -32,8 +28,10 @@ namespace Chicane
             }
 
         public:
-            void refresh();
+            StyleCorners();
 
+        public:
+            void refresh();
             void setProperties(
                 const StyleRuleset::Properties& inProperties,
                 const String&                   inOnelineAttributeName,
@@ -42,9 +40,7 @@ namespace Chicane
                 const String&                   inLeftAttributeName,
                 const String&                   inRightAttributeName
             );
-
             void parseWith(std::function<float(const String&, SizeDirection)> inParser);
-
             void setAll(float inValue);
             void setOneliner(const String& inValue);
 

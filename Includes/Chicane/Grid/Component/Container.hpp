@@ -14,17 +14,16 @@ namespace Chicane
         class CHICANE_GRID Container : public Scrollable
         {
         public:
-            // Tag
-            static constexpr inline const char* TAG_ID = "Container";
-
-        public:
             CH_CONSTRUCTOR()
             Container(const XmlNode& inNode);
-
             Container(const String& inTag);
 
         private:
             void applyBackgroundPrimitive();
+
+        public:
+            // Tag
+            static constexpr inline const char* TAG_ID = "Container";
         };
     }
 }

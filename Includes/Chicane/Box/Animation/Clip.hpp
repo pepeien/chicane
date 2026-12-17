@@ -14,15 +14,6 @@ namespace Chicane
         struct CHICANE_BOX AnimationClip
         {
         public:
-            // Tag
-            static constexpr inline const char* TAG = "Clip";
-
-            // Attributes
-            static constexpr inline const char* DURATION_ATTRIBUTE_NAME   = "duration";
-            static constexpr inline const char* LOOP_ATTRIBUTE_NAME       = "loop";
-            static constexpr inline const char* ITERATIONS_ATTRIBUTE_NAME = "iterations";
-
-        public:
             AnimationClip();
             AnimationClip(const String& inName);
 
@@ -32,6 +23,12 @@ namespace Chicane
             void addTrack(const AnimationTrack& inValue);
 
         public:
+            // Tag
+            static constexpr inline const char* TAG = "Clip";
+            // Attributes
+            static constexpr inline const char* DURATION_ATTRIBUTE_NAME   = "duration";
+            static constexpr inline const char* LOOP_ATTRIBUTE_NAME       = "loop";
+            static constexpr inline const char* ITERATIONS_ATTRIBUTE_NAME = "iterations";
             String               name;
             Time                 duration;
             AnimationLoop        loop;

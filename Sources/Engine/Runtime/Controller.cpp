@@ -2,7 +2,6 @@
 
 #include <SDL3/SDL.h>
 
-#include "Chicane/Runtime/Application.hpp"
 #include "Chicane/Runtime/Instance.hpp"
 #include "Chicane/Runtime/Instance/State.hpp"
 #include "Chicane/Runtime/Instance/System.hpp"
@@ -33,7 +32,9 @@ namespace Chicane
 
     Controller::Controller()
         : m_pawn(nullptr),
+          m_pawnStack(),
           m_pawnObservable({}),
+          m_pointer(Vec2::sZero()),
           m_mouseMotionEvents({}),
           m_mouseWheelEvents({}),
           m_gamepadMotionEvents({}),
@@ -47,6 +48,8 @@ namespace Chicane
 
     Controller::~Controller()
     {
+        m_pawnStack.clear();
+
         if (!m_pawn)
         {
             return;
@@ -58,9 +61,6 @@ namespace Chicane
 
     void Controller::activate()
     {
-        bindWindow(Application::sInstance().getInstance().getWindow());
-        Application::sInstance().getInstance().setController(this);
-
         onActivation();
     }
 
@@ -70,11 +70,9 @@ namespace Chicane
         setupEvents();
     }
 
-    Controller::PawnSubscription Controller::watchAttachment(
-        PawnSubscription::NextCallback     inNext,
-        PawnSubscription::ErrorCallback    inError,
-        PawnSubscription::CompleteCallback inComplete
-    )
+    Controller::PawnSubscription Controller::watchAttachment(PawnSubscription::NextCallback     inNext,
+                                                             PawnSubscription::ErrorCallback    inError,
+                                                             PawnSubscription::CompleteCallback inComplete)
     {
         return m_pawnObservable.subscribe(inNext, inError, inComplete).next(m_pawn);
     }
@@ -93,32 +91,64 @@ namespace Chicane
             return;
         }
 
+        releaseBuried();
+
         if (m_pawn == inPawn)
         {
             return;
         }
 
-        if (isAttached())
+        possess(inPawn);
+    }
+
+    void Controller::pushPawn(APawn* inPawn)
+    {
+        if (!inPawn)
+        {
+            m_pawnObservable.error("Pawn is null");
+
+            return;
+        }
+
+        if (m_pawn == inPawn)
+        {
+            return;
+        }
+
+        if (m_pawn)
+        {
+            m_pawnStack.push_back(m_pawn);
+        }
+
+        possess(inPawn);
+    }
+
+    void Controller::popPawn()
+    {
+        if (m_pawnStack.empty())
         {
             deattach();
+
+            return;
         }
 
-        if (inPawn->isControlled())
+        APawn* previous = m_pawnStack.back();
+        m_pawnStack.pop_back();
+
+        if (!previous)
         {
-            inPawn->deattachController();
+            deattach();
+
+            return;
         }
 
-        clearEvents();
-
-        inPawn->attachController(this);
-
-        m_pawn = inPawn;
-
-        m_pawnObservable.next(inPawn);
+        possess(previous);
     }
 
     void Controller::deattach()
     {
+        releaseBuried();
+
         if (!isAttached())
         {
             m_pawnObservable.error("The controller doesn't possess a Pawn");
@@ -132,6 +162,46 @@ namespace Chicane
         m_pawn = nullptr;
 
         m_pawnObservable.next(nullptr);
+    }
+
+    void Controller::possess(APawn* inPawn)
+    {
+        clearEvents();
+
+        if (m_pawn && m_pawn != inPawn)
+        {
+            m_pawn->deattachController();
+        }
+
+        if (inPawn->isControlled())
+        {
+            inPawn->deattachController();
+        }
+
+        inPawn->attachController(this);
+
+        m_pawn = inPawn;
+
+        m_pawnObservable.next(inPawn);
+    }
+
+    void Controller::releaseBuried()
+    {
+        while (!m_pawnStack.empty())
+        {
+            APawn* buried = m_pawnStack.back();
+            m_pawnStack.pop_back();
+
+            if (buried && buried->getController() == this)
+            {
+                buried->deattachController();
+            }
+        }
+    }
+
+    const Vec2& Controller::getPointer() const
+    {
+        return m_pointer;
     }
 
     void Controller::repeat()
@@ -153,9 +223,9 @@ namespace Chicane
         m_mouseMotionEvents.bind(inEvent);
     }
 
-    void Controller::bindEvent(
-        Input::MouseButton inButton, Input::Status inStatus, Input::MouseButtonEventCallback inEvent
-    )
+    void Controller::bindEvent(Input::MouseButton              inButton,
+                               Input::Status                   inStatus,
+                               Input::MouseButtonEventCallback inEvent)
     {
         m_mouseButtonEvents.bind(inButton, inStatus, inEvent);
     }
@@ -165,9 +235,9 @@ namespace Chicane
         m_mouseWheelEvents.bind(inEvent);
     }
 
-    void Controller::bindEvent(
-        Input::KeyboardButton inButton, Input::Status inStatus, Input::KeyboardEventCallback inEvent
-    )
+    void Controller::bindEvent(Input::KeyboardButton        inButton,
+                               Input::Status                inStatus,
+                               Input::KeyboardEventCallback inEvent)
     {
         m_keyboardKeyEvents.bind(inButton, inStatus, inEvent);
     }
@@ -177,9 +247,9 @@ namespace Chicane
         m_gamepadMotionEvents.bind(inEvent);
     }
 
-    void Controller::bindEvent(
-        Input::GamepadButton inButton, Input::Status inStatus, Input::GamepadButtonEventCallback inEvent
-    )
+    void Controller::bindEvent(Input::GamepadButton              inButton,
+                               Input::Status                     inStatus,
+                               Input::GamepadButtonEventCallback inEvent)
     {
         m_gamepadButtonEvents.bind(inButton, inStatus, inEvent);
     }
@@ -246,6 +316,7 @@ namespace Chicane
             return;
         }
 
+        m_pointer = event.location;
         m_mouseMotionEvents.exec(event);
     }
 
@@ -258,6 +329,7 @@ namespace Chicane
             return;
         }
 
+        m_pointer = event.location;
         m_mouseButtonEvents.exec(event.button, event.status);
     }
 
@@ -316,7 +388,7 @@ namespace Chicane
 
     void Controller::setupEvents()
     {
-        Window* window = m_window ? m_window : Application::sInstance().getInstance().getWindow();
+        Window* window = m_window;
         if (!window)
         {
             return;
@@ -391,8 +463,7 @@ namespace Chicane
                 }
 
                 onEvent(inEvent);
-            }
-        );
+            });
     }
 
     void Controller::clearEvents()

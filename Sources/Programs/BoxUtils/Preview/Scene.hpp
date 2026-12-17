@@ -18,6 +18,8 @@ public:
 public:
     void onLoad() override;
     void onTick(float inDeltaTime) override;
+
+public:
     void onFrame();
 
 private:
@@ -25,9 +27,9 @@ private:
     void loadCurrent();
 
 private:
+    bool                                   m_bIsCameraActive;
     std::vector<Chicane::FileSystem::Path> m_assets;
     std::size_t                            m_index;
     std::atomic<std::uint32_t>             m_frames;
     std::atomic<PreviewScenePhase>         m_phase;
-    bool                                   m_bIsCameraActive;
 };

@@ -15,11 +15,6 @@ namespace Chicane
         class CHICANE_GRID WindowHeader : public Container
         {
         public:
-            static constexpr inline const char* TAG_ID = "Window::Header";
-
-            static constexpr inline const char* LABEL_ATTRIBUTE_NAME = "label";
-
-        public:
             CH_CONSTRUCTOR()
             WindowHeader(const XmlNode& inNode);
 
@@ -28,6 +23,8 @@ namespace Chicane
             void onClose();
 
         public:
+            static constexpr inline const char* TAG_ID = "Window::Header";
+            static constexpr inline const char* LABEL_ATTRIBUTE_NAME = "label";
             CH_FIELD()
             String label;
         };

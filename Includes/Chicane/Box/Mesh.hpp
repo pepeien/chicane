@@ -20,33 +20,20 @@ namespace Chicane
         class CHICANE_BOX Mesh : public Asset
         {
         public:
-            // File
-            static constexpr inline const char* EXTENSION = ".bmsh";
-
-            // Tag
-            static constexpr inline const char* TAG = "Mesh";
-
-            // Values
-            static constexpr inline const char* DEFAULT_SOURCE = "Assets/Engine/Meshes/Shape/Cube.bmsh";
-            static constexpr inline const char* SPHERE_SOURCE  = "Assets/Engine/Meshes/Shape/Sphere.bmsh";
-
-        public:
             Mesh(const FileSystem::Path& inFilepath);
             virtual ~Mesh() = default;
 
         public:
+            bool hasSkeleton() const;
+            bool hasAnimation(const FileSystem::Path& inSource) const;
             const std::vector<MeshGroup>& getGroups() const;
             void setGroups(const std::vector<MeshGroup>& inGroups);
             void appendGroup(const MeshGroup& inGroup);
             void updateGroup(const MeshGroup& inGroup);
-
-            bool hasSkeleton() const;
             const AssetReference& getSkeleton() const;
             void setSkeleton(const FileSystem::Path& inSource);
             void setSkeleton(const AssetReference& inValue);
-
             const std::vector<AssetReference>& getAnimations() const;
-            bool hasAnimation(const FileSystem::Path& inSource) const;
             void setAnimations(const std::vector<AssetReference>& inAnimations);
             void appendAnimation(const FileSystem::Path& inSource);
             void appendAnimation(const AssetReference& inValue);
@@ -57,6 +44,15 @@ namespace Chicane
             void fetchAnimations();
             void writeSkeleton();
             void writeAnimations();
+
+        public:
+            // File
+            static constexpr inline const char* EXTENSION = ".bmsh";
+            // Tag
+            static constexpr inline const char* TAG = "Mesh";
+            // Values
+            static constexpr inline const char* DEFAULT_SOURCE = "Assets/Engine/Meshes/Shape/Cube.bmsh";
+            static constexpr inline const char* SPHERE_SOURCE  = "Assets/Engine/Meshes/Shape/Sphere.bmsh";
 
         private:
             AssetReference              m_skeleton;

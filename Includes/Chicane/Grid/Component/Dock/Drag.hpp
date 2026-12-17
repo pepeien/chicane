@@ -14,10 +14,10 @@ namespace Chicane
         struct CHICANE_GRID DockDrag
         {
         public:
+            bool       bIsActive = false;
             DockPanel* panel     = nullptr;
             Vec2       cursor    = Vec2::sZero();
             Vec2       grab      = Vec2::sZero();
-            bool       bIsActive = false;
             DockSide   drop      = DockSide::Float;
         };
     }

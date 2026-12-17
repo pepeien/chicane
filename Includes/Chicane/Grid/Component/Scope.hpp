@@ -1,15 +1,16 @@
 #pragma once
 
 #include "Chicane/Grid.hpp"
+#include "Chicane/Grid/Component.hpp"
 
 namespace Chicane
 {
     namespace Grid
     {
-        class Component;
 
         struct CHICANE_GRID Scope
         {
+
         public:
             explicit Scope(Component* inComponent);
 

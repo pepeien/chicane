@@ -44,13 +44,7 @@ namespace Chicane
               m_timestampQueryPool(nullptr),
               m_timestampPeriod(1.0f),
               m_bIsTimestampsEnabled(false),
-              m_timestampSubmitted({}),
-              m_overlayWindow(nullptr),
-              overlaySurface(nullptr),
-              overlaySwapchain({}),
-              overlayFrames({}),
-              m_overlayFrameIndex(0U),
-              m_bIsOverlayPass(false)
+              m_timestampSubmitted({})
         {}
 
         VulkanBackend::~VulkanBackend()
@@ -115,7 +109,6 @@ namespace Chicane
 
             destroyCommandPool();
             destroyTimestampQueries();
-            destroyOverlay();
             destroySwapchain();
             destroyFrames();
             destroyTextureData();
@@ -159,9 +152,10 @@ namespace Chicane
             nextFrame.wait();
             resolveGpuTimestamp(m_currentFrameIndex);
 
-            const auto [result, imageIndex] =
-                logicalDevice
-                    .acquireNextImageKHR(swapchain.instance, UINT64_MAX, nextFrame.imageAvailableSemaphore, nullptr);
+            const auto [result, imageIndex] = logicalDevice.acquireNextImageKHR(swapchain.instance,
+                                                                                UINT64_MAX,
+                                                                                nextFrame.imageAvailableSemaphore,
+                                                                                nullptr);
             if (result == vk::Result::eErrorOutOfDateKHR)
             {
                 rebuildSwapchain();
@@ -192,30 +186,24 @@ namespace Chicane
                     CH_TRACER_SCOPE_NAMED("View Targets");
                     renderViewTargets(m_rhiFrame, true);
                 }
-                renderLayers(
-                    inFrame,
-                    &m_rhiFrame,
-                    [](const Layer* inLayer) { return !inLayer->getId().equals(UI_LAYER_ID); }
-                );
+                renderLayers(inFrame,
+                             &m_rhiFrame,
+                             [](const Layer* inLayer) { return !inLayer->getId().equals(UI_LAYER_ID); });
                 if (!isScreenComposited(inFrame))
                 {
                     CH_TRACER_SCOPE_NAMED("Bloom");
-                    bloom.apply(
-                        m_rhiFrame.commands,
-                        m_rhiFrame.sceneColor,
-                        m_rhiFrame.presentColor,
-                        m_rhiFrame.width,
-                        m_rhiFrame.height,
-                        inFrame.hasFeature(RendererFeature::HDR),
-                        m_rhiFrame.frameIndex,
-                        inFrame.hasFeature(RendererFeature::Bloom)
-                    );
+                    bloom.apply(m_rhiFrame.commands,
+                                m_rhiFrame.sceneColor,
+                                m_rhiFrame.presentColor,
+                                m_rhiFrame.width,
+                                m_rhiFrame.height,
+                                inFrame.hasFeature(RendererFeature::HDR),
+                                m_rhiFrame.frameIndex,
+                                inFrame.hasFeature(RendererFeature::Bloom));
                 }
-                renderLayers(
-                    inFrame,
-                    &m_rhiFrame,
-                    [](const Layer* inLayer) { return inLayer->getId().equals(UI_LAYER_ID); }
-                );
+                renderLayers(inFrame,
+                             &m_rhiFrame,
+                             [](const Layer* inLayer) { return inLayer->getId().equals(UI_LAYER_ID); });
 
                 writeGpuTimestampEnd(nextFrame.commandBuffer, m_currentFrameIndex);
                 m_rhiFrame.commands->preparePresent(m_rhiFrame.presentColor);
@@ -223,8 +211,7 @@ namespace Chicane
             nextFrame.end();
 
             const std::array<vk::PipelineStageFlags, 1> waitStages = {
-                vk::PipelineStageFlagBits::eColorAttachmentOutput
-            };
+                vk::PipelineStageFlagBits::eColorAttachmentOutput};
 
             vk::SubmitInfo submitInfo;
             submitInfo.waitSemaphoreCount   = 1;
@@ -324,20 +311,18 @@ namespace Chicane
             barrier.subresourceRange.layerCount     = 1;
 
             frames.at(m_currentFrameIndex)
-                .commandBuffer.pipelineBarrier(
-                    srcStage,
-                    vk::PipelineStageFlagBits::eTopOfPipe,
-                    vk::DependencyFlags(),
-                    nullptr,
-                    nullptr,
-                    barrier
-                );
+                .commandBuffer.pipelineBarrier(srcStage,
+                                               vk::PipelineStageFlagBits::eTopOfPipe,
+                                               vk::DependencyFlags(),
+                                               nullptr,
+                                               nullptr,
+                                               barrier);
             device->rememberLayout(image, vk::ImageLayout::eUndefined);
         }
 
-        bool VulkanBackend::captureScreen(
-            std::uint32_t& outWidth, std::uint32_t& outHeight, std::vector<unsigned char>& outRgba
-        )
+        bool VulkanBackend::captureScreen(std::uint32_t&              outWidth,
+                                          std::uint32_t&              outHeight,
+                                          std::vector<unsigned char>& outRgba)
         {
             outWidth  = 0;
             outHeight = 0;
@@ -389,14 +374,12 @@ namespace Chicane
             toTransfer.subresourceRange.baseArrayLayer = 0;
             toTransfer.subresourceRange.layerCount     = 1;
 
-            mainCommandBuffer.pipelineBarrier(
-                vk::PipelineStageFlagBits::eBottomOfPipe,
-                vk::PipelineStageFlagBits::eTransfer,
-                vk::DependencyFlags(),
-                nullptr,
-                nullptr,
-                toTransfer
-            );
+            mainCommandBuffer.pipelineBarrier(vk::PipelineStageFlagBits::eBottomOfPipe,
+                                              vk::PipelineStageFlagBits::eTransfer,
+                                              vk::DependencyFlags(),
+                                              nullptr,
+                                              nullptr,
+                                              toTransfer);
 
             vk::BufferImageCopy region;
             region.bufferOffset                    = 0;
@@ -409,12 +392,10 @@ namespace Chicane
             region.imageOffset                     = vk::Offset3D{0, 0, 0};
             region.imageExtent                     = vk::Extent3D{width, height, 1};
 
-            mainCommandBuffer.copyImageToBuffer(
-                image.colorImage.instance,
-                vk::ImageLayout::eTransferSrcOptimal,
-                staging.instance,
-                region
-            );
+            mainCommandBuffer.copyImageToBuffer(image.colorImage.instance,
+                                                vk::ImageLayout::eTransferSrcOptimal,
+                                                staging.instance,
+                                                region);
 
             vk::ImageMemoryBarrier toPresent = toTransfer;
             toPresent.oldLayout              = vk::ImageLayout::eTransferSrcOptimal;
@@ -422,14 +403,12 @@ namespace Chicane
             toPresent.srcAccessMask          = vk::AccessFlagBits::eTransferRead;
             toPresent.dstAccessMask          = vk::AccessFlagBits::eMemoryRead;
 
-            mainCommandBuffer.pipelineBarrier(
-                vk::PipelineStageFlagBits::eTransfer,
-                vk::PipelineStageFlagBits::eBottomOfPipe,
-                vk::DependencyFlags(),
-                nullptr,
-                nullptr,
-                toPresent
-            );
+            mainCommandBuffer.pipelineBarrier(vk::PipelineStageFlagBits::eTransfer,
+                                              vk::PipelineStageFlagBits::eBottomOfPipe,
+                                              vk::DependencyFlags(),
+                                              nullptr,
+                                              nullptr,
+                                              toPresent);
 
             VulkanCommandBufferWorker::endJob(mainCommandBuffer, graphicsQueue, "Capture Screen");
 
@@ -507,9 +486,9 @@ namespace Chicane
 
         vk::Viewport VulkanBackend::getVkViewport(Layer* inLayer) const
         {
-            const VulkanSwapchainBundle& active = m_bIsOverlayPass ? overlaySwapchain : swapchain;
+            const VulkanSwapchainBundle& active     = swapchain;
             Vec<2, std::uint32_t>        resolution = {active.extent.width, active.extent.height};
-            const ViewportSettings& viewport   = inLayer->getViewport();
+            const ViewportSettings&      viewport   = inLayer->getViewport();
 
             Size size;
             size.setIsAsobute(true);
@@ -674,14 +653,12 @@ namespace Chicane
 
         void VulkanBackend::buildSwapchain()
         {
-            if (!VulkanSwapchain::init(
-                    swapchain,
-                    physicalDevice,
-                    logicalDevice,
-                    surface,
-                    {},
-                    getSwapchainFallbackExtent()
-                ))
+            if (!VulkanSwapchain::init(swapchain,
+                                       physicalDevice,
+                                       logicalDevice,
+                                       surface,
+                                       {},
+                                       getSwapchainFallbackExtent()))
             {
                 throw std::runtime_error("Failed to create the swapchain");
             }
@@ -729,14 +706,12 @@ namespace Chicane
             logicalDevice.waitIdle();
 
             VulkanSwapchainBundle next = {};
-            if (!VulkanSwapchain::init(
-                    next,
-                    physicalDevice,
-                    logicalDevice,
-                    surface,
-                    swapchain.instance,
-                    getSwapchainFallbackExtent()
-                ))
+            if (!VulkanSwapchain::init(next,
+                                       physicalDevice,
+                                       logicalDevice,
+                                       surface,
+                                       swapchain.instance,
+                                       getSwapchainFallbackExtent()))
             {
                 return;
             }
@@ -852,15 +827,13 @@ namespace Chicane
             }
 
             std::array<std::uint64_t, 2> timestamps = {0, 0};
-            vk::Result                   result     = logicalDevice.getQueryPoolResults(
-                m_timestampQueryPool,
-                inFrameIndex * 2U,
-                2U,
-                sizeof(timestamps),
-                timestamps.data(),
-                sizeof(std::uint64_t),
-                vk::QueryResultFlagBits::e64
-            );
+            vk::Result                   result     = logicalDevice.getQueryPoolResults(m_timestampQueryPool,
+                                                                                        inFrameIndex * 2U,
+                                                                                        2U,
+                                                                                        sizeof(timestamps),
+                                                                                        timestamps.data(),
+                                                                                        sizeof(std::uint64_t),
+                                                                                        vk::QueryResultFlagBits::e64);
 
             if (result != vk::Result::eSuccess)
             {
@@ -890,8 +863,9 @@ namespace Chicane
                 return;
             }
 
-            inCommandBuffer
-                .writeTimestamp(vk::PipelineStageFlagBits::eBottomOfPipe, m_timestampQueryPool, inFrameIndex * 2U + 1U);
+            inCommandBuffer.writeTimestamp(vk::PipelineStageFlagBits::eBottomOfPipe,
+                                           m_timestampQueryPool,
+                                           inFrameIndex * 2U + 1U);
         }
 
         void VulkanBackend::buildLayers()
@@ -923,20 +897,17 @@ namespace Chicane
             VulkanDescriptorPoolCreateInfo descriptorPoolCreateInfo;
             descriptorPoolCreateInfo.maxSets = setCount;
             descriptorPoolCreateInfo.sizes.push_back(
-                {vk::DescriptorType::eCombinedImageSampler, getResourceBudgetCount(Resource::Texture) * setCount}
-            );
+                {vk::DescriptorType::eCombinedImageSampler, getResourceBudgetCount(Resource::Texture) * setCount});
 
             VulkanDescriptorPool::init(textureDescriptor.pool, logicalDevice, descriptorPoolCreateInfo);
 
             textureDescriptorSets.resize(setCount);
             for (vk::DescriptorSet& set : textureDescriptorSets)
             {
-                VulkanDescriptorSetLayout::allocate(
-                    set,
-                    logicalDevice,
-                    textureDescriptor.setLayout,
-                    textureDescriptor.pool
-                );
+                VulkanDescriptorSetLayout::allocate(set,
+                                                    logicalDevice,
+                                                    textureDescriptor.setLayout,
+                                                    textureDescriptor.pool);
             }
 
             textureDescriptor.set = textureDescriptorSets.front();
@@ -1168,12 +1139,12 @@ namespace Chicane
             releaseRhiWraps();
 
             device->setCommandBuffer(inFrame.commandBuffer);
-            m_rhiFrame.commands      = device->commandList();
-            m_rhiFrame.frameIndex    = m_currentFrameIndex;
-            const VulkanSwapchainBundle& activeSwapchain = m_bIsOverlayPass ? overlaySwapchain : swapchain;
-            m_rhiFrame.width         = activeSwapchain.extent.width;
-            m_rhiFrame.height        = activeSwapchain.extent.height;
-            m_rhiFrame.linearSampler = m_linearSampler;
+            m_rhiFrame.commands                          = device->commandList();
+            m_rhiFrame.frameIndex                        = m_currentFrameIndex;
+            const VulkanSwapchainBundle& activeSwapchain = swapchain;
+            m_rhiFrame.width                             = activeSwapchain.extent.width;
+            m_rhiFrame.height                            = activeSwapchain.extent.height;
+            m_rhiFrame.linearSampler                     = m_linearSampler;
 
             VulkanBuffer camera;
             camera.instance         = inFrame.cameraResource.bufferInfo.buffer;
@@ -1216,310 +1187,8 @@ namespace Chicane
 
             Renderer::VulkanRHIImageData* presentColor =
                 static_cast<VulkanRHIImageData*>(m_rhiFrame.presentColor.handle);
-            presentColor->bHasColor = true;
-            presentColor->bIsPresent  = true;
-        }
-
-        void VulkanBackend::setOverlayWindow(const Window* inWindow)
-        {
-            if (m_overlayWindow == inWindow)
-            {
-                return;
-            }
-
-            destroyOverlay();
-            m_overlayWindow = inWindow;
-
-            if (!m_overlayWindow || !isStatus(BackendStatus::Running))
-            {
-                return;
-            }
-
-            if (m_overlayWindow->getBackend() != WindowBackend::Vulkan)
-            {
-                return;
-            }
-
-            buildOverlay();
-        }
-
-        void VulkanBackend::onResizeOverlay()
-        {
-            rebuildOverlaySwapchain();
-        }
-
-        vk::Extent2D VulkanBackend::getOverlaySwapchainExtent() const
-        {
-            if (!m_overlayWindow)
-            {
-                return {};
-            }
-
-            const Vec<2, std::uint32_t>& size = m_overlayWindow->getSize();
-
-            return {size.x, size.y};
-        }
-
-        void VulkanBackend::setupOverlaySwapchainImages()
-        {
-            for (VulkanSwapchainImage& image : overlaySwapchain.images)
-            {
-                image.setupSync();
-                image.allocator = &allocator;
-                image.setupColorImage(overlaySwapchain.colorFormat, overlaySwapchain.extent);
-                image.setupTargetImage(getSceneColorFormat(), overlaySwapchain.extent);
-                image.setupDepthImage(overlaySwapchain.depthFormat, overlaySwapchain.extent);
-            }
-        }
-
-        void VulkanBackend::buildOverlaySwapchain()
-        {
-            if (!VulkanSwapchain::init(
-                    overlaySwapchain,
-                    physicalDevice,
-                    logicalDevice,
-                    overlaySurface,
-                    {},
-                    getOverlaySwapchainExtent()
-                ))
-            {
-                throw std::runtime_error("Failed to create the overlay swapchain");
-            }
-
-            setupOverlaySwapchainImages();
-        }
-
-        void VulkanBackend::destroyOverlaySwapchain()
-        {
-            if (!logicalDevice)
-            {
-                overlaySwapchain = {};
-
-                return;
-            }
-
-            logicalDevice.waitIdle();
-
-            for (VulkanSwapchainImage& image : overlaySwapchain.images)
-            {
-                image.destroy();
-            }
-
-            overlaySwapchain.images.clear();
-
-            if (overlaySwapchain.instance)
-            {
-                logicalDevice.destroySwapchainKHR(overlaySwapchain.instance);
-                overlaySwapchain.instance = nullptr;
-            }
-        }
-
-        void VulkanBackend::rebuildOverlaySwapchain()
-        {
-            if (!overlaySwapchain.instance || !m_overlayWindow || m_overlayWindow->isMinimized())
-            {
-                return;
-            }
-
-            VulkanSwapchainSupportDetails supportDetails;
-            VulkanSwapchain::querySupport(supportDetails, physicalDevice, overlaySurface);
-
-            const vk::Extent2D extent =
-                VulkanSwapchain::chooseExtent(supportDetails.capabilities, getOverlaySwapchainExtent());
-            if (extent.width == 0 || extent.height == 0)
-            {
-                return;
-            }
-
-            logicalDevice.waitIdle();
-
-            VulkanSwapchainBundle next = {};
-            if (!VulkanSwapchain::init(
-                    next,
-                    physicalDevice,
-                    logicalDevice,
-                    overlaySurface,
-                    overlaySwapchain.instance,
-                    getOverlaySwapchainExtent()
-                ))
-            {
-                return;
-            }
-
-            for (VulkanSwapchainImage& image : overlaySwapchain.images)
-            {
-                image.destroy();
-            }
-
-            overlaySwapchain.images.clear();
-
-            if (overlaySwapchain.instance)
-            {
-                logicalDevice.destroySwapchainKHR(overlaySwapchain.instance);
-            }
-
-            overlaySwapchain = std::move(next);
-            setupOverlaySwapchainImages();
-        }
-
-        void VulkanBackend::buildOverlay()
-        {
-            if (!m_overlayWindow || overlaySurface)
-            {
-                return;
-            }
-
-            VulkanSurface::init(overlaySurface, instance, m_overlayWindow->getInstance());
-            buildOverlaySwapchain();
-
-            overlayFrames.resize(m_renderer->getFrameInFlighCount());
-            for (VulkanFrame& frame : overlayFrames)
-            {
-                frame.logicalDevice  = logicalDevice;
-                frame.physicalDevice = physicalDevice;
-                frame.allocator      = &allocator;
-                frame.setupCommandBuffer(m_mainCommandPool);
-                frame.setupSync();
-                frame.setupCameraData();
-                frame.setupLightData();
-                frame.setup2DData(getResourceBudget(Resource::UIInstances));
-                frame.setup3DData(getResourceBudget(Resource::SceneInstances));
-                frame.setupParticleData(sizeof(DrawParticle) * MAX_PARTICLES);
-            }
-
-            m_overlayFrameIndex = 0;
-        }
-
-        void VulkanBackend::destroyOverlay()
-        {
-            if (!overlaySurface && overlayFrames.empty())
-            {
-                m_overlayWindow = nullptr;
-
-                return;
-            }
-
-            if (logicalDevice)
-            {
-                logicalDevice.waitIdle();
-            }
-
-            for (VulkanFrame& frame : overlayFrames)
-            {
-                frame.destroy();
-            }
-            overlayFrames.clear();
-
-            destroyOverlaySwapchain();
-
-            if (overlaySurface && instance)
-            {
-                instance.destroySurfaceKHR(overlaySurface);
-                overlaySurface = nullptr;
-            }
-
-            m_overlayWindow     = nullptr;
-            m_overlayFrameIndex = 0;
-        }
-
-        bool VulkanBackend::isOverlayPass() const
-        {
-            return m_bIsOverlayPass;
-        }
-
-        void VulkanBackend::onRenderOverlay(const Frame& inFrame)
-        {
-            if (!overlaySwapchain.instance || overlayFrames.empty() || !m_overlayWindow ||
-                m_overlayWindow->isMinimized())
-            {
-                return;
-            }
-
-            CH_TRACER_SCOPE_NAMED("Vulkan Overlay");
-
-            m_bIsOverlayPass = true;
-
-            VulkanFrame& nextFrame = overlayFrames.at(m_overlayFrameIndex);
-            nextFrame.wait();
-
-            const auto [result, imageIndex] = logicalDevice.acquireNextImageKHR(
-                overlaySwapchain.instance, UINT64_MAX, nextFrame.imageAvailableSemaphore, nullptr
-            );
-            if (result == vk::Result::eErrorOutOfDateKHR)
-            {
-                m_bIsOverlayPass = false;
-                rebuildOverlaySwapchain();
-
-                return;
-            }
-
-            if (result != vk::Result::eSuccess && result != vk::Result::eSuboptimalKHR)
-            {
-                m_bIsOverlayPass = false;
-                throw std::runtime_error("Error while acquiring the overlay image");
-            }
-
-            nextFrame.reset();
-
-            VulkanSwapchainImage& nextImage = overlaySwapchain.images.at(imageIndex);
-
-            nextFrame.commandBuffer.reset();
-            nextFrame.begin(inFrame, nextImage);
-            {
-                fillRhiFrame(nextFrame, nextImage);
-                renderLayers(
-                    inFrame,
-                    &m_rhiFrame,
-                    [](const Layer* inLayer) { return inLayer->getId().equals(UI_LAYER_ID); }
-                );
-                m_rhiFrame.commands->preparePresent(m_rhiFrame.presentColor);
-            }
-            nextFrame.end();
-
-            const std::array<vk::PipelineStageFlags, 1> waitStages = {
-                vk::PipelineStageFlagBits::eColorAttachmentOutput
-            };
-
-            vk::SubmitInfo submitInfo;
-            submitInfo.waitSemaphoreCount   = 1;
-            submitInfo.pWaitSemaphores      = &nextFrame.imageAvailableSemaphore;
-            submitInfo.pWaitDstStageMask    = waitStages.data();
-            submitInfo.commandBufferCount   = 1;
-            submitInfo.pCommandBuffers      = &nextFrame.commandBuffer;
-            submitInfo.signalSemaphoreCount = 1;
-            submitInfo.pSignalSemaphores    = &nextImage.renderFineshedSemaphore;
-
-            vk::Result submitResult = graphicsQueue.submit(1, &submitInfo, nextFrame.fence);
-            if (submitResult != vk::Result::eSuccess)
-            {
-                m_bIsOverlayPass = false;
-                throw std::runtime_error("Overlay queue submit failed");
-            }
-
-            vk::PresentInfoKHR presentInfo;
-            presentInfo.waitSemaphoreCount = 1;
-            presentInfo.pWaitSemaphores    = &nextImage.renderFineshedSemaphore;
-            presentInfo.swapchainCount     = 1;
-            presentInfo.pSwapchains        = &overlaySwapchain.instance;
-            presentInfo.pImageIndices      = &imageIndex;
-
-            vk::Result presentResult = m_presentQueue.presentKHR(presentInfo);
-            if (presentResult == vk::Result::eErrorOutOfDateKHR || presentResult == vk::Result::eSuboptimalKHR)
-            {
-                m_bIsOverlayPass = false;
-                rebuildOverlaySwapchain();
-
-                return;
-            }
-
-            if (presentResult != vk::Result::eSuccess)
-            {
-                m_bIsOverlayPass = false;
-                throw std::runtime_error("Overlay present failed");
-            }
-
-            m_overlayFrameIndex = (m_overlayFrameIndex + 1) % overlayFrames.size();
-            m_bIsOverlayPass    = false;
+            presentColor->bHasColor  = true;
+            presentColor->bIsPresent = true;
         }
     }
 }

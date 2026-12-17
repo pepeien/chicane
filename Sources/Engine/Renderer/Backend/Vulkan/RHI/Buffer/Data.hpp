@@ -10,11 +10,11 @@ namespace Chicane
         struct CHICANE_RENDERER VulkanRHIBufferData
         {
         public:
+            bool                 bIsHost  = false;
+            bool                 bIsOwned = true;
             VulkanBuffer         buffer = {};
             vk::DeviceSize       size   = 0;
             vk::BufferUsageFlags usage  = {};
-            bool                 bIsHost  = false;
-            bool                 bIsOwned = true;
             void*                mapped = nullptr;
         };
     }

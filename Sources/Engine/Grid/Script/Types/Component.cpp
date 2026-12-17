@@ -61,9 +61,10 @@ namespace Chicane
                 lua_pop(inState, 1);
             }
 
-            static void pushBox(
-                lua_State* inState, void* inInstance, const ReflectionTypeInfo* inType, Component* inOwner
-            )
+            static void pushBox(lua_State*                inState,
+                                void*                     inInstance,
+                                const ReflectionTypeInfo* inType,
+                                Component*                inOwner)
             {
                 ensureMetatable(inState);
 
@@ -98,12 +99,10 @@ namespace Chicane
                     std::any value;
                     if (!Script::Types::readValue(inState, cursor, method->paramTypes[i], value))
                     {
-                        return luaL_error(
-                            inState,
-                            "invalid argument %d for %s",
-                            static_cast<int>(i) + 1,
-                            method->getName().toChar()
-                        );
+                        return luaL_error(inState,
+                                          "invalid argument %d for %s",
+                                          static_cast<int>(i) + 1,
+                                          method->getName().toChar());
                     }
 
                     cursor += 1;
@@ -120,9 +119,9 @@ namespace Chicane
                 }
             }
 
-            static int pushMethod(
-                lua_State* inState, const ComponentBox& inBox, const ReflectionTypeMethodInfo* inMethod
-            )
+            static int pushMethod(lua_State*                      inState,
+                                  const ComponentBox&             inBox,
+                                  const ReflectionTypeMethodInfo* inMethod)
             {
                 ComponentBox* box = static_cast<ComponentBox*>(lua_newuserdatauv(inState, sizeof(ComponentBox), 0));
                 *box              = inBox;

@@ -1,23 +1,22 @@
 #include "Editor/UI/Component/Toolbar.reflected.hpp"
 
+#include <cstdio>
 #include <algorithm>
-#include <typeindex>
 #include <unordered_set>
 
+#include <Chicane/Core/Log.hpp>
 #include <Chicane/Core/Input/Mouse/Button.hpp>
 #include <Chicane/Core/Input/Mouse/Button/Event.hpp>
 #include <Chicane/Core/Reflection/Type/Registry.hpp>
 #include <Chicane/Core/Window/Event/Type.hpp>
-
 #include "Editor/UI/Component/Header/Menu.hpp"
 #include "Editor/UI/Component/ViewportSettings.hpp"
 #include "Editor/UI/Prop.hpp"
 
-#include <Chicane/Runtime/Scene/Actor/Pawn.hpp>
-#include <Chicane/Runtime/Scene/Component/Camera.hpp>
-
-#include "Editor/Application.hpp"
+#include "Editor/Scene.hpp"
+#include "Editor/Tool.hpp"
 #include "Editor/UI/Pages/Viewport.hpp"
+#include "Editor/UI/View/Home.hpp"
 
 namespace Editor
 {
@@ -64,11 +63,9 @@ namespace Editor
 
     static void sortMenuItems(HeaderMenuItem::List& inItems)
     {
-        std::sort(
-            inItems.begin(),
-            inItems.end(),
-            [](const HeaderMenuItem& inA, const HeaderMenuItem& inB) { return inA.label < inB.label; }
-        );
+        std::sort(inItems.begin(),
+                  inItems.end(),
+                  [](const HeaderMenuItem& inA, const HeaderMenuItem& inB) { return inA.label < inB.label; });
 
         for (HeaderMenuItem& item : inItems)
         {
@@ -155,12 +152,12 @@ namespace Editor
         Prop::copy(this, ROTATE_STATE_ATTRIBUTE, rotateState);
         Prop::copy(this, SCALE_STATE_ATTRIBUTE, scaleState);
 
-        settingsState     = bIsSettingsOpen ? "active" : "idle";
+        settingsState           = bIsSettingsOpen ? "active" : "idle";
         bShouldShowSettingsHint = !bIsSettingsOpen;
-        addState          = bIsAddOpen ? "active" : "idle";
+        addState                = bIsAddOpen ? "active" : "idle";
         bShouldShowAddHint      = !bIsAddOpen;
 
-        const std::shared_ptr<Chicane::Scene> scene    = Application::sInstance().getHomeScene();
+        const std::shared_ptr<Chicane::Scene> scene    = Tool::sInstance().getHomeScene();
         Chicane::Director*                    director = scene ? scene->getDirector() : nullptr;
         const bool                            bPlaying = director && director->isPlaying();
         const bool                            bPaused  = director && director->isPaused();
@@ -235,127 +232,142 @@ namespace Editor
         closeAddMenus();
     }
 
+    static void clearHomeSelection()
+    {
+        const std::shared_ptr<HomeView> home = std::dynamic_pointer_cast<HomeView>(Tool::sInstance().getView());
+        if (!home)
+        {
+            return;
+        }
+
+        home->onItemSelection(nullptr);
+    }
+
     void Toolbar::onPlay()
     {
-        const std::shared_ptr<Chicane::Scene> scene = Application::sInstance().getHomeScene();
+        const std::shared_ptr<Chicane::Scene> scene = Tool::sInstance().getHomeScene();
         if (!scene)
         {
             return;
         }
 
-        Page::Viewport* page = Page::findViewport(getRoot());
+        clearHomeSelection();
 
+        Toolbar* self = this;
         scene->runOnOwner(
-            [scene, page]()
+            [scene, self]()
             {
-                if (Chicane::Director* director = scene->getDirector())
+                try
                 {
-                    director->play();
-                }
+                    scene->syncTrackDirector();
 
-                Chicane::Controller* controller = Application::sInstance().getInstance().getController();
-                if (controller)
-                {
-                    const Chicane::APawn* current = controller->getPawn<Chicane::APawn>();
-                    const bool bHasLevelPawn = static_cast<bool>(current && !current->isTransient());
-                    if (!bHasLevelPawn)
+                    Chicane::Director* director = scene->getDirector();
+                    if (!director || director->isPlaying())
                     {
-                        for (Chicane::Actor* actor : scene->getActors())
-                        {
-                            Chicane::APawn* candidate = dynamic_cast<Chicane::APawn*>(actor);
-                            if (!candidate || candidate->isTransient())
-                            {
-                                continue;
-                            }
-
-                            controller->attachTo(candidate);
-
-                            for (Chicane::CCamera* camera : scene->getComponents<Chicane::CCamera>())
-                            {
-                                if (!camera)
-                                {
-                                    continue;
-                                }
-
-                                camera->deactivate();
-                            }
-
-                            for (Chicane::Object* attachment : candidate->getAttachments())
-                            {
-                                Chicane::CCamera* camera = dynamic_cast<Chicane::CCamera*>(attachment);
-                                if (!camera)
-                                {
-                                    continue;
-                                }
-
-                                camera->activate();
-                            }
-
-                            break;
-                        }
+                        return;
                     }
-                }
 
-                if (Chicane::Window* window = Application::sInstance().getWindow())
-                {
-                    window->focus();
-                }
+                    if (director->isPaused())
+                    {
+                        director->play();
 
-                if (page)
-                {
-                    page->clipCursor();
+                        return;
+                    }
+
+                    try
+                    {
+                        self->m_playCapture     = scene->capture();
+                        self->m_bHasPlayCapture = true;
+                    }
+                    catch (const std::exception& exception)
+                    {
+                        self->m_bHasPlayCapture = false;
+                        Chicane::Log::warning(Chicane::String("Play snapshot failed: ") + exception.what());
+                    }
+
+                    if (Scene* editor = dynamic_cast<Scene*>(scene.get()))
+                    {
+                        editor->setSelection(nullptr);
+                    }
+
+                    director->load();
                 }
-            }
-        );
+                catch (const std::exception& exception)
+                {
+                    std::fprintf(stderr, "Play failed: %s\n", exception.what());
+                    Chicane::Log::warning(Chicane::String("Play failed: ") + exception.what());
+                }
+            });
+
+        if (Chicane::Window* window = Tool::sInstance().getWindow())
+        {
+            window->focus();
+            window->setMouseClip(Tool::sInstance().getViewportRect(), true);
+        }
     }
 
     void Toolbar::onPause()
     {
-        const std::shared_ptr<Chicane::Scene> scene = Application::sInstance().getHomeScene();
+        const std::shared_ptr<Chicane::Scene> scene = Tool::sInstance().getHomeScene();
         if (!scene)
         {
             return;
-        }
-
-        Chicane::Director* director = scene->getDirector();
-        if (!director || !director->isPlaying())
-        {
-            return;
-        }
-
-        director->pause();
-
-        if (Page::Viewport* page = Page::findViewport(getRoot()))
-        {
-            page->releaseCursor();
-        }
-    }
-
-    void Toolbar::onStop()
-    {
-        const std::shared_ptr<Chicane::Scene> scene = Application::sInstance().getHomeScene();
-        if (!scene)
-        {
-            return;
-        }
-
-        if (Chicane::Director* director = scene->getDirector())
-        {
-            director->stop();
-        }
-
-        if (Page::Viewport* page = Page::findViewport(getRoot()))
-        {
-            page->releaseCursor();
         }
 
         scene->runOnOwner(
             [scene]()
             {
-                Application::sInstance().possess(scene);
-                Application::sInstance().bindViewTarget(scene, scene.get());
-            }
-        );
+                Chicane::Director* director = scene->getDirector();
+                if (!director || !director->isPlaying())
+                {
+                    return;
+                }
+
+                director->pause();
+            });
+    }
+
+    void Toolbar::onStop()
+    {
+        const std::shared_ptr<Chicane::Scene> scene = Tool::sInstance().getHomeScene();
+        if (!scene)
+        {
+            return;
+        }
+
+        clearHomeSelection();
+
+        Toolbar* self = this;
+        scene->runOnOwner(
+            [scene, self]()
+            {
+                if (Chicane::Director* director = scene->getDirector())
+                {
+                    director->unload();
+                }
+
+                if (Scene* editor = dynamic_cast<Scene*>(scene.get()))
+                {
+                    editor->setSelection(nullptr);
+                }
+
+                if (self->m_bHasPlayCapture)
+                {
+                    scene->restore(self->m_playCapture);
+                    self->m_playCapture.reset();
+                    self->m_bHasPlayCapture = false;
+                }
+
+                Tool::sInstance().possess(scene);
+                Tool::sInstance().bindViewTarget(scene, scene.get());
+                Tool::sInstance().getInstance().getSmoke().clear();
+            });
+
+        if (Chicane::Window* window = Tool::sInstance().getWindow())
+        {
+            window->blur();
+            window->setMouseClip({}, false);
+        }
     }
 
     void Toolbar::onSpawn(Chicane::String inTypeName)
@@ -403,7 +415,7 @@ namespace Editor
             HeaderMenuItem::List* level = &menus;
             for (std::size_t i = 0; i < path.size(); i++)
             {
-                const Chicane::String label = path[i].trim();
+                const Chicane::String label = path.at(i).trim();
                 if (label.isEmpty())
                 {
                     continue;

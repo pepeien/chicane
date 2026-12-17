@@ -22,26 +22,20 @@ namespace Chicane
         class CHICANE_GRID ComponentScript
         {
         public:
-            static constexpr inline const char* EXTENSION = ".flag";
-
-        public:
             explicit ComponentScript(Component* inHost);
             ~ComponentScript();
 
         public:
             bool load(const FileSystem::Path& inPath);
-            void tick(float inDelta);
             bool callGlobal(const String& inName, const std::vector<String>& inArgs = {});
-
+            bool isBound() const;
+            void tick(float inDelta);
             void setOnLoad(int inRef);
             void setOnTick(int inRef);
             void pushFind(lua_State* inState, const char* inSelector);
-
-            bool isBound() const;
             std::uint64_t subscribe(const String& inName, int inRef);
             std::uint64_t subscribe(const String& inId, const String& inName, int inRef);
             void unsubscribe(std::uint64_t inToken);
-
             Component* host() const;
             View* view() const;
             Script::Context& context();
@@ -50,12 +44,15 @@ namespace Chicane
             void bind();
             void clearSubscriptions();
 
+        public:
+            static constexpr inline const char* EXTENSION = ".flag";
+
         private:
+            bool                                     m_bIsClosing;
             Component*                               m_host;
             Script::Context                          m_context;
             int                                      m_onLoad;
             int                                      m_onTick;
-            bool                                     m_bIsClosing;
             std::vector<ComponentScriptSubscription> m_subscriptions;
         };
     }

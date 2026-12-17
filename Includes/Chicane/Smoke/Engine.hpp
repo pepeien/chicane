@@ -1,6 +1,7 @@
 #pragma once
 
 #include <memory>
+#include <mutex>
 #include <vector>
 
 #include "Chicane/Box/Engine.hpp"
@@ -20,24 +21,23 @@ namespace Chicane
         public:
             explicit Engine(Box::Engine& inBox);
             ~Engine();
-
             Engine(const Engine&)            = delete;
-            Engine& operator=(const Engine&) = delete;
-
             Engine(Engine&&)            = delete;
+
+        public:
+            Engine& operator=(const Engine&) = delete;
             Engine& operator=(Engine&&) = delete;
 
         public:
             void tick(float inDeltaTime);
             void clear();
-
             void play(const FileSystem::Path& inFilePath, const PlayInfo& inPlay);
-
             Particle::List getParticles() const;
             std::uint32_t getParticleCount() const;
 
         private:
-            Box::Engine&                     m_box;
+            Box::Engine&                         m_box;
+            mutable std::mutex                   m_mutex;
             std::vector<std::unique_ptr<System>> m_systems;
         };
     }

@@ -42,7 +42,7 @@ bool bakePreviewsWithRuntime(const std::vector<Chicane::FileSystem::Path>& inAss
 
     createInfo.onSetup = [scene]()
     {
-        Chicane::Instance& instance = Chicane::Application::sInstance().getInstance();
+        Chicane::Instance& instance = Chicane::Application::sInstance().getHost();
         scene->setInstance(&instance);
         scene->load();
         instance.setScene(scene);
@@ -66,7 +66,7 @@ bool bakePreviewsWithRuntime(const std::vector<Chicane::FileSystem::Path>& inAss
     };
     createInfo.onFrame = [scene]() { scene->onFrame(); };
 
-    application.getInstance().run(createInfo);
+    application.getHost().run(createInfo);
 
     return true;
 }

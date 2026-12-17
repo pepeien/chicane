@@ -12,10 +12,10 @@ namespace Chicane
         struct CHICANE_SMOKE PlayInfo
         {
         public:
+            bool      bHasBeam    = false;
             Transform transform   = {};
             Vec3      origin      = Vec3::sZero();
             Vec3      destination = Vec3::sZero();
-            bool      bHasBeam    = false;
         };
     }
 }

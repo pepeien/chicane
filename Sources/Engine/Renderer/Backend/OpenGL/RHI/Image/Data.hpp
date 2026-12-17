@@ -13,6 +13,8 @@ namespace Chicane
         struct CHICANE_RENDERER OpenGLRHIImageData
         {
         public:
+            bool             bIsOwned  = true;
+            bool             bIsView   = false;
             std::uint32_t    texture = 0;
             std::uint32_t    fbo     = 0;
             RHI::ImageKind   kind    = RHI::ImageKind::Color2D;
@@ -21,8 +23,6 @@ namespace Chicane
             std::uint32_t    height  = 1;
             std::uint32_t    layers  = 1;
             std::uint32_t    mips    = 1;
-            bool             bIsOwned  = true;
-            bool             bIsView   = false;
             std::uint32_t    layer   = 0;
         };
     }

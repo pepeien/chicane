@@ -20,14 +20,13 @@ namespace Chicane
 
     public:
         bool containsName(const String& inValue) const;
+        bool isTransient() const;
         const String& getName() const;
 
-        bool isTransient() const;
-
     public:
+        bool   bIsTransient;
         Names  names;
         String group;
         String description;
-        bool   bIsTransient;
     };
 }

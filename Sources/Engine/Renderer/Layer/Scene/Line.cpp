@@ -80,61 +80,51 @@ namespace Chicane
                 return device->createPipeline(desc);
             };
 
-            m_meshPipeline = makeMesh(
-                RHI::FillMode::Line,
-                RHI::PrimitiveTopology::TriangleList,
-                true,
-                RHI::StencilMode::None,
-                true,
-                sizeof(RHI::LinePush),
-                "Assets/Engine/Shaders/Scene/Line",
-                "Assets/Engine/Shaders/Scene/Line",
-                rhiPoly3DColorAttributes()
-            );
-            m_linePipeline = makeMesh(
-                RHI::FillMode::Fill,
-                RHI::PrimitiveTopology::LineList,
-                true,
-                RHI::StencilMode::None,
-                true,
-                sizeof(RHI::LinePush),
-                "Assets/Engine/Shaders/Scene/Line",
-                "Assets/Engine/Shaders/Scene/Line",
-                rhiPoly3DColorAttributes()
-            );
-            m_lineForegroundPipeline = makeMesh(
-                RHI::FillMode::Fill,
-                RHI::PrimitiveTopology::LineList,
-                false,
-                RHI::StencilMode::None,
-                true,
-                sizeof(RHI::LinePush),
-                "Assets/Engine/Shaders/Scene/Line",
-                "Assets/Engine/Shaders/Scene/Line",
-                rhiPoly3DColorAttributes()
-            );
-            m_outlineMaskPipeline = makeMesh(
-                RHI::FillMode::Fill,
-                RHI::PrimitiveTopology::TriangleList,
-                true,
-                RHI::StencilMode::WriteReplace,
-                false,
-                sizeof(RHI::OutlinePush),
-                "Assets/Engine/Shaders/Scene/Outline",
-                "Assets/Engine/Shaders/Scene/Outline",
-                rhiPoly3DPositionAttributes()
-            );
-            m_outlinePipeline = makeMesh(
-                RHI::FillMode::Fill,
-                RHI::PrimitiveTopology::TriangleList,
-                true,
-                RHI::StencilMode::TestNotEqual,
-                true,
-                sizeof(RHI::OutlinePush),
-                "Assets/Engine/Shaders/Scene/Outline",
-                "Assets/Engine/Shaders/Scene/Outline",
-                rhiPoly3DPositionAttributes()
-            );
+            m_meshPipeline           = makeMesh(RHI::FillMode::Line,
+                                                RHI::PrimitiveTopology::TriangleList,
+                                                true,
+                                                RHI::StencilMode::None,
+                                                true,
+                                                sizeof(RHI::LinePush),
+                                                "Assets/Engine/Shaders/Scene/Line",
+                                                "Assets/Engine/Shaders/Scene/Line",
+                                                rhiPoly3DColorAttributes());
+            m_linePipeline           = makeMesh(RHI::FillMode::Fill,
+                                                RHI::PrimitiveTopology::LineList,
+                                                true,
+                                                RHI::StencilMode::None,
+                                                true,
+                                                sizeof(RHI::LinePush),
+                                                "Assets/Engine/Shaders/Scene/Line",
+                                                "Assets/Engine/Shaders/Scene/Line",
+                                                rhiPoly3DColorAttributes());
+            m_lineForegroundPipeline = makeMesh(RHI::FillMode::Fill,
+                                                RHI::PrimitiveTopology::LineList,
+                                                false,
+                                                RHI::StencilMode::None,
+                                                true,
+                                                sizeof(RHI::LinePush),
+                                                "Assets/Engine/Shaders/Scene/Line",
+                                                "Assets/Engine/Shaders/Scene/Line",
+                                                rhiPoly3DColorAttributes());
+            m_outlineMaskPipeline    = makeMesh(RHI::FillMode::Fill,
+                                                RHI::PrimitiveTopology::TriangleList,
+                                                true,
+                                                RHI::StencilMode::WriteReplace,
+                                                false,
+                                                sizeof(RHI::OutlinePush),
+                                                "Assets/Engine/Shaders/Scene/Outline",
+                                                "Assets/Engine/Shaders/Scene/Outline",
+                                                rhiPoly3DPositionAttributes());
+            m_outlinePipeline        = makeMesh(RHI::FillMode::Fill,
+                                                RHI::PrimitiveTopology::TriangleList,
+                                                true,
+                                                RHI::StencilMode::TestNotEqual,
+                                                true,
+                                                sizeof(RHI::OutlinePush),
+                                                "Assets/Engine/Shaders/Scene/Outline",
+                                                "Assets/Engine/Shaders/Scene/Outline",
+                                                rhiPoly3DPositionAttributes());
         }
 
         void LSceneLine::onDestruction()
@@ -214,12 +204,10 @@ namespace Chicane
 
         Vec4 LSceneLine::getOutlineColor() const
         {
-            return Vec4(
-                static_cast<float>(OUTLINE_COLOR.r) / 255.0f,
-                static_cast<float>(OUTLINE_COLOR.g) / 255.0f,
-                static_cast<float>(OUTLINE_COLOR.b) / 255.0f,
-                static_cast<float>(OUTLINE_COLOR.a) / 255.0f
-            );
+            return Vec4(static_cast<float>(OUTLINE_COLOR.r) / 255.0f,
+                        static_cast<float>(OUTLINE_COLOR.g) / 255.0f,
+                        static_cast<float>(OUTLINE_COLOR.b) / 255.0f,
+                        static_cast<float>(OUTLINE_COLOR.a) / 255.0f);
         }
 
         bool LSceneLine::onBeginRender(const Frame& inFrame)
@@ -227,9 +215,9 @@ namespace Chicane
             return shouldDrawMeshWireframe(inFrame) || shouldDrawLineList(inFrame) || shouldDrawOutline(inFrame);
         }
 
-        LSceneLineGeometry& LSceneLine::ensureImmediate(
-            RHI::Device* inDevice, const Frame& inFrame, std::uint32_t inFrameIndex
-        )
+        LSceneLineGeometry& LSceneLine::ensureImmediate(RHI::Device*  inDevice,
+                                                        const Frame&  inFrame,
+                                                        std::uint32_t inFrameIndex)
         {
             if (m_immediate.size() <= inFrameIndex)
             {
@@ -281,9 +269,10 @@ namespace Chicane
             return slot;
         }
 
-        void LSceneLine::drawOutline(
-            RHI::CommandList* inCommands, const Frame& inFrame, float inOffsetX, float inOffsetY
-        )
+        void LSceneLine::drawOutline(RHI::CommandList* inCommands,
+                                     const Frame&      inFrame,
+                                     float             inOffsetX,
+                                     float             inOffsetY)
         {
             const Vec4       outlineColor = getOutlineColor();
             RHI::OutlinePush push;
@@ -297,13 +286,11 @@ namespace Chicane
 
             for (const DrawPoly& draw : inFrame.getOutlineDraws())
             {
-                inCommands->drawIndexed(
-                    draw.indexCount,
-                    draw.instanceCount,
-                    draw.indexStart,
-                    draw.vertexStart,
-                    draw.instanceStart
-                );
+                inCommands->drawIndexed(draw.indexCount,
+                                        draw.instanceCount,
+                                        draw.indexStart,
+                                        draw.vertexStart,
+                                        draw.instanceStart);
             }
         }
 
@@ -327,8 +314,7 @@ namespace Chicane
                 {
                     {RHI_BINDING_CAMERA,         RHI::BindingType::UniformBuffer, rhi->cameraBuffer,     {}, {}, 0},
                     {RHI_BINDING_MESH_INSTANCES, RHI::BindingType::StorageBuffer, rhi->instance3DBuffer, {}, {}, 0}
-            }
-            );
+            });
 
             rhi->commands->beginPass(rhiScenePass(*rhi, true, RHI::LoadOp::Load, RHI::LoadOp::Load));
             rhiApplyView(rhi->commands, m_backend, this);
@@ -358,13 +344,11 @@ namespace Chicane
                             continue;
                         }
 
-                        rhi->commands->drawIndexed(
-                            draw.indexCount,
-                            draw.instanceCount,
-                            draw.indexStart,
-                            draw.vertexStart,
-                            draw.instanceStart
-                        );
+                        rhi->commands->drawIndexed(draw.indexCount,
+                                                   draw.instanceCount,
+                                                   draw.indexStart,
+                                                   draw.vertexStart,
+                                                   draw.instanceStart);
                     }
                 };
 
@@ -379,13 +363,11 @@ namespace Chicane
                     {
                         for (const DrawPoly& draw : inDraws)
                         {
-                            rhi->commands->drawIndexed(
-                                draw.indexCount,
-                                draw.instanceCount,
-                                draw.indexStart,
-                                draw.vertexStart,
-                                draw.instanceStart
-                            );
+                            rhi->commands->drawIndexed(draw.indexCount,
+                                                       draw.instanceCount,
+                                                       draw.indexStart,
+                                                       draw.vertexStart,
+                                                       draw.instanceStart);
                         }
                     };
 
@@ -436,9 +418,8 @@ namespace Chicane
                         continue;
                     }
 
-                    rhi->commands->bindPipeline(
-                        inFrame.isForegroundDraw(draw) ? m_lineForegroundPipeline : m_linePipeline
-                    );
+                    rhi->commands->bindPipeline(inFrame.isForegroundDraw(draw) ? m_lineForegroundPipeline
+                                                                               : m_linePipeline);
                     rhi->commands->bindGroup(0, m_groups[rhi->frameIndex]);
                     rhi->commands->bindVertexBuffer(immediate.vertex);
                     rhi->commands->setLineWidth(1.0f);
@@ -455,13 +436,11 @@ namespace Chicane
                     if (!bIndexCountZero)
                     {
                         rhi->commands->bindIndexBuffer(immediate.index);
-                        rhi->commands->drawIndexed(
-                            draw.indexCount,
-                            draw.instanceCount,
-                            draw.indexStart,
-                            draw.vertexStart,
-                            draw.instanceStart
-                        );
+                        rhi->commands->drawIndexed(draw.indexCount,
+                                                   draw.instanceCount,
+                                                   draw.indexStart,
+                                                   draw.vertexStart,
+                                                   draw.instanceStart);
                     }
                 }
             }

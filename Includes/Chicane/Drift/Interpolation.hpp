@@ -33,12 +33,10 @@ namespace Chicane
 
         inline Vec4 mix(const Vec4& inFrom, const Vec4& inTo, float inTime)
         {
-            return Vec4(
-                mix(inFrom.x, inTo.x, inTime),
-                mix(inFrom.y, inTo.y, inTime),
-                mix(inFrom.z, inTo.z, inTime),
-                mix(inFrom.w, inTo.w, inTime)
-            );
+            return Vec4(mix(inFrom.x, inTo.x, inTime),
+                        mix(inFrom.y, inTo.y, inTime),
+                        mix(inFrom.z, inTo.z, inTime),
+                        mix(inFrom.w, inTo.w, inTime));
         }
 
         inline Color::Rgba mix(const Color::Rgba& inFrom, const Color::Rgba& inTo, float inTime)
@@ -50,16 +48,14 @@ namespace Chicane
                 return static_cast<std::uint8_t>(std::round(std::clamp(value, 0.0f, 255.0f)));
             };
 
-            return Color::Rgba(
-                channel(inFrom.r, inTo.r),
-                channel(inFrom.g, inTo.g),
-                channel(inFrom.b, inTo.b),
-                channel(inFrom.a, inTo.a)
-            );
+            return Color::Rgba(channel(inFrom.r, inTo.r),
+                               channel(inFrom.g, inTo.g),
+                               channel(inFrom.b, inTo.b),
+                               channel(inFrom.a, inTo.a));
         }
 
-        CHICANE_DRIFT std::vector<float> mix(
-            const std::vector<float>& inFrom, const std::vector<float>& inTo, float inTime
-        );
+        CHICANE_DRIFT std::vector<float> mix(const std::vector<float>& inFrom,
+                                             const std::vector<float>& inTo,
+                                             float                     inTime);
     }
 }

@@ -23,38 +23,26 @@ namespace Chicane
         {
         public:
             CH_FIELD()
-            BodyShape shape = BodyShape::Box;
-
-            CH_FIELD()
-            MotionType motion = MotionType::Static;
-
-            CH_FIELD()
-            float mass = 30.0f;
-
-            CH_FIELD()
-            float massScale = 1.0f;
-
-            CH_FIELD()
-            float gravityFactor = Gravity::FactorFull;
-
-            CH_FIELD()
-            ObjectLayer layer = ObjectLayer::Auto;
-
-            CH_FIELD()
-            CollisionPreset preset = CollisionPreset::Default;
-
-            CH_FIELD()
             bool bShouldUsePreset = true;
-
             CH_FIELD()
             bool bIsSensor = false;
-
-        public:
+            CH_FIELD()
+            BodyShape shape = BodyShape::Box;
+            CH_FIELD()
+            MotionType motion = MotionType::Static;
+            CH_FIELD()
+            float mass = 30.0f;
+            CH_FIELD()
+            float massScale = 1.0f;
+            CH_FIELD()
+            float gravityFactor = Gravity::FactorFull;
+            CH_FIELD()
+            ObjectLayer layer = ObjectLayer::Auto;
+            CH_FIELD()
+            CollisionPreset preset = CollisionPreset::Default;
             CollisionGroup group = {};
-
             Bounds3D       bounds = {};
-
-            BodyPolygon    polygon = {}; // Only used if `shape` is `BodyShape::Polygon`
+            BodyPolygon    polygon = {};
         };
     }
 }

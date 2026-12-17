@@ -34,12 +34,16 @@ namespace Chicane
             return;
         }
 
+        // Two scene threads tick effects through this pool. Overlapping batches
+        // corrupt particle storage, so a play session and the host cannot run at once.
+        std::lock_guard<std::mutex> gate(m_runMutex);
+
         ensureWorkers();
 
         std::shared_ptr<WorkerPoolParallelBatch> batch = std::make_shared<WorkerPoolParallelBatch>();
-        batch->job                   = inJob;
-        batch->count                 = inCount;
-        batch->remaining             = inCount;
+        batch->job                                     = inJob;
+        batch->count                                   = inCount;
+        batch->remaining                               = inCount;
 
         bool bSerial = false;
         {
@@ -100,9 +104,9 @@ namespace Chicane
         ensureWorkers();
 
         std::shared_ptr<WorkerPoolParallelBatch> batch = std::make_shared<WorkerPoolParallelBatch>();
-        batch->job                   = [inJob](std::size_t) { inJob(); };
-        batch->count                 = 1;
-        batch->remaining             = 1;
+        batch->job                                     = [inJob](std::size_t) { inJob(); };
+        batch->count                                   = 1;
+        batch->remaining                               = 1;
 
         bool bRunHere = false;
         {
@@ -191,9 +195,9 @@ namespace Chicane
         while (true)
         {
             std::shared_ptr<WorkerPoolParallelBatch> batch;
-            std::size_t            index = 0;
-            std::size_t            count = 0;
-            Job                    job;
+            std::size_t                              index = 0;
+            std::size_t                              count = 0;
+            Job                                      job;
 
             {
                 std::unique_lock<std::mutex> lock(m_mutex);

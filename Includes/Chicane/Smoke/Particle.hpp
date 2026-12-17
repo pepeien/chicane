@@ -18,6 +18,7 @@ namespace Chicane
             using List = std::vector<Particle>;
 
         public:
+            bool  bIsAlive     = true;
             Vec3  position   = Vec3::sZero();
             Vec3  velocity   = Vec3::sZero();
             Vec3  axis       = Vec3::sZero();
@@ -31,7 +32,6 @@ namespace Chicane
             float age        = 0.0f;
             float lifetime   = 1.0f;
             float additive   = 1.0f;
-            bool  bIsAlive     = true;
         };
     }
 }

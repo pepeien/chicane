@@ -12,6 +12,9 @@ public:
     CH_CONSTRUCTOR()
     Telemetry(const Chicane::XmlNode& inNode);
 
+protected:
+    void refresh() override;
+
 public:
     CH_FIELD()
     const Chicane::InstanceTelemetry* telemetry;

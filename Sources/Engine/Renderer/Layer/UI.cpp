@@ -135,21 +135,15 @@ namespace Chicane
             }
 
             RHI::Device* device = m_backend->getRHIDevice();
-            device->updateBuffer(
-                m_vertexBuffer,
-                inResource.getVertices().data(),
-                sizeof(Vertex) * inResource.getVertices().size()
-            );
-            device->updateBuffer(
-                m_indexBuffer,
-                inResource.getIndices().data(),
-                sizeof(Vertex::Index) * inResource.getIndices().size()
-            );
-            device->updateBuffer(
-                m_glyphBuffer,
-                inResource.getGlyphOutlines().data(),
-                sizeof(float) * inResource.getGlyphOutlines().size()
-            );
+            device->updateBuffer(m_vertexBuffer,
+                                 inResource.getVertices().data(),
+                                 sizeof(Vertex) * inResource.getVertices().size());
+            device->updateBuffer(m_indexBuffer,
+                                 inResource.getIndices().data(),
+                                 sizeof(Vertex::Index) * inResource.getIndices().size());
+            device->updateBuffer(m_glyphBuffer,
+                                 inResource.getGlyphOutlines().data(),
+                                 sizeof(float) * inResource.getGlyphOutlines().size());
         }
 
         bool LUI::onBeginRender(const Frame& inFrame)
@@ -157,9 +151,10 @@ namespace Chicane
             return inFrame.hasDraws(DrawPolyType::e2D, DrawPolyMode::Fill);
         }
 
-        void LUI::ensureBackdrop(
-            RHI::Device* inDevice, std::uint32_t inIndex, std::uint32_t inWidth, std::uint32_t inHeight
-        )
+        void LUI::ensureBackdrop(RHI::Device*  inDevice,
+                                 std::uint32_t inIndex,
+                                 std::uint32_t inWidth,
+                                 std::uint32_t inHeight)
         {
             if (m_backdrops.size() <= inIndex)
             {
@@ -227,9 +222,7 @@ namespace Chicane
                 for (std::uint32_t slot = 0; slot < VIEW_TARGET_MAX; slot++)
                 {
                     RHI::Image image              = placeholder;
-                    const bool bSlotZeroAndHandle = static_cast<bool>(
-                        slot == 0 && rhi->sceneColor.handle && !m_backend->isOverlayPass()
-                    );
+                    const bool bSlotZeroAndHandle = static_cast<bool>(slot == 0 && rhi->sceneColor.handle);
 
                     if (bSlotZeroAndHandle)
                     {
@@ -247,8 +240,7 @@ namespace Chicane
                     }
 
                     resources.push_back(
-                        {RHI_BINDING_UI_VIEWS, RHI::BindingType::SampledImage, {}, image, rhi->linearSampler, slot}
-                    );
+                        {RHI_BINDING_UI_VIEWS, RHI::BindingType::SampledImage, {}, image, rhi->linearSampler, slot});
                 }
 
                 rhiReplaceGroup(device, m_groups, rhi->frameIndex, m_layout, resources);
@@ -328,14 +320,12 @@ namespace Chicane
                     if (bHasRunBackdrop)
                     {
                         endPass();
-                        rhi->commands->blitColor(
-                            rhi->presentColor,
-                            m_backdrops[rhi->frameIndex].image,
-                            static_cast<std::int32_t>(viewport.position.x),
-                            static_cast<std::int32_t>(viewport.position.y),
-                            width,
-                            height
-                        );
+                        rhi->commands->blitColor(rhi->presentColor,
+                                                 m_backdrops[rhi->frameIndex].image,
+                                                 static_cast<std::int32_t>(viewport.position.x),
+                                                 static_cast<std::int32_t>(viewport.position.y),
+                                                 width,
+                                                 height);
                     }
                     beginPass();
                     rhi->commands->drawIndexed(draw.indexCount, runCount, draw.indexStart, draw.vertexStart, runStart);

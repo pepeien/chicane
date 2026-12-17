@@ -15,9 +15,33 @@ namespace Chicane
         struct CHICANE_BOX MeshGroup
         {
         public:
+            bool isValid() const;
+            bool hasMaterial() const;
+            const String& getId() const;
+            void setId(const String& inId);
+            const String& getBone() const;
+            void setBone(const String& inBone);
+            const AssetReference& getModel() const;
+            void setModel(const XmlNode& inNode, const FileSystem::Path& inBase = {});
+            void setModel(const String& inSource, const String& inReference);
+            const AssetReference& getMaterial() const;
+            void setMaterial(const AssetReference& inValue);
+            void setMaterial(const XmlNode& inNode, const FileSystem::Path& inBase = {});
+            void setMaterial(const String& inSource, const String& inReference);
+            void saveMaterial(XmlNode& outNode) const;
+            const Transform& getTransform() const;
+            const Mat4& getModelMatrix() const;
+            void setTransform(const Transform& inTransform);
+            void setTransform(const XmlNode& inNode);
+            void saveTransform(XmlNode& outNode) const;
+            float getEmissiveStrength() const;
+            void setEmissiveStrength(float inValue);
+            float getTileSize() const;
+            void setTileSize(float inValue);
+
+        public:
             // Tag
             static constexpr inline const char* TAG = "Group";
-
             // Attributes
             static constexpr inline const char* ID_ATTRIBUTE_NAME                = "id";
             static constexpr inline const char* BONE_ATTRIBUTE_NAME              = "bone";
@@ -26,38 +50,6 @@ namespace Chicane
             static constexpr inline const char* SCALE_ATTRIBUTE_NAME             = "scale";
             static constexpr inline const char* EMISSIVE_STRENGTH_ATTRIBUTE_NAME = "emissiveStrength";
             static constexpr inline const char* TILE_SIZE_ATTRIBUTE_NAME         = "tileSize";
-
-        public:
-            bool isValid() const;
-
-            const String& getId() const;
-            void setId(const String& inId);
-
-            const String& getBone() const;
-            void setBone(const String& inBone);
-
-            const AssetReference& getModel() const;
-            void setModel(const XmlNode& inNode, const FileSystem::Path& inBase = {});
-            void setModel(const String& inSource, const String& inReference);
-
-            bool hasMaterial() const;
-            const AssetReference& getMaterial() const;
-            void setMaterial(const AssetReference& inValue);
-            void setMaterial(const XmlNode& inNode, const FileSystem::Path& inBase = {});
-            void setMaterial(const String& inSource, const String& inReference);
-            void saveMaterial(XmlNode& outNode) const;
-
-            const Transform& getTransform() const;
-            const Mat4& getModelMatrix() const;
-            void setTransform(const Transform& inTransform);
-            void setTransform(const XmlNode& inNode);
-            void saveTransform(XmlNode& outNode) const;
-
-            float getEmissiveStrength() const;
-            void setEmissiveStrength(float inValue);
-
-            float getTileSize() const;
-            void setTileSize(float inValue);
 
         private:
             String         m_id               = "";

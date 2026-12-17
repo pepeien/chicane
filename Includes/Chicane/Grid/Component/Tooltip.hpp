@@ -16,20 +16,6 @@ namespace Chicane
         class CHICANE_GRID Tooltip : public Container
         {
         public:
-            // Tag
-            static constexpr inline const char* TAG_ID = "Tooltip";
-
-            // Attributes
-            static constexpr inline const char* ANCHOR_ID_ATTRIBUTE_NAME         = "anchorId";
-            static constexpr inline const char* TITLE_ATTRIBUTE_NAME             = "title";
-            static constexpr inline const char* IS_OPEN_ATTRIBUTE_NAME           = "isOpen";
-            static constexpr inline const char* ON_CLOSE_ATTRIBUTE_NAME          = "onClose";
-            static constexpr inline const char* DESCRIPTION_DELAY_ATTRIBUTE_NAME = "contentDelay";
-
-            // Values
-            static constexpr inline const float DEFAULT_CONTENT_DELAY_IN_MS = 400.0f;
-
-        public:
             CH_CONSTRUCTOR()
             Tooltip(const XmlNode& inNode);
 
@@ -39,7 +25,6 @@ namespace Chicane
         protected:
             void onTick(float inDeltaTime) override;
             void onRefresh() override;
-
             void refreshPosition() override;
 
         public:
@@ -47,31 +32,35 @@ namespace Chicane
             void dismiss();
 
         private:
+            bool isPinned() const;
+            bool isAnchorHovered(const Component* inAnchor) const;
             void refreshAttributes();
             void refreshVisibility();
-            bool isPinned() const;
             Component* findAnchor() const;
-            bool isAnchorHovered(const Component* inAnchor) const;
 
         public:
             CH_FIELD()
-            String anchorId;
-
-            CH_FIELD()
-            String title;
-
-            CH_FIELD()
             bool bHasTitle;
-
             CH_FIELD()
             bool bHasContent;
-
             CH_FIELD()
             bool bIsVisible;
-
+            // Tag
+            static constexpr inline const char* TAG_ID = "Tooltip";
+            // Attributes
+            static constexpr inline const char* ANCHOR_ID_ATTRIBUTE_NAME         = "anchorId";
+            static constexpr inline const char* TITLE_ATTRIBUTE_NAME             = "title";
+            static constexpr inline const char* IS_OPEN_ATTRIBUTE_NAME           = "isOpen";
+            static constexpr inline const char* ON_CLOSE_ATTRIBUTE_NAME          = "onClose";
+            static constexpr inline const char* DESCRIPTION_DELAY_ATTRIBUTE_NAME = "contentDelay";
+            // Values
+            static constexpr inline const float DEFAULT_CONTENT_DELAY_IN_MS = 400.0f;
+            CH_FIELD()
+            String anchorId;
+            CH_FIELD()
+            String title;
             CH_FIELD()
             String panelState;
-
             CH_FIELD()
             float contentDelay;
         };

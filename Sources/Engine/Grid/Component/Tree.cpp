@@ -168,20 +168,14 @@ namespace Chicane
 
             const std::vector<Component*>& neighbours = m_parent->getChildren();
 
-            const std::size_t location = std::find_if(
-                                             neighbours.begin(),
-                                             neighbours.end(),
-                                             [&](Component* children) { return children == this; }
-                                         ) -
+            const std::size_t location = std::find_if(neighbours.begin(),
+                                                      neighbours.end(),
+                                                      [&](Component* children) { return children == this; }) -
                                          neighbours.begin();
 
-            return neighbours.at(
-                std::clamp(
-                    static_cast<std::size_t>(location + inJumps),
-                    static_cast<std::size_t>(0),
-                    neighbours.size() - 1
-                )
-            );
+            return neighbours.at(std::clamp(static_cast<std::size_t>(location + inJumps),
+                                            static_cast<std::size_t>(0),
+                                            neighbours.size() - 1));
         }
 
         bool Component::hasChildren() const

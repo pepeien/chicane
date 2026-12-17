@@ -15,18 +15,6 @@ namespace Chicane
         class CHICANE_GRID ButtonCheck : public Container
         {
         public:
-            // Tag
-            static constexpr inline const char* TAG_ID = "Button::Check";
-
-            // Attributes
-            static constexpr inline const char* CHECKED_ATTRIBUTE_NAME  = "checked";
-            static constexpr inline const char* ON_INPUT_ATTRIBUTE_NAME = "onInput";
-
-            // Values
-            static constexpr inline const char* STATE_CHECKED = "checked";
-            static constexpr inline const char* STATE_IDLE    = "idle";
-
-        public:
             CH_CONSTRUCTOR()
             ButtonCheck(const XmlNode& inNode);
 
@@ -40,25 +28,30 @@ namespace Chicane
         public:
             CH_FUNCTION()
             void toggle();
-
             CH_FUNCTION()
             void check();
-
             CH_FUNCTION()
             void uncheck();
 
         private:
+            bool parseChecked(const String& inValue, bool bInFallback) const;
             void setChecked(bool bInIsChecked);
             void refreshChecked();
             void refreshState();
             void commit();
             void emitInput();
-            bool parseChecked(const String& inValue, bool bInFallback) const;
 
         public:
             CH_FIELD()
             bool bIsChecked;
-
+            // Tag
+            static constexpr inline const char* TAG_ID = "Button::Check";
+            // Attributes
+            static constexpr inline const char* CHECKED_ATTRIBUTE_NAME  = "checked";
+            static constexpr inline const char* ON_INPUT_ATTRIBUTE_NAME = "onInput";
+            // Values
+            static constexpr inline const char* STATE_CHECKED = "checked";
+            static constexpr inline const char* STATE_IDLE    = "idle";
             CH_FIELD()
             String checkState;
 

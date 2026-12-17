@@ -1,13 +1,14 @@
 #pragma once
 
 #include "Chicane/Core/String.hpp"
+#include "Chicane/Runtime/Scene/Object.hpp"
 
 namespace Chicane
 {
-    class Object;
 
     struct SceneEventToken
     {
+
     public:
         Object* object = nullptr;
         String  name   = {};

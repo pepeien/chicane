@@ -22,7 +22,6 @@ namespace Chicane
         inline EventSubscription(EmptyCallback inNext, ErrorCallback inError, CompleteCallback inComplete)
             : EventSubscription([inNext](const T&) { inNext(); }, inError, inComplete)
         {}
-
         inline EventSubscription(NextCallback inNext, ErrorCallback inError, CompleteCallback inComplete)
             : m_state(std::make_shared<EventSubscriptionState<T>>())
         {
@@ -30,14 +29,13 @@ namespace Chicane
             m_state->error    = inError;
             m_state->complete = inComplete;
         }
-
         inline EventSubscription()
             : m_state(std::make_shared<EventSubscriptionState<T>>())
         {}
 
     public:
+        inline bool isCompleted() const { return !m_state || m_state->bIsCompleted; }
         inline EventSubscription<T> next() { return next(nullptr); }
-
         inline EventSubscription<T> next(const T& inData)
         {
             if (isCompleted())
@@ -52,7 +50,6 @@ namespace Chicane
 
             return *this;
         }
-
         inline EventSubscription<T> error(const String& inMessage)
         {
             if (isCompleted())
@@ -67,9 +64,6 @@ namespace Chicane
 
             return *this;
         }
-
-        inline bool isCompleted() const { return !m_state || m_state->bIsCompleted; }
-
         inline EventSubscription<T> complete()
         {
             if (isCompleted())

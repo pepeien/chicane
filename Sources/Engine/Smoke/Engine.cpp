@@ -30,6 +30,8 @@ namespace Chicane
         {
             CH_TRACER_SCOPE_NAMED("Effects");
 
+            std::lock_guard<std::mutex> lock(m_mutex);
+
             for (std::unique_ptr<System>& system : m_systems)
             {
                 if (system)
@@ -43,6 +45,8 @@ namespace Chicane
 
         void Engine::clear()
         {
+            std::lock_guard<std::mutex> lock(m_mutex);
+
             m_systems.clear();
         }
 
@@ -77,12 +81,16 @@ namespace Chicane
                 }
 
                 system->setPlayInfo(inPlay);
+
+                std::lock_guard<std::mutex> lock(m_mutex);
                 m_systems.emplace_back(system);
             }
         }
 
         Particle::List Engine::getParticles() const
         {
+            std::lock_guard<std::mutex> lock(m_mutex);
+
             Particle::List result;
             for (const std::unique_ptr<System>& system : m_systems)
             {

@@ -18,8 +18,8 @@ namespace Chicane
             using List = std::vector<Light>;
 
         public:
-            LightType          type        = LightType::Directional;
             bool               bCanCastShadows = false;
+            LightType          type        = LightType::Directional;
             Vec3               color       = Vec3(1.0f);
             float              intensity   = 1.0f;
             float              range       = 50.0f;

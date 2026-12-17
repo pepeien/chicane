@@ -5,6 +5,7 @@
 #include <vector>
 
 #include "Chicane/Box.hpp"
+#include "Chicane/Box/Asset.hpp"
 
 #include "Chicane/Core/FileSystem.hpp"
 #include "Chicane/Core/Mailbox.hpp"
@@ -14,7 +15,6 @@ namespace Chicane
     namespace Box
     {
         class Engine;
-        class Asset;
 
         class CHICANE_BOX AssetService
         {
@@ -24,8 +24,8 @@ namespace Chicane
             AssetService() = default;
 
         public:
-            void enqueue(Engine& inEngine, const FileSystem::Path& inFilePath);
             bool isPending(const FileSystem::Path& inFilePath) const;
+            void enqueue(Engine& inEngine, const FileSystem::Path& inFilePath);
             void queueNotify(const Asset* inAsset);
             void drain(std::vector<const Asset*>& outReady);
 

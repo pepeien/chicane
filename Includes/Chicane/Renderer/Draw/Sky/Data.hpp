@@ -12,11 +12,11 @@ namespace Chicane
         struct CHICANE_RENDERER DrawSkyData : public DrawData
         {
         public:
+            bool                bIsVisible = true;
             Draw::Reference     model    = "";
             Draw::ReferenceList textures = {};
             DrawSkyKind         kind     = DrawSkyKind::Cube;
             float               exposure = 1.0f;
-            bool                bIsVisible = true;
         };
     }
 }

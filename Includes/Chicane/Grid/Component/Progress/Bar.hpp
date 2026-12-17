@@ -14,13 +14,6 @@ namespace Chicane
         class CHICANE_GRID ProgressBar : public Container
         {
         public:
-            // Tag
-            static constexpr inline const char* TAG_ID = "Progress::Bar";
-
-            // Attributes
-            static constexpr inline const char* PERCENTAGE_ATTRIBUTE_NAME = "percentage"; // [`0.0`, `100.0`]
-
-        public:
             CH_CONSTRUCTOR()
             ProgressBar(const XmlNode& inNode);
 
@@ -31,6 +24,10 @@ namespace Chicane
             void refreshPercentage();
 
         public:
+            // Tag
+            static constexpr inline const char* TAG_ID = "Progress::Bar";
+            // Attributes
+            static constexpr inline const char* PERCENTAGE_ATTRIBUTE_NAME = "percentage"; // [`0.0`, `100.0`]
             CH_FIELD()
             float percentage;
         };

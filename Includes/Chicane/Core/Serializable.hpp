@@ -21,16 +21,16 @@ namespace Chicane
         using AttributeCallback     = std::function<void(const String&)>;
         using AttributeObservable   = EventObservable<String>;
         using AttributeSubscription = EventSubscription<String>;
-
         using Watchers = std::unordered_map<String, AttributeObservable>;
 
     public:
         Serializable();
         virtual ~Serializable() = default;
-
         Serializable(const Serializable&)            = delete;
-        Serializable& operator=(const Serializable&) = delete;
         Serializable(Serializable&&)                 = default;
+
+    public:
+        Serializable& operator=(const Serializable&) = delete;
         Serializable& operator=(Serializable&&)      = default;
 
     public:
@@ -40,40 +40,32 @@ namespace Chicane
         virtual void onAttributeChange(const String& inName, const String& inValue);
 
     public:
+        bool hasAttribute(const String& inName) const;
+        bool getBool(const String& inName, bool bInFallback) const;
         void load(const FileSystem::Path& inFilepath);
         void save();
         void save(const FileSystem::Path& inFilepath);
-
         void parse(const XmlNode& inNode);
         XmlNode createRoot(const String& inName);
-
         const FileSystem::Path& getFilepath() const;
         void setFilepath(const FileSystem::Path& inFilepath);
-
         const XmlDocument& getDocument() const;
         XmlDocument& getDocument();
-
         const XmlNode& getSource() const;
         XmlNode& getSource();
-
         const AttributeMap& getAttributes() const;
-        bool hasAttribute(const String& inName) const;
         const String& getAttribute(const String& inName) const;
         void setAttribute(const String& inName, const String& inValue);
         void removeAttribute(const String& inName);
-
         float getFloat(const String& inName, float inFallback) const;
-        bool getBool(const String& inName, bool bInFallback) const;
         std::uint32_t getUint(const String& inName, std::uint32_t inFallback) const;
         String getString(const String& inName, const String& inFallback) const;
         Vec3 getVec3(const String& inName, const Vec3& inFallback) const;
         Vec4 getColor(const String& inName, const Vec4& inFallback) const;
-
         AttributeSubscription watchAttribute(const String& inName, const AttributeCallback& inCallback);
 
     protected:
         void bindSource(const XmlNode& inNode);
-
         void syncAttributes();
         void emitAttribute(const String& inName, const String& inValue);
         void writeAttributesToSource();

@@ -446,9 +446,9 @@ namespace Chicane
             m_variables[inId] = std::move(inValue);
         }
 
-        void Component::syncForLoop(
-            const String& inVariableId, const ReflectionFieldAccessor& inAccessor, const void* inInstance
-        )
+        void Component::syncForLoop(const String&                  inVariableId,
+                                    const ReflectionFieldAccessor& inAccessor,
+                                    const void*                    inInstance)
         {
             if (!hasParent())
             {

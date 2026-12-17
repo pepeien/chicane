@@ -700,9 +700,10 @@ namespace Chicane
             }
         }
 
-        void Scrollable::syncScrollBarPart(
-            ScrollBar* inPart, const Bounds2D& inBox, const Color::Rgba& inColor, float inDepthBias
-        )
+        void Scrollable::syncScrollBarPart(ScrollBar*         inPart,
+                                           const Bounds2D&    inBox,
+                                           const Color::Rgba& inColor,
+                                           float              inDepthBias)
         {
             if (!inPart)
             {

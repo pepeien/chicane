@@ -5,15 +5,16 @@
 #include "Chicane/Core/Time.hpp"
 
 #include "Chicane/Runtime.hpp"
+#include "Chicane/Runtime/Scene/Actor.hpp"
+#include "Chicane/Runtime/Scene/Object.hpp"
 
 namespace Chicane
 {
-    class Actor;
-    class Object;
 
     CH_TYPE(Type = (Manual), Alias = (Trace))
     struct CHICANE_RUNTIME SceneTraceResponse
     {
+
     public:
         CH_FUNCTION()
         const Vec3& getLocation() const { return location; }

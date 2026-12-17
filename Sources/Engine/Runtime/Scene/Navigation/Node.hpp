@@ -7,9 +7,9 @@ namespace Chicane
         struct Node
         {
         public:
+            bool  bIsClosed = false;
             float g      = 0.0f;
             int   parent = -1;
-            bool  bIsClosed = false;
         };
     }
 }

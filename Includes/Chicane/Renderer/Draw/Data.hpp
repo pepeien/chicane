@@ -10,8 +10,8 @@ namespace Chicane
         struct CHICANE_RENDERER DrawData
         {
         public:
-            Draw::Reference reference   = "";
             bool            bIsVolatile = false;
+            Draw::Reference reference   = "";
         };
     }
 }

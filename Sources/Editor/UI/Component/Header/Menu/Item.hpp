@@ -18,17 +18,13 @@ namespace Editor
 
     public:
         CH_FIELD()
+        bool bIsChecked;
+        CH_FIELD()
         Chicane::String label;
-
         CH_FIELD()
         Chicane::String shortcut;
-
         CH_FIELD()
         Chicane::String action;
-
-        CH_FIELD()
-        bool bIsChecked;
-
         CH_FIELD()
         List children;
     };

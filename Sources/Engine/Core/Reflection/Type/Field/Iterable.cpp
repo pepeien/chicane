@@ -2,14 +2,12 @@
 
 namespace Chicane
 {
-    ReflectionFieldIterable::ReflectionFieldIterable(
-        String           inElementTypeName,
-        TypeIndex        inElementIndex,
-        std::size_t      inElementSize,
-        SizeFunction     inSizeFunction,
-        AtFunction       inAtFunction,
-        SnapshotFunction inSnapshotFunction
-    )
+    ReflectionFieldIterable::ReflectionFieldIterable(String           inElementTypeName,
+                                                     TypeIndex        inElementIndex,
+                                                     std::size_t      inElementSize,
+                                                     SizeFunction     inSizeFunction,
+                                                     AtFunction       inAtFunction,
+                                                     SnapshotFunction inSnapshotFunction)
         : elementTypeName(std::move(inElementTypeName)),
           elementIndex(std::move(inElementIndex)),
           elementSize(inElementSize),

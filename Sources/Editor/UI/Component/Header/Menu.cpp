@@ -17,10 +17,8 @@ namespace Editor
     {
         import <HeaderMenu>();
 
-        load(
-            "Assets/Editor/UI/Components/Header/Menu/Index.grid",
-            "Assets/Editor/UI/Components/Header/Menu/Index.decal"
-        );
+        load("Assets/Editor/UI/Components/Header/Menu/Index.grid",
+             "Assets/Editor/UI/Components/Header/Menu/Index.decal");
     }
 
     void HeaderMenu::refresh()

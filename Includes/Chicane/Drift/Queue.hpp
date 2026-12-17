@@ -19,26 +19,20 @@ namespace Chicane
             Queue();
 
         public:
+            bool has(const String& inName) const;
+            bool isPlaying() const;
+            bool isIdle() const;
             void add(const Clip& inClip);
             void remove(const String& inName);
             void clear();
-
-            bool has(const String& inName) const;
             const Clip* get(const String& inName) const;
-
             void play(const String& inName);
             void enqueue(const String& inName);
             void stop();
-
             void tick(float inDeltaTime);
-
-            bool isPlaying() const;
-            bool isIdle() const;
             const String& getPlaying() const;
-
             Player* getPlayer();
             const Player* getPlayer() const;
-
             std::vector<float> sample(const String& inTrack) const;
 
         private:

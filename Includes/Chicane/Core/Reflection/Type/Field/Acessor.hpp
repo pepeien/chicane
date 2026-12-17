@@ -32,7 +32,6 @@ namespace Chicane
 
     public:
         bool isValid() const;
-
         template <typename T>
         bool isType() const
         {
@@ -43,7 +42,6 @@ namespace Chicane
 
             return typeIndex.value() == std::type_index(typeid(T));
         }
-
         template <typename T>
         const T* getValue(const void* inInstance) const
         {
@@ -56,7 +54,6 @@ namespace Chicane
 
             return addr ? reinterpret_cast<const T*>(addr) : nullptr;
         }
-
         template <typename T>
         T* getValue(void* inInstance) const
         {
@@ -69,7 +66,6 @@ namespace Chicane
 
             return addr ? reinterpret_cast<T*>(addr) : nullptr;
         }
-
         template <typename T>
         const T& get(const void* inInstance) const
         {
@@ -83,7 +79,6 @@ namespace Chicane
 
             return *reinterpret_cast<const T*>(addr);
         }
-
         template <typename T>
         void set(void* inInstance, const T& inValue) const
         {
@@ -97,17 +92,12 @@ namespace Chicane
 
             *reinterpret_cast<T*>(addr) = inValue;
         }
-
         const char* address(const void* inInstance) const;
         char* address(void* inInstance) const;
-
         void* ptr(void* inInstance) const;
         const void* ptr(const void* inInstance) const;
-
         String toString(const void* inInstance) const;
-
         const String& getName() const;
-
         std::size_t getSize(const void* inInstance) const;
         ReflectionFieldAccessor getElement(const void* inInstance, std::size_t inIndex) const;
         ReflectionFieldAccessor bind(const void* inInstance) const;
@@ -124,10 +114,12 @@ namespace Chicane
                 );
             }
         }
-
         const void* containerPtr(const void* inInstance) const;
 
     public:
+        bool                           bNeedsDeref;
+        bool                           bIsIterable;
+        bool                           bIsTransient;
         std::size_t                    offset;
         std::size_t                    ptrOffset;
         std::size_t                    size;
@@ -135,10 +127,7 @@ namespace Chicane
         String                         typeName;
         ReflectionFieldInfo::TypeIndex typeIndex;
         ReflectionFieldInfo::TypeIndex elementIndex;
-        bool                           bNeedsDeref;
-        bool                           bIsIterable;
         ReflectionFieldIterable        iterable;
         const void*                    boundInstance;
-        bool                           bIsTransient;
     };
 }

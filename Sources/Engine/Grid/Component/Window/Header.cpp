@@ -10,10 +10,8 @@ namespace Chicane
             : Container(inNode),
               label(String::sEmpty())
         {
-            load(
-                "Assets/Engine/UI/Components/Window/Header/Index.grid",
-                "Assets/Engine/UI/Components/Window/Header/Index.decal"
-            );
+            load("Assets/Engine/UI/Components/Window/Header/Index.grid",
+                 "Assets/Engine/UI/Components/Window/Header/Index.decal");
 
             watchAttribute(LABEL_ATTRIBUTE_NAME, [this](const String& inValue) { label = parseText(inValue).trim(); });
         }

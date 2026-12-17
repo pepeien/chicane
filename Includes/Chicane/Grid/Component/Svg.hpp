@@ -20,6 +20,29 @@ namespace Chicane
         class CHICANE_GRID Svg : public Component
         {
         public:
+            CH_CONSTRUCTOR()
+            Svg(const XmlNode& inNode);
+            ~Svg() override;
+
+        public:
+            void refresh() override;
+
+        protected:
+            void onRefresh() override;
+            void refreshSize() override;
+            void refreshPosition() override;
+
+        protected:
+            void refreshPeripherals();
+            void invalidateGeometry();
+
+        private:
+            void applySizeAttributes();
+            void rebuildShapes();
+            void syncShapes();
+            SvgShape* acquireShape(std::size_t inIndex);
+
+        public:
             // Tag
             static constexpr inline const char* TAG_ID           = "Svg";
             static constexpr inline const char* SVG_TAG          = "svg";
@@ -34,7 +57,6 @@ namespace Chicane
             static constexpr inline const char* POLYLINE_TAG     = "polyline";
             static constexpr inline const char* POLYGON_TAG      = "polygon";
             static constexpr inline const char* NAMESPACE_PREFIX = "svg";
-
             // Attributes
             static constexpr inline const char* WIDTH_ATTRIBUTE_NAME      = "width";
             static constexpr inline const char* HEIGHT_ATTRIBUTE_NAME     = "height";
@@ -56,18 +78,15 @@ namespace Chicane
             static constexpr inline const char* VISIBILITY_ATTRIBUTE_NAME = "visibility";
             static constexpr inline const char* DISPLAY_NONE              = "none";
             static constexpr inline const char* VISIBILITY_HIDDEN         = "hidden";
-
             static constexpr inline const char* TRANSFORM_MATRIX    = "matrix";
             static constexpr inline const char* TRANSFORM_TRANSLATE = "translate";
             static constexpr inline const char* TRANSFORM_SCALE     = "scale";
             static constexpr inline const char* TRANSFORM_ROTATE    = "rotate";
             static constexpr inline const char* TRANSFORM_SKEW_X    = "skewx";
             static constexpr inline const char* TRANSFORM_SKEW_Y    = "skewy";
-
             // Values
             static constexpr inline const float UNSYNCED_SCALE          = -1.0f;
             static constexpr inline const int   NAMESPACE_PREFIX_LENGTH = 3;
-
             static constexpr inline const int   BEZIER_SEGMENTS           = 8;
             static constexpr inline const int   MATRIX_PARAM_COUNT        = 6;
             static constexpr inline const int   ROTATE_ORIGIN_PARAM_COUNT = 3;
@@ -81,29 +100,6 @@ namespace Chicane
             static constexpr inline const float ARC_CUBIC_OFFSET          = 4.0f;
             static constexpr inline const float ARC_CUBIC_SCALE           = 3.0f;
             static constexpr inline const float HOMOGENEOUS               = 1.0f;
-
-        public:
-            CH_CONSTRUCTOR()
-            Svg(const XmlNode& inNode);
-
-            ~Svg() override;
-
-        public:
-            void refresh() override;
-
-        protected:
-            void refreshPeripherals();
-            void onRefresh() override;
-            void refreshSize() override;
-            void refreshPosition() override;
-            void invalidateGeometry();
-
-        private:
-            void applySizeAttributes();
-
-            void rebuildShapes();
-            void syncShapes();
-            SvgShape* acquireShape(std::size_t inIndex);
 
         private:
             Vec2                   m_intrinsic;

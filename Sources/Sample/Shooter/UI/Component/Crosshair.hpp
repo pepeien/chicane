@@ -10,9 +10,6 @@ CH_TYPE(Type = (Manual), Alias = (Sample::Crosshair))
 class Crosshair : public Chicane::Grid::Container
 {
 public:
-    static constexpr inline const char* SETTINGS_ATTRIBUTE_NAME = "settings";
-
-public:
     CH_CONSTRUCTOR()
     Crosshair(const Chicane::XmlNode& inNode);
 
@@ -23,6 +20,7 @@ private:
     void refreshSettings();
 
 public:
+    static constexpr inline const char* SETTINGS_ATTRIBUTE_NAME = "settings";
     CH_FIELD()
     CrosshairSetting settings;
 };

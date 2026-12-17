@@ -10,14 +10,13 @@
 #include <Chicane/Grid/Component/Viewport.hpp>
 #include <Chicane/Runtime/Instance.hpp>
 
-#include "Editor/Application.hpp"
 #include "Editor/Scene.hpp"
+#include "Editor/Tool.hpp"
 
 namespace Editor
 {
     static void viewBasis(
-        float inYaw, float inPitch, Chicane::Vec3& outRight, Chicane::Vec3& outUp, Chicane::Vec3& outForward
-    )
+        float inYaw, float inPitch, Chicane::Vec3& outRight, Chicane::Vec3& outUp, Chicane::Vec3& outForward)
     {
         const Chicane::QuatFloat orientation =
             Chicane::Rotator(0.0f, 0.0f, inYaw).get() * Chicane::Rotator(inPitch, 0.0f, 0.0f).get();
@@ -104,16 +103,12 @@ namespace Editor
 
         const auto bindMouse = [this, inController](Chicane::Input::MouseButton inButton)
         {
-            inController->bindEvent(
-                inButton,
-                Chicane::Input::Status::Pressed,
-                [this, inButton]() { onMouseButton(inButton, true); }
-            );
-            inController->bindEvent(
-                inButton,
-                Chicane::Input::Status::Released,
-                [this, inButton]() { onMouseButton(inButton, false); }
-            );
+            inController->bindEvent(inButton,
+                                    Chicane::Input::Status::Pressed,
+                                    [this, inButton]() { onMouseButton(inButton, true); });
+            inController->bindEvent(inButton,
+                                    Chicane::Input::Status::Released,
+                                    [this, inButton]() { onMouseButton(inButton, false); });
         };
         bindMouse(Chicane::Input::MouseButton::Left);
         bindMouse(Chicane::Input::MouseButton::Middle);
@@ -121,16 +116,12 @@ namespace Editor
 
         const auto bindModifier = [this, inController](Chicane::Input::KeyboardButton inButton)
         {
-            inController->bindEvent(
-                inButton,
-                Chicane::Input::Status::Pressed,
-                [this, inButton]() { onModifierKey(inButton, true); }
-            );
-            inController->bindEvent(
-                inButton,
-                Chicane::Input::Status::Released,
-                [this, inButton]() { onModifierKey(inButton, false); }
-            );
+            inController->bindEvent(inButton,
+                                    Chicane::Input::Status::Pressed,
+                                    [this, inButton]() { onModifierKey(inButton, true); });
+            inController->bindEvent(inButton,
+                                    Chicane::Input::Status::Released,
+                                    [this, inButton]() { onModifierKey(inButton, false); });
         };
         bindModifier(Chicane::Input::KeyboardButton::LShift);
         bindModifier(Chicane::Input::KeyboardButton::RShift);
@@ -371,14 +362,10 @@ namespace Editor
                 return false;
             }
 
-            return gizmo->isDragging() ||
-                   (has(Chicane::Input::MouseButton::Left) && gizmo->isHandleHovered());
+            return gizmo->isDragging() || (has(Chicane::Input::MouseButton::Left) && gizmo->isHandleHovered());
         };
 
-        if (
-            blocks(Application::sInstance().getViewerScene()) ||
-            blocks(Application::sInstance().getHomeScene())
-        )
+        if (blocks(Tool::sInstance().getViewerScene()) || blocks(Tool::sInstance().getHomeScene()))
         {
             return;
         }
@@ -450,7 +437,7 @@ namespace Editor
 
     bool Navigation::isViewportHovered() const
     {
-        std::shared_ptr<Chicane::Grid::View> view = Application::sInstance().getView();
+        std::shared_ptr<Chicane::Grid::View> view = Tool::sInstance().getView();
         if (!view)
         {
             return true;

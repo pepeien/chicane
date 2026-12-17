@@ -112,11 +112,9 @@ namespace Chicane
 
     bool ProgramParam::hasFlag(const String& inValue) const
     {
-        return std::find_if(
-                   m_flags.begin(),
-                   m_flags.end(),
-                   [&inValue](const String& inFlag) { return inFlag.equals(inValue); }
-               ) != m_flags.end();
+        return std::find_if(m_flags.begin(),
+                            m_flags.end(),
+                            [&inValue](const String& inFlag) { return inFlag.equals(inValue); }) != m_flags.end();
     }
 
     const ProgramParam::Flags& ProgramParam::getFlags() const

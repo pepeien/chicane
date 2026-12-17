@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Chicane/Grid.hpp"
+#include "Chicane/Grid/Component.hpp"
 
 struct lua_State;
 
@@ -8,7 +9,6 @@ namespace Chicane
 {
     namespace Grid
     {
-        class Component;
 
         namespace Types
         {

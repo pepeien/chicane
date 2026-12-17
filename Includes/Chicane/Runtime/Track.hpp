@@ -6,13 +6,13 @@
 #include "Chicane/Core/Xml.hpp"
 
 #include "Chicane/Runtime.hpp"
+#include "Chicane/Runtime/Scene.hpp"
+#include "Chicane/Runtime/Scene/Actor.hpp"
+#include "Chicane/Runtime/Scene/Component.hpp"
+#include "Chicane/Runtime/Scene/Object.hpp"
 
 namespace Chicane
 {
-    class Actor;
-    class Component;
-    class Object;
-    class Scene;
 
     namespace Track
     {
@@ -48,5 +48,7 @@ namespace Chicane
 
         CHICANE_RUNTIME void open(Scene& inScene, const FileSystem::Path& inFilepath);
         CHICANE_RUNTIME void save(const Scene& inScene, const FileSystem::Path& inFilepath);
+        CHICANE_RUNTIME XmlDocument capture(const Scene& inScene);
+        CHICANE_RUNTIME void restore(Scene& inScene, const XmlDocument& inDocument);
     }
 }

@@ -8,13 +8,13 @@ namespace Chicane
     {
     public:
         TracerScope(const TracerScope&)            = delete;
-        TracerScope& operator=(const TracerScope&) = delete;
-
         explicit TracerScope(const TracerLocation* inLocation)
             : m_zone(TracerZone::sBegin(inLocation))
         {}
-
         ~TracerScope() { TracerZone::sEnd(m_zone); }
+
+    public:
+        TracerScope& operator=(const TracerScope&) = delete;
 
     private:
         TracerZone m_zone;

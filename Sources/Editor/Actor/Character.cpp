@@ -1,6 +1,8 @@
 #include "Editor/Actor/Character.reflected.hpp"
 
+#include <Chicane/Runtime/Instance.hpp>
 #include <Chicane/Runtime/Scene.hpp>
+#include <Chicane/Runtime/Scene/Component/Camera.hpp>
 
 namespace Editor
 {
@@ -32,5 +34,23 @@ namespace Editor
     void Character::onControlAttachment()
     {
         m_navigation.bind(m_controller);
+
+        if (!m_camera)
+        {
+            return;
+        }
+
+        m_camera->activate();
+
+        Chicane::Scene* scene = getScene();
+        if (!scene)
+        {
+            return;
+        }
+
+        if (Chicane::Instance* instance = scene->getInstance())
+        {
+            instance->setViewTarget("View", m_camera, scene);
+        }
     }
 }

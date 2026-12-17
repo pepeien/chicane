@@ -10,9 +10,9 @@ namespace Chicane
         struct CHICANE_RENDERER TextureStreamerPriority
         {
         public:
+            bool     bIsPinned  = false;
             Draw::Id id       = Draw::InvalidId;
             float    screenPx = 0.0f;
-            bool     bIsPinned  = false;
         };
     }
 }

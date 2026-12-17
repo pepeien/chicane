@@ -32,12 +32,10 @@ namespace Chicane
         const float cosineZ = std::cos(z);
         const float sineZ   = std::sin(z);
 
-        return QuatFloat(
-            (cosineX * cosineY * cosineZ) + (sineX * sineY * sineZ),
-            (sineX * cosineY * cosineZ) - (cosineX * sineY * sineZ),
-            (cosineX * sineY * cosineZ) + (sineX * cosineY * sineZ),
-            (cosineX * cosineY * sineZ) - (sineX * sineY * cosineZ)
-        );
+        return QuatFloat((cosineX * cosineY * cosineZ) + (sineX * sineY * sineZ),
+                         (sineX * cosineY * cosineZ) - (cosineX * sineY * sineZ),
+                         (cosineX * sineY * cosineZ) + (sineX * cosineY * sineZ),
+                         (cosineX * cosineY * sineZ) - (sineX * sineY * cosineZ));
     }
 
     QuatFloat QuatFloat::sFromMatrix(const Mat3& inMatrix)
@@ -74,36 +72,28 @@ namespace Chicane
         switch (biggest)
         {
         case 0:
-            return QuatFloat(
-                biggestValue,
-                (inMatrix[1][2] - inMatrix[2][1]) * multiplier,
-                (inMatrix[2][0] - inMatrix[0][2]) * multiplier,
-                (inMatrix[0][1] - inMatrix[1][0]) * multiplier
-            );
+            return QuatFloat(biggestValue,
+                             (inMatrix[1][2] - inMatrix[2][1]) * multiplier,
+                             (inMatrix[2][0] - inMatrix[0][2]) * multiplier,
+                             (inMatrix[0][1] - inMatrix[1][0]) * multiplier);
 
         case 1:
-            return QuatFloat(
-                (inMatrix[1][2] - inMatrix[2][1]) * multiplier,
-                biggestValue,
-                (inMatrix[0][1] + inMatrix[1][0]) * multiplier,
-                (inMatrix[2][0] + inMatrix[0][2]) * multiplier
-            );
+            return QuatFloat((inMatrix[1][2] - inMatrix[2][1]) * multiplier,
+                             biggestValue,
+                             (inMatrix[0][1] + inMatrix[1][0]) * multiplier,
+                             (inMatrix[2][0] + inMatrix[0][2]) * multiplier);
 
         case 2:
-            return QuatFloat(
-                (inMatrix[2][0] - inMatrix[0][2]) * multiplier,
-                (inMatrix[0][1] + inMatrix[1][0]) * multiplier,
-                biggestValue,
-                (inMatrix[1][2] + inMatrix[2][1]) * multiplier
-            );
+            return QuatFloat((inMatrix[2][0] - inMatrix[0][2]) * multiplier,
+                             (inMatrix[0][1] + inMatrix[1][0]) * multiplier,
+                             biggestValue,
+                             (inMatrix[1][2] + inMatrix[2][1]) * multiplier);
 
         default:
-            return QuatFloat(
-                (inMatrix[0][1] - inMatrix[1][0]) * multiplier,
-                (inMatrix[2][0] + inMatrix[0][2]) * multiplier,
-                (inMatrix[1][2] + inMatrix[2][1]) * multiplier,
-                biggestValue
-            );
+            return QuatFloat((inMatrix[0][1] - inMatrix[1][0]) * multiplier,
+                             (inMatrix[2][0] + inMatrix[0][2]) * multiplier,
+                             (inMatrix[1][2] + inMatrix[2][1]) * multiplier,
+                             biggestValue);
         }
     }
 
@@ -120,12 +110,10 @@ namespace Chicane
 
         if (cosine > 1.0f - std::numeric_limits<float>::epsilon())
         {
-            return QuatFloat(
-                inFrom.w + ((to.w - inFrom.w) * inAmount),
-                inFrom.x + ((to.x - inFrom.x) * inAmount),
-                inFrom.y + ((to.y - inFrom.y) * inAmount),
-                inFrom.z + ((to.z - inFrom.z) * inAmount)
-            );
+            return QuatFloat(inFrom.w + ((to.w - inFrom.w) * inAmount),
+                             inFrom.x + ((to.x - inFrom.x) * inAmount),
+                             inFrom.y + ((to.y - inFrom.y) * inAmount),
+                             inFrom.z + ((to.z - inFrom.z) * inAmount));
         }
 
         const float angle      = std::acos(cosine);
@@ -133,12 +121,10 @@ namespace Chicane
         const float fromWeight = std::sin((1.0f - inAmount) * angle) * inverse;
         const float toWeight   = std::sin(inAmount * angle) * inverse;
 
-        return QuatFloat(
-            (inFrom.w * fromWeight) + (to.w * toWeight),
-            (inFrom.x * fromWeight) + (to.x * toWeight),
-            (inFrom.y * fromWeight) + (to.y * toWeight),
-            (inFrom.z * fromWeight) + (to.z * toWeight)
-        );
+        return QuatFloat((inFrom.w * fromWeight) + (to.w * toWeight),
+                         (inFrom.x * fromWeight) + (to.x * toWeight),
+                         (inFrom.y * fromWeight) + (to.y * toWeight),
+                         (inFrom.z * fromWeight) + (to.z * toWeight));
     }
 
     QuatFloat QuatFloat::sLookAt(const Vec3& inDirection, const Vec3& inUp)

@@ -23,11 +23,9 @@ namespace Chicane
         {
             keyframes.push_back(inValue);
 
-            std::sort(
-                keyframes.begin(),
-                keyframes.end(),
-                [](const Keyframe& inLeft, const Keyframe& inRight) { return inLeft.time < inRight.time; }
-            );
+            std::sort(keyframes.begin(),
+                      keyframes.end(),
+                      [](const Keyframe& inLeft, const Keyframe& inRight) { return inLeft.time < inRight.time; });
         }
 
         void Track::addKeyframe(const Time& inTime, const std::vector<float>& inValue)

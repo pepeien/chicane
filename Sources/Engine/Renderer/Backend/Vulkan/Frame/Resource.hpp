@@ -17,6 +17,8 @@ namespace Chicane
         struct VulkanFrameResource
         {
         public:
+            bool isDirty() const { return m_bIsDirty; }
+            bool isEmpty() { return !m_frame.instance; }
             void setup(const VulkanBufferCreateInfo& inCreateInfo)
             {
                 m_frame.init(inCreateInfo);
@@ -30,7 +32,6 @@ namespace Chicane
 
                 m_bIsDirty = false;
             }
-
             void destroy(const vk::Device&)
             {
                 m_bIsDirty = true;
@@ -43,11 +44,7 @@ namespace Chicane
                 m_frame.destroy();
                 m_writeLocation = nullptr;
             }
-
-            bool isDirty() const { return m_bIsDirty; }
-
             void setAsDirty() { m_bIsDirty = true; }
-
             void copyToBuffer(const T* inData, std::size_t inSize)
             {
                 if (!m_writeLocation || !inData || inSize == 0 || m_allocationSize == 0)
@@ -60,15 +57,12 @@ namespace Chicane
                 m_bIsDirty = false;
             }
 
-            bool isEmpty() { return !m_frame.instance; }
-
         public:
             vk::DescriptorBufferInfo bufferInfo = {};
 
         private:
             // Status
             bool m_bIsDirty = true;
-
             // Memory
             std::size_t  m_allocationSize = 0;
             void*        m_writeLocation  = nullptr;

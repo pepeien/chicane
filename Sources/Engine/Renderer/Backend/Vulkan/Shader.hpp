@@ -12,8 +12,7 @@ namespace Chicane
         namespace VulkanShader
         {
             CHICANE_RENDERER vk::PipelineShaderStageCreateInfo initShaderStage(
-                const vk::Device& inLogicalDevice, const VulkanShaderStageCreateInfo& inCreateInfo
-            );
+                const vk::Device& inLogicalDevice, const VulkanShaderStageCreateInfo& inCreateInfo);
         }
     }
 }

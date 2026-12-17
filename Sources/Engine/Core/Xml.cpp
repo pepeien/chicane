@@ -133,11 +133,9 @@ namespace Chicane
 
             try
             {
-                return Vec3(
-                    std::stof(values.at(0).toStandard()),
-                    std::stof(values.at(1).toStandard()),
-                    std::stof(values.at(2).toStandard())
-                );
+                return Vec3(std::stof(values.at(0).toStandard()),
+                            std::stof(values.at(1).toStandard()),
+                            std::stof(values.at(2).toStandard()));
             }
             catch (const std::exception&)
             {
@@ -157,12 +155,10 @@ namespace Chicane
             {
                 const Color::Rgba rgba = Color::toRgba(value);
 
-                return Vec4(
-                    static_cast<float>(rgba.x) / COLOR_CHANNEL_MAX_VALUE,
-                    static_cast<float>(rgba.y) / COLOR_CHANNEL_MAX_VALUE,
-                    static_cast<float>(rgba.z) / COLOR_CHANNEL_MAX_VALUE,
-                    static_cast<float>(rgba.w) / COLOR_CHANNEL_MAX_VALUE
-                );
+                return Vec4(static_cast<float>(rgba.x) / COLOR_CHANNEL_MAX_VALUE,
+                            static_cast<float>(rgba.y) / COLOR_CHANNEL_MAX_VALUE,
+                            static_cast<float>(rgba.z) / COLOR_CHANNEL_MAX_VALUE,
+                            static_cast<float>(rgba.w) / COLOR_CHANNEL_MAX_VALUE);
             }
 
             const std::vector<String> values = value.split(',');
@@ -173,12 +169,10 @@ namespace Chicane
 
             try
             {
-                Vec4 result(
-                    std::stof(values.at(0).toStandard()),
-                    std::stof(values.at(1).toStandard()),
-                    std::stof(values.at(2).toStandard()),
-                    COLOR_ALPHA_DEFAULT_VALUE
-                );
+                Vec4 result(std::stof(values.at(0).toStandard()),
+                            std::stof(values.at(1).toStandard()),
+                            std::stof(values.at(2).toStandard()),
+                            COLOR_ALPHA_DEFAULT_VALUE);
 
                 if (values.size() > 3)
                 {

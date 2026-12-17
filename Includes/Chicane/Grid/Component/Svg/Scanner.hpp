@@ -15,11 +15,11 @@ namespace Chicane
             SvgScanner(const String& inValue);
 
         public:
-            void skip();
             bool done();
             bool hasNumber();
-            float number();
             bool flag();
+            void skip();
+            float number();
             char command();
 
         public:

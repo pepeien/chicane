@@ -20,17 +20,98 @@ namespace Chicane
     struct CHICANE_CORE String
     {
     public:
-        static constexpr inline const std::size_t npos = std::string::npos;
+        inline String() = default;
+        inline String(const char* value)
+            : m_value(value ? value : "")
+        {}
+        inline String(char value)
+            : m_value(1, value)
+        {}
+        inline String(size_t count, char ch)
+            : m_value(count, ch)
+        {}
+        inline String(const std::string& value)
+            : m_value(value)
+        {}
+        inline String(std::string&& value) noexcept
+            : m_value(std::move(value))
+        {}
+        inline String(const std::filesystem::path& p)
+            : m_value(p.string())
+        {}
+        inline explicit String(bool bInValue)
+            : m_value(bInValue ? "true" : "false")
+        {}
+        template <
+            typename T,
+            std::enable_if_t<std::is_integral_v<T> && !std::is_same_v<T, bool> && !std::is_same_v<T, char>, int> = 0
+        >
+        inline explicit String(T value)
+            : m_value(std::to_string(value))
+        {}
+        template <typename T, std::enable_if_t<std::is_floating_point_v<T>, int> = 0>
+        inline explicit String(T value)
+        {
+            char buffer[64];
+            std::snprintf(buffer, sizeof(buffer), "%g", static_cast<double>(value));
+            m_value = buffer;
+        }
+        template <typename InputIt, typename = std::enable_if_t<!std::is_integral_v<InputIt>>>
+        inline String(InputIt first, InputIt last)
+            : m_value(first, last)
+        {}
+        inline String(const String&)     = default;
+        inline String(String&&) noexcept = default;
 
     public:
+        inline String& operator=(const String&)     = default;
+        inline String& operator=(String&&) noexcept = default;
+        inline friend String operator+(String lhs, const String& rhs)
+        {
+            lhs += rhs;
+
+            return lhs;
+        }
+        inline friend String operator+(String lhs, const char* rhs)
+        {
+            lhs += rhs;
+
+            return lhs;
+        }
+        inline friend String operator+(const char* lhs, const String& rhs)
+        {
+            String result(lhs);
+            result += rhs;
+
+            return result;
+        }
+        inline String& operator+=(const String& rhs)
+        {
+            m_value += rhs.m_value;
+
+            return *this;
+        }
+        inline String& operator+=(const char* rhs)
+        {
+            m_value += rhs;
+
+            return *this;
+        }
+        inline String& operator+=(char rhs)
+        {
+            m_value += rhs;
+
+            return *this;
+        }
+
+    public:
+        bool toBool() const;
         static inline const String& sEmpty()
         {
             static const String result;
 
             return result;
         }
-
-    public:
         template <typename... T>
         static inline String sSprint(const String& inValue, T... inParams)
         {
@@ -53,109 +134,107 @@ namespace Chicane
 
             return result;
         }
-
-    public:
-        inline String() = default;
-
-        inline String(const char* value)
-            : m_value(value ? value : "")
-        {}
-
-        inline String(char value)
-            : m_value(1, value)
-        {}
-
-        inline String(size_t count, char ch)
-            : m_value(count, ch)
-        {}
-
-        inline String(const std::string& value)
-            : m_value(value)
-        {}
-
-        inline String(std::string&& value) noexcept
-            : m_value(std::move(value))
-        {}
-
-        inline String(const std::filesystem::path& p)
-            : m_value(p.string())
-        {}
-
-        inline explicit String(bool bInValue)
-            : m_value(bInValue ? "true" : "false")
-        {}
-
-        template <
-            typename T,
-            std::enable_if_t<std::is_integral_v<T> && !std::is_same_v<T, bool> && !std::is_same_v<T, char>, int> = 0
-        >
-        inline explicit String(T value)
-            : m_value(std::to_string(value))
-        {}
-
-        template <typename T, std::enable_if_t<std::is_floating_point_v<T>, int> = 0>
-        inline explicit String(T value)
+        const std::string& toStandard() const;
+        const char* toChar() const;
+        int compare(const String& inValue) const;
+        std::vector<char32_t> toUnicode() const;
+        char at(std::size_t inIndex) const;
+        template <typename... Args>
+        std::size_t firstOfChars(Args... inValues)
         {
-            char buffer[64];
-            std::snprintf(buffer, sizeof(buffer), "%g", static_cast<double>(value));
-            m_value = buffer;
-        }
+            static_assert((std::is_same_v<Args, char> && ...), "firstOfChars only accepts char arguments");
 
-        template <typename InputIt, typename = std::enable_if_t<!std::is_integral_v<InputIt>>>
-        inline String(InputIt first, InputIt last)
-            : m_value(first, last)
-        {}
+            std::vector<char> values;
+            (values.emplace_back(std::forward<Args>(inValues)), ...);
 
-        inline String(const String&)     = default;
-        inline String(String&&) noexcept = default;
+            if (size() == 0 || values.empty())
+            {
+                return npos;
+            }
 
-    public:
-        inline String& operator=(const String&)     = default;
-        inline String& operator=(String&&) noexcept = default;
+            std::size_t result = npos;
 
-        inline friend String operator+(String lhs, const String& rhs)
-        {
-            lhs += rhs;
-
-            return lhs;
-        }
-
-        inline friend String operator+(String lhs, const char* rhs)
-        {
-            lhs += rhs;
-
-            return lhs;
-        }
-
-        inline friend String operator+(const char* lhs, const String& rhs)
-        {
-            String result(lhs);
-            result += rhs;
+            for (char value : values)
+            {
+                result = std::min(firstOf(value), result);
+            }
 
             return result;
         }
-
-        inline String& operator+=(const String& rhs)
+        template <typename... Args>
+        inline std::vector<String> split(Args... inDelimeters) const
         {
-            m_value += rhs.m_value;
+            std::vector<String> delimeters;
+            (delimeters.emplace_back(std::forward<Args>(inDelimeters)), ...);
 
-            return *this;
+            if (size() == 0 || delimeters.empty())
+            {
+                return {};
+            }
+
+            std::vector<String> result = {};
+
+            String              value = *this;
+
+            size_t              position = 0;
+
+            String              block = "";
+
+            for (const String& delimeter : delimeters)
+            {
+                if (delimeter.size() == 0)
+                {
+                    continue;
+                }
+
+                position = 0;
+
+                block = "";
+
+                while ((position = value.find(delimeter)) != std::string::npos)
+                {
+                    block = value.substr(0, position);
+
+                    result.push_back(block);
+
+                    value.erase(0, position + delimeter.size());
+                }
+            }
+
+            if (value.size() > 0)
+            {
+                result.push_back(value);
+            }
+
+            return result;
         }
-
-        inline String& operator+=(const char* rhs)
+        std::string::iterator begin();
+        std::string::const_iterator begin() const;
+        std::string::const_iterator cbegin();
+        std::string::const_iterator cbegin() const;
+        std::string::iterator end();
+        std::string::const_iterator end() const;
+        std::string::const_iterator cend();
+        std::string::const_iterator cend() const;
+        char& front();
+        const char& front() const;
+        char& back();
+        const char& back() const;
+        void append(const String& inValue);
+        void append(char inValue);
+        void erase(char inValue);
+        void erase(std::string::const_iterator inStart, std::string::const_iterator inEnd);
+        void erase(std::uint32_t inStart, std::uint32_t inEnd);
+        template <typename... Args>
+        String regexReplace(Args... args)
         {
-            m_value += rhs;
-
-            return *this;
+            return std::regex_replace(m_value, args...);
         }
+        void popFront();
+        void popBack();
 
-        inline String& operator+=(char rhs)
-        {
-            m_value += rhs;
-
-            return *this;
-        }
-
+    public:
+        static constexpr inline const std::size_t npos = std::string::npos;
         inline friend std::ostream& operator<<(std::ostream& os, const String& str)
         {
             os << str.m_value;
@@ -293,121 +372,6 @@ namespace Chicane
             return false;
         }
 
-        bool toBool() const;
-        const std::string& toStandard() const;
-        const char* toChar() const;
-
-        int compare(const String& inValue) const;
-
-        std::vector<char32_t> toUnicode() const;
-
-        char at(std::size_t inIndex) const;
-
-        template <typename... Args>
-        std::size_t firstOfChars(Args... inValues)
-        {
-            static_assert((std::is_same_v<Args, char> && ...), "firstOfChars only accepts char arguments");
-
-            std::vector<char> values;
-            (values.emplace_back(std::forward<Args>(inValues)), ...);
-
-            if (size() == 0 || values.empty())
-            {
-                return npos;
-            }
-
-            std::size_t result = npos;
-
-            for (char value : values)
-            {
-                result = std::min(firstOf(value), result);
-            }
-
-            return result;
-        }
-
-        template <typename... Args>
-        inline std::vector<String> split(Args... inDelimeters) const
-        {
-            std::vector<String> delimeters;
-            (delimeters.emplace_back(std::forward<Args>(inDelimeters)), ...);
-
-            if (size() == 0 || delimeters.empty())
-            {
-                return {};
-            }
-
-            std::vector<String> result = {};
-
-            String              value = *this;
-
-            size_t              position = 0;
-
-            String              block = "";
-
-            for (const String& delimeter : delimeters)
-            {
-                if (delimeter.size() == 0)
-                {
-                    continue;
-                }
-
-                position = 0;
-
-                block = "";
-
-                while ((position = value.find(delimeter)) != std::string::npos)
-                {
-                    block = value.substr(0, position);
-
-                    result.push_back(block);
-
-                    value.erase(0, position + delimeter.size());
-                }
-            }
-
-            if (value.size() > 0)
-            {
-                result.push_back(value);
-            }
-
-            return result;
-        }
-
-        std::string::iterator begin();
-        std::string::const_iterator begin() const;
-
-        std::string::const_iterator cbegin();
-        std::string::const_iterator cbegin() const;
-
-        std::string::iterator end();
-        std::string::const_iterator end() const;
-
-        std::string::const_iterator cend();
-        std::string::const_iterator cend() const;
-
-        char& front();
-        const char& front() const;
-
-        char& back();
-        const char& back() const;
-
-        void append(const String& inValue);
-        void append(char inValue);
-
-        void erase(char inValue);
-        void erase(std::string::const_iterator inStart, std::string::const_iterator inEnd);
-        void erase(std::uint32_t inStart, std::uint32_t inEnd);
-
-        template <typename... Args>
-        String regexReplace(Args... args)
-        {
-            return std::regex_replace(m_value, args...);
-        }
-
-        void popFront();
-        void popBack();
-
     protected:
         std::string m_value;
     };
@@ -418,6 +382,7 @@ namespace std
     template <>
     struct hash<Chicane::String>
     {
+
         size_t operator()(const Chicane::String& inValue) const { return hash<string>()(inValue.toStandard()); }
     };
 }

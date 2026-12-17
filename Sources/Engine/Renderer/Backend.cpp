@@ -95,22 +95,7 @@ namespace Chicane
             return;
         }
 
-        void Backend::onRenderOverlay(const Frame& inFrame)
-        {
-            return;
-        }
-
         void Backend::onEndRender()
-        {
-            return;
-        }
-
-        void Backend::setOverlayWindow(const Window* inWindow)
-        {
-            return;
-        }
-
-        void Backend::onResizeOverlay()
         {
             return;
         }
@@ -120,14 +105,9 @@ namespace Chicane
             return m_bIsPreviewPass;
         }
 
-        bool Backend::isOverlayPass() const
-        {
-            return false;
-        }
-
-        bool Backend::captureScreen(
-            std::uint32_t& outWidth, std::uint32_t& outHeight, std::vector<unsigned char>& outRgba
-        )
+        bool Backend::captureScreen(std::uint32_t&              outWidth,
+                                    std::uint32_t&              outHeight,
+                                    std::vector<unsigned char>& outRgba)
         {
             outWidth  = 0;
             outHeight = 0;
@@ -714,18 +694,7 @@ namespace Chicane
 
             struct Restore
             {
-                Backend*      backend;
-                RHI::Frame&   frame;
-                std::uint32_t index;
-                std::uint32_t width;
-                std::uint32_t height;
-                RHI::Image    color;
-                RHI::Image    depth;
-                RHI::Buffer   camera;
-                RHI::Buffer   light;
-                RHI::Buffer   instances;
-                RHI::Buffer   particles;
-
+            public:
                 Restore(
                     Backend*      inBackend,
                     RHI::Frame&   inFrame,
@@ -751,7 +720,6 @@ namespace Chicane
                       instances(inInstances),
                       particles(inParticles)
                 {}
-
                 ~Restore()
                 {
                     backend->m_bIsPreviewPass = false;
@@ -765,19 +733,30 @@ namespace Chicane
                     frame.instance3DBuffer  = instances;
                     frame.particleBuffer    = particles;
                 }
-            } restore(
-                this,
-                ioFrame,
-                ioFrame.frameIndex,
-                ioFrame.width,
-                ioFrame.height,
-                ioFrame.sceneColor,
-                ioFrame.sceneDepth,
-                ioFrame.cameraBuffer,
-                ioFrame.lightBuffer,
-                ioFrame.instance3DBuffer,
-                ioFrame.particleBuffer
-            );
+
+            public:
+                Backend*      backend;
+                RHI::Frame&   frame;
+                std::uint32_t index;
+                std::uint32_t width;
+                std::uint32_t height;
+                RHI::Image    color;
+                RHI::Image    depth;
+                RHI::Buffer   camera;
+                RHI::Buffer   light;
+                RHI::Buffer   instances;
+                RHI::Buffer   particles;
+            } restore(this,
+                      ioFrame,
+                      ioFrame.frameIndex,
+                      ioFrame.width,
+                      ioFrame.height,
+                      ioFrame.sceneColor,
+                      ioFrame.sceneDepth,
+                      ioFrame.cameraBuffer,
+                      ioFrame.lightBuffer,
+                      ioFrame.instance3DBuffer,
+                      ioFrame.particleBuffer);
 
             ioFrame.frameIndex       = m_renderer->getFrameInFlighCount() + inSlot;
             ioFrame.width            = width;
@@ -792,13 +771,9 @@ namespace Chicane
             m_previewViewport.position = Vec2::sZero();
             m_previewViewport.size     = Vec2(static_cast<float>(width), static_cast<float>(height));
             m_previewViewport.depth    = Vec2(0.0f, 1.0f);
-            m_bIsPreviewPass             = true;
+            m_bIsPreviewPass           = true;
 
-            renderLayers(
-                inFrame,
-                &ioFrame,
-                [](const Layer* inLayer) { return isViewTargetLayer(inLayer); }
-            );
+            renderLayers(inFrame, &ioFrame, [](const Layer* inLayer) { return isViewTargetLayer(inLayer); });
         }
 
         RHI::Scissor Backend::previewScissor() const
@@ -812,9 +787,9 @@ namespace Chicane
             return result;
         }
 
-        void Backend::renderLayers(
-            const Frame& inFrame, void* inData, std::function<bool(const Layer* inLayer)> inFilter
-        )
+        void Backend::renderLayers(const Frame&                              inFrame,
+                                   void*                                     inData,
+                                   std::function<bool(const Layer* inLayer)> inFilter)
         {
             for (std::shared_ptr<Layer>& layer : m_layers)
             {

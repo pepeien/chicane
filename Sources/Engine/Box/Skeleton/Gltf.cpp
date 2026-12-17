@@ -55,9 +55,8 @@ namespace Chicane
 
                 if (roots.empty())
                 {
-                    throw std::runtime_error(
-                        "The glTF file [" + inFilepath.toString().toStandard() + "] has no skeleton bones"
-                    );
+                    throw std::runtime_error("The glTF file [" + inFilepath.toString().toStandard() +
+                                             "] has no skeleton bones");
                 }
 
                 SkeletonBone::List bones;

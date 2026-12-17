@@ -128,9 +128,10 @@ namespace Chicane
         refresh();
     }
 
-    Transform2D Transform::toScreenSpace(
-        const Mat4& inView, const Mat4& inProjection, const Vec2& inViewport, const Vec3& inOffset
-    ) const
+    Transform2D Transform::toScreenSpace(const Mat4& inView,
+                                         const Mat4& inProjection,
+                                         const Vec2& inViewport,
+                                         const Vec3& inOffset) const
     {
         const Vec3 worldPosition = getTranslation() + inOffset;
         const Vec4 clip          = inProjection * inView * Vec4(worldPosition, 1.0f);

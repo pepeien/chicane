@@ -14,10 +14,10 @@ namespace Chicane
         Transformable2D();
 
     protected:
-        void onTransformChanged() override;
+        inline virtual void onTransform() { return; }
 
     protected:
-        inline virtual void onTransform() { return; }
+        void onTransformChanged() override;
 
     public:
         const Bounds2D& getBounds() const;

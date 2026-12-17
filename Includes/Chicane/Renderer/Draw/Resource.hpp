@@ -20,13 +20,9 @@ namespace Chicane
 
         public:
             inline bool isDirty() const { return m_bIsDirty; }
-
-            inline void markAsDirty() { m_bIsDirty = true; }
-
-            inline void markAsClean() { m_bIsDirty = false; }
-
             inline bool isVolatile() const { return m_bIsVolatile; }
-
+            inline void markAsDirty() { m_bIsDirty = true; }
+            inline void markAsClean() { m_bIsDirty = false; }
             inline void setIsVolatile(bool bInIsVolatile) { m_bIsVolatile = bInIsVolatile; }
 
         protected:
@@ -36,7 +32,6 @@ namespace Chicane
             {
                 return findHash(hash(inData, inDataSize, inSeed, inSeedSize));
             }
-
             inline Draw::Id findHash(Hash::Value inValue)
             {
                 const auto& found = m_hashes.find(inValue);
@@ -48,7 +43,6 @@ namespace Chicane
 
                 return found->second;
             }
-
             inline void addHash(
                 const Data*   inData,
                 std::uint32_t inDataSize,
@@ -59,7 +53,6 @@ namespace Chicane
             {
                 addHash(hash(inData, inDataSize, inSeed, inSeedSize), inId);
             }
-
             inline void addHash(Hash::Value inValue, Draw::Id inId)
             {
                 if (findHash(inValue) > Draw::InvalidId)
@@ -71,7 +64,6 @@ namespace Chicane
 
                 markAsDirty();
             }
-
             inline Hash::Value hash(
                 const Data* inData, std::uint32_t inDataSize, const Seed* inSeed, std::uint32_t inSeedSize
             )
@@ -86,13 +78,11 @@ namespace Chicane
 
                 return Hash::generate(data, seed);
             }
-
             void clearHashes() { m_hashes.clear(); }
 
         private:
             bool      m_bIsDirty    = false;
             bool      m_bIsVolatile = false;
-
             HashTable m_hashes = {};
         };
     }

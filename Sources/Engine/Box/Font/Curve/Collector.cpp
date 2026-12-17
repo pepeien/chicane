@@ -61,15 +61,12 @@ namespace Chicane
         }
 
         void FontGlyphCurveCollector::subdivideCubic(
-            const Vec2& inA, const Vec2& inB, const Vec2& inC, const Vec2& inD, std::uint32_t inDepth
-        )
+            const Vec2& inA, const Vec2& inB, const Vec2& inC, const Vec2& inD, std::uint32_t inDepth)
         {
             if (inDepth == 0)
             {
-                const Vec2 control(
-                    ((3.0f * (inB.x + inC.x)) - (inA.x + inD.x)) * 0.25f,
-                    ((3.0f * (inB.y + inC.y)) - (inA.y + inD.y)) * 0.25f
-                );
+                const Vec2 control(((3.0f * (inB.x + inC.x)) - (inA.x + inD.x)) * 0.25f,
+                                   ((3.0f * (inB.y + inC.y)) - (inA.y + inD.y)) * 0.25f);
 
                 addCurve(inA, control, inD);
 

@@ -13,6 +13,7 @@ namespace Chicane
         template <typename T>
         struct StyleProperty
         {
+
         public:
             using Parser = std::function<T(const String&)>;
 

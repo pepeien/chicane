@@ -282,10 +282,8 @@ namespace Chicane
               m_bIsPickingWheel(false),
               m_bIsPickingValue(false)
         {
-            load(
-                "Assets/Engine/UI/Components/Input/Color/Index.grid",
-                "Assets/Engine/UI/Components/Input/Color/Index.decal"
-            );
+            load("Assets/Engine/UI/Components/Input/Color/Index.grid",
+                 "Assets/Engine/UI/Components/Input/Color/Index.decal");
             refreshWheel();
         }
 
@@ -408,7 +406,7 @@ namespace Chicane
                 return;
             }
 
-            bIsOpen    = true;
+            bIsOpen   = true;
             openState = "open";
             refreshStyleSubtree();
             setEscapesOverflow(true);
@@ -426,7 +424,7 @@ namespace Chicane
                 return;
             }
 
-            bIsOpen    = false;
+            bIsOpen   = false;
             openState = "closed";
             refreshStyleSubtree();
             setEscapesOverflow(false);
@@ -696,7 +694,7 @@ namespace Chicane
             green     = g * 255.0f;
             blue      = b * 255.0f;
             hex       = bIsRgba ? toHexRgba(toByte(r), toByte(g), toByte(b), toByte(a))
-                               : toHexRgb(toByte(r), toByte(g), toByte(b));
+                                : toHexRgb(toByte(r), toByte(g), toByte(b));
             swatchHex = toHexRgb(toByte(r), toByte(g), toByte(b));
 
             refreshDerivedColors();
@@ -761,7 +759,7 @@ namespace Chicane
 
             if (!bIsHsl && !bIsHsv && !bIsRgb && !bIsRgba)
             {
-                model = "HSV";
+                model  = "HSV";
                 bIsHsv = true;
             }
 

@@ -14,19 +14,16 @@ namespace Chicane
         class CHICANE_GRID ProgressSpinner : public Container
         {
         public:
-            // Tag
-            static constexpr inline const char* TAG_ID = "Progress::Spinner";
-
-            // Attributes
-            static constexpr inline const char* IS_SPINNING_ATTRIBUTE_NAME = "bIsSpinning";
-
-        public:
             CH_CONSTRUCTOR()
             ProgressSpinner(const XmlNode& inNode);
 
         public:
             CH_FIELD()
             bool bIsSpinning;
+            // Tag
+            static constexpr inline const char* TAG_ID = "Progress::Spinner";
+            // Attributes
+            static constexpr inline const char* IS_SPINNING_ATTRIBUTE_NAME = "bIsSpinning";
         };
     }
 }

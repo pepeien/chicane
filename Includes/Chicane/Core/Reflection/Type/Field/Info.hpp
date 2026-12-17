@@ -35,21 +35,21 @@ namespace Chicane
 
     public:
         bool containsName(const String& inValue) const;
-        const String& getName() const;
         bool isTransient() const;
+        const String& getName() const;
         const String& getGroup() const;
         const String& getDescription() const;
         const Names& getNames() const;
 
     public:
+        bool                    bIsReflected;
+        bool                    bIsPointer;
+        bool                    bIsIterable;
         ReflectionProperty      property;
         String                  typeName;
         std::size_t             offset;
         std::size_t             size;
         TypeIndex               typeIndex;
-        bool                    bIsReflected;
-        bool                    bIsPointer;
-        bool                    bIsIterable;
         TypeIndex               elementIndex;
         ReflectionFieldIterable iterable;
     };

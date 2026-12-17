@@ -65,8 +65,7 @@ namespace Chicane
         std::uint64_t VulkanRHIDevice::imageKey(const VulkanRHIImageData* inImage) const
         {
             return static_cast<std::uint64_t>(
-                reinterpret_cast<std::uintptr_t>(static_cast<VkImage>(inImage->info.instance))
-            );
+                reinterpret_cast<std::uintptr_t>(static_cast<VkImage>(inImage->info.instance)));
         }
 
         vk::ImageLayout VulkanRHIDevice::rememberedLayout(const VulkanRHIImageData* inImage) const
@@ -100,8 +99,8 @@ namespace Chicane
         {
             Renderer::VulkanRHIBufferData* data = new VulkanRHIBufferData();
             data->size                          = inCreateInfo.size;
-            data->bIsHost                         = inCreateInfo.bHasHostAccess;
-            data->bIsOwned                        = true;
+            data->bIsHost                       = inCreateInfo.bHasHostAccess;
+            data->bIsOwned                      = true;
 
             VulkanBufferCreateInfo info;
             info.logicalDevice      = m_backend->logicalDevice;
@@ -175,9 +174,10 @@ namespace Chicane
             delete data;
         }
 
-        void VulkanRHIDevice::updateBuffer(
-            RHI::Buffer inBuffer, const void* inData, std::size_t inSize, std::size_t inOffset
-        )
+        void VulkanRHIDevice::updateBuffer(RHI::Buffer inBuffer,
+                                           const void* inData,
+                                           std::size_t inSize,
+                                           std::size_t inOffset)
         {
             Renderer::VulkanRHIBufferData* data = static_cast<VulkanRHIBufferData*>(inBuffer.handle);
             if (!data || !inData || inSize == 0)
@@ -197,7 +197,7 @@ namespace Chicane
                 info.usage          = data->usage;
                 info.memoryProperties =
                     data->bIsHost ? vk::MemoryPropertyFlagBits::eHostVisible | vk::MemoryPropertyFlagBits::eHostCoherent
-                                : vk::MemoryPropertyFlagBits::eDeviceLocal;
+                                  : vk::MemoryPropertyFlagBits::eDeviceLocal;
 
                 VulkanBuffer grown;
                 grown.init(info);
@@ -209,7 +209,8 @@ namespace Chicane
                     std::memcpy(grown.map(), data->mapped, static_cast<std::size_t>(data->size));
                 }
 
-                const bool bNotHostAndSizePositive = !bHostAndMappedAndSizePositive && (!data->bIsHost && data->size > 0);
+                const bool bNotHostAndSizePositive =
+                    !bHostAndMappedAndSizePositive && (!data->bIsHost && data->size > 0);
 
                 if (bNotHostAndSizePositive)
                 {
@@ -228,14 +229,12 @@ namespace Chicane
                 return;
             }
 
-            m_backend->allocator.upload(
-                data->buffer.instance,
-                inOffset,
-                inData,
-                inSize,
-                m_backend->mainCommandBuffer,
-                m_backend->graphicsQueue
-            );
+            m_backend->allocator.upload(data->buffer.instance,
+                                        inOffset,
+                                        inData,
+                                        inSize,
+                                        m_backend->mainCommandBuffer,
+                                        m_backend->graphicsQueue);
         }
 
         RHI::Image VulkanRHIDevice::createImage(const RHI::ImageCreateInfo& inCreateInfo)
@@ -245,7 +244,7 @@ namespace Chicane
             data->format                       = inCreateInfo.format;
             data->layers                       = inCreateInfo.layers;
             data->mips                         = inCreateInfo.mipLevels;
-            data->bIsOwned                       = true;
+            data->bIsOwned                     = true;
             data->info.format                  = toVkFormat(inCreateInfo.format);
             data->info.extent                  = vk::Extent2D{inCreateInfo.width, inCreateInfo.height};
 
@@ -328,16 +327,14 @@ namespace Chicane
                                                                   : vk::ImageLayout::eDepthStencilAttachmentOptimal)
                                        : (inCreateInfo.bIsSampled ? vk::ImageLayout::eShaderReadOnlyOptimal
                                                                   : vk::ImageLayout::eColorAttachmentOptimal);
-            VulkanImage::transitionLayout(
-                m_backend->mainCommandBuffer,
-                m_backend->graphicsQueue,
-                data->info.instance,
-                vk::ImageLayout::eUndefined,
-                finalLayout,
-                instanceCreateInfo.count,
-                inCreateInfo.mipLevels,
-                viewCreateInfo.aspect
-            );
+            VulkanImage::transitionLayout(m_backend->mainCommandBuffer,
+                                          m_backend->graphicsQueue,
+                                          data->info.instance,
+                                          vk::ImageLayout::eUndefined,
+                                          finalLayout,
+                                          instanceCreateInfo.count,
+                                          inCreateInfo.mipLevels,
+                                          viewCreateInfo.aspect);
             rememberLayout(data, finalLayout);
 
             return {data};
@@ -375,9 +372,11 @@ namespace Chicane
             delete data;
         }
 
-        void VulkanRHIDevice::updateImage(
-            RHI::Image inImage, const void* inData, std::uint32_t inWidth, std::uint32_t inHeight, std::uint32_t inLayer
-        )
+        void VulkanRHIDevice::updateImage(RHI::Image    inImage,
+                                          const void*   inData,
+                                          std::uint32_t inWidth,
+                                          std::uint32_t inHeight,
+                                          std::uint32_t inLayer)
         {
             Renderer::VulkanRHIImageData* data = static_cast<VulkanRHIImageData*>(inImage.handle);
             if (!data || !inData)
@@ -402,15 +401,13 @@ namespace Chicane
 
             if (inLayer == 0)
             {
-                VulkanImage::transitionLayout(
-                    m_backend->mainCommandBuffer,
-                    m_backend->graphicsQueue,
-                    data->info.instance,
-                    rememberedLayout(data),
-                    vk::ImageLayout::eTransferDstOptimal,
-                    data->kind == RHI::ImageKind::Cube ? 6 : data->layers,
-                    data->mips
-                );
+                VulkanImage::transitionLayout(m_backend->mainCommandBuffer,
+                                              m_backend->graphicsQueue,
+                                              data->info.instance,
+                                              rememberedLayout(data),
+                                              vk::ImageLayout::eTransferDstOptimal,
+                                              data->kind == RHI::ImageKind::Cube ? 6 : data->layers,
+                                              data->mips);
                 rememberLayout(data, vk::ImageLayout::eTransferDstOptimal);
             }
 
@@ -423,8 +420,10 @@ namespace Chicane
             vk::BufferImageCopy copy;
             copy.imageSubresource = layers;
             copy.imageExtent      = vk::Extent3D(inWidth, inHeight, 1);
-            m_backend->mainCommandBuffer
-                .copyBufferToImage(staging.instance, data->info.instance, vk::ImageLayout::eTransferDstOptimal, copy);
+            m_backend->mainCommandBuffer.copyBufferToImage(staging.instance,
+                                                           data->info.instance,
+                                                           vk::ImageLayout::eTransferDstOptimal,
+                                                           copy);
             VulkanCommandBufferWorker::endJob(m_backend->mainCommandBuffer, m_backend->graphicsQueue, "RHI image");
             staging.destroy();
         }
@@ -437,15 +436,13 @@ namespace Chicane
                 return;
             }
 
-            VulkanImage::generateMipmaps(
-                m_backend->mainCommandBuffer,
-                m_backend->graphicsQueue,
-                data->info.instance,
-                data->info.extent.width,
-                data->info.extent.height,
-                data->kind == RHI::ImageKind::Cube ? 6 : data->layers,
-                data->mips
-            );
+            VulkanImage::generateMipmaps(m_backend->mainCommandBuffer,
+                                         m_backend->graphicsQueue,
+                                         data->info.instance,
+                                         data->info.extent.width,
+                                         data->info.extent.height,
+                                         data->kind == RHI::ImageKind::Cube ? 6 : data->layers,
+                                         data->mips);
             rememberLayout(data, vk::ImageLayout::eShaderReadOnlyOptimal);
         }
 
@@ -457,8 +454,8 @@ namespace Chicane
             data->format                         = source->format;
             data->layers                         = 1;
             data->mips                           = 1;
-            data->bIsOwned                         = true;
-            data->bIsViewOnly                      = true;
+            data->bIsOwned                       = true;
+            data->bIsViewOnly                    = true;
             data->bIsSampled                     = source->bIsSampled;
             data->bHasColor                      = source->bHasColor;
             data->bHasDepth                      = source->bHasDepth;
@@ -638,14 +635,13 @@ namespace Chicane
             }
         }
 
-        RHI::BindGroup VulkanRHIDevice::createBindGroup(
-            RHI::BindGroupLayout inLayout, const std::vector<RHI::BindResource>& inResources
-        )
+        RHI::BindGroup VulkanRHIDevice::createBindGroup(RHI::BindGroupLayout                  inLayout,
+                                                        const std::vector<RHI::BindResource>& inResources)
         {
             Renderer::VulkanRHILayoutData* layout = static_cast<VulkanRHILayoutData*>(inLayout.handle);
             Renderer::VulkanRHIGroupData*  data   = new VulkanRHIGroupData();
             data->layout                          = layout->layout;
-            data->bIsOwned                          = true;
+            data->bIsOwned                        = true;
 
             VulkanDescriptorPoolCreateInfo poolInfo;
             poolInfo.maxSets = 1;
@@ -983,22 +979,23 @@ namespace Chicane
             Renderer::VulkanRHIBufferData* data = new VulkanRHIBufferData();
             data->buffer                        = inBuffer;
             data->size                          = inSize;
-            data->bIsHost                         = inMapped != nullptr;
-            data->bIsOwned                        = false;
+            data->bIsHost                       = inMapped != nullptr;
+            data->bIsOwned                      = false;
             data->mapped                        = inMapped;
             return {data};
         }
 
-        RHI::Image VulkanRHIDevice::wrapImage(
-            const VulkanImageInfo& inInfo, RHI::ImageKind inKind, RHI::ImageFormat inFormat, std::uint32_t inLayers
-        )
+        RHI::Image VulkanRHIDevice::wrapImage(const VulkanImageInfo& inInfo,
+                                              RHI::ImageKind         inKind,
+                                              RHI::ImageFormat       inFormat,
+                                              std::uint32_t          inLayers)
         {
             Renderer::VulkanRHIImageData* data = new VulkanRHIImageData();
             data->info                         = inInfo;
             data->kind                         = inKind;
             data->format                       = inFormat;
             data->layers                       = inLayers;
-            data->bIsOwned                       = false;
+            data->bIsOwned                     = false;
             data->layout                       = rememberedLayout(data);
             return {data};
         }
@@ -1007,7 +1004,7 @@ namespace Chicane
         {
             Renderer::VulkanRHIGroupData* data = new VulkanRHIGroupData();
             data->set                          = inSet;
-            data->bIsOwned                       = false;
+            data->bIsOwned                     = false;
             return {data};
         }
 

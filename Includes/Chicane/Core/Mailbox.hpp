@@ -18,12 +18,8 @@ namespace Chicane
             m_head.store(stub, std::memory_order_relaxed);
             m_tail = stub;
         }
-
         Mailbox(const Mailbox&)            = delete;
-        Mailbox& operator=(const Mailbox&) = delete;
         Mailbox(Mailbox&&)                 = delete;
-        Mailbox& operator=(Mailbox&&)      = delete;
-
         ~Mailbox()
         {
             drain();
@@ -32,13 +28,16 @@ namespace Chicane
         }
 
     public:
+        Mailbox& operator=(const Mailbox&) = delete;
+        Mailbox& operator=(Mailbox&&)      = delete;
+
+    public:
         void push(T inValue)
         {
             MailboxNode<T>* node     = new MailboxNode<T>(std::move(inValue));
             MailboxNode<T>* previous = m_head.exchange(node, std::memory_order_acq_rel);
             previous->next.store(node, std::memory_order_release);
         }
-
         std::vector<T> drain()
         {
             std::vector<T> result;

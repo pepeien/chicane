@@ -20,7 +20,7 @@
 #include <Chicane/Core/FileSystem/Item/Type.hpp>
 #include <Chicane/Core/Worker/Pool.hpp>
 
-#include "Editor/Application.hpp"
+#include "Editor/Tool.hpp"
 #include "Editor/UI/Component/Dock/Header.hpp"
 #include "Editor/UI/Prop.hpp"
 #include "Editor/Viewer/Scene.hpp"
@@ -29,6 +29,7 @@ namespace Editor
 {
     struct ImportNotice
     {
+
     public:
         bool                      bError = false;
         Chicane::FileSystem::Path path;
@@ -74,12 +75,10 @@ namespace Editor
           bHasStage(false),
           bHasPreviewShape(false),
           previewShape(ViewerScene::PREVIEW_SHAPE_SHADER_BALL),
-          previewShapes(
-              {ViewerScene::PREVIEW_SHAPE_SHADER_BALL,
-               ViewerScene::PREVIEW_SHAPE_SPHERE,
-               ViewerScene::PREVIEW_SHAPE_TORUS,
-               ViewerScene::PREVIEW_SHAPE_CUBE}
-          ),
+          previewShapes({ViewerScene::PREVIEW_SHAPE_SHADER_BALL,
+                         ViewerScene::PREVIEW_SHAPE_SPHERE,
+                         ViewerScene::PREVIEW_SHAPE_TORUS,
+                         ViewerScene::PREVIEW_SHAPE_CUBE}),
           assetPath(Chicane::String::sEmpty()),
           assetId(Chicane::String::sEmpty()),
           assetSource(Chicane::String::sEmpty()),
@@ -91,10 +90,8 @@ namespace Editor
     {
         import <DockHeader>();
 
-        load(
-            "Assets/Editor/UI/Components/Asset/Manager/Index.grid",
-            "Assets/Editor/UI/Components/Asset/Manager/Index.decal"
-        );
+        load("Assets/Editor/UI/Components/Asset/Manager/Index.grid",
+             "Assets/Editor/UI/Components/Asset/Manager/Index.decal");
 
         Prop::bind(this, SELECTED_FOLDER_ATTRIBUTE, selectedFolderPath);
         Prop::bind(this, SELECTED_ASSET_ATTRIBUTE, selectedAssetName);
@@ -118,10 +115,8 @@ namespace Editor
 
     void AssetManager::onCreateMaterial()
     {
-        createAsset(
-            Chicane::Box::AssetType::Material,
-            Chicane::Box::getTypeExtension(Chicane::Box::AssetType::Material)
-        );
+        createAsset(Chicane::Box::AssetType::Material,
+                    Chicane::Box::getTypeExtension(Chicane::Box::AssetType::Material));
     }
 
     void AssetManager::onCreateMesh()
@@ -172,7 +167,7 @@ namespace Editor
 
         if (bIsMeshAsset)
         {
-            if (std::shared_ptr<ViewerScene> viewer = Application::sInstance().getViewerScene())
+            if (std::shared_ptr<ViewerScene> viewer = Tool::sInstance().getViewerScene())
             {
                 viewer->commitGroups();
             }
@@ -233,13 +228,11 @@ namespace Editor
                             {
                                 g_imports.push({true, {}, "Import failed"});
                             }
-                        }
-                    );
+                        });
 
                     return;
                 }
-            }
-        );
+            });
     }
 
     void AssetManager::onPreviewShape(Chicane::String inValue)
@@ -255,7 +248,7 @@ namespace Editor
             return;
         }
 
-        if (std::shared_ptr<ViewerScene> viewer = Application::sInstance().getViewerScene())
+        if (std::shared_ptr<ViewerScene> viewer = Tool::sInstance().getViewerScene())
         {
             viewer->setPreviewShape(previewShape);
         }
@@ -346,8 +339,7 @@ namespace Editor
 
                     return;
                 }
-            }
-        );
+            });
     }
 
     void AssetManager::refreshFromExplorer()
@@ -357,15 +349,15 @@ namespace Editor
         {
             if (assetPath.isEmpty())
             {
-                bHasAsset        = false;
-                bIsAssetEmpty    = true;
-                bIsMeshAsset     = false;
-                bHasStage        = false;
-                bHasPreviewShape = false;
-                assetId          = Chicane::String::sEmpty();
-                assetSource      = Chicane::String::sEmpty();
-                assetType        = Chicane::String::sEmpty();
-                m_bIsEditingSource    = false;
+                bHasAsset          = false;
+                bIsAssetEmpty      = true;
+                bIsMeshAsset       = false;
+                bHasStage          = false;
+                bHasPreviewShape   = false;
+                assetId            = Chicane::String::sEmpty();
+                assetSource        = Chicane::String::sEmpty();
+                assetType          = Chicane::String::sEmpty();
+                m_bIsEditingSource = false;
                 syncViewer();
             }
 
@@ -393,7 +385,7 @@ namespace Editor
 
         if (bSizeSourceLimit)
         {
-            m_bIsEditingSource          = false;
+            m_bIsEditingSource     = false;
             const double megabytes = static_cast<double>(payload.size()) / (1024.0 * 1024.0);
             assetSource            = Chicane::String::sSprint("%.1f MB", megabytes);
         }
@@ -401,7 +393,7 @@ namespace Editor
         if (!bSizeSourceLimit)
         {
             m_bIsEditingSource = true;
-            assetSource   = payload;
+            assetSource        = payload;
         }
 
         syncViewer();
@@ -409,7 +401,7 @@ namespace Editor
 
     void AssetManager::syncViewer()
     {
-        std::shared_ptr<ViewerScene> viewer = Application::sInstance().getViewerScene();
+        std::shared_ptr<ViewerScene> viewer = Tool::sInstance().getViewerScene();
         if (!viewer)
         {
             return;

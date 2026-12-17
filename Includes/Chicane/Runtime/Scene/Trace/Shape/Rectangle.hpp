@@ -8,6 +8,7 @@ namespace Chicane
 {
     class CHICANE_RUNTIME SceneTraceShapeRectangle : public SceneTraceShape
     {
+
     public:
         explicit SceneTraceShapeRectangle(const Vec2& inHalfExtents);
         SceneTraceShapeRectangle() = default;

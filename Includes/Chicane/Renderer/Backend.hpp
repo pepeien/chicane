@@ -26,19 +26,17 @@
 #include "Chicane/Renderer/RHI/Frame.hpp"
 #include "Chicane/Renderer/RHI/Image.hpp"
 #include "Chicane/Renderer/RHI/Scissor.hpp"
+#include "Chicane/Core/Window.hpp"
 #include "Chicane/Renderer/RHI/Viewport.hpp"
 
 namespace Chicane
 {
-    class Window;
-
     namespace Renderer
     {
         class Instance;
 
         class CHICANE_RENDERER Backend
         {
-        public:
             friend Instance;
 
         public:
@@ -49,56 +47,50 @@ namespace Chicane
             virtual ~Backend() = default;
 
         public:
+            virtual bool captureScreen(std::uint32_t&              outWidth,
+                                       std::uint32_t&              outHeight,
+                                       std::vector<unsigned char>& outRgba);
             // Lifecycle
             virtual void onInit();
             virtual void onShutdown();
-
             // Event
             virtual void onResize();
             virtual void onLoad(DrawPolyType inType, const DrawPolyResource& inResource);
             virtual void onLoad(const DrawTextureResource& inResources);
             virtual void onLoad(const DrawSkyResource& inResource);
-
             // Render
             virtual void onBeginRender();
             virtual void onRender(const Frame& inFrame);
-            virtual void onRenderOverlay(const Frame& inFrame);
             virtual void onEndRender();
-            virtual void setOverlayWindow(const Window* inWindow);
-            virtual void onResizeOverlay();
-
-            bool isPreviewPass() const;
-            virtual bool isOverlayPass() const;
-
             virtual Draw::Id getScreenTextureId() const;
-            virtual bool captureScreen(
-                std::uint32_t& outWidth, std::uint32_t& outHeight, std::vector<unsigned char>& outRgba
-            );
+            virtual RHI::Viewport getRHIViewport(Layer* inLayer) const;
+            virtual RHI::Scissor getRHIScissor(Layer* inLayer) const;
+
+        protected:
+            virtual void discardViewTarget(RHI::Image inImage);
 
         public:
+            bool isPreviewPass() const;
+            bool hasFeature(RendererFeature inFeature) const;
+            bool isStatus(BackendStatus inValue) const;
             // Renderer
             const Instance* getRenderer() const;
-            bool hasFeature(RendererFeature inFeature) const;
-
             // View
             int registerViewTarget(const String& inName);
             int viewTargetSlot(const String& inName) const;
             Draw::Id viewTargetTexture(std::uint32_t inSlot) const;
             RHI::Image viewTargetImage(std::uint32_t inSlot) const;
             RHI::Image viewPlaceholder() const;
-
             // Layer
             std::vector<Layer*> findLayers(std::function<bool(const Layer* inLayer)> inPredicate) const;
             void removeLayer(const String& inId);
-
             template <typename Target = Layer>
             inline Target* getLayer(const String& inId) const
             {
-                auto found = std::find_if(
-                    m_layers.begin(),
-                    m_layers.end(),
-                    [&inId](const std::shared_ptr<Layer>& inLayer) { return inLayer->getId().equals(inId); }
-                );
+                auto found = std::find_if(m_layers.begin(),
+                                          m_layers.end(),
+                                          [&inId](const std::shared_ptr<Layer>& inLayer)
+                                          { return inLayer->getId().equals(inId); });
 
                 if (found == m_layers.end())
                 {
@@ -107,18 +99,15 @@ namespace Chicane
 
                 return static_cast<Target*>(found->get());
             }
-
             template <typename Target = Layer, typename... Params>
             inline void addLayer(const ListPush<Layer*>& inSettings, Params... inParams)
             {
-                LayerList::iterator location =
-                    inSettings.predicate
-                        ? std::find_if(
-                              m_layers.begin(),
-                              m_layers.end(),
-                              [&](const std::shared_ptr<Layer>& inLayer) { return inSettings.predicate(inLayer.get()); }
-                          )
-                        : m_layers.end();
+                LayerList::iterator location = inSettings.predicate
+                                                   ? std::find_if(m_layers.begin(),
+                                                                  m_layers.end(),
+                                                                  [&](const std::shared_ptr<Layer>& inLayer)
+                                                                  { return inSettings.predicate(inLayer.get()); })
+                                                   : m_layers.end();
 
                 switch (inSettings.strategy)
                 {
@@ -170,48 +159,31 @@ namespace Chicane
                 location->get()->setBackend(this);
                 location->get()->onInit();
             }
-
             std::size_t getResourceSize(Resource inType);
             std::size_t getResourceBudget(Resource inType);
             std::uint32_t getResourceBudgetCount(Resource inType);
-
-            bool isStatus(BackendStatus inValue) const;
-
             // RHI
             RHI::Device* getRHIDevice() const;
-
-            virtual RHI::Viewport getRHIViewport(Layer* inLayer) const;
-            virtual RHI::Scissor getRHIScissor(Layer* inLayer) const;
-
             // Telemetry
             float getGpuDelta() const;
 
         protected:
             bool isScreenComposited(const Frame& inFrame) const;
             static bool isViewTargetLayer(const Layer* inLayer);
-
             // Layer
             Viewport getLayerViewport(Layer* inLayer) const;
-            void renderLayers(
-                const Frame&                              inFrame,
-                void*                                     inData   = nullptr,
-                std::function<bool(const Layer* inLayer)> inFilter = nullptr
-            );
+            void renderLayers(const Frame&                              inFrame,
+                              void*                                     inData   = nullptr,
+                              std::function<bool(const Layer* inLayer)> inFilter = nullptr);
             void shutdownLayers();
             void rebuildLayers();
             void destroyLayers();
-
             void setVRAM(std::size_t inBytes);
             void setGpuDelta(float inMilliseconds);
-
             void assignViewTargetTexture(std::uint32_t inSlot, Draw::Id inTexture);
-
             void prepareViewTargets();
             void renderViewTargets(RHI::Frame& ioFrame, bool bInShouldFlipY);
             void destroyViewTargets();
-
-            virtual void discardViewTarget(RHI::Image inImage);
-
             void ensureViewPlaceholder();
             void ensureViewTarget(std::uint32_t inSlot, std::uint32_t inWidth, std::uint32_t inHeight);
             void uploadViewTarget(std::uint32_t inSlot, const Frame& inFrame, bool bInShouldFlipY);
@@ -222,13 +194,12 @@ namespace Chicane
             void setRenderer(const Instance* inValue);
 
         protected:
+            bool                                               m_bIsPreviewPass;
             const Instance*                                    m_renderer;
             LayerList                                          m_layers;
             std::unique_ptr<RHI::Device>                       m_rhi;
             std::size_t                                        m_VRAM;
             float                                              m_gpuDelta;
-
-            bool                                               m_bIsPreviewPass;
             RHI::Viewport                                      m_previewViewport;
             std::array<BackendViewTargetSlot, VIEW_TARGET_MAX> m_viewSlots;
             std::uint32_t                                      m_viewSlotCount;

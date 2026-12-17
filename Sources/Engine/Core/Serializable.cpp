@@ -208,9 +208,8 @@ namespace Chicane
         return Xml::parseColor(getAttribute(inName), inFallback);
     }
 
-    Serializable::AttributeSubscription Serializable::watchAttribute(
-        const String& inName, const AttributeCallback& inCallback
-    )
+    Serializable::AttributeSubscription Serializable::watchAttribute(const String&            inName,
+                                                                     const AttributeCallback& inCallback)
     {
         return m_watchers[inName].subscribe(inCallback).next(getAttribute(inName));
     }

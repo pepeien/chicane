@@ -89,9 +89,8 @@ namespace Chicane
         }
 
         const Kerb::ObjectLayer trace =
-            physics->getKerb()
-                ? physics->getKerb()->resolveCollisionPreset(preset, Kerb::MotionType::Dynamic).layer
-                : Kerb::resolveCollisionPreset(preset, Kerb::MotionType::Dynamic).layer;
+            physics->getKerb() ? physics->getKerb()->resolveCollisionPreset(preset, Kerb::MotionType::Dynamic).layer
+                               : Kerb::resolveCollisionPreset(preset, Kerb::MotionType::Dynamic).layer;
 
         if (Kerb::Engine* kerb = physics->getKerb())
         {

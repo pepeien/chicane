@@ -28,17 +28,17 @@ namespace Chicane
         public:
             Engine();
             ~Engine() = default;
-
             Engine(const Engine&)            = delete;
-            Engine& operator=(const Engine&) = delete;
-
             Engine(Engine&&)            = delete;
+
+        public:
+            Engine& operator=(const Engine&) = delete;
             Engine& operator=(Engine&&) = delete;
 
         public:
+            bool embedPreview(const FileSystem::Path& inFilePath);
             std::vector<const Asset*> getById(const String& inId) const;
             std::vector<const Asset*> getLoaded() const;
-
             template <typename T>
             inline const T* getById(const String& inId) const
             {
@@ -52,33 +52,24 @@ namespace Chicane
 
                 return nullptr;
             }
-
             const Asset* findLoaded(const FileSystem::Path& inFilePath) const;
             const class Font* findFont(const String& inFamily, float inWeight) const;
-
             void notify(const Asset* inAsset);
-
             const Asset* decodeAsset(const FileSystem::Path& inFilePath);
             const Asset* load(const FileSystem::Path& inFilePath);
-
             template <typename T>
             inline const T* load(const FileSystem::Path& inFilePath)
             {
                 return static_cast<const T*>(load(inFilePath));
             }
-
             void request(const FileSystem::Path& inFilePath);
             void pump();
-
             const AssetPreview* findPreview(const FileSystem::Path& inFilePath);
             const AssetPreview* loadPreview(const FileSystem::Path& inFilePath);
-            bool embedPreview(const FileSystem::Path& inFilePath);
             void requestPreview(const FileSystem::Path& inFilePath);
             void pumpPreview();
-
             void enqueuePreview(const String& inReference, const Image::Instance& inImage);
             void drainPreviews(std::vector<PreviewUpload>& outPending);
-
             AssetSubscription watch(
                 AssetSubscription::NextCallback     inNext,
                 AssetSubscription::ErrorCallback    inError    = nullptr,
@@ -92,7 +83,6 @@ namespace Chicane
 
         private:
             bool hasAsset(const FileSystem::Path& inSource) const;
-
             template <class T = Asset>
             const T* getAsset(const FileSystem::Path& inSource) const
             {
@@ -105,10 +95,8 @@ namespace Chicane
 
                 return dynamic_cast<const T*>(found->second.get());
             }
-
             template <class T = Asset>
             const T* addAsset(const FileSystem::Path& inSource);
-
             const class Sound* loadSound(const FileSystem::Path& inFilePath);
             const class Font* loadFont(const FileSystem::Path& inFilePath);
             const class Model* loadModel(const FileSystem::Path& inFilePath);
@@ -119,7 +107,6 @@ namespace Chicane
             const class Mesh* loadMesh(const FileSystem::Path& inFilePath);
             const class Effect* loadEffect(const FileSystem::Path& inFilePath);
             const class Sky* loadSky(const FileSystem::Path& inFilePath);
-
             void erasePreview(const FileSystem::Path& inFilePath);
             const AssetPreview* touchPreview(const FileSystem::Path& inFilePath);
             const AssetPreview* insertPreview(std::unique_ptr<AssetPreview> inPreview);
@@ -129,11 +116,9 @@ namespace Chicane
             PreviewObservable m_previewObservable;
             std::recursive_mutex              m_cacheWriter;
             std::shared_ptr<const AssetCache> m_cache;
-
             std::unordered_map<FileSystem::Path, PreviewCacheEntry>                     m_previewCache;
             std::list<FileSystem::Path>                                                 m_previewOrder;
             std::unordered_map<FileSystem::Path, std::list<FileSystem::Path>::iterator> m_previewOrderIt;
-
             AssetService   m_assets;
             PreviewService m_previews;
             Mailbox<PreviewUpload> m_previewUploads;

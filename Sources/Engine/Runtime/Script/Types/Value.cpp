@@ -109,9 +109,9 @@ namespace Chicane
                    element == std::type_index(typeid(Component));
         }
 
-        static bool pushObjectList(
-            lua_State* inState, const ReflectionTypeMethodInfo& inMethod, const std::any& inValue
-        )
+        static bool pushObjectList(lua_State*                      inState,
+                                   const ReflectionTypeMethodInfo& inMethod,
+                                   const std::any&                 inValue)
         {
             if (!inMethod.isIterable() || !isObjectElement(inMethod.iterable) || !inMethod.containerResolver)
             {
@@ -196,8 +196,7 @@ namespace Chicane
         }
 
         bool readReflectedValue(
-            lua_State* inState, int inIndex, const String& inTypeName, std::any& outValue, int& outConsumed
-        )
+            lua_State* inState, int inIndex, const String& inTypeName, std::any& outValue, int& outConsumed)
         {
             const String name = stripQualifiers(inTypeName);
 

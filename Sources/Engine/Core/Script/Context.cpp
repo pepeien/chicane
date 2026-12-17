@@ -32,14 +32,12 @@ namespace Chicane
 
             if (!allowed || std::strcmp(name, allowed) != 0)
             {
-                return luaL_error(
-                    inState,
-                    "cannot require '%s'%s%s%s",
-                    name,
-                    allowed ? " (only '" : "",
-                    allowed ? allowed : "",
-                    allowed ? "' is available)" : ""
-                );
+                return luaL_error(inState,
+                                  "cannot require '%s'%s%s%s",
+                                  name,
+                                  allowed ? " (only '" : "",
+                                  allowed ? allowed : "",
+                                  allowed ? "' is available)" : "");
             }
 
             lua_getfield(inState, LUA_REGISTRYINDEX, HOST_REGISTRY_KEY);

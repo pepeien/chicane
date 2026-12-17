@@ -10,10 +10,8 @@ namespace Editor
           label(Chicane::String::sEmpty()),
           pinState(PIN_STATE_UNPINNED_VALUE)
     {
-        load(
-            "Assets/Editor/UI/Components/Dock/Header/Index.grid",
-            "Assets/Editor/UI/Components/Dock/Header/Index.decal"
-        );
+        load("Assets/Editor/UI/Components/Dock/Header/Index.grid",
+             "Assets/Editor/UI/Components/Dock/Header/Index.decal");
     }
 
     void DockHeader::onTick(float inDeltaTime)

@@ -17,19 +17,18 @@ namespace Chicane
     {
         struct CHICANE_GRID StyleRadius
         {
-        public:
-            StyleRadius();
-
-        public:
             friend inline bool operator==(const StyleRadius& inLeft, const StyleRadius& inRight)
             {
                 return inLeft.x == inRight.x && inLeft.y == inRight.y;
             }
 
         public:
+            StyleRadius();
+
+        public:
+            bool isZero() const;
             void refresh();
             void constrain(float inWidth, float inHeight);
-
             void setProperties(
                 const StyleRuleset::Properties& inProperties,
                 const String&                   inOnelineAttributeName,
@@ -38,13 +37,9 @@ namespace Chicane
                 const String&                   inBottomRightAttributeName,
                 const String&                   inBottomLeftAttributeName
             );
-
             void parseWith(std::function<float(const String&, SizeDirection)> inParser);
-
             Vec4 horizontal() const;
             Vec4 vertical() const;
-
-            bool isZero() const;
 
         private:
             void setOnelinerAttribute(const String& inValue);

@@ -13,10 +13,10 @@ namespace Chicane
         struct Sound::Implementation
         {
         public:
-            ma_decoder decoder {};
-            ma_sound   sound {};
             bool       bHasDecoder = false;
             bool       bHasSound   = false;
+            ma_decoder decoder {};
+            ma_sound   sound {};
             Sound::Raw data;
         };
 
@@ -77,13 +77,11 @@ namespace Chicane
 
             m_data->bHasDecoder = true;
 
-            if (ma_sound_init_from_data_source(
-                    static_cast<ma_engine*>(inManager.getEngine()),
-                    &m_data->decoder,
-                    MA_SOUND_FLAG_DECODE,
-                    NULL,
-                    &m_data->sound
-                ) != MA_SUCCESS)
+            if (ma_sound_init_from_data_source(static_cast<ma_engine*>(inManager.getEngine()),
+                                               &m_data->decoder,
+                                               MA_SOUND_FLAG_DECODE,
+                                               NULL,
+                                               &m_data->sound) != MA_SUCCESS)
             {
                 ma_decoder_uninit(&m_data->decoder);
                 m_data->bHasDecoder = false;
@@ -132,8 +130,7 @@ namespace Chicane
 
                     context->m_status = SoundStatus::Stopped;
                 },
-                this
-            );
+                this);
 
             if (ma_sound_start(&m_data->sound) != MA_SUCCESS)
             {

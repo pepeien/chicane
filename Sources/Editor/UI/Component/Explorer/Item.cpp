@@ -14,7 +14,7 @@
 #include <Chicane/Runtime/Application.hpp>
 #include <Chicane/Runtime/Instance.hpp>
 
-#include "Editor/Application.hpp"
+#include "Editor/Tool.hpp"
 #include "Editor/UI/Component/Explorer.hpp"
 
 namespace Editor
@@ -36,10 +36,8 @@ namespace Editor
           m_ghostSize(Chicane::Vec2::sZero()),
           m_bIsGhost(false)
     {
-        load(
-            "Assets/Editor/UI/Components/Explorer/Item/Index.grid",
-            "Assets/Editor/UI/Components/Explorer/Item/Index.decal"
-        );
+        load("Assets/Editor/UI/Components/Explorer/Item/Index.grid",
+             "Assets/Editor/UI/Components/Explorer/Item/Index.decal");
     }
 
     bool ExplorerItem::onEvent(const Chicane::WindowEvent& inEvent)
@@ -99,9 +97,10 @@ namespace Editor
         setEscapesOverflow(m_bIsGhost);
     }
 
-    void ExplorerItem::bind(
-        const Chicane::FileSystem::Item* inItem, int inIndex, const Chicane::Vec2& inSlot, bool bInShouldRestyle
-    )
+    void ExplorerItem::bind(const Chicane::FileSystem::Item* inItem,
+                            int                              inIndex,
+                            const Chicane::Vec2&             inSlot,
+                            bool                             bInShouldRestyle)
     {
         if (m_bIsGhost || ghostClass.equals(Chicane::Grid::Style::DISPLAY_TYPE_HIDDEN))
         {
@@ -172,9 +171,9 @@ namespace Editor
         return m_boundIndex;
     }
 
-    void ExplorerItem::showGhost(
-        const ExplorerItem& inSource, Chicane::FileSystem::Item& ioStorage, const Chicane::Vec2& inPointer
-    )
+    void ExplorerItem::showGhost(const ExplorerItem&        inSource,
+                                 Chicane::FileSystem::Item& ioStorage,
+                                 const Chicane::Vec2&       inPointer)
     {
         ioStorage      = {};
         ioStorage.name = inSource.itemName;
@@ -384,10 +383,8 @@ namespace Editor
 
         const Chicane::Grid::Component* parent      = getParent();
         const Chicane::Grid::Style&     parentStyle = parent->getStyle();
-        setPosition(
-            parent->getPosition().x + parentStyle.insetLeft() + m_slot.x,
-            parent->getPosition().y + parentStyle.insetTop() + m_slot.y
-        );
+        setPosition(parent->getPosition().x + parentStyle.insetLeft() + m_slot.x,
+                    parent->getPosition().y + parentStyle.insetTop() + m_slot.y);
         addCursor(style.insetLeft(), style.insetTop());
     }
 
@@ -433,9 +430,9 @@ namespace Editor
 
                     if (const Chicane::Box::AssetPreview* preview = box->findPreview(filePath))
                     {
-                        Chicane::Instance& instance = Application::sInstance().getInstance();
+                        Chicane::Instance& instance = Tool::sInstance().getInstance();
                         if (instance.hasRenderer() && instance.getRenderer()->findTexture(preview->textureId()) >
-                                                             Chicane::Renderer::Draw::InvalidId)
+                                                          Chicane::Renderer::Draw::InvalidId)
                         {
                             kind = ExplorerItemKind::Preview;
                         }

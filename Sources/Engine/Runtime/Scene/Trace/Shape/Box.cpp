@@ -21,9 +21,10 @@ namespace Chicane
         return halfExtents.x > FLT_EPSILON || halfExtents.y > FLT_EPSILON || halfExtents.z > FLT_EPSILON;
     }
 
-    bool SceneTraceShapeBox::intersects(
-        const Vec3& inOrigin, const Vec3& inDestination, const Bounds3D& inBounds, float& outEnter
-    ) const
+    bool SceneTraceShapeBox::intersects(const Vec3&     inOrigin,
+                                        const Vec3&     inDestination,
+                                        const Bounds3D& inBounds,
+                                        float&          outEnter) const
     {
         if (!isValid() || SceneTraceShapeUtility::axisLength(inOrigin, inDestination) <= FLT_EPSILON)
         {
@@ -51,9 +52,10 @@ namespace Chicane
         return request;
     }
 
-    SceneTraceRequest SceneTraceRequest::sBox(
-        const Vec3& inOrigin, const Vec3& inDestination, const Vec3& inHalfExtents, float inCellSize
-    )
+    SceneTraceRequest SceneTraceRequest::sBox(const Vec3& inOrigin,
+                                              const Vec3& inDestination,
+                                              const Vec3& inHalfExtents,
+                                              float       inCellSize)
     {
         SceneTraceRequest request = sBox(inHalfExtents, inCellSize);
         request.origin            = inOrigin;

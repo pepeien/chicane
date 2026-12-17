@@ -4,8 +4,10 @@
 #include <Chicane/Runtime/Scene/Component/Mesh.hpp>
 #include <Chicane/Runtime/Scene/Component/Physics.hpp>
 
+CH_TYPE()
 class Apple : public Chicane::Actor
 {
+
 public:
     Apple();
 
