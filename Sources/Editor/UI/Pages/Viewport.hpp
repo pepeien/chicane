@@ -12,6 +12,14 @@
 #include <Chicane/Runtime/Controller.hpp>
 #include <Chicane/Runtime/Scene/Object.hpp>
 
+namespace Chicane
+{
+    namespace Grid
+    {
+        class Viewport;
+    }
+}
+
 #include "Editor/UI/Component/Attributes/CoordinateSpace.hpp"
 #include "Editor/UI/Component/Attributes/Field.hpp"
 #include "Editor/UI/Component/Attributes/Group.hpp"
@@ -76,8 +84,14 @@ namespace Editor
             CH_FUNCTION()
             void onAttributeCommit(Chicane::String inName, Chicane::String inValue);
 
+        public:
+            void clipCursor();
+            void releaseCursor();
+
             void syncViewPreview(Chicane::Object* inItem);
+
             CoordinateSpace getCoordinateSpace() const;
+
             const Chicane::Vec2& cursor() const;
 
         public:
@@ -111,14 +125,17 @@ namespace Editor
             void selectFolder(const Chicane::String& inPath);
             void selectAsset(const Chicane::String& inName);
             void applyGizmo(const Chicane::String& inKind);
+            Chicane::Grid::Viewport* gameViewport() const;
             void bindCursor();
             void unbindCursor();
             void bindInput(Chicane::Controller* inController);
             void refreshAttributes();
             void rebuildAttributes();
             void syncAttributeValues();
+            void syncSessionView();
             const Chicane::ReflectionTypeInfo* selectedAttributeType() const;
 
+        private:
             Chicane::Object*                       m_previewSource;
             Chicane::Object*                       m_attributeItem;
             CoordinateSpace                        m_coordinateSpace;
@@ -128,6 +145,7 @@ namespace Editor
             bool                                   m_bIsLeft;
             std::shared_ptr<bool>                  m_bIsListening;
             Chicane::Controller::PawnSubscription  m_pawnSubscription;
+            Chicane::String                        m_sessionView;
         };
 
         Viewport* findViewport(Chicane::Grid::Component* inComponent);

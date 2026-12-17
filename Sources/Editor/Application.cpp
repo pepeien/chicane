@@ -181,12 +181,14 @@ namespace Editor
 
     void Application::activateHomeScene()
     {
+        getInstance().setScene(m_homeScene);
         possess(m_homeScene);
         bindViewTarget(m_homeScene, m_homeScene.get());
     }
 
     void Application::activateViewerScene()
     {
+        getInstance().setScene(m_viewerScene);
         possess(m_viewerScene);
         bindViewTarget(m_viewerScene, m_viewerScene.get());
     }
@@ -281,6 +283,8 @@ namespace Editor
 
         spawnEditorPawn(m_homeScene);
         activateHomeScene();
+
+        getInstance().transport(Chicane::TransportState::Stop, Chicane::TransportSystem::Physics);
     }
 
     void Application::initView()

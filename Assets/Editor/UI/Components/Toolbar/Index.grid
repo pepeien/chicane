@@ -9,6 +9,29 @@
         </Button>
     </Container>
     <Container class="toolbar__items">
+        <Button id="toolbarPlay" class="toolbar__item --{{ playState }}" onClick="{{ onPlay() }}">
+            <Icon source="Assets/Editor/UI/Icons/Regular" name="Play" class="toolbar__icon --regular"/>
+            <Icon source="Assets/Editor/UI/Icons/Fill" name="Play" class="toolbar__icon --fill"/>
+            <Tooltip title="Play">
+                <Text>Play the open scene</Text>
+            </Tooltip>
+        </Button>
+        <Button id="toolbarPause" class="toolbar__item --{{ pauseState }}" onClick="{{ onPause() }}">
+            <Icon source="Assets/Editor/UI/Icons/Regular" name="Pause" class="toolbar__icon --regular"/>
+            <Icon source="Assets/Editor/UI/Icons/Fill" name="Pause" class="toolbar__icon --fill"/>
+            <Tooltip title="Pause">
+                <Text>Pause the running session</Text>
+            </Tooltip>
+        </Button>
+        <Button id="toolbarStop" class="toolbar__item --{{ stopState }}" onClick="{{ onStop() }}">
+            <Icon source="Assets/Editor/UI/Icons/Regular" name="Stop" class="toolbar__icon --regular"/>
+            <Icon source="Assets/Editor/UI/Icons/Fill" name="Stop" class="toolbar__icon --fill"/>
+            <Tooltip title="Stop">
+                <Text>Reload the scene and leave it paused</Text>
+            </Tooltip>
+        </Button>
+    </Container>
+    <Container class="toolbar__items">
         <Container class="toolbar__add">
             <Button id="toolbarAdd" class="toolbar__item --{{ addState }}" onClick="{{ onAddToggle() }}">
                 <Icon source="Assets/Editor/UI/Icons/Regular" name="Plus" class="toolbar__icon --regular"/>

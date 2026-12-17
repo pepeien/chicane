@@ -26,6 +26,7 @@ namespace Chicane
         // Attributes
         static constexpr inline const char*         VERSION_ATTRIBUTE_NAME              = "version";
         static constexpr inline const char*         ID_ATTRIBUTE_NAME                   = "id";
+        static constexpr inline const char*         DIRECTOR_ATTRIBUTE_NAME             = "director";
         static constexpr inline const char*         RELATIVE_TRANSLATION_ATTRIBUTE_NAME = "relativeTranslation";
         static constexpr inline const char*         RELATIVE_ROTATION_ATTRIBUTE_NAME    = "relativeRotation";
         static constexpr inline const char*         RELATIVE_SCALE_ATTRIBUTE_NAME       = "relativeScale";

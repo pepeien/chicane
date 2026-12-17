@@ -1,4 +1,4 @@
-<Track version="1" id="Default">
+<Track version="1" id="Default" director="ShooterDirector">
     <ASky id="Sky" sky="Assets/Engine/Skies/Debug.bsky" intensity="0.35" exposure="1.0">
         <CLight id="Environment" type="Environment" intensity="0.35" color="1,1,1" castShadows="false"/>
     </ASky>

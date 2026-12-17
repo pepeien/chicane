@@ -31,6 +31,7 @@
 #include "Chicane/Runtime/Instance/CreateInfo.hpp"
 #include "Chicane/Runtime/Instance/State.hpp"
 #include "Chicane/Runtime/Instance/System.hpp"
+#include "Chicane/Runtime/Instance/Transport.hpp"
 #include "Chicane/Runtime/Instance/ViewTargetBinding.hpp"
 #include "Chicane/Runtime/Instance/Telemetry.hpp"
 #include "Chicane/Runtime/Controller.hpp"
@@ -84,6 +85,7 @@ namespace Chicane
         InstanceState getState(InstanceSystem inSystem) const;
         bool isState(InstanceSystem inSystem, InstanceState inState) const;
         void setState(InstanceSystem inSystem, InstanceState inState);
+        void transport(TransportState inState, TransportSystem inSystem);
 
         // Game
         bool hasController();

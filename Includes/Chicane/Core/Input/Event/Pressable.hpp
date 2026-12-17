@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <functional>
+#include <mutex>
 #include <vector>
 #include <unordered_map>
 
@@ -33,6 +34,13 @@ namespace Chicane
         public:
             inline void bind(B inButton, Status inStatus, std::function<void()> inExec)
             {
+                std::lock_guard<std::mutex> lock(m_mutex);
+
+                if (!inExec)
+                {
+                    return;
+                }
+
                 if (m_events.find(inButton) == m_events.end())
                 {
                     m_events[inButton] = {};
@@ -45,31 +53,73 @@ namespace Chicane
                     events[inStatus] = {};
                 }
 
-                events.at(inStatus).push_back(inExec);
+                events.at(inStatus).push_back(std::move(inExec));
             }
 
             inline void exec(B inButton, Status inStatus)
             {
-                store(inButton, inStatus);
+                const std::vector<std::function<void()>> callbacks = collect(inButton, inStatus);
 
-                if (inStatus != Status::Pressed)
-                {
-                    fire(inButton, inStatus);
-
-                    return;
-                }
-
-                firePressed();
+                invoke(callbacks);
             }
 
             inline void repeat()
             {
-                if (m_pressed.empty())
+                const std::vector<std::function<void()>> callbacks = collectRepeat();
+
+                invoke(callbacks);
+            }
+
+            inline void clear()
+            {
+                std::lock_guard<std::mutex> lock(m_mutex);
+
+                m_pressed.clear();
+                m_events.clear();
+            }
+
+        private:
+            inline std::vector<std::function<void()>> callbacksFor(B inButton, Status inStatus) const
+            {
+                const auto button = m_events.find(inButton);
+                if (button == m_events.end())
                 {
-                    return;
+                    return {};
                 }
 
-                const Time::Point now  = Time::Clock::now();
+                const auto status = button->second.find(inStatus);
+                if (status == button->second.end())
+                {
+                    return {};
+                }
+
+                return status->second;
+            }
+
+            inline std::vector<std::function<void()>> collect(B inButton, Status inStatus)
+            {
+                std::lock_guard<std::mutex> lock(m_mutex);
+
+                store(inButton, inStatus);
+
+                if (inStatus != Status::Pressed)
+                {
+                    return callbacksFor(inButton, inStatus);
+                }
+
+                return takePressed();
+            }
+
+            inline std::vector<std::function<void()>> collectRepeat()
+            {
+                std::lock_guard<std::mutex> lock(m_mutex);
+
+                if (m_pressed.empty())
+                {
+                    return {};
+                }
+
+                const Time::Point now   = Time::Clock::now();
                 bool              bIsDue = false;
                 for (const PressablePressed<B>& entry : m_pressed)
                 {
@@ -83,53 +133,38 @@ namespace Chicane
 
                 if (!bIsDue)
                 {
-                    return;
+                    return {};
                 }
 
-                firePressed();
+                return takePressed();
             }
 
-            inline void clear()
-            {
-                m_pressed.clear();
-                m_events.clear();
-            }
-
-        private:
-            inline void fire(B inButton, Status inStatus)
-            {
-                if (m_events.find(inButton) == m_events.end())
-                {
-                    return;
-                }
-
-                auto& events = m_events.at(inButton);
-                if (events.find(inStatus) == events.end())
-                {
-                    return;
-                }
-
-                for (auto& function : events.at(inStatus))
-                {
-                    function();
-                }
-            }
-
-            inline void firePressed()
+            inline std::vector<std::function<void()>> takePressed()
             {
                 const Time::Point now = Time::Clock::now();
-                std::vector<B>    toFire;
-                toFire.reserve(m_pressed.size());
+                std::vector<std::function<void()>> callbacks;
 
                 for (PressablePressed<B>& entry : m_pressed)
                 {
                     entry.lastFire = now;
-                    toFire.push_back(entry.button);
+
+                    const std::vector<std::function<void()>> pressed = callbacksFor(entry.button, Status::Pressed);
+                    callbacks.insert(callbacks.end(), pressed.begin(), pressed.end());
                 }
 
-                for (B button : toFire)
+                return callbacks;
+            }
+
+            inline void invoke(const std::vector<std::function<void()>>& inCallbacks) const
+            {
+                for (const std::function<void()>& function : inCallbacks)
                 {
-                    fire(button, Status::Pressed);
+                    if (!function)
+                    {
+                        continue;
+                    }
+
+                    function();
                 }
             }
 
@@ -165,6 +200,7 @@ namespace Chicane
             }
 
         private:
+            std::mutex                       m_mutex;
             std::vector<PressablePressed<B>> m_pressed;
             Events                           m_events;
         };

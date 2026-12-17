@@ -16,14 +16,9 @@ public:
 public:
     void onLoad() override;
 
-    void restart();
-
 public:
     void activateLeftCamera();
     void activateCenterCamera();
     void activateRightCamera();
     void disableCameras();
-
-private:
-    void spawnApples();
 };

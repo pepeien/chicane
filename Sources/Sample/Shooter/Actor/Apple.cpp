@@ -9,7 +9,7 @@
 #include <Chicane/Runtime/Scene.hpp>
 
 #include "Sample/Shooter/Actor/Structure.hpp"
-#include "Sample/Shooter/Game.hpp"
+#include "Sample/Shooter/Director.hpp"
 
 Apple::Apple()
     : Chicane::Actor(),
@@ -84,7 +84,13 @@ bool Apple::onHit(const Chicane::Actor*)
 
     m_meshComponent = nullptr;
 
-    Game::incrementScore(1);
+    if (Chicane::Scene* scene = getScene())
+    {
+        if (ShooterDirector* director = scene->getDirector<ShooterDirector>())
+        {
+            director->incrementScore(1);
+        }
+    }
 
     return true;
 }

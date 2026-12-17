@@ -13,6 +13,9 @@
 #include "Editor/UI/Component/ViewportSettings.hpp"
 #include "Editor/UI/Prop.hpp"
 
+#include "Editor/Application.hpp"
+#include "Editor/UI/Pages/Viewport.hpp"
+
 namespace Editor
 {
     static Chicane::String typeTail(const Chicane::String& inName)
@@ -82,6 +85,9 @@ namespace Editor
           bIsAddOpen(false),
           bShouldShowAddHint(true),
           addState("idle"),
+          playState("idle"),
+          pauseState("idle"),
+          stopState("active"),
           menus({})
     {
         import <ViewportSettings>();
@@ -150,6 +156,15 @@ namespace Editor
         bShouldShowSettingsHint = !bIsSettingsOpen;
         addState          = bIsAddOpen ? "active" : "idle";
         bShouldShowAddHint      = !bIsAddOpen;
+
+        const std::shared_ptr<Chicane::Scene> scene    = Application::sInstance().getHomeScene();
+        Chicane::Director*                    director = scene ? scene->getDirector() : nullptr;
+        const bool                            bPlaying = director && director->isPlaying();
+        const bool                            bPaused  = director && director->isPaused();
+
+        playState  = bPlaying ? "active" : "idle";
+        pauseState = bPaused ? "active" : "idle";
+        stopState  = (!bPlaying && !bPaused) ? "active" : "idle";
     }
 
     void Toolbar::onBlur()
@@ -215,6 +230,74 @@ namespace Editor
         bIsAddOpen = false;
 
         closeAddMenus();
+    }
+
+    void Toolbar::onPlay()
+    {
+        const std::shared_ptr<Chicane::Scene> scene = Application::sInstance().getHomeScene();
+        if (!scene)
+        {
+            return;
+        }
+
+        if (Chicane::Director* director = scene->getDirector())
+        {
+            director->play();
+        }
+
+        if (Page::Viewport* page = Page::findViewport(getRoot()))
+        {
+            page->clipCursor();
+        }
+    }
+
+    void Toolbar::onPause()
+    {
+        const std::shared_ptr<Chicane::Scene> scene = Application::sInstance().getHomeScene();
+        if (!scene)
+        {
+            return;
+        }
+
+        Chicane::Director* director = scene->getDirector();
+        if (!director || !director->isPlaying())
+        {
+            return;
+        }
+
+        director->pause();
+
+        if (Page::Viewport* page = Page::findViewport(getRoot()))
+        {
+            page->releaseCursor();
+        }
+    }
+
+    void Toolbar::onStop()
+    {
+        const std::shared_ptr<Chicane::Scene> scene = Application::sInstance().getHomeScene();
+        if (!scene)
+        {
+            return;
+        }
+
+        if (Chicane::Director* director = scene->getDirector())
+        {
+            director->stop();
+        }
+
+        if (Page::Viewport* page = Page::findViewport(getRoot()))
+        {
+            page->releaseCursor();
+        }
+
+        scene->runOnOwner(
+            [scene]()
+            {
+                Application::sInstance().possess(scene);
+                Application::sInstance().bindViewTarget(scene, scene.get());
+            }
+        );
     }
 
     void Toolbar::onSpawn(Chicane::String inTypeName)

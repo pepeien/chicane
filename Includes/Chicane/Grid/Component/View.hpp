@@ -44,6 +44,7 @@ namespace Chicane
 
         public:
             void tick(float inDelta) override;
+            void setAdvanceTicks(bool bAdvance);
 
         public:
             // Window
@@ -117,6 +118,7 @@ namespace Chicane
             Script::Bus                     m_bus;
 
             Box::Engine*                    m_box = nullptr;
+            bool                            m_bAdvanceTicks = true;
         };
     }
 }

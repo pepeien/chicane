@@ -81,13 +81,28 @@ namespace Chicane
             m_box = inBox;
         }
 
+        void View::setAdvanceTicks(bool bAdvance)
+        {
+            m_bAdvanceTicks = bAdvance;
+        }
+
         void View::tick(float inDelta)
         {
+            if (getRoot() != this)
+            {
+                Container::tick(inDelta);
+
+                return;
+            }
+
             CH_TRACER_SCOPE_NAMED("UI Layout");
 
             pumpEvents();
 
-            Container::tick(inDelta);
+            if (m_bAdvanceTicks)
+            {
+                Container::tick(inDelta);
+            }
 
             m_roundedAncestors.clear();
 

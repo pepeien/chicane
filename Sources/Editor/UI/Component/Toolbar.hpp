@@ -64,6 +64,15 @@ namespace Editor
         CH_FUNCTION()
         void onSpawn(Chicane::String inTypeName);
 
+        CH_FUNCTION()
+        void onPlay();
+
+        CH_FUNCTION()
+        void onPause();
+
+        CH_FUNCTION()
+        void onStop();
+
     private:
         void initAddMenu();
         void closeAddMenus();
@@ -98,6 +107,15 @@ namespace Editor
 
         CH_FIELD()
         Chicane::String addState;
+
+        CH_FIELD()
+        Chicane::String playState;
+
+        CH_FIELD()
+        Chicane::String pauseState;
+
+        CH_FIELD()
+        Chicane::String stopState;
 
         CH_FIELD()
         HeaderMenuItem::List menus;

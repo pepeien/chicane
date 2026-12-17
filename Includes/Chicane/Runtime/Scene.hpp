@@ -27,6 +27,7 @@
 #include "Chicane/Runtime/Scene/Actor.hpp"
 #include "Chicane/Runtime/Scene/Component.hpp"
 #include "Chicane/Runtime/Scene/Component/View.hpp"
+#include "Chicane/Runtime/Scene/Director.hpp"
 #include "Chicane/Runtime/Scene/Event.hpp"
 #include "Chicane/Runtime/Scene/Event/Slot.hpp"
 #include "Chicane/Runtime/Scene/Event/Token.hpp"
@@ -58,6 +59,16 @@ namespace Chicane
 
         Instance* getInstance() const;
         void setInstance(Instance* inInstance);
+
+        void setDirector(const String& inTypeName);
+
+        Director* getDirector() const;
+
+        template <class T>
+        inline T* getDirector() const
+        {
+            return dynamic_cast<T*>(m_director.get());
+        }
 
     public:
         inline virtual void onLoad() { return; }
@@ -619,9 +630,11 @@ namespace Chicane
         std::uint64_t nextLocalToken();
         void unlinkActor(Actor* inActor, const std::type_index& inType);
         void unlinkComponent(Component* inComponent, const std::type_index& inType);
+        bool isSimulationPaused() const;
 
     private:
         Instance*                                                                            m_instance;
+        std::unique_ptr<Director>                                                            m_director;
         bool                                                                                 m_bIsLoaded;
 
         std::size_t                                                                          m_actorCount;

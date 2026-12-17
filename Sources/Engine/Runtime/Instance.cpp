@@ -400,8 +400,9 @@ namespace Chicane
     }
 
     Instance::Instance(Application& inApplication)
-        : m_telemetry({}),
+        :           m_telemetry({}),
           m_bIsRunning(false),
+          m_states{},
           m_controller(nullptr),
           m_controllerObservable({}),
           m_scene(nullptr),
@@ -718,6 +719,173 @@ namespace Chicane
         }
 
         m_states[index].store(inState, std::memory_order_relaxed);
+    }
+
+    void Instance::transport(TransportState inState, TransportSystem inSystem)
+    {
+        switch (inSystem)
+        {
+        case TransportSystem::All:
+            switch (inState)
+            {
+            case TransportState::Play:
+                transport(TransportState::Play, TransportSystem::Scene);
+                transport(TransportState::Play, TransportSystem::Physics);
+                transport(TransportState::Play, TransportSystem::Animation);
+                transport(TransportState::Play, TransportSystem::Audio);
+                transport(TransportState::Play, TransportSystem::UI);
+
+                return;
+
+            case TransportState::Pause:
+                transport(TransportState::Pause, TransportSystem::Scene);
+                transport(TransportState::Pause, TransportSystem::Physics);
+                transport(TransportState::Pause, TransportSystem::Animation);
+                transport(TransportState::Pause, TransportSystem::Audio);
+                transport(TransportState::Pause, TransportSystem::UI);
+
+                return;
+
+            case TransportState::Stop:
+                transport(TransportState::Stop, TransportSystem::Physics);
+                transport(TransportState::Stop, TransportSystem::Animation);
+                transport(TransportState::Stop, TransportSystem::Audio);
+                transport(TransportState::Stop, TransportSystem::UI);
+                transport(TransportState::Stop, TransportSystem::Scene);
+
+                return;
+            }
+
+            return;
+
+        case TransportSystem::Scene:
+            switch (inState)
+            {
+            case TransportState::Play:
+                setState(InstanceSystem::Scene, InstanceState::Playing);
+
+                return;
+
+            case TransportState::Pause:
+                setState(InstanceSystem::Scene, InstanceState::Paused);
+
+                return;
+
+            case TransportState::Stop:
+                setState(InstanceSystem::Scene, InstanceState::Paused);
+
+                if (std::shared_ptr<Scene> scene = getScene())
+                {
+                    scene->runOnOwner(
+                        [this, scene]()
+                        {
+                            const FileSystem::Path filepath = scene->getFilepath();
+                            if (!filepath.isEmpty())
+                            {
+                                scene->open(filepath);
+                            }
+
+                            setState(InstanceSystem::Scene, InstanceState::Playing);
+                        }
+                    );
+
+                    return;
+                }
+
+                setState(InstanceSystem::Scene, InstanceState::Playing);
+
+                return;
+            }
+
+            return;
+
+        case TransportSystem::Physics:
+            switch (inState)
+            {
+            case TransportState::Play:
+                setState(InstanceSystem::Physics, InstanceState::Playing);
+
+                return;
+
+            case TransportState::Pause:
+            case TransportState::Stop:
+                setState(InstanceSystem::Physics, InstanceState::Paused);
+
+                return;
+            }
+
+            return;
+
+        case TransportSystem::Animation:
+            switch (inState)
+            {
+            case TransportState::Play:
+                setState(InstanceSystem::Animation, InstanceState::Playing);
+
+                return;
+
+            case TransportState::Pause:
+            case TransportState::Stop:
+                setState(InstanceSystem::Animation, InstanceState::Paused);
+
+                return;
+            }
+
+            return;
+
+        case TransportSystem::Audio:
+            switch (inState)
+            {
+            case TransportState::Play:
+                setState(InstanceSystem::Audio, InstanceState::Playing);
+
+                if (m_screech)
+                {
+                    m_screech->resume();
+                }
+
+                return;
+
+            case TransportState::Pause:
+                setState(InstanceSystem::Audio, InstanceState::Paused);
+
+                if (m_screech)
+                {
+                    m_screech->pause();
+                }
+
+                return;
+
+            case TransportState::Stop:
+                setState(InstanceSystem::Audio, InstanceState::Paused);
+
+                if (m_screech)
+                {
+                    m_screech->stop();
+                }
+
+                return;
+            }
+
+            return;
+
+        case TransportSystem::UI:
+            switch (inState)
+            {
+            case TransportState::Play:
+            case TransportState::Stop:
+                setState(InstanceSystem::UI, InstanceState::Playing);
+
+                return;
+
+            case TransportState::Pause:
+                setState(InstanceSystem::UI, InstanceState::Paused);
+
+                return;
+            }
+
+            return;
+        }
     }
 
     bool Instance::hasController()
@@ -1220,25 +1388,28 @@ namespace Chicane
                     m_telemetry.physics.end();
                 }
 
-                if (!isState(InstanceSystem::Scene, InstanceState::Paused))
+                if (!isState(InstanceSystem::Animation, InstanceState::Paused))
                 {
                     m_telemetry.animation.start();
                     {
                         m_drift.tick(telemetry.frame.delta);
                     }
                     m_telemetry.animation.end();
-
-                    m_telemetry.scene.start();
-                    {
-                        scene->tick(telemetry.frame.delta);
-                        tickViewTargetScenes(scene.get(), telemetry.frame.delta);
-
-                        m_smoke.tick(telemetry.frame.delta * 0.001f);
-
-                        buildSceneCommands(scene);
-                    }
-                    m_telemetry.scene.end();
                 }
+
+                m_telemetry.scene.start();
+                {
+                    scene->tick(telemetry.frame.delta);
+
+                    if (!isState(InstanceSystem::Scene, InstanceState::Paused))
+                    {
+                        tickViewTargetScenes(scene.get(), telemetry.frame.delta);
+                        m_smoke.tick(telemetry.frame.delta * 0.001f);
+                    }
+                }
+                m_telemetry.scene.end();
+
+                buildSceneCommands(scene);
 
                 std::this_thread::sleep_for(std::chrono::milliseconds(1));
             }
@@ -1874,21 +2045,20 @@ namespace Chicane
             const float       delta = std::min(Time::sMiliseconds(now - lastTick), 100.0f);
             lastTick                = now;
 
-            if (!isState(InstanceSystem::UI, InstanceState::Paused))
-            {
-                CH_TRACER_SCOPE_NAMED("UI Loop");
+            CH_TRACER_SCOPE_NAMED("UI Loop");
 
-                m_telemetry.ui.start();
+            m_telemetry.ui.start();
 
-                view->pumpEvents();
-                view->setSize(m_window ? m_window->getSize() : getRendererResolution());
-                view->tick(delta);
-                snapshotScreenViewport(view);
-                buildUICommands(view, m_viewCommandBuffers, m_viewDrawables, m_viewWriteIndex, m_viewReadIndex);
-                snapshotViewTargets();
+            const bool bAdvanceTicks = !isState(InstanceSystem::UI, InstanceState::Paused);
+            view->setAdvanceTicks(bAdvanceTicks);
+            view->pumpEvents();
+            view->setSize(m_window ? m_window->getSize() : getRendererResolution());
+            view->tick(bAdvanceTicks ? delta : 0.0f);
+            snapshotScreenViewport(view);
+            buildUICommands(view, m_viewCommandBuffers, m_viewDrawables, m_viewWriteIndex, m_viewReadIndex);
+            snapshotViewTargets();
 
-                m_telemetry.ui.end();
-            }
+            m_telemetry.ui.end();
 
             std::this_thread::sleep_for(std::chrono::milliseconds(1));
         }

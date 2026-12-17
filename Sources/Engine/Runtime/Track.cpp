@@ -639,11 +639,12 @@ namespace Chicane
 
         void open(Scene& inScene, const FileSystem::Path& inFilepath)
         {
-            inScene.clearSerializable();
-            inScene.setFilepath(inFilepath);
-
-            if (inFilepath.isEmpty() || !FileSystem::exists(inFilepath))
+            const bool bExists = !inFilepath.isEmpty() && FileSystem::exists(inFilepath);
+            if (!bExists)
             {
+                inScene.clearSerializable();
+                inScene.setFilepath(inFilepath);
+
                 return;
             }
 
@@ -653,6 +654,15 @@ namespace Chicane
             {
                 throw std::runtime_error("Track root element must be " + String(TAG_ID));
             }
+
+            const String director = root.getAttribute(DIRECTOR_ATTRIBUTE_NAME);
+            if (!director.isEmpty())
+            {
+                inScene.setDirector(director);
+            }
+
+            inScene.clearSerializable();
+            inScene.setFilepath(inFilepath);
 
             for (XmlNode child : root.getChildren())
             {
@@ -675,6 +685,15 @@ namespace Chicane
             if (!id.isEmpty())
             {
                 Xml::addAttribute(root, ID_ATTRIBUTE_NAME, id);
+            }
+
+            if (const Director* director = inScene.getDirector())
+            {
+                const String name = director->typeName();
+                if (!name.isEmpty())
+                {
+                    Xml::addAttribute(root, DIRECTOR_ATTRIBUTE_NAME, name);
+                }
             }
 
             for (Actor* actor : inScene.getActors())

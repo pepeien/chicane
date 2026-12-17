@@ -69,6 +69,57 @@ namespace Chicane
             return result;
         }
 
+        void Manager::resume()
+        {
+            std::vector<Sound*> sounds;
+            {
+                std::lock_guard<std::mutex> lock(m_soundsMutex);
+                sounds = m_sounds;
+            }
+
+            for (Sound* sound : sounds)
+            {
+                if (sound && sound->isPaused())
+                {
+                    sound->resume();
+                }
+            }
+        }
+
+        void Manager::pause()
+        {
+            std::vector<Sound*> sounds;
+            {
+                std::lock_guard<std::mutex> lock(m_soundsMutex);
+                sounds = m_sounds;
+            }
+
+            for (Sound* sound : sounds)
+            {
+                if (sound && sound->isPlaying())
+                {
+                    sound->pause();
+                }
+            }
+        }
+
+        void Manager::stop()
+        {
+            std::vector<Sound*> sounds;
+            {
+                std::lock_guard<std::mutex> lock(m_soundsMutex);
+                sounds = m_sounds;
+            }
+
+            for (Sound* sound : sounds)
+            {
+                if (sound && !sound->isStopped())
+                {
+                    sound->stop();
+                }
+            }
+        }
+
         void Manager::initContext()
         {
             if (m_bWasContextInitialized)

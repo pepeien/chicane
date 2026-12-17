@@ -8,13 +8,24 @@
 
 #include "Sample/Shooter/Actor/Apple.hpp"
 #include "Sample/Shooter/Component/Wand.hpp"
-#include "Sample/Shooter/Game.hpp"
+#include "Sample/Shooter/Director.hpp"
 #include "Sample/Shooter/Scene.hpp"
 
 constexpr inline float MOVE_COEFFICIENT = 3.0f;
 constexpr inline float JUMP_SPEED       = 45.0f;
 constexpr inline float GAMEPAD_DEADZONE = 0.3f;
 constexpr inline float LOOK_MOUSE_SCALE = 0.5f;
+
+static ShooterDirector* matchDirector(const Chicane::Object& inObject)
+{
+    Chicane::Scene* scene = inObject.getScene();
+    if (!scene)
+    {
+        return nullptr;
+    }
+
+    return scene->getDirector<ShooterDirector>();
+}
 
 static Chicane::Window* sceneWindow(const Chicane::Object& inObject)
 {
@@ -76,44 +87,23 @@ void Character::onLoad()
         m_hitSound->activate();
     }
 
-    m_scoreWatch = Game::watchScore(
-        [this](std::uint32_t)
-        {
-            if (!m_victorySound && getScene())
+    if (ShooterDirector* director = matchDirector(*this))
+    {
+        m_scoreWatch = director->watchScore(
+            [this](std::uint32_t)
             {
-                m_victorySound = getScene()->getComponent<Chicane::CSound>(VICTORY_SOUND_ID);
+                if (!m_victorySound && getScene())
+                {
+                    m_victorySound = getScene()->getComponent<Chicane::CSound>(VICTORY_SOUND_ID);
+                }
+
+                ShooterDirector* match = matchDirector(*this);
+                if (m_victorySound && match && match->didReachMaxScore())
+                {
+                    m_victorySound->play();
+                }
             }
-
-            if (m_victorySound && Game::didReachMaxScore())
-            {
-                m_victorySound->play();
-            }
-        }
-    );
-
-    Scene* game = dynamic_cast<Scene*>(getScene());
-    if (!game)
-    {
-        return;
-    }
-
-    Chicane::Instance* instance = game->getInstance();
-    if (!instance)
-    {
-        return;
-    }
-
-    if (Chicane::Controller* controller = instance->getController())
-    {
-        if (!controller->isAttached())
-        {
-            controller->attachTo(this);
-        }
-    }
-
-    if (Chicane::Window* window = sceneWindow(*this))
-    {
-        window->focus();
+        );
     }
 }
 
@@ -167,7 +157,10 @@ void Character::onControlAttachment()
                 view->activate();
             }
 
-            getScene<Scene>()->disableCameras();
+            if (Scene* game = dynamic_cast<Scene*>(getScene()))
+            {
+                game->disableCameras();
+            }
         }
     );
     m_controller->bindEvent(
@@ -175,7 +168,10 @@ void Character::onControlAttachment()
         Chicane::Input::Status::Released,
         [this]()
         {
-            getScene<Scene>()->activateLeftCamera();
+            if (Scene* game = dynamic_cast<Scene*>(getScene()))
+            {
+                game->activateLeftCamera();
+            }
 
             if (Chicane::CCamera* view = camera())
             {
@@ -188,7 +184,10 @@ void Character::onControlAttachment()
         Chicane::Input::Status::Released,
         [this]()
         {
-            getScene<Scene>()->activateCenterCamera();
+            if (Scene* game = dynamic_cast<Scene*>(getScene()))
+            {
+                game->activateCenterCamera();
+            }
 
             if (Chicane::CCamera* view = camera())
             {
@@ -199,7 +198,13 @@ void Character::onControlAttachment()
     m_controller->bindEvent(
         Chicane::Input::KeyboardButton::F4,
         Chicane::Input::Status::Released,
-        [this]() { getScene<Scene>()->activateRightCamera(); }
+        [this]()
+        {
+            if (Scene* game = dynamic_cast<Scene*>(getScene()))
+            {
+                game->activateRightCamera();
+            }
+        }
     );
 
     m_controller->bindEvent(std::bind(&Character::onGamepadMotion, this, std::placeholders::_1));
@@ -281,9 +286,12 @@ void Character::onGamepadMotion(const Chicane::Input::GamepadMotionEvent& inEven
 
 void Character::onLeftClick()
 {
-    if (Game::didReachMaxScore())
+    if (ShooterDirector* match = matchDirector(*this))
     {
-        return;
+        if (match->didReachMaxScore())
+        {
+            return;
+        }
     }
 
     Chicane::Window* window = sceneWindow(*this);

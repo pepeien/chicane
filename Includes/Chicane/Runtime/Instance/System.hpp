@@ -10,6 +10,8 @@ namespace Chicane
         Physics,
         Scene,
         Render,
+        Animation,
+        Audio,
         Count
     };
 }

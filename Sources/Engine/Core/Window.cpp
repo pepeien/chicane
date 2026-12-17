@@ -1,6 +1,8 @@
 #include "Chicane/Core/Window.hpp"
 
 #include <SDL3/SDL.h>
+#include <algorithm>
+#include <cmath>
 #include <unordered_map>
 
 #include "Chicane/Core/Image.hpp"
@@ -131,6 +133,8 @@ namespace Chicane
           m_id(0),
           m_settings({}),
           m_bIsFocused(false),
+          m_bMouseClipped(false),
+          m_mouseClip({}),
           m_bWantsClose(false),
           m_bIsResizable(true),
           m_bIsMinimized(false),
@@ -855,10 +859,84 @@ namespace Chicane
         {
             SDL_SetWindowMouseGrab(window, false);
             SDL_CaptureMouse(false);
-            SDL_ShowCursor();
         }
 
         m_bIsFocused = bInShouldCapture && SDL_GetWindowRelativeMouseMode(window);
+
+        if (hidesCursor())
+        {
+            SDL_HideCursor();
+
+            return;
+        }
+
+        SDL_ShowCursor();
+    }
+
+    void Window::setMouseClip(const Bounds2D& inRect, bool bEnabled)
+    {
+        if (!hasInstance())
+        {
+            return;
+        }
+
+        m_worker.push([this, inRect, bEnabled]() { applyMouseClip(inRect, bEnabled); });
+    }
+
+    void Window::applyMouseClip(const Bounds2D& inRect, bool bEnabled)
+    {
+        if (!hasInstance())
+        {
+            return;
+        }
+
+        const bool bSameEnabled = static_cast<bool>(m_bMouseClipped == bEnabled);
+        const bool bSameRect    = std::lround(m_mouseClip.left) == std::lround(inRect.left) &&
+                               std::lround(m_mouseClip.top) == std::lround(inRect.top) &&
+                               std::lround(m_mouseClip.right) == std::lround(inRect.right) &&
+                               std::lround(m_mouseClip.bottom) == std::lround(inRect.bottom);
+
+        if (bSameEnabled && bSameRect)
+        {
+            if (hidesCursor())
+            {
+                SDL_HideCursor();
+            }
+
+            return;
+        }
+
+        m_bMouseClipped = bEnabled;
+        m_mouseClip     = inRect;
+
+        SDL_Window* const window = static_cast<SDL_Window*>(m_instance);
+        if (!bEnabled || inRect.isEmpty())
+        {
+            SDL_SetWindowMouseRect(window, nullptr);
+        }
+        else
+        {
+            SDL_Rect rect = {};
+            rect.x        = static_cast<int>(std::lround(inRect.left));
+            rect.y        = static_cast<int>(std::lround(inRect.top));
+            rect.w        = std::max(1, static_cast<int>(std::lround(inRect.right - inRect.left)));
+            rect.h        = std::max(1, static_cast<int>(std::lround(inRect.bottom - inRect.top)));
+            SDL_SetWindowMouseRect(window, &rect);
+        }
+
+        if (hidesCursor())
+        {
+            SDL_HideCursor();
+
+            return;
+        }
+
+        SDL_ShowCursor();
+    }
+
+    bool Window::hidesCursor() const
+    {
+        return m_bIsFocused || m_bMouseClipped;
     }
 
     void Window::drainWorker()
@@ -916,7 +994,7 @@ namespace Chicane
 
         m_cursor = inValue;
 
-        if (inValue == WindowCursor::None)
+        if (inValue == WindowCursor::None || hidesCursor())
         {
             SDL_HideCursor();
 

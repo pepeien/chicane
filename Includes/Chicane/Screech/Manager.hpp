@@ -28,6 +28,10 @@ namespace Chicane
 
             std::vector<Device> getDevices() const;
 
+            void resume();
+            void pause();
+            void stop();
+
         private:
             void initContext();
             void destroyContext();

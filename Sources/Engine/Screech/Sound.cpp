@@ -167,6 +167,23 @@ namespace Chicane
             return true;
         }
 
+        bool Sound::resume()
+        {
+            if (!m_data->bHasSound || !isPaused())
+            {
+                return true;
+            }
+
+            if (ma_sound_start(&m_data->sound) != MA_SUCCESS)
+            {
+                throw std::runtime_error("Failed to resume the sound playback");
+            }
+
+            m_status = SoundStatus::Playing;
+
+            return true;
+        }
+
         bool Sound::isStopped() const
         {
             return m_status == SoundStatus::Stopped;

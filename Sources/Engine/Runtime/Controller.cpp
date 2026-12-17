@@ -4,21 +4,39 @@
 
 #include "Chicane/Runtime/Application.hpp"
 #include "Chicane/Runtime/Instance.hpp"
+#include "Chicane/Runtime/Instance/State.hpp"
+#include "Chicane/Runtime/Instance/System.hpp"
+#include "Chicane/Runtime/Scene.hpp"
 #include "Chicane/Runtime/Scene/Actor/Pawn.hpp"
 
 namespace Chicane
 {
     static const std::vector<String> DEFAULT_KEYBOARDS = {"Keyboard", "HID Keyboard Device (0x046d/0xc232)"};
 
+    static bool isScenePaused(const APawn* inPawn)
+    {
+        if (!inPawn)
+        {
+            return false;
+        }
+
+        Scene* scene = inPawn->getScene();
+        if (!scene)
+        {
+            return false;
+        }
+
+        const Instance* instance = scene->getInstance();
+
+        return instance && instance->isState(InstanceSystem::Scene, InstanceState::Paused);
+    }
+
     Controller::Controller()
         : m_pawn(nullptr),
           m_pawnObservable({}),
           m_mouseMotionEvents({}),
-          m_mouseButtonEvents({}),
           m_mouseWheelEvents({}),
-          m_keyboardKeyEvents({}),
           m_gamepadMotionEvents({}),
-          m_gamepadButtonEvents({}),
           m_devices({}),
           m_window(nullptr),
           m_windowEvents({})
@@ -110,7 +128,7 @@ namespace Chicane
 
     void Controller::repeat()
     {
-        if (!isAttached())
+        if (!isAttached() || isScenePaused(m_pawn))
         {
             return;
         }
@@ -299,7 +317,7 @@ namespace Chicane
         m_windowEvents = window->watchEvent(
             [this](WindowEvent inEvent)
             {
-                if (!isAttached())
+                if (!isAttached() || isScenePaused(m_pawn))
                 {
                     return;
                 }

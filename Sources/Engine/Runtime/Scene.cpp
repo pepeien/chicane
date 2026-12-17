@@ -43,8 +43,44 @@ namespace Chicane
         m_instance = inInstance;
     }
 
+    void Scene::setDirector(const String& inTypeName)
+    {
+        if (!ownsObjects())
+        {
+            runOnOwner([this, inTypeName]() { setDirector(inTypeName); });
+
+            return;
+        }
+
+        const ReflectionTypeInfo* type = Track::findType(inTypeName);
+        if (!type)
+        {
+            return;
+        }
+
+        if (m_director && type->typeIndex.has_value() &&
+            type->typeIndex.value() == std::type_index(typeid(*m_director)))
+        {
+            return;
+        }
+
+        m_director.reset(type->create<Director>());
+        if (!m_director)
+        {
+            return;
+        }
+
+        m_director->setScene(this);
+    }
+
+    Director* Scene::getDirector() const
+    {
+        return m_director.get();
+    }
+
     Scene::Scene()
         : m_instance(nullptr),
+          m_director(),
           m_bIsLoaded(false),
           m_actorCount(0),
           m_actors({}),
@@ -69,6 +105,8 @@ namespace Chicane
 
     Scene::~Scene()
     {
+        m_director.reset();
+
         if (m_localSink)
         {
             m_localSink->bIsOpen.store(false, std::memory_order_release);
@@ -91,6 +129,12 @@ namespace Chicane
         CH_TRACER_SCOPE_NAMED("Scene Load");
 
         claim();
+
+        if (!m_director)
+        {
+            m_director = std::make_unique<Director>();
+            m_director->setScene(this);
+        }
 
         onLoad();
 
@@ -152,6 +196,11 @@ namespace Chicane
         drainMutations();
 
         pumpEvents();
+
+        if (isSimulationPaused())
+        {
+            return;
+        }
 
         if (m_sceneScript)
         {
@@ -799,10 +848,17 @@ namespace Chicane
         {
             for (Actor* actor : typed)
             {
-                if (actor)
+                if (!actor)
                 {
-                    actors.push_back(actor);
+                    continue;
                 }
+
+                if (isSimulationPaused())
+                {
+                    continue;
+                }
+
+                actors.push_back(actor);
             }
         }
 
@@ -832,9 +888,12 @@ namespace Chicane
     {
         CH_TRACER_SCOPE_NAMED("Components");
 
-        if (Instance* instance = getInstance(); instance && instance->hasKerb())
+        if (!isSimulationPaused())
         {
-            CPhysics::dispatchContacts(instance->getKerb());
+            if (Instance* instance = getInstance(); instance && instance->hasKerb())
+            {
+                CPhysics::dispatchContacts(instance->getKerb());
+            }
         }
 
         std::vector<Component*> components;
@@ -844,10 +903,17 @@ namespace Chicane
         {
             for (Component* component : typed)
             {
-                if (component)
+                if (!component)
                 {
-                    components.push_back(component);
+                    continue;
                 }
+
+                if (isSimulationPaused())
+                {
+                    continue;
+                }
+
+                components.push_back(component);
             }
         }
 
@@ -855,6 +921,13 @@ namespace Chicane
         {
             component->tick(inDeltaTime);
         }
+    }
+
+    bool Scene::isSimulationPaused() const
+    {
+        const Instance* instance = getInstance();
+
+        return instance && instance->isState(InstanceSystem::Scene, InstanceState::Paused);
     }
 
     void Scene::deleteComponents()

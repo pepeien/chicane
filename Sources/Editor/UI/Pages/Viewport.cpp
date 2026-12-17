@@ -6,6 +6,7 @@
 #include <Chicane/Box/Mesh.hpp>
 #include <Chicane/Core/Color.hpp>
 #include <Chicane/Core/FileSystem.hpp>
+#include <Chicane/Core/FileSystem/Path.hpp>
 #include <Chicane/Core/Input/Mouse/Button.hpp>
 #include <Chicane/Core/Input/Mouse/Motion/Event.hpp>
 #include <Chicane/Core/Math/Rotator.hpp>
@@ -15,8 +16,11 @@
 #include <Chicane/Core/Reflection/Type/Info.hpp>
 #include <Chicane/Core/Reflection/Type/Registry.hpp>
 #include <Chicane/Core/Window.hpp>
+#include <Chicane/Grid/Component/Container.hpp>
 #include <Chicane/Grid/Component/Viewport.hpp>
+#include <Chicane/Grid/Style.hpp>
 #include <Chicane/Runtime/Controller.hpp>
+#include <Chicane/Runtime/Scene/Director.hpp>
 #include <Chicane/Runtime/Instance.hpp>
 #include <Chicane/Runtime/Scene/Actor.hpp>
 #include <Chicane/Runtime/Scene/Component.hpp>
@@ -34,6 +38,28 @@ namespace Editor
 {
     namespace Page
     {
+        class SessionHost : public Chicane::Grid::Container
+        {
+        public:
+            SessionHost()
+                : Chicane::Grid::Container(Chicane::Grid::Container::TAG_ID)
+            {}
+
+            bool open(const Chicane::FileSystem::Path& inGrid)
+            {
+                try
+                {
+                    load(inGrid, inGrid.withExtension("decal"));
+                }
+                catch (const std::exception&)
+                {
+                    return false;
+                }
+
+                return true;
+            }
+        };
+
         static std::shared_ptr<Chicane::Scene> workspaceScene(const HomeView* inHome)
         {
             if (!inHome)
@@ -66,7 +92,8 @@ namespace Editor
               m_modifiers(Chicane::Input::KeyboardButtonModifier::None),
               m_bIsLeft(false),
               m_bIsListening(nullptr),
-              m_pawnSubscription({})
+              m_pawnSubscription({}),
+              m_sessionView(Chicane::String::sEmpty())
         {
             m_tag = Chicane::Grid::Dock::TAG_ID;
             markStyleDirty();
@@ -88,6 +115,51 @@ namespace Editor
             HomeView* view = home();
 
             return view ? view->selectedItem : nullptr;
+        }
+
+        Chicane::Grid::Viewport* Viewport::gameViewport() const
+        {
+            for (Chicane::Grid::Component* child : getChildrenFlat())
+            {
+                Chicane::Grid::Viewport* viewport = dynamic_cast<Chicane::Grid::Viewport*>(child);
+                if (!viewport)
+                {
+                    continue;
+                }
+
+                const Chicane::String target = viewport->target.trim();
+                if (!target.isEmpty() && !target.equals(Chicane::Grid::Viewport::DEFAULT_TARGET))
+                {
+                    continue;
+                }
+
+                return viewport;
+            }
+
+            return nullptr;
+        }
+
+        void Viewport::clipCursor()
+        {
+            Chicane::Window* window = Application::sInstance().getWindow();
+            Chicane::Grid::Viewport* viewport = gameViewport();
+            if (!window || !viewport)
+            {
+                return;
+            }
+
+            window->setMouseClip(viewport->getDrawBounds(), true);
+        }
+
+        void Viewport::releaseCursor()
+        {
+            Chicane::Window* window = Application::sInstance().getWindow();
+            if (!window)
+            {
+                return;
+            }
+
+            window->setMouseClip({}, false);
         }
 
         void Viewport::bindCursor()
@@ -263,8 +335,105 @@ namespace Editor
             return nullptr;
         }
 
+        void Viewport::syncSessionView()
+        {
+            HomeView* view = home();
+            const std::shared_ptr<Chicane::Scene> scene = Application::sInstance().getHomeScene();
+            Chicane::Director* director = scene ? scene->getDirector() : nullptr;
+            const bool bSession = view && view->bIsViewportWorkspace && director &&
+                                  (director->isPlaying() || director->isPaused());
+            const Chicane::String path = bSession ? director->sessionView() : Chicane::String::sEmpty();
+
+            Chicane::Grid::Viewport* screen = nullptr;
+            for (Chicane::Grid::Component* child : getChildrenFlat())
+            {
+                Chicane::Grid::Viewport* viewport = dynamic_cast<Chicane::Grid::Viewport*>(child);
+                if (!viewport)
+                {
+                    continue;
+                }
+
+                if (!viewport->target.isEmpty() && !viewport->target.equals(Chicane::Grid::Viewport::DEFAULT_TARGET))
+                {
+                    continue;
+                }
+
+                screen = viewport;
+
+                break;
+            }
+
+            if (!screen)
+            {
+                return;
+            }
+
+            Chicane::Grid::Component* overlay = nullptr;
+            for (Chicane::Grid::Component* child : screen->getChildren())
+            {
+                if (child && child->getId().equals("session"))
+                {
+                    overlay = child;
+
+                    break;
+                }
+            }
+
+            if (path.isEmpty())
+            {
+                if (overlay)
+                {
+                    screen->removeChild(overlay);
+                }
+
+                m_sessionView = Chicane::String::sEmpty();
+
+                return;
+            }
+
+            if (overlay && m_sessionView.equals(path))
+            {
+                return;
+            }
+
+            if (overlay)
+            {
+                screen->removeChild(overlay);
+            }
+
+            SessionHost* host = new SessionHost();
+            host->setId("session");
+            host->style.set(Chicane::Grid::Style::POSITION_ATTRIBUTE_NAME, Chicane::Grid::Style::POSITION_TYPE_ABSOLUTE);
+            host->style.set(Chicane::Grid::Style::WIDTH_ATTRIBUTE_NAME, "100%");
+            host->style.set(Chicane::Grid::Style::HEIGHT_ATTRIBUTE_NAME, "100%");
+            screen->addChild(host);
+
+            if (!host->open(Chicane::FileSystem::Path(path)))
+            {
+                screen->removeChild(host);
+                m_sessionView = Chicane::String::sEmpty();
+
+                return;
+            }
+
+            for (Chicane::Grid::Component* child : host->getChildren())
+            {
+                if (!child)
+                {
+                    continue;
+                }
+
+                child->style.set(Chicane::Grid::Style::WIDTH_ATTRIBUTE_NAME, "100%");
+                child->style.set(Chicane::Grid::Style::HEIGHT_ATTRIBUTE_NAME, "100%");
+            }
+
+            m_sessionView = path;
+            director->onSessionPresented();
+        }
+
         void Viewport::onTick(float)
         {
+            syncSessionView();
 
             HomeView*        view = home();
             Chicane::Object* item = view ? view->selectedItem : nullptr;

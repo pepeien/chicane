@@ -40,6 +40,7 @@ namespace Chicane
 
             bool isPaused() const;
             bool pause();
+            bool resume();
 
             bool isStopped() const;
             bool stop();

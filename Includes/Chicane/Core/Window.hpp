@@ -5,6 +5,7 @@
 #include "Chicane/Core/Event/Observable.hpp"
 #include "Chicane/Core/Event/Subscription.hpp"
 #include "Chicane/Core/FileSystem.hpp"
+#include "Chicane/Core/Math/Bounds/2D.hpp"
 #include "Chicane/Core/Math/Vec.hpp"
 #include "Chicane/Core/Window/Cursor.hpp"
 #include "Chicane/Core/Window/Event.hpp"
@@ -90,6 +91,7 @@ namespace Chicane
 
         WindowCursor getCursor() const;
         void setCursor(WindowCursor inValue);
+        void setMouseClip(const Bounds2D& inRect, bool bEnabled);
 
         bool isResizable() const;
         void enableResizing(); // Windowed and WindowedBorderless
@@ -141,6 +143,8 @@ namespace Chicane
 
         void setRelativeMouse(bool bInShouldCapture);
         void applyRelativeMouse(bool bInShouldCapture);
+        void applyMouseClip(const Bounds2D& inRect, bool bEnabled);
+        bool hidesCursor() const;
 
         void drainWorker();
         void registerInstance();
@@ -154,6 +158,8 @@ namespace Chicane
         WindowSettings                 m_settings;
 
         bool                           m_bIsFocused;
+        bool                           m_bMouseClipped;
+        Bounds2D                       m_mouseClip;
         bool                           m_bWantsClose;
         bool                           m_bIsResizable;
         bool                           m_bIsMinimized;
