@@ -242,9 +242,10 @@ void ShooterDirector::possessPlayer()
     }
 
     Character* player = nullptr;
-    for (Character* character : scene->getActors<Character>())
+    for (Chicane::Actor* actor : scene->getActors())
     {
-        if (!character)
+        Character* character = dynamic_cast<Character*>(actor);
+        if (!character || character->isTransient())
         {
             continue;
         }
@@ -259,15 +260,7 @@ void ShooterDirector::possessPlayer()
         return;
     }
 
-    if (controller->isAttached())
-    {
-        controller->deattach();
-    }
-
-    if (player->isControlled())
-    {
-        return;
-    }
+    controller->attachTo(player);
 
     for (Chicane::CCamera* camera : scene->getComponents<Chicane::CCamera>())
     {

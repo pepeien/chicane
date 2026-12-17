@@ -209,7 +209,7 @@ namespace Reflector
 
             using (tu)
             {
-                VisitChildren(tu.Cursor, types, enums, filePath, Annotation.Undefined, []);
+                VisitChildren(tu.Cursor, types, enums, filePath, []);
             }
 
             return (types, enums);
@@ -391,18 +391,77 @@ namespace Reflector
             );
         }
 
+        sealed class SourceMacro
+        {
+            public Annotation Kind;
+            public List<string> Params = [];
+            public uint Offset;
+            public bool Consumed;
+        }
+
+        static uint CursorOffset(CXCursor cursor)
+        {
+            cursor.Location.GetFileLocation(out _, out _, out _, out uint offset);
+
+            return offset;
+        }
+
+        static void RememberMacro(List<SourceMacro> macros, CXCursor cursor, Annotation kind)
+        {
+            uint offset = CursorOffset(cursor);
+            foreach (SourceMacro existing in macros)
+            {
+                if (existing.Kind == kind && existing.Offset == offset)
+                {
+                    return;
+                }
+            }
+
+            macros.Add(
+                new SourceMacro
+                {
+                    Kind = kind,
+                    Params = GetMacroArgs(cursor),
+                    Offset = offset
+                }
+            );
+        }
+
+        static List<string>? ConsumePreceding(List<SourceMacro> macros, Annotation kind, CXCursor cursor)
+        {
+            uint offset = CursorOffset(cursor);
+            SourceMacro? best = null;
+            foreach (SourceMacro macro in macros)
+            {
+                if (macro.Consumed || macro.Kind != kind || macro.Offset >= offset)
+                {
+                    continue;
+                }
+
+                if (best == null || macro.Offset > best.Offset)
+                {
+                    best = macro;
+                }
+            }
+
+            if (best == null)
+            {
+                return null;
+            }
+
+            best.Consumed = true;
+
+            return best.Params;
+        }
+
         static unsafe void VisitChildren(
             CXCursor parent,
             List<TypeModel> types,
             List<EnumModel> enums,
             string fullPath,
-            Annotation pending,
-            List<string> pendingParams
+            List<SourceMacro> macros
         )
         {
-            Annotation next = pending;
-            List<string> nextParams = pendingParams;
-
             parent.VisitChildren((cursor, _, _) =>
             {
                 if (!IsDefinedInFile(cursor, fullPath))
@@ -413,10 +472,7 @@ namespace Reflector
                 switch (cursor.Kind)
                 {
                     case CXCursorKind.CXCursor_Namespace:
-                        VisitChildren(cursor, types, enums, fullPath, next, nextParams);
-
-                        next = Annotation.Undefined;
-                        nextParams = [];
+                        VisitChildren(cursor, types, enums, fullPath, macros);
 
                         break;
 
@@ -425,13 +481,11 @@ namespace Reflector
 
                         if (spelling.StartsWith(Enum.GetStringValue(Annotation.Type)))
                         {
-                            next = Annotation.Type;
-                            nextParams = GetMacroArgs(cursor);
+                            RememberMacro(macros, cursor, Annotation.Type);
                         }
                         else if (spelling.StartsWith(Enum.GetStringValue(Annotation.Enum)))
                         {
-                            next = Annotation.Enum;
-                            nextParams = GetMacroArgs(cursor);
+                            RememberMacro(macros, cursor, Annotation.Enum);
                         }
 
                         break;
@@ -446,17 +500,20 @@ namespace Reflector
                         }
 
                         string typeAnnotation = FindAnnotation(cursor, Annotation.Type);
-                        if (!string.IsNullOrWhiteSpace(typeAnnotation) || next == Annotation.Type)
-                        {
-                            List<string> typeParams = !string.IsNullOrWhiteSpace(typeAnnotation)
-                                ? AnnotationArgs(typeAnnotation)
-                                : nextParams;
+                        List<string>? typeParams = !string.IsNullOrWhiteSpace(typeAnnotation)
+                            ? AnnotationArgs(typeAnnotation)
+                            : null;
 
-                            types.Add(ParseType(cursor, typeParams));
+                        List<string>? macroParams = ConsumePreceding(macros, Annotation.Type, cursor);
+                        if (typeParams == null)
+                        {
+                            typeParams = macroParams;
                         }
 
-                        next = Annotation.Undefined;
-                        nextParams = [];
+                        if (typeParams != null)
+                        {
+                            types.Add(ParseType(cursor, typeParams));
+                        }
 
                         break;
 
@@ -467,17 +524,20 @@ namespace Reflector
                         }
 
                         string enumAnnotation = FindAnnotation(cursor, Annotation.Enum);
-                        if (!string.IsNullOrWhiteSpace(enumAnnotation) || next == Annotation.Enum)
-                        {
-                            List<string> enumParams = !string.IsNullOrWhiteSpace(enumAnnotation)
-                                ? AnnotationArgs(enumAnnotation)
-                                : nextParams;
+                        List<string>? enumParams = !string.IsNullOrWhiteSpace(enumAnnotation)
+                            ? AnnotationArgs(enumAnnotation)
+                            : null;
 
-                            enums.Add(ParseEnum(cursor, enumParams));
+                        List<string>? enumMacroParams = ConsumePreceding(macros, Annotation.Enum, cursor);
+                        if (enumParams == null)
+                        {
+                            enumParams = enumMacroParams;
                         }
 
-                        next = Annotation.Undefined;
-                        nextParams = [];
+                        if (enumParams != null)
+                        {
+                            enums.Add(ParseEnum(cursor, enumParams));
+                        }
 
                         break;
 

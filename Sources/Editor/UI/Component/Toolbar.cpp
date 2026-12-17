@@ -13,6 +13,9 @@
 #include "Editor/UI/Component/ViewportSettings.hpp"
 #include "Editor/UI/Prop.hpp"
 
+#include <Chicane/Runtime/Scene/Actor/Pawn.hpp>
+#include <Chicane/Runtime/Scene/Component/Camera.hpp>
+
 #include "Editor/Application.hpp"
 #include "Editor/UI/Pages/Viewport.hpp"
 
@@ -240,15 +243,70 @@ namespace Editor
             return;
         }
 
-        if (Chicane::Director* director = scene->getDirector())
-        {
-            director->play();
-        }
+        Page::Viewport* page = Page::findViewport(getRoot());
 
-        if (Page::Viewport* page = Page::findViewport(getRoot()))
-        {
-            page->clipCursor();
-        }
+        scene->runOnOwner(
+            [scene, page]()
+            {
+                if (Chicane::Director* director = scene->getDirector())
+                {
+                    director->play();
+                }
+
+                Chicane::Controller* controller = Application::sInstance().getInstance().getController();
+                if (controller)
+                {
+                    const Chicane::APawn* current = controller->getPawn<Chicane::APawn>();
+                    const bool bHasLevelPawn = static_cast<bool>(current && !current->isTransient());
+                    if (!bHasLevelPawn)
+                    {
+                        for (Chicane::Actor* actor : scene->getActors())
+                        {
+                            Chicane::APawn* candidate = dynamic_cast<Chicane::APawn*>(actor);
+                            if (!candidate || candidate->isTransient())
+                            {
+                                continue;
+                            }
+
+                            controller->attachTo(candidate);
+
+                            for (Chicane::CCamera* camera : scene->getComponents<Chicane::CCamera>())
+                            {
+                                if (!camera)
+                                {
+                                    continue;
+                                }
+
+                                camera->deactivate();
+                            }
+
+                            for (Chicane::Object* attachment : candidate->getAttachments())
+                            {
+                                Chicane::CCamera* camera = dynamic_cast<Chicane::CCamera*>(attachment);
+                                if (!camera)
+                                {
+                                    continue;
+                                }
+
+                                camera->activate();
+                            }
+
+                            break;
+                        }
+                    }
+                }
+
+                if (Chicane::Window* window = Application::sInstance().getWindow())
+                {
+                    window->focus();
+                }
+
+                if (page)
+                {
+                    page->clipCursor();
+                }
+            }
+        );
     }
 
     void Toolbar::onPause()

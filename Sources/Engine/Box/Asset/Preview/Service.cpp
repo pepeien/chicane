@@ -36,7 +36,7 @@ namespace Chicane
 
         void PreviewService::drain(std::vector<std::unique_ptr<AssetPreview>>& outReady)
         {
-            for (Ready& ready : m_ready.drain())
+            for (PreviewServiceReady& ready : m_ready.drain())
             {
                 m_inFlight.erase(ready.path);
 

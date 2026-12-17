@@ -73,7 +73,7 @@ namespace Chicane
         {
             bool bChanged = false;
 
-            for (const MountedPage& page : m_pages)
+            for (const RouterViewMountedPage& page : m_pages)
             {
                 if (!page.page)
                 {
@@ -118,7 +118,7 @@ namespace Chicane
 
         Component* RouterView::findPage(const String& inPath) const
         {
-            for (const MountedPage& page : m_pages)
+            for (const RouterViewMountedPage& page : m_pages)
             {
                 if (page.path.equals(inPath))
                 {
@@ -146,7 +146,7 @@ namespace Chicane
 
             addChild(created);
 
-            MountedPage mounted;
+            RouterViewMountedPage mounted;
             mounted.path = inRoute.path;
             mounted.page = created;
             m_pages.push_back(mounted);

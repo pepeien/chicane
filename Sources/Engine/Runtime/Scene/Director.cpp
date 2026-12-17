@@ -10,7 +10,7 @@ namespace Chicane
 {
     Director::Director()
         : m_scene(nullptr),
-          m_session(Session::Stopped)
+          m_session(DirectorSession::Stopped)
     {}
 
     Director::~Director() = default;
@@ -88,12 +88,12 @@ namespace Chicane
 
     bool Director::isPlaying() const
     {
-        return m_session.load(std::memory_order_relaxed) == Session::Playing;
+        return m_session.load(std::memory_order_relaxed) == DirectorSession::Playing;
     }
 
     bool Director::isPaused() const
     {
-        return m_session.load(std::memory_order_relaxed) == Session::Paused;
+        return m_session.load(std::memory_order_relaxed) == DirectorSession::Paused;
     }
 
     String Director::typeName() const
@@ -125,7 +125,7 @@ namespace Chicane
             }
         }
 
-        m_session.store(Session::Playing, std::memory_order_relaxed);
+        m_session.store(DirectorSession::Playing, std::memory_order_relaxed);
     }
 
     void Director::commitPause()
@@ -143,12 +143,12 @@ namespace Chicane
             }
         }
 
-        m_session.store(Session::Paused, std::memory_order_relaxed);
+        m_session.store(DirectorSession::Paused, std::memory_order_relaxed);
     }
 
     void Director::commitStop()
     {
-        m_session.store(Session::Stopped, std::memory_order_relaxed);
+        m_session.store(DirectorSession::Stopped, std::memory_order_relaxed);
 
         if (!m_scene)
         {

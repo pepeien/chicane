@@ -1,12 +1,12 @@
 #pragma once
 
 #include <atomic>
-#include <cstdint>
 
 #include "Chicane/Core/Reflection.hpp"
 #include "Chicane/Core/String.hpp"
 
 #include "Chicane/Runtime.hpp"
+#include "Chicane/Runtime/Scene/Director/Session.hpp"
 
 namespace Chicane
 {
@@ -15,14 +15,6 @@ namespace Chicane
     CH_TYPE(Type = (Manual), Alias = (Director))
     class CHICANE_RUNTIME Director
     {
-    public:
-        enum class Session : std::uint8_t
-        {
-            Stopped = 0,
-            Playing,
-            Paused
-        };
-
     public:
         CH_CONSTRUCTOR()
         Director();
@@ -53,6 +45,6 @@ namespace Chicane
 
     private:
         Scene*                   m_scene;
-        std::atomic<Session>     m_session;
+        std::atomic<DirectorSession> m_session;
     };
 }

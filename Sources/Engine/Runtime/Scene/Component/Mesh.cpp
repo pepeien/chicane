@@ -566,7 +566,7 @@ namespace Chicane
         return m_skins.at(static_cast<std::size_t>(index)) * local;
     }
 
-    Mat4 CMesh::getGroupMatrix(const DrawGroup& inGroup) const
+    Mat4 CMesh::getGroupMatrix(const MeshDrawGroup& inGroup) const
     {
         if (m_skins.empty() || !m_skeleton || inGroup.boneIndex < 0 ||
             static_cast<std::size_t>(inGroup.boneIndex) >= m_skins.size())
@@ -594,7 +594,7 @@ namespace Chicane
         }
 
         outMeshes.reserve(outMeshes.size() + m_drawGroups.size());
-        for (const DrawGroup& group : m_drawGroups)
+        for (const MeshDrawGroup& group : m_drawGroups)
         {
             Renderer::DrawPoly3DCommandMesh subcommand;
             subcommand.model                     = group.model;
@@ -618,7 +618,7 @@ namespace Chicane
 
         for (const Box::MeshGroup& group : m_asset->getGroups())
         {
-            DrawGroup cached;
+            MeshDrawGroup cached;
             cached.local            = group.getModelMatrix();
             cached.boneIndex        = findBoundBone(group);
             cached.emissiveStrength = group.getEmissiveStrength();

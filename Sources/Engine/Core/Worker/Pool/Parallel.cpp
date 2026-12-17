@@ -36,7 +36,7 @@ namespace Chicane
 
         ensureWorkers();
 
-        std::shared_ptr<Batch> batch = std::make_shared<Batch>();
+        std::shared_ptr<WorkerPoolParallelBatch> batch = std::make_shared<WorkerPoolParallelBatch>();
         batch->job                   = inJob;
         batch->count                 = inCount;
         batch->remaining             = inCount;
@@ -99,7 +99,7 @@ namespace Chicane
 
         ensureWorkers();
 
-        std::shared_ptr<Batch> batch = std::make_shared<Batch>();
+        std::shared_ptr<WorkerPoolParallelBatch> batch = std::make_shared<WorkerPoolParallelBatch>();
         batch->job                   = [inJob](std::size_t) { inJob(); };
         batch->count                 = 1;
         batch->remaining             = 1;
@@ -171,7 +171,7 @@ namespace Chicane
 
     bool WorkerPoolParallel::hasWork() const
     {
-        for (const std::shared_ptr<Batch>& batch : m_batches)
+        for (const std::shared_ptr<WorkerPoolParallelBatch>& batch : m_batches)
         {
             if (batch && batch->next < batch->count)
             {
@@ -190,7 +190,7 @@ namespace Chicane
 
         while (true)
         {
-            std::shared_ptr<Batch> batch;
+            std::shared_ptr<WorkerPoolParallelBatch> batch;
             std::size_t            index = 0;
             std::size_t            count = 0;
             Job                    job;
@@ -209,7 +209,7 @@ namespace Chicane
                     continue;
                 }
 
-                for (const std::shared_ptr<Batch>& candidate : m_batches)
+                for (const std::shared_ptr<WorkerPoolParallelBatch>& candidate : m_batches)
                 {
                     if (!candidate || candidate->next >= candidate->count)
                     {

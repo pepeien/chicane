@@ -86,18 +86,26 @@ namespace Chicane
 
     void Controller::attachTo(APawn* inPawn)
     {
-        if (isAttached())
+        if (!inPawn)
         {
             m_pawnObservable.error("Pawn is null");
 
             return;
         }
 
+        if (m_pawn == inPawn)
+        {
+            return;
+        }
+
+        if (isAttached())
+        {
+            deattach();
+        }
+
         if (inPawn->isControlled())
         {
-            m_pawnObservable.error("This pawn is currently possesed");
-
-            return;
+            inPawn->deattachController();
         }
 
         clearEvents();

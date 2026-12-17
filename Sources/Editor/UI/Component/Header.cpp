@@ -244,7 +244,7 @@ namespace Editor
 
     bool Header::isMoveRegion(int inX, int inY) const
     {
-        const MoveHitSnapshot& hit = m_moveHits[m_moveHitIndex.load(std::memory_order_acquire)];
+        const HeaderMoveHitSnapshot& hit = m_moveHits[m_moveHitIndex.load(std::memory_order_acquire)];
 
         const Chicane::Vec2 location(static_cast<float>(inX), static_cast<float>(inY));
         if (hit.bounds.isEmpty() || !hit.bounds.contains(location))

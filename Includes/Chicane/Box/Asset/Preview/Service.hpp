@@ -5,7 +5,7 @@
 #include <vector>
 
 #include "Chicane/Box.hpp"
-#include "Chicane/Box/Asset/Preview.hpp"
+#include "Chicane/Box/Asset/Preview/Service/Ready.hpp"
 
 #include "Chicane/Core/FileSystem.hpp"
 #include "Chicane/Core/Mailbox.hpp"
@@ -24,19 +24,11 @@ namespace Chicane
             void drain(std::vector<std::unique_ptr<AssetPreview>>& outReady);
 
         private:
-            struct Ready
-            {
-            public:
-                FileSystem::Path              path;
-                std::unique_ptr<AssetPreview> preview;
-            };
-
-        private:
             void finish(const FileSystem::Path& inFilePath, std::unique_ptr<AssetPreview> inPreview);
 
         private:
             std::unordered_set<FileSystem::Path> m_inFlight;
-            Mailbox<Ready>                       m_ready;
+            Mailbox<PreviewServiceReady>         m_ready;
         };
     }
 }

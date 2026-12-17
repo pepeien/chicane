@@ -272,6 +272,7 @@ function(CH_GENERATE_REFLECTION TARGET)
             ${INPUTS_FILE}
             ${INCLUDES_FILE}
             ${DEP_TYPE_FILES}
+            ${CHICANE_REFLECTOR_BINARY}
             ${CHICANE_REFLECTOR_TARGET_NAME}
         COMMENT
             ""

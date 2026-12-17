@@ -1,9 +1,10 @@
 #pragma once
 
 #include <atomic>
-#include <optional>
 #include <utility>
 #include <vector>
+
+#include "Chicane/Core/Mailbox/Node.hpp"
 
 namespace Chicane
 {
@@ -13,7 +14,7 @@ namespace Chicane
     public:
         Mailbox()
         {
-            Node* stub = new Node();
+            MailboxNode<T>* stub = new MailboxNode<T>();
             m_head.store(stub, std::memory_order_relaxed);
             m_tail = stub;
         }
@@ -33,19 +34,19 @@ namespace Chicane
     public:
         void push(T inValue)
         {
-            Node* node     = new Node(std::move(inValue));
-            Node* previous = m_head.exchange(node, std::memory_order_acq_rel);
+            MailboxNode<T>* node     = new MailboxNode<T>(std::move(inValue));
+            MailboxNode<T>* previous = m_head.exchange(node, std::memory_order_acq_rel);
             previous->next.store(node, std::memory_order_release);
         }
 
         std::vector<T> drain()
         {
             std::vector<T> result;
-            Node*          tail = m_tail;
+            MailboxNode<T>* tail = m_tail;
 
             for (;;)
             {
-                Node* next = tail->next.load(std::memory_order_acquire);
+                MailboxNode<T>* next = tail->next.load(std::memory_order_acquire);
                 if (!next)
                 {
                     break;
@@ -62,22 +63,7 @@ namespace Chicane
         }
 
     private:
-        struct Node
-        {
-        public:
-            Node() = default;
-
-            explicit Node(T inValue)
-                : value(std::move(inValue))
-            {}
-
-        public:
-            std::atomic<Node*> next = nullptr;
-            std::optional<T>   value;
-        };
-
-    private:
-        std::atomic<Node*> m_head = nullptr;
-        Node*              m_tail = nullptr;
+        std::atomic<MailboxNode<T>*> m_head = nullptr;
+        MailboxNode<T>*              m_tail = nullptr;
     };
 }

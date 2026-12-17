@@ -78,6 +78,14 @@ namespace Editor
 
     void ViewerScene::setAsset(const Chicane::FileSystem::Path& inMesh)
     {
+        if (!ownsObjects())
+        {
+            const Chicane::FileSystem::Path mesh = inMesh;
+            runOnOwner([this, mesh]() { setAsset(mesh); });
+
+            return;
+        }
+
         Chicane::PreviewService& preview = Chicane::PreviewService::sInstance();
         if (preview.getAsset() == inMesh)
         {
@@ -122,6 +130,14 @@ namespace Editor
 
     void ViewerScene::setPreviewShape(const Chicane::String& inShape)
     {
+        if (!ownsObjects())
+        {
+            const Chicane::String shape = inShape;
+            runOnOwner([this, shape]() { setPreviewShape(shape); });
+
+            return;
+        }
+
         const Chicane::String next = inShape.isEmpty() ? PREVIEW_SHAPE_SHADER_BALL : inShape;
         if (m_previewShape.equals(next))
         {
@@ -148,6 +164,13 @@ namespace Editor
 
     void ViewerScene::clearAsset()
     {
+        if (!ownsObjects())
+        {
+            runOnOwner([this]() { clearAsset(); });
+
+            return;
+        }
+
         setSelection(nullptr);
         m_groups.clear();
         Chicane::PreviewService::sInstance().show(*this, {}, false);

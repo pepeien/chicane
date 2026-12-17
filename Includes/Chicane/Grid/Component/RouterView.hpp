@@ -7,6 +7,7 @@
 #include "Chicane/Core/Xml.hpp"
 
 #include "Chicane/Grid/Component/Container.hpp"
+#include "Chicane/Grid/Component/RouterView/MountedPage.hpp"
 #include "Chicane/Grid/Route.hpp"
 
 namespace Chicane
@@ -30,12 +31,6 @@ namespace Chicane
             void refreshSize() override;
 
         private:
-            struct MountedPage
-            {
-                String     path = {};
-                Component* page = nullptr;
-            };
-
             void syncRoute();
             void applyVisibility();
             void mount(const Route& inRoute);
@@ -43,7 +38,7 @@ namespace Chicane
 
         private:
             String                   m_mounted;
-            std::vector<MountedPage> m_pages;
+            std::vector<RouterViewMountedPage> m_pages;
         };
     }
 }
