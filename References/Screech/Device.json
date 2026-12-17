@@ -106,19 +106,6 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "void",
-                    "suffix": "*",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_instance",
-                "description": "CHICANE_SCREECH_DEVICE_M_INSTANCE_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
                     "name": "bool",
                     "suffix": "",
                     "path": "",
@@ -126,6 +113,19 @@
                 },
                 "name": "m_bIsSystemDefault",
                 "description": "CHICANE_SCREECH_DEVICE_M_BISSYSTEMDEFAULT_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_instance",
+                "description": "CHICANE_SCREECH_DEVICE_M_INSTANCE_DESCRIPTION"
             },
             {
                 "accessor": "private",

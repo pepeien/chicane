@@ -39,34 +39,6 @@
         "functions": [
             {
                 "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "Window",
-                    "suffix": "*",
-                    "path": "Grid/Component/Window",
-                    "templates": []
-                },
-                "name": "sFindFrom",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "Component",
-                            "suffix": "*",
-                            "path": "Grid/Component",
-                            "templates": []
-                        },
-                        "name": "inComponent"
-                    }
-                ],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_GRID_WINDOW_SFINDFROM_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
                 "type": "override",
                 "return": {
                     "prefix": "",
@@ -122,21 +94,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "dismiss",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_GRID_WINDOW_DISMISS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "bool",
                     "suffix": "",
                     "path": "",
@@ -154,32 +111,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "setGrabbable",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "bool",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "bInIsGrabbable"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_GRID_WINDOW_SETGRABBABLE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "bool",
                     "suffix": "",
                     "path": "",
@@ -191,32 +122,6 @@
                     "const"
                 ],
                 "description": "CHICANE_GRID_WINDOW_ISRESIZABLE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "setResizable",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "bool",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "bInIsResizable"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_GRID_WINDOW_SETRESIZABLE_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -268,6 +173,73 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "dismiss",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_GRID_WINDOW_DISMISS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "setGrabbable",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "bool",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "bInIsGrabbable"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_GRID_WINDOW_SETGRABBABLE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "setResizable",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "bool",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "bInIsResizable"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_GRID_WINDOW_SETRESIZABLE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "Component",
                     "suffix": "*",
                     "path": "Grid/Component",
@@ -311,34 +283,32 @@
                 "description": "CHICANE_GRID_WINDOW_REFRESHPOSITION_DESCRIPTION"
             },
             {
-                "accessor": "private",
+                "accessor": "public",
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
+                    "name": "Window",
+                    "suffix": "*",
+                    "path": "Grid/Component/Window",
                     "templates": []
                 },
-                "name": "refreshOpenState",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_GRID_WINDOW_REFRESHOPENSTATE_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "refreshTitleVisibility",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_GRID_WINDOW_REFRESHTITLEVISIBILITY_DESCRIPTION"
+                "name": "sFindFrom",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Component",
+                            "suffix": "*",
+                            "path": "Grid/Component",
+                            "templates": []
+                        },
+                        "name": "inComponent"
+                    }
+                ],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_GRID_WINDOW_SFINDFROM_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -367,6 +337,36 @@
                     "const"
                 ],
                 "description": "CHICANE_GRID_WINDOW_CANMOVEFROM_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "refreshOpenState",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_GRID_WINDOW_REFRESHOPENSTATE_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "refreshTitleVisibility",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_GRID_WINDOW_REFRESHTITLEVISIBILITY_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -690,6 +690,45 @@
         "members": [
             {
                 "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bIsVisible",
+                "description": "CHICANE_GRID_WINDOW_BISVISIBLE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bHasTitle",
+                "description": "CHICANE_GRID_WINDOW_BHASTITLE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "title",
+                "description": "CHICANE_GRID_WINDOW_TITLE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
                 "modifiers": [
                     "static",
                     "constexpr"
@@ -817,58 +856,6 @@
                 "description": "CHICANE_GRID_WINDOW_BAR_CLASS_NAME_DESCRIPTION"
             },
             {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsVisible",
-                "description": "CHICANE_GRID_WINDOW_BISVISIBLE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bHasTitle",
-                "description": "CHICANE_GRID_WINDOW_BHASTITLE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "String",
-                    "suffix": "",
-                    "path": "Core/String",
-                    "templates": []
-                },
-                "name": "title",
-                "description": "CHICANE_GRID_WINDOW_TITLE_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "String",
-                    "suffix": "",
-                    "path": "Core/String",
-                    "templates": []
-                },
-                "name": "m_handleId",
-                "description": "CHICANE_GRID_WINDOW_M_HANDLEID_DESCRIPTION"
-            },
-            {
                 "accessor": "private",
                 "modifiers": [],
                 "type": {
@@ -919,6 +906,19 @@
                 },
                 "name": "m_bHasExtent",
                 "description": "CHICANE_GRID_WINDOW_M_BHASEXTENT_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "m_handleId",
+                "description": "CHICANE_GRID_WINDOW_M_HANDLEID_DESCRIPTION"
             },
             {
                 "accessor": "private",

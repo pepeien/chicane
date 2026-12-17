@@ -526,6 +526,102 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "resolveMark",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "InstructorMark",
+                            "suffix": "&",
+                            "path": "Runtime/Scene/Component/Instructor/Mark",
+                            "templates": []
+                        },
+                        "name": "inMark"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Vec3",
+                            "suffix": "&",
+                            "path": "Core/Math/Vec/Vec3",
+                            "templates": []
+                        },
+                        "name": "outPoint"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_CINSTRUCTOR_RESOLVEMARK_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "syncGoal",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_CINSTRUCTOR_SYNCGOAL_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "claimWaypoint",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "std::size_t",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inIndex"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_CINSTRUCTOR_CLAIMWAYPOINT_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "atGoal",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_CINSTRUCTOR_ATGOAL_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "Object",
                     "suffix": "*",
                     "path": "Runtime/Scene/Object",
@@ -716,59 +812,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "resolveMark",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "InstructorMark",
-                            "suffix": "&",
-                            "path": "Runtime/Scene/Component/Instructor/Mark",
-                            "templates": []
-                        },
-                        "name": "inMark"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "Vec3",
-                            "suffix": "&",
-                            "path": "Core/Math/Vec/Vec3",
-                            "templates": []
-                        },
-                        "name": "outPoint"
-                    }
-                ],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_CINSTRUCTOR_RESOLVEMARK_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "syncGoal",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_CINSTRUCTOR_SYNCGOAL_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "void",
                     "suffix": "",
                     "path": "",
@@ -875,49 +918,6 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_CINSTRUCTOR_ADVANCEPATROL_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "claimWaypoint",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "std::size_t",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inIndex"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_CINSTRUCTOR_CLAIMWAYPOINT_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "atGoal",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_CINSTRUCTOR_ATGOAL_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -1056,6 +1056,19 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_bIsPathDirty",
+                "description": "CHICANE_CINSTRUCTOR_M_BISPATHDIRTY_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "InstructorState",
                     "suffix": "",
                     "path": "Runtime/Scene/Component/Instructor/State",
@@ -1149,19 +1162,6 @@
                 },
                 "name": "m_sinceRepath",
                 "description": "CHICANE_CINSTRUCTOR_M_SINCEREPATH_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bIsPathDirty",
-                "description": "CHICANE_CINSTRUCTOR_M_BISPATHDIRTY_DESCRIPTION"
             },
             {
                 "accessor": "private",

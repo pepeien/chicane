@@ -249,6 +249,68 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "isIterable",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_REFLECTIONTYPEMETHODINFO_ISITERABLE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "containsName",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "String",
+                            "suffix": "&",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        "name": "inValue"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_REFLECTIONTYPEMETHODINFO_CONTAINSNAME_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "isTransient",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_REFLECTIONTYPEMETHODINFO_ISTRANSIENT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "std::any",
                     "suffix": "",
                     "path": "",
@@ -398,23 +460,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "isIterable",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_REFLECTIONTYPEMETHODINFO_ISITERABLE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "ReflectionFieldAccessor",
                     "suffix": "",
                     "path": "Core/Reflection/Type/Field/Acessor",
@@ -442,34 +487,6 @@
                 "accessor": "public",
                 "type": "standard",
                 "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "containsName",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "String",
-                            "suffix": "&",
-                            "path": "Core/String",
-                            "templates": []
-                        },
-                        "name": "inValue"
-                    }
-                ],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_REFLECTIONTYPEMETHODINFO_CONTAINSNAME_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
                     "prefix": "const ",
                     "name": "String",
                     "suffix": "&",
@@ -482,26 +499,35 @@
                     "const"
                 ],
                 "description": "CHICANE_REFLECTIONTYPEMETHODINFO_GETNAME_DESCRIPTION"
-            },
+            }
+        ],
+        "members": [
             {
                 "accessor": "public",
-                "type": "standard",
-                "return": {
+                "modifiers": [],
+                "type": {
                     "prefix": "",
                     "name": "bool",
                     "suffix": "",
                     "path": "",
                     "templates": []
                 },
-                "name": "isTransient",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_REFLECTIONTYPEMETHODINFO_ISTRANSIENT_DESCRIPTION"
-            }
-        ],
-        "members": [
+                "name": "bIsIterable",
+                "description": "CHICANE_REFLECTIONTYPEMETHODINFO_BISITERABLE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bIsStatic",
+                "description": "CHICANE_REFLECTIONTYPEMETHODINFO_BISSTATIC_DESCRIPTION"
+            },
             {
                 "accessor": "public",
                 "modifiers": [],
@@ -548,32 +574,6 @@
                 },
                 "name": "paramTypes",
                 "description": "CHICANE_REFLECTIONTYPEMETHODINFO_PARAMTYPES_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsIterable",
-                "description": "CHICANE_REFLECTIONTYPEMETHODINFO_BISITERABLE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsStatic",
-                "description": "CHICANE_REFLECTIONTYPEMETHODINFO_BISSTATIC_DESCRIPTION"
             },
             {
                 "accessor": "public",

@@ -1,0 +1,364 @@
+{
+    "title": "Tool",
+    "filename": "Tool",
+    "path": "Runtime/Tool",
+    "source": {
+        "header": "Includes/Chicane/Runtime/Tool.hpp",
+        "namespace": "Chicane::Tool",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [
+            {
+                "accessor": "public",
+                "type": "virtual",
+                "return": {
+                    "prefix": "",
+                    "name": "",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "~Tool",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_TOOL_~TOOL_DESCRIPTION"
+            }
+        ],
+        "functions": [
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasInstance",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_TOOL_HASINSTANCE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "isGuest",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_TOOL_ISGUEST_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "attach",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Instance",
+                            "suffix": "&",
+                            "path": "Runtime/Instance",
+                            "templates": []
+                        },
+                        "name": "inInstance"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_TOOL_ATTACH_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "detach",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Instance",
+                            "suffix": "&",
+                            "path": "Runtime/Instance",
+                            "templates": []
+                        },
+                        "name": "inInstance"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_TOOL_DETACH_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Instance",
+                    "suffix": "&",
+                    "path": "Runtime/Instance",
+                    "templates": []
+                },
+                "name": "getInstance",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_TOOL_GETINSTANCE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "Instance",
+                    "suffix": "&",
+                    "path": "Runtime/Instance",
+                    "templates": []
+                },
+                "name": "getInstance",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_TOOL_GETINSTANCE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Instance",
+                    "suffix": "&",
+                    "path": "Runtime/Instance",
+                    "templates": []
+                },
+                "name": "getHost",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_TOOL_GETHOST_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "Instance",
+                    "suffix": "&",
+                    "path": "Runtime/Instance",
+                    "templates": []
+                },
+                "name": "getHost",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_TOOL_GETHOST_DESCRIPTION"
+            },
+            {
+                "accessor": "protected",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "onAttach",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Instance",
+                            "suffix": "&",
+                            "path": "Runtime/Instance",
+                            "templates": []
+                        },
+                        "name": "inInstance"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_TOOL_ONATTACH_DESCRIPTION"
+            },
+            {
+                "accessor": "protected",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "onDetach",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Instance",
+                            "suffix": "&",
+                            "path": "Runtime/Instance",
+                            "templates": []
+                        },
+                        "name": "inInstance"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_TOOL_ONDETACH_DESCRIPTION"
+            },
+            {
+                "accessor": "protected",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bind",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Instance",
+                            "suffix": "&",
+                            "path": "Runtime/Instance",
+                            "templates": []
+                        },
+                        "name": "inInstance"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_TOOL_BIND_DESCRIPTION"
+            },
+            {
+                "accessor": "protected",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Instance",
+                    "suffix": "&",
+                    "path": "Runtime/Instance",
+                    "templates": []
+                },
+                "name": "open",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "InstanceCreateInfo",
+                            "suffix": "&",
+                            "path": "Runtime/Instance/CreateInfo",
+                            "templates": []
+                        },
+                        "name": "inCreateInfo"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_TOOL_OPEN_DESCRIPTION"
+            },
+            {
+                "accessor": "protected",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "close",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_TOOL_CLOSE_DESCRIPTION"
+            }
+        ],
+        "members": [
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_bIsGuest",
+                "description": "CHICANE_TOOL_M_BISGUEST_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Instance",
+                    "suffix": "*",
+                    "path": "Runtime/Instance",
+                    "templates": []
+                },
+                "name": "m_host",
+                "description": "CHICANE_TOOL_M_HOST_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Instance",
+                    "suffix": "*",
+                    "path": "Runtime/Instance",
+                    "templates": []
+                },
+                "name": "m_instance",
+                "description": "CHICANE_TOOL_M_INSTANCE_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::unique_ptr",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "Instance",
+                            "suffix": "",
+                            "path": "Runtime/Instance",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "m_owned",
+                "description": "CHICANE_TOOL_M_OWNED_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_TOOL_DESCRIPTION"
+    },
+    "children": []
+}

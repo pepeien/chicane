@@ -83,62 +83,6 @@
                 "accessor": "public",
                 "type": "standard",
                 "return": {
-                    "prefix": "const ",
-                    "name": "FontFamily",
-                    "suffix": "&",
-                    "path": "Box/Font/Family",
-                    "templates": []
-                },
-                "name": "sEmpty",
-                "parameters": [],
-                "modifiers": [
-                    "static",
-                    "inline"
-                ],
-                "description": "CHICANE_BOX_FONTFAMILY_SEMPTY_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "std::uint64_t",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "sKerningKey",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "char32_t",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inLeft"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "char32_t",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inRight"
-                    }
-                ],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_BOX_FONTFAMILY_SKERNINGKEY_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
                     "prefix": "",
                     "name": "bool",
                     "suffix": "",
@@ -190,6 +134,23 @@
                     "const"
                 ],
                 "description": "CHICANE_BOX_FONTFAMILY_HASGLYPH_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "isVariable",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_BOX_FONTFAMILY_ISVARIABLE_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -565,23 +526,6 @@
                 "accessor": "public",
                 "type": "standard",
                 "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "isVariable",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_BOX_FONTFAMILY_ISVARIABLE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
                     "prefix": "const ",
                     "name": "Glyphs",
                     "suffix": "&",
@@ -702,6 +646,62 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_BOX_FONTFAMILY_ADDGLYPH_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "FontFamily",
+                    "suffix": "&",
+                    "path": "Box/Font/Family",
+                    "templates": []
+                },
+                "name": "sEmpty",
+                "parameters": [],
+                "modifiers": [
+                    "static",
+                    "inline"
+                ],
+                "description": "CHICANE_BOX_FONTFAMILY_SEMPTY_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "std::uint64_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "sKerningKey",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "char32_t",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inLeft"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "char32_t",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inRight"
+                    }
+                ],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_BOX_FONTFAMILY_SKERNINGKEY_DESCRIPTION"
             }
         ],
         "members": [

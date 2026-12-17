@@ -43,6 +43,32 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bShouldUsePreset",
+                "description": "CHICANE_KERB_BODYCREATEINFO_BSHOULDUSEPRESET_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bIsSensor",
+                "description": "CHICANE_KERB_BODYCREATEINFO_BISSENSOR_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "BodyShape",
                     "suffix": "",
                     "path": "Kerb/Body/Shape",
@@ -128,32 +154,6 @@
                 },
                 "name": "preset",
                 "description": "CHICANE_KERB_BODYCREATEINFO_PRESET_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bShouldUsePreset",
-                "description": "CHICANE_KERB_BODYCREATEINFO_BSHOULDUSEPRESET_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsSensor",
-                "description": "CHICANE_KERB_BODYCREATEINFO_BISSENSOR_DESCRIPTION"
             },
             {
                 "accessor": "public",

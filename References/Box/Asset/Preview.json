@@ -36,6 +36,119 @@
                     "path": "Core/String",
                     "templates": []
                 },
+                "name": "textureId",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_BOX_ASSETPREVIEW_TEXTUREID_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "sWrite",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "XmlNode",
+                            "suffix": "",
+                            "path": "Core/Xml/Node",
+                            "templates": []
+                        },
+                        "name": "inRoot"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "AssetType",
+                            "suffix": "",
+                            "path": "Box/Asset/Type",
+                            "templates": []
+                        },
+                        "name": "inType"
+                    },
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Image",
+                            "suffix": "&",
+                            "path": "Core/Image",
+                            "templates": []
+                        },
+                        "name": "inImage"
+                    }
+                ],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_BOX_ASSETPREVIEW_SWRITE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "sBake",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "FileSystem::Path",
+                            "suffix": "&",
+                            "path": "Core/FileSystem/Path",
+                            "templates": []
+                        },
+                        "name": "inAsset"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "AssetType",
+                            "suffix": "",
+                            "path": "Box/Asset/Type",
+                            "templates": []
+                        },
+                        "name": "inType"
+                    },
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Image",
+                            "suffix": "&",
+                            "path": "Core/Image",
+                            "templates": []
+                        },
+                        "name": "inImage"
+                    }
+                ],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_BOX_ASSETPREVIEW_SBAKE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
                 "name": "sTextureIdOf",
                 "parameters": [
                     {
@@ -644,102 +757,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "sWrite",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "XmlNode",
-                            "suffix": "",
-                            "path": "Core/Xml/Node",
-                            "templates": []
-                        },
-                        "name": "inRoot"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "AssetType",
-                            "suffix": "",
-                            "path": "Box/Asset/Type",
-                            "templates": []
-                        },
-                        "name": "inType"
-                    },
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "Image",
-                            "suffix": "&",
-                            "path": "Core/Image",
-                            "templates": []
-                        },
-                        "name": "inImage"
-                    }
-                ],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_BOX_ASSETPREVIEW_SWRITE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "sBake",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "FileSystem::Path",
-                            "suffix": "&",
-                            "path": "Core/FileSystem/Path",
-                            "templates": []
-                        },
-                        "name": "inAsset"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "AssetType",
-                            "suffix": "",
-                            "path": "Box/Asset/Type",
-                            "templates": []
-                        },
-                        "name": "inType"
-                    },
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "Image",
-                            "suffix": "&",
-                            "path": "Core/Image",
-                            "templates": []
-                        },
-                        "name": "inImage"
-                    }
-                ],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_BOX_ASSETPREVIEW_SBAKE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "std::unique_ptr",
                     "suffix": "",
                     "path": "",
@@ -806,23 +823,6 @@
                     "static"
                 ],
                 "description": "CHICANE_BOX_ASSETPREVIEW_SREAD_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "String",
-                    "suffix": "",
-                    "path": "Core/String",
-                    "templates": []
-                },
-                "name": "textureId",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_BOX_ASSETPREVIEW_TEXTUREID_DESCRIPTION"
             },
             {
                 "accessor": "public",

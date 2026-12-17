@@ -233,6 +233,19 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bIsNormal",
+                "description": "CHICANE_IMAGEMIPCHAIN_BISNORMAL_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "std::vector",
                     "suffix": "",
                     "path": "",
@@ -248,19 +261,6 @@
                 },
                 "name": "levels",
                 "description": "CHICANE_IMAGEMIPCHAIN_LEVELS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsNormal",
-                "description": "CHICANE_IMAGEMIPCHAIN_BISNORMAL_DESCRIPTION"
             }
         ],
         "description": "CHICANE_IMAGEMIPCHAIN_DESCRIPTION"

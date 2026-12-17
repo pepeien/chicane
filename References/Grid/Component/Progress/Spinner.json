@@ -40,6 +40,19 @@
         "members": [
             {
                 "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bIsSpinning",
+                "description": "CHICANE_GRID_PROGRESSSPINNER_BISSPINNING_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
                 "modifiers": [
                     "static",
                     "constexpr"
@@ -69,19 +82,6 @@
                 },
                 "name": "IS_SPINNING_ATTRIBUTE_NAME",
                 "description": "CHICANE_GRID_PROGRESSSPINNER_IS_SPINNING_ATTRIBUTE_NAME_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsSpinning",
-                "description": "CHICANE_GRID_PROGRESSSPINNER_BISSPINNING_DESCRIPTION"
             }
         ],
         "description": "CHICANE_GRID_PROGRESSSPINNER_DESCRIPTION"

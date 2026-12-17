@@ -97,57 +97,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "setData",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "Raw",
-                            "suffix": "&",
-                            "path": "Screech/Sound",
-                            "templates": []
-                        },
-                        "name": "inValue"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "Manager",
-                            "suffix": "&",
-                            "path": "Screech/Manager",
-                            "templates": []
-                        },
-                        "name": "inManager"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_SCREECH_SOUND_SETDATA_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "shutdown",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_SCREECH_SOUND_SHUTDOWN_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "bool",
                     "suffix": "",
                     "path": "",
@@ -272,6 +221,57 @@
                 "parameters": [],
                 "modifiers": [],
                 "description": "CHICANE_SCREECH_SOUND_STOP_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "setData",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Raw",
+                            "suffix": "&",
+                            "path": "Screech/Sound",
+                            "templates": []
+                        },
+                        "name": "inValue"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Manager",
+                            "suffix": "&",
+                            "path": "Screech/Manager",
+                            "templates": []
+                        },
+                        "name": "inManager"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_SCREECH_SOUND_SETDATA_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "shutdown",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_SCREECH_SOUND_SHUTDOWN_DESCRIPTION"
             }
         ],
         "members": [

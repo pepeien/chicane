@@ -86,6 +86,89 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "isAttached",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_CONTROLLER_ISATTACHED_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "isConnectedTo",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Input::DeviceType",
+                            "suffix": "",
+                            "path": "Core/Input/Device/Type",
+                            "templates": []
+                        },
+                        "name": "inType"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Input::DeviceID",
+                            "suffix": "",
+                            "path": "Core/Input/Device",
+                            "templates": []
+                        },
+                        "name": "inId"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_CONTROLLER_ISCONNECTEDTO_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "isConnectedTo",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Input::DeviceType",
+                            "suffix": "",
+                            "path": "Core/Input/Device/Type",
+                            "templates": []
+                        },
+                        "name": "inType"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_CONTROLLER_ISCONNECTEDTO_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "void",
                     "suffix": "",
                     "path": "",
@@ -121,6 +204,24 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_CONTROLLER_BINDWINDOW_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Window",
+                    "suffix": "*",
+                    "path": "Core/Window",
+                    "templates": []
+                },
+                "name": "getWindow",
+                "parameters": [],
+                "modifiers": [
+                    "inline",
+                    "const"
+                ],
+                "description": "CHICANE_CONTROLLER_GETWINDOW_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -191,23 +292,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "isAttached",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_CONTROLLER_ISATTACHED_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "void",
                     "suffix": "",
                     "path": "",
@@ -239,6 +323,47 @@
                     "path": "",
                     "templates": []
                 },
+                "name": "pushPawn",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "APawn",
+                            "suffix": "*",
+                            "path": "Runtime/Scene/Actor/Pawn",
+                            "templates": []
+                        },
+                        "name": "inPawn"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_CONTROLLER_PUSHPAWN_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "popPawn",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_CONTROLLER_POPPAWN_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
                 "name": "deattach",
                 "parameters": [],
                 "modifiers": [],
@@ -258,6 +383,23 @@
                 "parameters": [],
                 "modifiers": [],
                 "description": "CHICANE_CONTROLLER_REPEAT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "Vec2",
+                    "suffix": "&",
+                    "path": "Core/Math/Vec/Vec2",
+                    "templates": []
+                },
+                "name": "getPointer",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_CONTROLLER_GETPOINTER_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -474,72 +616,6 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_CONTROLLER_BINDEVENT_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "isConnectedTo",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "Input::DeviceType",
-                            "suffix": "",
-                            "path": "Core/Input/Device/Type",
-                            "templates": []
-                        },
-                        "name": "inType"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "Input::DeviceID",
-                            "suffix": "",
-                            "path": "Core/Input/Device",
-                            "templates": []
-                        },
-                        "name": "inId"
-                    }
-                ],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_CONTROLLER_ISCONNECTEDTO_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "isConnectedTo",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "Input::DeviceType",
-                            "suffix": "",
-                            "path": "Core/Input/Device/Type",
-                            "templates": []
-                        },
-                        "name": "inType"
-                    }
-                ],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_CONTROLLER_ISCONNECTEDTO_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -844,6 +920,47 @@
                     "path": "",
                     "templates": []
                 },
+                "name": "possess",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "APawn",
+                            "suffix": "*",
+                            "path": "Runtime/Scene/Actor/Pawn",
+                            "templates": []
+                        },
+                        "name": "inPawn"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_CONTROLLER_POSSESS_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "releaseBuried",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_CONTROLLER_RELEASEBURIED_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
                 "name": "setupDevices",
                 "parameters": [],
                 "modifiers": [],
@@ -914,6 +1031,27 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "APawn",
+                            "suffix": "*",
+                            "path": "Runtime/Scene/Actor/Pawn",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "m_pawnStack",
+                "description": "CHICANE_CONTROLLER_M_PAWNSTACK_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "PawnObservable",
                     "suffix": "",
                     "path": "Runtime/Controller",
@@ -921,6 +1059,19 @@
                 },
                 "name": "m_pawnObservable",
                 "description": "CHICANE_CONTROLLER_M_PAWNOBSERVABLE_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Vec2",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec2",
+                    "templates": []
+                },
+                "name": "m_pointer",
+                "description": "CHICANE_CONTROLLER_M_POINTER_DESCRIPTION"
             },
             {
                 "accessor": "private",

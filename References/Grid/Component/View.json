@@ -135,6 +135,50 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "callLuaGlobal",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "String",
+                            "suffix": "&",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        "name": "inName"
+                    },
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "std::vector",
+                            "suffix": "&",
+                            "path": "",
+                            "templates": [
+                                {
+                                    "prefix": "",
+                                    "name": "String",
+                                    "suffix": "",
+                                    "path": "Core/String",
+                                    "templates": []
+                                }
+                            ]
+                        },
+                        "name": "inArgs"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_GRID_VIEW_CALLLUAGLOBAL_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "void",
                     "suffix": "",
                     "path": "",
@@ -198,6 +242,23 @@
                     "const"
                 ],
                 "description": "CHICANE_GRID_VIEW_GETPOINTER_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "Vec2",
+                    "suffix": "&",
+                    "path": "Core/Math/Vec/Vec2",
+                    "templates": []
+                },
+                "name": "getCursor",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_GRID_VIEW_GETCURSOR_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -576,50 +637,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "callLuaGlobal",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "String",
-                            "suffix": "&",
-                            "path": "Core/String",
-                            "templates": []
-                        },
-                        "name": "inName"
-                    },
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "std::vector",
-                            "suffix": "&",
-                            "path": "",
-                            "templates": [
-                                {
-                                    "prefix": "",
-                                    "name": "String",
-                                    "suffix": "",
-                                    "path": "Core/String",
-                                    "templates": []
-                                }
-                            ]
-                        },
-                        "name": "inArgs"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_GRID_VIEW_CALLLUAGLOBAL_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "void",
                     "suffix": "",
                     "path": "",
@@ -841,6 +858,75 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_GRID_VIEW_SETBOX_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Instance",
+                    "suffix": "*",
+                    "path": "Runtime/Instance",
+                    "templates": []
+                },
+                "name": "getInstance",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_GRID_VIEW_GETINSTANCE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "setInstance",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Instance",
+                            "suffix": "*",
+                            "path": "Runtime/Instance",
+                            "templates": []
+                        },
+                        "name": "inInstance"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_GRID_VIEW_SETINSTANCE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "enqueueFromScene",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Script::Event",
+                            "suffix": "&",
+                            "path": "Core/Script/Event",
+                            "templates": []
+                        },
+                        "name": "inEvent"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_GRID_VIEW_ENQUEUEFROMSCENE_DESCRIPTION"
             },
             {
                 "accessor": "protected",
@@ -1155,6 +1241,19 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_bAdvanceTicks",
+                "description": "CHICANE_GRID_VIEW_M_BADVANCETICKS_DESCRIPTION"
+            },
+            {
+                "accessor": "protected",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "String",
                     "suffix": "",
                     "path": "Core/String",
@@ -1283,6 +1382,19 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "Vec2",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec2",
+                    "templates": []
+                },
+                "name": "m_cursor",
+                "description": "CHICANE_GRID_VIEW_M_CURSOR_DESCRIPTION"
+            },
+            {
+                "accessor": "protected",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "std::vector",
                     "suffix": "",
                     "path": "",
@@ -1317,6 +1429,19 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "Script::Queue",
+                    "suffix": "",
+                    "path": "Core/Script/Queue",
+                    "templates": []
+                },
+                "name": "m_fromScene",
+                "description": "CHICANE_GRID_VIEW_M_FROMSCENE_DESCRIPTION"
+            },
+            {
+                "accessor": "protected",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "Box::Engine",
                     "suffix": "*",
                     "path": "Box/Engine",
@@ -1330,13 +1455,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
+                    "name": "Instance",
+                    "suffix": "*",
+                    "path": "Runtime/Instance",
                     "templates": []
                 },
-                "name": "m_bAdvanceTicks",
-                "description": "CHICANE_GRID_VIEW_M_BADVANCETICKS_DESCRIPTION"
+                "name": "m_instance",
+                "description": "CHICANE_GRID_VIEW_M_INSTANCE_DESCRIPTION"
             }
         ],
         "description": "CHICANE_GRID_VIEW_DESCRIPTION"

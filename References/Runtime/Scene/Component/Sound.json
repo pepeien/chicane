@@ -185,19 +185,6 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "Screech::Sound",
-                    "suffix": "",
-                    "path": "Screech/Sound",
-                    "templates": []
-                },
-                "name": "m_instance",
-                "description": "CHICANE_CSOUND_M_INSTANCE_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
                     "name": "bool",
                     "suffix": "",
                     "path": "",
@@ -205,6 +192,19 @@
                 },
                 "name": "m_bIsLoaded",
                 "description": "CHICANE_CSOUND_M_BISLOADED_DESCRIPTION"
+            },
+            {
+                "accessor": "protected",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Screech::Sound",
+                    "suffix": "",
+                    "path": "Screech/Sound",
+                    "templates": []
+                },
+                "name": "m_instance",
+                "description": "CHICANE_CSOUND_M_INSTANCE_DESCRIPTION"
             }
         ],
         "description": "CHICANE_CSOUND_DESCRIPTION"

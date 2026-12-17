@@ -1,5 +1,5 @@
 {
-    "title": "TransportSystem",
+    "title": "Transport",
     "filename": "Transport",
     "path": "Runtime/Instance/Transport",
     "source": {
@@ -39,17 +39,6 @@
                 },
                 "name": "Stop",
                 "description": "CHICANE_TRANSPORTSTATE_STOP_DESCRIPTION"
-            },
-            {
-                "type": {
-                    "prefix": "",
-                    "name": "std::uint8_t",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "All",
-                "description": "CHICANE_TRANSPORTSYSTEM_ALL_DESCRIPTION"
             },
             {
                 "type": {
@@ -105,13 +94,103 @@
                 },
                 "name": "UI",
                 "description": "CHICANE_TRANSPORTSYSTEM_UI_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "All",
+                "description": "CHICANE_TRANSPORTSYSTEM_ALL_DESCRIPTION"
             }
         ],
         "constructors": [],
         "destructors": [],
-        "functions": [],
+        "functions": [
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "TransportSystem",
+                    "suffix": "",
+                    "path": "Runtime/Instance/Transport",
+                    "templates": []
+                },
+                "name": "operator|",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "TransportSystem",
+                            "suffix": "",
+                            "path": "Runtime/Instance/Transport",
+                            "templates": []
+                        },
+                        "name": "inLeft"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "TransportSystem",
+                            "suffix": "",
+                            "path": "Runtime/Instance/Transport",
+                            "templates": []
+                        },
+                        "name": "inRight"
+                    }
+                ],
+                "modifiers": [
+                    "inline",
+                    "constexpr"
+                ],
+                "description": "CHICANE_OPERATOR|_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "TransportSystem",
+                    "suffix": "",
+                    "path": "Runtime/Instance/Transport",
+                    "templates": []
+                },
+                "name": "operator&",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "TransportSystem",
+                            "suffix": "",
+                            "path": "Runtime/Instance/Transport",
+                            "templates": []
+                        },
+                        "name": "inLeft"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "TransportSystem",
+                            "suffix": "",
+                            "path": "Runtime/Instance/Transport",
+                            "templates": []
+                        },
+                        "name": "inRight"
+                    }
+                ],
+                "modifiers": [
+                    "inline",
+                    "constexpr"
+                ],
+                "description": "CHICANE_OPERATOR&_DESCRIPTION"
+            }
+        ],
         "members": [],
-        "description": "CHICANE_TRANSPORTSYSTEM_DESCRIPTION"
+        "description": "CHICANE_DESCRIPTION"
     },
     "children": []
 }

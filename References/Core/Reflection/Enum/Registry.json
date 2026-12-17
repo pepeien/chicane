@@ -85,6 +85,21 @@
         ],
         "functions": [
             {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "ReflectionEnumRegistry",
+                    "suffix": "&",
+                    "path": "Core/Reflection/Enum/Registry",
+                    "templates": []
+                },
+                "name": "operator=",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_REFLECTIONENUMREGISTRY_OPERATOR=_DESCRIPTION"
+            },
+            {
                 "accessor": "public",
                 "type": "standard",
                 "return": {
@@ -100,21 +115,6 @@
                     "static"
                 ],
                 "description": "CHICANE_REFLECTIONENUMREGISTRY_SINSTANCE_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "ReflectionEnumRegistry",
-                    "suffix": "&",
-                    "path": "Core/Reflection/Enum/Registry",
-                    "templates": []
-                },
-                "name": "operator=",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_REFLECTIONENUMREGISTRY_OPERATOR=_DESCRIPTION"
             },
             {
                 "accessor": "public",

@@ -31,6 +31,23 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "canCastShadows",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_CLIGHT_CANCASTSHADOWS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "LightType",
                     "suffix": "",
                     "path": "Renderer/Light/Type",
@@ -289,23 +306,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "canCastShadows",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_CLIGHT_CANCASTSHADOWS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "void",
                     "suffix": "",
                     "path": "",
@@ -348,19 +348,16 @@
         "members": [
             {
                 "accessor": "public",
-                "modifiers": [
-                    "static",
-                    "constexpr"
-                ],
+                "modifiers": [],
                 "type": {
-                    "prefix": "const ",
-                    "name": "char",
-                    "suffix": "*",
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
                     "path": "",
                     "templates": []
                 },
-                "name": "TAG_ID",
-                "description": "CHICANE_CLIGHT_TAG_ID_DESCRIPTION"
+                "name": "bCanCastShadows",
+                "description": "CHICANE_CLIGHT_BCANCASTSHADOWS_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -442,16 +439,19 @@
             },
             {
                 "accessor": "public",
-                "modifiers": [],
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
                 "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "*",
                     "path": "",
                     "templates": []
                 },
-                "name": "bCanCastShadows",
-                "description": "CHICANE_CLIGHT_BCANCASTSHADOWS_DESCRIPTION"
+                "name": "TAG_ID",
+                "description": "CHICANE_CLIGHT_TAG_ID_DESCRIPTION"
             }
         ],
         "description": "CHICANE_CLIGHT_DESCRIPTION"

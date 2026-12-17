@@ -36,6 +36,19 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bHasTexture",
+                "description": "CHICANE_RENDERER_DRAWPOLY2DCOMMANDFILL_BHASTEXTURE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "Draw::Reference",
                     "suffix": "",
                     "path": "Renderer/Draw",
@@ -98,19 +111,6 @@
                 },
                 "name": "texture",
                 "description": "CHICANE_RENDERER_DRAWPOLY2DCOMMANDFILL_TEXTURE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bHasTexture",
-                "description": "CHICANE_RENDERER_DRAWPOLY2DCOMMANDFILL_BHASTEXTURE_DESCRIPTION"
             },
             {
                 "accessor": "public",

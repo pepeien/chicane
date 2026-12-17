@@ -88,32 +88,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "setIsRequired",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "bool",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "bInIsRequired"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_PROGRAMOPTION_SETISREQUIRED_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "bool",
                     "suffix": "",
                     "path": "",
@@ -136,6 +110,32 @@
                     "const"
                 ],
                 "description": "CHICANE_PROGRAMOPTION_ISNAME_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "setIsRequired",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "bool",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "bInIsRequired"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_PROGRAMOPTION_SETISREQUIRED_DESCRIPTION"
             },
             {
                 "accessor": "public",

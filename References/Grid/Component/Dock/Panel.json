@@ -73,77 +73,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "DockPanel",
-                    "suffix": "*",
-                    "path": "Grid/Component/Dock/Panel",
-                    "templates": []
-                },
-                "name": "sFindFrom",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "Component",
-                            "suffix": "*",
-                            "path": "Grid/Component",
-                            "templates": []
-                        },
-                        "name": "inComponent"
-                    }
-                ],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_GRID_DOCKPANEL_SFINDFROM_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "DockSide",
-                    "suffix": "",
-                    "path": "Grid/Component/Dock/Side",
-                    "templates": []
-                },
-                "name": "getSide",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_GRID_DOCKPANEL_GETSIDE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "setSide",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "DockSide",
-                            "suffix": "",
-                            "path": "Grid/Component/Dock/Side",
-                            "templates": []
-                        },
-                        "name": "inSide"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_GRID_DOCKPANEL_SETSIDE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "bool",
                     "suffix": "",
                     "path": "",
@@ -212,32 +141,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "setGrabbable",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "bool",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "bInIsGrabbable"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_GRID_DOCKPANEL_SETGRABBABLE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "bool",
                     "suffix": "",
                     "path": "",
@@ -277,6 +180,92 @@
                     "const"
                 ],
                 "description": "CHICANE_GRID_DOCKPANEL_ISASSIGNEDHANDLE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasExtent",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_GRID_DOCKPANEL_HASEXTENT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "DockSide",
+                    "suffix": "",
+                    "path": "Grid/Component/Dock/Side",
+                    "templates": []
+                },
+                "name": "getSide",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_GRID_DOCKPANEL_GETSIDE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "setSide",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "DockSide",
+                            "suffix": "",
+                            "path": "Grid/Component/Dock/Side",
+                            "templates": []
+                        },
+                        "name": "inSide"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_GRID_DOCKPANEL_SETSIDE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "setGrabbable",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "bool",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "bInIsGrabbable"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_GRID_DOCKPANEL_SETGRABBABLE_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -362,23 +351,6 @@
                     "const"
                 ],
                 "description": "CHICANE_GRID_DOCKPANEL_GETMAXSIZEVALUE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "hasExtent",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_GRID_DOCKPANEL_HASEXTENT_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -543,21 +515,6 @@
             },
             {
                 "accessor": "protected",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "refreshPeripherals",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_GRID_DOCKPANEL_REFRESHPERIPHERALS_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
                 "type": "override",
                 "return": {
                     "prefix": "",
@@ -600,6 +557,87 @@
                 "parameters": [],
                 "modifiers": [],
                 "description": "CHICANE_GRID_DOCKPANEL_REFRESHPOSITION_DESCRIPTION"
+            },
+            {
+                "accessor": "protected",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "refreshPeripherals",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_GRID_DOCKPANEL_REFRESHPERIPHERALS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "DockPanel",
+                    "suffix": "*",
+                    "path": "Grid/Component/Dock/Panel",
+                    "templates": []
+                },
+                "name": "sFindFrom",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Component",
+                            "suffix": "*",
+                            "path": "Grid/Component",
+                            "templates": []
+                        },
+                        "name": "inComponent"
+                    }
+                ],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_GRID_DOCKPANEL_SFINDFROM_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "parseFlag",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "String",
+                            "suffix": "&",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        "name": "inValue"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "bool",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "bInFallback"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_GRID_DOCKPANEL_PARSEFLAG_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -718,44 +756,6 @@
                     "const"
                 ],
                 "description": "CHICANE_GRID_DOCKPANEL_TOSIDESTRING_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "parseFlag",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "String",
-                            "suffix": "&",
-                            "path": "Core/String",
-                            "templates": []
-                        },
-                        "name": "inValue"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "bool",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "bInFallback"
-                    }
-                ],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_GRID_DOCKPANEL_PARSEFLAG_DESCRIPTION"
             }
         ],
         "members": [
@@ -1081,6 +1081,32 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_bIsResizable",
+                "description": "CHICANE_GRID_DOCKPANEL_M_BISRESIZABLE_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_bIsGrabbable",
+                "description": "CHICANE_GRID_DOCKPANEL_M_BISGRABBABLE_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "DockSide",
                     "suffix": "",
                     "path": "Grid/Component/Dock/Side",
@@ -1140,32 +1166,6 @@
                 },
                 "name": "m_handleId",
                 "description": "CHICANE_GRID_DOCKPANEL_M_HANDLEID_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bIsResizable",
-                "description": "CHICANE_GRID_DOCKPANEL_M_BISRESIZABLE_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bIsGrabbable",
-                "description": "CHICANE_GRID_DOCKPANEL_M_BISGRABBABLE_DESCRIPTION"
             },
             {
                 "accessor": "private",

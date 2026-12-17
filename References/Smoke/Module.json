@@ -98,49 +98,6 @@
         "functions": [
             {
                 "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "Module",
-                    "suffix": "*",
-                    "path": "Smoke/Module",
-                    "templates": []
-                },
-                "name": "sCreate",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "XmlNode",
-                            "suffix": "&",
-                            "path": "Core/Xml/Node",
-                            "templates": []
-                        },
-                        "name": "inNode"
-                    }
-                ],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_SMOKE_MODULE_SCREATE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "override",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "onAttributeSync",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_SMOKE_MODULE_ONATTRIBUTESYNC_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
                 "type": "virtual",
                 "return": {
                     "prefix": "",
@@ -250,6 +207,21 @@
             },
             {
                 "accessor": "public",
+                "type": "override",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "onAttributeSync",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_SMOKE_MODULE_ONATTRIBUTESYNC_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
                 "type": "standard",
                 "return": {
                     "prefix": "const ",
@@ -264,6 +236,34 @@
                     "const"
                 ],
                 "description": "CHICANE_SMOKE_MODULE_GETTAG_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Module",
+                    "suffix": "*",
+                    "path": "Smoke/Module",
+                    "templates": []
+                },
+                "name": "sCreate",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "XmlNode",
+                            "suffix": "&",
+                            "path": "Core/Xml/Node",
+                            "templates": []
+                        },
+                        "name": "inNode"
+                    }
+                ],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_SMOKE_MODULE_SCREATE_DESCRIPTION"
             },
             {
                 "accessor": "protected",
@@ -298,19 +298,6 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "String",
-                    "suffix": "",
-                    "path": "Core/String",
-                    "templates": []
-                },
-                "name": "m_tag",
-                "description": "CHICANE_SMOKE_MODULE_M_TAG_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
                     "name": "bool",
                     "suffix": "",
                     "path": "",
@@ -318,6 +305,19 @@
                 },
                 "name": "m_bIsRefreshing",
                 "description": "CHICANE_SMOKE_MODULE_M_BISREFRESHING_DESCRIPTION"
+            },
+            {
+                "accessor": "protected",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "m_tag",
+                "description": "CHICANE_SMOKE_MODULE_M_TAG_DESCRIPTION"
             }
         ],
         "description": "CHICANE_SMOKE_MODULE_DESCRIPTION"

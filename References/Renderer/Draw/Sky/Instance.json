@@ -16,6 +16,19 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bIsVisible",
+                "description": "CHICANE_RENDERER_DRAWSKYINSTANCE_BISVISIBLE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "DrawPoly",
                     "suffix": "",
                     "path": "Renderer/Draw/Poly",
@@ -36,19 +49,6 @@
                 },
                 "name": "exposure",
                 "description": "CHICANE_RENDERER_DRAWSKYINSTANCE_EXPOSURE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsVisible",
-                "description": "CHICANE_RENDERER_DRAWSKYINSTANCE_BISVISIBLE_DESCRIPTION"
             }
         ],
         "description": "CHICANE_RENDERER_DRAWSKYINSTANCE_DESCRIPTION"

@@ -176,6 +176,32 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_bIsAnimationReady",
+                "description": "CHICANE_GRID_ANIMATABLE_M_BISANIMATIONREADY_DESCRIPTION"
+            },
+            {
+                "accessor": "protected",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_bIsReplayingAnimation",
+                "description": "CHICANE_GRID_ANIMATABLE_M_BISREPLAYINGANIMATION_DESCRIPTION"
+            },
+            {
+                "accessor": "protected",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "StyleAnimator",
                     "suffix": "",
                     "path": "Grid/Style/Animator",
@@ -235,32 +261,6 @@
                 },
                 "name": "m_animationDelta",
                 "description": "CHICANE_GRID_ANIMATABLE_M_ANIMATIONDELTA_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bIsAnimationReady",
-                "description": "CHICANE_GRID_ANIMATABLE_M_BISANIMATIONREADY_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bIsReplayingAnimation",
-                "description": "CHICANE_GRID_ANIMATABLE_M_BISREPLAYINGANIMATION_DESCRIPTION"
             }
         ],
         "description": "CHICANE_GRID_ANIMATABLE_DESCRIPTION"

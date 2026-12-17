@@ -29,26 +29,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "String",
+                    "name": "bool",
                     "suffix": "",
-                    "path": "Core/String",
+                    "path": "",
                     "templates": []
                 },
-                "name": "title",
-                "description": "CHICANE_WINDOWSETTINGS_TITLE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "FileSystem::Path",
-                    "suffix": "",
-                    "path": "Core/FileSystem/Path",
-                    "templates": []
-                },
-                "name": "icon",
-                "description": "CHICANE_WINDOWSETTINGS_ICON_DESCRIPTION"
+                "name": "bIsChild",
+                "description": "CHICANE_WINDOWSETTINGS_BISCHILD_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -105,6 +92,32 @@
                 },
                 "name": "position",
                 "description": "CHICANE_WINDOWSETTINGS_POSITION_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "title",
+                "description": "CHICANE_WINDOWSETTINGS_TITLE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "FileSystem::Path",
+                    "suffix": "",
+                    "path": "Core/FileSystem/Path",
+                    "templates": []
+                },
+                "name": "icon",
+                "description": "CHICANE_WINDOWSETTINGS_ICON_DESCRIPTION"
             },
             {
                 "accessor": "public",

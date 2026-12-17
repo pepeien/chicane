@@ -75,6 +75,60 @@
                 "type": "virtual",
                 "return": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "captureScreen",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "std::uint32_t",
+                            "suffix": "&",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "outWidth"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "std::uint32_t",
+                            "suffix": "&",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "outHeight"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "std::vector",
+                            "suffix": "&",
+                            "path": "",
+                            "templates": [
+                                {
+                                    "prefix": "",
+                                    "name": "unsigned char",
+                                    "suffix": "",
+                                    "path": "",
+                                    "templates": []
+                                }
+                            ]
+                        },
+                        "name": "outRgba"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_RENDERER_BACKEND_CAPTURESCREEN_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "virtual",
+                "return": {
+                    "prefix": "",
                     "name": "void",
                     "suffix": "",
                     "path": "",
@@ -254,111 +308,10 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "onRenderOverlay",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "Frame",
-                            "suffix": "&",
-                            "path": "Renderer/Frame",
-                            "templates": []
-                        },
-                        "name": "inFrame"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_RENDERER_BACKEND_ONRENDEROVERLAY_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "virtual",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
                 "name": "onEndRender",
                 "parameters": [],
                 "modifiers": [],
                 "description": "CHICANE_RENDERER_BACKEND_ONENDRENDER_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "virtual",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "setOverlayWindow",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "Window",
-                            "suffix": "*",
-                            "path": "Core/Window",
-                            "templates": []
-                        },
-                        "name": "inWindow"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_RENDERER_BACKEND_SETOVERLAYWINDOW_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "virtual",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "onResizeOverlay",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_RENDERER_BACKEND_ONRESIZEOVERLAY_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "isPreviewPass",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_RENDERER_BACKEND_ISPREVIEWPASS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "virtual",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "isOverlayPass",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_RENDERER_BACKEND_ISOVERLAYPASS_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -382,71 +335,73 @@
                 "type": "virtual",
                 "return": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "RHI::Viewport",
                     "suffix": "",
-                    "path": "",
+                    "path": "Renderer/RHI/Viewport",
                     "templates": []
                 },
-                "name": "captureScreen",
+                "name": "getRHIViewport",
                 "parameters": [
                     {
                         "type": {
                             "prefix": "",
-                            "name": "std::uint32_t",
-                            "suffix": "&",
-                            "path": "",
+                            "name": "Layer",
+                            "suffix": "*",
+                            "path": "Renderer/Layer",
                             "templates": []
                         },
-                        "name": "outWidth"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "std::uint32_t",
-                            "suffix": "&",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "outHeight"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "std::vector",
-                            "suffix": "&",
-                            "path": "",
-                            "templates": [
-                                {
-                                    "prefix": "",
-                                    "name": "unsigned char",
-                                    "suffix": "",
-                                    "path": "",
-                                    "templates": []
-                                }
-                            ]
-                        },
-                        "name": "outRgba"
+                        "name": "inLayer"
                     }
                 ],
-                "modifiers": [],
-                "description": "CHICANE_RENDERER_BACKEND_CAPTURESCREEN_DESCRIPTION"
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_BACKEND_GETRHIVIEWPORT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "virtual",
+                "return": {
+                    "prefix": "",
+                    "name": "RHI::Scissor",
+                    "suffix": "",
+                    "path": "Renderer/RHI/Scissor",
+                    "templates": []
+                },
+                "name": "getRHIScissor",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Layer",
+                            "suffix": "*",
+                            "path": "Renderer/Layer",
+                            "templates": []
+                        },
+                        "name": "inLayer"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_BACKEND_GETRHISCISSOR_DESCRIPTION"
             },
             {
                 "accessor": "public",
                 "type": "standard",
                 "return": {
-                    "prefix": "const ",
-                    "name": "Instance",
-                    "suffix": "*",
-                    "path": "Renderer/Instance",
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
                     "templates": []
                 },
-                "name": "getRenderer",
+                "name": "isPreviewPass",
                 "parameters": [],
                 "modifiers": [
                     "const"
                 ],
-                "description": "CHICANE_RENDERER_BACKEND_GETRENDERER_DESCRIPTION"
+                "description": "CHICANE_RENDERER_BACKEND_ISPREVIEWPASS_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -475,6 +430,51 @@
                     "const"
                 ],
                 "description": "CHICANE_RENDERER_BACKEND_HASFEATURE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "isStatus",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "BackendStatus",
+                            "suffix": "",
+                            "path": "Renderer/Backend/Status",
+                            "templates": []
+                        },
+                        "name": "inValue"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_BACKEND_ISSTATUS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "Instance",
+                    "suffix": "*",
+                    "path": "Renderer/Instance",
+                    "templates": []
+                },
+                "name": "getRenderer",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_BACKEND_GETRENDERER_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -831,34 +831,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "isStatus",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "BackendStatus",
-                            "suffix": "",
-                            "path": "Renderer/Backend/Status",
-                            "templates": []
-                        },
-                        "name": "inValue"
-                    }
-                ],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_RENDERER_BACKEND_ISSTATUS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "RHI::Device",
                     "suffix": "*",
                     "path": "Renderer/RHI/Device",
@@ -870,62 +842,6 @@
                     "const"
                 ],
                 "description": "CHICANE_RENDERER_BACKEND_GETRHIDEVICE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "virtual",
-                "return": {
-                    "prefix": "",
-                    "name": "RHI::Viewport",
-                    "suffix": "",
-                    "path": "Renderer/RHI/Viewport",
-                    "templates": []
-                },
-                "name": "getRHIViewport",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "Layer",
-                            "suffix": "*",
-                            "path": "Renderer/Layer",
-                            "templates": []
-                        },
-                        "name": "inLayer"
-                    }
-                ],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_RENDERER_BACKEND_GETRHIVIEWPORT_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "virtual",
-                "return": {
-                    "prefix": "",
-                    "name": "RHI::Scissor",
-                    "suffix": "",
-                    "path": "Renderer/RHI/Scissor",
-                    "templates": []
-                },
-                "name": "getRHIScissor",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "Layer",
-                            "suffix": "*",
-                            "path": "Renderer/Layer",
-                            "templates": []
-                        },
-                        "name": "inLayer"
-                    }
-                ],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_RENDERER_BACKEND_GETRHISCISSOR_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -943,6 +859,32 @@
                     "const"
                 ],
                 "description": "CHICANE_RENDERER_BACKEND_GETGPUDELTA_DESCRIPTION"
+            },
+            {
+                "accessor": "protected",
+                "type": "virtual",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "discardViewTarget",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "RHI::Image",
+                            "suffix": "",
+                            "path": "Renderer/RHI/Image",
+                            "templates": []
+                        },
+                        "name": "inImage"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_RENDERER_BACKEND_DISCARDVIEWTARGET_DESCRIPTION"
             },
             {
                 "accessor": "protected",
@@ -1255,32 +1197,6 @@
             },
             {
                 "accessor": "protected",
-                "type": "virtual",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "discardViewTarget",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "RHI::Image",
-                            "suffix": "",
-                            "path": "Renderer/RHI/Image",
-                            "templates": []
-                        },
-                        "name": "inImage"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_RENDERER_BACKEND_DISCARDVIEWTARGET_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
                 "type": "standard",
                 "return": {
                     "prefix": "",
@@ -1506,7 +1422,7 @@
         ],
         "members": [
             {
-                "accessor": "public",
+                "accessor": "private",
                 "modifiers": [],
                 "type": {
                     "prefix": "",
@@ -1517,6 +1433,32 @@
                 },
                 "name": "Instance",
                 "description": "CHICANE_RENDERER_BACKEND_INSTANCE_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "BackendStatus",
+                    "suffix": "",
+                    "path": "Renderer/Backend/Status",
+                    "templates": []
+                },
+                "name": "m_status",
+                "description": "CHICANE_RENDERER_BACKEND_M_STATUS_DESCRIPTION"
+            },
+            {
+                "accessor": "protected",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_bIsPreviewPass",
+                "description": "CHICANE_RENDERER_BACKEND_M_BISPREVIEWPASS_DESCRIPTION"
             },
             {
                 "accessor": "protected",
@@ -1596,19 +1538,6 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bIsPreviewPass",
-                "description": "CHICANE_RENDERER_BACKEND_M_BISPREVIEWPASS_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
                     "name": "RHI::Viewport",
                     "suffix": "",
                     "path": "Renderer/RHI/Viewport",
@@ -1670,19 +1599,6 @@
                 },
                 "name": "m_viewPlaceholder",
                 "description": "CHICANE_RENDERER_BACKEND_M_VIEWPLACEHOLDER_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "BackendStatus",
-                    "suffix": "",
-                    "path": "Renderer/Backend/Status",
-                    "templates": []
-                },
-                "name": "m_status",
-                "description": "CHICANE_RENDERER_BACKEND_M_STATUS_DESCRIPTION"
             }
         ],
         "description": "CHICANE_RENDERER_BACKEND_DESCRIPTION"

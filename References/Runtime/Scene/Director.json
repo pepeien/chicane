@@ -5,9 +5,85 @@
     "source": {
         "header": "Includes/Chicane/Runtime/Scene/Director.hpp",
         "namespace": "Chicane::Director",
-        "types": [],
+        "types": [
+            {
+                "name": "ControllerMap",
+                "type": {
+                    "prefix": "",
+                    "name": "std::map",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "String",
+                            "suffix": "",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "std::unique_ptr",
+                            "suffix": "",
+                            "path": "",
+                            "templates": [
+                                {
+                                    "prefix": "",
+                                    "name": "Controller",
+                                    "suffix": "",
+                                    "path": "",
+                                    "templates": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "description": "CHICANE_DIRECTOR_CONTROLLERMAP_DESCRIPTION"
+            }
+        ],
         "enums": [],
         "constructors": [
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Director",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_DIRECTOR_DIRECTOR_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Director",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Director",
+                            "suffix": "&",
+                            "path": "Runtime/Scene/Director",
+                            "templates": []
+                        },
+                        "name": "inOther"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_DIRECTOR_DIRECTOR_DESCRIPTION"
+            },
             {
                 "accessor": "public",
                 "type": "standard",
@@ -43,25 +119,64 @@
         ],
         "functions": [
             {
-                "accessor": "public",
+                "accessor": "private",
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "Scene",
-                    "suffix": "*",
-                    "path": "Runtime/Scene",
+                    "name": "class",
+                    "suffix": "",
+                    "path": "",
                     "templates": []
                 },
-                "name": "getScene",
+                "name": "Scene",
                 "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_DIRECTOR_GETSCENE_DESCRIPTION"
+                "modifiers": [],
+                "description": "CHICANE_DIRECTOR_SCENE_DESCRIPTION"
             },
             {
                 "accessor": "public",
                 "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Director",
+                    "suffix": "&",
+                    "path": "Runtime/Scene/Director",
+                    "templates": []
+                },
+                "name": "operator=",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Director",
+                            "suffix": "&",
+                            "path": "Runtime/Scene/Director",
+                            "templates": []
+                        },
+                        "name": "inOther"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_DIRECTOR_OPERATOR=_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Director",
+                    "suffix": "&",
+                    "path": "Runtime/Scene/Director",
+                    "templates": []
+                },
+                "name": "operator=",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_DIRECTOR_OPERATOR=_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "virtual",
                 "return": {
                     "prefix": "",
                     "name": "void",
@@ -69,21 +184,40 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "setScene",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "Scene",
-                            "suffix": "*",
-                            "path": "Runtime/Scene",
-                            "templates": []
-                        },
-                        "name": "inScene"
-                    }
-                ],
+                "name": "onSessionPresented",
+                "parameters": [],
                 "modifiers": [],
-                "description": "CHICANE_DIRECTOR_SETSCENE_DESCRIPTION"
+                "description": "CHICANE_DIRECTOR_ONSESSIONPRESENTED_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "virtual",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "load",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_DIRECTOR_LOAD_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "virtual",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "unload",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_DIRECTOR_UNLOAD_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -132,6 +266,57 @@
             },
             {
                 "accessor": "public",
+                "type": "virtual",
+                "return": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "sessionView",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_DIRECTOR_SESSIONVIEW_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "virtual",
+                "return": {
+                    "prefix": "",
+                    "name": "std::unique_ptr",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "Grid::View",
+                            "suffix": "",
+                            "path": "Grid/Component/View",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "createSessionView",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Box::Engine",
+                            "suffix": "*",
+                            "path": "Box/Engine",
+                            "templates": []
+                        },
+                        "name": "inBox"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_DIRECTOR_CREATESESSIONVIEW_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
                 "type": "standard",
                 "return": {
                     "prefix": "",
@@ -169,6 +354,172 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "Scene",
+                    "suffix": "*",
+                    "path": "Runtime/Scene",
+                    "templates": []
+                },
+                "name": "getScene",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_DIRECTOR_GETSCENE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "setScene",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Scene",
+                            "suffix": "*",
+                            "path": "Runtime/Scene",
+                            "templates": []
+                        },
+                        "name": "inScene"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_DIRECTOR_SETSCENE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "endSession",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_DIRECTOR_ENDSESSION_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Controller",
+                    "suffix": "*",
+                    "path": "Runtime/Controller",
+                    "templates": []
+                },
+                "name": "createController",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "String",
+                            "suffix": "&",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        "name": "inId"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_DIRECTOR_CREATECONTROLLER_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Controller",
+                    "suffix": "*",
+                    "path": "Runtime/Controller",
+                    "templates": []
+                },
+                "name": "getController",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "String",
+                            "suffix": "&",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        "name": "inId"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_DIRECTOR_GETCONTROLLER_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Controller",
+                    "suffix": "*",
+                    "path": "Runtime/Controller",
+                    "templates": []
+                },
+                "name": "controllerFor",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Window",
+                            "suffix": "*",
+                            "path": "Core/Window",
+                            "templates": []
+                        },
+                        "name": "inWindow"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_DIRECTOR_CONTROLLERFOR_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "deleteController",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "String",
+                            "suffix": "&",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        "name": "inId"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_DIRECTOR_DELETECONTROLLER_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "String",
                     "suffix": "",
                     "path": "Core/String",
@@ -180,41 +531,6 @@
                     "const"
                 ],
                 "description": "CHICANE_DIRECTOR_TYPENAME_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "virtual",
-                "return": {
-                    "prefix": "",
-                    "name": "String",
-                    "suffix": "",
-                    "path": "Core/String",
-                    "templates": []
-                },
-                "name": "sessionView",
-                "parameters": [],
-                "modifiers": [
-                    "inline",
-                    "const"
-                ],
-                "description": "CHICANE_DIRECTOR_SESSIONVIEW_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "virtual",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "onSessionPresented",
-                "parameters": [],
-                "modifiers": [
-                    "inline"
-                ],
-                "description": "CHICANE_DIRECTOR_ONSESSIONPRESENTED_DESCRIPTION"
             },
             {
                 "accessor": "protected",
@@ -230,6 +546,21 @@
                 "parameters": [],
                 "modifiers": [],
                 "description": "CHICANE_DIRECTOR_ONATTACHED_DESCRIPTION"
+            },
+            {
+                "accessor": "protected",
+                "type": "virtual",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "onPlayEnded",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_DIRECTOR_ONPLAYENDED_DESCRIPTION"
             },
             {
                 "accessor": "protected",
@@ -275,6 +606,98 @@
                 "parameters": [],
                 "modifiers": [],
                 "description": "CHICANE_DIRECTOR_COMMITSTOP_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "releaseController",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_DIRECTOR_RELEASECONTROLLER_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "clearControllers",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_DIRECTOR_CLEARCONTROLLERS_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "ControllerMap",
+                    "suffix": "",
+                    "path": "Runtime/Scene/Director",
+                    "templates": []
+                },
+                "name": "detachControllers",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "String",
+                            "suffix": "&",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        "name": "outOwnedId"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_DIRECTOR_DETACHCONTROLLERS_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "attachControllers",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "ControllerMap",
+                            "suffix": "",
+                            "path": "Runtime/Scene/Director",
+                            "templates": []
+                        },
+                        "name": "inControllers"
+                    },
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "String",
+                            "suffix": "&",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        "name": "inOwnedId"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_DIRECTOR_ATTACHCONTROLLERS_DESCRIPTION"
             }
         ],
         "members": [
@@ -296,21 +719,26 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "std::atomic",
+                    "name": "String",
                     "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "DirectorSession",
-                            "suffix": "",
-                            "path": "Runtime/Scene/Director/Session",
-                            "templates": []
-                        }
-                    ]
+                    "path": "Core/String",
+                    "templates": []
                 },
-                "name": "m_session",
-                "description": "CHICANE_DIRECTOR_M_SESSION_DESCRIPTION"
+                "name": "m_controllerId",
+                "description": "CHICANE_DIRECTOR_M_CONTROLLERID_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "ControllerMap",
+                    "suffix": "",
+                    "path": "Runtime/Scene/Director",
+                    "templates": []
+                },
+                "name": "m_controllers",
+                "description": "CHICANE_DIRECTOR_M_CONTROLLERS_DESCRIPTION"
             }
         ],
         "description": "CHICANE_DIRECTOR_DESCRIPTION"

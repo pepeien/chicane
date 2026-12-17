@@ -48,32 +48,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "setCanCollide",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "bool",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "bInCanCollide"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_ACTOR_SETCANCOLLIDE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "bool",
                     "suffix": "",
                     "path": "",
@@ -152,6 +126,32 @@
                     "const"
                 ],
                 "description": "CHICANE_ACTOR_ISCOLLIDINGWITH_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "setCanCollide",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "bool",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "bInCanCollide"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_ACTOR_SETCANCOLLIDE_DESCRIPTION"
             },
             {
                 "accessor": "public",

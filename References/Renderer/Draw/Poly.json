@@ -60,24 +60,6 @@
                 "accessor": "public",
                 "type": "standard",
                 "return": {
-                    "prefix": "const ",
-                    "name": "DrawPoly",
-                    "suffix": "&",
-                    "path": "Renderer/Draw/Poly",
-                    "templates": []
-                },
-                "name": "sEmpty",
-                "parameters": [],
-                "modifiers": [
-                    "static",
-                    "inline"
-                ],
-                "description": "CHICANE_RENDERER_DRAWPOLY_SEMPTY_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
                     "prefix": "",
                     "name": "bool",
                     "suffix": "",
@@ -91,6 +73,24 @@
                     "const"
                 ],
                 "description": "CHICANE_RENDERER_DRAWPOLY_ISLINELIST_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "DrawPoly",
+                    "suffix": "&",
+                    "path": "Renderer/Draw/Poly",
+                    "templates": []
+                },
+                "name": "sEmpty",
+                "parameters": [],
+                "modifiers": [
+                    "static",
+                    "inline"
+                ],
+                "description": "CHICANE_RENDERER_DRAWPOLY_SEMPTY_DESCRIPTION"
             }
         ],
         "members": [

@@ -16,6 +16,19 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bIsActive",
+                "description": "CHICANE_GRID_DOCKDRAG_BISACTIVE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "DockPanel",
                     "suffix": "*",
                     "path": "Grid/Component/Dock/Panel",
@@ -49,19 +62,6 @@
                 },
                 "name": "grab",
                 "description": "CHICANE_GRID_DOCKDRAG_GRAB_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsActive",
-                "description": "CHICANE_GRID_DOCKDRAG_BISACTIVE_DESCRIPTION"
             },
             {
                 "accessor": "public",

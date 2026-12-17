@@ -222,6 +222,32 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_bIsCoordinator",
+                "description": "CHICANE_WORKERPOOL_M_BISCOORDINATOR_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_bIsShutdown",
+                "description": "CHICANE_WORKERPOOL_M_BISSHUTDOWN_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "std::mutex",
                     "suffix": "",
                     "path": "",
@@ -276,32 +302,6 @@
                 },
                 "name": "m_coordinator",
                 "description": "CHICANE_WORKERPOOL_M_COORDINATOR_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bIsCoordinator",
-                "description": "CHICANE_WORKERPOOL_M_BISCOORDINATOR_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bIsShutdown",
-                "description": "CHICANE_WORKERPOOL_M_BISSHUTDOWN_DESCRIPTION"
             },
             {
                 "accessor": "private",

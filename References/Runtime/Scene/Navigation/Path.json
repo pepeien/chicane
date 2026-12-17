@@ -16,6 +16,19 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bWasFound",
+                "description": "CHICANE_NAVIGATION_PATH_BWASFOUND_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "std::vector",
                     "suffix": "",
                     "path": "",
@@ -31,19 +44,6 @@
                 },
                 "name": "points",
                 "description": "CHICANE_NAVIGATION_PATH_POINTS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bWasFound",
-                "description": "CHICANE_NAVIGATION_PATH_BWASFOUND_DESCRIPTION"
             }
         ],
         "description": "CHICANE_NAVIGATION_PATH_DESCRIPTION"

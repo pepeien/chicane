@@ -16,6 +16,19 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bIsVisible",
+                "description": "CHICANE_RENDERER_DRAWSKYDATA_BISVISIBLE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "Draw::Reference",
                     "suffix": "",
                     "path": "Renderer/Draw",
@@ -62,19 +75,6 @@
                 },
                 "name": "exposure",
                 "description": "CHICANE_RENDERER_DRAWSKYDATA_EXPOSURE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsVisible",
-                "description": "CHICANE_RENDERER_DRAWSKYDATA_BISVISIBLE_DESCRIPTION"
             }
         ],
         "description": "CHICANE_RENDERER_DRAWSKYDATA_DESCRIPTION"

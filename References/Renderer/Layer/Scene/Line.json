@@ -57,6 +57,32 @@
                 "type": "override",
                 "return": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "onBeginRender",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Frame",
+                            "suffix": "&",
+                            "path": "Renderer/Frame",
+                            "templates": []
+                        },
+                        "name": "inFrame"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_RENDERER_LSCENELINE_ONBEGINRENDER_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "override",
+                "return": {
+                    "prefix": "",
                     "name": "void",
                     "suffix": "",
                     "path": "",
@@ -81,32 +107,6 @@
                 "parameters": [],
                 "modifiers": [],
                 "description": "CHICANE_RENDERER_LSCENELINE_ONDESTRUCTION_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "override",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "onBeginRender",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "Frame",
-                            "suffix": "&",
-                            "path": "Renderer/Frame",
-                            "templates": []
-                        },
-                        "name": "inFrame"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_RENDERER_LSCENELINE_ONBEGINRENDER_DESCRIPTION"
             },
             {
                 "accessor": "public",

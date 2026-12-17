@@ -31,24 +31,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "ListingService",
-                    "suffix": "&",
-                    "path": "Core/FileSystem/Listing/Service",
-                    "templates": []
-                },
-                "name": "sInstance",
-                "parameters": [],
-                "modifiers": [
-                    "static",
-                    "inline"
-                ],
-                "description": "CHICANE_FILESYSTEM_LISTINGSERVICE_SINSTANCE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "void",
                     "suffix": "",
                     "path": "",
@@ -103,6 +85,24 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_FILESYSTEM_LISTINGSERVICE_DRAIN_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "ListingService",
+                    "suffix": "&",
+                    "path": "Core/FileSystem/Listing/Service",
+                    "templates": []
+                },
+                "name": "sInstance",
+                "parameters": [],
+                "modifiers": [
+                    "static",
+                    "inline"
+                ],
+                "description": "CHICANE_FILESYSTEM_LISTINGSERVICE_SINSTANCE_DESCRIPTION"
             },
             {
                 "accessor": "private",

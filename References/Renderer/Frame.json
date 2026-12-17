@@ -15,6 +15,253 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasDraws",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "DrawPolyType",
+                            "suffix": "",
+                            "path": "Renderer/Draw/Poly/Type",
+                            "templates": []
+                        },
+                        "name": "inType"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "DrawPolyMode",
+                            "suffix": "",
+                            "path": "Renderer/Draw/Poly/Mode",
+                            "templates": []
+                        },
+                        "name": "inMode"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_FRAME_HASDRAWS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasShadowDraws",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_FRAME_HASSHADOWDRAWS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasShadowCasterLights",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_FRAME_HASSHADOWCASTERLIGHTS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasSceneDraws",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_FRAME_HASSCENEDRAWS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasIgnoreDepthDraws",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_FRAME_HASIGNOREDEPTHDRAWS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasForegroundDraws",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_FRAME_HASFOREGROUNDDRAWS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasOutlineDraws",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_FRAME_HASOUTLINEDRAWS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasParticles",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_FRAME_HASPARTICLES_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasImmediateVertices",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_FRAME_HASIMMEDIATEVERTICES_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasImmediateIndices",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_FRAME_HASIMMEDIATEINDICES_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "isForegroundDraw",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "DrawPoly",
+                            "suffix": "&",
+                            "path": "Renderer/Draw/Poly",
+                            "templates": []
+                        },
+                        "name": "inDraw"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_FRAME_ISFOREGROUNDDRAW_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasFeature",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "RendererFeature",
+                            "suffix": "",
+                            "path": "Renderer/Feature",
+                            "templates": []
+                        },
+                        "name": "inFeature"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_FRAME_HASFEATURE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "void",
                     "suffix": "",
                     "path": "",
@@ -194,44 +441,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "hasDraws",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "DrawPolyType",
-                            "suffix": "",
-                            "path": "Renderer/Draw/Poly/Type",
-                            "templates": []
-                        },
-                        "name": "inType"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "DrawPolyMode",
-                            "suffix": "",
-                            "path": "Renderer/Draw/Poly/Mode",
-                            "templates": []
-                        },
-                        "name": "inMode"
-                    }
-                ],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_RENDERER_FRAME_HASDRAWS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "DrawPoly::List",
                     "suffix": "",
                     "path": "Renderer/Draw/Poly",
@@ -270,23 +479,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "hasShadowDraws",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_RENDERER_FRAME_HASSHADOWDRAWS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "DrawPoly::List",
                     "suffix": "",
                     "path": "Renderer/Draw/Poly",
@@ -298,40 +490,6 @@
                     "const"
                 ],
                 "description": "CHICANE_RENDERER_FRAME_GETSHADOWDRAWS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "hasShadowCasterLights",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_RENDERER_FRAME_HASSHADOWCASTERLIGHTS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "hasSceneDraws",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_RENDERER_FRAME_HASSCENEDRAWS_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -355,23 +513,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "hasIgnoreDepthDraws",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_RENDERER_FRAME_HASIGNOREDEPTHDRAWS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "DrawPoly::List",
                     "suffix": "",
                     "path": "Renderer/Draw/Poly",
@@ -383,23 +524,6 @@
                     "const"
                 ],
                 "description": "CHICANE_RENDERER_FRAME_GETIGNOREDEPTHDRAWS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "hasForegroundDraws",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_RENDERER_FRAME_HASFOREGROUNDDRAWS_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -434,23 +558,6 @@
                     "const"
                 ],
                 "description": "CHICANE_RENDERER_FRAME_GETDEPTHLESSFOREGROUNDDRAWS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "hasOutlineDraws",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_RENDERER_FRAME_HASOUTLINEDRAWS_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -614,23 +721,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "hasParticles",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_RENDERER_FRAME_HASPARTICLES_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "void",
                     "suffix": "",
                     "path": "",
@@ -682,23 +772,6 @@
                 "accessor": "public",
                 "type": "standard",
                 "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "hasImmediateVertices",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_RENDERER_FRAME_HASIMMEDIATEVERTICES_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
                     "prefix": "const ",
                     "name": "Vertex::List",
                     "suffix": "&",
@@ -716,23 +789,6 @@
                 "accessor": "public",
                 "type": "standard",
                 "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "hasImmediateIndices",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_RENDERER_FRAME_HASIMMEDIATEINDICES_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
                     "prefix": "const ",
                     "name": "Vertex::Indices",
                     "suffix": "&",
@@ -745,34 +801,6 @@
                     "const"
                 ],
                 "description": "CHICANE_RENDERER_FRAME_GETIMMEDIATEINDICES_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "isForegroundDraw",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "DrawPoly",
-                            "suffix": "&",
-                            "path": "Renderer/Draw/Poly",
-                            "templates": []
-                        },
-                        "name": "inDraw"
-                    }
-                ],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_RENDERER_FRAME_ISFOREGROUNDDRAW_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -818,7 +846,7 @@
                 "description": "CHICANE_RENDERER_FRAME_GETFEATURE_DESCRIPTION"
             },
             {
-                "accessor": "public",
+                "accessor": "protected",
                 "type": "standard",
                 "return": {
                     "prefix": "",
@@ -827,23 +855,23 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "hasFeature",
+                "name": "anyInstance3D",
                 "parameters": [
                     {
                         "type": {
                             "prefix": "",
-                            "name": "RendererFeature",
+                            "name": "bool(*)(const DrawPoly3DInstance &)",
                             "suffix": "",
-                            "path": "Renderer/Feature",
+                            "path": "",
                             "templates": []
                         },
-                        "name": "inFeature"
+                        "name": "inPredicate"
                     }
                 ],
                 "modifiers": [
                     "const"
                 ],
-                "description": "CHICANE_RENDERER_FRAME_HASFEATURE_DESCRIPTION"
+                "description": "CHICANE_RENDERER_FRAME_ANYINSTANCE3D_DESCRIPTION"
             },
             {
                 "accessor": "protected",
@@ -949,34 +977,6 @@
                 "parameters": [],
                 "modifiers": [],
                 "description": "CHICANE_RENDERER_FRAME_REBUILDINSTANCES3D_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "anyInstance3D",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "bool(*)(const DrawPoly3DInstance &)",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inPredicate"
-                    }
-                ],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_RENDERER_FRAME_ANYINSTANCE3D_DESCRIPTION"
             },
             {
                 "accessor": "protected",

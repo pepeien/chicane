@@ -93,57 +93,46 @@
                 "return": {
                     "prefix": "",
                     "name": "XmlDocument",
+                    "suffix": "&",
+                    "path": "Core/Xml/Document",
+                    "templates": []
+                },
+                "name": "operator=",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_XMLDOCUMENT_OPERATOR=_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "XmlDocument",
+                    "suffix": "&",
+                    "path": "Core/Xml/Document",
+                    "templates": []
+                },
+                "name": "operator=",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_XMLDOCUMENT_OPERATOR=_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "",
                     "suffix": "",
-                    "path": "Core/Xml/Document",
+                    "path": "",
                     "templates": []
                 },
-                "name": "sLoad",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "FileSystem::Path",
-                            "suffix": "&",
-                            "path": "Core/FileSystem/Path",
-                            "templates": []
-                        },
-                        "name": "inFilepath"
-                    }
-                ],
+                "name": "operator bool",
+                "parameters": [],
                 "modifiers": [
-                    "static"
+                    "const"
                 ],
-                "description": "CHICANE_XMLDOCUMENT_SLOAD_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "XmlDocument",
-                    "suffix": "&",
-                    "path": "Core/Xml/Document",
-                    "templates": []
-                },
-                "name": "operator=",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_XMLDOCUMENT_OPERATOR=_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "XmlDocument",
-                    "suffix": "&",
-                    "path": "Core/Xml/Document",
-                    "templates": []
-                },
-                "name": "operator=",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_XMLDOCUMENT_OPERATOR=_DESCRIPTION"
+                "description": "CHICANE_XMLDOCUMENT_OPERATOR BOOL_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -184,17 +173,36 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "",
+                    "name": "bool",
                     "suffix": "",
                     "path": "",
                     "templates": []
                 },
-                "name": "operator bool",
-                "parameters": [],
-                "modifiers": [
-                    "const"
+                "name": "loadBuffer",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "void",
+                            "suffix": "*",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inData"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "std::size_t",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inSize"
+                    }
                 ],
-                "description": "CHICANE_XMLDOCUMENT_OPERATOR BOOL_DESCRIPTION"
+                "modifiers": [],
+                "description": "CHICANE_XMLDOCUMENT_LOADBUFFER_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -285,42 +293,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "loadBuffer",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "void",
-                            "suffix": "*",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inData"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "std::size_t",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inSize"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_XMLDOCUMENT_LOADBUFFER_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "void",
                     "suffix": "",
                     "path": "",
@@ -343,6 +315,34 @@
                     "const"
                 ],
                 "description": "CHICANE_XMLDOCUMENT_SAVE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "XmlDocument",
+                    "suffix": "",
+                    "path": "Core/Xml/Document",
+                    "templates": []
+                },
+                "name": "sLoad",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "FileSystem::Path",
+                            "suffix": "&",
+                            "path": "Core/FileSystem/Path",
+                            "templates": []
+                        },
+                        "name": "inFilepath"
+                    }
+                ],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_XMLDOCUMENT_SLOAD_DESCRIPTION"
             }
         ],
         "members": [

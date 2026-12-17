@@ -332,6 +332,58 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "pickWheelAt",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Vec2",
+                            "suffix": "&",
+                            "path": "Core/Math/Vec/Vec2",
+                            "templates": []
+                        },
+                        "name": "inLocation"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_GRID_INPUTCOLOR_PICKWHEELAT_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "pickValueAt",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Vec2",
+                            "suffix": "&",
+                            "path": "Core/Math/Vec/Vec2",
+                            "templates": []
+                        },
+                        "name": "inLocation"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_GRID_INPUTCOLOR_PICKVALUEAT_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "void",
                     "suffix": "",
                     "path": "",
@@ -588,108 +640,73 @@
                     "const"
                 ],
                 "description": "CHICANE_GRID_INPUTCOLOR_FINDCHILDID_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "pickWheelAt",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "Vec2",
-                            "suffix": "&",
-                            "path": "Core/Math/Vec/Vec2",
-                            "templates": []
-                        },
-                        "name": "inLocation"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_GRID_INPUTCOLOR_PICKWHEELAT_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "pickValueAt",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "Vec2",
-                            "suffix": "&",
-                            "path": "Core/Math/Vec/Vec2",
-                            "templates": []
-                        },
-                        "name": "inLocation"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_GRID_INPUTCOLOR_PICKVALUEAT_DESCRIPTION"
             }
         ],
         "members": [
             {
                 "accessor": "public",
-                "modifiers": [
-                    "static",
-                    "constexpr"
-                ],
+                "modifiers": [],
                 "type": {
-                    "prefix": "const ",
-                    "name": "char",
-                    "suffix": "*",
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
                     "path": "",
                     "templates": []
                 },
-                "name": "TAG_ID",
-                "description": "CHICANE_GRID_INPUTCOLOR_TAG_ID_DESCRIPTION"
+                "name": "bIsHsl",
+                "description": "CHICANE_GRID_INPUTCOLOR_BISHSL_DESCRIPTION"
             },
             {
                 "accessor": "public",
-                "modifiers": [
-                    "static",
-                    "constexpr"
-                ],
+                "modifiers": [],
                 "type": {
-                    "prefix": "const ",
-                    "name": "char",
-                    "suffix": "*",
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
                     "path": "",
                     "templates": []
                 },
-                "name": "VALUE_ATTRIBUTE_NAME",
-                "description": "CHICANE_GRID_INPUTCOLOR_VALUE_ATTRIBUTE_NAME_DESCRIPTION"
+                "name": "bIsHsv",
+                "description": "CHICANE_GRID_INPUTCOLOR_BISHSV_DESCRIPTION"
             },
             {
                 "accessor": "public",
-                "modifiers": [
-                    "static",
-                    "constexpr"
-                ],
+                "modifiers": [],
                 "type": {
-                    "prefix": "const ",
-                    "name": "char",
-                    "suffix": "*",
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
                     "path": "",
                     "templates": []
                 },
-                "name": "ON_INPUT_ATTRIBUTE_NAME",
-                "description": "CHICANE_GRID_INPUTCOLOR_ON_INPUT_ATTRIBUTE_NAME_DESCRIPTION"
+                "name": "bIsRgb",
+                "description": "CHICANE_GRID_INPUTCOLOR_BISRGB_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bIsRgba",
+                "description": "CHICANE_GRID_INPUTCOLOR_BISRGBA_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bIsOpen",
+                "description": "CHICANE_GRID_INPUTCOLOR_BISOPEN_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -899,71 +916,6 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsHsl",
-                "description": "CHICANE_GRID_INPUTCOLOR_BISHSL_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsHsv",
-                "description": "CHICANE_GRID_INPUTCOLOR_BISHSV_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsRgb",
-                "description": "CHICANE_GRID_INPUTCOLOR_BISRGB_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsRgba",
-                "description": "CHICANE_GRID_INPUTCOLOR_BISRGBA_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsOpen",
-                "description": "CHICANE_GRID_INPUTCOLOR_BISOPEN_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
                     "name": "String",
                     "suffix": "",
                     "path": "Core/String",
@@ -1096,6 +1048,54 @@
                 },
                 "name": "presets",
                 "description": "CHICANE_GRID_INPUTCOLOR_PRESETS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "TAG_ID",
+                "description": "CHICANE_GRID_INPUTCOLOR_TAG_ID_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "VALUE_ATTRIBUTE_NAME",
+                "description": "CHICANE_GRID_INPUTCOLOR_VALUE_ATTRIBUTE_NAME_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "ON_INPUT_ATTRIBUTE_NAME",
+                "description": "CHICANE_GRID_INPUTCOLOR_ON_INPUT_ATTRIBUTE_NAME_DESCRIPTION"
             },
             {
                 "accessor": "private",

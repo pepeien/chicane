@@ -274,6 +274,19 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_bHasGeometry",
+                "description": "CHICANE_SCENETRACESHAPEMESH_M_BHASGEOMETRY_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "Vertex::List",
                     "suffix": "",
                     "path": "Core/Math/Vertex",
@@ -307,19 +320,6 @@
                 },
                 "name": "m_bounds",
                 "description": "CHICANE_SCENETRACESHAPEMESH_M_BOUNDS_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bHasGeometry",
-                "description": "CHICANE_SCENETRACESHAPEMESH_M_BHASGEOMETRY_DESCRIPTION"
             }
         ],
         "description": "CHICANE_SCENETRACESHAPEMESH_DESCRIPTION"

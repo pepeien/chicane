@@ -276,6 +276,19 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_bIsMoving",
+                "description": "CHICANE_ACHARACTER_M_BISMOVING_DESCRIPTION"
+            },
+            {
+                "accessor": "protected",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "float",
                     "suffix": "",
                     "path": "",
@@ -335,19 +348,6 @@
                 },
                 "name": "m_lastInputTime",
                 "description": "CHICANE_ACHARACTER_M_LASTINPUTTIME_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bIsMoving",
-                "description": "CHICANE_ACHARACTER_M_BISMOVING_DESCRIPTION"
             }
         ],
         "description": "CHICANE_ACHARACTER_DESCRIPTION"

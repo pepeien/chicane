@@ -16,6 +16,19 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bCanResize",
+                "description": "CHICANE_GRID_DOCKREGION_BCANRESIZE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "Bounds2D",
                     "suffix": "",
                     "path": "Core/Math/Bounds/2D",
@@ -36,19 +49,6 @@
                 },
                 "name": "gap",
                 "description": "CHICANE_GRID_DOCKREGION_GAP_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bCanResize",
-                "description": "CHICANE_GRID_DOCKREGION_BCANRESIZE_DESCRIPTION"
             }
         ],
         "description": "CHICANE_GRID_DOCKREGION_DESCRIPTION"

@@ -36,19 +36,6 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "LightType",
-                    "suffix": "",
-                    "path": "Renderer/Light/Type",
-                    "templates": []
-                },
-                "name": "type",
-                "description": "CHICANE_RENDERER_LIGHT_TYPE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
                     "name": "bool",
                     "suffix": "",
                     "path": "",
@@ -56,6 +43,19 @@
                 },
                 "name": "bCanCastShadows",
                 "description": "CHICANE_RENDERER_LIGHT_BCANCASTSHADOWS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "LightType",
+                    "suffix": "",
+                    "path": "Renderer/Light/Type",
+                    "templates": []
+                },
+                "name": "type",
+                "description": "CHICANE_RENDERER_LIGHT_TYPE_DESCRIPTION"
             },
             {
                 "accessor": "public",

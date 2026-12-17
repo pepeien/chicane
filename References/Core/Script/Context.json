@@ -89,34 +89,6 @@
                 "return": {
                     "prefix": "",
                     "name": "Context",
-                    "suffix": "*",
-                    "path": "Core/Script/Context",
-                    "templates": []
-                },
-                "name": "sFrom",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "lua_State",
-                            "suffix": "*",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inState"
-                    }
-                ],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_SCRIPT_CONTEXT_SFROM_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "Context",
                     "suffix": "&",
                     "path": "Core/Script/Context",
                     "templates": []
@@ -174,23 +146,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "lua_State",
-                    "suffix": "*",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "state",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_SCRIPT_CONTEXT_STATE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "bool",
                     "suffix": "",
                     "path": "",
@@ -211,64 +166,6 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_SCRIPT_CONTEXT_OPEN_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "close",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_SCRIPT_CONTEXT_CLOSE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "setUser",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "void",
-                            "suffix": "*",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inUser"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_SCRIPT_CONTEXT_SETUSER_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "*",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "getUser",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_SCRIPT_CONTEXT_GETUSER_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -399,6 +296,117 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "callRef",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "int",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inRef"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "int",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inArgs"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_SCRIPT_CONTEXT_CALLREF_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "lua_State",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "state",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_SCRIPT_CONTEXT_STATE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "close",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_SCRIPT_CONTEXT_CLOSE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "setUser",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "void",
+                            "suffix": "*",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inUser"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_SCRIPT_CONTEXT_SETUSER_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "getUser",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_SCRIPT_CONTEXT_GETUSER_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "int",
                     "suffix": "",
                     "path": "",
@@ -440,42 +448,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "callRef",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "int",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inRef"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "int",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inArgs"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_SCRIPT_CONTEXT_CALLREF_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "void",
                     "suffix": "",
                     "path": "",
@@ -511,6 +483,34 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_SCRIPT_CONTEXT_REPORTERROR_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Context",
+                    "suffix": "*",
+                    "path": "Core/Script/Context",
+                    "templates": []
+                },
+                "name": "sFrom",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "lua_State",
+                            "suffix": "*",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inState"
+                    }
+                ],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_SCRIPT_CONTEXT_SFROM_DESCRIPTION"
             },
             {
                 "accessor": "private",

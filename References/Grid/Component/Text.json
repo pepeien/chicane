@@ -220,21 +220,6 @@
             },
             {
                 "accessor": "protected",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "refreshPeripherals",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_GRID_TEXT_REFRESHPERIPHERALS_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
                 "type": "override",
                 "return": {
                     "prefix": "",
@@ -277,6 +262,21 @@
                 "parameters": [],
                 "modifiers": [],
                 "description": "CHICANE_GRID_TEXT_REFRESHPOSITION_DESCRIPTION"
+            },
+            {
+                "accessor": "protected",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "refreshPeripherals",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_GRID_TEXT_REFRESHPERIPHERALS_DESCRIPTION"
             },
             {
                 "accessor": "private",

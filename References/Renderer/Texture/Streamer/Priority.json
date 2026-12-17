@@ -16,6 +16,19 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bIsPinned",
+                "description": "CHICANE_RENDERER_TEXTURESTREAMERPRIORITY_BISPINNED_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "Draw::Id",
                     "suffix": "",
                     "path": "Renderer/Draw",
@@ -36,19 +49,6 @@
                 },
                 "name": "screenPx",
                 "description": "CHICANE_RENDERER_TEXTURESTREAMERPRIORITY_SCREENPX_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsPinned",
-                "description": "CHICANE_RENDERER_TEXTURESTREAMERPRIORITY_BISPINNED_DESCRIPTION"
             }
         ],
         "description": "CHICANE_RENDERER_TEXTURESTREAMERPRIORITY_DESCRIPTION"

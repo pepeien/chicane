@@ -55,35 +55,16 @@
         "members": [
             {
                 "accessor": "public",
-                "modifiers": [
-                    "static",
-                    "constexpr"
-                ],
+                "modifiers": [],
                 "type": {
-                    "prefix": "const ",
-                    "name": "Id",
+                    "prefix": "",
+                    "name": "bool",
                     "suffix": "",
-                    "path": "Renderer/Draw",
-                    "templates": []
-                },
-                "name": "InvalidId",
-                "description": "CHICANE_RENDERER_DRAW_INVALIDID_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [
-                    "static",
-                    "constexpr"
-                ],
-                "type": {
-                    "prefix": "const ",
-                    "name": "char",
-                    "suffix": "*",
                     "path": "",
                     "templates": []
                 },
-                "name": "InvalidReference",
-                "description": "CHICANE_RENDERER_DRAW_INVALIDREFERENCE_DESCRIPTION"
+                "name": "bIsVolatile",
+                "description": "CHICANE_RENDERER_DRAW_BISVOLATILE_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -113,16 +94,35 @@
             },
             {
                 "accessor": "public",
-                "modifiers": [],
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
                 "type": {
-                    "prefix": "",
-                    "name": "bool",
+                    "prefix": "const ",
+                    "name": "Id",
                     "suffix": "",
+                    "path": "Renderer/Draw",
+                    "templates": []
+                },
+                "name": "InvalidId",
+                "description": "CHICANE_RENDERER_DRAW_INVALIDID_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "*",
                     "path": "",
                     "templates": []
                 },
-                "name": "bIsVolatile",
-                "description": "CHICANE_RENDERER_DRAW_BISVOLATILE_DESCRIPTION"
+                "name": "InvalidReference",
+                "description": "CHICANE_RENDERER_DRAW_INVALIDREFERENCE_DESCRIPTION"
             }
         ],
         "description": "CHICANE_RENDERER_DRAW_DESCRIPTION"

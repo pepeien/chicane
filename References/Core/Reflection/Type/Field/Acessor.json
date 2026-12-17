@@ -627,6 +627,45 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bNeedsDeref",
+                "description": "CHICANE_REFLECTIONFIELDACCESSOR_BNEEDSDEREF_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bIsIterable",
+                "description": "CHICANE_REFLECTIONFIELDACCESSOR_BISITERABLE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bIsTransient",
+                "description": "CHICANE_REFLECTIONFIELDACCESSOR_BISTRANSIENT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "std::size_t",
                     "suffix": "",
                     "path": "",
@@ -718,32 +757,6 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bNeedsDeref",
-                "description": "CHICANE_REFLECTIONFIELDACCESSOR_BNEEDSDEREF_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsIterable",
-                "description": "CHICANE_REFLECTIONFIELDACCESSOR_BISITERABLE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
                     "name": "ReflectionFieldIterable",
                     "suffix": "",
                     "path": "Core/Reflection/Type/Field/Iterable",
@@ -764,19 +777,6 @@
                 },
                 "name": "boundInstance",
                 "description": "CHICANE_REFLECTIONFIELDACCESSOR_BOUNDINSTANCE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsTransient",
-                "description": "CHICANE_REFLECTIONFIELDACCESSOR_BISTRANSIENT_DESCRIPTION"
             }
         ],
         "description": "CHICANE_REFLECTIONFIELDACCESSOR_DESCRIPTION"

@@ -16,6 +16,19 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bHasBeam",
+                "description": "CHICANE_SMOKE_PLAYINFO_BHASBEAM_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "Transform",
                     "suffix": "",
                     "path": "Core/Math/Transform",
@@ -49,19 +62,6 @@
                 },
                 "name": "destination",
                 "description": "CHICANE_SMOKE_PLAYINFO_DESTINATION_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bHasBeam",
-                "description": "CHICANE_SMOKE_PLAYINFO_BHASBEAM_DESCRIPTION"
             }
         ],
         "description": "CHICANE_SMOKE_PLAYINFO_DESCRIPTION"

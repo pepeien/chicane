@@ -36,6 +36,19 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bIsAlive",
+                "description": "CHICANE_SMOKE_PARTICLE_BISALIVE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "Vec3",
                     "suffix": "",
                     "path": "Core/Math/Vec/Vec3",
@@ -199,19 +212,6 @@
                 },
                 "name": "additive",
                 "description": "CHICANE_SMOKE_PARTICLE_ADDITIVE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsAlive",
-                "description": "CHICANE_SMOKE_PARTICLE_BISALIVE_DESCRIPTION"
             }
         ],
         "description": "CHICANE_SMOKE_PARTICLE_DESCRIPTION"

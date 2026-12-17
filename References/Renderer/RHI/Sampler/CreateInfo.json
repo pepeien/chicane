@@ -16,6 +16,19 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bHasMip",
+                "description": "CHICANE_RENDERER_RHI_SAMPLERCREATEINFO_BHASMIP_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "SamplerFilter",
                     "suffix": "",
                     "path": "Renderer/RHI/Sampler/Filter",
@@ -49,19 +62,6 @@
                 },
                 "name": "address",
                 "description": "CHICANE_RENDERER_RHI_SAMPLERCREATEINFO_ADDRESS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bHasMip",
-                "description": "CHICANE_RENDERER_RHI_SAMPLERCREATEINFO_BHASMIP_DESCRIPTION"
             },
             {
                 "accessor": "public",

@@ -135,19 +135,6 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "float",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "exposure",
-                "description": "CHICANE_RENDERER_DRAWSKYRESOURCE_EXPOSURE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
                     "name": "bool",
                     "suffix": "",
                     "path": "",
@@ -155,6 +142,19 @@
                 },
                 "name": "bIsVisible",
                 "description": "CHICANE_RENDERER_DRAWSKYRESOURCE_BISVISIBLE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "exposure",
+                "description": "CHICANE_RENDERER_DRAWSKYRESOURCE_EXPOSURE_DESCRIPTION"
             },
             {
                 "accessor": "private",

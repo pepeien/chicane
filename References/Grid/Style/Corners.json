@@ -31,6 +31,44 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "operator==",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "StyleCorners",
+                            "suffix": "&",
+                            "path": "Grid/Style/Corners",
+                            "templates": []
+                        },
+                        "name": "inLeft"
+                    },
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "StyleCorners",
+                            "suffix": "&",
+                            "path": "Grid/Style/Corners",
+                            "templates": []
+                        },
+                        "name": "inRight"
+                    }
+                ],
+                "modifiers": [
+                    "inline"
+                ],
+                "description": "CHICANE_GRID_STYLECORNERS_OPERATOR==_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "void",
                     "suffix": "",
                     "path": "",
@@ -209,44 +247,6 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_GRID_STYLECORNERS_SETONELINER_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "operator==",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "StyleCorners",
-                            "suffix": "&",
-                            "path": "Grid/Style/Corners",
-                            "templates": []
-                        },
-                        "name": "inLeft"
-                    },
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "StyleCorners",
-                            "suffix": "&",
-                            "path": "Grid/Style/Corners",
-                            "templates": []
-                        },
-                        "name": "inRight"
-                    }
-                ],
-                "modifiers": [
-                    "inline"
-                ],
-                "description": "CHICANE_GRID_STYLECORNERS_OPERATOR==_DESCRIPTION"
             },
             {
                 "accessor": "protected",

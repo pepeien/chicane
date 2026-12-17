@@ -205,23 +205,6 @@
                 "accessor": "public",
                 "type": "standard",
                 "return": {
-                    "prefix": "const ",
-                    "name": "String",
-                    "suffix": "&",
-                    "path": "Core/String",
-                    "templates": []
-                },
-                "name": "getName",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_REFLECTIONFIELDINFO_GETNAME_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
                     "prefix": "",
                     "name": "bool",
                     "suffix": "",
@@ -234,6 +217,23 @@
                     "const"
                 ],
                 "description": "CHICANE_REFLECTIONFIELDINFO_ISTRANSIENT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "String",
+                    "suffix": "&",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "getName",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_REFLECTIONFIELDINFO_GETNAME_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -288,6 +288,45 @@
             }
         ],
         "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bIsReflected",
+                "description": "CHICANE_REFLECTIONFIELDINFO_BISREFLECTED_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bIsPointer",
+                "description": "CHICANE_REFLECTIONFIELDINFO_BISPOINTER_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bIsIterable",
+                "description": "CHICANE_REFLECTIONFIELDINFO_BISITERABLE_DESCRIPTION"
+            },
             {
                 "accessor": "public",
                 "modifiers": [],
@@ -352,45 +391,6 @@
                 },
                 "name": "typeIndex",
                 "description": "CHICANE_REFLECTIONFIELDINFO_TYPEINDEX_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsReflected",
-                "description": "CHICANE_REFLECTIONFIELDINFO_BISREFLECTED_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsPointer",
-                "description": "CHICANE_REFLECTIONFIELDINFO_BISPOINTER_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsIterable",
-                "description": "CHICANE_REFLECTIONFIELDINFO_BISITERABLE_DESCRIPTION"
             },
             {
                 "accessor": "public",

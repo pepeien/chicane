@@ -119,23 +119,6 @@
                 "accessor": "public",
                 "type": "standard",
                 "return": {
-                    "prefix": "const ",
-                    "name": "String",
-                    "suffix": "&",
-                    "path": "Core/String",
-                    "templates": []
-                },
-                "name": "getName",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_REFLECTIONPROPERTY_GETNAME_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
                     "prefix": "",
                     "name": "bool",
                     "suffix": "",
@@ -148,9 +131,39 @@
                     "const"
                 ],
                 "description": "CHICANE_REFLECTIONPROPERTY_ISTRANSIENT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "String",
+                    "suffix": "&",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "getName",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_REFLECTIONPROPERTY_GETNAME_DESCRIPTION"
             }
         ],
         "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bIsTransient",
+                "description": "CHICANE_REFLECTIONPROPERTY_BISTRANSIENT_DESCRIPTION"
+            },
             {
                 "accessor": "public",
                 "modifiers": [],
@@ -189,19 +202,6 @@
                 },
                 "name": "description",
                 "description": "CHICANE_REFLECTIONPROPERTY_DESCRIPTION_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsTransient",
-                "description": "CHICANE_REFLECTIONPROPERTY_BISTRANSIENT_DESCRIPTION"
             }
         ],
         "description": "CHICANE_REFLECTIONPROPERTY_DESCRIPTION"

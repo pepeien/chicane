@@ -16,6 +16,45 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bHasNormals",
+                "description": "CHICANE_BOX_MODELGLTF_PRIMITIVE_BHASNORMALS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bHasUvs",
+                "description": "CHICANE_BOX_MODELGLTF_PRIMITIVE_BHASUVS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bHasTangents",
+                "description": "CHICANE_BOX_MODELGLTF_PRIMITIVE_BHASTANGENTS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "String",
                     "suffix": "",
                     "path": "Core/String",
@@ -76,19 +115,6 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bHasNormals",
-                "description": "CHICANE_BOX_MODELGLTF_PRIMITIVE_BHASNORMALS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
                     "name": "std::vector",
                     "suffix": "",
                     "path": "",
@@ -123,19 +149,6 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bHasUvs",
-                "description": "CHICANE_BOX_MODELGLTF_PRIMITIVE_BHASUVS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
                     "name": "std::vector",
                     "suffix": "",
                     "path": "",
@@ -164,19 +177,6 @@
                 },
                 "name": "uvComponents",
                 "description": "CHICANE_BOX_MODELGLTF_PRIMITIVE_UVCOMPONENTS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bHasTangents",
-                "description": "CHICANE_BOX_MODELGLTF_PRIMITIVE_BHASTANGENTS_DESCRIPTION"
             },
             {
                 "accessor": "public",

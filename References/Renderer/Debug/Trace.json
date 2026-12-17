@@ -33,19 +33,29 @@
         "members": [
             {
                 "accessor": "public",
-                "modifiers": [
-                    "static",
-                    "constexpr"
-                ],
+                "modifiers": [],
                 "type": {
-                    "prefix": "const ",
-                    "name": "float",
+                    "prefix": "",
+                    "name": "bool",
                     "suffix": "",
                     "path": "",
                     "templates": []
                 },
-                "name": "DEFAULT_DURATION",
-                "description": "CHICANE_RENDERER_DEBUG_TRACE_DEFAULT_DURATION_DESCRIPTION"
+                "name": "bIsPersistant",
+                "description": "CHICANE_RENDERER_DEBUG_TRACE_BISPERSISTANT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bWillExpireOneFrame",
+                "description": "CHICANE_RENDERER_DEBUG_TRACE_BWILLEXPIREONEFRAME_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -75,29 +85,19 @@
             },
             {
                 "accessor": "public",
-                "modifiers": [],
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
                 "type": {
-                    "prefix": "",
-                    "name": "bool",
+                    "prefix": "const ",
+                    "name": "float",
                     "suffix": "",
                     "path": "",
                     "templates": []
                 },
-                "name": "bIsPersistant",
-                "description": "CHICANE_RENDERER_DEBUG_TRACE_BISPERSISTANT_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bWillExpireOneFrame",
-                "description": "CHICANE_RENDERER_DEBUG_TRACE_BWILLEXPIREONEFRAME_DESCRIPTION"
+                "name": "DEFAULT_DURATION",
+                "description": "CHICANE_RENDERER_DEBUG_TRACE_DEFAULT_DURATION_DESCRIPTION"
             }
         ],
         "description": "CHICANE_RENDERER_DEBUG_TRACE_DESCRIPTION"

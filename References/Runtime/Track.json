@@ -317,6 +317,68 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_TRACK_SAVE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "XmlDocument",
+                    "suffix": "",
+                    "path": "Core/Xml/Document",
+                    "templates": []
+                },
+                "name": "capture",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Scene",
+                            "suffix": "&",
+                            "path": "Runtime/Scene",
+                            "templates": []
+                        },
+                        "name": "inScene"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_TRACK_CAPTURE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "restore",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Scene",
+                            "suffix": "&",
+                            "path": "Runtime/Scene",
+                            "templates": []
+                        },
+                        "name": "inScene"
+                    },
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "XmlDocument",
+                            "suffix": "&",
+                            "path": "Core/Xml/Document",
+                            "templates": []
+                        },
+                        "name": "inDocument"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_TRACK_RESTORE_DESCRIPTION"
             }
         ],
         "members": [

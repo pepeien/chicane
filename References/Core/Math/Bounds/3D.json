@@ -57,62 +57,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "Bounds3D",
-                    "suffix": "",
-                    "path": "Core/Math/Bounds/3D",
-                    "templates": []
-                },
-                "name": "sBox",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "float",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inSize"
-                    }
-                ],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_BOUNDS3D_SBOX_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "Bounds3D",
-                    "suffix": "",
-                    "path": "Core/Math/Bounds/3D",
-                    "templates": []
-                },
-                "name": "sBox",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "Vec3",
-                            "suffix": "&",
-                            "path": "Core/Math/Vec/Vec3",
-                            "templates": []
-                        },
-                        "name": "inSize"
-                    }
-                ],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_BOUNDS3D_SBOX_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "bool",
                     "suffix": "",
                     "path": "",
@@ -211,6 +155,23 @@
                     "const"
                 ],
                 "description": "CHICANE_BOUNDS3D_INTERSECTSSEGMENT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "isEmpty",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_BOUNDS3D_ISEMPTY_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -431,17 +392,56 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "Bounds3D",
                     "suffix": "",
-                    "path": "",
+                    "path": "Core/Math/Bounds/3D",
                     "templates": []
                 },
-                "name": "isEmpty",
-                "parameters": [],
-                "modifiers": [
-                    "const"
+                "name": "sBox",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "float",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inSize"
+                    }
                 ],
-                "description": "CHICANE_BOUNDS3D_ISEMPTY_DESCRIPTION"
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_BOUNDS3D_SBOX_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Bounds3D",
+                    "suffix": "",
+                    "path": "Core/Math/Bounds/3D",
+                    "templates": []
+                },
+                "name": "sBox",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Vec3",
+                            "suffix": "&",
+                            "path": "Core/Math/Vec/Vec3",
+                            "templates": []
+                        },
+                        "name": "inSize"
+                    }
+                ],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_BOUNDS3D_SBOX_DESCRIPTION"
             },
             {
                 "accessor": "private",

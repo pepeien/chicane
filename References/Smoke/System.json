@@ -145,6 +145,69 @@
             },
             {
                 "accessor": "public",
+                "type": "override",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "tick",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "float",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inDeltaTime"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Particle::List",
+                            "suffix": "&",
+                            "path": "Smoke/Particle",
+                            "templates": []
+                        },
+                        "name": "outParticles"
+                    },
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "PlayInfo",
+                            "suffix": "&",
+                            "path": "Smoke/PlayInfo",
+                            "templates": []
+                        },
+                        "name": "inPlay"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_SMOKE_SYSTEM_TICK_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "isAlive",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_SMOKE_SYSTEM_ISALIVE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
                 "type": "standard",
                 "return": {
                     "prefix": "",
@@ -168,23 +231,6 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_SMOKE_SYSTEM_SETPLAYINFO_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "isAlive",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_SMOKE_SYSTEM_ISALIVE_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -239,55 +285,48 @@
                     "const"
                 ],
                 "description": "CHICANE_SMOKE_SYSTEM_COLLECT_DESCRIPTION"
-            },
+            }
+        ],
+        "members": [
             {
                 "accessor": "public",
-                "type": "override",
-                "return": {
+                "modifiers": [],
+                "type": {
                     "prefix": "",
-                    "name": "void",
+                    "name": "bool",
                     "suffix": "",
                     "path": "",
                     "templates": []
                 },
-                "name": "tick",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "float",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inDeltaTime"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "Particle::List",
-                            "suffix": "&",
-                            "path": "Smoke/Particle",
-                            "templates": []
-                        },
-                        "name": "outParticles"
-                    },
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "PlayInfo",
-                            "suffix": "&",
-                            "path": "Smoke/PlayInfo",
-                            "templates": []
-                        },
-                        "name": "inPlay"
-                    }
-                ],
+                "name": "bIsLooping",
+                "description": "CHICANE_SMOKE_SYSTEM_BISLOOPING_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
                 "modifiers": [],
-                "description": "CHICANE_SMOKE_SYSTEM_TICK_DESCRIPTION"
-            }
-        ],
-        "members": [
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "name",
+                "description": "CHICANE_SMOKE_SYSTEM_NAME_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "duration",
+                "description": "CHICANE_SMOKE_SYSTEM_DURATION_DESCRIPTION"
+            },
             {
                 "accessor": "public",
                 "modifiers": [
@@ -353,33 +392,7 @@
                 "description": "CHICANE_SMOKE_SYSTEM_LOOPING_ATTRIBUTE_NAME_DESCRIPTION"
             },
             {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "String",
-                    "suffix": "",
-                    "path": "Core/String",
-                    "templates": []
-                },
-                "name": "name",
-                "description": "CHICANE_SMOKE_SYSTEM_NAME_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "float",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "duration",
-                "description": "CHICANE_SMOKE_SYSTEM_DURATION_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
+                "accessor": "private",
                 "modifiers": [],
                 "type": {
                     "prefix": "",
@@ -388,8 +401,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "bIsLooping",
-                "description": "CHICANE_SMOKE_SYSTEM_BISLOOPING_DESCRIPTION"
+                "name": "m_bIsBurst",
+                "description": "CHICANE_SMOKE_SYSTEM_M_BISBURST_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -455,19 +468,6 @@
                 },
                 "name": "m_spawnAccumulator",
                 "description": "CHICANE_SMOKE_SYSTEM_M_SPAWNACCUMULATOR_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bIsBurst",
-                "description": "CHICANE_SMOKE_SYSTEM_M_BISBURST_DESCRIPTION"
             }
         ],
         "description": "CHICANE_SMOKE_SYSTEM_DESCRIPTION"

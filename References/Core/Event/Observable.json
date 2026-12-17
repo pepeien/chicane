@@ -128,6 +128,24 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "isEmpty",
+                "parameters": [],
+                "modifiers": [
+                    "inline",
+                    "const"
+                ],
+                "description": "CHICANE_EVENTOBSERVABLE_ISEMPTY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "EventSubscription",
                     "suffix": "",
                     "path": "Core/Event/Subscription",
@@ -234,24 +252,6 @@
                     "inline"
                 ],
                 "description": "CHICANE_EVENTOBSERVABLE_SUBSCRIBE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "isEmpty",
-                "parameters": [],
-                "modifiers": [
-                    "inline",
-                    "const"
-                ],
-                "description": "CHICANE_EVENTOBSERVABLE_ISEMPTY_DESCRIPTION"
             },
             {
                 "accessor": "public",

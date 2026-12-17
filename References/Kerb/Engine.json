@@ -76,246 +76,97 @@
                 "accessor": "public",
                 "type": "standard",
                 "return": {
-                    "prefix": "const ",
-                    "name": "Vec3",
+                    "prefix": "",
+                    "name": "Engine",
                     "suffix": "&",
-                    "path": "Core/Math/Vec/Vec3",
+                    "path": "Kerb/Engine",
                     "templates": []
                 },
-                "name": "sGetZeroGravity",
+                "name": "operator=",
                 "parameters": [],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_KERB_ENGINE_SGETZEROGRAVITY_DESCRIPTION"
+                "modifiers": [],
+                "description": "CHICANE_KERB_ENGINE_OPERATOR=_DESCRIPTION"
             },
             {
                 "accessor": "public",
                 "type": "standard",
                 "return": {
-                    "prefix": "const ",
-                    "name": "Vec3",
+                    "prefix": "",
+                    "name": "Engine",
                     "suffix": "&",
-                    "path": "Core/Math/Vec/Vec3",
+                    "path": "Kerb/Engine",
                     "templates": []
                 },
-                "name": "sGetMercuryGravity",
+                "name": "operator=",
                 "parameters": [],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_KERB_ENGINE_SGETMERCURYGRAVITY_DESCRIPTION"
+                "modifiers": [],
+                "description": "CHICANE_KERB_ENGINE_OPERATOR=_DESCRIPTION"
             },
             {
                 "accessor": "public",
                 "type": "standard",
                 "return": {
-                    "prefix": "const ",
-                    "name": "Vec3",
-                    "suffix": "&",
-                    "path": "Core/Math/Vec/Vec3",
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
                     "templates": []
                 },
-                "name": "sGetVenusGravity",
-                "parameters": [],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_KERB_ENGINE_SGETVENUSGRAVITY_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "const ",
-                    "name": "Vec3",
-                    "suffix": "&",
-                    "path": "Core/Math/Vec/Vec3",
-                    "templates": []
-                },
-                "name": "sGetEarthGravity",
-                "parameters": [],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_KERB_ENGINE_SGETEARTHGRAVITY_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "const ",
-                    "name": "Vec3",
-                    "suffix": "&",
-                    "path": "Core/Math/Vec/Vec3",
-                    "templates": []
-                },
-                "name": "sGetMoonGravity",
-                "parameters": [],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_KERB_ENGINE_SGETMOONGRAVITY_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "const ",
-                    "name": "Vec3",
-                    "suffix": "&",
-                    "path": "Core/Math/Vec/Vec3",
-                    "templates": []
-                },
-                "name": "sGetMarsGravity",
-                "parameters": [],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_KERB_ENGINE_SGETMARSGRAVITY_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "const ",
-                    "name": "Vec3",
-                    "suffix": "&",
-                    "path": "Core/Math/Vec/Vec3",
-                    "templates": []
-                },
-                "name": "sGetJupiterGravity",
-                "parameters": [],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_KERB_ENGINE_SGETJUPITERGRAVITY_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "const ",
-                    "name": "Vec3",
-                    "suffix": "&",
-                    "path": "Core/Math/Vec/Vec3",
-                    "templates": []
-                },
-                "name": "sGetSaturnGravity",
-                "parameters": [],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_KERB_ENGINE_SGETSATURNGRAVITY_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "const ",
-                    "name": "Vec3",
-                    "suffix": "&",
-                    "path": "Core/Math/Vec/Vec3",
-                    "templates": []
-                },
-                "name": "sGetUranusGravity",
-                "parameters": [],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_KERB_ENGINE_SGETURANUSGRAVITY_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "const ",
-                    "name": "Vec3",
-                    "suffix": "&",
-                    "path": "Core/Math/Vec/Vec3",
-                    "templates": []
-                },
-                "name": "sGetNeptuneGravity",
-                "parameters": [],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_KERB_ENGINE_SGETNEPTUNEGRAVITY_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "const ",
-                    "name": "Vec3",
-                    "suffix": "&",
-                    "path": "Core/Math/Vec/Vec3",
-                    "templates": []
-                },
-                "name": "sGetPlutoGravity",
-                "parameters": [],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_KERB_ENGINE_SGETPLUTOGRAVITY_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "const ",
-                    "name": "Vec3",
-                    "suffix": "&",
-                    "path": "Core/Math/Vec/Vec3",
-                    "templates": []
-                },
-                "name": "sGetPlanetGravity",
+                "name": "hasCustomPreset",
                 "parameters": [
                     {
                         "type": {
                             "prefix": "",
-                            "name": "Planet",
+                            "name": "CollisionPreset",
                             "suffix": "",
-                            "path": "Kerb/Gravity/Planet",
+                            "path": "Kerb/Collision/Preset",
                             "templates": []
                         },
-                        "name": "inPlanet"
+                        "name": "inPreset"
                     }
                 ],
                 "modifiers": [
-                    "static"
+                    "const"
                 ],
-                "description": "CHICANE_KERB_ENGINE_SGETPLANETGRAVITY_DESCRIPTION"
+                "description": "CHICANE_KERB_ENGINE_HASCUSTOMPRESET_DESCRIPTION"
             },
             {
                 "accessor": "public",
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "Engine",
-                    "suffix": "&",
-                    "path": "Kerb/Engine",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
                     "templates": []
                 },
-                "name": "operator=",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_KERB_ENGINE_OPERATOR=_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "Engine",
-                    "suffix": "&",
-                    "path": "Kerb/Engine",
-                    "templates": []
-                },
-                "name": "operator=",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_KERB_ENGINE_OPERATOR=_DESCRIPTION"
+                "name": "canCollide",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "ObjectLayer",
+                            "suffix": "",
+                            "path": "Kerb/Object/Layer",
+                            "templates": []
+                        },
+                        "name": "inA"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "ObjectLayer",
+                            "suffix": "",
+                            "path": "Kerb/Object/Layer",
+                            "templates": []
+                        },
+                        "name": "inB"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_KERB_ENGINE_CANCOLLIDE_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -432,34 +283,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "hasCustomPreset",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "CollisionPreset",
-                            "suffix": "",
-                            "path": "Kerb/Collision/Preset",
-                            "templates": []
-                        },
-                        "name": "inPreset"
-                    }
-                ],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_KERB_ENGINE_HASCUSTOMPRESET_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "void",
                     "suffix": "",
                     "path": "",
@@ -546,44 +369,6 @@
                     "const"
                 ],
                 "description": "CHICANE_KERB_ENGINE_RESOLVECOLLISIONPRESET_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "canCollide",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "ObjectLayer",
-                            "suffix": "",
-                            "path": "Kerb/Object/Layer",
-                            "templates": []
-                        },
-                        "name": "inA"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "ObjectLayer",
-                            "suffix": "",
-                            "path": "Kerb/Object/Layer",
-                            "templates": []
-                        },
-                        "name": "inB"
-                    }
-                ],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_KERB_ENGINE_CANCOLLIDE_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -1215,6 +1000,221 @@
                     "const"
                 ],
                 "description": "CHICANE_KERB_ENGINE_GETBODYPOLYGON_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "Vec3",
+                    "suffix": "&",
+                    "path": "Core/Math/Vec/Vec3",
+                    "templates": []
+                },
+                "name": "sGetZeroGravity",
+                "parameters": [],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_KERB_ENGINE_SGETZEROGRAVITY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "Vec3",
+                    "suffix": "&",
+                    "path": "Core/Math/Vec/Vec3",
+                    "templates": []
+                },
+                "name": "sGetMercuryGravity",
+                "parameters": [],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_KERB_ENGINE_SGETMERCURYGRAVITY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "Vec3",
+                    "suffix": "&",
+                    "path": "Core/Math/Vec/Vec3",
+                    "templates": []
+                },
+                "name": "sGetVenusGravity",
+                "parameters": [],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_KERB_ENGINE_SGETVENUSGRAVITY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "Vec3",
+                    "suffix": "&",
+                    "path": "Core/Math/Vec/Vec3",
+                    "templates": []
+                },
+                "name": "sGetEarthGravity",
+                "parameters": [],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_KERB_ENGINE_SGETEARTHGRAVITY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "Vec3",
+                    "suffix": "&",
+                    "path": "Core/Math/Vec/Vec3",
+                    "templates": []
+                },
+                "name": "sGetMoonGravity",
+                "parameters": [],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_KERB_ENGINE_SGETMOONGRAVITY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "Vec3",
+                    "suffix": "&",
+                    "path": "Core/Math/Vec/Vec3",
+                    "templates": []
+                },
+                "name": "sGetMarsGravity",
+                "parameters": [],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_KERB_ENGINE_SGETMARSGRAVITY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "Vec3",
+                    "suffix": "&",
+                    "path": "Core/Math/Vec/Vec3",
+                    "templates": []
+                },
+                "name": "sGetJupiterGravity",
+                "parameters": [],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_KERB_ENGINE_SGETJUPITERGRAVITY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "Vec3",
+                    "suffix": "&",
+                    "path": "Core/Math/Vec/Vec3",
+                    "templates": []
+                },
+                "name": "sGetSaturnGravity",
+                "parameters": [],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_KERB_ENGINE_SGETSATURNGRAVITY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "Vec3",
+                    "suffix": "&",
+                    "path": "Core/Math/Vec/Vec3",
+                    "templates": []
+                },
+                "name": "sGetUranusGravity",
+                "parameters": [],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_KERB_ENGINE_SGETURANUSGRAVITY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "Vec3",
+                    "suffix": "&",
+                    "path": "Core/Math/Vec/Vec3",
+                    "templates": []
+                },
+                "name": "sGetNeptuneGravity",
+                "parameters": [],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_KERB_ENGINE_SGETNEPTUNEGRAVITY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "Vec3",
+                    "suffix": "&",
+                    "path": "Core/Math/Vec/Vec3",
+                    "templates": []
+                },
+                "name": "sGetPlutoGravity",
+                "parameters": [],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_KERB_ENGINE_SGETPLUTOGRAVITY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "Vec3",
+                    "suffix": "&",
+                    "path": "Core/Math/Vec/Vec3",
+                    "templates": []
+                },
+                "name": "sGetPlanetGravity",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Planet",
+                            "suffix": "",
+                            "path": "Kerb/Gravity/Planet",
+                            "templates": []
+                        },
+                        "name": "inPlanet"
+                    }
+                ],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_KERB_ENGINE_SGETPLANETGRAVITY_DESCRIPTION"
             },
             {
                 "accessor": "private",

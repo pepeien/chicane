@@ -16,6 +16,19 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bIsStreamable",
+                "description": "CHICANE_RENDERER_DRAWTEXTUREDATA_BISSTREAMABLE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "Image::Instance",
                     "suffix": "",
                     "path": "Core/Image",
@@ -44,19 +57,6 @@
                 },
                 "name": "mips",
                 "description": "CHICANE_RENDERER_DRAWTEXTUREDATA_MIPS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsStreamable",
-                "description": "CHICANE_RENDERER_DRAWTEXTUREDATA_BISSTREAMABLE_DESCRIPTION"
             }
         ],
         "description": "CHICANE_RENDERER_DRAWTEXTUREDATA_DESCRIPTION"

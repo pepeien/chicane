@@ -57,21 +57,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "skip",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_GRID_SVGSCANNER_SKIP_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "bool",
                     "suffix": "",
                     "path": "",
@@ -102,21 +87,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "float",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "number",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_GRID_SVGSCANNER_NUMBER_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "bool",
                     "suffix": "",
                     "path": "",
@@ -126,6 +96,36 @@
                 "parameters": [],
                 "modifiers": [],
                 "description": "CHICANE_GRID_SVGSCANNER_FLAG_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "skip",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_GRID_SVGSCANNER_SKIP_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "number",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_GRID_SVGSCANNER_NUMBER_DESCRIPTION"
             },
             {
                 "accessor": "public",

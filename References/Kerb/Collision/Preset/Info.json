@@ -53,19 +53,6 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "ObjectLayer",
-                    "suffix": "",
-                    "path": "Kerb/Object/Layer",
-                    "templates": []
-                },
-                "name": "layer",
-                "description": "CHICANE_KERB_COLLISIONPRESETINFO_LAYER_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
                     "name": "bool",
                     "suffix": "",
                     "path": "",
@@ -73,6 +60,19 @@
                 },
                 "name": "bIsSensor",
                 "description": "CHICANE_KERB_COLLISIONPRESETINFO_BISSENSOR_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "ObjectLayer",
+                    "suffix": "",
+                    "path": "Kerb/Object/Layer",
+                    "templates": []
+                },
+                "name": "layer",
+                "description": "CHICANE_KERB_COLLISIONPRESETINFO_LAYER_DESCRIPTION"
             }
         ],
         "description": "CHICANE_KERB_DESCRIPTION"

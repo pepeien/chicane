@@ -84,23 +84,6 @@
                 "accessor": "public",
                 "type": "standard",
                 "return": {
-                    "prefix": "const ",
-                    "name": "Material",
-                    "suffix": "*",
-                    "path": "Box/Material",
-                    "templates": []
-                },
-                "name": "sGetDefault",
-                "parameters": [],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_BOX_MATERIAL_SGETDEFAULT_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
                     "prefix": "",
                     "name": "bool",
                     "suffix": "",
@@ -113,23 +96,6 @@
                     "const"
                 ],
                 "description": "CHICANE_BOX_MATERIAL_ISVALID_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "const ",
-                    "name": "TextureMaps",
-                    "suffix": "&",
-                    "path": "Box/Material",
-                    "templates": []
-                },
-                "name": "getTextures",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_BOX_MATERIAL_GETTEXTURES_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -158,6 +124,23 @@
                     "const"
                 ],
                 "description": "CHICANE_BOX_MATERIAL_HASTEXTURE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "TextureMaps",
+                    "suffix": "&",
+                    "path": "Box/Material",
+                    "templates": []
+                },
+                "name": "getTextures",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_BOX_MATERIAL_GETTEXTURES_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -314,6 +297,23 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_BOX_MATERIAL_SETTEXTURE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "Material",
+                    "suffix": "*",
+                    "path": "Box/Material",
+                    "templates": []
+                },
+                "name": "sGetDefault",
+                "parameters": [],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_BOX_MATERIAL_SGETDEFAULT_DESCRIPTION"
             },
             {
                 "accessor": "private",

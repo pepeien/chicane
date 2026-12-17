@@ -74,6 +74,34 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "canSee",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Transformable",
+                            "suffix": "*",
+                            "path": "Core/Transformable",
+                            "templates": []
+                        },
+                        "name": "inSubject"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_CVIEW_CANSEE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "float",
                     "suffix": "",
                     "path": "",
@@ -379,34 +407,6 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_CVIEW_SETPROJECTIONTYPE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "canSee",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "Transformable",
-                            "suffix": "*",
-                            "path": "Core/Transformable",
-                            "templates": []
-                        },
-                        "name": "inSubject"
-                    }
-                ],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_CVIEW_CANSEE_DESCRIPTION"
             },
             {
                 "accessor": "public",

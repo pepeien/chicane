@@ -46,6 +46,68 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasFeature",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "RendererFeature",
+                            "suffix": "",
+                            "path": "Renderer/Feature",
+                            "templates": []
+                        },
+                        "name": "inFeature"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_INSTANCE_HASFEATURE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasWindow",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_INSTANCE_HASWINDOW_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasBackend",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_INSTANCE_HASBACKEND_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "void",
                     "suffix": "",
                     "path": "",
@@ -1000,34 +1062,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "hasFeature",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "RendererFeature",
-                            "suffix": "",
-                            "path": "Renderer/Feature",
-                            "templates": []
-                        },
-                        "name": "inFeature"
-                    }
-                ],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_RENDERER_INSTANCE_HASFEATURE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "float",
                     "suffix": "",
                     "path": "",
@@ -1039,23 +1073,6 @@
                     "const"
                 ],
                 "description": "CHICANE_RENDERER_INSTANCE_GETGPUDELTA_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "hasWindow",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_RENDERER_INSTANCE_HASWINDOW_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -1099,64 +1116,6 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_RENDERER_INSTANCE_SETWINDOW_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "const ",
-                    "name": "Window",
-                    "suffix": "*",
-                    "path": "Core/Window",
-                    "templates": []
-                },
-                "name": "getOverlayWindow",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_RENDERER_INSTANCE_GETOVERLAYWINDOW_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "setOverlayWindow",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "Window",
-                            "suffix": "*",
-                            "path": "Core/Window",
-                            "templates": []
-                        },
-                        "name": "inWindow"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_RENDERER_INSTANCE_SETOVERLAYWINDOW_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "resizeOverlay",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_RENDERER_INSTANCE_RESIZEOVERLAY_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -1316,23 +1275,6 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_RENDERER_INSTANCE_SETRESOURCEBUDGET_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "hasBackend",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_RENDERER_INSTANCE_HASBACKEND_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -1546,32 +1488,6 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "submitOverlayUI",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "DrawPoly2DCommand",
-                            "suffix": "&",
-                            "path": "Renderer/Draw/Poly/2D/Command",
-                            "templates": []
-                        },
-                        "name": "inCommand"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_RENDERER_INSTANCE_SUBMITOVERLAYUI_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
                 "name": "present",
                 "parameters": [],
                 "modifiers": [],
@@ -1679,32 +1595,6 @@
                 },
                 "name": "m_window",
                 "description": "CHICANE_RENDERER_INSTANCE_M_WINDOW_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "const ",
-                    "name": "Window",
-                    "suffix": "*",
-                    "path": "Core/Window",
-                    "templates": []
-                },
-                "name": "m_overlayWindow",
-                "description": "CHICANE_RENDERER_INSTANCE_M_OVERLAYWINDOW_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "Frame",
-                    "suffix": "",
-                    "path": "Renderer/Frame",
-                    "templates": []
-                },
-                "name": "m_overlayFrame",
-                "description": "CHICANE_RENDERER_INSTANCE_M_OVERLAYFRAME_DESCRIPTION"
             },
             {
                 "accessor": "private",

@@ -94,6 +94,34 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "isHighlighted",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "InputSelectOption",
+                            "suffix": "*",
+                            "path": "Grid/Component/Input/Select/Option",
+                            "templates": []
+                        },
+                        "name": "inOption"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_GRID_INPUTSELECT_ISHIGHLIGHTED_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "void",
                     "suffix": "",
                     "path": "",
@@ -209,34 +237,6 @@
                     "const"
                 ],
                 "description": "CHICANE_GRID_INPUTSELECT_GETVISIBLEOPTIONS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "isHighlighted",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "InputSelectOption",
-                            "suffix": "*",
-                            "path": "Grid/Component/Input/Select/Option",
-                            "templates": []
-                        },
-                        "name": "inOption"
-                    }
-                ],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_GRID_INPUTSELECT_ISHIGHLIGHTED_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -470,6 +470,79 @@
         "members": [
             {
                 "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bIsOpen",
+                "description": "CHICANE_GRID_INPUTSELECT_BISOPEN_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "value",
+                "description": "CHICANE_GRID_INPUTSELECT_VALUE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "label",
+                "description": "CHICANE_GRID_INPUTSELECT_LABEL_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "placeholder",
+                "description": "CHICANE_GRID_INPUTSELECT_PLACEHOLDER_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "String",
+                            "suffix": "",
+                            "path": "Core/String",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "items",
+                "description": "CHICANE_GRID_INPUTSELECT_ITEMS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
                 "modifiers": [
                     "static",
                     "constexpr"
@@ -531,79 +604,6 @@
                 },
                 "name": "ON_INPUT_ATTRIBUTE_NAME",
                 "description": "CHICANE_GRID_INPUTSELECT_ON_INPUT_ATTRIBUTE_NAME_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "String",
-                    "suffix": "",
-                    "path": "Core/String",
-                    "templates": []
-                },
-                "name": "value",
-                "description": "CHICANE_GRID_INPUTSELECT_VALUE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "String",
-                    "suffix": "",
-                    "path": "Core/String",
-                    "templates": []
-                },
-                "name": "label",
-                "description": "CHICANE_GRID_INPUTSELECT_LABEL_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "String",
-                    "suffix": "",
-                    "path": "Core/String",
-                    "templates": []
-                },
-                "name": "placeholder",
-                "description": "CHICANE_GRID_INPUTSELECT_PLACEHOLDER_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsOpen",
-                "description": "CHICANE_GRID_INPUTSELECT_BISOPEN_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::vector",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "String",
-                            "suffix": "",
-                            "path": "Core/String",
-                            "templates": []
-                        }
-                    ]
-                },
-                "name": "items",
-                "description": "CHICANE_GRID_INPUTSELECT_ITEMS_DESCRIPTION"
             },
             {
                 "accessor": "private",

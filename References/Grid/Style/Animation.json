@@ -32,71 +32,6 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "String",
-                    "suffix": "",
-                    "path": "Core/String",
-                    "templates": []
-                },
-                "name": "name",
-                "description": "CHICANE_GRID_STYLEANIMATION_NAME_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "float",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "duration",
-                "description": "CHICANE_GRID_STYLEANIMATION_DURATION_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "float",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "delay",
-                "description": "CHICANE_GRID_STYLEANIMATION_DELAY_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "int",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "iterations",
-                "description": "CHICANE_GRID_STYLEANIMATION_ITERATIONS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "Drift::EasingCurve",
-                    "suffix": "",
-                    "path": "Drift/Easing/Curve",
-                    "templates": []
-                },
-                "name": "easing",
-                "description": "CHICANE_GRID_STYLEANIMATION_EASING_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
                     "name": "bool",
                     "suffix": "",
                     "path": "",
@@ -156,6 +91,71 @@
                 },
                 "name": "bShouldFillBackwards",
                 "description": "CHICANE_GRID_STYLEANIMATION_BSHOULDFILLBACKWARDS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "name",
+                "description": "CHICANE_GRID_STYLEANIMATION_NAME_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "duration",
+                "description": "CHICANE_GRID_STYLEANIMATION_DURATION_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "delay",
+                "description": "CHICANE_GRID_STYLEANIMATION_DELAY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "int",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "iterations",
+                "description": "CHICANE_GRID_STYLEANIMATION_ITERATIONS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Drift::EasingCurve",
+                    "suffix": "",
+                    "path": "Drift/Easing/Curve",
+                    "templates": []
+                },
+                "name": "easing",
+                "description": "CHICANE_GRID_STYLEANIMATION_EASING_DESCRIPTION"
             }
         ],
         "description": "CHICANE_GRID_STYLEANIMATION_DESCRIPTION"

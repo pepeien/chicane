@@ -29,13 +29,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "String",
+                    "name": "bool",
                     "suffix": "",
-                    "path": "Core/String",
+                    "path": "",
                     "templates": []
                 },
-                "name": "vertexPath",
-                "description": "CHICANE_RENDERER_RHI_PIPELINECREATEINFO_VERTEXPATH_DESCRIPTION"
+                "name": "bHasPushFragment",
+                "description": "CHICANE_RENDERER_RHI_PIPELINECREATEINFO_BHASPUSHFRAGMENT_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -47,8 +47,73 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "bHasPushFragment",
-                "description": "CHICANE_RENDERER_RHI_PIPELINECREATEINFO_BHASPUSHFRAGMENT_DESCRIPTION"
+                "name": "bHasColor",
+                "description": "CHICANE_RENDERER_RHI_PIPELINECREATEINFO_BHASCOLOR_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bHasColorWrite",
+                "description": "CHICANE_RENDERER_RHI_PIPELINECREATEINFO_BHASCOLORWRITE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bHasDepth",
+                "description": "CHICANE_RENDERER_RHI_PIPELINECREATEINFO_BHASDEPTH_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bHasDepthTest",
+                "description": "CHICANE_RENDERER_RHI_PIPELINECREATEINFO_BHASDEPTHTEST_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bHasDepthWrite",
+                "description": "CHICANE_RENDERER_RHI_PIPELINECREATEINFO_BHASDEPTHWRITE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "vertexPath",
+                "description": "CHICANE_RENDERER_RHI_PIPELINECREATEINFO_VERTEXPATH_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -193,32 +258,6 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bHasColor",
-                "description": "CHICANE_RENDERER_RHI_PIPELINECREATEINFO_BHASCOLOR_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bHasColorWrite",
-                "description": "CHICANE_RENDERER_RHI_PIPELINECREATEINFO_BHASCOLORWRITE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
                     "name": "ImageFormat",
                     "suffix": "",
                     "path": "Renderer/RHI/Image/Format",
@@ -226,45 +265,6 @@
                 },
                 "name": "colorFormat",
                 "description": "CHICANE_RENDERER_RHI_PIPELINECREATEINFO_COLORFORMAT_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bHasDepth",
-                "description": "CHICANE_RENDERER_RHI_PIPELINECREATEINFO_BHASDEPTH_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bHasDepthTest",
-                "description": "CHICANE_RENDERER_RHI_PIPELINECREATEINFO_BHASDEPTHTEST_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bHasDepthWrite",
-                "description": "CHICANE_RENDERER_RHI_PIPELINECREATEINFO_BHASDEPTHWRITE_DESCRIPTION"
             },
             {
                 "accessor": "public",

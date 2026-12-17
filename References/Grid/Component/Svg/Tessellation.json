@@ -51,18 +51,15 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "SvgTessellation",
-                    "suffix": "&",
-                    "path": "Grid/Component/Svg/Tessellation",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
                     "templates": []
                 },
-                "name": "sInstance",
+                "name": "pump",
                 "parameters": [],
-                "modifiers": [
-                    "static",
-                    "inline"
-                ],
-                "description": "CHICANE_GRID_SVGTESSELLATION_SINSTANCE_DESCRIPTION"
+                "modifiers": [],
+                "description": "CHICANE_GRID_SVGTESSELLATION_PUMP_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -133,21 +130,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "pump",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_GRID_SVGTESSELLATION_PUMP_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "std::uint64_t",
                     "suffix": "",
                     "path": "",
@@ -159,6 +141,24 @@
                     "const"
                 ],
                 "description": "CHICANE_GRID_SVGTESSELLATION_GENERATION_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "SvgTessellation",
+                    "suffix": "&",
+                    "path": "Grid/Component/Svg/Tessellation",
+                    "templates": []
+                },
+                "name": "sInstance",
+                "parameters": [],
+                "modifiers": [
+                    "static",
+                    "inline"
+                ],
+                "description": "CHICANE_GRID_SVGTESSELLATION_SINSTANCE_DESCRIPTION"
             },
             {
                 "accessor": "private",

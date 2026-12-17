@@ -29,19 +29,6 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "Attachment",
-                    "suffix": "",
-                    "path": "Renderer/RHI/Attachment",
-                    "templates": []
-                },
-                "name": "color",
-                "description": "CHICANE_RENDERER_RHI_PASSCREATEINFO_COLOR_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
                     "name": "bool",
                     "suffix": "",
                     "path": "",
@@ -49,6 +36,19 @@
                 },
                 "name": "bHasDepth",
                 "description": "CHICANE_RENDERER_RHI_PASSCREATEINFO_BHASDEPTH_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Attachment",
+                    "suffix": "",
+                    "path": "Renderer/RHI/Attachment",
+                    "templates": []
+                },
+                "name": "color",
+                "description": "CHICANE_RENDERER_RHI_PASSCREATEINFO_COLOR_DESCRIPTION"
             },
             {
                 "accessor": "public",

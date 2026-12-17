@@ -7,44 +7,6 @@
         "namespace": "Chicane::Instance",
         "types": [
             {
-                "name": "ControllerObservable",
-                "type": {
-                    "prefix": "",
-                    "name": "EventObservable",
-                    "suffix": "",
-                    "path": "Core/Event/Observable",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "Controller",
-                            "suffix": "*",
-                            "path": "Runtime/Controller",
-                            "templates": []
-                        }
-                    ]
-                },
-                "description": "CHICANE_INSTANCE_CONTROLLEROBSERVABLE_DESCRIPTION"
-            },
-            {
-                "name": "ControllerSubscription",
-                "type": {
-                    "prefix": "",
-                    "name": "EventSubscription",
-                    "suffix": "",
-                    "path": "Core/Event/Subscription",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "Controller",
-                            "suffix": "*",
-                            "path": "Runtime/Controller",
-                            "templates": []
-                        }
-                    ]
-                },
-                "description": "CHICANE_INSTANCE_CONTROLLERSUBSCRIPTION_DESCRIPTION"
-            },
-            {
                 "name": "SceneObservable",
                 "type": {
                     "prefix": "",
@@ -257,7 +219,7 @@
         ],
         "functions": [
             {
-                "accessor": "public",
+                "accessor": "private",
                 "type": "standard",
                 "return": {
                     "prefix": "",
@@ -300,6 +262,146 @@
                 "parameters": [],
                 "modifiers": [],
                 "description": "CHICANE_INSTANCE_OPERATOR=_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasTools",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_INSTANCE_HASTOOLS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "isOpen",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_INSTANCE_ISOPEN_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "isState",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "InstanceSystem",
+                            "suffix": "",
+                            "path": "Runtime/Instance/System",
+                            "templates": []
+                        },
+                        "name": "inSystem"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "InstanceState",
+                            "suffix": "",
+                            "path": "Runtime/Instance/State",
+                            "templates": []
+                        },
+                        "name": "inState"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_INSTANCE_ISSTATE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasWindow",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_INSTANCE_HASWINDOW_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasRenderer",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_INSTANCE_HASRENDERER_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasKerb",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_INSTANCE_HASKERB_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasScreech",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_INSTANCE_HASSCREECH_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -358,6 +460,40 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "std::unique_ptr",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "Instance",
+                            "suffix": "",
+                            "path": "Runtime/Instance",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "spawn",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "InstanceCreateInfo",
+                            "suffix": "&",
+                            "path": "Runtime/Instance/CreateInfo",
+                            "templates": []
+                        },
+                        "name": "inCreateInfo"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_INSTANCE_SPAWN_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "void",
                     "suffix": "",
                     "path": "",
@@ -373,6 +509,120 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "Instance",
+                    "suffix": "&",
+                    "path": "Runtime/Instance",
+                    "templates": []
+                },
+                "name": "getHost",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_INSTANCE_GETHOST_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "Instance",
+                    "suffix": "&",
+                    "path": "Runtime/Instance",
+                    "templates": []
+                },
+                "name": "getHost",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_INSTANCE_GETHOST_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "addTool",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "String",
+                            "suffix": "&",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        "name": "inId"
+                    }
+                ],
+                "modifiers": [
+                    "inline"
+                ],
+                "description": "CHICANE_INSTANCE_ADDTOOL_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Tool",
+                    "suffix": "*",
+                    "path": "Runtime/Tool",
+                    "templates": []
+                },
+                "name": "getTool",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "String",
+                            "suffix": "&",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        "name": "inId"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_INSTANCE_GETTOOL_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "Tool",
+                    "suffix": "*",
+                    "path": "Runtime/Tool",
+                    "templates": []
+                },
+                "name": "getTool",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "String",
+                            "suffix": "&",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        "name": "inId"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_INSTANCE_GETTOOL_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "void",
                     "suffix": "",
                     "path": "",
@@ -382,23 +632,6 @@
                 "parameters": [],
                 "modifiers": [],
                 "description": "CHICANE_INSTANCE_FRAME_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "isOpen",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_INSTANCE_ISOPEN_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -484,44 +717,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "isState",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "InstanceSystem",
-                            "suffix": "",
-                            "path": "Runtime/Instance/System",
-                            "templates": []
-                        },
-                        "name": "inSystem"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "InstanceState",
-                            "suffix": "",
-                            "path": "Runtime/Instance/State",
-                            "templates": []
-                        },
-                        "name": "inState"
-                    }
-                ],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_INSTANCE_ISSTATE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "void",
                     "suffix": "",
                     "path": "",
@@ -588,108 +783,6 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_INSTANCE_TRANSPORT_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "hasController",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_INSTANCE_HASCONTROLLER_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "Controller",
-                    "suffix": "*",
-                    "path": "Runtime/Controller",
-                    "templates": []
-                },
-                "name": "getController",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_INSTANCE_GETCONTROLLER_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "setController",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "Controller",
-                            "suffix": "*",
-                            "path": "Runtime/Controller",
-                            "templates": []
-                        },
-                        "name": "inController"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_INSTANCE_SETCONTROLLER_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "ControllerSubscription",
-                    "suffix": "",
-                    "path": "Runtime/Instance",
-                    "templates": []
-                },
-                "name": "watchController",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "ControllerSubscription::NextCallback",
-                            "suffix": "",
-                            "path": "Core/Event/Subscription",
-                            "templates": []
-                        },
-                        "name": "inNext"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "ControllerSubscription::ErrorCallback",
-                            "suffix": "",
-                            "path": "Core/Event/Subscription",
-                            "templates": []
-                        },
-                        "name": "inError"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "ControllerSubscription::CompleteCallback",
-                            "suffix": "",
-                            "path": "Core/Event/Subscription",
-                            "templates": []
-                        },
-                        "name": "inComplete"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_INSTANCE_WATCHCONTROLLER_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -780,6 +873,59 @@
                     "inline"
                 ],
                 "description": "CHICANE_INSTANCE_SETSCENE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "pushScene",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "std::shared_ptr",
+                            "suffix": "",
+                            "path": "",
+                            "templates": [
+                                {
+                                    "prefix": "",
+                                    "name": "Scene",
+                                    "suffix": "",
+                                    "path": "Runtime/Scene",
+                                    "templates": []
+                                }
+                            ]
+                        },
+                        "name": "inScene"
+                    }
+                ],
+                "modifiers": [
+                    "inline"
+                ],
+                "description": "CHICANE_INSTANCE_PUSHSCENE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "popScene",
+                "parameters": [],
+                "modifiers": [
+                    "inline"
+                ],
+                "description": "CHICANE_INSTANCE_POPSCENE_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -932,23 +1078,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "hasWindow",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_INSTANCE_HASWINDOW_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "Window",
                     "suffix": "*",
                     "path": "Core/Window",
@@ -1089,23 +1218,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "hasRenderer",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_INSTANCE_HASRENDERER_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "Renderer::Instance",
                     "suffix": "*",
                     "path": "Renderer/Instance",
@@ -1181,23 +1293,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "hasKerb",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_INSTANCE_HASKERB_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "Kerb::Engine",
                     "suffix": "&",
                     "path": "Kerb/Engine",
@@ -1262,81 +1357,142 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "Screech::Manager",
+                    "suffix": "&",
+                    "path": "Screech/Manager",
+                    "templates": []
+                },
+                "name": "getScreech",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_INSTANCE_GETSCREECH_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "Screech::Manager",
+                    "suffix": "&",
+                    "path": "Screech/Manager",
+                    "templates": []
+                },
+                "name": "getScreech",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_INSTANCE_GETSCREECH_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Smoke::Engine",
+                    "suffix": "&",
+                    "path": "Smoke/Engine",
+                    "templates": []
+                },
+                "name": "getSmoke",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_INSTANCE_GETSMOKE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "Smoke::Engine",
+                    "suffix": "&",
+                    "path": "Smoke/Engine",
+                    "templates": []
+                },
+                "name": "getSmoke",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_INSTANCE_GETSMOKE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
                     "suffix": "",
                     "path": "",
                     "templates": []
                 },
-                "name": "hasScreech",
-                "parameters": [],
-                "modifiers": [
-                    "const"
+                "name": "addScriptView",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Grid::View",
+                            "suffix": "*",
+                            "path": "Grid/Component/View",
+                            "templates": []
+                        },
+                        "name": "inView"
+                    }
                 ],
-                "description": "CHICANE_INSTANCE_HASSCREECH_DESCRIPTION"
+                "modifiers": [],
+                "description": "CHICANE_INSTANCE_ADDSCRIPTVIEW_DESCRIPTION"
             },
             {
                 "accessor": "public",
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "Screech::Manager",
-                    "suffix": "&",
-                    "path": "Screech/Manager",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
                     "templates": []
                 },
-                "name": "getScreech",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_INSTANCE_GETSCREECH_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "const ",
-                    "name": "Screech::Manager",
-                    "suffix": "&",
-                    "path": "Screech/Manager",
-                    "templates": []
-                },
-                "name": "getScreech",
-                "parameters": [],
-                "modifiers": [
-                    "const"
+                "name": "removeScriptView",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Grid::View",
+                            "suffix": "*",
+                            "path": "Grid/Component/View",
+                            "templates": []
+                        },
+                        "name": "inView"
+                    }
                 ],
-                "description": "CHICANE_INSTANCE_GETSCREECH_DESCRIPTION"
+                "modifiers": [],
+                "description": "CHICANE_INSTANCE_REMOVESCRIPTVIEW_DESCRIPTION"
             },
             {
                 "accessor": "public",
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "Smoke::Engine",
-                    "suffix": "&",
-                    "path": "Smoke/Engine",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
                     "templates": []
                 },
-                "name": "getSmoke",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_INSTANCE_GETSMOKE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "const ",
-                    "name": "Smoke::Engine",
-                    "suffix": "&",
-                    "path": "Smoke/Engine",
-                    "templates": []
-                },
-                "name": "getSmoke",
-                "parameters": [],
-                "modifiers": [
-                    "const"
+                "name": "publishToViews",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Script::Event",
+                            "suffix": "&",
+                            "path": "Core/Script/Event",
+                            "templates": []
+                        },
+                        "name": "inEvent"
+                    }
                 ],
-                "description": "CHICANE_INSTANCE_GETSMOKE_DESCRIPTION"
+                "modifiers": [],
+                "description": "CHICANE_INSTANCE_PUBLISHTOVIEWS_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -1399,6 +1555,51 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_INSTANCE_PUSHTRACE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Instance",
+                    "suffix": "*",
+                    "path": "Runtime/Instance",
+                    "templates": []
+                },
+                "name": "sStarting",
+                "parameters": [],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_INSTANCE_SSTARTING_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasSceneFeature",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Renderer::RendererFeature",
+                            "suffix": "",
+                            "path": "Renderer/Feature",
+                            "templates": []
+                        },
+                        "name": "inFeature"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_INSTANCE_HASSCENEFEATURE_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -1693,34 +1894,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "hasSceneFeature",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "Renderer::RendererFeature",
-                            "suffix": "",
-                            "path": "Renderer/Feature",
-                            "templates": []
-                        },
-                        "name": "inFeature"
-                    }
-                ],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_INSTANCE_HASSCENEFEATURE_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "Vec",
                     "suffix": "",
                     "path": "Core/Math/Vec",
@@ -1792,6 +1965,65 @@
                 "parameters": [],
                 "modifiers": [],
                 "description": "CHICANE_INSTANCE_DROPSCENE_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "storeTool",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "String",
+                            "suffix": "&",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        "name": "inId"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "std::unique_ptr",
+                            "suffix": "",
+                            "path": "",
+                            "templates": [
+                                {
+                                    "prefix": "",
+                                    "name": "Tool",
+                                    "suffix": "",
+                                    "path": "Runtime/Tool",
+                                    "templates": []
+                                }
+                            ]
+                        },
+                        "name": "inTool"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_INSTANCE_STORETOOL_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "detachTools",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_INSTANCE_DETACHTOOLS_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -1877,6 +2109,23 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_INSTANCE_BUILDSCENECOMMANDS_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Controller",
+                    "suffix": "*",
+                    "path": "Runtime/Controller",
+                    "templates": []
+                },
+                "name": "windowController",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_INSTANCE_WINDOWCONTROLLER_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -2352,19 +2601,6 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "InstanceTelemetry",
-                    "suffix": "",
-                    "path": "Runtime/Instance/Telemetry",
-                    "templates": []
-                },
-                "name": "m_telemetry",
-                "description": "CHICANE_INSTANCE_M_TELEMETRY_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
                     "name": "std::atomic",
                     "suffix": "",
                     "path": "",
@@ -2380,6 +2616,53 @@
                 },
                 "name": "m_bIsRunning",
                 "description": "CHICANE_INSTANCE_M_BISRUNNING_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_bStarted",
+                "description": "CHICANE_INSTANCE_M_BSTARTED_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::shared_ptr",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "const ",
+                            "name": "ViewTargetMap",
+                            "suffix": "",
+                            "path": "Runtime/Instance",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "m_publishedViewTargets",
+                "description": "CHICANE_INSTANCE_M_PUBLISHEDVIEWTARGETS_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "InstanceTelemetry",
+                    "suffix": "",
+                    "path": "Runtime/Instance/Telemetry",
+                    "templates": []
+                },
+                "name": "m_telemetry",
+                "description": "CHICANE_INSTANCE_M_TELEMETRY_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -2430,32 +2713,6 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "Controller",
-                    "suffix": "*",
-                    "path": "Runtime/Controller",
-                    "templates": []
-                },
-                "name": "m_controller",
-                "description": "CHICANE_INSTANCE_M_CONTROLLER_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "ControllerObservable",
-                    "suffix": "",
-                    "path": "Runtime/Instance",
-                    "templates": []
-                },
-                "name": "m_controllerObservable",
-                "description": "CHICANE_INSTANCE_M_CONTROLLEROBSERVABLE_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
                     "name": "std::shared_ptr",
                     "suffix": "",
                     "path": "",
@@ -2471,6 +2728,35 @@
                 },
                 "name": "m_scene",
                 "description": "CHICANE_INSTANCE_M_SCENE_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "std::shared_ptr",
+                            "suffix": "",
+                            "path": "",
+                            "templates": [
+                                {
+                                    "prefix": "",
+                                    "name": "Scene",
+                                    "suffix": "",
+                                    "path": "",
+                                    "templates": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "name": "m_sceneStack",
+                "description": "CHICANE_INSTANCE_M_SCENESTACK_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -2534,27 +2820,6 @@
                 },
                 "name": "m_viewTargetBuffers",
                 "description": "CHICANE_INSTANCE_M_VIEWTARGETBUFFERS_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::shared_ptr",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "const ",
-                            "name": "ViewTargetMap",
-                            "suffix": "",
-                            "path": "Runtime/Instance",
-                            "templates": []
-                        }
-                    ]
-                },
-                "name": "m_publishedViewTargets",
-                "description": "CHICANE_INSTANCE_M_PUBLISHEDVIEWTARGETS_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -2652,6 +2917,40 @@
                 },
                 "name": "m_view",
                 "description": "CHICANE_INSTANCE_M_VIEW_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::mutex",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_scriptViewsMutex",
+                "description": "CHICANE_INSTANCE_M_SCRIPTVIEWSMUTEX_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "Grid::View",
+                            "suffix": "*",
+                            "path": "Grid/Component/View",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "m_scriptViews",
+                "description": "CHICANE_INSTANCE_M_SCRIPTVIEWS_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -2873,6 +3172,19 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "Window",
+                    "suffix": "*",
+                    "path": "Core/Window",
+                    "templates": []
+                },
+                "name": "m_spawnParent",
+                "description": "CHICANE_INSTANCE_M_SPAWNPARENT_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "WindowSizeSubscription",
                     "suffix": "",
                     "path": "Core/Window",
@@ -2941,13 +3253,36 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "std::map",
                     "suffix": "",
                     "path": "",
-                    "templates": []
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "String",
+                            "suffix": "",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "std::unique_ptr",
+                            "suffix": "",
+                            "path": "",
+                            "templates": [
+                                {
+                                    "prefix": "",
+                                    "name": "Tool",
+                                    "suffix": "",
+                                    "path": "",
+                                    "templates": []
+                                }
+                            ]
+                        }
+                    ]
                 },
-                "name": "m_bStarted",
-                "description": "CHICANE_INSTANCE_M_BSTARTED_DESCRIPTION"
+                "name": "m_tools",
+                "description": "CHICANE_INSTANCE_M_TOOLS_DESCRIPTION"
             },
             {
                 "accessor": "private",

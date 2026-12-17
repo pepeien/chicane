@@ -902,6 +902,32 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_bIsSyncingBody",
+                "description": "CHICANE_CPHYSICS_M_BISSYNCINGBODY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_bIsPullingActor",
+                "description": "CHICANE_CPHYSICS_M_BISPULLINGACTOR_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "Kerb::BodyCreateInfo",
                     "suffix": "",
                     "path": "Kerb/Body/CreateInfo",
@@ -1013,32 +1039,6 @@
                 },
                 "name": "m_actorToBody",
                 "description": "CHICANE_CPHYSICS_M_ACTORTOBODY_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bIsSyncingBody",
-                "description": "CHICANE_CPHYSICS_M_BISSYNCINGBODY_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bIsPullingActor",
-                "description": "CHICANE_CPHYSICS_M_BISPULLINGACTOR_DESCRIPTION"
             }
         ],
         "description": "CHICANE_CPHYSICS_DESCRIPTION"

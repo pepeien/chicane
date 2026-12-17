@@ -16,19 +16,6 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "Draw::Reference",
-                    "suffix": "",
-                    "path": "Renderer/Draw",
-                    "templates": []
-                },
-                "name": "reference",
-                "description": "CHICANE_RENDERER_DRAWDATA_REFERENCE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
                     "name": "bool",
                     "suffix": "",
                     "path": "",
@@ -36,6 +23,19 @@
                 },
                 "name": "bIsVolatile",
                 "description": "CHICANE_RENDERER_DRAWDATA_BISVOLATILE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Draw::Reference",
+                    "suffix": "",
+                    "path": "Renderer/Draw",
+                    "templates": []
+                },
+                "name": "reference",
+                "description": "CHICANE_RENDERER_DRAWDATA_REFERENCE_DESCRIPTION"
             }
         ],
         "description": "CHICANE_RENDERER_DRAWDATA_DESCRIPTION"
