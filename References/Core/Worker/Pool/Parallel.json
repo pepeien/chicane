@@ -214,84 +214,6 @@
         ],
         "members": [
             {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "Job",
-                    "suffix": "",
-                    "path": "Core/Worker/Pool/Parallel",
-                    "templates": []
-                },
-                "name": "job",
-                "description": "CHICANE_WORKERPOOLPARALLEL_BATCH_JOB_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::size_t",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "next",
-                "description": "CHICANE_WORKERPOOLPARALLEL_BATCH_NEXT_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::size_t",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "count",
-                "description": "CHICANE_WORKERPOOLPARALLEL_BATCH_COUNT_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::size_t",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "remaining",
-                "description": "CHICANE_WORKERPOOLPARALLEL_BATCH_REMAINING_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::exception_ptr",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "error",
-                "description": "CHICANE_WORKERPOOLPARALLEL_BATCH_ERROR_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::condition_variable",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "done",
-                "description": "CHICANE_WORKERPOOLPARALLEL_BATCH_DONE_DESCRIPTION"
-            },
-            {
                 "accessor": "private",
                 "modifiers": [],
                 "type": {
@@ -334,7 +256,7 @@
                             "templates": [
                                 {
                                     "prefix": "",
-                                    "name": "Batch",
+                                    "name": "WorkerPoolParallelBatch",
                                     "suffix": "",
                                     "path": "",
                                     "templates": []

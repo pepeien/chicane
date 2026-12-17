@@ -1,0 +1,44 @@
+{
+    "title": "MountedPage",
+    "filename": "MountedPage",
+    "path": "Grid/Component/RouterView/MountedPage",
+    "source": {
+        "header": "Includes/Chicane/Grid/Component/RouterView/MountedPage.hpp",
+        "namespace": "Chicane::Grid::RouterViewMountedPage",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "path",
+                "description": "CHICANE_GRID_ROUTERVIEWMOUNTEDPAGE_PATH_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Component",
+                    "suffix": "*",
+                    "path": "Grid/Component",
+                    "templates": []
+                },
+                "name": "page",
+                "description": "CHICANE_GRID_ROUTERVIEWMOUNTEDPAGE_PAGE_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_ROUTERVIEWMOUNTEDPAGE_DESCRIPTION"
+    },
+    "children": []
+}

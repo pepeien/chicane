@@ -1,0 +1,104 @@
+{
+    "title": "Batch",
+    "filename": "Batch",
+    "path": "Core/Worker/Pool/Parallel/Batch",
+    "source": {
+        "header": "Includes/Chicane/Core/Worker/Pool/Parallel/Batch.hpp",
+        "namespace": "Chicane::WorkerPoolParallelBatch",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::function",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "void(std::size_t)",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "job",
+                "description": "CHICANE_WORKERPOOLPARALLELBATCH_JOB_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::size_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "next",
+                "description": "CHICANE_WORKERPOOLPARALLELBATCH_NEXT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::size_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "count",
+                "description": "CHICANE_WORKERPOOLPARALLELBATCH_COUNT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::size_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "remaining",
+                "description": "CHICANE_WORKERPOOLPARALLELBATCH_REMAINING_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::exception_ptr",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "error",
+                "description": "CHICANE_WORKERPOOLPARALLELBATCH_ERROR_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::condition_variable",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "done",
+                "description": "CHICANE_WORKERPOOLPARALLELBATCH_DONE_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_WORKERPOOLPARALLELBATCH_DESCRIPTION"
+    },
+    "children": []
+}

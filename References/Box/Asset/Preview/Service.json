@@ -4,7 +4,7 @@
     "path": "Box/Asset/Preview/Service",
     "source": {
         "header": "Includes/Chicane/Box/Asset/Preview/Service.hpp",
-        "namespace": "Chicane::Box::PreviewService::Ready",
+        "namespace": "Chicane::Box::PreviewService",
         "types": [],
         "enums": [],
         "constructors": [
@@ -172,52 +172,18 @@
                     "templates": [
                         {
                             "prefix": "",
-                            "name": "Ready",
+                            "name": "PreviewServiceReady",
                             "suffix": "",
-                            "path": "Box/Asset/Preview/Service",
+                            "path": "Box/Asset/Preview/Service/Ready",
                             "templates": []
                         }
                     ]
                 },
                 "name": "m_ready",
                 "description": "CHICANE_BOX_PREVIEWSERVICE_M_READY_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "FileSystem::Path",
-                    "suffix": "",
-                    "path": "Core/FileSystem/Path",
-                    "templates": []
-                },
-                "name": "path",
-                "description": "CHICANE_BOX_PREVIEWSERVICE_READY_PATH_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::unique_ptr",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "AssetPreview",
-                            "suffix": "",
-                            "path": "Box/Asset/Preview",
-                            "templates": []
-                        }
-                    ]
-                },
-                "name": "preview",
-                "description": "CHICANE_BOX_PREVIEWSERVICE_READY_PREVIEW_DESCRIPTION"
             }
         ],
-        "description": "CHICANE_BOX_PREVIEWSERVICE_READY_DESCRIPTION"
+        "description": "CHICANE_BOX_PREVIEWSERVICE_DESCRIPTION"
     },
     "children": []
 }

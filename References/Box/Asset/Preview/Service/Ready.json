@@ -1,0 +1,52 @@
+{
+    "title": "Ready",
+    "filename": "Ready",
+    "path": "Box/Asset/Preview/Service/Ready",
+    "source": {
+        "header": "Includes/Chicane/Box/Asset/Preview/Service/Ready.hpp",
+        "namespace": "Chicane::Box::PreviewServiceReady",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "FileSystem::Path",
+                    "suffix": "",
+                    "path": "Core/FileSystem/Path",
+                    "templates": []
+                },
+                "name": "path",
+                "description": "CHICANE_BOX_PREVIEWSERVICEREADY_PATH_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::unique_ptr",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "AssetPreview",
+                            "suffix": "",
+                            "path": "Box/Asset/Preview",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "preview",
+                "description": "CHICANE_BOX_PREVIEWSERVICEREADY_PREVIEW_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_BOX_PREVIEWSERVICEREADY_DESCRIPTION"
+    },
+    "children": []
+}

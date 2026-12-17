@@ -1,0 +1,51 @@
+{
+    "title": "DirectorSession",
+    "filename": "Session",
+    "path": "Runtime/Scene/Director/Session",
+    "source": {
+        "header": "Includes/Chicane/Runtime/Scene/Director/Session.hpp",
+        "namespace": "Chicane::DirectorSession",
+        "types": [],
+        "enums": [
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Stopped",
+                "description": "CHICANE_DIRECTORSESSION_STOPPED_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Playing",
+                "description": "CHICANE_DIRECTORSESSION_PLAYING_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Paused",
+                "description": "CHICANE_DIRECTORSESSION_PAUSED_DESCRIPTION"
+            }
+        ],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [],
+        "description": "CHICANE_DIRECTORSESSION_DESCRIPTION"
+    },
+    "children": []
+}

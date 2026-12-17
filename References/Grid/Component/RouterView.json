@@ -166,32 +166,6 @@
         "members": [
             {
                 "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "String",
-                    "suffix": "",
-                    "path": "Core/String",
-                    "templates": []
-                },
-                "name": "path",
-                "description": "CHICANE_GRID_ROUTERVIEW_MOUNTEDPAGE_PATH_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "Component",
-                    "suffix": "*",
-                    "path": "Grid/Component",
-                    "templates": []
-                },
-                "name": "page",
-                "description": "CHICANE_GRID_ROUTERVIEW_MOUNTEDPAGE_PAGE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
                 "modifiers": [
                     "static",
                     "constexpr"
@@ -230,9 +204,9 @@
                     "templates": [
                         {
                             "prefix": "",
-                            "name": "MountedPage",
+                            "name": "RouterViewMountedPage",
                             "suffix": "",
-                            "path": "Grid/Component/RouterView",
+                            "path": "Grid/Component/RouterView/MountedPage",
                             "templates": []
                         }
                     ]

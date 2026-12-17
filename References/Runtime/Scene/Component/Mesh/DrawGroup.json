@@ -1,0 +1,111 @@
+{
+    "title": "DrawGroup",
+    "filename": "DrawGroup",
+    "path": "Runtime/Scene/Component/Mesh/DrawGroup",
+    "source": {
+        "header": "Includes/Chicane/Runtime/Scene/Component/Mesh/DrawGroup.hpp",
+        "namespace": "Chicane::MeshDrawGroup",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Renderer::Draw::Reference",
+                    "suffix": "",
+                    "path": "Renderer/Draw",
+                    "templates": []
+                },
+                "name": "model",
+                "description": "CHICANE_MESHDRAWGROUP_MODEL_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::array",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "Renderer::Draw::Reference",
+                            "suffix": "",
+                            "path": "Renderer/Draw",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "TEXTURE_MATERIAL_COUNT",
+                            "suffix": "",
+                            "path": "d0/d54/namespaceChicane_1abddb286a84cea3c1f056ece8bca9bb23",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "textures",
+                "description": "CHICANE_MESHDRAWGROUP_TEXTURES_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Mat4",
+                    "suffix": "",
+                    "path": "Core/Math/Mat/Mat4",
+                    "templates": []
+                },
+                "name": "local",
+                "description": "CHICANE_MESHDRAWGROUP_LOCAL_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::int32_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "boneIndex",
+                "description": "CHICANE_MESHDRAWGROUP_BONEINDEX_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "emissiveStrength",
+                "description": "CHICANE_MESHDRAWGROUP_EMISSIVESTRENGTH_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "tileSize",
+                "description": "CHICANE_MESHDRAWGROUP_TILESIZE_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_MESHDRAWGROUP_DESCRIPTION"
+    },
+    "children": []
+}

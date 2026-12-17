@@ -4,7 +4,7 @@
     "path": "Runtime/Scene/Component/Mesh",
     "source": {
         "header": "Includes/Chicane/Runtime/Scene/Component/Mesh.hpp",
-        "namespace": "Chicane::CMesh::DrawGroup",
+        "namespace": "Chicane::CMesh",
         "types": [],
         "enums": [],
         "constructors": [
@@ -1010,9 +1010,9 @@
                     {
                         "type": {
                             "prefix": "const ",
-                            "name": "DrawGroup",
+                            "name": "MeshDrawGroup",
                             "suffix": "&",
-                            "path": "Runtime/Scene/Component/Mesh",
+                            "path": "Runtime/Scene/Component/Mesh/DrawGroup",
                             "templates": []
                         },
                         "name": "inGroup"
@@ -1270,111 +1270,18 @@
                     "templates": [
                         {
                             "prefix": "",
-                            "name": "DrawGroup",
+                            "name": "MeshDrawGroup",
                             "suffix": "",
-                            "path": "Runtime/Scene/Component/Mesh",
+                            "path": "Runtime/Scene/Component/Mesh/DrawGroup",
                             "templates": []
                         }
                     ]
                 },
                 "name": "m_drawGroups",
                 "description": "CHICANE_CMESH_M_DRAWGROUPS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "Renderer::Draw::Reference",
-                    "suffix": "",
-                    "path": "Renderer/Draw",
-                    "templates": []
-                },
-                "name": "model",
-                "description": "CHICANE_CMESH_DRAWGROUP_MODEL_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::array",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "Renderer::Draw::Reference",
-                            "suffix": "",
-                            "path": "Renderer/Draw",
-                            "templates": []
-                        },
-                        {
-                            "prefix": "",
-                            "name": "TEXTURE_MATERIAL_COUNT",
-                            "suffix": "",
-                            "path": "d0/d54/namespaceChicane_1abddb286a84cea3c1f056ece8bca9bb23",
-                            "templates": []
-                        }
-                    ]
-                },
-                "name": "textures",
-                "description": "CHICANE_CMESH_DRAWGROUP_TEXTURES_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "Mat4",
-                    "suffix": "",
-                    "path": "Core/Math/Mat/Mat4",
-                    "templates": []
-                },
-                "name": "local",
-                "description": "CHICANE_CMESH_DRAWGROUP_LOCAL_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::int32_t",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "boneIndex",
-                "description": "CHICANE_CMESH_DRAWGROUP_BONEINDEX_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "float",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "emissiveStrength",
-                "description": "CHICANE_CMESH_DRAWGROUP_EMISSIVESTRENGTH_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "float",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "tileSize",
-                "description": "CHICANE_CMESH_DRAWGROUP_TILESIZE_DESCRIPTION"
             }
         ],
-        "description": "CHICANE_CMESH_DRAWGROUP_DESCRIPTION"
+        "description": "CHICANE_CMESH_DESCRIPTION"
     },
     "children": []
 }
