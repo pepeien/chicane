@@ -13,9 +13,6 @@ file(
     ${CHICANE_EDITOR_SOURCES_DIR}/*.cpp
 )
 
-list(FILTER HEADERS EXCLUDE REGEX "Main\\.hpp$")
-list(FILTER SOURCES EXCLUDE REGEX "Main\\.cpp$")
-
 ##################### Directories #######################
 add_library(${CHICANE_EDITOR_TARGET_NAME} SHARED ${HEADERS} ${SOURCES})
 
