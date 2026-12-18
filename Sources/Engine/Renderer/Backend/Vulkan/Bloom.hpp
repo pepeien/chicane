@@ -15,10 +15,15 @@ namespace Chicane
 
         struct CHICANE_RENDERER VulkanBloom
         {
-
         public:
             using Images       = std::array<VulkanImageInfo, 2>;
             using Framebuffers = std::array<vk::Framebuffer, 2>;
+
+        private:
+            static void sDestroyFramebuffer(vk::Device inLogicalDevice, vk::Framebuffer& inFramebuffer);
+            static vk::Framebuffer sMakeFramebuffer(
+                vk::Device inLogicalDevice, vk::RenderPass inPass, vk::ImageView inView, vk::Extent2D inExtent
+            );
 
         public:
             void setup(
@@ -35,12 +40,6 @@ namespace Chicane
                 vk::RenderPass         inBlurPass,
                 vk::RenderPass         inCompositePass,
                 const VulkanImageInfo& inColorImage
-            );
-
-        private:
-            static void sDestroyFramebuffer(vk::Device inLogicalDevice, vk::Framebuffer& inFramebuffer);
-            static vk::Framebuffer sMakeFramebuffer(
-                vk::Device inLogicalDevice, vk::RenderPass inPass, vk::ImageView inView, vk::Extent2D inExtent
             );
 
         public:

@@ -15,9 +15,9 @@ namespace Chicane
     {
         namespace ModelGltf
         {
-            static bool readPrimitive(const Document&      inDocument,
-                                      const tg3_primitive& inPrimitive,
-                                      Primitive&           outPrimitive)
+            static bool readPrimitive(
+                const Document& inDocument, const tg3_primitive& inPrimitive, Primitive& outPrimitive
+            )
             {
                 const std::int32_t positionAccessor = inDocument.findAttribute(inPrimitive, "POSITION");
                 if (positionAccessor < 0)
@@ -39,25 +39,31 @@ namespace Chicane
                 }
 
                 outPrimitive.bHasNormals = inDocument.findAttribute(inPrimitive, "NORMAL") >= 0 &&
-                                           inDocument.readFloats(inDocument.findAttribute(inPrimitive, "NORMAL"),
-                                                                 outPrimitive.normals,
-                                                                 outPrimitive.normalComponents) &&
+                                           inDocument.readFloats(
+                                               inDocument.findAttribute(inPrimitive, "NORMAL"),
+                                               outPrimitive.normals,
+                                               outPrimitive.normalComponents
+                                           ) &&
                                            outPrimitive.normalComponents >= 3 &&
                                            (outPrimitive.normals.size() /
                                             static_cast<std::size_t>(outPrimitive.normalComponents)) >= vertexCount;
 
                 outPrimitive.bHasUvs =
                     inDocument.findAttribute(inPrimitive, "TEXCOORD_0") >= 0 &&
-                    inDocument.readFloats(inDocument.findAttribute(inPrimitive, "TEXCOORD_0"),
-                                          outPrimitive.uvs,
-                                          outPrimitive.uvComponents) &&
+                    inDocument.readFloats(
+                        inDocument.findAttribute(inPrimitive, "TEXCOORD_0"),
+                        outPrimitive.uvs,
+                        outPrimitive.uvComponents
+                    ) &&
                     outPrimitive.uvComponents >= 2 &&
                     (outPrimitive.uvs.size() / static_cast<std::size_t>(outPrimitive.uvComponents)) >= vertexCount;
 
                 outPrimitive.bHasTangents = inDocument.findAttribute(inPrimitive, "TANGENT") >= 0 &&
-                                            inDocument.readFloats(inDocument.findAttribute(inPrimitive, "TANGENT"),
-                                                                  outPrimitive.tangents,
-                                                                  outPrimitive.tangentComponents) &&
+                                            inDocument.readFloats(
+                                                inDocument.findAttribute(inPrimitive, "TANGENT"),
+                                                outPrimitive.tangents,
+                                                outPrimitive.tangentComponents
+                                            ) &&
                                             outPrimitive.tangentComponents >= 4 &&
                                             (outPrimitive.tangents.size() /
                                              static_cast<std::size_t>(outPrimitive.tangentComponents)) >= vertexCount;
@@ -110,10 +116,12 @@ namespace Chicane
                     if (inPrimitive.bHasNormals)
                     {
                         const std::size_t normalOffset = index * static_cast<std::size_t>(inPrimitive.normalComponents);
-                        normal                         = Vec3(inPrimitive.normals[normalOffset],
-                                                              inPrimitive.normals[normalOffset + 1],
-                                                              inPrimitive.normals[normalOffset + 2]);
-                        normal                         = normal.normalize();
+                        normal                         = Vec3(
+                            inPrimitive.normals[normalOffset],
+                            inPrimitive.normals[normalOffset + 1],
+                            inPrimitive.normals[normalOffset + 2]
+                        );
+                        normal = normal.normalize();
                     }
 
                     float u = 0.0f;
@@ -127,19 +135,23 @@ namespace Chicane
 
                     Vertex vertex;
                     vertex.color    = Vec4(1.0f);
-                    vertex.position = convertVector(inPrimitive.positions[offset],
-                                                    inPrimitive.positions[offset + 1],
-                                                    inPrimitive.positions[offset + 2]);
-                    vertex.normal   = convertVector(normal.x, normal.y, normal.z);
-                    vertex.uv       = Vec2(u, v);
+                    vertex.position = convertVector(
+                        inPrimitive.positions[offset],
+                        inPrimitive.positions[offset + 1],
+                        inPrimitive.positions[offset + 2]
+                    );
+                    vertex.normal = convertVector(normal.x, normal.y, normal.z);
+                    vertex.uv     = Vec2(u, v);
                     if (inPrimitive.bHasTangents)
                     {
                         const std::size_t tangentOffset =
                             index * static_cast<std::size_t>(inPrimitive.tangentComponents);
-                        const Vec3 converted = convertVector(inPrimitive.tangents[tangentOffset],
-                                                             inPrimitive.tangents[tangentOffset + 1],
-                                                             inPrimitive.tangents[tangentOffset + 2]);
-                        vertex.tangent       = Vec4(converted, inPrimitive.tangents[tangentOffset + 3]);
+                        const Vec3 converted = convertVector(
+                            inPrimitive.tangents[tangentOffset],
+                            inPrimitive.tangents[tangentOffset + 1],
+                            inPrimitive.tangents[tangentOffset + 2]
+                        );
+                        vertex.tangent = Vec4(converted, inPrimitive.tangents[tangentOffset + 3]);
                     }
 
                     outParsed.vertices.push_back(vertex);
@@ -272,9 +284,10 @@ namespace Chicane
                 }
 
                 std::vector<ModelParsed> parsed(primitives.size());
-                WorkerPool::sParallel(primitives.size(),
-                                      [&primitives, &parsed](std::size_t inIndex)
-                                      { fillPrimitive(primitives[inIndex], parsed[inIndex]); });
+                WorkerPool::sParallel(
+                    primitives.size(),
+                    [&primitives, &parsed](std::size_t inIndex) { fillPrimitive(primitives[inIndex], parsed[inIndex]); }
+                );
 
                 for (std::size_t index = 0; index < primitives.size(); index++)
                 {

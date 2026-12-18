@@ -20,10 +20,9 @@ namespace Chicane
         return halfExtents.x > FLT_EPSILON || halfExtents.y > FLT_EPSILON;
     }
 
-    bool SceneTraceShapeRectangle::intersects(const Vec3&     inOrigin,
-                                              const Vec3&     inDestination,
-                                              const Bounds3D& inBounds,
-                                              float&          outEnter) const
+    bool SceneTraceShapeRectangle::intersects(
+        const Vec3& inOrigin, const Vec3& inDestination, const Bounds3D& inBounds, float& outEnter
+    ) const
     {
         if (!isValid())
         {
@@ -72,10 +71,9 @@ namespace Chicane
         return request;
     }
 
-    SceneTraceRequest SceneTraceRequest::sRectangle(const Vec3& inOrigin,
-                                                    const Vec3& inDestination,
-                                                    const Vec2& inHalfExtents,
-                                                    float       inCellSize)
+    SceneTraceRequest SceneTraceRequest::sRectangle(
+        const Vec3& inOrigin, const Vec3& inDestination, const Vec2& inHalfExtents, float inCellSize
+    )
     {
         SceneTraceRequest request = sRectangle(inHalfExtents, inCellSize);
         request.origin            = inOrigin;

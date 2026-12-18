@@ -180,10 +180,12 @@ namespace Chicane
                     }
                 }
 
-                Rgba result = Rgba(std::stoi(values.at(0).toStandard()),
-                                   std::stoi(values.at(1).toStandard()),
-                                   std::stoi(values.at(2).toStandard()),
-                                   255U * (values.size() < 4 ? 1.0f : std::stof(values.at(3).toStandard())));
+                Rgba result = Rgba(
+                    std::stoi(values.at(0).toStandard()),
+                    std::stoi(values.at(1).toStandard()),
+                    std::stoi(values.at(2).toStandard()),
+                    255U * (values.size() < 4 ? 1.0f : std::stof(values.at(3).toStandard()))
+                );
 
                 g_colors.insert(std::make_pair(color, result));
 

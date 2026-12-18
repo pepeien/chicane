@@ -13,7 +13,6 @@ namespace Chicane
         {
             struct CHICANE_GRID ComponentBox
             {
-
             public:
                 void*                     instance = nullptr;
                 const ReflectionTypeInfo* type     = nullptr;

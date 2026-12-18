@@ -68,12 +68,14 @@ namespace Chicane
             }
         }
 
-        void StyleAnimator::tween(StylePropertyId           inId,
-                                  const float*              inFrom,
-                                  const float*              inTo,
-                                  float                     inDuration,
-                                  float                     inDelay,
-                                  const Drift::EasingCurve& inEasing)
+        void StyleAnimator::tween(
+            StylePropertyId           inId,
+            const float*              inFrom,
+            const float*              inTo,
+            float                     inDuration,
+            float                     inDelay,
+            const Drift::EasingCurve& inEasing
+        )
         {
             const StylePropertyEntry& entry = StylePropertyTable::sGet(inId);
             const std::size_t         slot  = m_slots.at(static_cast<std::size_t>(inId));
@@ -89,8 +91,9 @@ namespace Chicane
                     return;
                 }
 
-                existing.setFrom(existing.hasStarted() ? existing.getValue()
-                                                       : std::vector<float>(inFrom, inFrom + entry.arity));
+                existing.setFrom(
+                    existing.hasStarted() ? existing.getValue() : std::vector<float>(inFrom, inFrom + entry.arity)
+                );
                 existing.setTo(to);
                 existing.setDuration(inDuration);
                 existing.setDelay(inDelay);

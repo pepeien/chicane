@@ -18,13 +18,33 @@ namespace Chicane
         class CHICANE_BOX Model : public Asset
         {
         public:
-            Model(const FileSystem::Path& inFilepath);
-            virtual ~Model() = default;
+            // File
+            static constexpr inline const char* EXTENSION = ".bmdl";
+
+            // Tag
+            static constexpr inline const char* TAG = "Model";
+
+            // Attribute
+            static constexpr inline const char* VENDOR_ATTRIBUTE_NAME = "vendor";
+
+            // Values
+            static constexpr inline const char* DEFAULT_SOURCE    = "Assets/Engine/Models/Shape/Cube.bmdl";
+            static constexpr inline const char* DEFAULT_REFERENCE = "Body";
+            static constexpr inline const char* SPHERE_SOURCE     = "Assets/Engine/Models/Shape/Sphere.bmdl";
+            static constexpr inline const char* SPHERE_REFERENCE  = "Sphere_Body";
 
         public:
             static ModelVendor sParseVendor(const String& inValue);
             static const String& sGetVendorExtension(ModelVendor inValue);
             static const Model* sGetDefault();
+            static void sGenerateTangents(ModelParsed& outModel);
+
+        public:
+            Model(const FileSystem::Path& inFilepath);
+
+            virtual ~Model() = default;
+
+        public:
             ModelVendor getVendor() const;
             void setVendor(const String& inValue);
             void setVendor(ModelVendor inValue);
@@ -32,7 +52,6 @@ namespace Chicane
             void setData(const FileSystem::Path& inFilepath);
             void setData(const ModelRaw& inData);
             void setCooked(const ModelParsed::Map& inData);
-            static void sGenerateTangents(ModelParsed& outModel);
             const ModelParsed& getModel(const String& inId) const;
             String getUniqueId(const String& inId) const;
 
@@ -42,19 +61,6 @@ namespace Chicane
             void bakePreview();
             ModelParsed::Map parseData(const ModelRaw& inValue) const;
             ModelParsed::Map normalizeData(const ModelParsed::Map& inValue) const;
-
-        public:
-            // File
-            static constexpr inline const char* EXTENSION = ".bmdl";
-            // Tag
-            static constexpr inline const char* TAG = "Model";
-            // Attribute
-            static constexpr inline const char* VENDOR_ATTRIBUTE_NAME = "vendor";
-            // Values
-            static constexpr inline const char* DEFAULT_SOURCE    = "Assets/Engine/Models/Shape/Cube.bmdl";
-            static constexpr inline const char* DEFAULT_REFERENCE = "Body";
-            static constexpr inline const char* SPHERE_SOURCE     = "Assets/Engine/Models/Shape/Sphere.bmdl";
-            static constexpr inline const char* SPHERE_REFERENCE  = "Sphere_Body";
 
         private:
             ModelVendor      m_vendor;

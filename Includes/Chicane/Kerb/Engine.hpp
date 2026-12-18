@@ -26,18 +26,6 @@ namespace Chicane
             struct Implementation;
 
         public:
-            Engine();
-            ~Engine();
-            Engine(const Engine&)            = delete;
-            Engine(Engine&&)            = delete;
-
-        public:
-            Engine& operator=(const Engine&) = delete;
-            Engine& operator=(Engine&&) = delete;
-
-        public:
-            bool hasCustomPreset(CollisionPreset inPreset) const;
-            bool canCollide(ObjectLayer inA, ObjectLayer inB) const;
             // Gravity
             static const Vec3& sGetZeroGravity();
             static const Vec3& sGetMercuryGravity();
@@ -51,6 +39,20 @@ namespace Chicane
             static const Vec3& sGetNeptuneGravity();
             static const Vec3& sGetPlutoGravity();
             static const Vec3& sGetPlanetGravity(Planet inPlanet);
+
+        public:
+            Engine();
+            ~Engine();
+            Engine(const Engine&) = delete;
+            Engine(Engine&&)      = delete;
+
+        public:
+            Engine& operator=(const Engine&) = delete;
+            Engine& operator=(Engine&&)      = delete;
+
+        public:
+            bool hasCustomPreset(CollisionPreset inPreset) const;
+            bool canCollide(ObjectLayer inA, ObjectLayer inB) const;
             void tick(float inDeltaTime); // seconds
             const Vec3& getGravity() const;
             void setZeroGravity();

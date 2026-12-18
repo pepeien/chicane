@@ -20,7 +20,8 @@ namespace Chicane
     {
         int pushReflectedValue(lua_State* inState, const ReflectionTypeMethodInfo& inMethod, const std::any& inValue);
         bool readReflectedValue(
-            lua_State* inState, int inIndex, const String& inTypeName, std::any& outValue, int& outConsumed);
+            lua_State* inState, int inIndex, const String& inTypeName, std::any& outValue, int& outConsumed
+        );
 
         inline Vec2 checkVec2Arg(lua_State* inState, int inIndex)
         {
@@ -29,8 +30,10 @@ namespace Chicane
                 return Script::Types::checkVec2(inState, inIndex);
             }
 
-            return Vec2(static_cast<float>(luaL_checknumber(inState, inIndex)),
-                        static_cast<float>(luaL_checknumber(inState, inIndex + 1)));
+            return Vec2(
+                static_cast<float>(luaL_checknumber(inState, inIndex)),
+                static_cast<float>(luaL_checknumber(inState, inIndex + 1))
+            );
         }
 
         inline Vec3 checkVec3Arg(lua_State* inState, int inIndex)
@@ -40,9 +43,11 @@ namespace Chicane
                 return Script::Types::checkVec3(inState, inIndex);
             }
 
-            return Vec3(static_cast<float>(luaL_checknumber(inState, inIndex)),
-                        static_cast<float>(luaL_checknumber(inState, inIndex + 1)),
-                        static_cast<float>(luaL_checknumber(inState, inIndex + 2)));
+            return Vec3(
+                static_cast<float>(luaL_checknumber(inState, inIndex)),
+                static_cast<float>(luaL_checknumber(inState, inIndex + 1)),
+                static_cast<float>(luaL_checknumber(inState, inIndex + 2))
+            );
         }
 
         inline Vec4 checkVec4Arg(lua_State* inState, int inIndex)
@@ -52,10 +57,12 @@ namespace Chicane
                 return Script::Types::checkVec4(inState, inIndex);
             }
 
-            return Vec4(static_cast<float>(luaL_checknumber(inState, inIndex)),
-                        static_cast<float>(luaL_checknumber(inState, inIndex + 1)),
-                        static_cast<float>(luaL_checknumber(inState, inIndex + 2)),
-                        static_cast<float>(luaL_checknumber(inState, inIndex + 3)));
+            return Vec4(
+                static_cast<float>(luaL_checknumber(inState, inIndex)),
+                static_cast<float>(luaL_checknumber(inState, inIndex + 1)),
+                static_cast<float>(luaL_checknumber(inState, inIndex + 2)),
+                static_cast<float>(luaL_checknumber(inState, inIndex + 3))
+            );
         }
     }
 }

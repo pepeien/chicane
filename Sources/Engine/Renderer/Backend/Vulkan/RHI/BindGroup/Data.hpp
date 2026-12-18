@@ -12,9 +12,9 @@ namespace Chicane
         {
         public:
             bool                    bIsOwned = true;
-            vk::DescriptorPool      pool   = nullptr;
-            vk::DescriptorSet       set    = nullptr;
-            vk::DescriptorSetLayout layout = nullptr;
+            vk::DescriptorPool      pool     = nullptr;
+            vk::DescriptorSet       set      = nullptr;
+            vk::DescriptorSetLayout layout   = nullptr;
         };
     }
 }

@@ -27,6 +27,18 @@ namespace Chicane
         class CHICANE_GRID Dock : public Container
         {
         public:
+            // Tag
+            static constexpr inline const char* TAG_ID = "Dock";
+
+            // Values
+            static constexpr inline const float HANDLE_THICKNESS    = 10.0f;
+            static constexpr inline const float DRAG_THRESHOLD      = 6.0f;
+            static constexpr inline const float DROP_BAND_MIN       = 36.0f;
+            static constexpr inline const float DROP_BAND_RATIO     = 0.22f;
+            static constexpr inline const char* DEFAULT_WIDTH_SIZE  = "20em";
+            static constexpr inline const char* DEFAULT_HEIGHT_SIZE = "16em";
+
+        public:
             CH_CONSTRUCTOR()
             Dock(const XmlNode& inNode);
             ~Dock() override;
@@ -82,17 +94,6 @@ namespace Chicane
             ) const;
             float parseExtent(const String& inValue, SizeDirection inDirection, const Vec2& inContent) const;
             SizeDirection axisOf(DockSide inSide) const;
-
-        public:
-            // Tag
-            static constexpr inline const char* TAG_ID = "Dock";
-            // Values
-            static constexpr inline const float HANDLE_THICKNESS = 10.0f;
-            static constexpr inline const float DRAG_THRESHOLD   = 6.0f;
-            static constexpr inline const float DROP_BAND_MIN    = 36.0f;
-            static constexpr inline const float DROP_BAND_RATIO  = 0.22f;
-            static constexpr inline const char* DEFAULT_WIDTH_SIZE  = "20em";
-            static constexpr inline const char* DEFAULT_HEIGHT_SIZE = "16em";
 
         private:
             std::unordered_map<const DockPanel*, DockRegion> m_regions;

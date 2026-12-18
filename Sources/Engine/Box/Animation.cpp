@@ -216,13 +216,17 @@ namespace Chicane
             }
 
             clipNode = root.appendChild(AnimationClip::TAG);
-            Xml::addAttribute(clipNode,
-                              AnimationClip::DURATION_ATTRIBUTE_NAME,
-                              String::sSprint("%f", m_clip.duration.seconds()));
+            Xml::addAttribute(
+                clipNode,
+                AnimationClip::DURATION_ATTRIBUTE_NAME,
+                String::sSprint("%f", m_clip.duration.seconds())
+            );
             Xml::addAttribute(clipNode, AnimationClip::LOOP_ATTRIBUTE_NAME, toString(m_clip.loop));
-            Xml::addAttribute(clipNode,
-                              AnimationClip::ITERATIONS_ATTRIBUTE_NAME,
-                              String::sSprint("%d", m_clip.iterations));
+            Xml::addAttribute(
+                clipNode,
+                AnimationClip::ITERATIONS_ATTRIBUTE_NAME,
+                String::sSprint("%d", m_clip.iterations)
+            );
 
             for (const AnimationTrack& track : m_clip.tracks)
             {
@@ -232,9 +236,11 @@ namespace Chicane
                 for (const AnimationKeyframe& keyframe : track.keyframes)
                 {
                     XmlNode keyframeNode = trackNode.appendChild(AnimationKeyframe::TAG);
-                    Xml::addAttribute(keyframeNode,
-                                      AnimationKeyframe::TIME_ATTRIBUTE_NAME,
-                                      String::sSprint("%f", keyframe.time.seconds()));
+                    Xml::addAttribute(
+                        keyframeNode,
+                        AnimationKeyframe::TIME_ATTRIBUTE_NAME,
+                        String::sSprint("%f", keyframe.time.seconds())
+                    );
 
                     if (!keyframe.easing.isEmpty())
                     {

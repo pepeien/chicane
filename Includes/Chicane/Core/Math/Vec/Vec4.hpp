@@ -79,6 +79,14 @@ namespace Chicane
         };
 
     public:
+        inline static constexpr Vec4 sZero() { return Vec4(0.0f); }
+        inline static constexpr Vec4 sOne() { return Vec4(1.0f); }
+        inline static constexpr Vec4 sRight() { return Vec4(Vec3::sRight(), 0.0f); }
+        inline static constexpr Vec4 sForward() { return Vec4(Vec3::sForward(), 0.0f); }
+        inline static constexpr Vec4 sUp() { return Vec4(Vec3::sUp(), 0.0f); }
+        inline static constexpr Vec4 sSentinel() { return Vec4(-1.0e9f, -1.0e9f, 1.0e9f, 1.0e9f); }
+
+    public:
         constexpr Vec4()
             : x(0.0f),
               y(0.0f),
@@ -193,12 +201,6 @@ namespace Chicane
         }
 
     public:
-        inline static constexpr Vec4 sZero() { return Vec4(0.0f); }
-        inline static constexpr Vec4 sOne() { return Vec4(1.0f); }
-        inline static constexpr Vec4 sRight() { return Vec4(Vec3::sRight(), 0.0f); }
-        inline static constexpr Vec4 sForward() { return Vec4(Vec3::sForward(), 0.0f); }
-        inline static constexpr Vec4 sUp() { return Vec4(Vec3::sUp(), 0.0f); }
-        inline static constexpr Vec4 sSentinel() { return Vec4(-1.0e9f, -1.0e9f, 1.0e9f, 1.0e9f); }
         String toString() const;
     };
 }

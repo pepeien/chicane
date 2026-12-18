@@ -86,10 +86,12 @@ namespace Chicane
                         return static_cast<float>(std::strtod(token.toChar(), nullptr));
                     };
 
-                    return sCubicBezier(number(parts.at(0)),
-                                        number(parts.at(1)),
-                                        number(parts.at(2)),
-                                        number(parts.at(3)));
+                    return sCubicBezier(
+                        number(parts.at(0)),
+                        number(parts.at(1)),
+                        number(parts.at(2)),
+                        number(parts.at(3))
+                    );
                 }
             }
 

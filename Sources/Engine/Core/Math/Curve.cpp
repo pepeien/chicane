@@ -45,7 +45,8 @@ namespace Chicane
     }
 
     static void flattenQuadratic(
-        Curve& outCurve, const Vec2& inStart, const Vec2& inControl, const Vec2& inEnd, const std::uint32_t inDepth)
+        Curve& outCurve, const Vec2& inStart, const Vec2& inControl, const Vec2& inEnd, const std::uint32_t inDepth
+    )
     {
         if (inDepth >= Curve::MAX_DEPTH)
         {
@@ -71,12 +72,14 @@ namespace Chicane
         flattenQuadratic(outCurve, split, controlB, inEnd, inDepth + 1);
     }
 
-    static void flattenCubic(Curve&              outCurve,
-                             const Vec2&         inStart,
-                             const Vec2&         inControlA,
-                             const Vec2&         inControlB,
-                             const Vec2&         inEnd,
-                             const std::uint32_t inDepth)
+    static void flattenCubic(
+        Curve&              outCurve,
+        const Vec2&         inStart,
+        const Vec2&         inControlA,
+        const Vec2&         inControlB,
+        const Vec2&         inEnd,
+        const std::uint32_t inDepth
+    )
     {
         if (inDepth >= Curve::MAX_DEPTH)
         {

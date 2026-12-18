@@ -13,12 +13,12 @@ namespace Chicane
         struct CHICANE_RENDERER VulkanImageSamplerCreateInfo
         {
         public:
-            bool          bHasAnisotropy   = false;
-            std::uint32_t mipLevels     = 1;
-            float         maxAnisotropy = 1.0f;
+            bool                   bHasAnisotropy = false;
+            std::uint32_t          mipLevels      = 1;
+            float                  maxAnisotropy  = 1.0f;
             vk::SamplerAddressMode addressMode;
             vk::BorderColor        borderColor;
-            vk::Device logicalDevice;
+            vk::Device             logicalDevice;
         };
     }
 }

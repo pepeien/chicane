@@ -318,9 +318,10 @@ namespace Chicane
                             continue;
                         }
 
-                        throw std::runtime_error("Animation [" + asset->getId().toStandard() + "] track [" +
-                                                 track.name.toStandard() + "] does not exist on skeleton [" +
-                                                 skeleton->getId().toStandard() + "]");
+                        throw std::runtime_error(
+                            "Animation [" + asset->getId().toStandard() + "] track [" + track.name.toStandard() +
+                            "] does not exist on skeleton [" + skeleton->getId().toStandard() + "]"
+                        );
                     }
                 }
 
@@ -368,21 +369,24 @@ namespace Chicane
                 }
 
                 const std::vector<AssetReference>& animations = asset->getAnimations();
-                WorkerPool::sParallel(animations.size(),
-                                      [this, &animations](std::size_t index)
-                                      { loadAnimation(animations[index].getSource()); });
+                WorkerPool::sParallel(
+                    animations.size(),
+                    [this, &animations](std::size_t index) { loadAnimation(animations[index].getSource()); }
+                );
 
                 const std::vector<MeshGroup>& groups = asset->getGroups();
-                WorkerPool::sParallel(groups.size(),
-                                      [this, &groups](std::size_t index)
-                                      {
-                                          const MeshGroup& group = groups[index];
-                                          if (group.hasMaterial())
-                                          {
-                                              loadMaterial(group.getMaterial().getSource());
-                                          }
-                                          loadModel(group.getModel().getSource());
-                                      });
+                WorkerPool::sParallel(
+                    groups.size(),
+                    [this, &groups](std::size_t index)
+                    {
+                        const MeshGroup& group = groups[index];
+                        if (group.hasMaterial())
+                        {
+                            loadMaterial(group.getMaterial().getSource());
+                        }
+                        loadModel(group.getModel().getSource());
+                    }
+                );
 
                 return asset;
             }
@@ -722,16 +726,20 @@ namespace Chicane
             }
         }
 
-        AssetSubscription Engine::watch(AssetSubscription::NextCallback     inNext,
-                                        AssetSubscription::ErrorCallback    inError,
-                                        AssetSubscription::CompleteCallback inComplete)
+        AssetSubscription Engine::watch(
+            AssetSubscription::NextCallback     inNext,
+            AssetSubscription::ErrorCallback    inError,
+            AssetSubscription::CompleteCallback inComplete
+        )
         {
             return m_assetObservable.subscribe(inNext, inError, inComplete);
         }
 
-        PreviewSubscription Engine::watchPreview(PreviewSubscription::NextCallback     inNext,
-                                                 PreviewSubscription::ErrorCallback    inError,
-                                                 PreviewSubscription::CompleteCallback inComplete)
+        PreviewSubscription Engine::watchPreview(
+            PreviewSubscription::NextCallback     inNext,
+            PreviewSubscription::ErrorCallback    inError,
+            PreviewSubscription::CompleteCallback inComplete
+        )
         {
             return m_previewObservable.subscribe(inNext, inError, inComplete);
         }

@@ -282,8 +282,10 @@ namespace Chicane
               m_bIsPickingWheel(false),
               m_bIsPickingValue(false)
         {
-            load("Assets/Engine/UI/Components/Input/Color/Index.grid",
-                 "Assets/Engine/UI/Components/Input/Color/Index.decal");
+            load(
+                "Assets/Engine/UI/Components/Input/Color/Index.grid",
+                "Assets/Engine/UI/Components/Input/Color/Index.decal"
+            );
             refreshWheel();
         }
 

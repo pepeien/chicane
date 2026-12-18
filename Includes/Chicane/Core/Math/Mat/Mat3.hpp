@@ -33,6 +33,10 @@ namespace Chicane
         }
 
     public:
+        static constexpr inline const Mat<3, float> Zero = Mat<3, float>(0.0f);
+        static constexpr inline const Mat<3, float> One  = Mat<3, float>(1.0f);
+
+    public:
         template <typename... A>
         constexpr Mat3(A... args)
             : Mat<3, float>(args...)
@@ -70,9 +74,5 @@ namespace Chicane
 
             return result;
         }
-
-    public:
-        static constexpr inline const Mat<3, float> Zero = Mat<3, float>(0.0f);
-        static constexpr inline const Mat<3, float> One  = Mat<3, float>(1.0f);
     };
 }

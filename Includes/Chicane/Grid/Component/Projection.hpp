@@ -12,13 +12,12 @@ namespace Chicane
 
         struct CHICANE_GRID Projection
         {
+        public:
+            static std::vector<Component*>* sCurrent();
 
         public:
             explicit Projection(std::vector<Component*>& inChildren);
-
             ~Projection();
-
-            static std::vector<Component*>* sCurrent();
 
         public:
             std::vector<Component*>* previous = nullptr;

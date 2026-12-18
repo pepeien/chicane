@@ -31,9 +31,9 @@ namespace Chicane
         return token;
     }
 
-    std::uint64_t Scene::listen(Object*                                inObject,
-                                const String&                          inName,
-                                std::function<void(const SceneEvent&)> inCallback)
+    std::uint64_t Scene::listen(
+        Object* inObject, const String& inName, std::function<void(const SceneEvent&)> inCallback
+    )
     {
         if (!inObject || !inCallback || inName.isEmpty() || inObject->getScene() != this)
         {
@@ -54,10 +54,9 @@ namespace Chicane
         return token;
     }
 
-    void Scene::addLocalListener(Object*                                inObject,
-                                 const String&                          inName,
-                                 std::function<void(const SceneEvent&)> inCallback,
-                                 std::uint64_t                          inToken)
+    void Scene::addLocalListener(
+        Object* inObject, const String& inName, std::function<void(const SceneEvent&)> inCallback, std::uint64_t inToken
+    )
     {
         if (!inObject || !inCallback || inName.isEmpty() || inObject->getScene() != this)
         {
@@ -114,10 +113,14 @@ namespace Chicane
         }
 
         std::vector<SceneEventSlot>& slots = named->second;
-        slots.erase(std::remove_if(slots.begin(),
-                                   slots.end(),
-                                   [inToken](const SceneEventSlot& inSlot) { return inSlot.token == inToken; }),
-                    slots.end());
+        slots.erase(
+            std::remove_if(
+                slots.begin(),
+                slots.end(),
+                [inToken](const SceneEventSlot& inSlot) { return inSlot.token == inToken; }
+            ),
+            slots.end()
+        );
 
         if (!slots.empty())
         {
@@ -190,7 +193,8 @@ namespace Chicane
     }
 
     void Scene::emitLocal(
-        Object* inSource, const String& inName, const String& inData, float inMinRange, float inMaxRange)
+        Object* inSource, const String& inName, const String& inData, float inMinRange, float inMaxRange
+    )
     {
         if (!inSource || inName.isEmpty() || inSource->getScene() != this)
         {
@@ -372,7 +376,8 @@ namespace Chicane
                         sink->hits.push({token, std::move(event)});
                     }
                 }
-            });
+            }
+        );
     }
 
     void Scene::pumpLocalEvents()

@@ -95,12 +95,14 @@ namespace Chicane
 
     static bool isTransformAttribute(const String& inName)
     {
-        return inName.equals(Object::RELATIVE_TRANSLATION_ATTRIBUTE_NAME,
-                             Object::RELATIVE_ROTATION_ATTRIBUTE_NAME,
-                             Object::RELATIVE_SCALE_ATTRIBUTE_NAME,
-                             Object::ABSOLUTE_TRANSLATION_ATTRIBUTE_NAME,
-                             Object::ABSOLUTE_ROTATION_ATTRIBUTE_NAME,
-                             Object::ABSOLUTE_SCALE_ATTRIBUTE_NAME);
+        return inName.equals(
+            Object::RELATIVE_TRANSLATION_ATTRIBUTE_NAME,
+            Object::RELATIVE_ROTATION_ATTRIBUTE_NAME,
+            Object::RELATIVE_SCALE_ATTRIBUTE_NAME,
+            Object::ABSOLUTE_TRANSLATION_ATTRIBUTE_NAME,
+            Object::ABSOLUTE_ROTATION_ATTRIBUTE_NAME,
+            Object::ABSOLUTE_SCALE_ATTRIBUTE_NAME
+        );
     }
 
     Object::Object()
@@ -441,7 +443,8 @@ namespace Chicane
         { return std::fabs(inScale) > 1e-8f ? inValue / inScale : inValue; };
 
         SpatialTransform::setRelativeTranslation(
-            Vec3(divide(local.x, parentScale.x), divide(local.y, parentScale.y), divide(local.z, parentScale.z)));
+            Vec3(divide(local.x, parentScale.x), divide(local.y, parentScale.y), divide(local.z, parentScale.z))
+        );
     }
 
     void Object::setRelativeTranslation(const Vec3& inValue)
@@ -596,68 +599,82 @@ namespace Chicane
 
     void Object::bindAttributes()
     {
-        watchAttribute(ID_ATTRIBUTE_NAME,
-                       [this](const String& inValue)
-                       {
-                           if (!inValue.isEmpty())
-                           {
-                               setId(inValue);
-                           }
-                       });
+        watchAttribute(
+            ID_ATTRIBUTE_NAME,
+            [this](const String& inValue)
+            {
+                if (!inValue.isEmpty())
+                {
+                    setId(inValue);
+                }
+            }
+        );
 
-        watchAttribute(RELATIVE_TRANSLATION_ATTRIBUTE_NAME,
-                       [this](const String& inValue)
-                       {
-                           if (!inValue.isEmpty())
-                           {
-                               setRelativeTranslation(Xml::parseVec3(inValue, Vec3::sZero()));
-                           }
-                       });
+        watchAttribute(
+            RELATIVE_TRANSLATION_ATTRIBUTE_NAME,
+            [this](const String& inValue)
+            {
+                if (!inValue.isEmpty())
+                {
+                    setRelativeTranslation(Xml::parseVec3(inValue, Vec3::sZero()));
+                }
+            }
+        );
 
-        watchAttribute(RELATIVE_ROTATION_ATTRIBUTE_NAME,
-                       [this](const String& inValue)
-                       {
-                           if (!inValue.isEmpty())
-                           {
-                               setRelativeRotation(Xml::parseVec3(inValue, Vec3::sZero()));
-                           }
-                       });
+        watchAttribute(
+            RELATIVE_ROTATION_ATTRIBUTE_NAME,
+            [this](const String& inValue)
+            {
+                if (!inValue.isEmpty())
+                {
+                    setRelativeRotation(Xml::parseVec3(inValue, Vec3::sZero()));
+                }
+            }
+        );
 
-        watchAttribute(RELATIVE_SCALE_ATTRIBUTE_NAME,
-                       [this](const String& inValue)
-                       {
-                           if (!inValue.isEmpty())
-                           {
-                               setRelativeScale(Xml::parseVec3(inValue, Vec3::sOne()));
-                           }
-                       });
+        watchAttribute(
+            RELATIVE_SCALE_ATTRIBUTE_NAME,
+            [this](const String& inValue)
+            {
+                if (!inValue.isEmpty())
+                {
+                    setRelativeScale(Xml::parseVec3(inValue, Vec3::sOne()));
+                }
+            }
+        );
 
-        watchAttribute(ABSOLUTE_TRANSLATION_ATTRIBUTE_NAME,
-                       [this](const String& inValue)
-                       {
-                           if (!inValue.isEmpty())
-                           {
-                               setAbsoluteTranslation(Xml::parseVec3(inValue, Vec3::sZero()));
-                           }
-                       });
+        watchAttribute(
+            ABSOLUTE_TRANSLATION_ATTRIBUTE_NAME,
+            [this](const String& inValue)
+            {
+                if (!inValue.isEmpty())
+                {
+                    setAbsoluteTranslation(Xml::parseVec3(inValue, Vec3::sZero()));
+                }
+            }
+        );
 
-        watchAttribute(ABSOLUTE_ROTATION_ATTRIBUTE_NAME,
-                       [this](const String& inValue)
-                       {
-                           if (!inValue.isEmpty())
-                           {
-                               setAbsoluteRotation(Xml::parseVec3(inValue, Vec3::sZero()));
-                           }
-                       });
+        watchAttribute(
+            ABSOLUTE_ROTATION_ATTRIBUTE_NAME,
+            [this](const String& inValue)
+            {
+                if (!inValue.isEmpty())
+                {
+                    setAbsoluteRotation(Xml::parseVec3(inValue, Vec3::sZero()));
+                }
+            }
+        );
 
-        watchAttribute(ABSOLUTE_SCALE_ATTRIBUTE_NAME,
-                       [this](const String& inValue)
-                       {
-                           if (!inValue.isEmpty())
-                           {
-                               setAbsoluteScale(Xml::parseVec3(inValue, Vec3::sOne()));
-                           }
-                       });
+        watchAttribute(
+            ABSOLUTE_SCALE_ATTRIBUTE_NAME,
+            [this](const String& inValue)
+            {
+                if (!inValue.isEmpty())
+                {
+                    setAbsoluteScale(Xml::parseVec3(inValue, Vec3::sOne()));
+                }
+            }
+        );
     }
 
     void Object::applyDefaultBounds()

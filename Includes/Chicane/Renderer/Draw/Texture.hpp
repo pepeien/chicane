@@ -81,7 +81,7 @@ namespace Chicane
             }
 
         public:
-            bool                           bIsStreamable    = true;
+            bool                           bIsStreamable = true;
             Image::Instance                image;
             std::shared_ptr<ImageMipChain> mips;
             std::uint32_t                  width          = 0;

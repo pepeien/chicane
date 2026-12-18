@@ -12,6 +12,9 @@ namespace Chicane
     class CHICANE_RUNTIME Actor : public Object
     {
     public:
+        static constexpr inline const char* TAG_ID = "Actor";
+
+    public:
         CH_CONSTRUCTOR()
         Actor();
 
@@ -25,9 +28,6 @@ namespace Chicane
         bool isCollidingWith(const Vec3& inPoint) const;
         void setCanCollide(bool bInCanCollide);
         void collideWith(const Actor* inSubject);
-
-    public:
-        static constexpr inline const char* TAG_ID = "Actor";
 
     protected:
         bool m_bCanCollide;

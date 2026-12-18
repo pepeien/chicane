@@ -80,8 +80,10 @@ void PreviewScene::onTick(float)
         }
 
         m_index++;
-        m_phase.store(m_index >= m_assets.size() ? PreviewScenePhase::Done : PreviewScenePhase::Load,
-                      std::memory_order_release);
+        m_phase.store(
+            m_index >= m_assets.size() ? PreviewScenePhase::Done : PreviewScenePhase::Load,
+            std::memory_order_release
+        );
     }
 }
 
@@ -120,7 +122,8 @@ void PreviewScene::onFrame()
     try
     {
         const bool bHasImageAndImage = static_cast<bool>(
-            image && Chicane::Box::AssetPreview::sBake(asset, Chicane::Box::getTypeFromExtension(asset), *image));
+            image && Chicane::Box::AssetPreview::sBake(asset, Chicane::Box::getTypeFromExtension(asset), *image)
+        );
 
         if (bHasImageAndImage)
         {
@@ -155,8 +158,10 @@ void PreviewScene::onFrame()
     }
 
     m_index++;
-    m_phase.store(m_index >= m_assets.size() ? PreviewScenePhase::Done : PreviewScenePhase::Load,
-                  std::memory_order_release);
+    m_phase.store(
+        m_index >= m_assets.size() ? PreviewScenePhase::Done : PreviewScenePhase::Load,
+        std::memory_order_release
+    );
 }
 
 void PreviewScene::sEnsurePresentable()

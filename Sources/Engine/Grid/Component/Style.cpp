@@ -159,22 +159,24 @@ namespace Chicane
                 }
             }
 
-            std::stable_sort(matches.begin(),
-                             matches.end(),
-                             [](const StyleMatch& inLeft, const StyleMatch& inRight)
-                             {
-                                 if (inLeft.specificity != inRight.specificity)
-                                 {
-                                     return inLeft.specificity < inRight.specificity;
-                                 }
+            std::stable_sort(
+                matches.begin(),
+                matches.end(),
+                [](const StyleMatch& inLeft, const StyleMatch& inRight)
+                {
+                    if (inLeft.specificity != inRight.specificity)
+                    {
+                        return inLeft.specificity < inRight.specificity;
+                    }
 
-                                 if (inLeft.origin != inRight.origin)
-                                 {
-                                     return inLeft.origin < inRight.origin;
-                                 }
+                    if (inLeft.origin != inRight.origin)
+                    {
+                        return inLeft.origin < inRight.origin;
+                    }
 
-                                 return inLeft.order < inRight.order;
-                             });
+                    return inLeft.order < inRight.order;
+                }
+            );
 
             StyleRuleset::Properties properties;
             for (const StyleMatch& match : matches)

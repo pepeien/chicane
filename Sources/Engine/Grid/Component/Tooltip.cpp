@@ -37,15 +37,19 @@ namespace Chicane
 
             load("Assets/Engine/UI/Components/Tooltip/Index.grid", "Assets/Engine/UI/Components/Tooltip/Index.decal");
 
-            watchAttribute(ANCHOR_ID_ATTRIBUTE_NAME,
-                           [this](const String& inValue) { anchorId = parseText(inValue).trim(); });
+            watchAttribute(
+                ANCHOR_ID_ATTRIBUTE_NAME,
+                [this](const String& inValue) { anchorId = parseText(inValue).trim(); }
+            );
 
-            watchAttribute(TITLE_ATTRIBUTE_NAME,
-                           [this](const String& inValue)
-                           {
-                               title     = parseText(inValue).trim();
-                               bHasTitle = !title.isEmpty();
-                           });
+            watchAttribute(
+                TITLE_ATTRIBUTE_NAME,
+                [this](const String& inValue)
+                {
+                    title     = parseText(inValue).trim();
+                    bHasTitle = !title.isEmpty();
+                }
+            );
         }
 
         bool Tooltip::onEvent(const WindowEvent& inEvent)
@@ -117,8 +121,10 @@ namespace Chicane
             const float marginTop  = style.margin.top.isRaw(Size::AUTO_KEYWORD) ? 0.0f : style.margin.top.get();
 
             const Vec2 current = getPosition();
-            const Vec2 target(anchor->getPosition().x + marginLeft,
-                              anchor->getPosition().y + anchor->getSize().y + 6.0f + marginTop);
+            const Vec2 target(
+                anchor->getPosition().x + marginLeft,
+                anchor->getPosition().y + anchor->getSize().y + 6.0f + marginTop
+            );
 
             if (current.x != target.x || current.y != target.y)
             {

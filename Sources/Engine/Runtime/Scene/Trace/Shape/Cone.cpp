@@ -33,10 +33,9 @@ namespace Chicane
         return std::max(0.0f, inAxisLength) * std::tan(angle) * fraction;
     }
 
-    bool SceneTraceShapeCone::intersects(const Vec3&     inOrigin,
-                                         const Vec3&     inDestination,
-                                         const Bounds3D& inBounds,
-                                         float&          outEnter) const
+    bool SceneTraceShapeCone::intersects(
+        const Vec3& inOrigin, const Vec3& inDestination, const Bounds3D& inBounds, float& outEnter
+    ) const
     {
         if (!isValid())
         {
@@ -53,11 +52,13 @@ namespace Chicane
         float      fraction = 0.0f;
         SceneTraceShapeUtility::closestPointOnSegment(center, inOrigin, inDestination, fraction);
 
-        return SceneTraceShapeUtility::intersectsRadial(inOrigin,
-                                                        inDestination,
-                                                        inBounds,
-                                                        getRadiusAt(fraction, length),
-                                                        outEnter);
+        return SceneTraceShapeUtility::intersectsRadial(
+            inOrigin,
+            inDestination,
+            inBounds,
+            getRadiusAt(fraction, length),
+            outEnter
+        );
     }
 
     SceneTraceRequest SceneTraceRequest::sCone(float inAngle, float inCellSize, std::uint32_t inSegmentCount)
@@ -70,7 +71,8 @@ namespace Chicane
     }
 
     SceneTraceRequest SceneTraceRequest::sCone(
-        const Vec3& inOrigin, const Vec3& inDestination, float inAngle, float inCellSize, std::uint32_t inSegmentCount)
+        const Vec3& inOrigin, const Vec3& inDestination, float inAngle, float inCellSize, std::uint32_t inSegmentCount
+    )
     {
         SceneTraceRequest request = sCone(inAngle, inCellSize, inSegmentCount);
         request.origin            = inOrigin;

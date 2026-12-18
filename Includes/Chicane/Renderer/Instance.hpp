@@ -53,24 +53,31 @@ namespace Chicane
 
         public:
             bool hasFeature(RendererFeature inFeature) const;
+
             // Window
             bool hasWindow() const;
+
             // Backend
             bool hasBackend() const;
+
             // Lifecycle
             void init(const Settings& inSettings);
             void shutdown();
+
             // Render
             void render(const FrameSubmit& inSubmit = {});
             std::unique_ptr<Image> captureScreen();
+
             // Queue
             void queuePoly(const DrawPolyData& inData);
             void queueTexture(const DrawTextureData& inData);
             void queueGlyph(const DrawGlyphData& inData);
             void uploadQueued();
+
             // Fallback
             void setFallbackPoly(const Draw::Reference& inReference);
             void setFallbackTexture(const Draw::Reference& inReference);
+
             // View
             void useCamera(const View& inData);
             void useViewTarget(const String& inName);
@@ -79,9 +86,11 @@ namespace Chicane
             const std::vector<InstanceViewTarget>& getViewTargets() const;
             void addLight(const Light& inData);
             void addLight(const Light::List& inData);
+
             // Frame
             Frame& getCurrentFrame();
             const Frame& getCurrentFrame() const;
+
             // Render
             Draw::Id findPoly(DrawPolyType inType, const Draw::Reference& inReference);
             Draw::Id loadPoly(DrawPolyType inType, const DrawPolyData& inData);
@@ -104,6 +113,7 @@ namespace Chicane
             Draw::Id loadSky(const DrawSkyData& inData);
             void drawParticle(const DrawParticle& inData);
             void drawParticles(const DrawParticle::List& inData);
+
             // Feature
             void enableFeature(RendererFeature inFeature);
             void disableFeature(RendererFeature inFeature);
@@ -112,6 +122,7 @@ namespace Chicane
             float getGpuDelta() const;
             const Window* getWindow() const;
             void setWindow(const Window* inWindow);
+
             // Settings
             Vec<2, std::uint32_t> getResolution() const;
             void setResolution(const Vec<2, std::uint32_t>& inValue);
@@ -129,6 +140,7 @@ namespace Chicane
         private:
             // Backend
             void reloadBackend();
+
             // Draw
             void syncDirtyResources();
             void markResourcesAsDirty();
@@ -143,12 +155,15 @@ namespace Chicane
         private:
             // Window
             const Window*                   m_window;
+
             // Settings
             Settings                        m_settings;
+
             // Frame
             std::vector<Frame>              m_frames;
             std::uint32_t                   m_currentFrame;
             std::vector<InstanceViewTarget> m_viewTargets;
+
             // Draw
             DrawPolyResource::Map           m_polyResources;
             DrawTextureResource             m_textureResources;
@@ -159,8 +174,10 @@ namespace Chicane
             Mailbox<DrawGlyphData>          m_pendingGlyphs;
             Draw::Reference                 m_fallbackPoly;
             Draw::Reference                 m_fallbackTexture;
+
             // Feature
             std::atomic<std::uint16_t>      m_features;
+
             // Backend
             std::unique_ptr<Backend>        m_backend;
         };

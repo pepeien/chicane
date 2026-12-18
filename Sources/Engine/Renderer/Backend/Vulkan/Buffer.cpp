@@ -63,10 +63,12 @@ namespace Chicane
             owner->unmap(*this);
         }
 
-        void VulkanBuffer::copy(const VulkanBuffer&      inDestination,
-                                const vk::DeviceSize&    inAllocationSize,
-                                const vk::Queue&         inQueue,
-                                const vk::CommandBuffer& inCommandBuffer)
+        void VulkanBuffer::copy(
+            const VulkanBuffer&      inDestination,
+            const vk::DeviceSize&    inAllocationSize,
+            const vk::Queue&         inQueue,
+            const vk::CommandBuffer& inCommandBuffer
+        )
         {
             VulkanCommandBufferWorker::startJob(inCommandBuffer);
 

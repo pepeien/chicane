@@ -26,6 +26,6 @@ namespace Chicane
 
     public:
         bool                  bIsNormal = false;
-        std::vector<ImageMip> levels  = {};
+        std::vector<ImageMip> levels    = {};
     };
 }

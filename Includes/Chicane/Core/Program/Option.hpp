@@ -15,6 +15,10 @@ namespace Chicane
         using Values = std::unordered_set<String>;
 
     public:
+        static constexpr inline const char  SHORT_PREFIX    = '-';
+        static constexpr inline const char* EXTENDED_PREFIX = "--";
+
+    public:
         bool isValueValid() const;
         bool isRequired() const;
         bool isName(const String& inValue) const;
@@ -31,10 +35,6 @@ namespace Chicane
 
     private:
         bool isValueValid(const String& inValue) const;
-
-    public:
-        static constexpr inline const char  SHORT_PREFIX    = '-';
-        static constexpr inline const char* EXTENDED_PREFIX = "--";
 
     private:
         bool   m_bIsRequired = false;

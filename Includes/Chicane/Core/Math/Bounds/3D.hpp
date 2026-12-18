@@ -11,6 +11,10 @@ namespace Chicane
     struct CHICANE_CORE Bounds3D
     {
     public:
+        static Bounds3D sBox(float inSize);
+        static Bounds3D sBox(const Vec3& inSize);
+
+    public:
         Bounds3D(const Vertex::List& inVertices);
         Bounds3D();
 
@@ -19,8 +23,6 @@ namespace Chicane
         bool intersects(const Vec3& inPoint) const;
         bool intersectsSegment(const Vec3& inStart, const Vec3& inEnd, float& outEnter) const;
         bool isEmpty() const;
-        static Bounds3D sBox(float inSize);
-        static Bounds3D sBox(const Vec3& inSize);
         const Vec3& getTop() const;
         const Vec3& getCenter() const;
         const Vec3& getBottom() const;

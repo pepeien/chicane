@@ -15,6 +15,10 @@ namespace Editor
     class HeaderMenu : public Chicane::Grid::Container
     {
     public:
+        // Tag
+        static constexpr inline const char* TAG_ID = "Editor::HeaderMenu";
+
+    public:
         CH_CONSTRUCTOR()
         HeaderMenu(const Chicane::XmlNode& inNode);
 
@@ -55,18 +59,22 @@ namespace Editor
     public:
         CH_FIELD()
         bool bIsOpen;
+
         CH_FIELD()
         bool bShouldShowChevron;
+
         CH_FIELD()
         bool bHasShortcut;
+
         CH_FIELD()
         bool bIsChecked;
-        // Tag
-        static constexpr inline const char* TAG_ID = "Editor::HeaderMenu";
+
         CH_FIELD()
         Chicane::String label;
+
         CH_FIELD()
         Chicane::String shortcut;
+
         CH_FIELD()
         Chicane::String checkState;
 

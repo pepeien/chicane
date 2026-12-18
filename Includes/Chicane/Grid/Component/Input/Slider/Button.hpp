@@ -16,6 +16,16 @@ namespace Chicane
         class CHICANE_GRID InputButtonSlider : public Container
         {
         public:
+            static constexpr inline const char* TAG_ID                   = "Input::ButtonSlider";
+            static constexpr inline const char* VALUE_ATTRIBUTE_NAME     = "value";
+            static constexpr inline const char* MIN_ATTRIBUTE_NAME       = "min";
+            static constexpr inline const char* MAX_ATTRIBUTE_NAME       = "max";
+            static constexpr inline const char* STEP_ATTRIBUTE_NAME      = "step";
+            static constexpr inline const char* LABEL_ATTRIBUTE_NAME     = "label";
+            static constexpr inline const char* PRECISION_ATTRIBUTE_NAME = "precision";
+            static constexpr inline const char* ON_INPUT_ATTRIBUTE_NAME  = "onInput";
+
+        public:
             CH_CONSTRUCTOR()
             InputButtonSlider(const XmlNode& inNode);
 
@@ -47,14 +57,6 @@ namespace Chicane
             void refreshValueText();
 
         public:
-            static constexpr inline const char* TAG_ID = "Input::ButtonSlider";
-            static constexpr inline const char* VALUE_ATTRIBUTE_NAME     = "value";
-            static constexpr inline const char* MIN_ATTRIBUTE_NAME       = "min";
-            static constexpr inline const char* MAX_ATTRIBUTE_NAME       = "max";
-            static constexpr inline const char* STEP_ATTRIBUTE_NAME      = "step";
-            static constexpr inline const char* LABEL_ATTRIBUTE_NAME     = "label";
-            static constexpr inline const char* PRECISION_ATTRIBUTE_NAME = "precision";
-            static constexpr inline const char* ON_INPUT_ATTRIBUTE_NAME  = "onInput";
             CH_FIELD()
             float value;
             CH_FIELD()

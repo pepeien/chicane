@@ -41,7 +41,7 @@ namespace Chicane
 
     void CSound::load(const FileSystem::Path& inFilePath)
     {
-        sound      = inFilePath;
+        sound       = inFilePath;
         m_bIsLoaded = false;
 
         if (inFilePath.isEmpty())

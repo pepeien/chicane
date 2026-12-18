@@ -13,6 +13,14 @@ namespace Chicane
         class CHICANE_GRID TextGlyph : public Component
         {
         public:
+            // Tag
+            static constexpr inline const char* TAG_ID = "Glyph";
+
+            // Values
+            static constexpr inline const char* QUAD_ID       = "Glyph_Quad";
+            static constexpr inline const float QUAD_DILATION = 1.0f;
+
+        public:
             TextGlyph();
 
         public:
@@ -37,13 +45,6 @@ namespace Chicane
             const Vec2& getRelative() const;
             void setRelative(const Vec2& inValue);
             void syncPosition();
-
-        public:
-            // Tag
-            static constexpr inline const char* TAG_ID = "Glyph";
-            // Values
-            static constexpr inline const char* QUAD_ID       = "Glyph_Quad";
-            static constexpr inline const float QUAD_DILATION = 1.0f;
 
         private:
             const Box::FontGlyph* m_glyph;

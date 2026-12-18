@@ -15,15 +15,17 @@ namespace Chicane
         class CHICANE_CORE ListingService
         {
         public:
-            ListingService() = default;
-
-        public:
             static inline ListingService& sInstance()
             {
                 static ListingService result;
 
                 return result;
             }
+
+        public:
+            ListingService() = default;
+
+        public:
             void enqueue(const Path& inDir);
             void drain(std::vector<Listing>& outReady);
 

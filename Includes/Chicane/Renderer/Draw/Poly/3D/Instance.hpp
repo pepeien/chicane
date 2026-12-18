@@ -19,7 +19,6 @@ namespace Chicane
     {
         struct CHICANE_RENDERER DrawPoly3DInstance
         {
-
         public:
             using List = std::vector<DrawPoly3DInstance>;
             using Map  = std::map<Draw::Id, List>;

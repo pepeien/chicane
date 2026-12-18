@@ -10,7 +10,7 @@ namespace Chicane
 {
     namespace Kerb
     {
-        static std::atomic<int> g_users {0};
+        static std::atomic<int> g_users{0};
 
         void init()
         {

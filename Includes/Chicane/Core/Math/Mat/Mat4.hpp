@@ -54,10 +54,8 @@ namespace Chicane
         }
 
     public:
-        template <typename... A>
-        constexpr Mat4(A... args)
-            : Mat<4, float>(args...)
-        {}
+        static constexpr inline const Mat<4, float> Zero = Mat<4, float>(0.0f);
+        static constexpr inline const Mat<4, float> One  = Mat<4, float>(1.0f);
 
     public:
         static bool sToPosition(
@@ -67,7 +65,6 @@ namespace Chicane
             const Vec2& inViewport,
             Vec2&       outPosition
         );
-        bool toPosition(const Mat4& inView, const Mat4& inProjection, const Vec2& inViewport, Vec2& outPosition) const;
         static bool sFromPosition(
             const Vec2& inPosition,
             const Mat4& inView,
@@ -144,12 +141,17 @@ namespace Chicane
 
             return result;
         }
+
+    public:
+        template <typename... A>
+        constexpr Mat4(A... args)
+            : Mat<4, float>(args...)
+        {}
+
+    public:
+        bool toPosition(const Mat4& inView, const Mat4& inProjection, const Vec2& inViewport, Vec2& outPosition) const;
         Vec3 getTranslation() const;
         Mat4 inverse() const;
         Vec2 toPosition(const Mat4& inView, const Mat4& inProjection, const Vec2& inViewport) const;
-
-    public:
-        static constexpr inline const Mat<4, float> Zero = Mat<4, float>(0.0f);
-        static constexpr inline const Mat<4, float> One  = Mat<4, float>(1.0f);
     };
 }

@@ -14,6 +14,9 @@ namespace Chicane
     class CHICANE_RUNTIME CLight : public CView
     {
     public:
+        static constexpr inline const char* TAG_ID = "CLight";
+
+    public:
         CH_CONSTRUCTOR()
         CLight();
 
@@ -37,7 +40,6 @@ namespace Chicane
     public:
         CH_FIELD()
         bool bCanCastShadows = false;
-        static constexpr inline const char* TAG_ID = "CLight";
         CH_FIELD()
         LightType type = LightType::Directional;
         CH_FIELD()

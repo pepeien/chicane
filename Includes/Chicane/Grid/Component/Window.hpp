@@ -19,6 +19,24 @@ namespace Chicane
         class CHICANE_GRID Window : public Container
         {
         public:
+            // Tag
+            static constexpr inline const char* TAG_ID = "Window";
+
+            // Attributes
+            static constexpr inline const char* IS_OPEN_ATTRIBUTE_NAME      = "isOpen";
+            static constexpr inline const char* TITLE_ATTRIBUTE_NAME        = "title";
+            static constexpr inline const char* HANDLE_ATTRIBUTE_NAME       = "handle";
+            static constexpr inline const char* IS_GRABBABLE_ATTRIBUTE_NAME = "isGrabbable";
+            static constexpr inline const char* IS_RESIZABLE_ATTRIBUTE_NAME = "isResizable";
+            static constexpr inline const char* ON_CLOSE_ATTRIBUTE_NAME     = "onClose";
+
+            // Value
+            static constexpr inline const char* BAR_CLASS_NAME = "window__bar";
+
+        public:
+            static Window* sFindFrom(Component* inComponent);
+
+        public:
             CH_CONSTRUCTOR()
             Window(const XmlNode& inNode);
 
@@ -35,7 +53,6 @@ namespace Chicane
             bool isResizable() const;
             bool hasAssignedHandle() const;
             bool isAssignedHandle(const Component* inComponent) const;
-            static Window* sFindFrom(Component* inComponent);
             CH_FUNCTION()
             void dismiss();
             void setGrabbable(bool bInIsGrabbable);
@@ -65,17 +82,6 @@ namespace Chicane
             bool bIsVisible;
             CH_FIELD()
             bool bHasTitle;
-            // Tag
-            static constexpr inline const char* TAG_ID = "Window";
-            // Attributes
-            static constexpr inline const char* IS_OPEN_ATTRIBUTE_NAME      = "isOpen";
-            static constexpr inline const char* TITLE_ATTRIBUTE_NAME        = "title";
-            static constexpr inline const char* HANDLE_ATTRIBUTE_NAME       = "handle";
-            static constexpr inline const char* IS_GRABBABLE_ATTRIBUTE_NAME = "isGrabbable";
-            static constexpr inline const char* IS_RESIZABLE_ATTRIBUTE_NAME = "isResizable";
-            static constexpr inline const char* ON_CLOSE_ATTRIBUTE_NAME     = "onClose";
-            // Value
-            static constexpr inline const char* BAR_CLASS_NAME = "window__bar";
             CH_FIELD()
             String title;
 

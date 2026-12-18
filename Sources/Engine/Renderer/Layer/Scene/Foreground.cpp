@@ -118,22 +118,18 @@ namespace Chicane
                 rhi->frameIndex,
                 m_layout,
                 {
-                    {RHI_BINDING_CAMERA,         RHI::BindingType::UniformBuffer, rhi->cameraBuffer,     {}, {}, 0},
-                    {RHI_BINDING_LIGHT,          RHI::BindingType::StorageBuffer, rhi->lightBuffer,      {}, {}, 0},
-                    {RHI_BINDING_MESH_INSTANCES, RHI::BindingType::StorageBuffer, rhi->instance3DBuffer, {}, {}, 0},
+                    {RHI_BINDING_CAMERA,         RHI::BindingType::UniformBuffer, rhi->cameraBuffer,     {},               {},                 0},
+                    {RHI_BINDING_LIGHT,          RHI::BindingType::StorageBuffer, rhi->lightBuffer,      {},               {},                 0},
+                    {RHI_BINDING_MESH_INSTANCES, RHI::BindingType::StorageBuffer, rhi->instance3DBuffer, {},               {},                 0},
                     {RHI_BINDING_SHADOW_MAP,
                      RHI::BindingType::SampledImage,
                      {},
                      parent->shadowImage,
                      parent->shadowSampler,
-                     0                                                                                            },
-                    {RHI_BINDING_SKY_MAP,
-                     RHI::BindingType::SampledImage,
-                     {},
-                     parent->skyImage,
-                     parent->skySampler,
-                     0                                                                                            }
-            });
+                     0                                                                                                                          },
+                    {RHI_BINDING_SKY_MAP,        RHI::BindingType::SampledImage,  {},                    parent->skyImage, parent->skySampler, 0}
+            }
+            );
 
             rhi->commands->beginPass(rhiScenePass(*rhi, true, RHI::LoadOp::Load, RHI::LoadOp::Load));
             rhiApplyView(rhi->commands, m_backend, this);
@@ -151,11 +147,13 @@ namespace Chicane
             {
                 for (const DrawPoly& draw : inDraws)
                 {
-                    rhi->commands->drawIndexed(draw.indexCount,
-                                               draw.instanceCount,
-                                               draw.indexStart,
-                                               draw.vertexStart,
-                                               draw.instanceStart);
+                    rhi->commands->drawIndexed(
+                        draw.indexCount,
+                        draw.instanceCount,
+                        draw.indexStart,
+                        draw.vertexStart,
+                        draw.instanceStart
+                    );
                 }
             };
 

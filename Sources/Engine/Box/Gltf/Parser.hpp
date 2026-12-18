@@ -10,9 +10,11 @@ namespace Chicane
 {
     namespace Box
     {
-        inline std::int32_t findJointParent(std::int32_t                            inNode,
-                                            const std::vector<std::int32_t>&        inParents,
-                                            const std::unordered_set<std::int32_t>& inJoints)
+        inline std::int32_t findJointParent(
+            std::int32_t                            inNode,
+            const std::vector<std::int32_t>&        inParents,
+            const std::unordered_set<std::int32_t>& inJoints
+        )
         {
             std::int32_t parent = (inNode >= 0 && static_cast<std::size_t>(inNode) < inParents.size())
                                       ? inParents[static_cast<std::size_t>(inNode)]
@@ -33,9 +35,11 @@ namespace Chicane
             return -1;
         }
 
-        inline SkeletonBone buildBone(const Document&                                                    inDocument,
-                                      std::int32_t                                                       inNode,
-                                      const std::unordered_map<std::int32_t, std::vector<std::int32_t>>& inChildren)
+        inline SkeletonBone buildBone(
+            const Document&                                                    inDocument,
+            std::int32_t                                                       inNode,
+            const std::unordered_map<std::int32_t, std::vector<std::int32_t>>& inChildren
+        )
         {
             SkeletonBone bone;
             bone.id        = inDocument.nodeName(inNode);
@@ -187,9 +191,9 @@ namespace Chicane
             return std::clamp((inTime - inTimes[inIndex]) / span, 0.0f, 1.0f);
         }
 
-        inline SamplerCurve readCurve(const Document&              inDocument,
-                                      const tg3_animation_sampler& inSampler,
-                                      ChannelPath                  inPath)
+        inline SamplerCurve readCurve(
+            const Document& inDocument, const tg3_animation_sampler& inSampler, ChannelPath inPath
+        )
         {
             SamplerCurve curve;
             curve.bIsStep = equals(inSampler.interpolation, "STEP");
@@ -265,9 +269,11 @@ namespace Chicane
             const Vec3& start = inCurve.vectors[index];
             const Vec3& end   = inCurve.vectors[index + 1];
 
-            return Vec3(start.x + ((end.x - start.x) * amount),
-                        start.y + ((end.y - start.y) * amount),
-                        start.z + ((end.z - start.z) * amount));
+            return Vec3(
+                start.x + ((end.x - start.x) * amount),
+                start.y + ((end.y - start.y) * amount),
+                start.z + ((end.z - start.z) * amount)
+            );
         }
 
         inline QuatFloat sampleRotation(const SamplerCurve& inCurve, const QuatFloat& inFallback, float inTime)
@@ -313,9 +319,9 @@ namespace Chicane
             }
         }
 
-        inline void appendTriangles(std::vector<std::uint32_t>&       outIndices,
-                                    const std::vector<std::uint32_t>& inIndices,
-                                    std::int32_t                      inMode)
+        inline void appendTriangles(
+            std::vector<std::uint32_t>& outIndices, const std::vector<std::uint32_t>& inIndices, std::int32_t inMode
+        )
         {
             const std::int32_t mode = inMode < 0 ? TG3_MODE_TRIANGLES : inMode;
             if (mode == TG3_MODE_TRIANGLES)

@@ -96,10 +96,12 @@ namespace Chicane
                 }
             }
 
-            glColorMask(inCreateInfo.bHasColorWrite ? GL_TRUE : GL_FALSE,
-                        inCreateInfo.bHasColorWrite ? GL_TRUE : GL_FALSE,
-                        inCreateInfo.bHasColorWrite ? GL_TRUE : GL_FALSE,
-                        inCreateInfo.bHasColorWrite ? GL_TRUE : GL_FALSE);
+            glColorMask(
+                inCreateInfo.bHasColorWrite ? GL_TRUE : GL_FALSE,
+                inCreateInfo.bHasColorWrite ? GL_TRUE : GL_FALSE,
+                inCreateInfo.bHasColorWrite ? GL_TRUE : GL_FALSE,
+                inCreateInfo.bHasColorWrite ? GL_TRUE : GL_FALSE
+            );
 
             const bool bStencilNone = static_cast<bool>(inCreateInfo.stencil == RHI::StencilMode::None);
 
@@ -243,7 +245,8 @@ namespace Chicane
                 if (!inCreateInfo.bHasColor || bOwnedColor)
                 {
                     const bool bKindDepth2DArrayOrLayerPositive = static_cast<bool>(
-                        depth->kind == RHI::ImageKind::Depth2DArray || depth->layer > 0 || depth->bIsView);
+                        depth->kind == RHI::ImageKind::Depth2DArray || depth->layer > 0 || depth->bIsView
+                    );
 
                     if (bKindDepth2DArrayOrLayerPositive)
                     {
@@ -262,10 +265,12 @@ namespace Chicane
             GLbitfield mask = 0;
             if (inCreateInfo.bHasColor && inCreateInfo.color.load == RHI::LoadOp::Clear)
             {
-                glClearColor(inCreateInfo.color.clear.x,
-                             inCreateInfo.color.clear.y,
-                             inCreateInfo.color.clear.z,
-                             inCreateInfo.color.clear.w);
+                glClearColor(
+                    inCreateInfo.color.clear.x,
+                    inCreateInfo.color.clear.y,
+                    inCreateInfo.color.clear.z,
+                    inCreateInfo.color.clear.w
+                );
                 mask |= GL_COLOR_BUFFER_BIT;
             }
 
@@ -314,11 +319,13 @@ namespace Chicane
         void OpenGLRHICommandList::bindVertexBuffer(RHI::Buffer inBuffer)
         {
             Renderer::OpenGLRHIBufferData* buffer = static_cast<OpenGLRHIBufferData*>(inBuffer.handle);
-            glVertexArrayVertexBuffer(m_pipeline->vao,
-                                      0,
-                                      buffer->id,
-                                      0,
-                                      static_cast<GLsizei>(m_pipeline->createInfo.vertexStride));
+            glVertexArrayVertexBuffer(
+                m_pipeline->vao,
+                0,
+                buffer->id,
+                0,
+                static_cast<GLsizei>(m_pipeline->createInfo.vertexStride)
+            );
         }
 
         void OpenGLRHICommandList::bindIndexBuffer(RHI::Buffer inBuffer)
@@ -348,48 +355,60 @@ namespace Chicane
             return GL_TRIANGLES;
         }
 
-        void OpenGLRHICommandList::draw(std::uint32_t inVertexCount,
-                                        std::uint32_t inInstanceCount,
-                                        std::uint32_t inFirstVertex,
-                                        std::uint32_t inFirstInstance)
+        void OpenGLRHICommandList::draw(
+            std::uint32_t inVertexCount,
+            std::uint32_t inInstanceCount,
+            std::uint32_t inFirstVertex,
+            std::uint32_t inFirstInstance
+        )
         {
-            glDrawArraysInstancedBaseInstance(toGLTopology(m_topology),
-                                              static_cast<GLint>(inFirstVertex),
-                                              static_cast<GLsizei>(inVertexCount),
-                                              static_cast<GLsizei>(inInstanceCount),
-                                              inFirstInstance);
+            glDrawArraysInstancedBaseInstance(
+                toGLTopology(m_topology),
+                static_cast<GLint>(inFirstVertex),
+                static_cast<GLsizei>(inVertexCount),
+                static_cast<GLsizei>(inInstanceCount),
+                inFirstInstance
+            );
         }
 
-        void OpenGLRHICommandList::drawIndexed(std::uint32_t inIndexCount,
-                                               std::uint32_t inInstanceCount,
-                                               std::uint32_t inFirstIndex,
-                                               std::int32_t  inVertexOffset,
-                                               std::uint32_t inFirstInstance)
+        void OpenGLRHICommandList::drawIndexed(
+            std::uint32_t inIndexCount,
+            std::uint32_t inInstanceCount,
+            std::uint32_t inFirstIndex,
+            std::int32_t  inVertexOffset,
+            std::uint32_t inFirstInstance
+        )
         {
-            glDrawElementsInstancedBaseVertexBaseInstance(toGLTopology(m_topology),
-                                                          static_cast<GLsizei>(inIndexCount),
-                                                          GL_UNSIGNED_INT,
-                                                          reinterpret_cast<void*>(sizeof(std::uint32_t) * inFirstIndex),
-                                                          static_cast<GLsizei>(inInstanceCount),
-                                                          inVertexOffset,
-                                                          inFirstInstance);
+            glDrawElementsInstancedBaseVertexBaseInstance(
+                toGLTopology(m_topology),
+                static_cast<GLsizei>(inIndexCount),
+                GL_UNSIGNED_INT,
+                reinterpret_cast<void*>(sizeof(std::uint32_t) * inFirstIndex),
+                static_cast<GLsizei>(inInstanceCount),
+                inVertexOffset,
+                inFirstInstance
+            );
         }
 
         void OpenGLRHICommandList::setViewport(const RHI::Viewport& inViewport)
         {
-            glViewport(static_cast<GLint>(inViewport.position.x),
-                       static_cast<GLint>(inViewport.position.y),
-                       static_cast<GLsizei>(inViewport.size.x),
-                       static_cast<GLsizei>(inViewport.size.y));
+            glViewport(
+                static_cast<GLint>(inViewport.position.x),
+                static_cast<GLint>(inViewport.position.y),
+                static_cast<GLsizei>(inViewport.size.x),
+                static_cast<GLsizei>(inViewport.size.y)
+            );
         }
 
         void OpenGLRHICommandList::setScissor(const RHI::Scissor& inScissor)
         {
             glEnable(GL_SCISSOR_TEST);
-            glScissor(inScissor.x,
-                      inScissor.y,
-                      static_cast<GLsizei>(inScissor.width),
-                      static_cast<GLsizei>(inScissor.height));
+            glScissor(
+                inScissor.x,
+                inScissor.y,
+                static_cast<GLsizei>(inScissor.width),
+                static_cast<GLsizei>(inScissor.height)
+            );
         }
 
         void OpenGLRHICommandList::setLineWidth(float inWidth)
@@ -397,12 +416,14 @@ namespace Chicane
             glLineWidth(inWidth);
         }
 
-        void OpenGLRHICommandList::blitColor(RHI::Image    inSource,
-                                             RHI::Image    inDestination,
-                                             std::int32_t  inX,
-                                             std::int32_t  inY,
-                                             std::uint32_t inWidth,
-                                             std::uint32_t inHeight)
+        void OpenGLRHICommandList::blitColor(
+            RHI::Image    inSource,
+            RHI::Image    inDestination,
+            std::int32_t  inX,
+            std::int32_t  inY,
+            std::uint32_t inWidth,
+            std::uint32_t inHeight
+        )
         {
             Renderer::OpenGLRHIImageData* source = static_cast<OpenGLRHIImageData*>(inSource.handle);
             Renderer::OpenGLRHIImageData* dest   = static_cast<OpenGLRHIImageData*>(inDestination.handle);
@@ -436,16 +457,18 @@ namespace Chicane
                 glFramebufferTexture(GL_DRAW_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, dest->texture, 0);
             }
             glDrawBuffer(GL_COLOR_ATTACHMENT0);
-            glBlitFramebuffer(srcX0,
-                              srcY0,
-                              srcX1,
-                              srcY1,
-                              0,
-                              0,
-                              dstExtentX,
-                              dstExtentY,
-                              GL_COLOR_BUFFER_BIT,
-                              GL_NEAREST);
+            glBlitFramebuffer(
+                srcX0,
+                srcY0,
+                srcX1,
+                srcY1,
+                0,
+                0,
+                dstExtentX,
+                dstExtentY,
+                GL_COLOR_BUFFER_BIT,
+                GL_NEAREST
+            );
             glBindFramebuffer(GL_FRAMEBUFFER, previous);
             if (dest->texture)
             {

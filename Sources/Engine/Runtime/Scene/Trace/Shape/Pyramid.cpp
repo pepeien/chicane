@@ -27,10 +27,9 @@ namespace Chicane
         return Vec2(halfExtents.x * fraction, halfExtents.y * fraction);
     }
 
-    bool SceneTraceShapePyramid::intersects(const Vec3&     inOrigin,
-                                            const Vec3&     inDestination,
-                                            const Bounds3D& inBounds,
-                                            float&          outEnter) const
+    bool SceneTraceShapePyramid::intersects(
+        const Vec3& inOrigin, const Vec3& inDestination, const Bounds3D& inBounds, float& outEnter
+    ) const
     {
         if (!isValid())
         {
@@ -80,10 +79,9 @@ namespace Chicane
         return request;
     }
 
-    SceneTraceRequest SceneTraceRequest::sPyramid(const Vec3& inOrigin,
-                                                  const Vec3& inDestination,
-                                                  const Vec2& inHalfExtents,
-                                                  float       inCellSize)
+    SceneTraceRequest SceneTraceRequest::sPyramid(
+        const Vec3& inOrigin, const Vec3& inDestination, const Vec2& inHalfExtents, float inCellSize
+    )
     {
         SceneTraceRequest request = sPyramid(inHalfExtents, inCellSize);
         request.origin            = inOrigin;

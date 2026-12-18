@@ -18,6 +18,9 @@ namespace Chicane
         class CHICANE_RENDERER TextureStreamer
         {
         public:
+            static constexpr inline const std::uint32_t MAX_PROMOTIONS_PER_FRAME = 4;
+
+        public:
             void tick(
                 const Frame&         inFrame,
                 DrawTextureResource& inResources,
@@ -28,9 +31,6 @@ namespace Chicane
         private:
             void pumpDecoded(DrawTextureResource& inResources);
             void requestDecode(DrawTexture& inTexture, std::uint32_t inMip);
-
-        public:
-            static constexpr inline const std::uint32_t MAX_PROMOTIONS_PER_FRAME = 4;
 
         private:
             std::shared_ptr<TextureStreamerMailbox> m_mailbox = std::make_shared<TextureStreamerMailbox>();

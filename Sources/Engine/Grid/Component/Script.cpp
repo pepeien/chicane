@@ -126,10 +126,12 @@ namespace Chicane
                 std::any value;
                 if (!Script::Types::readValue(inState, 2 + static_cast<int>(i), method->paramTypes[i], value))
                 {
-                    return luaL_error(inState,
-                                      "invalid argument %d for %s",
-                                      static_cast<int>(i) + 1,
-                                      method->getName().toChar());
+                    return luaL_error(
+                        inState,
+                        "invalid argument %d for %s",
+                        static_cast<int>(i) + 1,
+                        method->getName().toChar()
+                    );
                 }
 
                 result.addParam(std::move(value));
@@ -203,9 +205,11 @@ namespace Chicane
 
             if (lua_gettop(inState) >= 3)
             {
-                host->view()->sendTo(luaL_checkstring(inState, 1),
-                                     luaL_checkstring(inState, 2),
-                                     luaL_optstring(inState, 3, ""));
+                host->view()->sendTo(
+                    luaL_checkstring(inState, 1),
+                    luaL_checkstring(inState, 2),
+                    luaL_optstring(inState, 3, "")
+                );
 
                 return 0;
             }
@@ -220,9 +224,11 @@ namespace Chicane
             ComponentScript* host = hostFrom(inState);
             if (host && host->view())
             {
-                host->view()->sendTo(luaL_checkstring(inState, 1),
-                                     luaL_checkstring(inState, 2),
-                                     luaL_optstring(inState, 3, ""));
+                host->view()->sendTo(
+                    luaL_checkstring(inState, 1),
+                    luaL_checkstring(inState, 2),
+                    luaL_optstring(inState, 3, "")
+                );
             }
 
             return 0;
@@ -350,19 +356,21 @@ namespace Chicane
                 return 0;
             }
 
-            const std::uint64_t token = view->subscribe(inId,
-                                                        inName,
-                                                        [this, inRef](const String& inData)
-                                                        {
-                                                            if (!isBound())
-                                                            {
-                                                                return;
-                                                            }
+            const std::uint64_t token = view->subscribe(
+                inId,
+                inName,
+                [this, inRef](const String& inData)
+                {
+                    if (!isBound())
+                    {
+                        return;
+                    }
 
-                                                            lua_State* state = m_context.state();
-                                                            lua_pushstring(state, inData.toChar());
-                                                            m_context.callRef(inRef, 1);
-                                                        });
+                    lua_State* state = m_context.state();
+                    lua_pushstring(state, inData.toChar());
+                    m_context.callRef(inRef, 1);
+                }
+            );
 
             m_subscriptions.push_back({token, inRef});
 

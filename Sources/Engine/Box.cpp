@@ -55,10 +55,12 @@ namespace Chicane
             return time;
         }
 
-        static void appendGeometry(const ModelParsed::Map& inModels,
-                                   Vertex::List&           outVertices,
-                                   Vertex::Indices&        outIndices,
-                                   const Mat4&             inTransform = Mat4(1.0f))
+        static void appendGeometry(
+            const ModelParsed::Map& inModels,
+            Vertex::List&           outVertices,
+            Vertex::Indices&        outIndices,
+            const Mat4&             inTransform = Mat4(1.0f)
+        )
         {
             for (const auto& entry : inModels)
             {
@@ -160,16 +162,19 @@ namespace Chicane
 
             const int                  width  = source->getWidth();
             const int                  height = source->getHeight();
-            std::vector<unsigned char> pixels(static_cast<std::size_t>(width) * static_cast<std::size_t>(height) *
-                                              static_cast<std::size_t>(AssetPreview::CHANNELS));
+            std::vector<unsigned char> pixels(
+                static_cast<std::size_t>(width) * static_cast<std::size_t>(height) *
+                static_cast<std::size_t>(AssetPreview::CHANNELS)
+            );
             source->blit(pixels.data(), width, height);
 
             inPreview.image =
                 std::make_shared<Image>(pixels.data(), width, height, AssetPreview::CHANNELS, AssetPreview::CHANNELS);
         }
 
-        static std::unique_ptr<AssetPreview> decodeTexturePreview(const FileSystem::Path& inFilePath,
-                                                                  bool                    bInShouldUseStored)
+        static std::unique_ptr<AssetPreview> decodeTexturePreview(
+            const FileSystem::Path& inFilePath, bool bInShouldUseStored
+        )
         {
             if (!FileSystem::exists(inFilePath))
             {
@@ -210,8 +215,9 @@ namespace Chicane
             return preview;
         }
 
-        static std::unique_ptr<AssetPreview> decodeMaterialPreview(const FileSystem::Path& inFilePath,
-                                                                   bool                    bInShouldUseStored)
+        static std::unique_ptr<AssetPreview> decodeMaterialPreview(
+            const FileSystem::Path& inFilePath, bool bInShouldUseStored
+        )
         {
             if (!FileSystem::exists(inFilePath))
             {

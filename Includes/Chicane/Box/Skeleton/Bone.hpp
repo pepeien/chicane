@@ -19,6 +19,13 @@ namespace Chicane
             using List = std::vector<SkeletonBone>;
 
         public:
+            static constexpr inline const char* TAG                        = "Bone";
+            static constexpr inline const char* ID_ATTRIBUTE_NAME          = "id";
+            static constexpr inline const char* TRANSLATION_ATTRIBUTE_NAME = "translation";
+            static constexpr inline const char* ROTATION_ATTRIBUTE_NAME    = "rotation";
+            static constexpr inline const char* SCALE_ATTRIBUTE_NAME       = "scale";
+
+        public:
             SkeletonBone();
 
         public:
@@ -26,11 +33,6 @@ namespace Chicane
             void saveTo(XmlNode& outNode) const;
 
         public:
-            static constexpr inline const char* TAG                        = "Bone";
-            static constexpr inline const char* ID_ATTRIBUTE_NAME          = "id";
-            static constexpr inline const char* TRANSLATION_ATTRIBUTE_NAME = "translation";
-            static constexpr inline const char* ROTATION_ATTRIBUTE_NAME    = "rotation";
-            static constexpr inline const char* SCALE_ATTRIBUTE_NAME       = "scale";
             String    id;
             Transform transform;
             List      children;

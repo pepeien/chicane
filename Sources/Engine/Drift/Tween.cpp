@@ -241,9 +241,11 @@ namespace Chicane
             return mix(m_from, m_to, easedProgress());
         }
 
-        Tween::CompleteSubscription Tween::watchComplete(CompleteSubscription::EmptyCallback    inNext,
-                                                         CompleteSubscription::ErrorCallback    inError,
-                                                         CompleteSubscription::CompleteCallback inComplete)
+        Tween::CompleteSubscription Tween::watchComplete(
+            CompleteSubscription::EmptyCallback    inNext,
+            CompleteSubscription::ErrorCallback    inError,
+            CompleteSubscription::CompleteCallback inComplete
+        )
         {
             return m_onComplete.subscribe(inNext, inError, inComplete);
         }

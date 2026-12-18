@@ -19,11 +19,13 @@ namespace Chicane
                 using List = std::vector<Trace>;
 
             public:
-                bool         bIsPersistant         = false;
-                bool         bWillExpireOneFrame = false;
                 static constexpr inline const float DEFAULT_DURATION = 2.0f;
-                Vertex::List vertices              = {};
-                Time         expireAt              = {};
+
+            public:
+                bool         bIsPersistant       = false;
+                bool         bWillExpireOneFrame = false;
+                Vertex::List vertices            = {};
+                Time         expireAt            = {};
             };
         }
     }

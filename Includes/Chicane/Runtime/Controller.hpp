@@ -53,9 +53,11 @@ namespace Chicane
         {
             return dynamic_cast<T*>(m_pawn);
         }
-        PawnSubscription watchAttachment(PawnSubscription::NextCallback     inNext,
-                                         PawnSubscription::ErrorCallback    inError    = nullptr,
-                                         PawnSubscription::CompleteCallback inComplete = nullptr);
+        PawnSubscription watchAttachment(
+            PawnSubscription::NextCallback     inNext,
+            PawnSubscription::ErrorCallback    inError    = nullptr,
+            PawnSubscription::CompleteCallback inComplete = nullptr
+        );
         void attachTo(APawn* inPawn);
         void pushPawn(APawn* inPawn);
         void popPawn();
@@ -70,9 +72,9 @@ namespace Chicane
         void bindEvent(Input::KeyboardButton inButton, Input::Status inStatus, Input::KeyboardEventCallback inCallback);
         // Controller Events
         void bindEvent(Input::GamepadMotionEventCallback inCallback);
-        void bindEvent(Input::GamepadButton              inButton,
-                       Input::Status                     inStatus,
-                       Input::GamepadButtonEventCallback inCallback);
+        void bindEvent(
+            Input::GamepadButton inButton, Input::Status inStatus, Input::GamepadButtonEventCallback inCallback
+        );
         void connectTo(Input::DeviceType inType, Input::DeviceID inId);
         void disconnectFrom(Input::DeviceType inType);
 

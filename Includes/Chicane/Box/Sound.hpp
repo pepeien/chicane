@@ -18,7 +18,15 @@ namespace Chicane
             using Raw = std::vector<unsigned char>;
 
         public:
+            // File
+            static constexpr inline const char* EXTENSION = ".bsnd";
+
+            // Tag
+            static constexpr inline const char* TAG = "Sound";
+
+        public:
             Sound(const FileSystem::Path& inFilepath);
+
             virtual ~Sound() = default;
 
         public:
@@ -29,12 +37,6 @@ namespace Chicane
         private:
             void fetchDataFromXML();
             void bakePreview();
-
-        public:
-            // File
-            static constexpr inline const char* EXTENSION = ".bsnd";
-            // Tag
-            static constexpr inline const char* TAG = "Sound";
 
         private:
             Raw m_data;

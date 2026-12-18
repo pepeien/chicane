@@ -25,10 +25,9 @@ namespace Chicane
         return std::max(0.0f, radius);
     }
 
-    bool SceneTraceShapeCylinder::intersects(const Vec3&     inOrigin,
-                                             const Vec3&     inDestination,
-                                             const Bounds3D& inBounds,
-                                             float&          outEnter) const
+    bool SceneTraceShapeCylinder::intersects(
+        const Vec3& inOrigin, const Vec3& inDestination, const Bounds3D& inBounds, float& outEnter
+    ) const
     {
         if (!isValid() || SceneTraceShapeUtility::axisLength(inOrigin, inDestination) <= FLT_EPSILON)
         {
@@ -48,7 +47,8 @@ namespace Chicane
     }
 
     SceneTraceRequest SceneTraceRequest::sCylinder(
-        const Vec3& inOrigin, const Vec3& inDestination, float inRadius, float inCellSize, std::uint32_t inSegmentCount)
+        const Vec3& inOrigin, const Vec3& inDestination, float inRadius, float inCellSize, std::uint32_t inSegmentCount
+    )
     {
         SceneTraceRequest request = sCylinder(inRadius, inCellSize, inSegmentCount);
         request.origin            = inOrigin;

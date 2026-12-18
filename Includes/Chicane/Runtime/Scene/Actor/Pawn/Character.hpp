@@ -13,6 +13,9 @@ namespace Chicane
     class CHICANE_RUNTIME ACharacter : public APawn
     {
     public:
+        static constexpr inline const float DEFAULT_JUMP_SPEED = 12.0f;
+
+    public:
         ACharacter();
 
     protected:
@@ -33,9 +36,6 @@ namespace Chicane
         void addRoll(float inValue);
         CH_FUNCTION()
         void addYaw(float inValue);
-
-    public:
-        static constexpr inline const float DEFAULT_JUMP_SPEED = 12.0f;
 
     protected:
         bool        m_bIsMoving;

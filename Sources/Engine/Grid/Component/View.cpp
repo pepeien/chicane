@@ -194,9 +194,9 @@ namespace Chicane
             return m_bus.subscribe(inName, std::move(inCallback));
         }
 
-        std::uint64_t View::subscribe(const String&                      inId,
-                                      const String&                      inName,
-                                      std::function<void(const String&)> inCallback)
+        std::uint64_t View::subscribe(
+            const String& inId, const String& inName, std::function<void(const String&)> inCallback
+        )
         {
             return m_bus.subscribe(inId, inName, std::move(inCallback));
         }
@@ -320,9 +320,11 @@ namespace Chicane
                 contenders.push_back(child);
             }
 
-            std::sort(contenders.begin(),
-                      contenders.end(),
-                      [](Component* inA, Component* inB) { return inA->getDepth() > inB->getDepth(); });
+            std::sort(
+                contenders.begin(),
+                contenders.end(),
+                [](Component* inA, Component* inB) { return inA->getDepth() > inB->getDepth(); }
+            );
 
             return contenders;
         }

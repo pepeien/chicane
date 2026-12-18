@@ -83,7 +83,7 @@ namespace Chicane
         private:
             bool      m_bIsDirty    = false;
             bool      m_bIsVolatile = false;
-            HashTable m_hashes = {};
+            HashTable m_hashes      = {};
         };
     }
 }

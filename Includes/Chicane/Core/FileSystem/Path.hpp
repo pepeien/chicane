@@ -106,7 +106,6 @@ namespace std
     template <>
     struct hash<Chicane::FileSystem::Path>
     {
-
         inline size_t operator()(const Chicane::FileSystem::Path& inValue) const
         {
             return hash<filesystem::path>()(inValue.toStandard());

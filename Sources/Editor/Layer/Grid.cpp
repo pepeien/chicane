@@ -88,18 +88,20 @@ namespace Editor
         Chicane::Renderer::RHI::Frame*  rhi    = static_cast<Chicane::Renderer::RHI::Frame*>(inData);
         Chicane::Renderer::RHI::Device* device = m_backend->getRHIDevice();
 
-        Chicane::Renderer::rhiReplaceGroup(device,
-                                           m_groups,
-                                           rhi->frameIndex,
-                                           m_layout,
-                                           {
-                                               {Chicane::Renderer::RHI_BINDING_CAMERA,
-                                                Chicane::Renderer::RHI::BindingType::UniformBuffer,
-                                                rhi->cameraBuffer,
-                                                {},
-                                                {},
-                                                0}
-        });
+        Chicane::Renderer::rhiReplaceGroup(
+            device,
+            m_groups,
+            rhi->frameIndex,
+            m_layout,
+            {
+                {Chicane::Renderer::RHI_BINDING_CAMERA,
+                 Chicane::Renderer::RHI::BindingType::UniformBuffer,
+                 rhi->cameraBuffer,
+                 {},
+                 {},
+                 0}
+        }
+        );
 
         const ViewportOverlay& overlay = ViewportOverlay::sInstance();
         GridPush               push;
@@ -113,10 +115,14 @@ namespace Editor
         push.cells[3] = overlay.bIsGridAxisY ? 1.0f : 0.0f;
         push.extra[0] = overlay.bIsGridAxisZ ? 1.0f : 0.0f;
 
-        rhi->commands->beginPass(Chicane::Renderer::rhiScenePass(*rhi,
-                                                                 true,
-                                                                 Chicane::Renderer::RHI::LoadOp::Load,
-                                                                 Chicane::Renderer::RHI::LoadOp::Load));
+        rhi->commands->beginPass(
+            Chicane::Renderer::rhiScenePass(
+                *rhi,
+                true,
+                Chicane::Renderer::RHI::LoadOp::Load,
+                Chicane::Renderer::RHI::LoadOp::Load
+            )
+        );
         Chicane::Renderer::rhiApplyView(rhi->commands, m_backend, this);
         rhi->commands->bindPipeline(m_pipeline);
         rhi->commands->bindGroup(0, m_groups[rhi->frameIndex]);

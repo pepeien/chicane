@@ -9,10 +9,13 @@ namespace Chicane
         String StyleRuleset::sNormalizeData(const String& inValue)
         {
             String result = inValue;
+
             // Remove online comments
             result.regexReplace(std::regex(R"(/\*[\s\S]*?\*/)"), "");
+
             // Remove multiline comments
             result.regexReplace(std::regex(R"(//[^\n]*)"), "");
+
             // Remove white space
             result.erase('\t');
             result.erase('\n');

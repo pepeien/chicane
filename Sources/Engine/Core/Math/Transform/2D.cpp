@@ -132,14 +132,16 @@ namespace Chicane
         const float cosine  = std::cos(radians);
         const float sine    = std::sin(radians);
 
-        m_matrix = Mat3(cosine * scale.x,
-                        sine * scale.x,
-                        0.0f,
-                        -sine * scale.y,
-                        cosine * scale.y,
-                        0.0f,
-                        translation.x,
-                        translation.y,
-                        1.0f);
+        m_matrix = Mat3(
+            cosine * scale.x,
+            sine * scale.x,
+            0.0f,
+            -sine * scale.y,
+            cosine * scale.y,
+            0.0f,
+            translation.x,
+            translation.y,
+            1.0f
+        );
     }
 }

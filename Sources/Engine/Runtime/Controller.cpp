@@ -70,9 +70,11 @@ namespace Chicane
         setupEvents();
     }
 
-    Controller::PawnSubscription Controller::watchAttachment(PawnSubscription::NextCallback     inNext,
-                                                             PawnSubscription::ErrorCallback    inError,
-                                                             PawnSubscription::CompleteCallback inComplete)
+    Controller::PawnSubscription Controller::watchAttachment(
+        PawnSubscription::NextCallback     inNext,
+        PawnSubscription::ErrorCallback    inError,
+        PawnSubscription::CompleteCallback inComplete
+    )
     {
         return m_pawnObservable.subscribe(inNext, inError, inComplete).next(m_pawn);
     }
@@ -223,9 +225,9 @@ namespace Chicane
         m_mouseMotionEvents.bind(inEvent);
     }
 
-    void Controller::bindEvent(Input::MouseButton              inButton,
-                               Input::Status                   inStatus,
-                               Input::MouseButtonEventCallback inEvent)
+    void Controller::bindEvent(
+        Input::MouseButton inButton, Input::Status inStatus, Input::MouseButtonEventCallback inEvent
+    )
     {
         m_mouseButtonEvents.bind(inButton, inStatus, inEvent);
     }
@@ -235,9 +237,9 @@ namespace Chicane
         m_mouseWheelEvents.bind(inEvent);
     }
 
-    void Controller::bindEvent(Input::KeyboardButton        inButton,
-                               Input::Status                inStatus,
-                               Input::KeyboardEventCallback inEvent)
+    void Controller::bindEvent(
+        Input::KeyboardButton inButton, Input::Status inStatus, Input::KeyboardEventCallback inEvent
+    )
     {
         m_keyboardKeyEvents.bind(inButton, inStatus, inEvent);
     }
@@ -247,9 +249,9 @@ namespace Chicane
         m_gamepadMotionEvents.bind(inEvent);
     }
 
-    void Controller::bindEvent(Input::GamepadButton              inButton,
-                               Input::Status                     inStatus,
-                               Input::GamepadButtonEventCallback inEvent)
+    void Controller::bindEvent(
+        Input::GamepadButton inButton, Input::Status inStatus, Input::GamepadButtonEventCallback inEvent
+    )
     {
         m_gamepadButtonEvents.bind(inButton, inStatus, inEvent);
     }
@@ -463,7 +465,8 @@ namespace Chicane
                 }
 
                 onEvent(inEvent);
-            });
+            }
+        );
     }
 
     void Controller::clearEvents()

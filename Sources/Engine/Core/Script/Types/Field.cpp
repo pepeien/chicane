@@ -86,10 +86,9 @@ namespace Chicane
                 }
             }
 
-            static bool setEnum(const ReflectionFieldAccessor& inAccessor,
-                                void*                          inInstance,
-                                lua_State*                     inState,
-                                int                            inIndex)
+            static bool setEnum(
+                const ReflectionFieldAccessor& inAccessor, void* inInstance, lua_State* inState, int inIndex
+            )
             {
                 const ReflectionEnumInfo* info = findEnum(inAccessor.typeName);
                 if (!info)

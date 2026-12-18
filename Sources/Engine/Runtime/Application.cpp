@@ -65,8 +65,10 @@ namespace Chicane
         }
 
         std::lock_guard<std::mutex> lock(g_applicationsMutex);
-        g_applications.erase(std::remove(g_applications.begin(), g_applications.end(), inApplication),
-                             g_applications.end());
+        g_applications.erase(
+            std::remove(g_applications.begin(), g_applications.end(), inApplication),
+            g_applications.end()
+        );
     }
 
     ApplicationArgs Application::sParseArgs(int inArgCount, char* inArgValues[])

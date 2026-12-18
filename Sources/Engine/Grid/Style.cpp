@@ -136,10 +136,9 @@ namespace Chicane
                    next == Style::SELECTOR_SEPARATOR_COMMA;
         }
 
-        static bool findSiblingPseudo(const String&         inSelector,
-                                      std::size_t&          outAt,
-                                      std::size_t&          outLength,
-                                      StyleSiblingSelector& outSelector)
+        static bool findSiblingPseudo(
+            const String& inSelector, std::size_t& outAt, std::size_t& outLength, StyleSiblingSelector& outSelector
+        )
         {
             outAt = String::npos;
 
@@ -439,7 +438,8 @@ namespace Chicane
                     }
 
                     return StyleDisplay::Block;
-                });
+                }
+            );
 
             zIndex.parseWith([this](const String& inValue) { return parseSize(inValue, SizeDirection::Horizontal); });
 
@@ -469,7 +469,8 @@ namespace Chicane
 
                     return parseSize(inValue, SizeDirection::Horizontal);
                 },
-                [this](const String& inValue) { return parseSizeLimit(inValue, SizeDirection::Horizontal); });
+                [this](const String& inValue) { return parseSizeLimit(inValue, SizeDirection::Horizontal); }
+            );
 
             height.parseWith(
                 [this](const String& inValue)
@@ -497,7 +498,8 @@ namespace Chicane
 
                     return parseSize(inValue, SizeDirection::Vertical);
                 },
-                [this](const String& inValue) { return parseSizeLimit(inValue, SizeDirection::Vertical); });
+                [this](const String& inValue) { return parseSizeLimit(inValue, SizeDirection::Vertical); }
+            );
 
             flex.parseWith(
                 [this](const String& inValue)
@@ -521,7 +523,8 @@ namespace Chicane
                     }
 
                     return StyleFlexWrap::NoWrap;
-                });
+                }
+            );
 
             position.parseWith(
                 [this](const String& inValue)
@@ -534,7 +537,8 @@ namespace Chicane
                     }
 
                     return StylePosition::Relative;
-                });
+                }
+            );
 
             align.parseWith(
                 [this](const String& inValue)
@@ -552,7 +556,8 @@ namespace Chicane
                     }
 
                     return toAlignment(values.at(0));
-                });
+                }
+            );
 
             margin.parseWith([this](const String& inValue, SizeDirection inDirection)
                              { return parseSize(inValue, inDirection); });
@@ -583,7 +588,8 @@ namespace Chicane
                     return parseSize(inValue, inDirection);
                 },
                 [this](const String& inValue) { return parseColor(inValue); },
-                [this](const String& inValue) { return parseBorderType(inValue); });
+                [this](const String& inValue) { return parseBorderType(inValue); }
+            );
 
             gap.parseWith([this](const String& inValue, SizeDirection inDirection)
                           { return parseSize(inValue, inDirection); });
@@ -598,7 +604,8 @@ namespace Chicane
                     const String value = parseText(inValue);
 
                     return value.equals("true", "1");
-                });
+                }
+            );
 
             radius.parseWith(
                 [this](const String& inValue, SizeDirection inDirection)
@@ -606,10 +613,13 @@ namespace Chicane
                     Vec2 box = hasParent() ? m_parent->getSize() : Vec2::sZero();
 
                     return parseSize(inValue, inDirection, &box);
-                });
+                }
+            );
 
-            background.parseWith([this](const String& inValue) { return parseColor(inValue); },
-                                 [this](const String& inValue) { return parseText(inValue); });
+            background.parseWith(
+                [this](const String& inValue) { return parseColor(inValue); },
+                [this](const String& inValue) { return parseText(inValue); }
+            );
 
             foregroundColor.parseWith([this](const String& inValue) { return parseColor(inValue); });
 
@@ -629,9 +639,11 @@ namespace Chicane
 
             transformOrigin.parseWith([this](const String& inValue) { return parseTransformOrigin(inValue); });
 
-            font.parseWith([this](const String& inValue) { return parseText(inValue); },
-                           [this](const String& inValue) { return parseSize(inValue, SizeDirection::Vertical); },
-                           [this](const String& inValue) { return parseWeight(inValue); });
+            font.parseWith(
+                [this](const String& inValue) { return parseText(inValue); },
+                [this](const String& inValue) { return parseSize(inValue, SizeDirection::Vertical); },
+                [this](const String& inValue) { return parseWeight(inValue); }
+            );
 
             letterSpacing.parseWith([this](const String& inValue)
                                     { return parseSize(inValue, SizeDirection::Horizontal); });
@@ -652,7 +664,8 @@ namespace Chicane
                     }
 
                     return StyleWordBreak::Normal;
-                });
+                }
+            );
 
             cursor.parseWith([this](const String& inValue) { return parseCursor(inValue); });
         }
@@ -758,10 +771,12 @@ namespace Chicane
             }
 
             width.setProperties(inProperties, WIDTH_ATTRIBUTE_NAME, MIN_WIDTH_ATTRIBUTE_NAME, MAX_WIDTH_ATTRIBUTE_NAME);
-            height.setProperties(inProperties,
-                                 HEIGHT_ATTRIBUTE_NAME,
-                                 MIN_HEIGHT_ATTRIBUTE_NAME,
-                                 MAX_HEIGHT_ATTRIBUTE_NAME);
+            height.setProperties(
+                inProperties,
+                HEIGHT_ATTRIBUTE_NAME,
+                MIN_HEIGHT_ATTRIBUTE_NAME,
+                MAX_HEIGHT_ATTRIBUTE_NAME
+            );
 
             if (inProperties.find(POSITION_ATTRIBUTE_NAME) != inProperties.end())
             {
@@ -828,35 +843,43 @@ namespace Chicane
                 transformOrigin.setRaw(inProperties.at(TRANSFORM_ORIGIN_ATTRIBUTE_NAME));
             }
 
-            margin.setProperties(inProperties,
-                                 Style::MARGIN_ATTRIBUTE_NAME,
-                                 Style::MARGIN_TOP_ATTRIBUTE_NAME,
-                                 Style::MARGIN_BOTTOM_ATTRIBUTE_NAME,
-                                 Style::MARGIN_LEFT_ATTRIBUTE_NAME,
-                                 Style::MARGIN_RIGHT_ATTRIBUTE_NAME);
+            margin.setProperties(
+                inProperties,
+                Style::MARGIN_ATTRIBUTE_NAME,
+                Style::MARGIN_TOP_ATTRIBUTE_NAME,
+                Style::MARGIN_BOTTOM_ATTRIBUTE_NAME,
+                Style::MARGIN_LEFT_ATTRIBUTE_NAME,
+                Style::MARGIN_RIGHT_ATTRIBUTE_NAME
+            );
 
-            padding.setProperties(inProperties,
-                                  Style::PADDING_ATTRIBUTE_NAME,
-                                  Style::PADDING_TOP_ATTRIBUTE_NAME,
-                                  Style::PADDING_BOTTOM_ATTRIBUTE_NAME,
-                                  Style::PADDING_LEFT_ATTRIBUTE_NAME,
-                                  Style::PADDING_RIGHT_ATTRIBUTE_NAME);
+            padding.setProperties(
+                inProperties,
+                Style::PADDING_ATTRIBUTE_NAME,
+                Style::PADDING_TOP_ATTRIBUTE_NAME,
+                Style::PADDING_BOTTOM_ATTRIBUTE_NAME,
+                Style::PADDING_LEFT_ATTRIBUTE_NAME,
+                Style::PADDING_RIGHT_ATTRIBUTE_NAME
+            );
 
             border.setProperties(inProperties);
 
-            gap.setProperties(inProperties,
-                              Style::GAP_ATTRIBUTE_NAME,
-                              Style::GAP_TOP_ATTRIBUTE_NAME,
-                              Style::GAP_BOTTOM_ATTRIBUTE_NAME,
-                              Style::GAP_LEFT_ATTRIBUTE_NAME,
-                              Style::GAP_RIGHT_ATTRIBUTE_NAME);
+            gap.setProperties(
+                inProperties,
+                Style::GAP_ATTRIBUTE_NAME,
+                Style::GAP_TOP_ATTRIBUTE_NAME,
+                Style::GAP_BOTTOM_ATTRIBUTE_NAME,
+                Style::GAP_LEFT_ATTRIBUTE_NAME,
+                Style::GAP_RIGHT_ATTRIBUTE_NAME
+            );
 
-            radius.setProperties(inProperties,
-                                 Style::BORDER_RADIUS_ATTRIBUTE_NAME,
-                                 Style::BORDER_TOP_LEFT_RADIUS_ATTRIBUTE_NAME,
-                                 Style::BORDER_TOP_RIGHT_RADIUS_ATTRIBUTE_NAME,
-                                 Style::BORDER_BOTTOM_RIGHT_RADIUS_ATTRIBUTE_NAME,
-                                 Style::BORDER_BOTTOM_LEFT_RADIUS_ATTRIBUTE_NAME);
+            radius.setProperties(
+                inProperties,
+                Style::BORDER_RADIUS_ATTRIBUTE_NAME,
+                Style::BORDER_TOP_LEFT_RADIUS_ATTRIBUTE_NAME,
+                Style::BORDER_TOP_RIGHT_RADIUS_ATTRIBUTE_NAME,
+                Style::BORDER_BOTTOM_RIGHT_RADIUS_ATTRIBUTE_NAME,
+                Style::BORDER_BOTTOM_LEFT_RADIUS_ATTRIBUTE_NAME
+            );
 
             if (inProperties.find(OVERFLOW_ATTRIBUTE_NAME) != inProperties.end())
             {
@@ -1636,16 +1659,20 @@ namespace Chicane
 
             if (args.size() >= 2)
             {
-                return {parseFactor(args.at(0), SizeDirection::Horizontal),
-                        parseFactor(args.at(1), SizeDirection::Vertical)};
+                return {
+                    parseFactor(args.at(0), SizeDirection::Horizontal),
+                    parseFactor(args.at(1), SizeDirection::Vertical)
+                };
             }
 
             const std::vector<String> tokens = splitOneliner(value);
 
             if (tokens.size() >= 2)
             {
-                return {parseFactor(tokens.at(0), SizeDirection::Horizontal),
-                        parseFactor(tokens.at(1), SizeDirection::Vertical)};
+                return {
+                    parseFactor(tokens.at(0), SizeDirection::Horizontal),
+                    parseFactor(tokens.at(1), SizeDirection::Vertical)
+                };
             }
 
             if (!args.empty() && !args.at(0).trim().isEmpty())
@@ -1908,8 +1935,10 @@ namespace Chicane
 
         StyleGradient::List Style::parseGradients(const String& inValue) const
         {
-            return StyleGradient::sParseList(parseText(inValue),
-                                             [this](const String& inColor) { return parseColor(inColor); });
+            return StyleGradient::sParseList(
+                parseText(inValue),
+                [this](const String& inColor) { return parseColor(inColor); }
+            );
         }
 
         static Vec2 percentContainingSize(const Component* inBox, const Component* inChild)
@@ -2016,8 +2045,10 @@ namespace Chicane
                 if (containingBlock && containingBlock != m_parent)
                 {
                     const bool bIsAbsolute = m_parent->getStyle().isPosition(StylePosition::Absolute);
-                    result.setParent(bIsAbsolute ? containingBlock->getInnerLayoutSize()
-                                                 : percentContainingSize(containingBlock, m_parent));
+                    result.setParent(
+                        bIsAbsolute ? containingBlock->getInnerLayoutSize()
+                                    : percentContainingSize(containingBlock, m_parent)
+                    );
                 }
             }
 
@@ -2306,18 +2337,24 @@ namespace Chicane
                 }
             };
 
-            applyList(TRANSITION_PROPERTY_ATTRIBUTE_NAME,
-                      [](StyleTransition& outTransition, const String& inValue)
-                      { outTransition.property = inValue.trim(); });
-            applyList(TRANSITION_DURATION_ATTRIBUTE_NAME,
-                      [](StyleTransition& outTransition, const String& inValue)
-                      { outTransition.duration = parseTime(inValue); });
-            applyList(TRANSITION_TIMING_FUNCTION_ATTRIBUTE_NAME,
-                      [](StyleTransition& outTransition, const String& inValue)
-                      { outTransition.easing = parseEasing(inValue); });
-            applyList(TRANSITION_DELAY_ATTRIBUTE_NAME,
-                      [](StyleTransition& outTransition, const String& inValue)
-                      { outTransition.delay = parseTime(inValue); });
+            applyList(
+                TRANSITION_PROPERTY_ATTRIBUTE_NAME,
+                [](StyleTransition& outTransition, const String& inValue) { outTransition.property = inValue.trim(); }
+            );
+            applyList(
+                TRANSITION_DURATION_ATTRIBUTE_NAME,
+                [](StyleTransition& outTransition, const String& inValue)
+                { outTransition.duration = parseTime(inValue); }
+            );
+            applyList(
+                TRANSITION_TIMING_FUNCTION_ATTRIBUTE_NAME,
+                [](StyleTransition& outTransition, const String& inValue)
+                { outTransition.easing = parseEasing(inValue); }
+            );
+            applyList(
+                TRANSITION_DELAY_ATTRIBUTE_NAME,
+                [](StyleTransition& outTransition, const String& inValue) { outTransition.delay = parseTime(inValue); }
+            );
 
             refreshTransitionLookup();
         }
@@ -2422,20 +2459,24 @@ namespace Chicane
                             continue;
                         }
 
-                        if (value.equals(ANIMATION_DIRECTION_TYPE_NORMAL,
-                                         ANIMATION_DIRECTION_TYPE_REVERSE,
-                                         ANIMATION_DIRECTION_TYPE_ALTERNATE,
-                                         ANIMATION_DIRECTION_TYPE_ALTERNATE_REVERSE))
+                        if (value.equals(
+                                ANIMATION_DIRECTION_TYPE_NORMAL,
+                                ANIMATION_DIRECTION_TYPE_REVERSE,
+                                ANIMATION_DIRECTION_TYPE_ALTERNATE,
+                                ANIMATION_DIRECTION_TYPE_ALTERNATE_REVERSE
+                            ))
                         {
                             parseDirection(value);
 
                             continue;
                         }
 
-                        if (value.equals(ANIMATION_FILL_TYPE_NONE,
-                                         ANIMATION_FILL_TYPE_FORWARDS,
-                                         ANIMATION_FILL_TYPE_BACKWARDS,
-                                         ANIMATION_FILL_TYPE_BOTH))
+                        if (value.equals(
+                                ANIMATION_FILL_TYPE_NONE,
+                                ANIMATION_FILL_TYPE_FORWARDS,
+                                ANIMATION_FILL_TYPE_BACKWARDS,
+                                ANIMATION_FILL_TYPE_BOTH
+                            ))
                         {
                             parseFill(value);
 
@@ -2533,10 +2574,9 @@ namespace Chicane
             return true;
         }
 
-        static bool updateDeclarationDepth(const String&  inValue,
-                                           std::size_t&   ioIndex,
-                                           std::uint32_t& outParenthesis,
-                                           std::uint32_t& outBinding)
+        static bool updateDeclarationDepth(
+            const String& inValue, std::size_t& ioIndex, std::uint32_t& outParenthesis, std::uint32_t& outBinding
+        )
         {
             const char character = inValue.at(ioIndex);
 

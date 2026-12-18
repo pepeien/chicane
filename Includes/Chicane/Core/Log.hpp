@@ -20,9 +20,11 @@ namespace Chicane
 
         CHICANE_CORE List getLogs();
 
-        CHICANE_CORE LogsSubscription watch(LogsSubscription::NextCallback     inNext,
-                                            LogsSubscription::ErrorCallback    inError    = nullptr,
-                                            LogsSubscription::CompleteCallback inComplete = nullptr);
+        CHICANE_CORE LogsSubscription watch(
+            LogsSubscription::NextCallback     inNext,
+            LogsSubscription::ErrorCallback    inError    = nullptr,
+            LogsSubscription::CompleteCallback inComplete = nullptr
+        );
 
         CHICANE_CORE void emmit(const String& inHexColor, const String& inIdentifier, const String& inMessage);
 

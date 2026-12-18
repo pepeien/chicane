@@ -80,6 +80,13 @@ namespace Chicane
         };
 
     public:
+        inline static constexpr Vec3 sZero() { return Vec3(0.0f); }
+        inline static constexpr Vec3 sOne() { return Vec3(1.0f); }
+        inline static constexpr Vec3 sRight() { return Vec3(1.0f, 0.0f, 0.0f); }
+        inline static constexpr Vec3 sForward() { return Vec3(0.0f, 1.0f, 0.0f); }
+        inline static constexpr Vec3 sUp() { return Vec3(0.0f, 0.0f, 1.0f); }
+
+    public:
         inline constexpr Vec3()
             : x(0.0f),
               y(0.0f),
@@ -186,11 +193,6 @@ namespace Chicane
         }
 
     public:
-        inline static constexpr Vec3 sZero() { return Vec3(0.0f); }
-        inline static constexpr Vec3 sOne() { return Vec3(1.0f); }
-        inline static constexpr Vec3 sRight() { return Vec3(1.0f, 0.0f, 0.0f); }
-        inline static constexpr Vec3 sForward() { return Vec3(0.0f, 1.0f, 0.0f); }
-        inline static constexpr Vec3 sUp() { return Vec3(0.0f, 0.0f, 1.0f); }
         String toString() const;
         inline Vec3 min(const Vec3& inValue) const
         {

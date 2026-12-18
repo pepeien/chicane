@@ -19,6 +19,9 @@ namespace Chicane
         class CHICANE_GRID Animatable : public Transformable2D
         {
         public:
+            static constexpr inline const std::size_t MAX_PROPERTY_ARITY = 5;
+
+        public:
             Animatable();
 
         protected:
@@ -31,9 +34,6 @@ namespace Chicane
 
         protected:
             void tickAnimation(Style& outStyle, float inDeltaTime);
-
-        public:
-            static constexpr inline const std::size_t MAX_PROPERTY_ARITY = 5;
 
         protected:
             bool          m_bIsAnimationReady;

@@ -11,9 +11,11 @@ namespace Chicane
     {
         namespace VulkanDescriptorPool
         {
-            CHICANE_RENDERER void init(vk::DescriptorPool&                   outDescriptorPool,
-                                       const vk::Device&                     inLogicalDevice,
-                                       const VulkanDescriptorPoolCreateInfo& inCreateInfo);
+            CHICANE_RENDERER void init(
+                vk::DescriptorPool&                   outDescriptorPool,
+                const vk::Device&                     inLogicalDevice,
+                const VulkanDescriptorPoolCreateInfo& inCreateInfo
+            );
         }
     }
 }

@@ -10,9 +10,11 @@ namespace Chicane
         {
             for (auto& [name, slots] : inSlots)
             {
-                const auto found = std::remove_if(slots.begin(),
-                                                  slots.end(),
-                                                  [inToken](const Slot& slot) { return slot.token == inToken; });
+                const auto found = std::remove_if(
+                    slots.begin(),
+                    slots.end(),
+                    [inToken](const Slot& slot) { return slot.token == inToken; }
+                );
 
                 if (found == slots.end())
                 {

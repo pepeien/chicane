@@ -63,9 +63,11 @@ namespace Editor
 
     static void sortMenuItems(HeaderMenuItem::List& inItems)
     {
-        std::sort(inItems.begin(),
-                  inItems.end(),
-                  [](const HeaderMenuItem& inA, const HeaderMenuItem& inB) { return inA.label < inB.label; });
+        std::sort(
+            inItems.begin(),
+            inItems.end(),
+            [](const HeaderMenuItem& inA, const HeaderMenuItem& inB) { return inA.label < inB.label; }
+        );
 
         for (HeaderMenuItem& item : inItems)
         {
@@ -297,7 +299,8 @@ namespace Editor
                     std::fprintf(stderr, "Play failed: %s\n", exception.what());
                     Chicane::Log::warning(Chicane::String("Play failed: ") + exception.what());
                 }
-            });
+            }
+        );
 
         if (Chicane::Window* window = Tool::sInstance().getWindow())
         {
@@ -324,7 +327,8 @@ namespace Editor
                 }
 
                 director->pause();
-            });
+            }
+        );
     }
 
     void Toolbar::onStop()
@@ -361,7 +365,8 @@ namespace Editor
                 Tool::sInstance().possess(scene);
                 Tool::sInstance().bindViewTarget(scene, scene.get());
                 Tool::sInstance().getInstance().getSmoke().clear();
-            });
+            }
+        );
 
         if (Chicane::Window* window = Tool::sInstance().getWindow())
         {

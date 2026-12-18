@@ -10,7 +10,6 @@ namespace Chicane
 
     struct CHICANE_RUNTIME InstanceViewTargetBinding
     {
-
     public:
         CView*        view   = nullptr;
         Scene*        world  = nullptr;

@@ -13,7 +13,6 @@ namespace Chicane
 {
     struct CHICANE_CORE ReflectionFieldIterable
     {
-
     public:
         using TypeIndex        = std::optional<std::type_index>;
         using SizeFunction     = std::function<std::size_t(const void*)>;

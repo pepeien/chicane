@@ -59,14 +59,14 @@ namespace Chicane
             void applyPendingWrites();
 
         public:
-            bool                                                       bBroadPhaseDirty = false;
-            bool                                                       customPairs[OBJECT_LAYER_COUNT][OBJECT_LAYER_COUNT] = {};
-            bool                                                       customPresetDefined[11]                             = {};
-            bool                                                       customPresetSensor[11]                              = {};
-            JPH::JobSystemThreadPool                                   threadPool;
-            JPH::TempAllocatorImpl                                     tempAllocator;
-            JPH::BroadPhaseLayerInterfaceTable                         broadLayer;
-            JPH::ObjectLayerPairFilterTable                            objectLayer;
+            bool                               bBroadPhaseDirty                                    = false;
+            bool                               customPairs[OBJECT_LAYER_COUNT][OBJECT_LAYER_COUNT] = {};
+            bool                               customPresetDefined[11]                             = {};
+            bool                               customPresetSensor[11]                              = {};
+            JPH::JobSystemThreadPool           threadPool;
+            JPH::TempAllocatorImpl             tempAllocator;
+            JPH::BroadPhaseLayerInterfaceTable broadLayer;
+            JPH::ObjectLayerPairFilterTable    objectLayer;
             std::unique_ptr<JPH::ObjectVsBroadPhaseLayerFilterTable>   objectVsBroadPhaseLayer;
             JPH::RefConst<JPH::GroupFilterTable>                       groupFilter;
             std::unique_ptr<ContactRelay>                              contacts;
@@ -219,9 +219,10 @@ namespace Chicane
             for (std::uint32_t i = 0; i < OBJECT_LAYER_COUNT; i++)
             {
                 const ObjectLayer layer = static_cast<ObjectLayer>(i);
-                broadLayer.MapObjectToBroadPhaseLayer(toPhysicsObjectLayer(layer),
-                                                      isNonMovingLayer(layer) ? BroadPhaseLayer::NonMoving
-                                                                              : BroadPhaseLayer::Moving);
+                broadLayer.MapObjectToBroadPhaseLayer(
+                    toPhysicsObjectLayer(layer),
+                    isNonMovingLayer(layer) ? BroadPhaseLayer::NonMoving : BroadPhaseLayer::Moving
+                );
             }
 
             setupObjectLayerMatrix(objectLayer);
@@ -247,10 +248,12 @@ namespace Chicane
                 }
             }
 
-            objectVsBroadPhaseLayer = std::make_unique<JPH::ObjectVsBroadPhaseLayerFilterTable>(broadLayer,
-                                                                                                BroadPhaseLayer::Count,
-                                                                                                objectLayer,
-                                                                                                OBJECT_LAYER_COUNT);
+            objectVsBroadPhaseLayer = std::make_unique<JPH::ObjectVsBroadPhaseLayerFilterTable>(
+                broadLayer,
+                BroadPhaseLayer::Count,
+                objectLayer,
+                OBJECT_LAYER_COUNT
+            );
 
             for (const std::pair<ObjectLayer, ObjectLayer>& pair : temporaryPairs)
             {
@@ -258,13 +261,15 @@ namespace Chicane
             }
 
             contacts = std::make_unique<ContactRelay>();
-            system.Init(MAX_BODIES,
-                        MAX_BODY_MUTEXES,
-                        MAX_BODY_PAIRS,
-                        MAX_CONTACT_CONSTRAINTS,
-                        broadLayer,
-                        *objectVsBroadPhaseLayer,
-                        objectLayer);
+            system.Init(
+                MAX_BODIES,
+                MAX_BODY_MUTEXES,
+                MAX_BODY_PAIRS,
+                MAX_CONTACT_CONSTRAINTS,
+                broadLayer,
+                *objectVsBroadPhaseLayer,
+                objectLayer
+            );
             system.SetContactListener(contacts.get());
             system.SetGravity(Convert::toPhysicsPosition(gravity));
         }
@@ -272,10 +277,12 @@ namespace Chicane
         static JPH::RefConst<JPH::Shape> makeBox(const Vec3& inSize)
         {
             const JPH::Vec3 half = Convert::toPhysicsSize(inSize * 0.5f);
-            const JPH::Vec3 extents(std::max(0.05f, half.GetX()),
-                                    std::max(0.05f, half.GetY()),
-                                    std::max(0.05f, half.GetZ()));
-            const float     convexRadius = std::min(0.05f, extents.ReduceMin() * 0.25f);
+            const JPH::Vec3 extents(
+                std::max(0.05f, half.GetX()),
+                std::max(0.05f, half.GetY()),
+                std::max(0.05f, half.GetZ())
+            );
+            const float convexRadius = std::min(0.05f, extents.ReduceMin() * 0.25f);
 
             const JPH::BoxShapeSettings   settings(extents, convexRadius);
             const JPH::Shape::ShapeResult result = settings.Create();
@@ -514,14 +521,16 @@ namespace Chicane
 
         static std::uint8_t customPresetIndex(CollisionPreset inPreset)
         {
-            return static_cast<std::uint8_t>(static_cast<std::uint8_t>(inPreset) -
-                                             static_cast<std::uint8_t>(CollisionPreset::Custom_0));
+            return static_cast<std::uint8_t>(
+                static_cast<std::uint8_t>(inPreset) - static_cast<std::uint8_t>(CollisionPreset::Custom_0)
+            );
         }
 
         static ObjectLayer customPresetLayer(CollisionPreset inPreset)
         {
-            return static_cast<ObjectLayer>(static_cast<std::uint8_t>(ObjectLayer::Custom_0) +
-                                            customPresetIndex(inPreset));
+            return static_cast<ObjectLayer>(
+                static_cast<std::uint8_t>(ObjectLayer::Custom_0) + customPresetIndex(inPreset)
+            );
         }
 
         bool Engine::hasCustomPreset(CollisionPreset inPreset) const
@@ -534,9 +543,9 @@ namespace Chicane
             return m_implementation->customPresetDefined[customPresetIndex(inPreset)];
         }
 
-        void Engine::defineCollisionPreset(CollisionPreset                 inPreset,
-                                           bool                            bInIsSensor,
-                                           const std::vector<ObjectLayer>& inLayers)
+        void Engine::defineCollisionPreset(
+            CollisionPreset inPreset, bool bInIsSensor, const std::vector<ObjectLayer>& inLayers
+        )
         {
             if (!m_implementation || !isCustomPreset(inPreset))
             {
@@ -733,10 +742,12 @@ namespace Chicane
                 {
                     CH_TRACER_SCOPE_NAMED("Physics Step");
 
-                    m_implementation->system.Update(FIXED_STEP,
-                                                    COLLISION_STEPS,
-                                                    &m_implementation->tempAllocator,
-                                                    &m_implementation->threadPool);
+                    m_implementation->system.Update(
+                        FIXED_STEP,
+                        COLLISION_STEPS,
+                        &m_implementation->tempAllocator,
+                        &m_implementation->threadPool
+                    );
                 }
                 m_implementation->accumulator -= FIXED_STEP;
 
@@ -768,11 +779,13 @@ namespace Chicane
             const ObjectLayer layer     = resolveCreateLayer(*this, inCreateInfo);
             const bool        bSensor   = resolveCreateSensor(*this, inCreateInfo);
 
-            JPH::BodyCreationSettings settings(shape,
-                                               Convert::toPhysicsPosition(inCreateInfo.bounds.getCenter()),
-                                               JPH::Quat::sIdentity(),
-                                               Convert::toPhysicsMotion(inCreateInfo.motion),
-                                               toPhysicsObjectLayer(layer));
+            JPH::BodyCreationSettings settings(
+                shape,
+                Convert::toPhysicsPosition(inCreateInfo.bounds.getCenter()),
+                JPH::Quat::sIdentity(),
+                Convert::toPhysicsMotion(inCreateInfo.motion),
+                toPhysicsObjectLayer(layer)
+            );
             settings.mAllowSleeping                = bIsStatic;
             settings.mAllowDynamicOrKinematic      = true;
             settings.mCollideKinematicVsNonDynamic = inCreateInfo.motion == MotionType::Kinematic;
@@ -783,9 +796,11 @@ namespace Chicane
 
             if (inCreateInfo.group.isValid() && m_implementation->groupFilter != nullptr)
             {
-                settings.mCollisionGroup = JPH::CollisionGroup(m_implementation->groupFilter,
-                                                               inCreateInfo.group.group,
-                                                               inCreateInfo.group.subGroup);
+                settings.mCollisionGroup = JPH::CollisionGroup(
+                    m_implementation->groupFilter,
+                    inCreateInfo.group.group,
+                    inCreateInfo.group.subGroup
+                );
             }
 
             const bool bShapeCapsuleAndNotStatic =
@@ -1023,10 +1038,12 @@ namespace Chicane
                 return;
             }
 
-            m_implementation->pending.push({PendingWriteKind::Impulse,
-                                            id,
-                                            Convert::toPhysicsPosition(inDirection * inForce),
-                                            Convert::toPhysicsPosition(inLocation)});
+            m_implementation->pending.push(
+                {PendingWriteKind::Impulse,
+                 id,
+                 Convert::toPhysicsPosition(inDirection * inForce),
+                 Convert::toPhysicsPosition(inLocation)}
+            );
         }
 
         Vec3 Engine::getBodyLinearVelocity(Body inBody) const
@@ -1049,7 +1066,8 @@ namespace Chicane
             }
 
             m_implementation->pending.push(
-                {PendingWriteKind::Velocity, id, Convert::toPhysicsPosition(inVelocity), JPH::Vec3::sZero()});
+                {PendingWriteKind::Velocity, id, Convert::toPhysicsPosition(inVelocity), JPH::Vec3::sZero()}
+            );
         }
 
         void Engine::setBodyHorizontalVelocity(Body inBody, const Vec3& inVelocity)
@@ -1060,10 +1078,12 @@ namespace Chicane
                 return;
             }
 
-            m_implementation->pending.push({PendingWriteKind::HorizontalVelocity,
-                                            id,
-                                            Convert::toPhysicsPosition(Vec3(inVelocity.x, inVelocity.y, 0.0f)),
-                                            JPH::Vec3::sZero()});
+            m_implementation->pending.push(
+                {PendingWriteKind::HorizontalVelocity,
+                 id,
+                 Convert::toPhysicsPosition(Vec3(inVelocity.x, inVelocity.y, 0.0f)),
+                 JPH::Vec3::sZero()}
+            );
         }
 
         Transform Engine::getBodyTransform(Body inBody, bool bInShouldInterpolate) const
@@ -1103,10 +1123,12 @@ namespace Chicane
                 return;
             }
 
-            m_implementation->bodies().SetPositionAndRotation(id,
-                                                              Convert::toPhysicsPosition(inValue.getTranslation()),
-                                                              Convert::toPhysicsRotation(inValue.getRotation().get()),
-                                                              JPH::EActivation::Activate);
+            m_implementation->bodies().SetPositionAndRotation(
+                id,
+                Convert::toPhysicsPosition(inValue.getTranslation()),
+                Convert::toPhysicsRotation(inValue.getRotation().get()),
+                JPH::EActivation::Activate
+            );
         }
 
         BodyPolygon Engine::getBodyPolygon(Body inBody) const

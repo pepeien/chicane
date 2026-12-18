@@ -12,7 +12,6 @@ namespace Chicane
     {
         struct CHICANE_RUNTIME Query
         {
-
         public:
             Vec3          from            = Vec3::sZero();
             Vec3          to              = Vec3::sZero();

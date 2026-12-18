@@ -7,6 +7,9 @@ CH_TYPE(Type = (Manual), Alias = (Wand))
 class Wand : public Chicane::CMesh
 {
 public:
+    static constexpr inline const char* ID = "Wand";
+
+public:
     CH_CONSTRUCTOR()
     Wand();
 
@@ -18,7 +21,4 @@ public:
 
 private:
     Chicane::Vec3 muzzle(const Chicane::Vec3& inAim) const;
-
-public:
-    static constexpr inline const char* ID = "Wand";
 };

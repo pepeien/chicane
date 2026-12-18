@@ -38,11 +38,17 @@ namespace Chicane
         friend class ::Chicane::Instance;
 
     public:
+        static bool sPump();
+        static Window* sFind(std::uint32_t inId);
+        static Window* sGetFocused();
+        static Window* sGetCurrent();
+        static std::unique_ptr<Window> open(const WindowSettings& inSettings);
+
+    public:
         Window();
         ~Window();
 
     public:
-        static bool sPump();
         bool run();
         bool isOpen() const;
         bool hasInstance() const;
@@ -53,10 +59,6 @@ namespace Chicane
         bool isResizable() const;
         bool isMinimized() const;
         bool isMaximized() const;
-        static Window* sFind(std::uint32_t inId);
-        static Window* sGetFocused();
-        static Window* sGetCurrent();
-        static std::unique_ptr<Window> open(const WindowSettings& inSettings);
         std::unique_ptr<Window> spawn(const WindowSettings& inSettings);
         Window* parent() const;
         const std::vector<Window*>& children() const;
@@ -101,15 +103,21 @@ namespace Chicane
         void hide();
         void setMoveHitTest(const std::function<bool(int, int)>& inHitTest);
         // Event
-        WindowEventSubscription watchEvent(WindowEventSubscription::NextCallback     inNext,
-                                           WindowEventSubscription::ErrorCallback    inError    = nullptr,
-                                           WindowEventSubscription::CompleteCallback inComplete = nullptr);
-        WindowSizeSubscription watchSize(WindowSizeSubscription::NextCallback     inNext,
-                                         WindowSizeSubscription::ErrorCallback    inError    = nullptr,
-                                         WindowSizeSubscription::CompleteCallback inComplete = nullptr);
-        WindowBackendSubscription watchBackend(WindowBackendSubscription::NextCallback     inNext,
-                                               WindowBackendSubscription::ErrorCallback    inError    = nullptr,
-                                               WindowBackendSubscription::CompleteCallback inComplete = nullptr);
+        WindowEventSubscription watchEvent(
+            WindowEventSubscription::NextCallback     inNext,
+            WindowEventSubscription::ErrorCallback    inError    = nullptr,
+            WindowEventSubscription::CompleteCallback inComplete = nullptr
+        );
+        WindowSizeSubscription watchSize(
+            WindowSizeSubscription::NextCallback     inNext,
+            WindowSizeSubscription::ErrorCallback    inError    = nullptr,
+            WindowSizeSubscription::CompleteCallback inComplete = nullptr
+        );
+        WindowBackendSubscription watchBackend(
+            WindowBackendSubscription::NextCallback     inNext,
+            WindowBackendSubscription::ErrorCallback    inError    = nullptr,
+            WindowBackendSubscription::CompleteCallback inComplete = nullptr
+        );
 
     protected:
         void setBackend(WindowBackend inBackend);

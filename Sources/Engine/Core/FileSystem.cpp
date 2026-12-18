@@ -366,10 +366,12 @@ namespace Chicane
             std::filesystem::rename(tempPath.toStandard(), target.toStandard(), error);
             if (error)
             {
-                std::filesystem::copy_file(tempPath.toStandard(),
-                                           target.toStandard(),
-                                           std::filesystem::copy_options::overwrite_existing,
-                                           error);
+                std::filesystem::copy_file(
+                    tempPath.toStandard(),
+                    target.toStandard(),
+                    std::filesystem::copy_options::overwrite_existing,
+                    error
+                );
                 std::error_code removeError;
                 std::filesystem::remove(tempPath.toStandard(), removeError);
                 if (error)

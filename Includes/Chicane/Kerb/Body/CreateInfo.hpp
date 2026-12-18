@@ -39,10 +39,10 @@ namespace Chicane
             CH_FIELD()
             ObjectLayer layer = ObjectLayer::Auto;
             CH_FIELD()
-            CollisionPreset preset = CollisionPreset::Default;
-            CollisionGroup group = {};
-            Bounds3D       bounds = {};
-            BodyPolygon    polygon = {};
+            CollisionPreset preset  = CollisionPreset::Default;
+            CollisionGroup  group   = {};
+            Bounds3D        bounds  = {};
+            BodyPolygon     polygon = {};
         };
     }
 }

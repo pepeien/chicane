@@ -8,10 +8,10 @@ namespace Chicane
     {
         static void populateDrawTexture(DrawTexture& outDraw, const DrawTextureData& inData)
         {
-            outDraw.reference   = inData.reference;
-            outDraw.bIsVolatile = inData.bIsVolatile;
-            outDraw.image       = inData.image;
-            outDraw.mips        = inData.mips;
+            outDraw.reference     = inData.reference;
+            outDraw.bIsVolatile   = inData.bIsVolatile;
+            outDraw.image         = inData.image;
+            outDraw.mips          = inData.mips;
             outDraw.bIsStreamable = inData.bIsStreamable;
 
             if (!outDraw.mips && inData.image)

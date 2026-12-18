@@ -23,13 +23,29 @@ namespace Chicane
             using TextureMaps = std::map<TextureMaterial, AssetReference>;
 
         public:
+            // File
+            static constexpr inline const char* EXTENSION = ".bmat";
+
+            // Tag
+            static constexpr inline const char* TAG = "Material";
+
+            // Values
+            static constexpr inline const char* DEFAULT_SOURCE    = "Assets/Engine/Materials/Checkered.bmat";
+            static constexpr inline const char* DEFAULT_REFERENCE = "Checkered";
+            static constexpr inline const char* GRAY_SOURCE       = "Assets/Engine/Materials/Color/Gray.bmat";
+            static constexpr inline const char* GRAY_REFERENCE    = "Color_Gray";
+
+        public:
+            static const Material* sGetDefault();
+
+        public:
             Material(const FileSystem::Path& inFilepath);
+
             virtual ~Material() = default;
 
         public:
             bool isValid() const;
             bool hasTexture(TextureMaterial inType) const;
-            static const Material* sGetDefault();
             const TextureMaps& getTextures() const;
             const AssetReference& getTexture(TextureMaterial inType = TextureMaterial::Albedo) const;
             void setTexture(TextureMaterial inType, const XmlNode& inNode, const FileSystem::Path& inBase = {});
@@ -39,17 +55,6 @@ namespace Chicane
         private:
             void fetchTextures();
             void saveTextures();
-
-        public:
-            // File
-            static constexpr inline const char* EXTENSION = ".bmat";
-            // Tag
-            static constexpr inline const char* TAG = "Material";
-            // Values
-            static constexpr inline const char* DEFAULT_SOURCE    = "Assets/Engine/Materials/Checkered.bmat";
-            static constexpr inline const char* DEFAULT_REFERENCE = "Checkered";
-            static constexpr inline const char* GRAY_SOURCE       = "Assets/Engine/Materials/Color/Gray.bmat";
-            static constexpr inline const char* GRAY_REFERENCE    = "Color_Gray";
 
         private:
             TextureMaps m_textures = {};

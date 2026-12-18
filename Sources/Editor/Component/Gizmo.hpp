@@ -25,6 +25,24 @@ namespace Editor
     class Gizmo : public Chicane::Component
     {
     public:
+        static constexpr inline float HANDLE_SCALE  = 0.10f;
+        static constexpr inline float MIN_HANDLE    = 0.25f;
+        static constexpr inline float MAX_HANDLE    = 250.0f;
+        static constexpr inline float HANDLE_GLOW   = 1.85f;
+        static constexpr inline float MIN_SCALE     = 0.01f;
+        static constexpr inline float AXIS_START    = 0.22f;
+        static constexpr inline float AXIS_END      = 1.55f;
+        static constexpr inline float AXIS_PICK     = 0.22f;
+        static constexpr inline float AXIS_GAP      = 0.177f;
+        static constexpr inline float RING_RADIUS   = 1.00f;
+        static constexpr inline float RING_TUBE     = 0.10f;
+        static constexpr inline float PLANE_INNER   = 0.16f;
+        static constexpr inline float PLANE_OUTER   = 0.42f;
+        static constexpr inline float ORIGIN_RADIUS = 0.165f;
+        static constexpr inline float ORIGIN_PICK   = 0.10f;
+        static constexpr inline float CENTER_PICK   = 0.24f;
+
+    public:
         Gizmo();
         Gizmo(GizmoType inType);
         ~Gizmo() override;
@@ -76,48 +94,30 @@ namespace Editor
         void applyScaleValue(const Chicane::Vec3& inScale);
         float handleScale() const;
 
-    public:
-        static constexpr inline float HANDLE_SCALE  = 0.10f;
-        static constexpr inline float MIN_HANDLE    = 0.25f;
-        static constexpr inline float MAX_HANDLE    = 250.0f;
-        static constexpr inline float HANDLE_GLOW   = 1.85f;
-        static constexpr inline float MIN_SCALE     = 0.01f;
-        static constexpr inline float AXIS_START    = 0.22f;
-        static constexpr inline float AXIS_END      = 1.55f;
-        static constexpr inline float AXIS_PICK     = 0.22f;
-        static constexpr inline float AXIS_GAP      = 0.177f;
-        static constexpr inline float RING_RADIUS   = 1.00f;
-        static constexpr inline float RING_TUBE     = 0.10f;
-        static constexpr inline float PLANE_INNER   = 0.16f;
-        static constexpr inline float PLANE_OUTER   = 0.42f;
-        static constexpr inline float ORIGIN_RADIUS = 0.165f;
-        static constexpr inline float ORIGIN_PICK   = 0.10f;
-        static constexpr inline float CENTER_PICK   = 0.24f;
-
     protected:
-        bool                  m_bIsDragging;
-        std::shared_ptr<bool> m_bIsListening;
-        GizmoType m_type;
-        Chicane::Object* m_target;
-        Chicane::CMesh*  m_origin;
-        Chicane::CMesh*  m_x;
-        Chicane::CMesh*  m_y;
-        Chicane::CMesh*  m_z;
-        Chicane::CMesh*  m_xy;
-        Chicane::CMesh*  m_xz;
-        Chicane::CMesh*  m_yz;
-        Chicane::CMesh*  m_center;
-        Chicane::CMesh*  m_hovered;
-        GizmoAxis        m_dragAxis;
-        float            m_dragStartT;
-        float            m_dragStartAngle;
-        Chicane::Vec3    m_dragOrigin;
-        Chicane::Vec3    m_dragAxisDir;
-        Chicane::Vec3    m_dragStartHit;
-        Chicane::Vec3    m_dragStartTranslation;
-        Chicane::Vec3    m_dragStartScale;
-        Chicane::Rotator m_dragStartRotation;
-        Chicane::Vec2 m_cursor;
+        bool                                  m_bIsDragging;
+        std::shared_ptr<bool>                 m_bIsListening;
+        GizmoType                             m_type;
+        Chicane::Object*                      m_target;
+        Chicane::CMesh*                       m_origin;
+        Chicane::CMesh*                       m_x;
+        Chicane::CMesh*                       m_y;
+        Chicane::CMesh*                       m_z;
+        Chicane::CMesh*                       m_xy;
+        Chicane::CMesh*                       m_xz;
+        Chicane::CMesh*                       m_yz;
+        Chicane::CMesh*                       m_center;
+        Chicane::CMesh*                       m_hovered;
+        GizmoAxis                             m_dragAxis;
+        float                                 m_dragStartT;
+        float                                 m_dragStartAngle;
+        Chicane::Vec3                         m_dragOrigin;
+        Chicane::Vec3                         m_dragAxisDir;
+        Chicane::Vec3                         m_dragStartHit;
+        Chicane::Vec3                         m_dragStartTranslation;
+        Chicane::Vec3                         m_dragStartScale;
+        Chicane::Rotator                      m_dragStartRotation;
+        Chicane::Vec2                         m_cursor;
         Chicane::Controller::PawnSubscription m_pawnSubscription;
     };
 }

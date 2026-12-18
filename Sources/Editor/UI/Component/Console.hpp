@@ -18,6 +18,10 @@ namespace Editor
     CH_TYPE(Type = (Manual), Alias = (Editor::Console))
     class Console : public Chicane::Grid::Container
     {
+    private:
+        static bool sIsConsoleMethod(const Chicane::ReflectionTypeMethodInfo& inMethod);
+        static Chicane::String sCommandNameFromMethod(const Chicane::String& inMethod);
+
     public:
         CH_CONSTRUCTOR()
         Console(const Chicane::XmlNode& inNode);
@@ -35,8 +39,6 @@ namespace Editor
         void onPickSuggestion(Chicane::String inValue);
 
     private:
-        static bool sIsConsoleMethod(const Chicane::ReflectionTypeMethodInfo& inMethod);
-        static Chicane::String sCommandNameFromMethod(const Chicane::String& inMethod);
         void refreshCommands();
         void refreshSuggestions();
         void complete();
@@ -62,6 +64,6 @@ namespace Editor
     private:
         std::vector<ConsoleCommand>                      m_commands;
         std::unordered_map<Chicane::String, std::size_t> m_commandIndex;
-        std::size_t m_highlighted;
+        std::size_t                                      m_highlighted;
     };
 }

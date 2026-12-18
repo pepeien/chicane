@@ -17,7 +17,6 @@ namespace Chicane
         {
             struct CHICANE_RENDERER Attachment
             {
-
             public:
                 Image         image = {};
                 LoadOp        load  = LoadOp::Load;

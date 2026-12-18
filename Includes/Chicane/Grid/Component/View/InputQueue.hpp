@@ -15,8 +15,12 @@ namespace Chicane
         struct CHICANE_GRID ViewInputQueue
         {
         public:
-            static constexpr std::size_t CAPACITY = 2048;
             using Events = std::array<ViewInputQueueEvent, CAPACITY>;
+
+        public:
+            static constexpr std::size_t CAPACITY = 2048;
+
+        public:
             Events                   events = {};
             std::atomic<std::size_t> write  = {0};
             std::atomic<std::size_t> read   = {0};

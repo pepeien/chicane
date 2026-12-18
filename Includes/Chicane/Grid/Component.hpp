@@ -56,26 +56,56 @@ namespace Chicane
             using Imports    = std::unordered_map<String, const ReflectionTypeInfo*>;
 
         public:
+            // Directive
+            static constexpr inline const char* IF_DIRECTIVE_KEYWORD  = "dir:if";
+            static constexpr inline const char* FOR_DIRECTIVE_KEYWORD = "dir:for";
+
+            // Property
+            static constexpr inline const char* CONTENT_TAG_ID                = "Content";
+            static constexpr inline const char* CONTENT_SELECT_ATTRIBUTE_NAME = "select";
+            static constexpr inline const char* EVENT_KEYWORD                 = "$event";
+            static constexpr inline const char* ON_HOVER_ATTRIBUTE_NAME       = "onHover";
+            static constexpr inline const char* ON_LEAVE_ATTRIBUTE_NAME       = "onLeave";
+            static constexpr inline const char* ON_CLICK_ATTRIBUTE_NAME       = "onClick";
+            static constexpr inline const char* ON_FOCUS_ATTRIBUTE_NAME       = "onFocus";
+            static constexpr inline const char* ON_BLUR_ATTRIBUTE_NAME        = "onBlur";
+            static constexpr inline const char* ON_DRAG_ATTRIBUTE_NAME        = "onDrag";
+            static constexpr inline const char* ON_DRAG_END_ATTRIBUTE_NAME    = "onDragEnd";
+            static constexpr inline const char* FOCUSABLE_ATTRIBUTE_NAME      = "focusable";
+            static constexpr inline const char* STYLE_ATTRIBUTE_NAME          = "style";
+
+        public:
+            static bool sIsContentSlot(const XmlNode& inNode);
+            static Component* sCreate(const XmlNode& inNode);
+            static Component* sCreate(const FileSystem::Path& inTemplate);
+
+        public:
             CH_CONSTRUCTOR()
             Component(const XmlNode& inNode);
             CH_CONSTRUCTOR()
             Component(const String& inTag);
+
             virtual ~Component();
 
         public:
             // Status
             virtual bool isDrawable() const;
             virtual bool isFocusable() const;
+
             // Event
             virtual bool onEvent(const WindowEvent& inEvent);
+
             // Lifecycle
             virtual void tick(float inDelta);
             virtual void refresh();
+
             // Depth
             virtual float getDepth() const;
+
             // Draw
             virtual Vec2 getDrawPosition() const;
             virtual Vec2 getTransformPivot() const;
+
             // Scroll
             virtual Vec2 getScrollOffset() const;
             virtual Vec2 getScrollBarGutter() const;
@@ -106,9 +136,9 @@ namespace Chicane
             Drift::Clip makeAnimationClip(const StyleKeyframe::List& inKeyframes) const override;
 
         public:
-            static bool sIsContentSlot(const XmlNode& inNode);
             CH_FUNCTION()
             bool isVisible() const;
+
             // Checkers
             bool isRoot() const;
             bool isDisplayable() const;
@@ -122,12 +152,14 @@ namespace Chicane
             bool hasStatus(ComponentStatus inStatus) const;
             bool hasFlag(ComponentDirty inFlag) const;
             bool canAdopt(Component* inComponent) const;
+
             // Style
             bool hasStyleFile() const;
             bool hasLocalSelector(const String& inValue) const;
             bool hasSelector(const String& inValue) const;
             bool matchesCompiledSelector(const StyleCompiledSelector& inSelector) const;
             bool matchesCompiledPart(const StyleSelectorPart& inPart) const;
+
             // Hierarchy
             bool hasRoot() const;
             bool hasParent() const;
@@ -138,11 +170,10 @@ namespace Chicane
             bool containsNode(const Component* inNode) const;
             bool broadcastEvent(const WindowEvent& inEvent);
             bool bubbleEvent(const WindowEvent& inEvent, const Vec2& inLocation);
+
             // Draw
             bool hasPrimitive() const;
             bool callScript(const String& inName, const std::vector<String>& inArgs = {}) const;
-            static Component* sCreate(const XmlNode& inNode);
-            static Component* sCreate(const FileSystem::Path& inTemplate);
             CH_FUNCTION()
             String getClassName() const;
             CH_FUNCTION()
@@ -152,6 +183,7 @@ namespace Chicane
             void setEscapesOverflow(bool bInShouldEscapeOverflow);
             ComponentStatus getStatus() const;
             void setFlag(ComponentDirty inFlag, bool bInIsEnabled = true);
+
             // Mouse Events
             void hover();
             void leave();
@@ -165,6 +197,7 @@ namespace Chicane
             void setDragging(bool bInIsDragging, bool bInShouldInvalidateSubtree = true);
             void setCulled(bool bInIsCulled);
             void setSelected(bool bInIsSelected, bool bInShouldInvalidateSubtree = true);
+
             // Properties
             const String& getTag() const;
             String getId() const;
@@ -191,6 +224,7 @@ namespace Chicane
             float getFilterBlur() const;
             const String& getStyleVariable(const String& inName) const;
             void refreshStyleSubtree();
+
             // Reference
             ReflectionFieldAccessor getField(const String& inId) const;
             ReflectionTypeMethod getMethod(const String& inId) const;
@@ -202,6 +236,7 @@ namespace Chicane
             const Component* getContainingBlock() const;
             Component* getNeighbour(int inJumps) const;
             const std::vector<Component*>& getChildren() const;
+
             // Hiearchy
             const std::vector<Component*>& getPaintChildren() const;
             std::vector<Component*> getChildrenFlat() const;
@@ -223,6 +258,7 @@ namespace Chicane
             Vec2 getChildrenContentSizeFromOrigin(float inOriginX, float inOriginY) const;
             Vec2 getChildrenContentSize() const;
             Vec2 getChildIntrinsicSize(const Component* inChild) const;
+
             // Positioning
             const Vec2& getSize() const;
             Vec2 getContentSize() const;
@@ -254,6 +290,7 @@ namespace Chicane
             void addCursor(float inX, float inY);
             void setCursor(const Vec2& inValue);
             void setCursor(float inX, float inY);
+
             // Collision
             const Bounds2D& getBounds() const;
             const Bounds2D& getDrawBounds() const;
@@ -270,6 +307,7 @@ namespace Chicane
             const Primitive& getPrimitive() const;
             void clearPrimitive();
             void setPrimitive(const Primitive& inPrimitive);
+
             // Parsing
             String parseText(const String& inValue) const;
             void releaseScript();
@@ -340,22 +378,6 @@ namespace Chicane
             void loadScript(const FileSystem::Path& inTemplate);
 
         public:
-            // Directive
-            static constexpr inline const char* IF_DIRECTIVE_KEYWORD  = "dir:if";
-            static constexpr inline const char* FOR_DIRECTIVE_KEYWORD = "dir:for";
-            // Property
-            static constexpr inline const char* CONTENT_TAG_ID                = "Content";
-            static constexpr inline const char* CONTENT_SELECT_ATTRIBUTE_NAME = "select";
-            static constexpr inline const char* EVENT_KEYWORD = "$event";
-            static constexpr inline const char* ON_HOVER_ATTRIBUTE_NAME    = "onHover";
-            static constexpr inline const char* ON_LEAVE_ATTRIBUTE_NAME    = "onLeave";
-            static constexpr inline const char* ON_CLICK_ATTRIBUTE_NAME    = "onClick";
-            static constexpr inline const char* ON_FOCUS_ATTRIBUTE_NAME    = "onFocus";
-            static constexpr inline const char* ON_BLUR_ATTRIBUTE_NAME     = "onBlur";
-            static constexpr inline const char* ON_DRAG_ATTRIBUTE_NAME     = "onDrag";
-            static constexpr inline const char* ON_DRAG_END_ATTRIBUTE_NAME = "onDragEnd";
-            static constexpr inline const char* FOCUSABLE_ATTRIBUTE_NAME   = "focusable";
-            static constexpr inline const char* STYLE_ATTRIBUTE_NAME = "style";
             CH_FIELD()
             Style style;
             CH_FIELD()
@@ -367,33 +389,42 @@ namespace Chicane
             bool                             m_bHasOwnStyle;
             bool                             m_bShouldDeferFlowPosition;
             bool                             m_bIsFlowDirty;
+
             // Properties
             String                           m_tag;
             String                           m_id;
             ClassList::ChangesSubscription   m_classListSubscription;
+
             // Status
             ComponentStatus                  m_status;
             ComponentDirty                   m_flags;
+
             // Hash
             String                           m_live;
             std::uint64_t                    m_liveHash;
+
             // Modifier
             Directives                       m_directives;
+
             // Runtime
             Variables                        m_variables;
+
             // Style
             StyleFile::Variables             m_styleVariables;
             StyleFile*                       m_styleFile;
             std::unique_ptr<StyleFile>       m_styles;
+
             // Imports
             Imports                          m_imports;
             Component*                       m_importOwner;
+
             // Hierarchy
             Component*                       m_root;
             Component*                       m_parent;
             std::vector<Component*>          m_children;
             std::vector<Component*>          m_peripherals;
             std::vector<Component*>          m_paintChildren;
+
             // Position
             Vec2                             m_size;
             Vec2                             m_scale;
@@ -402,13 +433,16 @@ namespace Chicane
             float                            m_scratch;
             Vec2                             m_layoutParentSize;
             float                            m_layoutParentFontSize;
+
             // Draw
             Primitive                        m_primitive;
             DrawCache                        m_draw;
+
             // For-loop
             std::vector<Component*>          m_forInstances;
             String                           m_forVariable;
             std::any                         m_forSource;
+
             // Script
             std::unique_ptr<ComponentScript> m_script;
         };

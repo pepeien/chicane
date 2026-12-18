@@ -10,12 +10,15 @@ namespace Chicane
             : Container(inNode),
               bIsSpinning(true)
         {
-            load("Assets/Engine/UI/Components/Progress/Spinner/Index.grid",
-                 "Assets/Engine/UI/Components/Progress/Spinner/Index.decal");
+            load(
+                "Assets/Engine/UI/Components/Progress/Spinner/Index.grid",
+                "Assets/Engine/UI/Components/Progress/Spinner/Index.decal"
+            );
 
-            watchAttribute(IS_SPINNING_ATTRIBUTE_NAME,
-                           [this](const String& inValue)
-                           { bIsSpinning = Xml::parseBool(parseText(inValue).trim(), true); });
+            watchAttribute(
+                IS_SPINNING_ATTRIBUTE_NAME,
+                [this](const String& inValue) { bIsSpinning = Xml::parseBool(parseText(inValue).trim(), true); }
+            );
         }
     }
 }

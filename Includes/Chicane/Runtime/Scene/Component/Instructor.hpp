@@ -19,6 +19,14 @@ namespace Chicane
     class CHICANE_RUNTIME CInstructor : public Component
     {
     public:
+        static constexpr inline const char* EVENT_MOVE    = "move";
+        static constexpr inline const char* EVENT_PATROL  = "patrol";
+        static constexpr inline const char* EVENT_IDLE    = "idle";
+        static constexpr inline const char* EVENT_STOP    = "stop";
+        static constexpr inline const char* EVENT_ARRIVED = "arrived";
+        static constexpr inline const char* EVENT_STATE   = "state";
+
+    public:
         CH_CONSTRUCTOR()
         CInstructor();
         ~CInstructor() override;
@@ -79,14 +87,6 @@ namespace Chicane
         void advancePatrol(bool bInHasArrived);
         float halfHeight() const;
         String goalLabel() const;
-
-    public:
-        static constexpr inline const char* EVENT_MOVE    = "move";
-        static constexpr inline const char* EVENT_PATROL  = "patrol";
-        static constexpr inline const char* EVENT_IDLE    = "idle";
-        static constexpr inline const char* EVENT_STOP    = "stop";
-        static constexpr inline const char* EVENT_ARRIVED = "arrived";
-        static constexpr inline const char* EVENT_STATE   = "state";
 
     private:
         bool                        m_bIsPathDirty;

@@ -107,12 +107,14 @@ namespace Chicane
             y.left.set(bottomLeftY * factor);
         }
 
-        void StyleRadius::setProperties(const StyleRuleset::Properties& inProperties,
-                                        const String&                   inOnelineAttributeName,
-                                        const String&                   inTopLeftAttributeName,
-                                        const String&                   inTopRightAttributeName,
-                                        const String&                   inBottomRightAttributeName,
-                                        const String&                   inBottomLeftAttributeName)
+        void StyleRadius::setProperties(
+            const StyleRuleset::Properties& inProperties,
+            const String&                   inOnelineAttributeName,
+            const String&                   inTopLeftAttributeName,
+            const String&                   inTopRightAttributeName,
+            const String&                   inBottomRightAttributeName,
+            const String&                   inBottomLeftAttributeName
+        )
         {
             if (inProperties.find(inOnelineAttributeName) != inProperties.end())
             {
@@ -182,9 +184,9 @@ namespace Chicane
             y.setOnelinerAttribute(verticalSide);
         }
 
-        void StyleRadius::setCornerRaw(StyleProperty<float>& outHorizontal,
-                                       StyleProperty<float>& outVertical,
-                                       const String&         inValue)
+        void StyleRadius::setCornerRaw(
+            StyleProperty<float>& outHorizontal, StyleProperty<float>& outVertical, const String& inValue
+        )
         {
             const std::vector<String> values = splitOneliner(inValue);
 

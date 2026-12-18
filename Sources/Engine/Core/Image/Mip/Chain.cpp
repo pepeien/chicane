@@ -9,14 +9,16 @@
 
 namespace Chicane
 {
-    static void downsampleBox(const Image::Pixel* inSource,
-                              int                 inSourceWidth,
-                              int                 inSourceHeight,
-                              int                 inSourceChannel,
-                              Image::Pixel*       outPixels,
-                              int                 inWidth,
-                              int                 inHeight,
-                              bool                bInIsNormal)
+    static void downsampleBox(
+        const Image::Pixel* inSource,
+        int                 inSourceWidth,
+        int                 inSourceHeight,
+        int                 inSourceChannel,
+        Image::Pixel*       outPixels,
+        int                 inWidth,
+        int                 inHeight,
+        bool                bInIsNormal
+    )
     {
         const int srcChannel = inSourceChannel > 0 ? inSourceChannel : 4;
 
@@ -82,7 +84,8 @@ namespace Chicane
     }
 
     static Image::Instance makeRgbaImage(
-        const Image::Pixel* inPixels, int inWidth, int inHeight, int inChannel, bool bInIsNormal)
+        const Image::Pixel* inPixels, int inWidth, int inHeight, int inChannel, bool bInIsNormal
+    )
     {
         if (!inPixels || inWidth <= 0 || inHeight <= 0)
         {
@@ -103,14 +106,16 @@ namespace Chicane
         }
 
         std::vector<Image::Pixel> pixels(static_cast<std::size_t>(inWidth) * inHeight * 4);
-        downsampleBox(inSource.getPixels(),
-                      inSource.getWidth(),
-                      inSource.getHeight(),
-                      inSource.getChannel(),
-                      pixels.data(),
-                      inWidth,
-                      inHeight,
-                      bInIsNormal);
+        downsampleBox(
+            inSource.getPixels(),
+            inSource.getWidth(),
+            inSource.getHeight(),
+            inSource.getChannel(),
+            pixels.data(),
+            inWidth,
+            inHeight,
+            bInIsNormal
+        );
 
         return std::make_shared<Image>(pixels.data(), inWidth, inHeight, 4, 4);
     }
@@ -142,8 +147,10 @@ namespace Chicane
 
     std::size_t ImageMipChain::residentBytes(std::uint32_t inMinMip) const
     {
-        return Image::sMipChainBytes(Image::sMipDimension(getWidth(), inMinMip),
-                                     Image::sMipDimension(getHeight(), inMinMip));
+        return Image::sMipChainBytes(
+            Image::sMipDimension(getWidth(), inMinMip),
+            Image::sMipDimension(getHeight(), inMinMip)
+        );
     }
 
     Image::Instance ImageMipChain::decode(std::uint32_t inLevel) const
@@ -209,16 +216,19 @@ namespace Chicane
 
     ImageMipChain Image::sMakeMipChain(const Image& inSource, std::uint32_t inMaxSize, bool bInIsNormal)
     {
-        return sMakeMipChain(inSource.getPixels(),
-                             inSource.getWidth(),
-                             inSource.getHeight(),
-                             inSource.getChannel(),
-                             inMaxSize,
-                             bInIsNormal);
+        return sMakeMipChain(
+            inSource.getPixels(),
+            inSource.getWidth(),
+            inSource.getHeight(),
+            inSource.getChannel(),
+            inMaxSize,
+            bInIsNormal
+        );
     }
 
     ImageMipChain Image::sMakeMipChain(
-        const Pixel* inPixels, int inWidth, int inHeight, int inChannel, std::uint32_t inMaxSize, bool bInIsNormal)
+        const Pixel* inPixels, int inWidth, int inHeight, int inChannel, std::uint32_t inMaxSize, bool bInIsNormal
+    )
     {
         ImageMipChain chain;
         chain.bIsNormal = bInIsNormal;

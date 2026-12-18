@@ -45,11 +45,15 @@ namespace Chicane
 
             static int construct(lua_State* inState)
             {
-                pushColor(inState,
-                          Color::Rgba(channel(inState, 2, 0),
-                                      channel(inState, 3, 0),
-                                      channel(inState, 4, 0),
-                                      channel(inState, 5, 255)));
+                pushColor(
+                    inState,
+                    Color::Rgba(
+                        channel(inState, 2, 0),
+                        channel(inState, 3, 0),
+                        channel(inState, 4, 0),
+                        channel(inState, 5, 255)
+                    )
+                );
 
                 return 1;
             }

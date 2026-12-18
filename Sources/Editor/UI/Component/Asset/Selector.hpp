@@ -12,6 +12,11 @@ namespace Editor
     class AssetSelector : public Chicane::Grid::Container
     {
     public:
+        static constexpr inline const char* VALUE_ATTRIBUTE_NAME    = "value";
+        static constexpr inline const char* KIND_ATTRIBUTE_NAME     = "kind";
+        static constexpr inline const char* ON_INPUT_ATTRIBUTE_NAME = "onInput";
+
+    public:
         CH_CONSTRUCTOR()
         AssetSelector(const Chicane::XmlNode& inNode);
 
@@ -40,9 +45,6 @@ namespace Editor
         bool bIsEmpty;
         CH_FIELD()
         bool bHasValue;
-        static constexpr inline const char* VALUE_ATTRIBUTE_NAME    = "value";
-        static constexpr inline const char* KIND_ATTRIBUTE_NAME     = "kind";
-        static constexpr inline const char* ON_INPUT_ATTRIBUTE_NAME = "onInput";
         CH_FIELD()
         Chicane::String value;
         CH_FIELD()

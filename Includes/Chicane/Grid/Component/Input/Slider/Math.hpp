@@ -111,7 +111,8 @@ namespace Chicane
             }
 
             inline float fromLocation(
-                const Vec2& inLocation, const Bounds2D& inBox, float inMin, float inMax, float inStep)
+                const Vec2& inLocation, const Bounds2D& inBox, float inMin, float inMax, float inStep
+            )
             {
                 const float width = inBox.right - inBox.left;
                 if (width <= 0.0f)

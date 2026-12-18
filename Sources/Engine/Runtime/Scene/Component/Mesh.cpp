@@ -37,16 +37,18 @@ namespace Chicane
         const QuatFloat& rotation    = inTransform.getRotation().get();
         const Vec3&      scale       = inTransform.getScale();
 
-        return {translation.x,
-                translation.y,
-                translation.z,
-                rotation.w,
-                rotation.x,
-                rotation.y,
-                rotation.z,
-                scale.x,
-                scale.y,
-                scale.z};
+        return {
+            translation.x,
+            translation.y,
+            translation.z,
+            rotation.w,
+            rotation.x,
+            rotation.y,
+            rotation.z,
+            scale.x,
+            scale.y,
+            scale.z
+        };
     }
 
     static void alignPackedRotation(std::vector<float>& ioValue, const QuatFloat& inPrevious)
@@ -138,10 +140,12 @@ namespace Chicane
                     hasPrevious = true;
                 }
 
-                converted.addKeyframe(keyframe.time,
-                                      packed,
-                                      keyframe.easing.isEmpty() ? Drift::EasingCurve::sLinear()
-                                                                : Drift::EasingCurve::sFromString(keyframe.easing));
+                converted.addKeyframe(
+                    keyframe.time,
+                    packed,
+                    keyframe.easing.isEmpty() ? Drift::EasingCurve::sLinear()
+                                              : Drift::EasingCurve::sFromString(keyframe.easing)
+                );
             }
 
             clip.addTrack(converted);
@@ -296,10 +300,12 @@ namespace Chicane
         return m_skeleton;
     }
 
-    void CMesh::appendDebugWireframe(Vertex::List&                          outLines,
-                                     Renderer::DrawPoly3DCommandMesh::List& outMeshes,
-                                     const Renderer::Draw::Reference&       inSphereReference,
-                                     const Vec4&                            inColor) const
+    void CMesh::appendDebugWireframe(
+        Vertex::List&                          outLines,
+        Renderer::DrawPoly3DCommandMesh::List& outMeshes,
+        const Renderer::Draw::Reference&       inSphereReference,
+        const Vec4&                            inColor
+    ) const
     {
         if (!m_skeleton || m_bones.empty())
         {
@@ -351,10 +357,12 @@ namespace Chicane
                 continue;
             }
 
-            Renderer::Debug::appendSegment(outLines,
-                                           positions[static_cast<std::size_t>(parentIndex)],
-                                           positions[i],
-                                           inColor);
+            Renderer::Debug::appendSegment(
+                outLines,
+                positions[static_cast<std::size_t>(parentIndex)],
+                positions[i],
+                inColor
+            );
         }
 
         if (inSphereReference.isEmpty())

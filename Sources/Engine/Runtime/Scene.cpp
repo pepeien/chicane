@@ -324,9 +324,9 @@ namespace Chicane
         return m_bus.subscribe(inName, std::move(inCallback));
     }
 
-    std::uint64_t Scene::subscribe(const String&                      inId,
-                                   const String&                      inName,
-                                   std::function<void(const String&)> inCallback)
+    std::uint64_t Scene::subscribe(
+        const String& inId, const String& inName, std::function<void(const String&)> inCallback
+    )
     {
         return m_bus.subscribe(inId, inName, std::move(inCallback));
     }
@@ -748,9 +748,11 @@ namespace Chicane
         }
     }
 
-    Scene::ActorsSubscription Scene::watchActors(ActorsSubscription::NextCallback     inNext,
-                                                 ActorsSubscription::ErrorCallback    inError,
-                                                 ActorsSubscription::CompleteCallback inComplete)
+    Scene::ActorsSubscription Scene::watchActors(
+        ActorsSubscription::NextCallback     inNext,
+        ActorsSubscription::ErrorCallback    inError,
+        ActorsSubscription::CompleteCallback inComplete
+    )
     {
         return m_actorsObservable.subscribe(inNext, inError, inComplete).next(getActors());
     }
@@ -825,9 +827,11 @@ namespace Chicane
         }
     }
 
-    Scene::ComponentsSubscription Scene::watchComponents(ComponentsSubscription::NextCallback     inNext,
-                                                         ComponentsSubscription::ErrorCallback    inError,
-                                                         ComponentsSubscription::CompleteCallback inComplete)
+    Scene::ComponentsSubscription Scene::watchComponents(
+        ComponentsSubscription::NextCallback     inNext,
+        ComponentsSubscription::ErrorCallback    inError,
+        ComponentsSubscription::CompleteCallback inComplete
+    )
     {
         return m_componentsObservable.subscribe(inNext, inError, inComplete).next(getComponents());
     }
@@ -1188,9 +1192,11 @@ namespace Chicane
 
     std::uint64_t Scene::makeCellKey(const Vec3& inPosition) const
     {
-        return makeCellKey(static_cast<int>(std::floor(inPosition.x / m_cellSize)),
-                           static_cast<int>(std::floor(inPosition.y / m_cellSize)),
-                           static_cast<int>(std::floor(inPosition.z / m_cellSize)));
+        return makeCellKey(
+            static_cast<int>(std::floor(inPosition.x / m_cellSize)),
+            static_cast<int>(std::floor(inPosition.y / m_cellSize)),
+            static_cast<int>(std::floor(inPosition.z / m_cellSize))
+        );
     }
 
     void Scene::collectCellKeys(const Object* inObject, std::vector<std::uint64_t>& outKeys) const
@@ -1230,8 +1236,10 @@ namespace Chicane
         maxY                          = std::min(maxY, minY + MAX_SPAN);
         maxZ                          = std::min(maxZ, minZ + MAX_SPAN);
 
-        outKeys.reserve(static_cast<std::size_t>(maxX - minX + 1) * static_cast<std::size_t>(maxY - minY + 1) *
-                        static_cast<std::size_t>(maxZ - minZ + 1));
+        outKeys.reserve(
+            static_cast<std::size_t>(maxX - minX + 1) * static_cast<std::size_t>(maxY - minY + 1) *
+            static_cast<std::size_t>(maxZ - minZ + 1)
+        );
 
         for (int x = minX; x <= maxX; x++)
         {
@@ -1261,9 +1269,11 @@ namespace Chicane
             const int cellY = restore(y);
             const int cellZ = restore(z);
 
-            cell.min = Vec3(static_cast<float>(cellX) * m_cellSize,
-                            static_cast<float>(cellY) * m_cellSize,
-                            static_cast<float>(cellZ) * m_cellSize);
+            cell.min = Vec3(
+                static_cast<float>(cellX) * m_cellSize,
+                static_cast<float>(cellY) * m_cellSize,
+                static_cast<float>(cellZ) * m_cellSize
+            );
             cell.max = Vec3(cell.min.x + m_cellSize, cell.min.y + m_cellSize, cell.min.z + m_cellSize);
         }
 

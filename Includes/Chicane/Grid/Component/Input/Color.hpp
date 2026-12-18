@@ -20,6 +20,11 @@ namespace Chicane
         class CHICANE_GRID InputColor : public Container
         {
         public:
+            static constexpr inline const char* TAG_ID                  = "Input::Color";
+            static constexpr inline const char* VALUE_ATTRIBUTE_NAME    = "value";
+            static constexpr inline const char* ON_INPUT_ATTRIBUTE_NAME = "onInput";
+
+        public:
             CH_CONSTRUCTOR()
             InputColor(const XmlNode& inNode);
 
@@ -85,9 +90,6 @@ namespace Chicane
             bool bIsRgba;
             CH_FIELD()
             bool bIsOpen;
-            static constexpr inline const char* TAG_ID = "Input::Color";
-            static constexpr inline const char* VALUE_ATTRIBUTE_NAME    = "value";
-            static constexpr inline const char* ON_INPUT_ATTRIBUTE_NAME = "onInput";
             CH_FIELD()
             String hex;
             CH_FIELD()

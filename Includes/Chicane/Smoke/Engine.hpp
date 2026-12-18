@@ -21,12 +21,12 @@ namespace Chicane
         public:
             explicit Engine(Box::Engine& inBox);
             ~Engine();
-            Engine(const Engine&)            = delete;
-            Engine(Engine&&)            = delete;
+            Engine(const Engine&) = delete;
+            Engine(Engine&&)      = delete;
 
         public:
             Engine& operator=(const Engine&) = delete;
-            Engine& operator=(Engine&&) = delete;
+            Engine& operator=(Engine&&)      = delete;
 
         public:
             void tick(float inDeltaTime);

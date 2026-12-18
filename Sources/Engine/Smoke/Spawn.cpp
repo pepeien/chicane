@@ -88,10 +88,12 @@ namespace Chicane
                 origin = inPlay.transform.getTranslation();
             }
 
-            if (anchor.equals(ANCHOR_TYPE_DESTINATION,
-                              ANCHOR_TYPE_IMPACT,
-                              ANCHOR_TYPE_DESTINATION_LOWER,
-                              ANCHOR_TYPE_END))
+            if (anchor.equals(
+                    ANCHOR_TYPE_DESTINATION,
+                    ANCHOR_TYPE_IMPACT,
+                    ANCHOR_TYPE_DESTINATION_LOWER,
+                    ANCHOR_TYPE_END
+                ))
             {
                 origin = inPlay.destination;
             }

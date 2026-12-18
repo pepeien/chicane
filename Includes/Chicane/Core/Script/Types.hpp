@@ -46,13 +46,12 @@ namespace Chicane
             CHICANE_CORE bool isRotator(lua_State* inState, int inIndex);
             CHICANE_CORE Rotator checkRotator(lua_State* inState, int inIndex);
 
-            CHICANE_CORE bool pushField(lua_State*                     inState,
-                                        const ReflectionFieldAccessor& inAccessor,
-                                        const void*                    inInstance);
-            CHICANE_CORE bool setField(lua_State*                     inState,
-                                       const ReflectionFieldAccessor& inAccessor,
-                                       void*                          inInstance,
-                                       int                            inIndex);
+            CHICANE_CORE bool pushField(
+                lua_State* inState, const ReflectionFieldAccessor& inAccessor, const void* inInstance
+            );
+            CHICANE_CORE bool setField(
+                lua_State* inState, const ReflectionFieldAccessor& inAccessor, void* inInstance, int inIndex
+            );
             CHICANE_CORE int pushValue(lua_State* inState, const std::any& inValue);
             CHICANE_CORE bool readValue(lua_State* inState, int inIndex, const String& inTypeName, std::any& outValue);
         }

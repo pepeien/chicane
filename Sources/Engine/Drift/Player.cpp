@@ -252,9 +252,11 @@ namespace Chicane
             return track->sample(Time::sFromMilliseconds(playbackTime()));
         }
 
-        Player::CompleteSubscription Player::watchComplete(CompleteSubscription::EmptyCallback    inNext,
-                                                           CompleteSubscription::ErrorCallback    inError,
-                                                           CompleteSubscription::CompleteCallback inComplete)
+        Player::CompleteSubscription Player::watchComplete(
+            CompleteSubscription::EmptyCallback    inNext,
+            CompleteSubscription::ErrorCallback    inError,
+            CompleteSubscription::CompleteCallback inComplete
+        )
         {
             return m_onComplete.subscribe(inNext, inError, inComplete);
         }

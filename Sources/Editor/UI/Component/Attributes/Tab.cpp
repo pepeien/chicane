@@ -7,8 +7,10 @@ namespace Editor
           contentVisibility("hidden"),
           label(Chicane::String::sEmpty())
     {
-        load("Assets/Editor/UI/Components/Attributes/Tab/Index.grid",
-             "Assets/Editor/UI/Components/Attributes/Tab/Index.decal");
+        load(
+            "Assets/Editor/UI/Components/Attributes/Tab/Index.grid",
+            "Assets/Editor/UI/Components/Attributes/Tab/Index.decal"
+        );
     }
 
     void AttributesTab::onTick(float inDeltaTime)

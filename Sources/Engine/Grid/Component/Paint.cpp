@@ -193,10 +193,12 @@ namespace Chicane
                 m_draw.matrix = xform.isIdentity() ? inContext.world : inContext.world * computeLocalPaintMatrix(xform);
 
                 Bounds2D box;
-                box.set(m_draw.position.y,
-                        m_draw.position.x,
-                        m_draw.position.y + m_size.y,
-                        m_draw.position.x + m_size.x);
+                box.set(
+                    m_draw.position.y,
+                    m_draw.position.x,
+                    m_draw.position.y + m_size.y,
+                    m_draw.position.x + m_size.x
+                );
                 box.transform(m_draw.matrix);
                 m_draw.bounds = box;
 
@@ -482,10 +484,11 @@ namespace Chicane
             const Component* ancestor = m_parent;
             while (ancestor && ancestor != this)
             {
-                if (ancestor->getStyle().isClippingOverflow() &&
-                    !ancestor->getDrawBounds().containsRounded(inLocation,
-                                                               ancestor->getStyle().radius.horizontal(),
-                                                               ancestor->getStyle().radius.vertical()))
+                if (ancestor->getStyle().isClippingOverflow() && !ancestor->getDrawBounds().containsRounded(
+                                                                     inLocation,
+                                                                     ancestor->getStyle().radius.horizontal(),
+                                                                     ancestor->getStyle().radius.vertical()
+                                                                 ))
                 {
                     return false;
                 }
@@ -547,24 +550,28 @@ namespace Chicane
             const float sine    = std::sin(radians);
 
             const Mat3 toOrigin(1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, -origin.x, -origin.y, 1.0f);
-            const Mat3 fromOrigin(1.0f,
-                                  0.0f,
-                                  0.0f,
-                                  0.0f,
-                                  1.0f,
-                                  0.0f,
-                                  origin.x + inTransform.translation.x,
-                                  origin.y + inTransform.translation.y,
-                                  1.0f);
-            const Mat3 linear(cosine * inTransform.scale.x,
-                              sine * inTransform.scale.x,
-                              0.0f,
-                              -sine * inTransform.scale.y,
-                              cosine * inTransform.scale.y,
-                              0.0f,
-                              0.0f,
-                              0.0f,
-                              1.0f);
+            const Mat3 fromOrigin(
+                1.0f,
+                0.0f,
+                0.0f,
+                0.0f,
+                1.0f,
+                0.0f,
+                origin.x + inTransform.translation.x,
+                origin.y + inTransform.translation.y,
+                1.0f
+            );
+            const Mat3 linear(
+                cosine * inTransform.scale.x,
+                sine * inTransform.scale.x,
+                0.0f,
+                -sine * inTransform.scale.y,
+                cosine * inTransform.scale.y,
+                0.0f,
+                0.0f,
+                0.0f,
+                1.0f
+            );
 
             return fromOrigin * linear * toOrigin;
         }
@@ -584,12 +591,14 @@ namespace Chicane
             return m_draw.clip;
         }
 
-        void Component::getOverflowRoundClips(Vec4& outFirst,
-                                              Vec4& outFirstRadiusX,
-                                              Vec4& outFirstRadiusY,
-                                              Vec4& outSecond,
-                                              Vec4& outSecondRadiusX,
-                                              Vec4& outSecondRadiusY) const
+        void Component::getOverflowRoundClips(
+            Vec4& outFirst,
+            Vec4& outFirstRadiusX,
+            Vec4& outFirstRadiusY,
+            Vec4& outSecond,
+            Vec4& outSecondRadiusX,
+            Vec4& outSecondRadiusY
+        ) const
         {
             outFirst         = m_draw.innerClip;
             outFirstRadiusX  = m_draw.innerClipRadiusX;

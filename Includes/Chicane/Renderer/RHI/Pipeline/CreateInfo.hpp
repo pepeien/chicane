@@ -27,7 +27,7 @@ namespace Chicane
             {
             public:
                 // Shader
-                bool                         bHasPushVertex = false;
+                bool                         bHasPushVertex   = false;
                 bool                         bHasPushFragment = false;
                 // Color
                 bool                         bHasColor      = true;
@@ -37,7 +37,7 @@ namespace Chicane
                 bool                         bHasDepthTest  = false;
                 bool                         bHasDepthWrite = false;
                 String                       vertexPath     = String::sEmpty();
-                String                       fragmentPath     = String::sEmpty();
+                String                       fragmentPath   = String::sEmpty();
                 // Primitive
                 std::uint32_t                vertexStride     = 0;
                 std::vector<VertexAttribute> vertexAttributes = {};
@@ -50,11 +50,11 @@ namespace Chicane
                 // Stencil
                 StencilMode                  stencil = StencilMode::None;
                 // Blend
-                BlendMode                    blend = BlendMode::None;
+                BlendMode                    blend            = BlendMode::None;
                 std::uint32_t                pushConstantSize = 0;
-                ImageFormat                  colorFormat    = ImageFormat::RGBA16F;
-                ImageFormat                  depthFormat    = ImageFormat::Depth32F;
-                DepthCompare                 depthCompare   = DepthCompare::Less;
+                ImageFormat                  colorFormat      = ImageFormat::RGBA16F;
+                ImageFormat                  depthFormat      = ImageFormat::Depth32F;
+                DepthCompare                 depthCompare     = DepthCompare::Less;
                 // Layouts
                 std::vector<BindGroupLayout> layouts = {};
             };

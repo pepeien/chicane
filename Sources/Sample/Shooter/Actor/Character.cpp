@@ -102,7 +102,8 @@ void Character::onLoad()
                 {
                     m_victorySound->play();
                 }
-            });
+            }
+        );
     }
 }
 
@@ -117,96 +118,114 @@ void Character::onControlAttachment()
 {
     m_controller->bindEvent(std::bind(&Character::onMouseMotion, this, std::placeholders::_1));
 
-    m_controller->bindEvent(Chicane::Input::MouseButton::Left,
-                            Chicane::Input::Status::Pressed,
-                            std::bind(&Character::onLeftClick, this));
+    m_controller->bindEvent(
+        Chicane::Input::MouseButton::Left,
+        Chicane::Input::Status::Pressed,
+        std::bind(&Character::onLeftClick, this)
+    );
 
     const auto bindMoveKey = [this](Chicane::Input::KeyboardButton inButton)
     {
-        m_controller->bindEvent(inButton,
-                                Chicane::Input::Status::Pressed,
-                                [this, inButton]() { onMoveKey(inButton, true); });
-        m_controller->bindEvent(inButton,
-                                Chicane::Input::Status::Released,
-                                [this, inButton]() { onMoveKey(inButton, false); });
+        m_controller
+            ->bindEvent(inButton, Chicane::Input::Status::Pressed, [this, inButton]() { onMoveKey(inButton, true); });
+        m_controller
+            ->bindEvent(inButton, Chicane::Input::Status::Released, [this, inButton]() { onMoveKey(inButton, false); });
     };
 
     bindMoveKey(Chicane::Input::KeyboardButton::W);
     bindMoveKey(Chicane::Input::KeyboardButton::S);
     bindMoveKey(Chicane::Input::KeyboardButton::A);
     bindMoveKey(Chicane::Input::KeyboardButton::D);
-    m_controller->bindEvent(Chicane::Input::KeyboardButton::Space,
-                            Chicane::Input::Status::Pressed,
-                            std::bind(&Character::onJump, this));
-    m_controller->bindEvent(Chicane::Input::KeyboardButton::Escape,
-                            Chicane::Input::Status::Released,
-                            std::bind(&Character::onRightClick, this));
+    m_controller->bindEvent(
+        Chicane::Input::KeyboardButton::Space,
+        Chicane::Input::Status::Pressed,
+        std::bind(&Character::onJump, this)
+    );
+    m_controller->bindEvent(
+        Chicane::Input::KeyboardButton::Escape,
+        Chicane::Input::Status::Released,
+        std::bind(&Character::onRightClick, this)
+    );
 
-    m_controller->bindEvent(Chicane::Input::KeyboardButton::F1,
-                            Chicane::Input::Status::Released,
-                            [this]()
-                            {
-                                if (Chicane::CCamera* view = camera())
-                                {
-                                    view->activate();
-                                }
+    m_controller->bindEvent(
+        Chicane::Input::KeyboardButton::F1,
+        Chicane::Input::Status::Released,
+        [this]()
+        {
+            if (Chicane::CCamera* view = camera())
+            {
+                view->activate();
+            }
 
-                                if (Scene* game = dynamic_cast<Scene*>(getScene()))
-                                {
-                                    game->disableCameras();
-                                }
-                            });
-    m_controller->bindEvent(Chicane::Input::KeyboardButton::F2,
-                            Chicane::Input::Status::Released,
-                            [this]()
-                            {
-                                if (Scene* game = dynamic_cast<Scene*>(getScene()))
-                                {
-                                    game->activateLeftCamera();
-                                }
+            if (Scene* game = dynamic_cast<Scene*>(getScene()))
+            {
+                game->disableCameras();
+            }
+        }
+    );
+    m_controller->bindEvent(
+        Chicane::Input::KeyboardButton::F2,
+        Chicane::Input::Status::Released,
+        [this]()
+        {
+            if (Scene* game = dynamic_cast<Scene*>(getScene()))
+            {
+                game->activateLeftCamera();
+            }
 
-                                if (Chicane::CCamera* view = camera())
-                                {
-                                    view->deactivate();
-                                }
-                            });
-    m_controller->bindEvent(Chicane::Input::KeyboardButton::F3,
-                            Chicane::Input::Status::Released,
-                            [this]()
-                            {
-                                if (Scene* game = dynamic_cast<Scene*>(getScene()))
-                                {
-                                    game->activateCenterCamera();
-                                }
+            if (Chicane::CCamera* view = camera())
+            {
+                view->deactivate();
+            }
+        }
+    );
+    m_controller->bindEvent(
+        Chicane::Input::KeyboardButton::F3,
+        Chicane::Input::Status::Released,
+        [this]()
+        {
+            if (Scene* game = dynamic_cast<Scene*>(getScene()))
+            {
+                game->activateCenterCamera();
+            }
 
-                                if (Chicane::CCamera* view = camera())
-                                {
-                                    view->deactivate();
-                                }
-                            });
-    m_controller->bindEvent(Chicane::Input::KeyboardButton::F4,
-                            Chicane::Input::Status::Released,
-                            [this]()
-                            {
-                                if (Scene* game = dynamic_cast<Scene*>(getScene()))
-                                {
-                                    game->activateRightCamera();
-                                }
-                            });
+            if (Chicane::CCamera* view = camera())
+            {
+                view->deactivate();
+            }
+        }
+    );
+    m_controller->bindEvent(
+        Chicane::Input::KeyboardButton::F4,
+        Chicane::Input::Status::Released,
+        [this]()
+        {
+            if (Scene* game = dynamic_cast<Scene*>(getScene()))
+            {
+                game->activateRightCamera();
+            }
+        }
+    );
 
     m_controller->bindEvent(std::bind(&Character::onGamepadMotion, this, std::placeholders::_1));
 
-    m_controller->bindEvent(Chicane::Input::GamepadButton::South,
-                            Chicane::Input::Status::Pressed,
-                            std::bind(&Character::onJump, this));
+    m_controller->bindEvent(
+        Chicane::Input::GamepadButton::South,
+        Chicane::Input::Status::Pressed,
+        std::bind(&Character::onJump, this)
+    );
 
-    m_controller->bindEvent(Chicane::Input::GamepadButton::LeftShoulder,
-                            Chicane::Input::Status::Pressed,
-                            std::bind(&Character::onShoot, this));
+    m_controller->bindEvent(
+        Chicane::Input::GamepadButton::LeftShoulder,
+        Chicane::Input::Status::Pressed,
+        std::bind(&Character::onShoot, this)
+    );
 
-    m_controller->bindEvent(Chicane::Input::GamepadButton::Start,
-                            Chicane::Input::Status::Released,
-                            std::bind(&Character::onRightClick, this));
+    m_controller->bindEvent(
+        Chicane::Input::GamepadButton::Start,
+        Chicane::Input::Status::Released,
+        std::bind(&Character::onRightClick, this)
+    );
 }
 
 void Character::onMouseMotion(const Chicane::Input::MouseMotionEvent& inEvent)

@@ -17,6 +17,19 @@ namespace Chicane
         class CHICANE_GRID Image : public Container
         {
         public:
+            // Tag
+            static constexpr inline const char* TAG_ID = "Image";
+
+            // Attributes
+            static constexpr inline const char* SRC_ATTRIBUTE_NAME           = "src";
+            static constexpr inline const char* LOAD_ATTRIBUTE_NAME          = "load";
+            static constexpr inline const char* PLAYBACK_RATE_ATTRIBUTE_NAME = "playback-rate";
+
+            // Values
+            static constexpr inline const float GIF_MAX_FPS      = 24.0f;
+            static constexpr inline const float GIF_MIN_FRAME_MS = 1000.0f / GIF_MAX_FPS;
+
+        public:
             CH_CONSTRUCTOR()
             Image(const XmlNode& inNode);
 
@@ -33,15 +46,6 @@ namespace Chicane
             void advanceFrame(float inDeltaTime);
 
         public:
-            // Tag
-            static constexpr inline const char* TAG_ID = "Image";
-            // Attributes
-            static constexpr inline const char* SRC_ATTRIBUTE_NAME           = "src";
-            static constexpr inline const char* LOAD_ATTRIBUTE_NAME          = "load";
-            static constexpr inline const char* PLAYBACK_RATE_ATTRIBUTE_NAME = "playback-rate";
-            // Values
-            static constexpr inline const float GIF_MAX_FPS      = 24.0f;
-            static constexpr inline const float GIF_MIN_FRAME_MS = 1000.0f / GIF_MAX_FPS;
             CH_FIELD()
             String src;
             CH_FIELD()

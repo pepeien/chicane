@@ -19,6 +19,16 @@ namespace Chicane
         class CHICANE_GRID InputRangeSlider : public Container
         {
         public:
+            static constexpr inline const char* TAG_ID                   = "Input::RangeSlider";
+            static constexpr inline const char* LOW_ATTRIBUTE_NAME       = "low";
+            static constexpr inline const char* HIGH_ATTRIBUTE_NAME      = "high";
+            static constexpr inline const char* MIN_ATTRIBUTE_NAME       = "min";
+            static constexpr inline const char* MAX_ATTRIBUTE_NAME       = "max";
+            static constexpr inline const char* STEP_ATTRIBUTE_NAME      = "step";
+            static constexpr inline const char* PRECISION_ATTRIBUTE_NAME = "precision";
+            static constexpr inline const char* ON_INPUT_ATTRIBUTE_NAME  = "onInput";
+
+        public:
             CH_CONSTRUCTOR()
             InputRangeSlider(const XmlNode& inNode);
 
@@ -54,14 +64,6 @@ namespace Chicane
             float gap() const;
 
         public:
-            static constexpr inline const char* TAG_ID = "Input::RangeSlider";
-            static constexpr inline const char* LOW_ATTRIBUTE_NAME       = "low";
-            static constexpr inline const char* HIGH_ATTRIBUTE_NAME      = "high";
-            static constexpr inline const char* MIN_ATTRIBUTE_NAME       = "min";
-            static constexpr inline const char* MAX_ATTRIBUTE_NAME       = "max";
-            static constexpr inline const char* STEP_ATTRIBUTE_NAME      = "step";
-            static constexpr inline const char* PRECISION_ATTRIBUTE_NAME = "precision";
-            static constexpr inline const char* ON_INPUT_ATTRIBUTE_NAME  = "onInput";
             CH_FIELD()
             float low;
             CH_FIELD()

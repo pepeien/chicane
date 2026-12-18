@@ -18,6 +18,9 @@ namespace Chicane
         class CHICANE_GRID RouterView : public Container
         {
         public:
+            static constexpr inline const char* TAG_ID = "RouterView";
+
+        public:
             CH_CONSTRUCTOR()
             RouterView(const XmlNode& inNode);
 
@@ -33,11 +36,8 @@ namespace Chicane
             void mount(const Route& inRoute);
             Component* findPage(const String& inPath) const;
 
-        public:
-            static constexpr inline const char* TAG_ID = "RouterView";
-
         private:
-            String                   m_mounted;
+            String                             m_mounted;
             std::vector<RouterViewMountedPage> m_pages;
         };
     }

@@ -11,17 +11,20 @@ namespace Chicane
     {
         namespace VulkanSwapchain
         {
-            void querySupport(VulkanSwapchainSupportDetails& outSupportDetails,
-                              const vk::PhysicalDevice&      inPhysicalDevice,
-                              const vk::SurfaceKHR&          inSurface)
+            void querySupport(
+                VulkanSwapchainSupportDetails& outSupportDetails,
+                const vk::PhysicalDevice&      inPhysicalDevice,
+                const vk::SurfaceKHR&          inSurface
+            )
             {
                 outSupportDetails.capabilities = inPhysicalDevice.getSurfaceCapabilitiesKHR(inSurface);
                 outSupportDetails.formats      = inPhysicalDevice.getSurfaceFormatsKHR(inSurface);
                 outSupportDetails.presentModes = inPhysicalDevice.getSurfacePresentModesKHR(inSurface);
             }
 
-            void pickSurfaceFormat(vk::SurfaceFormatKHR&                    outSurfaceFormat,
-                                   const std::vector<vk::SurfaceFormatKHR>& inSurfaceFormats)
+            void pickSurfaceFormat(
+                vk::SurfaceFormatKHR& outSurfaceFormat, const std::vector<vk::SurfaceFormatKHR>& inSurfaceFormats
+            )
             {
                 if (inSurfaceFormats.empty())
                 {
@@ -42,8 +45,9 @@ namespace Chicane
                 outSurfaceFormat = inSurfaceFormats[0];
             }
 
-            void pickPresentMode(vk::PresentModeKHR&                    outPresentMode,
-                                 const std::vector<vk::PresentModeKHR>& inPresentModes)
+            void pickPresentMode(
+                vk::PresentModeKHR& outPresentMode, const std::vector<vk::PresentModeKHR>& inPresentModes
+            )
             {
                 bool bDoesSupportMailBox =
                     std::find(inPresentModes.begin(), inPresentModes.end(), vk::PresentModeKHR::eMailbox) !=
@@ -81,12 +85,16 @@ namespace Chicane
                 }
 
                 vk::Extent2D extent;
-                extent.width  = std::clamp(inFallback.width,
-                                           inCapabilities.minImageExtent.width,
-                                           inCapabilities.maxImageExtent.width);
-                extent.height = std::clamp(inFallback.height,
-                                           inCapabilities.minImageExtent.height,
-                                           inCapabilities.maxImageExtent.height);
+                extent.width = std::clamp(
+                    inFallback.width,
+                    inCapabilities.minImageExtent.width,
+                    inCapabilities.maxImageExtent.width
+                );
+                extent.height = std::clamp(
+                    inFallback.height,
+                    inCapabilities.minImageExtent.height,
+                    inCapabilities.maxImageExtent.height
+                );
 
                 return extent;
             }
@@ -97,7 +105,8 @@ namespace Chicane
                     vk::CompositeAlphaFlagBitsKHR::eOpaque,
                     vk::CompositeAlphaFlagBitsKHR::ePreMultiplied,
                     vk::CompositeAlphaFlagBitsKHR::ePostMultiplied,
-                    vk::CompositeAlphaFlagBitsKHR::eInherit};
+                    vk::CompositeAlphaFlagBitsKHR::eInherit
+                };
 
                 for (vk::CompositeAlphaFlagBitsKHR option : options)
                 {
@@ -110,16 +119,20 @@ namespace Chicane
                 return vk::CompositeAlphaFlagBitsKHR::eOpaque;
             }
 
-            bool init(VulkanSwapchainBundle&    outSwapChain,
-                      const vk::PhysicalDevice& inPhysicalDevice,
-                      const vk::Device&         inLogicalDevice,
-                      const vk::SurfaceKHR&     inSurface,
-                      const vk::SwapchainKHR&   inOldSwapchain,
-                      const vk::Extent2D&       inFallbackExtent)
+            bool init(
+                VulkanSwapchainBundle&    outSwapChain,
+                const vk::PhysicalDevice& inPhysicalDevice,
+                const vk::Device&         inLogicalDevice,
+                const vk::SurfaceKHR&     inSurface,
+                const vk::SwapchainKHR&   inOldSwapchain,
+                const vk::Extent2D&       inFallbackExtent
+            )
             {
                 VulkanQueueFamilyIndices           familyIndices(inPhysicalDevice, inSurface);
-                const std::array<std::uint32_t, 2> queueFamilyIndices = {familyIndices.graphicsFamily.value(),
-                                                                         familyIndices.presentFamily.value()};
+                const std::array<std::uint32_t, 2> queueFamilyIndices = {
+                    familyIndices.graphicsFamily.value(),
+                    familyIndices.presentFamily.value()
+                };
 
                 vk::SwapchainKHR     created;
                 vk::SurfaceFormatKHR surfaceFormat;
@@ -141,7 +154,8 @@ namespace Chicane
                         inPhysicalDevice,
                         {vk::Format::eD32SfloatS8Uint, vk::Format::eD24UnormS8Uint, vk::Format::eD32Sfloat},
                         vk::ImageTiling::eOptimal,
-                        vk::FormatFeatureFlagBits::eDepthStencilAttachment);
+                        vk::FormatFeatureFlagBits::eDepthStencilAttachment
+                    );
 
                     extent = chooseExtent(supportDetails.capabilities, inFallbackExtent);
                     if (extent.width == 0 || extent.height == 0)

@@ -17,8 +17,10 @@ namespace Editor
           bIsEmpty(true),
           bHasValue(false)
     {
-        load("Assets/Editor/UI/Components/Asset/Selector/Index.grid",
-             "Assets/Editor/UI/Components/Asset/Selector/Index.decal");
+        load(
+            "Assets/Editor/UI/Components/Asset/Selector/Index.grid",
+            "Assets/Editor/UI/Components/Asset/Selector/Index.decal"
+        );
     }
 
     void AssetSelector::onTick(float inDeltaTime)
@@ -77,7 +79,8 @@ namespace Editor
 
                     return;
                 }
-            });
+            }
+        );
     }
 
     void AssetSelector::onClear()
@@ -207,16 +210,18 @@ namespace Editor
             return Chicane::Box::AssetType::Undefined;
         }
 
-        static const Chicane::Box::AssetType types[] = {Chicane::Box::AssetType::Animation,
-                                                        Chicane::Box::AssetType::Font,
-                                                        Chicane::Box::AssetType::Mesh,
-                                                        Chicane::Box::AssetType::Model,
-                                                        Chicane::Box::AssetType::Skeleton,
-                                                        Chicane::Box::AssetType::Texture,
-                                                        Chicane::Box::AssetType::Material,
-                                                        Chicane::Box::AssetType::Sky,
-                                                        Chicane::Box::AssetType::Sound,
-                                                        Chicane::Box::AssetType::Effect};
+        static const Chicane::Box::AssetType types[] = {
+            Chicane::Box::AssetType::Animation,
+            Chicane::Box::AssetType::Font,
+            Chicane::Box::AssetType::Mesh,
+            Chicane::Box::AssetType::Model,
+            Chicane::Box::AssetType::Skeleton,
+            Chicane::Box::AssetType::Texture,
+            Chicane::Box::AssetType::Material,
+            Chicane::Box::AssetType::Sky,
+            Chicane::Box::AssetType::Sound,
+            Chicane::Box::AssetType::Effect
+        };
 
         for (const Chicane::Box::AssetType type : types)
         {

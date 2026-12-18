@@ -20,6 +20,39 @@ namespace Chicane
     struct CHICANE_CORE String
     {
     public:
+        static constexpr inline const std::size_t npos = std::string::npos;
+
+    public:
+        static inline const String& sEmpty()
+        {
+            static const String result;
+
+            return result;
+        }
+        template <typename... T>
+        static inline String sSprint(const String& inValue, T... inParams)
+        {
+            const int bufferSize = static_cast<int>(inValue.size()) * 50;
+
+            char*     buffer = new char[bufferSize];
+
+            int       size = std::snprintf(buffer, bufferSize, inValue.toChar(), inParams...);
+
+            if (size < 0 || size > bufferSize)
+            {
+                delete[] buffer;
+
+                throw std::runtime_error("Error while trying to sprint " + inValue.toStandard());
+            }
+
+            std::string result = std::string(buffer);
+
+            delete[] buffer;
+
+            return result;
+        }
+
+    public:
         inline String() = default;
         inline String(const char* value)
             : m_value(value ? value : "")
@@ -106,34 +139,6 @@ namespace Chicane
 
     public:
         bool toBool() const;
-        static inline const String& sEmpty()
-        {
-            static const String result;
-
-            return result;
-        }
-        template <typename... T>
-        static inline String sSprint(const String& inValue, T... inParams)
-        {
-            const int bufferSize = static_cast<int>(inValue.size()) * 50;
-
-            char*     buffer = new char[bufferSize];
-
-            int       size = std::snprintf(buffer, bufferSize, inValue.toChar(), inParams...);
-
-            if (size < 0 || size > bufferSize)
-            {
-                delete[] buffer;
-
-                throw std::runtime_error("Error while trying to sprint " + inValue.toStandard());
-            }
-
-            std::string result = std::string(buffer);
-
-            delete[] buffer;
-
-            return result;
-        }
         const std::string& toStandard() const;
         const char* toChar() const;
         int compare(const String& inValue) const;
@@ -234,7 +239,6 @@ namespace Chicane
         void popBack();
 
     public:
-        static constexpr inline const std::size_t npos = std::string::npos;
         inline friend std::ostream& operator<<(std::ostream& os, const String& str)
         {
             os << str.m_value;
@@ -382,7 +386,6 @@ namespace std
     template <>
     struct hash<Chicane::String>
     {
-
         size_t operator()(const Chicane::String& inValue) const { return hash<string>()(inValue.toStandard()); }
     };
 }

@@ -173,7 +173,8 @@ namespace Editor
 
                     window->focus();
                     clipCursor();
-                });
+                }
+            );
         }
 
         void Viewport::bindCursor()
@@ -198,7 +199,8 @@ namespace Editor
                     }
 
                     bindInput(Tool::sInstance().getController());
-                });
+                }
+            );
         }
 
         void Viewport::unbindCursor()
@@ -229,74 +231,84 @@ namespace Editor
                     }
 
                     m_cursor = inEvent.location;
-                });
+                }
+            );
 
-            const auto bindModifier = [this, listening, inController](Chicane::Input::KeyboardButton         inButton,
-                                                                      Chicane::Input::KeyboardButtonModifier inFlag)
+            const auto bindModifier =
+                [this,
+                 listening,
+                 inController](Chicane::Input::KeyboardButton inButton, Chicane::Input::KeyboardButtonModifier inFlag)
             {
-                inController->bindEvent(inButton,
-                                        Chicane::Input::Status::Pressed,
-                                        [this, listening, inFlag]()
-                                        {
-                                            if (!listening || !*listening)
-                                            {
-                                                return;
-                                            }
+                inController->bindEvent(
+                    inButton,
+                    Chicane::Input::Status::Pressed,
+                    [this, listening, inFlag]()
+                    {
+                        if (!listening || !*listening)
+                        {
+                            return;
+                        }
 
-                                            const std::uint16_t bits = static_cast<std::uint16_t>(m_modifiers);
-                                            const std::uint16_t mask = static_cast<std::uint16_t>(inFlag);
-                                            m_modifiers =
-                                                static_cast<Chicane::Input::KeyboardButtonModifier>(bits | mask);
-                                        });
-                inController->bindEvent(inButton,
-                                        Chicane::Input::Status::Released,
-                                        [this, listening, inFlag]()
-                                        {
-                                            if (!listening || !*listening)
-                                            {
-                                                return;
-                                            }
+                        const std::uint16_t bits = static_cast<std::uint16_t>(m_modifiers);
+                        const std::uint16_t mask = static_cast<std::uint16_t>(inFlag);
+                        m_modifiers              = static_cast<Chicane::Input::KeyboardButtonModifier>(bits | mask);
+                    }
+                );
+                inController->bindEvent(
+                    inButton,
+                    Chicane::Input::Status::Released,
+                    [this, listening, inFlag]()
+                    {
+                        if (!listening || !*listening)
+                        {
+                            return;
+                        }
 
-                                            const std::uint16_t bits = static_cast<std::uint16_t>(m_modifiers);
-                                            const std::uint16_t mask = static_cast<std::uint16_t>(inFlag);
-                                            m_modifiers = static_cast<Chicane::Input::KeyboardButtonModifier>(
-                                                bits & static_cast<std::uint16_t>(~mask));
-                                        });
+                        const std::uint16_t bits = static_cast<std::uint16_t>(m_modifiers);
+                        const std::uint16_t mask = static_cast<std::uint16_t>(inFlag);
+                        m_modifiers              = static_cast<Chicane::Input::KeyboardButtonModifier>(
+                            bits & static_cast<std::uint16_t>(~mask)
+                        );
+                    }
+                );
             };
 
             bindModifier(Chicane::Input::KeyboardButton::LAlt, Chicane::Input::KeyboardButtonModifier::LeftAlt);
             bindModifier(Chicane::Input::KeyboardButton::RAlt, Chicane::Input::KeyboardButtonModifier::RightAlt);
 
-            inController->bindEvent(Chicane::Input::MouseButton::Left,
-                                    Chicane::Input::Status::Pressed,
-                                    [this, listening]()
-                                    {
-                                        if (!listening || !*listening)
-                                        {
-                                            return;
-                                        }
+            inController->bindEvent(
+                Chicane::Input::MouseButton::Left,
+                Chicane::Input::Status::Pressed,
+                [this, listening]()
+                {
+                    if (!listening || !*listening)
+                    {
+                        return;
+                    }
 
-                                        m_bIsLeft = true;
+                    m_bIsLeft = true;
 
-                                        if (Chicane::Controller* controller =
-                                                Tool::sInstance().getController())
-                                        {
-                                            m_cursor = controller->getPointer();
-                                        }
+                    if (Chicane::Controller* controller = Tool::sInstance().getController())
+                    {
+                        m_cursor = controller->getPointer();
+                    }
 
-                                        pickAt(m_cursor);
-                                    });
-            inController->bindEvent(Chicane::Input::MouseButton::Left,
-                                    Chicane::Input::Status::Released,
-                                    [this, listening]()
-                                    {
-                                        if (!listening || !*listening)
-                                        {
-                                            return;
-                                        }
+                    pickAt(m_cursor);
+                }
+            );
+            inController->bindEvent(
+                Chicane::Input::MouseButton::Left,
+                Chicane::Input::Status::Released,
+                [this, listening]()
+                {
+                    if (!listening || !*listening)
+                    {
+                        return;
+                    }
 
-                                        m_bIsLeft = false;
-                                    });
+                    m_bIsLeft = false;
+                }
+            );
         }
 
         void Viewport::refreshAttributes()
@@ -420,8 +432,10 @@ namespace Editor
             session->setInstance(&instance);
             instance.addScriptView(session.get());
             session->setId("session");
-            session->style.set(Chicane::Grid::Style::POSITION_ATTRIBUTE_NAME,
-                               Chicane::Grid::Style::POSITION_TYPE_ABSOLUTE);
+            session->style.set(
+                Chicane::Grid::Style::POSITION_ATTRIBUTE_NAME,
+                Chicane::Grid::Style::POSITION_TYPE_ABSOLUTE
+            );
             session->style.set(Chicane::Grid::Style::WIDTH_ATTRIBUTE_NAME, "100%");
             session->style.set(Chicane::Grid::Style::HEIGHT_ATTRIBUTE_NAME, "100%");
 
@@ -898,9 +912,11 @@ namespace Editor
 
             try
             {
-                return Chicane::Vec3(std::stof(parts.at(0).trim().toStandard()),
-                                     std::stof(parts.at(1).trim().toStandard()),
-                                     std::stof(parts.at(2).trim().toStandard()));
+                return Chicane::Vec3(
+                    std::stof(parts.at(0).trim().toStandard()),
+                    std::stof(parts.at(1).trim().toStandard()),
+                    std::stof(parts.at(2).trim().toStandard())
+                );
             }
             catch (const std::exception&)
             {
@@ -960,9 +976,9 @@ namespace Editor
             ioField.text = formatVec3(ioField.vector);
         }
 
-        static void applyTransformAttribute(Chicane::Object&      inItem,
-                                            const AttributeField& inField,
-                                            CoordinateSpace       inSpace)
+        static void applyTransformAttribute(
+            Chicane::Object& inItem, const AttributeField& inField, CoordinateSpace inSpace
+        )
         {
             const bool bIsRelative             = inSpace == CoordinateSpace::Relative;
             const bool bNameMatchesTranslation = static_cast<bool>(inField.name.equals("translation"));
@@ -1077,10 +1093,12 @@ namespace Editor
             Chicane::Track::applyField(inItem, inField.name, value);
         }
 
-        static void syncAttributeField(Chicane::Object&                   inItem,
-                                       const Chicane::ReflectionTypeInfo& inType,
-                                       AttributeField&                    ioField,
-                                       CoordinateSpace                    inSpace)
+        static void syncAttributeField(
+            Chicane::Object&                   inItem,
+            const Chicane::ReflectionTypeInfo& inType,
+            AttributeField&                    ioField,
+            CoordinateSpace                    inSpace
+        )
         {
             if (isCoordinateSpaceAttribute(ioField.name))
             {
@@ -1219,13 +1237,15 @@ namespace Editor
             group->fields.push_back(inField);
         }
 
-        static void collectAttributeFields(AttributeGroup::List&              ioGroups,
-                                           Chicane::Object&                   inItem,
-                                           const Chicane::ReflectionTypeInfo& inRoot,
-                                           const Chicane::ReflectionTypeInfo& inType,
-                                           const Chicane::String&             inPrefix,
-                                           const Chicane::String&             inFallbackGroup,
-                                           CoordinateSpace                    inSpace)
+        static void collectAttributeFields(
+            AttributeGroup::List&              ioGroups,
+            Chicane::Object&                   inItem,
+            const Chicane::ReflectionTypeInfo& inRoot,
+            const Chicane::ReflectionTypeInfo& inType,
+            const Chicane::String&             inPrefix,
+            const Chicane::String&             inFallbackGroup,
+            CoordinateSpace                    inSpace
+        )
         {
             for (const Chicane::ReflectionFieldInfo& info : inType.fields)
             {
@@ -1470,9 +1490,11 @@ namespace Editor
                     if (bColorStartsTextOrColorStartsRgb)
                     {
                         const Chicane::Color::Rgba rgba = Chicane::Color::toRgba(color);
-                        field.vector                    = Chicane::Vec3(static_cast<float>(rgba.r) / 255.0f,
-                                                                        static_cast<float>(rgba.g) / 255.0f,
-                                                                        static_cast<float>(rgba.b) / 255.0f);
+                        field.vector                    = Chicane::Vec3(
+                            static_cast<float>(rgba.r) / 255.0f,
+                            static_cast<float>(rgba.g) / 255.0f,
+                            static_cast<float>(rgba.b) / 255.0f
+                        );
                     }
 
                     if (!bColorStartsTextOrColorStartsRgb)
@@ -1572,13 +1594,15 @@ namespace Editor
                 return;
             }
 
-            collectAttributeFields(attributeGroups,
-                                   *subject(),
-                                   *m_attributesType,
-                                   *m_attributesType,
-                                   {},
-                                   {},
-                                   m_coordinateSpace);
+            collectAttributeFields(
+                attributeGroups,
+                *subject(),
+                *m_attributesType,
+                *m_attributesType,
+                {},
+                {},
+                m_coordinateSpace
+            );
             insertCoordinateSpaceField(attributeGroups, m_coordinateSpace);
         }
 

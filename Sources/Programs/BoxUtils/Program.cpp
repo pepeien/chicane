@@ -148,9 +148,10 @@ void Program::onExec(const Chicane::ProgramParam& inParam)
             id = source.stem().toString();
         }
 
-        const Chicane::FileSystem::Path output(inParam.getOption(OUTPUT_OPTION_NAME)
-                                                   ? inParam.getOption(OUTPUT_OPTION_NAME)->getValue()
-                                                   : Chicane::String());
+        const Chicane::FileSystem::Path output(
+            inParam.getOption(OUTPUT_OPTION_NAME) ? inParam.getOption(OUTPUT_OPTION_NAME)->getValue()
+                                                  : Chicane::String()
+        );
 
         createFromGltf(id, source, output);
 
@@ -229,9 +230,11 @@ void Program::onExec(const Chicane::ProgramParam& inParam)
     }
 }
 
-void Program::createFont(const Chicane::String&                    inId,
-                         const Chicane::ProgramParam::Positionals& inSources,
-                         const Chicane::FileSystem::Path&          inOutput)
+void Program::createFont(
+    const Chicane::String&                    inId,
+    const Chicane::ProgramParam::Positionals& inSources,
+    const Chicane::FileSystem::Path&          inOutput
+)
 {
     if (inSources.empty())
     {
@@ -261,9 +264,11 @@ void Program::createFont(const Chicane::String&                    inId,
     asset.saveXML();
 }
 
-void Program::createMesh(const Chicane::String&                    inId,
-                         const Chicane::ProgramParam::Positionals& inSources,
-                         const Chicane::FileSystem::Path&          inOutput)
+void Program::createMesh(
+    const Chicane::String&                    inId,
+    const Chicane::ProgramParam::Positionals& inSources,
+    const Chicane::FileSystem::Path&          inOutput
+)
 {
     std::unordered_map<Chicane::Box::AssetType, std::vector<Chicane::FileSystem::Path>> sources = {
         {Chicane::Box::AssetType::Animation, {}},
@@ -293,15 +298,17 @@ void Program::createMesh(const Chicane::String&                    inId,
     const std::vector<Chicane::FileSystem::Path>& models = sources.at(Chicane::Box::AssetType::Model);
     if (models.empty())
     {
-        throw std::runtime_error("The Mesh [" + Chicane::Box::getTypeTag(Chicane::Box::AssetType::Model) +
-                                 "] reference file is missing");
+        throw std::runtime_error(
+            "The Mesh [" + Chicane::Box::getTypeTag(Chicane::Box::AssetType::Model) + "] reference file is missing"
+        );
     }
 
     const std::vector<Chicane::FileSystem::Path>& textures = sources.at(Chicane::Box::AssetType::Texture);
     if (textures.empty())
     {
-        throw std::runtime_error("The Mesh [" + Chicane::Box::getTypeTag(Chicane::Box::AssetType::Texture) +
-                                 "] reference file is missing");
+        throw std::runtime_error(
+            "The Mesh [" + Chicane::Box::getTypeTag(Chicane::Box::AssetType::Texture) + "] reference file is missing"
+        );
     }
 
     Chicane::FileSystem::Path output = inOutput;
@@ -322,8 +329,9 @@ void Program::createMesh(const Chicane::String&                    inId,
 
     if (modelGroups.empty())
     {
-        throw std::runtime_error("The Mesh [" + Chicane::Box::getTypeTag(Chicane::Box::AssetType::Model) +
-                                 "] groups are missing");
+        throw std::runtime_error(
+            "The Mesh [" + Chicane::Box::getTypeTag(Chicane::Box::AssetType::Model) + "] groups are missing"
+        );
     }
 
     Chicane::Box::Texture    texture(textures.at(0));
@@ -406,9 +414,11 @@ void Program::createMesh(const Chicane::String&                    inId,
     asset.saveXML();
 }
 
-void Program::createModel(const Chicane::String&                    inId,
-                          const Chicane::ProgramParam::Positionals& inSources,
-                          const Chicane::FileSystem::Path&          inOutput)
+void Program::createModel(
+    const Chicane::String&                    inId,
+    const Chicane::ProgramParam::Positionals& inSources,
+    const Chicane::FileSystem::Path&          inOutput
+)
 {
     if (inSources.empty())
     {
@@ -441,9 +451,9 @@ void Program::createModel(const Chicane::String&                    inId,
 
 namespace
 {
-    Chicane::FileSystem::Path skyTexturePath(const Chicane::FileSystem::Path& inDirectory,
-                                             const Chicane::String&           inId,
-                                             const Chicane::String&           inSuffix)
+    Chicane::FileSystem::Path skyTexturePath(
+        const Chicane::FileSystem::Path& inDirectory, const Chicane::String& inId, const Chicane::String& inSuffix
+    )
     {
         Chicane::String filename = inId;
         if (!inSuffix.isEmpty())
@@ -467,9 +477,11 @@ namespace
         }
     }
 
-    Chicane::FileSystem::Path writeSkyTexture(const Chicane::String&           inId,
-                                              const Chicane::FileSystem::Path& inSource,
-                                              const Chicane::FileSystem::Path& inOutput)
+    Chicane::FileSystem::Path writeSkyTexture(
+        const Chicane::String&           inId,
+        const Chicane::FileSystem::Path& inSource,
+        const Chicane::FileSystem::Path& inOutput
+    )
     {
         Chicane::Box::Texture asset(inOutput);
         asset.setId(inId);
@@ -480,9 +492,9 @@ namespace
         return asset.getFilepath();
     }
 
-    Chicane::FileSystem::Path writeSkyTexture(const Chicane::String&           inId,
-                                              const Chicane::Image&            inImage,
-                                              const Chicane::FileSystem::Path& inOutput)
+    Chicane::FileSystem::Path writeSkyTexture(
+        const Chicane::String& inId, const Chicane::Image& inImage, const Chicane::FileSystem::Path& inOutput
+    )
     {
         Chicane::Box::Texture asset(inOutput);
         asset.setId(inId);
@@ -504,30 +516,34 @@ namespace
             throw std::runtime_error("The sky cube image does not contain a complete set of faces");
         }
 
-        std::vector<unsigned char> pixels(static_cast<std::size_t>(inSize) * static_cast<std::size_t>(inSize) *
-                                          channels);
-        const unsigned char*       source = inImage.getPixels();
+        std::vector<unsigned char> pixels(
+            static_cast<std::size_t>(inSize) * static_cast<std::size_t>(inSize) * channels
+        );
+        const unsigned char* source = inImage.getPixels();
         for (int row = 0; row < inSize; row++)
         {
-            std::memcpy(pixels.data() + static_cast<std::size_t>(row) * inSize * channels,
-                        source + (static_cast<std::size_t>(inY + row) * width + inX) * channels,
-                        static_cast<std::size_t>(inSize) * channels);
+            std::memcpy(
+                pixels.data() + static_cast<std::size_t>(row) * inSize * channels,
+                source + (static_cast<std::size_t>(inY + row) * width + inX) * channels,
+                static_cast<std::size_t>(inSize) * channels
+            );
         }
 
         return Chicane::Image(pixels.data(), inSize, inSize, channels, inImage.getFormat());
     }
 
-    std::vector<Chicane::FileSystem::Path> splitCubeImage(const Chicane::String&           inId,
-                                                          const Chicane::Image&            inImage,
-                                                          const Chicane::FileSystem::Path& inDirectory)
+    std::vector<Chicane::FileSystem::Path> splitCubeImage(
+        const Chicane::String& inId, const Chicane::Image& inImage, const Chicane::FileSystem::Path& inDirectory
+    )
     {
         const int                          width  = inImage.getWidth();
         const int                          height = inImage.getHeight();
         int                                face   = 0;
         std::array<std::pair<int, int>, 6> cells  = {};
 
-        const bool bHorizontalCross = static_cast<bool>(width > 0 && height > 0 && (width % 4) == 0 &&
-                                                        (height % 3) == 0 && (width / 4) == (height / 3));
+        const bool bHorizontalCross = static_cast<bool>(
+            width > 0 && height > 0 && (width % 4) == 0 && (height % 3) == 0 && (width / 4) == (height / 3)
+        );
 
         if (bHorizontalCross)
         {
@@ -574,12 +590,14 @@ namespace
             return {};
         }
 
-        static const std::array<Chicane::Box::SkySide, 6> sides = {Chicane::Box::SkySide::Right,
-                                                                   Chicane::Box::SkySide::Left,
-                                                                   Chicane::Box::SkySide::Front,
-                                                                   Chicane::Box::SkySide::Back,
-                                                                   Chicane::Box::SkySide::Up,
-                                                                   Chicane::Box::SkySide::Down};
+        static const std::array<Chicane::Box::SkySide, 6> sides = {
+            Chicane::Box::SkySide::Right,
+            Chicane::Box::SkySide::Left,
+            Chicane::Box::SkySide::Front,
+            Chicane::Box::SkySide::Back,
+            Chicane::Box::SkySide::Up,
+            Chicane::Box::SkySide::Down
+        };
 
         std::vector<Chicane::FileSystem::Path> textures;
         textures.reserve(sides.size());
@@ -599,9 +617,11 @@ namespace
     }
 }
 
-void Program::createSky(const Chicane::String&                    inId,
-                        const Chicane::ProgramParam::Positionals& inSources,
-                        const Chicane::FileSystem::Path&          inOutput)
+void Program::createSky(
+    const Chicane::String&                    inId,
+    const Chicane::ProgramParam::Positionals& inSources,
+    const Chicane::FileSystem::Path&          inOutput
+)
 {
     std::vector<Chicane::FileSystem::Path> models;
     std::vector<Chicane::FileSystem::Path> textures;
@@ -675,12 +695,14 @@ void Program::createSky(const Chicane::String&                    inId,
 
     if (bTexturesEmptyAndImagesEmpty)
     {
-        static const std::array<Chicane::Box::SkySide, 6> sides = {Chicane::Box::SkySide::Right,
-                                                                   Chicane::Box::SkySide::Left,
-                                                                   Chicane::Box::SkySide::Front,
-                                                                   Chicane::Box::SkySide::Back,
-                                                                   Chicane::Box::SkySide::Up,
-                                                                   Chicane::Box::SkySide::Down};
+        static const std::array<Chicane::Box::SkySide, 6> sides = {
+            Chicane::Box::SkySide::Right,
+            Chicane::Box::SkySide::Left,
+            Chicane::Box::SkySide::Front,
+            Chicane::Box::SkySide::Back,
+            Chicane::Box::SkySide::Up,
+            Chicane::Box::SkySide::Down
+        };
 
         for (std::size_t index = 0; index < images.size(); index++)
         {
@@ -712,22 +734,25 @@ void Program::createSky(const Chicane::String&                    inId,
 
     if (textures.empty())
     {
-        throw std::runtime_error("The Sky [" + Chicane::Box::getTypeTag(Chicane::Box::AssetType::Texture) +
-                                 "] reference files are missing");
+        throw std::runtime_error(
+            "The Sky [" + Chicane::Box::getTypeTag(Chicane::Box::AssetType::Texture) + "] reference files are missing"
+        );
     }
 
     const Chicane::Box::SkyKind kind =
         textures.size() == 1 ? Chicane::Box::SkyKind::Panorama : Chicane::Box::SkyKind::Cube;
     const Chicane::FileSystem::Path modelPath =
-        models.empty()
-            ? Chicane::FileSystem::Path(kind == Chicane::Box::SkyKind::Panorama ? Chicane::Box::Sky::DOME_SOURCE
-                                                                                : Chicane::Box::Sky::BOX_SOURCE)
-            : models.front();
+        models.empty() ? Chicane::FileSystem::Path(
+                             kind == Chicane::Box::SkyKind::Panorama ? Chicane::Box::Sky::DOME_SOURCE
+                                                                     : Chicane::Box::Sky::BOX_SOURCE
+                         )
+                       : models.front();
 
     if (!Chicane::FileSystem::exists(modelPath))
     {
-        throw std::runtime_error("The Sky [" + Chicane::Box::getTypeTag(Chicane::Box::AssetType::Model) +
-                                 "] reference file is missing");
+        throw std::runtime_error(
+            "The Sky [" + Chicane::Box::getTypeTag(Chicane::Box::AssetType::Model) + "] reference file is missing"
+        );
     }
 
     Chicane::Box::Sky asset(output);
@@ -761,8 +786,9 @@ void Program::createSky(const Chicane::String&                    inId,
     Chicane::Box::ModelParsed::Map modelGroups = model.getData();
     if (modelGroups.empty())
     {
-        throw std::runtime_error("The Sky [" + Chicane::Box::getTypeTag(Chicane::Box::AssetType::Model) +
-                                 "] groups are missing");
+        throw std::runtime_error(
+            "The Sky [" + Chicane::Box::getTypeTag(Chicane::Box::AssetType::Model) + "] groups are missing"
+        );
     }
 
     asset.setKind(kind);
@@ -796,9 +822,11 @@ void Program::createSky(const Chicane::String&                    inId,
     asset.saveXML();
 }
 
-void Program::createTexture(const Chicane::String&                    inId,
-                            const Chicane::ProgramParam::Positionals& inSources,
-                            const Chicane::FileSystem::Path&          inOutput)
+void Program::createTexture(
+    const Chicane::String&                    inId,
+    const Chicane::ProgramParam::Positionals& inSources,
+    const Chicane::FileSystem::Path&          inOutput
+)
 {
     if (inSources.empty())
     {
@@ -828,9 +856,11 @@ void Program::createTexture(const Chicane::String&                    inId,
     asset.saveXML();
 }
 
-void Program::createMaterial(const Chicane::String&                    inId,
-                             const Chicane::ProgramParam::Positionals& inSources,
-                             const Chicane::FileSystem::Path&          inOutput)
+void Program::createMaterial(
+    const Chicane::String&                    inId,
+    const Chicane::ProgramParam::Positionals& inSources,
+    const Chicane::FileSystem::Path&          inOutput
+)
 {
     if (inSources.empty())
     {
@@ -863,9 +893,11 @@ void Program::createMaterial(const Chicane::String&                    inId,
     embedPreview(output);
 }
 
-void Program::createSound(const Chicane::String&                    inId,
-                          const Chicane::ProgramParam::Positionals& inSources,
-                          const Chicane::FileSystem::Path&          inOutput)
+void Program::createSound(
+    const Chicane::String&                    inId,
+    const Chicane::ProgramParam::Positionals& inSources,
+    const Chicane::FileSystem::Path&          inOutput
+)
 {
     if (inSources.empty())
     {
@@ -895,9 +927,11 @@ void Program::createSound(const Chicane::String&                    inId,
     asset.saveXML();
 }
 
-void Program::createSkeleton(const Chicane::String&                    inId,
-                             const Chicane::ProgramParam::Positionals& inSources,
-                             const Chicane::FileSystem::Path&          inOutput)
+void Program::createSkeleton(
+    const Chicane::String&                    inId,
+    const Chicane::ProgramParam::Positionals& inSources,
+    const Chicane::FileSystem::Path&          inOutput
+)
 {
     Chicane::FileSystem::Path output = inOutput;
 
@@ -946,9 +980,9 @@ void Program::createSkeleton(const Chicane::String&                    inId,
     asset.saveXML();
 }
 
-void Program::createEffect(const Chicane::String& inId,
-                           const Chicane::ProgramParam::Positionals&,
-                           const Chicane::FileSystem::Path& inOutput)
+void Program::createEffect(
+    const Chicane::String& inId, const Chicane::ProgramParam::Positionals&, const Chicane::FileSystem::Path& inOutput
+)
 {
     Chicane::FileSystem::Path output = inOutput;
 
@@ -965,9 +999,11 @@ void Program::createEffect(const Chicane::String& inId,
     asset.saveXML();
 }
 
-void Program::createAnimation(const Chicane::String&                    inId,
-                              const Chicane::ProgramParam::Positionals& inSources,
-                              const Chicane::FileSystem::Path&          inOutput)
+void Program::createAnimation(
+    const Chicane::String&                    inId,
+    const Chicane::ProgramParam::Positionals& inSources,
+    const Chicane::FileSystem::Path&          inOutput
+)
 {
     if (inSources.empty())
     {
@@ -994,8 +1030,9 @@ void Program::createAnimation(const Chicane::String&                    inId,
 
     if (!skeleton)
     {
-        throw std::runtime_error(gltf ? "The animation skeleton file is missing"
-                                      : "The animation source must be a skeleton or a glTF file");
+        throw std::runtime_error(
+            gltf ? "The animation skeleton file is missing" : "The animation source must be a skeleton or a glTF file"
+        );
     }
 
     if (!Chicane::FileSystem::exists(*skeleton))
@@ -1034,8 +1071,9 @@ void Program::createAnimation(const Chicane::String&                    inId,
 
         if (tracks.empty())
         {
-            throw std::runtime_error("Animation [" + inId.toStandard() + "] has no tracks on skeleton [" +
-                                     bones.getId().toStandard() + "]");
+            throw std::runtime_error(
+                "Animation [" + inId.toStandard() + "] has no tracks on skeleton [" + bones.getId().toStandard() + "]"
+            );
         }
 
         clip.tracks = std::move(tracks);
@@ -1100,9 +1138,9 @@ static void logGenerated(const Chicane::FileSystem::Path& inPath)
     std::cout << "Generated [" << inPath.toString() << "]" << std::endl;
 }
 
-void Program::createFromGltf(const Chicane::String&           inId,
-                             const Chicane::FileSystem::Path& inSource,
-                             const Chicane::FileSystem::Path& inOutput)
+void Program::createFromGltf(
+    const Chicane::String& inId, const Chicane::FileSystem::Path& inSource, const Chicane::FileSystem::Path& inOutput
+)
 {
     if (inSource.isEmpty())
     {
@@ -1194,25 +1232,26 @@ void Program::bakePreviews(const Chicane::FileSystem::Path& inRoot)
         }
     }
 
-    Chicane::WorkerPool::sParallel(textureAssets.size(),
-                                   [&textureAssets](std::size_t index)
-                                   {
-                                       const Chicane::FileSystem::Path& inPath = textureAssets[index];
-                                       try
-                                       {
-                                           Chicane::Box::Texture texture(inPath);
-                                           if (texture.bakeMips())
-                                           {
-                                               texture.saveXML();
-                                               std::cout << "Baked mips for [" << inPath.toString() << "]" << std::endl;
-                                           }
-                                       }
-                                       catch (const std::exception& exception)
-                                       {
-                                           std::cerr << "Failed to bake mips for [" << inPath.toString()
-                                                     << "]: " << exception.what() << std::endl;
-                                       }
-                                   });
+    Chicane::WorkerPool::sParallel(
+        textureAssets.size(),
+        [&textureAssets](std::size_t index)
+        {
+            const Chicane::FileSystem::Path& inPath = textureAssets[index];
+            try
+            {
+                Chicane::Box::Texture texture(inPath);
+                if (texture.bakeMips())
+                {
+                    texture.saveXML();
+                    std::cout << "Baked mips for [" << inPath.toString() << "]" << std::endl;
+                }
+            }
+            catch (const std::exception& exception)
+            {
+                std::cerr << "Failed to bake mips for [" << inPath.toString() << "]: " << exception.what() << std::endl;
+            }
+        }
+    );
 
     auto bakeCpu = [](const Chicane::FileSystem::Path& inPath)
     {
@@ -1235,8 +1274,10 @@ void Program::bakePreviews(const Chicane::FileSystem::Path& inRoot)
         }
     };
 
-    Chicane::WorkerPool::sParallel(cpuAssets.size(),
-                                   [&cpuAssets, &bakeCpu](std::size_t index) { bakeCpu(cpuAssets[index]); });
+    Chicane::WorkerPool::sParallel(
+        cpuAssets.size(),
+        [&cpuAssets, &bakeCpu](std::size_t index) { bakeCpu(cpuAssets[index]); }
+    );
 
     if (runtimeAssets.empty())
     {

@@ -54,7 +54,7 @@ namespace Chicane
             if (!m_bIsCoordinator)
             {
                 m_bIsCoordinator = true;
-                bShouldStart   = true;
+                bShouldStart     = true;
             }
         }
 

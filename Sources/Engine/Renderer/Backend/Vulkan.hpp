@@ -31,9 +31,9 @@ namespace Chicane
             ~VulkanBackend();
 
         public:
-            bool captureScreen(std::uint32_t&              outWidth,
-                               std::uint32_t&              outHeight,
-                               std::vector<unsigned char>& outRgba) override;
+            bool captureScreen(
+                std::uint32_t& outWidth, std::uint32_t& outHeight, std::vector<unsigned char>& outRgba
+            ) override;
             RHI::Viewport getRHIViewport(Layer* inLayer) const override;
             RHI::Scissor getRHIScissor(Layer* inLayer) const override;
 
@@ -94,47 +94,47 @@ namespace Chicane
             void bindScreenTarget(const VulkanImageInfo& inTarget);
 
         public:
-            RHI::FullscreenPass bloom;
+            RHI::FullscreenPass                         bloom;
             // Instance
-            vk::Instance instance;
+            vk::Instance                                instance;
             // Devices
-            vk::PhysicalDevice physicalDevice;
-            vk::Device         logicalDevice;
-            VulkanAllocator    allocator;
+            vk::PhysicalDevice                          physicalDevice;
+            vk::Device                                  logicalDevice;
+            VulkanAllocator                             allocator;
             // Surface
-            vk::SurfaceKHR surface;
+            vk::SurfaceKHR                              surface;
             // Queues
-            vk::Queue graphicsQueue;
+            vk::Queue                                   graphicsQueue;
             // Command
-            vk::CommandBuffer mainCommandBuffer;
+            vk::CommandBuffer                           mainCommandBuffer;
             // Swap Chain
-            VulkanSwapchainBundle swapchain;
+            VulkanSwapchainBundle                       swapchain;
             // Frames
-            std::vector<VulkanFrame> frames;
+            std::vector<VulkanFrame>                    frames;
             // Textures
             VulkanDescriptorBundle                      textureDescriptor;
             std::vector<vk::DescriptorSet>              textureDescriptorSets;
             std::vector<std::shared_ptr<VulkanTexture>> textures;
 
         private:
-            bool              m_bIsTimestampsEnabled;
+            bool                       m_bIsTimestampsEnabled;
             // Frame
-            std::uint32_t m_currentFrameIndex;
-            std::uint32_t m_lastImageIndex;
+            std::uint32_t              m_currentFrameIndex;
+            std::uint32_t              m_lastImageIndex;
             // Instance
-            vk::DispatchLoaderDynamic m_dispatcher;
+            vk::DispatchLoaderDynamic  m_dispatcher;
             // Debug
             vk::DebugUtilsMessengerEXT m_debugMessenger;
             // Queues
-            vk::Queue m_presentQueue;
+            vk::Queue                  m_presentQueue;
             // Command
-            vk::CommandPool m_mainCommandPool;
+            vk::CommandPool            m_mainCommandPool;
             // GPU timing
-            vk::QueryPool     m_timestampQueryPool;
-            float             m_timestampPeriod;
-            std::vector<bool> m_timestampSubmitted;
-            RHI::Frame        m_rhiFrame;
-            RHI::Sampler      m_linearSampler;
+            vk::QueryPool              m_timestampQueryPool;
+            float                      m_timestampPeriod;
+            std::vector<bool>          m_timestampSubmitted;
+            RHI::Frame                 m_rhiFrame;
+            RHI::Sampler               m_linearSampler;
         };
     }
 }

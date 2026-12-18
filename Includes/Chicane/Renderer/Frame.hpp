@@ -81,19 +81,22 @@ namespace Chicane
             // View
             View                     m_camera = {};
             Light::List              m_lights = {};
+
             // Poly
             DrawPoly::Map            m_polys = {};
+
             // Batches
             DrawPoly::List           m_2DBatches = {};
+
             // Instances
-            DrawPoly3DInstance::Map  m_3DInstances     = {};
-            DrawPoly3DInstance::List m_3DInstancesFlat = {};
-            DrawPoly2DInstance::List m_2DInstances     = {};
-            DrawSkyInstance          m_skyInstance     = {};
-            DrawParticle::List       m_particles       = {};
+            DrawPoly3DInstance::Map  m_3DInstances       = {};
+            DrawPoly3DInstance::List m_3DInstancesFlat   = {};
+            DrawPoly2DInstance::List m_2DInstances       = {};
+            DrawSkyInstance          m_skyInstance       = {};
+            DrawParticle::List       m_particles         = {};
             Vertex::List             m_immediateVertices = {};
             Vertex::Indices          m_immediateIndices  = {};
-            RendererFeature          m_features = RendererFeature::Default;
+            RendererFeature          m_features          = RendererFeature::Default;
         };
     }
 }

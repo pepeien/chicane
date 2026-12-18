@@ -11,6 +11,10 @@ namespace Editor
     class Vec3 : public Chicane::Grid::Container
     {
     public:
+        static constexpr inline const char* VALUE_ATTRIBUTE_NAME    = "value";
+        static constexpr inline const char* ON_INPUT_ATTRIBUTE_NAME = "onInput";
+
+    public:
         CH_CONSTRUCTOR()
         Vec3(const Chicane::XmlNode& inNode);
 
@@ -29,8 +33,6 @@ namespace Editor
         void emitInput();
 
     public:
-        static constexpr inline const char* VALUE_ATTRIBUTE_NAME    = "value";
-        static constexpr inline const char* ON_INPUT_ATTRIBUTE_NAME = "onInput";
         CH_FIELD()
         Chicane::Vec3 value;
     };

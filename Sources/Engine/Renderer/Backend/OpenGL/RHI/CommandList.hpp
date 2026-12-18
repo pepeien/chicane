@@ -9,7 +9,6 @@ namespace Chicane
     {
         class CHICANE_RENDERER OpenGLRHICommandList : public RHI::CommandList
         {
-
         public:
             explicit OpenGLRHICommandList(OpenGLRHIDevice* inDevice);
 

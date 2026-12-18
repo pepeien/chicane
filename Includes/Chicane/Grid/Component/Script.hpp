@@ -22,6 +22,9 @@ namespace Chicane
         class CHICANE_GRID ComponentScript
         {
         public:
+            static constexpr inline const char* EXTENSION = ".flag";
+
+        public:
             explicit ComponentScript(Component* inHost);
             ~ComponentScript();
 
@@ -43,9 +46,6 @@ namespace Chicane
         private:
             void bind();
             void clearSubscriptions();
-
-        public:
-            static constexpr inline const char* EXTENSION = ".flag";
 
         private:
             bool                                     m_bIsClosing;

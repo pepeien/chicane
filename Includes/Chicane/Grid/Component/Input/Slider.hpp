@@ -15,6 +15,14 @@ namespace Chicane
         class CHICANE_GRID InputSlider : public Container
         {
         public:
+            static constexpr inline const char* TAG_ID                  = "Input::Slider";
+            static constexpr inline const char* VALUE_ATTRIBUTE_NAME    = "value";
+            static constexpr inline const char* MIN_ATTRIBUTE_NAME      = "min";
+            static constexpr inline const char* MAX_ATTRIBUTE_NAME      = "max";
+            static constexpr inline const char* STEP_ATTRIBUTE_NAME     = "step";
+            static constexpr inline const char* ON_INPUT_ATTRIBUTE_NAME = "onInput";
+
+        public:
             CH_CONSTRUCTOR()
             InputSlider(const XmlNode& inNode);
 
@@ -37,12 +45,6 @@ namespace Chicane
             void refreshPercentage();
 
         public:
-            static constexpr inline const char* TAG_ID = "Input::Slider";
-            static constexpr inline const char* VALUE_ATTRIBUTE_NAME    = "value";
-            static constexpr inline const char* MIN_ATTRIBUTE_NAME      = "min";
-            static constexpr inline const char* MAX_ATTRIBUTE_NAME      = "max";
-            static constexpr inline const char* STEP_ATTRIBUTE_NAME     = "step";
-            static constexpr inline const char* ON_INPUT_ATTRIBUTE_NAME = "onInput";
             CH_FIELD()
             float value;
             CH_FIELD()

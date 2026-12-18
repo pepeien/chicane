@@ -20,6 +20,10 @@ namespace Editor
     class ExplorerItem : public Chicane::Grid::Button
     {
     public:
+        // Tag
+        static constexpr inline const char* TAG_ID = "Editor::ExplorerItem";
+
+    public:
         CH_CONSTRUCTOR()
         ExplorerItem(const Chicane::XmlNode& inNode);
 
@@ -59,8 +63,6 @@ namespace Editor
         void restyleChildren();
 
     public:
-        // Tag
-        static constexpr inline const char* TAG_ID = "Editor::ExplorerItem";
         CH_FIELD()
         ExplorerItemKind kind;
         CH_FIELD()

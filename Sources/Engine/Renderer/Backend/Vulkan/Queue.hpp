@@ -11,15 +11,19 @@ namespace Chicane
     {
         namespace VulkanQueue
         {
-            CHICANE_RENDERER void initGraphicsQueue(vk::Queue&                outQueue,
-                                                    const vk::PhysicalDevice& inPhysicalDevice,
-                                                    const vk::Device&         inLogicalDevice,
-                                                    const vk::SurfaceKHR&     inSurface);
+            CHICANE_RENDERER void initGraphicsQueue(
+                vk::Queue&                outQueue,
+                const vk::PhysicalDevice& inPhysicalDevice,
+                const vk::Device&         inLogicalDevice,
+                const vk::SurfaceKHR&     inSurface
+            );
 
-            CHICANE_RENDERER void initPresentQueue(vk::Queue&                outQueue,
-                                                   const vk::PhysicalDevice& inPhysicalDevice,
-                                                   const vk::Device&         inLogicalDevice,
-                                                   const vk::SurfaceKHR&     inSurface);
+            CHICANE_RENDERER void initPresentQueue(
+                vk::Queue&                outQueue,
+                const vk::PhysicalDevice& inPhysicalDevice,
+                const vk::Device&         inLogicalDevice,
+                const vk::SurfaceKHR&     inSurface
+            );
         }
     }
 }

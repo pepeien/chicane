@@ -29,7 +29,6 @@ namespace Editor
 {
     struct ImportNotice
     {
-
     public:
         bool                      bError = false;
         Chicane::FileSystem::Path path;
@@ -75,10 +74,12 @@ namespace Editor
           bHasStage(false),
           bHasPreviewShape(false),
           previewShape(ViewerScene::PREVIEW_SHAPE_SHADER_BALL),
-          previewShapes({ViewerScene::PREVIEW_SHAPE_SHADER_BALL,
-                         ViewerScene::PREVIEW_SHAPE_SPHERE,
-                         ViewerScene::PREVIEW_SHAPE_TORUS,
-                         ViewerScene::PREVIEW_SHAPE_CUBE}),
+          previewShapes(
+              {ViewerScene::PREVIEW_SHAPE_SHADER_BALL,
+               ViewerScene::PREVIEW_SHAPE_SPHERE,
+               ViewerScene::PREVIEW_SHAPE_TORUS,
+               ViewerScene::PREVIEW_SHAPE_CUBE}
+          ),
           assetPath(Chicane::String::sEmpty()),
           assetId(Chicane::String::sEmpty()),
           assetSource(Chicane::String::sEmpty()),
@@ -90,8 +91,10 @@ namespace Editor
     {
         import <DockHeader>();
 
-        load("Assets/Editor/UI/Components/Asset/Manager/Index.grid",
-             "Assets/Editor/UI/Components/Asset/Manager/Index.decal");
+        load(
+            "Assets/Editor/UI/Components/Asset/Manager/Index.grid",
+            "Assets/Editor/UI/Components/Asset/Manager/Index.decal"
+        );
 
         Prop::bind(this, SELECTED_FOLDER_ATTRIBUTE, selectedFolderPath);
         Prop::bind(this, SELECTED_ASSET_ATTRIBUTE, selectedAssetName);
@@ -115,8 +118,10 @@ namespace Editor
 
     void AssetManager::onCreateMaterial()
     {
-        createAsset(Chicane::Box::AssetType::Material,
-                    Chicane::Box::getTypeExtension(Chicane::Box::AssetType::Material));
+        createAsset(
+            Chicane::Box::AssetType::Material,
+            Chicane::Box::getTypeExtension(Chicane::Box::AssetType::Material)
+        );
     }
 
     void AssetManager::onCreateMesh()
@@ -228,11 +233,13 @@ namespace Editor
                             {
                                 g_imports.push({true, {}, "Import failed"});
                             }
-                        });
+                        }
+                    );
 
                     return;
                 }
-            });
+            }
+        );
     }
 
     void AssetManager::onPreviewShape(Chicane::String inValue)
@@ -339,7 +346,8 @@ namespace Editor
 
                     return;
                 }
-            });
+            }
+        );
     }
 
     void AssetManager::refreshFromExplorer()

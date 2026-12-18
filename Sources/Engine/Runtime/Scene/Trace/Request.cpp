@@ -51,6 +51,57 @@ namespace Chicane
         return Kerb::resolveObjectLayer(inPhysics.body.layer, inPhysics.body.motion);
     }
 
+    SceneTraceRequest SceneTraceRequest::Line(const Vec3& inOrigin, const Vec3& inDestination)
+    {
+        return sLine(inOrigin, inDestination);
+    }
+
+    SceneTraceRequest SceneTraceRequest::Rectangle(
+        const Vec3& inOrigin, const Vec3& inDestination, const Vec2& inHalfExtents
+    )
+    {
+        return sRectangle(inOrigin, inDestination, inHalfExtents);
+    }
+
+    SceneTraceRequest SceneTraceRequest::Cone(const Vec3& inOrigin, const Vec3& inDestination, float inAngle)
+    {
+        return sCone(inOrigin, inDestination, inAngle);
+    }
+
+    SceneTraceRequest SceneTraceRequest::Cylinder(const Vec3& inOrigin, const Vec3& inDestination, float inRadius)
+    {
+        return sCylinder(inOrigin, inDestination, inRadius);
+    }
+
+    SceneTraceRequest SceneTraceRequest::Pyramid(
+        const Vec3& inOrigin, const Vec3& inDestination, const Vec2& inHalfExtents
+    )
+    {
+        return sPyramid(inOrigin, inDestination, inHalfExtents);
+    }
+
+    SceneTraceRequest SceneTraceRequest::Box(const Vec3& inOrigin, const Vec3& inDestination, const Vec3& inHalfExtents)
+    {
+        return sBox(inOrigin, inDestination, inHalfExtents);
+    }
+
+    SceneTraceRequest SceneTraceRequest::Sphere(const Vec3& inOrigin, const Vec3& inDestination, float inRadius)
+    {
+        return sSphere(inOrigin, inDestination, inRadius);
+    }
+
+    SceneTraceRequest SceneTraceRequest::Mesh(
+        Box::Engine* inBox, const Vec3& inOrigin, const Vec3& inDestination, const FileSystem::Path& inMesh
+    )
+    {
+        if (!inBox)
+        {
+            return {};
+        }
+
+        return sMesh(*inBox, inOrigin, inDestination, inMesh);
+    }
+
     bool SceneTraceRequest::isValid() const
     {
         return shape && shape->isValid() && cellSize > FLT_EPSILON && getLength() > FLT_EPSILON;

@@ -15,6 +15,14 @@ namespace Chicane
         class CHICANE_GRID InputText : public Text
         {
         public:
+            // Tag
+            static constexpr inline const char* TAG_ID = "Input::Text";
+
+            // Attributes
+            static constexpr inline const char* VALUE_ATTRIBUTE_NAME    = "value";
+            static constexpr inline const char* ON_INPUT_ATTRIBUTE_NAME = "onInput";
+
+        public:
             CH_CONSTRUCTOR()
             InputText(const XmlNode& inNode);
 
@@ -51,11 +59,6 @@ namespace Chicane
             void deleteSelection();
 
         public:
-            // Tag
-            static constexpr inline const char* TAG_ID = "Input::Text";
-            // Attributes
-            static constexpr inline const char* VALUE_ATTRIBUTE_NAME    = "value";
-            static constexpr inline const char* ON_INPUT_ATTRIBUTE_NAME = "onInput";
             CH_FIELD()
             String value;
             CH_FIELD()

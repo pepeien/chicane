@@ -8,7 +8,6 @@ namespace Chicane
 {
     class CHICANE_CORE Changeable
     {
-
     public:
         using ChangesObservable   = EventObservable<>;
         using ChangesSubscription = EventSubscription<>;

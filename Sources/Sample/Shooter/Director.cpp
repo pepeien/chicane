@@ -59,12 +59,14 @@ void ShooterDirector::load()
 
     if (m_restartToken == 0)
     {
-        m_restartToken = scene->subscribe("restart",
-                                          [this](const Chicane::String&)
-                                          {
-                                              stop();
-                                              play();
-                                          });
+        m_restartToken = scene->subscribe(
+            "restart",
+            [this](const Chicane::String&)
+            {
+                stop();
+                play();
+            }
+        );
     }
 
     if (Chicane::Instance* instance = scene->getInstance())
@@ -238,10 +240,12 @@ void ShooterDirector::spawnApples()
         return;
     }
 
-    const Chicane::Vec3 startPosition(-(APPLE_COLUMN_COUNT * APPLE_STEP) * 0.5f,
-                                      (APPLE_DEPTH_COUNT * APPLE_STEP) * 0.5f,
-                                      (APPLE_ROW_COUNT * APPLE_STEP) * 0.5f);
-    Chicane::Vec3       position = startPosition;
+    const Chicane::Vec3 startPosition(
+        -(APPLE_COLUMN_COUNT * APPLE_STEP) * 0.5f,
+        (APPLE_DEPTH_COUNT * APPLE_STEP) * 0.5f,
+        (APPLE_ROW_COUNT * APPLE_STEP) * 0.5f
+    );
+    Chicane::Vec3 position = startPosition;
 
     m_maxScore = APPLE_ROW_COUNT * APPLE_COLUMN_COUNT * APPLE_DEPTH_COUNT;
 
@@ -420,8 +424,10 @@ void ShooterDirector::configureWorld()
     }
 
     Chicane::Kerb::Engine& kerb = instance->getKerb();
-    kerb.defineCollisionPreset(Chicane::Kerb::CollisionPreset::Custom_0,
-                               false,
-                               {Chicane::Kerb::ObjectLayer::NonMoving, Chicane::Kerb::ObjectLayer::Custom_0});
+    kerb.defineCollisionPreset(
+        Chicane::Kerb::CollisionPreset::Custom_0,
+        false,
+        {Chicane::Kerb::ObjectLayer::NonMoving, Chicane::Kerb::ObjectLayer::Custom_0}
+    );
     kerb.setGravity(Chicane::Kerb::Gravity::sDown(Chicane::Kerb::Gravity::Earth * WORLD_GRAVITY_SCALE));
 }

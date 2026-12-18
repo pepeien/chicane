@@ -27,6 +27,9 @@ namespace Chicane
             using Slots = std::array<std::size_t, StylePropertyTable::COUNT>;
 
         public:
+            static constexpr inline const std::size_t INVALID_SLOT = static_cast<std::size_t>(-1);
+
+        public:
             StyleAnimator();
 
         public:
@@ -56,9 +59,6 @@ namespace Chicane
 
         private:
             void refreshDirty();
-
-        public:
-            static constexpr inline const std::size_t INVALID_SLOT = static_cast<std::size_t>(-1);
 
         private:
             bool                            m_bHasPlayer;

@@ -14,7 +14,6 @@ namespace Chicane
         {
             class CHICANE_RENDERER FullscreenPass
             {
-
             public:
                 void init(Device* inDevice);
                 void destroy();

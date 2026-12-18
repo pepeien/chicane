@@ -12,7 +12,6 @@ namespace Chicane
     {
         struct CHICANE_RENDERER VulkanGraphicsPipelineBuilder
         {
-
         public:
             inline VulkanGraphicsPipelineBuilder()
                 : m_vertexBindings({}),

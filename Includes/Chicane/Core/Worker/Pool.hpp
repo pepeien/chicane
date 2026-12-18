@@ -17,10 +17,6 @@ namespace Chicane
         using Job = std::function<void()>;
 
     public:
-        WorkerPool();
-        ~WorkerPool();
-
-    public:
         static inline WorkerPool& sInstance()
         {
             static WorkerPool result;
@@ -30,6 +26,10 @@ namespace Chicane
         static void sSubmit(Job inJob);
         static void sDetach(Job inJob);
         static void sParallel(std::size_t inCount, const WorkerPoolParallel::Job& inJob);
+
+    public:
+        WorkerPool();
+        ~WorkerPool();
 
     private:
         void enqueue(Job inJob);

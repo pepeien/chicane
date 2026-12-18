@@ -21,8 +21,10 @@ namespace Chicane
               m_bIsEdited(false),
               m_highlighted(INVALID_HIGHLIGHT)
         {
-            load("Assets/Engine/UI/Components/Input/Select/Index.grid",
-                 "Assets/Engine/UI/Components/Input/Select/Index.decal");
+            load(
+                "Assets/Engine/UI/Components/Input/Select/Index.grid",
+                "Assets/Engine/UI/Components/Input/Select/Index.decal"
+            );
 
             setAttribute(FOCUSABLE_ATTRIBUTE_NAME, "true");
         }

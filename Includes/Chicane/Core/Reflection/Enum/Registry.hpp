@@ -13,16 +13,18 @@ namespace Chicane
     public:
         using Names = std::unordered_map<String, ReflectionEnumInfo>;
 
+    public:
+        static ReflectionEnumRegistry& sInstance();
+
     private:
         ReflectionEnumRegistry();
-        ~ReflectionEnumRegistry() = default;
-        ReflectionEnumRegistry(const ReflectionEnumRegistry&)            = delete;
+        ~ReflectionEnumRegistry()                             = default;
+        ReflectionEnumRegistry(const ReflectionEnumRegistry&) = delete;
 
     private:
         ReflectionEnumRegistry& operator=(const ReflectionEnumRegistry&) = delete;
 
     public:
-        static ReflectionEnumRegistry& sInstance();
         const Names& getAll() const;
         const ReflectionEnumInfo* find(const String& inValue) const;
         void add(const ReflectionEnumInfo& inValue);

@@ -15,6 +15,10 @@ namespace Editor
     class AssetManager : public Chicane::Grid::Container
     {
     public:
+        static constexpr inline const char* SELECTED_FOLDER_ATTRIBUTE = "selectedFolderPath";
+        static constexpr inline const char* SELECTED_ASSET_ATTRIBUTE  = "selectedAssetName";
+
+    public:
         CH_CONSTRUCTOR()
         AssetManager(const Chicane::XmlNode& inNode);
 
@@ -60,8 +64,6 @@ namespace Editor
         bool bHasStage;
         CH_FIELD()
         bool bHasPreviewShape;
-        static constexpr inline const char* SELECTED_FOLDER_ATTRIBUTE = "selectedFolderPath";
-        static constexpr inline const char* SELECTED_ASSET_ATTRIBUTE  = "selectedAssetName";
         CH_FIELD()
         Chicane::String previewShape;
         CH_FIELD()

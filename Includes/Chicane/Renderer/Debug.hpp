@@ -35,69 +35,83 @@ namespace Chicane
             CHICANE_RENDERER void push(const Vertex::List& inVertices, float inDuration = Trace::DEFAULT_DURATION);
             CHICANE_RENDERER void prune(bool bInWillExpireOneFrame = false);
 
-            CHICANE_RENDERER void appendSegment(Vertex::List& outVertices,
-                                                const Vec3&   inStart,
-                                                const Vec3&   inEnd,
-                                                const Vec4&   inColor);
-            CHICANE_RENDERER void appendAxes(Vertex::List& outVertices,
-                                             const Vec3&   inCenter,
-                                             float         inSize,
-                                             const Vec4&   inColor);
+            CHICANE_RENDERER void appendSegment(
+                Vertex::List& outVertices, const Vec3& inStart, const Vec3& inEnd, const Vec4& inColor
+            );
+            CHICANE_RENDERER void appendAxes(
+                Vertex::List& outVertices, const Vec3& inCenter, float inSize, const Vec4& inColor
+            );
             CHICANE_RENDERER void appendBone(
-                Vertex::List& outVertices, const Vec3& inStart, const Vec3& inEnd, float inRadius, const Vec4& inColor);
-            CHICANE_RENDERER void appendSphere(Vertex::List& outVertices,
-                                               const Vec3&   inCenter,
-                                               float         inRadius,
-                                               const Vec4&   inColor);
-            CHICANE_RENDERER void appendBounds(Vertex::List&   outVertices,
-                                               const Bounds3D& inBounds,
-                                               const Vec4&     inColor);
-            CHICANE_RENDERER void appendRing(Vertex::List& outVertices,
-                                             const Vec3&   inCenter,
-                                             const Vec3&   inRight,
-                                             const Vec3&   inUp,
-                                             float         inRadius,
-                                             const Vec4&   inColor,
-                                             std::uint32_t inSegmentCount = 16);
-            CHICANE_RENDERER void appendRadial(Vertex::List& outVertices,
-                                               const Vec3&   inOrigin,
-                                               const Vec3&   inDestination,
-                                               float         inStartRadius,
-                                               float         inEndRadius,
-                                               const Vec4&   inColor,
-                                               std::uint32_t inSegmentCount = 16);
-            CHICANE_RENDERER void appendRectangle(Vertex::List& outVertices,
-                                                  const Vec3&   inOrigin,
-                                                  const Vec3&   inDestination,
-                                                  const Vec2&   inHalfExtent,
-                                                  const Vec4&   inColor);
-            CHICANE_RENDERER void appendPyramid(Vertex::List& outVertices,
-                                                const Vec3&   inOrigin,
-                                                const Vec3&   inDestination,
-                                                const Vec2&   inHalfExtent,
-                                                const Vec4&   inColor);
-            CHICANE_RENDERER void appendMesh(Vertex::List&          outVertices,
-                                             const Vec3&            inOrigin,
-                                             const Vec3&            inDestination,
-                                             const Vertex::List&    inVertices,
-                                             const Vertex::Indices& inIndices,
-                                             const Vec4&            inColor);
-            CHICANE_RENDERER void appendMesh(Vertex::List&          outVertices,
-                                             const Mat4&            inTransform,
-                                             const Vertex::List&    inVertices,
-                                             const Vertex::Indices& inIndices,
-                                             const Vec4&            inColor);
-            CHICANE_RENDERER void appendBox(Vertex::List&    outVertices,
-                                            const Vec3&      inCenter,
-                                            const QuatFloat& inRotation,
-                                            const Vec3&      inHalfExtents,
-                                            const Vec4&      inColor);
-            CHICANE_RENDERER void appendCapsule(Vertex::List&    outVertices,
-                                                const Vec3&      inCenter,
-                                                const QuatFloat& inRotation,
-                                                float            inRadius,
-                                                float            inHalfHeight,
-                                                const Vec4&      inColor);
+                Vertex::List& outVertices, const Vec3& inStart, const Vec3& inEnd, float inRadius, const Vec4& inColor
+            );
+            CHICANE_RENDERER void appendSphere(
+                Vertex::List& outVertices, const Vec3& inCenter, float inRadius, const Vec4& inColor
+            );
+            CHICANE_RENDERER void appendBounds(
+                Vertex::List& outVertices, const Bounds3D& inBounds, const Vec4& inColor
+            );
+            CHICANE_RENDERER void appendRing(
+                Vertex::List& outVertices,
+                const Vec3&   inCenter,
+                const Vec3&   inRight,
+                const Vec3&   inUp,
+                float         inRadius,
+                const Vec4&   inColor,
+                std::uint32_t inSegmentCount = 16
+            );
+            CHICANE_RENDERER void appendRadial(
+                Vertex::List& outVertices,
+                const Vec3&   inOrigin,
+                const Vec3&   inDestination,
+                float         inStartRadius,
+                float         inEndRadius,
+                const Vec4&   inColor,
+                std::uint32_t inSegmentCount = 16
+            );
+            CHICANE_RENDERER void appendRectangle(
+                Vertex::List& outVertices,
+                const Vec3&   inOrigin,
+                const Vec3&   inDestination,
+                const Vec2&   inHalfExtent,
+                const Vec4&   inColor
+            );
+            CHICANE_RENDERER void appendPyramid(
+                Vertex::List& outVertices,
+                const Vec3&   inOrigin,
+                const Vec3&   inDestination,
+                const Vec2&   inHalfExtent,
+                const Vec4&   inColor
+            );
+            CHICANE_RENDERER void appendMesh(
+                Vertex::List&          outVertices,
+                const Vec3&            inOrigin,
+                const Vec3&            inDestination,
+                const Vertex::List&    inVertices,
+                const Vertex::Indices& inIndices,
+                const Vec4&            inColor
+            );
+            CHICANE_RENDERER void appendMesh(
+                Vertex::List&          outVertices,
+                const Mat4&            inTransform,
+                const Vertex::List&    inVertices,
+                const Vertex::Indices& inIndices,
+                const Vec4&            inColor
+            );
+            CHICANE_RENDERER void appendBox(
+                Vertex::List&    outVertices,
+                const Vec3&      inCenter,
+                const QuatFloat& inRotation,
+                const Vec3&      inHalfExtents,
+                const Vec4&      inColor
+            );
+            CHICANE_RENDERER void appendCapsule(
+                Vertex::List&    outVertices,
+                const Vec3&      inCenter,
+                const QuatFloat& inRotation,
+                float            inRadius,
+                float            inHalfHeight,
+                const Vec4&      inColor
+            );
 
         }
     }

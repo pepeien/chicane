@@ -21,13 +21,13 @@ namespace Chicane
         using AttributeCallback     = std::function<void(const String&)>;
         using AttributeObservable   = EventObservable<String>;
         using AttributeSubscription = EventSubscription<String>;
-        using Watchers = std::unordered_map<String, AttributeObservable>;
+        using Watchers              = std::unordered_map<String, AttributeObservable>;
 
     public:
         Serializable();
-        virtual ~Serializable() = default;
-        Serializable(const Serializable&)            = delete;
-        Serializable(Serializable&&)                 = default;
+        virtual ~Serializable()           = default;
+        Serializable(const Serializable&) = delete;
+        Serializable(Serializable&&)      = default;
 
     public:
         Serializable& operator=(const Serializable&) = delete;

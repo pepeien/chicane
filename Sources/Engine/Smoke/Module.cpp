@@ -65,16 +65,18 @@ namespace Chicane
 
         void Module::watchRefresh(const String& inName)
         {
-            watchAttribute(inName,
-                           [this](const String&)
-                           {
-                               if (m_bIsRefreshing)
-                               {
-                                   return;
-                               }
+            watchAttribute(
+                inName,
+                [this](const String&)
+                {
+                    if (m_bIsRefreshing)
+                    {
+                        return;
+                    }
 
-                               onAttributeRefresh();
-                           });
+                    onAttributeRefresh();
+                }
+            );
         }
 
         void Module::onAttributeSync()

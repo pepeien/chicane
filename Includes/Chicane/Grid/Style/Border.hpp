@@ -25,6 +25,10 @@ namespace Chicane
             using ColorParser = StyleProperty<Color::Rgba>::Parser;
             using TypeParser  = StyleProperty<StyleBorderType>::Parser;
 
+        private:
+            static bool sIsTypeToken(const String& inValue);
+            static bool sIsColorToken(const String& inValue);
+
         public:
             StyleBorder();
 
@@ -40,8 +44,6 @@ namespace Chicane
             Vec4 paintedWidths() const;
 
         private:
-            static bool sIsTypeToken(const String& inValue);
-            static bool sIsColorToken(const String& inValue);
             void applyShorthand(
                 const String&                   inValue,
                 StyleProperty<float>&           outWidth,

@@ -23,6 +23,9 @@ namespace Chicane
             using Events = std::unordered_map<B, std::unordered_map<Status, std::vector<std::function<void()>>>>;
 
         public:
+            static constexpr float REPEAT_INTERVAL_MS = 16.0f;
+
+        public:
             inline PressableEvents()
                 : m_pressed({}),
                   m_events({})
@@ -111,7 +114,7 @@ namespace Chicane
                     return {};
                 }
 
-                const Time::Point now   = Time::Clock::now();
+                const Time::Point now    = Time::Clock::now();
                 bool              bIsDue = false;
                 for (const PressablePressed<B>& entry : m_pressed)
                 {
@@ -132,7 +135,7 @@ namespace Chicane
             }
             inline std::vector<std::function<void()>> takePressed()
             {
-                const Time::Point now = Time::Clock::now();
+                const Time::Point                  now = Time::Clock::now();
                 std::vector<std::function<void()>> callbacks;
 
                 for (PressablePressed<B>& entry : m_pressed)
@@ -186,9 +189,6 @@ namespace Chicane
 
                 m_pressed.erase(foundButton);
             }
-
-        public:
-            static constexpr float REPEAT_INTERVAL_MS = 16.0f;
 
         private:
             std::mutex                       m_mutex;

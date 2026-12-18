@@ -20,7 +20,19 @@ namespace Chicane
         class CHICANE_BOX Mesh : public Asset
         {
         public:
+            // File
+            static constexpr inline const char* EXTENSION = ".bmsh";
+
+            // Tag
+            static constexpr inline const char* TAG = "Mesh";
+
+            // Values
+            static constexpr inline const char* DEFAULT_SOURCE = "Assets/Engine/Meshes/Shape/Cube.bmsh";
+            static constexpr inline const char* SPHERE_SOURCE  = "Assets/Engine/Meshes/Shape/Sphere.bmsh";
+
+        public:
             Mesh(const FileSystem::Path& inFilepath);
+
             virtual ~Mesh() = default;
 
         public:
@@ -44,15 +56,6 @@ namespace Chicane
             void fetchAnimations();
             void writeSkeleton();
             void writeAnimations();
-
-        public:
-            // File
-            static constexpr inline const char* EXTENSION = ".bmsh";
-            // Tag
-            static constexpr inline const char* TAG = "Mesh";
-            // Values
-            static constexpr inline const char* DEFAULT_SOURCE = "Assets/Engine/Meshes/Shape/Cube.bmsh";
-            static constexpr inline const char* SPHERE_SOURCE  = "Assets/Engine/Meshes/Shape/Sphere.bmsh";
 
         private:
             AssetReference              m_skeleton;

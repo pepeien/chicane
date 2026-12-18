@@ -32,6 +32,9 @@ namespace Chicane
     class CHICANE_RUNTIME CMesh : public Component
     {
     public:
+        static constexpr inline const char* TAG_ID = "CMesh";
+
+    public:
         CH_CONSTRUCTOR()
         CMesh();
 
@@ -101,7 +104,6 @@ namespace Chicane
         void setFlag(Renderer::DrawPoly3DFlag inFlag, bool bInIsEnabled);
 
     public:
-        static constexpr inline const char* TAG_ID = "CMesh";
         CH_FIELD()
         FileSystem::Path mesh;
         CH_FIELD()

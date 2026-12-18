@@ -15,9 +15,12 @@ namespace Chicane
         friend class XmlNode;
 
     public:
+        static XmlDocument sLoad(const FileSystem::Path& inFilepath);
+
+    public:
         XmlDocument();
         ~XmlDocument();
-        XmlDocument(const XmlDocument&)            = delete;
+        XmlDocument(const XmlDocument&) = delete;
         XmlDocument(XmlDocument&&) noexcept;
 
     public:
@@ -29,7 +32,6 @@ namespace Chicane
         bool empty() const;
         bool isEmpty() const;
         bool loadBuffer(const void* inData, std::size_t inSize);
-        static XmlDocument sLoad(const FileSystem::Path& inFilepath);
         void reset();
         XmlNode getFirstChild() const;
         XmlNode appendChild(const String& inName);

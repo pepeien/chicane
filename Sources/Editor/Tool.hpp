@@ -21,6 +21,12 @@ namespace Editor
     class CHICANE_EDITOR_API Tool : public Chicane::Tool
     {
     public:
+        static constexpr inline const char* ID = "Editor";
+
+    public:
+        static Tool& sInstance();
+
+    public:
         Tool() = default;
 
     public:
@@ -28,7 +34,6 @@ namespace Editor
         void onDetach(Chicane::Instance& inInstance) override;
 
     public:
-        static Tool& sInstance();
         std::shared_ptr<Chicane::Scene> getHomeScene() const;
         std::shared_ptr<ViewerScene> getViewerScene() const;
         std::shared_ptr<Chicane::Scene> getActiveWorld() const;
@@ -51,9 +56,6 @@ namespace Editor
         void spawnEditorPawn(const std::shared_ptr<Chicane::Scene>& inScene);
         Character* findEditorPawn(const std::shared_ptr<Chicane::Scene>& inScene) const;
         void activatePawnCameras(const std::shared_ptr<Chicane::Scene>& inScene, Character* inCharacter);
-
-    public:
-        static constexpr inline const char* ID = "Editor";
 
     private:
         bool                                 m_bLayersAdded = false;

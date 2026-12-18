@@ -22,7 +22,35 @@ namespace Chicane
         class CHICANE_BOX Texture : public Asset
         {
         public:
+            // File
+            static constexpr inline const char*         EXTENSION = ".btex";
+
+            // Tag
+            static constexpr inline const char*         TAG = "Texture";
+
+            // Attributes
+            static constexpr inline const char*         VENDOR_ATTRIBUTE_NAME = "vendor";
+            static constexpr inline const char*         WIDTH_ATTRIBUTE_NAME  = "width";
+            static constexpr inline const char*         HEIGHT_ATTRIBUTE_NAME = "height";
+            static constexpr inline const char*         MIPS_ATTRIBUTE_NAME   = "mips";
+            static constexpr inline const char*         NORMAL_ATTRIBUTE_NAME = "normal";
+            static constexpr inline const char*         MIPS_TAG              = "Mips";
+            static constexpr inline const char*         MIP_TAG               = "Mip";
+            static constexpr inline const char*         LEVEL_ATTRIBUTE_NAME  = "level";
+
+            // Values
+            static constexpr inline const std::uint32_t FORMAT_VERSION    = 2;
+            static constexpr inline const char*         DEFAULT_SOURCE    = "Assets/Engine/Textures/Checkered.btex";
+            static constexpr inline const char*         DEFAULT_REFERENCE = "Checkered";
+            static constexpr inline const char*         GRAY_SOURCE       = "Assets/Engine/Textures/Color/Gray.btex";
+            static constexpr inline const char*         GRAY_REFERENCE    = "Color_Gray";
+
+        public:
+            static const Texture* sGetDefault();
+
+        public:
             Texture(const FileSystem::Path& inFilepath);
+
             virtual ~Texture() = default;
 
         public:
@@ -30,7 +58,6 @@ namespace Chicane
             bool isAnimated() const;
             bool isNormal() const;
             bool bakeMips();
-            static const Texture* sGetDefault();
             ImageVendor getVendor() const;
             void setVendor(const String& inValue);
             void setVendor(ImageVendor inValue);
@@ -53,27 +80,6 @@ namespace Chicane
             void rebuildMipChains();
             void bakePreview();
             void writeMipsToXML(const ImageMipChain& inChain);
-
-        public:
-            // File
-            static constexpr inline const char*         EXTENSION = ".btex";
-            // Tag
-            static constexpr inline const char*         TAG = "Texture";
-            // Attributes
-            static constexpr inline const char*         VENDOR_ATTRIBUTE_NAME = "vendor";
-            static constexpr inline const char*         WIDTH_ATTRIBUTE_NAME  = "width";
-            static constexpr inline const char*         HEIGHT_ATTRIBUTE_NAME = "height";
-            static constexpr inline const char*         MIPS_ATTRIBUTE_NAME   = "mips";
-            static constexpr inline const char*         NORMAL_ATTRIBUTE_NAME = "normal";
-            static constexpr inline const char*         MIPS_TAG              = "Mips";
-            static constexpr inline const char*         MIP_TAG               = "Mip";
-            static constexpr inline const char*         LEVEL_ATTRIBUTE_NAME  = "level";
-            // Values
-            static constexpr inline const std::uint32_t FORMAT_VERSION    = 2;
-            static constexpr inline const char*         DEFAULT_SOURCE    = "Assets/Engine/Textures/Checkered.btex";
-            static constexpr inline const char*         DEFAULT_REFERENCE = "Checkered";
-            static constexpr inline const char*         GRAY_SOURCE       = "Assets/Engine/Textures/Color/Gray.btex";
-            static constexpr inline const char*         GRAY_REFERENCE    = "Color_Gray";
 
         private:
             bool                                        m_bIsNormal;

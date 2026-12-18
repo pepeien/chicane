@@ -15,7 +15,6 @@ namespace Chicane
     {
         struct CHICANE_GRID Primitive
         {
-
         public:
             friend inline bool operator==(const Primitive& inLeft, const Primitive& inRight)
             {

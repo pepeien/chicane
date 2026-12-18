@@ -32,6 +32,16 @@ namespace Chicane
         friend Scene;
 
     public:
+        static constexpr inline const char* ID_ATTRIBUTE_NAME                   = "id";
+        static constexpr inline const char* RELATIVE_TRANSLATION_ATTRIBUTE_NAME = "relativeTranslation";
+        static constexpr inline const char* RELATIVE_ROTATION_ATTRIBUTE_NAME    = "relativeRotation";
+        static constexpr inline const char* RELATIVE_SCALE_ATTRIBUTE_NAME       = "relativeScale";
+        static constexpr inline const char* ABSOLUTE_TRANSLATION_ATTRIBUTE_NAME = "absoluteTranslation";
+        static constexpr inline const char* ABSOLUTE_ROTATION_ATTRIBUTE_NAME    = "absoluteRotation";
+        static constexpr inline const char* ABSOLUTE_SCALE_ATTRIBUTE_NAME       = "absoluteScale";
+        static constexpr inline const float DEFAULT_BOUNDS_SIZE                 = 1.0f;
+
+    public:
         Object();
         virtual ~Object();
 
@@ -129,16 +139,6 @@ namespace Chicane
         void markSpatialDirty();
         void addAttachment(Object* inObject);
         void removeAttachment(Object* inObject);
-
-    public:
-        static constexpr inline const char* ID_ATTRIBUTE_NAME                   = "id";
-        static constexpr inline const char* RELATIVE_TRANSLATION_ATTRIBUTE_NAME = "relativeTranslation";
-        static constexpr inline const char* RELATIVE_ROTATION_ATTRIBUTE_NAME    = "relativeRotation";
-        static constexpr inline const char* RELATIVE_SCALE_ATTRIBUTE_NAME       = "relativeScale";
-        static constexpr inline const char* ABSOLUTE_TRANSLATION_ATTRIBUTE_NAME = "absoluteTranslation";
-        static constexpr inline const char* ABSOLUTE_ROTATION_ATTRIBUTE_NAME    = "absoluteRotation";
-        static constexpr inline const char* ABSOLUTE_SCALE_ATTRIBUTE_NAME       = "absoluteScale";
-        static constexpr inline const float DEFAULT_BOUNDS_SIZE = 1.0f;
 
     protected:
         bool                 m_bHasLoaded;

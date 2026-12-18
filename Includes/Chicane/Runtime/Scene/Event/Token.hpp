@@ -8,7 +8,6 @@ namespace Chicane
 
     struct SceneEventToken
     {
-
     public:
         Object* object = nullptr;
         String  name   = {};

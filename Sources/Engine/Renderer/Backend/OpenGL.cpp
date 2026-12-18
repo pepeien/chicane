@@ -238,16 +238,20 @@ namespace Chicane
                 CH_TRACER_SCOPE_NAMED("View Targets");
                 renderViewTargets(m_rhiFrame, false);
             }
-            renderLayers(inFrame,
-                         &m_rhiFrame,
-                         [](const Layer* inLayer) { return !inLayer->getId().equals(UI_LAYER_ID); });
+            renderLayers(
+                inFrame,
+                &m_rhiFrame,
+                [](const Layer* inLayer) { return !inLayer->getId().equals(UI_LAYER_ID); }
+            );
 
             presentTarget(inFrame);
             bindTextureTable();
 
-            renderLayers(inFrame,
-                         &m_rhiFrame,
-                         [](const Layer* inLayer) { return inLayer->getId().equals(UI_LAYER_ID); });
+            renderLayers(
+                inFrame,
+                &m_rhiFrame,
+                [](const Layer* inLayer) { return inLayer->getId().equals(UI_LAYER_ID); }
+            );
 
             m_currentFrameIndex = (m_currentFrameIndex + 1) % frames.size();
         }
@@ -618,16 +622,20 @@ namespace Chicane
 
             const std::uint32_t slotCount = getResourceBudgetCount(Resource::Texture);
             glCreateBuffers(1, &m_textureTable);
-            glNamedBufferStorage(m_textureTable,
-                                 static_cast<GLsizeiptr>(sizeof(OpenGLTextureTableEntry) * slotCount),
-                                 nullptr,
-                                 GL_DYNAMIC_STORAGE_BIT);
+            glNamedBufferStorage(
+                m_textureTable,
+                static_cast<GLsizeiptr>(sizeof(OpenGLTextureTableEntry) * slotCount),
+                nullptr,
+                GL_DYNAMIC_STORAGE_BIT
+            );
 
             std::vector<OpenGLTextureTableEntry> entries(slotCount);
-            glNamedBufferSubData(m_textureTable,
-                                 0,
-                                 static_cast<GLsizeiptr>(entries.size() * sizeof(OpenGLTextureTableEntry)),
-                                 entries.data());
+            glNamedBufferSubData(
+                m_textureTable,
+                0,
+                static_cast<GLsizeiptr>(entries.size() * sizeof(OpenGLTextureTableEntry)),
+                entries.data()
+            );
 
             m_textures.clear();
         }
@@ -697,7 +705,8 @@ namespace Chicane
         }
 
         void OpenGLBackend::writeTextureSlot(
-            Draw::Id inId, std::uint32_t inClass, std::uint32_t inLayer, std::uint32_t inWidth, std::uint32_t inHeight)
+            Draw::Id inId, std::uint32_t inClass, std::uint32_t inLayer, std::uint32_t inWidth, std::uint32_t inHeight
+        )
         {
             if (inId <= Draw::InvalidId || m_textureTable == 0)
             {
@@ -715,7 +724,8 @@ namespace Chicane
                 m_textureTable,
                 static_cast<GLintptr>(static_cast<std::size_t>(inId) * sizeof(OpenGLTextureTableEntry)),
                 sizeof(OpenGLTextureTableEntry),
-                &entry);
+                &entry
+            );
         }
 
         std::uint32_t OpenGLBackend::classFromResident(std::uint32_t inWidth, std::uint32_t inHeight) const
@@ -739,12 +749,14 @@ namespace Chicane
 
             std::uint32_t texture = 0;
             glCreateTextures(GL_TEXTURE_2D_ARRAY, 1, &texture);
-            glTextureStorage3D(texture,
-                               static_cast<GLsizei>(mipLevels),
-                               GL_RGBA8,
-                               static_cast<GLsizei>(inClass.size),
-                               static_cast<GLsizei>(inClass.size),
-                               static_cast<GLsizei>(layers));
+            glTextureStorage3D(
+                texture,
+                static_cast<GLsizei>(mipLevels),
+                GL_RGBA8,
+                static_cast<GLsizei>(inClass.size),
+                static_cast<GLsizei>(inClass.size),
+                static_cast<GLsizei>(layers)
+            );
             glTextureParameteri(texture, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
             glTextureParameteri(texture, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
             glTextureParameteri(texture, GL_TEXTURE_WRAP_S, GL_REPEAT);
@@ -773,17 +785,19 @@ namespace Chicane
             {
                 const std::uint32_t        width = Image::sMipDimension(inClass.size, level);
                 std::vector<unsigned char> pixels(static_cast<std::size_t>(width) * width * 4, 255);
-                glTextureSubImage3D(inClass.texture,
-                                    static_cast<GLint>(level),
-                                    0,
-                                    0,
-                                    static_cast<GLint>(inLayer),
-                                    static_cast<GLsizei>(width),
-                                    static_cast<GLsizei>(width),
-                                    1,
-                                    GL_RGBA,
-                                    GL_UNSIGNED_BYTE,
-                                    pixels.data());
+                glTextureSubImage3D(
+                    inClass.texture,
+                    static_cast<GLint>(level),
+                    0,
+                    0,
+                    static_cast<GLint>(inLayer),
+                    static_cast<GLsizei>(width),
+                    static_cast<GLsizei>(width),
+                    1,
+                    GL_RGBA,
+                    GL_UNSIGNED_BYTE,
+                    pixels.data()
+                );
             }
         }
 
@@ -806,21 +820,23 @@ namespace Chicane
                 for (std::uint32_t level = 0; level < mipLevels; level++)
                 {
                     const std::uint32_t width = Image::sMipDimension(sizeClass.size, level);
-                    glCopyImageSubData(previous,
-                                       GL_TEXTURE_2D_ARRAY,
-                                       static_cast<GLint>(level),
-                                       0,
-                                       0,
-                                       0,
-                                       sizeClass.texture,
-                                       GL_TEXTURE_2D_ARRAY,
-                                       static_cast<GLint>(level),
-                                       0,
-                                       0,
-                                       0,
-                                       static_cast<GLsizei>(width),
-                                       static_cast<GLsizei>(width),
-                                       static_cast<GLsizei>(oldCount));
+                    glCopyImageSubData(
+                        previous,
+                        GL_TEXTURE_2D_ARRAY,
+                        static_cast<GLint>(level),
+                        0,
+                        0,
+                        0,
+                        sizeClass.texture,
+                        GL_TEXTURE_2D_ARRAY,
+                        static_cast<GLint>(level),
+                        0,
+                        0,
+                        0,
+                        static_cast<GLsizei>(width),
+                        static_cast<GLsizei>(width),
+                        static_cast<GLsizei>(oldCount)
+                    );
                 }
 
                 glDeleteTextures(1, &previous);
@@ -933,9 +949,10 @@ namespace Chicane
                 std::vector<Image::Pixel> staging(static_cast<std::size_t>(levelWidth) * levelHeight * 4, 255);
                 if (image && image->getPixels())
                 {
-                    const bool bWidthLevelWidthAndHeightLevelHeight =
-                        static_cast<bool>(image->getWidth() == static_cast<int>(levelWidth) &&
-                                          image->getHeight() == static_cast<int>(levelHeight));
+                    const bool bWidthLevelWidthAndHeightLevelHeight = static_cast<bool>(
+                        image->getWidth() == static_cast<int>(levelWidth) &&
+                        image->getHeight() == static_cast<int>(levelHeight)
+                    );
 
                     if (bWidthLevelWidthAndHeightLevelHeight)
                     {
@@ -948,17 +965,19 @@ namespace Chicane
                     }
                 }
 
-                glTextureSubImage3D(sizeClass.texture,
-                                    static_cast<GLint>(gpuLevel),
-                                    0,
-                                    0,
-                                    static_cast<GLint>(layer),
-                                    static_cast<GLsizei>(levelWidth),
-                                    static_cast<GLsizei>(levelHeight),
-                                    1,
-                                    GL_RGBA,
-                                    GL_UNSIGNED_BYTE,
-                                    staging.data());
+                glTextureSubImage3D(
+                    sizeClass.texture,
+                    static_cast<GLint>(gpuLevel),
+                    0,
+                    0,
+                    static_cast<GLint>(layer),
+                    static_cast<GLsizei>(levelWidth),
+                    static_cast<GLsizei>(levelHeight),
+                    1,
+                    GL_RGBA,
+                    GL_UNSIGNED_BYTE,
+                    staging.data()
+                );
 
                 lastImage = image;
             }
@@ -1074,9 +1093,9 @@ namespace Chicane
             return m_targetColor;
         }
 
-        bool OpenGLBackend::captureScreen(std::uint32_t&              outWidth,
-                                          std::uint32_t&              outHeight,
-                                          std::vector<unsigned char>& outRgba)
+        bool OpenGLBackend::captureScreen(
+            std::uint32_t& outWidth, std::uint32_t& outHeight, std::vector<unsigned char>& outRgba
+        )
         {
             outWidth  = 0;
             outHeight = 0;
@@ -1097,13 +1116,15 @@ namespace Chicane
             const std::size_t bytes =
                 static_cast<std::size_t>(resolution.x) * static_cast<std::size_t>(resolution.y) * 4;
             outRgba.resize(bytes);
-            glReadPixels(0,
-                         0,
-                         static_cast<GLsizei>(resolution.x),
-                         static_cast<GLsizei>(resolution.y),
-                         GL_RGBA,
-                         GL_UNSIGNED_BYTE,
-                         outRgba.data());
+            glReadPixels(
+                0,
+                0,
+                static_cast<GLsizei>(resolution.x),
+                static_cast<GLsizei>(resolution.y),
+                GL_RGBA,
+                GL_UNSIGNED_BYTE,
+                outRgba.data()
+            );
 
             Image::sFlipY(outRgba.data(), static_cast<int>(resolution.x), static_cast<int>(resolution.y), 4);
 
@@ -1131,14 +1152,16 @@ namespace Chicane
                 return;
             }
 
-            m_bloomPass.apply(m_rhiFrame.commands,
-                              m_rhiFrame.sceneColor,
-                              m_rhiFrame.presentColor,
-                              m_rhiFrame.width,
-                              m_rhiFrame.height,
-                              inFrame.hasFeature(RendererFeature::HDR),
-                              m_rhiFrame.frameIndex,
-                              inFrame.hasFeature(RendererFeature::Bloom));
+            m_bloomPass.apply(
+                m_rhiFrame.commands,
+                m_rhiFrame.sceneColor,
+                m_rhiFrame.presentColor,
+                m_rhiFrame.width,
+                m_rhiFrame.height,
+                inFrame.hasFeature(RendererFeature::HDR),
+                m_rhiFrame.frameIndex,
+                inFrame.hasFeature(RendererFeature::Bloom)
+            );
         }
 
         void OpenGLBackend::wrapTargetImages()
@@ -1167,24 +1190,30 @@ namespace Chicane
                 m_presentColor = {};
             }
 
-            m_sceneColor   = device->wrapTexture(m_targetColor,
-                                                 RHI::ImageKind::Color2D,
-                                                 RHI::ImageFormat::RGBA16F,
-                                                 m_targetWidth,
-                                                 m_targetHeight,
-                                                 m_targetFramebuffer);
-            m_sceneDepth   = device->wrapTexture(m_targetDepth,
-                                                 RHI::ImageKind::Depth2D,
-                                                 RHI::ImageFormat::Depth32F,
-                                                 m_targetWidth,
-                                                 m_targetHeight,
-                                                 m_targetFramebuffer);
-            m_presentColor = device->wrapTexture(0,
-                                                 RHI::ImageKind::Color2D,
-                                                 device->presentColorFormat(),
-                                                 m_targetWidth,
-                                                 m_targetHeight,
-                                                 0);
+            m_sceneColor = device->wrapTexture(
+                m_targetColor,
+                RHI::ImageKind::Color2D,
+                RHI::ImageFormat::RGBA16F,
+                m_targetWidth,
+                m_targetHeight,
+                m_targetFramebuffer
+            );
+            m_sceneDepth = device->wrapTexture(
+                m_targetDepth,
+                RHI::ImageKind::Depth2D,
+                RHI::ImageFormat::Depth32F,
+                m_targetWidth,
+                m_targetHeight,
+                m_targetFramebuffer
+            );
+            m_presentColor = device->wrapTexture(
+                0,
+                RHI::ImageKind::Color2D,
+                device->presentColorFormat(),
+                m_targetWidth,
+                m_targetHeight,
+                0
+            );
         }
 
         void OpenGLBackend::buildTextureBindGroup()
@@ -1215,29 +1244,35 @@ namespace Chicane
                 m_textureGroup = {};
             }
 
-            m_textureTableBuffer =
-                device->wrapBuffer(m_textureTable,
-                                   sizeof(OpenGLTextureTableEntry) * getResourceBudgetCount(Resource::Texture),
-                                   RHI::BufferUsage::Storage);
+            m_textureTableBuffer = device->wrapBuffer(
+                m_textureTable,
+                sizeof(OpenGLTextureTableEntry) * getResourceBudgetCount(Resource::Texture),
+                RHI::BufferUsage::Storage
+            );
 
             std::vector<RHI::BindResource> resources;
             resources.push_back(
-                {TEXTURE_TABLE_BINDING, RHI::BindingType::StorageBuffer, m_textureTableBuffer, {}, {}, 0});
+                {TEXTURE_TABLE_BINDING, RHI::BindingType::StorageBuffer, m_textureTableBuffer, {}, {}, 0}
+            );
             for (std::uint32_t index = 0; index < TEXTURE_CLASS_COUNT; index++)
             {
                 const std::uint32_t texture =
                     m_classes[index].texture != 0 ? m_classes[index].texture : m_classes[0].texture;
-                m_classImages[index] = device->wrapTexture(texture,
-                                                           RHI::ImageKind::Color2D,
-                                                           RHI::ImageFormat::RGBA8,
-                                                           m_classes[index].size,
-                                                           m_classes[index].size);
-                resources.push_back({TEXTURE_CLASS_BINDING + index,
-                                     RHI::BindingType::SampledImage,
-                                     {},
-                                     m_classImages[index],
-                                     m_textureSampler,
-                                     0});
+                m_classImages[index] = device->wrapTexture(
+                    texture,
+                    RHI::ImageKind::Color2D,
+                    RHI::ImageFormat::RGBA8,
+                    m_classes[index].size,
+                    m_classes[index].size
+                );
+                resources.push_back(
+                    {TEXTURE_CLASS_BINDING + index,
+                     RHI::BindingType::SampledImage,
+                     {},
+                     m_classImages[index],
+                     m_textureSampler,
+                     0}
+                );
             }
             m_textureGroup = device->createBindGroup(m_textureLayout, resources);
         }
@@ -1289,9 +1324,11 @@ namespace Chicane
 
             if (!inFrame.getInstances2D().empty())
             {
-                m_rhi->updateBuffer(m_rhiFrame.instance2DBuffer,
-                                    inFrame.getInstances2D().data(),
-                                    sizeof(DrawPoly2DInstance) * inFrame.getInstances2D().size());
+                m_rhi->updateBuffer(
+                    m_rhiFrame.instance2DBuffer,
+                    inFrame.getInstances2D().data(),
+                    sizeof(DrawPoly2DInstance) * inFrame.getInstances2D().size()
+                );
             }
         }
 

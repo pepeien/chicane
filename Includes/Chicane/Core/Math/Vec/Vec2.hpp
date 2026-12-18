@@ -60,6 +60,12 @@ namespace Chicane
         };
 
     public:
+        inline static constexpr Vec2 sZero() { return Vec2(0.0f); }
+        inline static constexpr Vec2 sOne() { return Vec2(1.0f); }
+        inline static constexpr Vec2 sRight() { return Vec2(1.0f, 0.0f); }
+        inline static constexpr Vec2 sUp() { return Vec2(0.0f, 1.0f); }
+
+    public:
         inline constexpr Vec2()
             : x(0.0f),
               y(0.0f)
@@ -132,10 +138,6 @@ namespace Chicane
         }
 
     public:
-        inline static constexpr Vec2 sZero() { return Vec2(0.0f); }
-        inline static constexpr Vec2 sOne() { return Vec2(1.0f); }
-        inline static constexpr Vec2 sRight() { return Vec2(1.0f, 0.0f); }
-        inline static constexpr Vec2 sUp() { return Vec2(0.0f, 1.0f); }
         String toString() const;
     };
 }

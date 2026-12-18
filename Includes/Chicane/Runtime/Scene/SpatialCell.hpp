@@ -12,7 +12,6 @@ namespace Chicane
 
     struct CHICANE_RUNTIME SceneSpatialCell
     {
-
     public:
         Vec3                 min     = Vec3::sZero();
         Vec3                 max     = Vec3::sZero();

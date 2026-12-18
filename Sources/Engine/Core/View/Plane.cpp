@@ -9,9 +9,11 @@ namespace Chicane
 
     bool ViewPlane::contains(const Vec3& inMin, const Vec3& inMax) const
     {
-        const Vec3 p(m_normal.x >= 0.0f ? inMax.x : inMin.x,
-                     m_normal.y >= 0.0f ? inMax.y : inMin.y,
-                     m_normal.z >= 0.0f ? inMax.z : inMin.z);
+        const Vec3 p(
+            m_normal.x >= 0.0f ? inMax.x : inMin.x,
+            m_normal.y >= 0.0f ? inMax.y : inMin.y,
+            m_normal.z >= 0.0f ? inMax.z : inMin.z
+        );
 
         return contains(p);
     }

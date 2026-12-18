@@ -20,11 +20,13 @@ namespace Chicane
         using Job = std::function<void(std::size_t)>;
 
     public:
+        static bool sIsWorker();
+
+    public:
         WorkerPoolParallel() = default;
         ~WorkerPoolParallel();
 
     public:
-        static bool sIsWorker();
         void run(std::size_t inCount, const Job& inJob);
         void detach(std::function<void()> inJob);
 

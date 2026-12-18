@@ -17,11 +17,13 @@ namespace Chicane
         }
 
         template <typename T>
-        static void assignOneliner(const std::vector<String>& inValues,
-                                   StyleProperty<T>&          outTop,
-                                   StyleProperty<T>&          outRight,
-                                   StyleProperty<T>&          outBottom,
-                                   StyleProperty<T>&          outLeft)
+        static void assignOneliner(
+            const std::vector<String>& inValues,
+            StyleProperty<T>&          outTop,
+            StyleProperty<T>&          outRight,
+            StyleProperty<T>&          outBottom,
+            StyleProperty<T>&          outLeft
+        )
         {
             if (inValues.empty())
             {
@@ -129,10 +131,12 @@ namespace Chicane
 
             if (inProperties.find(Style::BORDER_BOTTOM_ATTRIBUTE_NAME) != inProperties.end())
             {
-                applyShorthand(inProperties.at(Style::BORDER_BOTTOM_ATTRIBUTE_NAME),
-                               width.bottom,
-                               typeBottom,
-                               colorBottom);
+                applyShorthand(
+                    inProperties.at(Style::BORDER_BOTTOM_ATTRIBUTE_NAME),
+                    width.bottom,
+                    typeBottom,
+                    colorBottom
+                );
             }
 
             if (inProperties.find(Style::BORDER_LEFT_ATTRIBUTE_NAME) != inProperties.end())
@@ -244,10 +248,12 @@ namespace Chicane
             return paintedTop() > 0.0f || paintedRight() > 0.0f || paintedBottom() > 0.0f || paintedLeft() > 0.0f;
         }
 
-        void StyleBorder::applyShorthand(const String&                   inValue,
-                                         StyleProperty<float>&           outWidth,
-                                         StyleProperty<StyleBorderType>& outType,
-                                         StyleProperty<Color::Rgba>&     outColor)
+        void StyleBorder::applyShorthand(
+            const String&                   inValue,
+            StyleProperty<float>&           outWidth,
+            StyleProperty<StyleBorderType>& outType,
+            StyleProperty<Color::Rgba>&     outColor
+        )
         {
             String widthValue = "0px";
             String typeValue  = Style::BORDER_STYLE_TYPE_NONE;

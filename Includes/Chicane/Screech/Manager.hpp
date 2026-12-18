@@ -14,7 +14,6 @@ namespace Chicane
 
         class CHICANE_SCREECH Manager
         {
-
             friend struct Sound;
 
         public:
@@ -45,10 +44,10 @@ namespace Chicane
             void releaseSounds();
 
         private:
-            bool  m_bWasContextInitialized = false;
-            bool  m_bWasEngineInitialized  = false;
-            void* m_context                = nullptr;
-            void* m_engine                 = nullptr;
+            bool                m_bWasContextInitialized = false;
+            bool                m_bWasEngineInitialized  = false;
+            void*               m_context                = nullptr;
+            void*               m_engine                 = nullptr;
 
             std::mutex          m_soundsMutex;
             std::vector<Sound*> m_sounds;

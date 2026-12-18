@@ -11,7 +11,6 @@ namespace Chicane
     {
         struct CHICANE_BOX FontGlyphCurveCollector
         {
-
         public:
             void moveTo(const Vec2& inPoint);
             void lineTo(const Vec2& inPoint);

@@ -51,8 +51,10 @@ namespace Chicane
             if (hasParent() && m_parent->getTag().equals(DockPanel::TAG_ID))
             {
                 const Style& parentStyle = m_parent->getStyle();
-                setPosition(m_parent->getPosition().x + parentStyle.insetLeft(),
-                            m_parent->getPosition().y + parentStyle.insetTop());
+                setPosition(
+                    m_parent->getPosition().x + parentStyle.insetLeft(),
+                    m_parent->getPosition().y + parentStyle.insetTop()
+                );
                 addCursor(style.insetLeft(), style.insetTop());
 
                 return;

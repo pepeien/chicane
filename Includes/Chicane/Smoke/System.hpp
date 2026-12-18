@@ -23,16 +23,25 @@ namespace Chicane
         class CHICANE_SMOKE System : public Module
         {
         public:
+            // Tag
+            static constexpr inline const char* TAG_ID = "System";
+
+            // Attributes
+            static constexpr inline const char* NAME_ATTRIBUTE_NAME     = "name";
+            static constexpr inline const char* DURATION_ATTRIBUTE_NAME = "duration";
+            static constexpr inline const char* LOOPING_ATTRIBUTE_NAME  = "looping";
+
+        public:
             CH_CONSTRUCTOR()
             System(const XmlNode& inNode);
             System();
-            System(const System&)            = delete;
-            System(System&&)            = default;
+            System(const System&) = delete;
+            System(System&&)      = default;
             ~System() override;
 
         public:
             System& operator=(const System&) = delete;
-            System& operator=(System&&) = default;
+            System& operator=(System&&)      = default;
 
         public:
             void onAttributeRefresh() override;
@@ -47,12 +56,6 @@ namespace Chicane
         public:
             CH_FIELD()
             bool bIsLooping;
-            // Tag
-            static constexpr inline const char* TAG_ID = "System";
-            // Attributes
-            static constexpr inline const char* NAME_ATTRIBUTE_NAME     = "name";
-            static constexpr inline const char* DURATION_ATTRIBUTE_NAME = "duration";
-            static constexpr inline const char* LOOPING_ATTRIBUTE_NAME  = "looping";
             CH_FIELD()
             String name;
             CH_FIELD()

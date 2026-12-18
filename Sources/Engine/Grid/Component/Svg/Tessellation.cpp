@@ -45,7 +45,8 @@ namespace Chicane
                     }
 
                     SvgTessellation::sInstance().finish(inKey, std::move(primitive));
-                });
+                }
+            );
         }
 
         bool SvgTessellation::pump()

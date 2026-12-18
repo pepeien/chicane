@@ -468,9 +468,9 @@ namespace Chicane
 
                     if (leftoverH > 0.0f)
                     {
-                        const bool  bShareMainAuto = !style.isPosition(StylePosition::Absolute) && bIsParentFlex &&
-                                                     !bIsParentRow && (bIsTopAuto || bIsBottomAuto);
-                        const int   mainAutos      = bShareMainAuto ? m_parent->countTrailingMainAutoMargins(this) : 0;
+                        const bool bShareMainAuto = !style.isPosition(StylePosition::Absolute) && bIsParentFlex &&
+                                                    !bIsParentRow && (bIsTopAuto || bIsBottomAuto);
+                        const int   mainAutos = bShareMainAuto ? m_parent->countTrailingMainAutoMargins(this) : 0;
                         const float mainShare = mainAutos > 0 ? leftoverH / static_cast<float>(mainAutos) : leftoverH;
 
                         const bool bShareMainAutoAndMainAutosPositive =
@@ -1264,8 +1264,10 @@ namespace Chicane
 
         Vec2 Component::getContentSize() const
         {
-            return Vec2(std::max(0.0f, m_size.x - style.insetHorizontal()),
-                        std::max(0.0f, m_size.y - style.insetVertical()));
+            return Vec2(
+                std::max(0.0f, m_size.x - style.insetHorizontal()),
+                std::max(0.0f, m_size.y - style.insetVertical())
+            );
         }
 
         Vec2 Component::getInnerLayoutSize() const
@@ -1328,7 +1330,7 @@ namespace Chicane
                 const Vec2   box   = getChildIntrinsicSize(sibling);
                 const float  marginStart =
                     bIsRow ? (style.margin.left.isRaw(Size::AUTO_KEYWORD) ? 0.0f : style.margin.left.get())
-                           : (style.margin.top.isRaw(Size::AUTO_KEYWORD) ? 0.0f : style.margin.top.get());
+                            : (style.margin.top.isRaw(Size::AUTO_KEYWORD) ? 0.0f : style.margin.top.get());
                 const float marginEnd =
                     bIsRow ? (style.margin.right.isRaw(Size::AUTO_KEYWORD) ? 0.0f : style.margin.right.get())
                            : (style.margin.bottom.isRaw(Size::AUTO_KEYWORD) ? 0.0f : style.margin.bottom.get());
@@ -1378,7 +1380,7 @@ namespace Chicane
                 const Vec2   box   = getChildIntrinsicSize(sibling);
                 const float  marginStart =
                     bIsRow ? (style.margin.left.isRaw(Size::AUTO_KEYWORD) ? 0.0f : style.margin.left.get())
-                           : (style.margin.top.isRaw(Size::AUTO_KEYWORD) ? 0.0f : style.margin.top.get());
+                            : (style.margin.top.isRaw(Size::AUTO_KEYWORD) ? 0.0f : style.margin.top.get());
                 const float marginEnd =
                     bIsRow ? (style.margin.right.isRaw(Size::AUTO_KEYWORD) ? 0.0f : style.margin.right.get())
                            : (style.margin.bottom.isRaw(Size::AUTO_KEYWORD) ? 0.0f : style.margin.bottom.get());

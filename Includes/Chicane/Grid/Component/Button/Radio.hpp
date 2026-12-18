@@ -15,6 +15,20 @@ namespace Chicane
         class CHICANE_GRID ButtonRadio : public Container
         {
         public:
+            // Tag
+            static constexpr inline const char* TAG_ID = "Button::Radio";
+
+            // Attributes
+            static constexpr inline const char* GROUP_ATTRIBUTE_NAME    = "group";
+            static constexpr inline const char* VALUE_ATTRIBUTE_NAME    = "value";
+            static constexpr inline const char* CHECKED_ATTRIBUTE_NAME  = "checked";
+            static constexpr inline const char* ON_INPUT_ATTRIBUTE_NAME = "onInput";
+
+            // Values
+            static constexpr inline const char* STATE_CHECKED = "checked";
+            static constexpr inline const char* STATE_IDLE    = "idle";
+
+        public:
             CH_CONSTRUCTOR()
             ButtonRadio(const XmlNode& inNode);
 
@@ -42,16 +56,6 @@ namespace Chicane
         public:
             CH_FIELD()
             bool bIsChecked;
-            // Tag
-            static constexpr inline const char* TAG_ID = "Button::Radio";
-            // Attributes
-            static constexpr inline const char* GROUP_ATTRIBUTE_NAME    = "group";
-            static constexpr inline const char* VALUE_ATTRIBUTE_NAME    = "value";
-            static constexpr inline const char* CHECKED_ATTRIBUTE_NAME  = "checked";
-            static constexpr inline const char* ON_INPUT_ATTRIBUTE_NAME = "onInput";
-            // Values
-            static constexpr inline const char* STATE_CHECKED = "checked";
-            static constexpr inline const char* STATE_IDLE    = "idle";
             CH_FIELD()
             String group;
             CH_FIELD()

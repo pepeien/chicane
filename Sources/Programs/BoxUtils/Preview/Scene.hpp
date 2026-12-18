@@ -11,6 +11,9 @@
 
 class PreviewScene : public Chicane::Scene
 {
+private:
+    static void sEnsurePresentable();
+
 public:
     explicit PreviewScene(const std::vector<Chicane::FileSystem::Path>& inAssets);
     ~PreviewScene() override;
@@ -23,7 +26,6 @@ public:
     void onFrame();
 
 private:
-    static void sEnsurePresentable();
     void loadCurrent();
 
 private:

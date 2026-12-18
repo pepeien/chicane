@@ -18,10 +18,9 @@ namespace Chicane
         return radius > FLT_EPSILON;
     }
 
-    bool SceneTraceShapeSphere::intersects(const Vec3&     inOrigin,
-                                           const Vec3&     inDestination,
-                                           const Bounds3D& inBounds,
-                                           float&          outEnter) const
+    bool SceneTraceShapeSphere::intersects(
+        const Vec3& inOrigin, const Vec3& inDestination, const Bounds3D& inBounds, float& outEnter
+    ) const
     {
         if (!isValid() || SceneTraceShapeUtility::axisLength(inOrigin, inDestination) <= FLT_EPSILON)
         {
@@ -47,10 +46,9 @@ namespace Chicane
         return request;
     }
 
-    SceneTraceRequest SceneTraceRequest::sSphere(const Vec3& inOrigin,
-                                                 const Vec3& inDestination,
-                                                 float       inRadius,
-                                                 float       inCellSize)
+    SceneTraceRequest SceneTraceRequest::sSphere(
+        const Vec3& inOrigin, const Vec3& inDestination, float inRadius, float inCellSize
+    )
     {
         SceneTraceRequest request = sSphere(inRadius, inCellSize);
         request.origin            = inOrigin;

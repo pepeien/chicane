@@ -21,19 +21,15 @@ namespace Chicane
         using Pixels      = unsigned char*;
         using FloatPixel  = float;
         using FloatPixels = float*;
-        using Instance   = std::shared_ptr<const Image>;
-        using Reference  = std::weak_ptr<const Image>;
-        using References = std::vector<Reference>;
+        using Instance    = std::shared_ptr<const Image>;
+        using Reference   = std::weak_ptr<const Image>;
+        using References  = std::vector<Reference>;
 
     public:
-        Image(const FileSystem::Path& inLocation);
-        Image(const Raw& inData, ImageVendor inVendor);
-        Image(const Pixel* inPixels, int inWidth, int inHeight, int inChannel, int inFormat);
-        Image();
-        virtual ~Image();
+        static constexpr inline const std::uint32_t MAX_SIZE    = 4096;
+        static constexpr inline const std::uint32_t STREAM_TAIL = 128;
 
     public:
-        bool isHdr() const;
         static ImageVendor sParseVendor(const String& inValue);
         static const String& sGetVendorExtension(ImageVendor inValue);
         static std::uint32_t sFloorPowerOfTwo(std::uint32_t inValue);
@@ -51,10 +47,20 @@ namespace Chicane
             int           inWidth,
             int           inHeight,
             int           inChannel,
-            std::uint32_t inMaxSize  = MAX_SIZE,
+            std::uint32_t inMaxSize   = MAX_SIZE,
             bool          bInIsNormal = false
         );
         static void sFlipY(Pixels inPixels, int inWidth, int inHeight, int inChannel);
+
+    public:
+        Image(const FileSystem::Path& inLocation);
+        Image(const Raw& inData, ImageVendor inVendor);
+        Image(const Pixel* inPixels, int inWidth, int inHeight, int inChannel, int inFormat);
+        Image();
+        virtual ~Image();
+
+    public:
+        bool isHdr() const;
         ImageVendor getVendor() const;
         int getFrameCount() const;
         int getDelay(int inFrame = 0) const;
@@ -76,10 +82,6 @@ namespace Chicane
         void decodeGif(const Raw& inData);
         void rebuildLdrFromHdr();
         int getFrameStride() const;
-
-    public:
-        static constexpr inline const std::uint32_t MAX_SIZE    = 4096;
-        static constexpr inline const std::uint32_t STREAM_TAIL = 128;
 
     protected:
         ImageVendor      m_vendor;

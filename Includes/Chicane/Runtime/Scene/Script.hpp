@@ -19,6 +19,9 @@ namespace Chicane
     class CHICANE_RUNTIME SceneScript
     {
     public:
+        static constexpr inline const char* EXTENSION = ".stew";
+
+    public:
         explicit SceneScript(Scene* inScene);
         ~SceneScript();
 
@@ -39,9 +42,6 @@ namespace Chicane
     private:
         void bind();
         void clearSubscriptions();
-
-    public:
-        static constexpr inline const char* EXTENSION = ".stew";
 
     private:
         bool                                 m_bIsClosing;

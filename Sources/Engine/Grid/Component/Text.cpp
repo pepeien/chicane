@@ -62,12 +62,14 @@ namespace Chicane
             return inCode == U' ' || inCode == U'\t' || inCode == U'\r';
         }
 
-        static float glyphAdvance(const Box::FontFamily& inFamily,
-                                  char32_t               inCode,
-                                  char32_t               inPrevious,
-                                  bool                   bHasPrevious,
-                                  float                  inFontSize,
-                                  float                  inLetterSpacing)
+        static float glyphAdvance(
+            const Box::FontFamily& inFamily,
+            char32_t               inCode,
+            char32_t               inPrevious,
+            bool                   bHasPrevious,
+            float                  inFontSize,
+            float                  inLetterSpacing
+        )
         {
             const Box::FontGlyph& glyph = resolveGlyph(inFamily, inCode);
             if (glyph.name.isEmpty())
@@ -84,13 +86,15 @@ namespace Chicane
             return advance;
         }
 
-        static float measureWord(const Box::FontFamily&       inFamily,
-                                 const std::vector<char32_t>& inCodes,
-                                 std::size_t                  inStart,
-                                 char32_t                     inPrevious,
-                                 bool                         bHasPrevious,
-                                 float                        inFontSize,
-                                 float                        inLetterSpacing)
+        static float measureWord(
+            const Box::FontFamily&       inFamily,
+            const std::vector<char32_t>& inCodes,
+            std::size_t                  inStart,
+            char32_t                     inPrevious,
+            bool                         bHasPrevious,
+            float                        inFontSize,
+            float                        inLetterSpacing
+        )
         {
             float    width       = 0.0f;
             char32_t previous    = inPrevious;
@@ -274,8 +278,10 @@ namespace Chicane
                 const Vec2 size     = glyph->getSize();
                 const Vec2 offset   = glyph->getOffset();
                 const Vec2 relative = glyph->getRelative();
-                const Vec2 center(padding.x + relative.x + (size.x * 0.5f) + offset.x,
-                                  padding.y + relative.y + (size.y * 0.5f) - offset.y);
+                const Vec2 center(
+                    padding.x + relative.x + (size.x * 0.5f) + offset.x,
+                    padding.y + relative.y + (size.y * 0.5f) - offset.y
+                );
                 const Vec2 half(scale.x * 0.5f, scale.y * 0.5f);
 
                 outMin.x = std::min(outMin.x, center.x - half.x);
@@ -414,8 +420,10 @@ namespace Chicane
                 return;
             }
 
-            setSize(bIsWidthAuto ? m_contentSize.x + style.insetHorizontal() : m_size.x,
-                    bIsHeightAuto ? m_contentSize.y + style.insetVertical() : m_size.y);
+            setSize(
+                bIsWidthAuto ? m_contentSize.x + style.insetHorizontal() : m_size.x,
+                bIsHeightAuto ? m_contentSize.y + style.insetVertical() : m_size.y
+            );
         }
 
         void Text::refreshPosition()
@@ -572,13 +580,15 @@ namespace Chicane
 
                         if (bWordStart2)
                         {
-                            const float wordWidth = measureWord(fontFamily,
-                                                                codepoints,
-                                                                i,
-                                                                previousCode,
-                                                                hasPrevious,
-                                                                fontSize,
-                                                                letterSpacing);
+                            const float wordWidth = measureWord(
+                                fontFamily,
+                                codepoints,
+                                i,
+                                previousCode,
+                                hasPrevious,
+                                fontSize,
+                                letterSpacing
+                            );
 
                             if (cursor.x + wordWidth > wrapWidth)
                             {

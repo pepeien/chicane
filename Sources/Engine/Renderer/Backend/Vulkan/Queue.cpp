@@ -6,20 +6,24 @@ namespace Chicane
     {
         namespace VulkanQueue
         {
-            void initGraphicsQueue(vk::Queue&                outQueue,
-                                   const vk::PhysicalDevice& inPhysicalDevice,
-                                   const vk::Device&         inLogicalDevice,
-                                   const vk::SurfaceKHR&     inSurface)
+            void initGraphicsQueue(
+                vk::Queue&                outQueue,
+                const vk::PhysicalDevice& inPhysicalDevice,
+                const vk::Device&         inLogicalDevice,
+                const vk::SurfaceKHR&     inSurface
+            )
             {
                 VulkanQueueFamilyIndices familyIndices(inPhysicalDevice, inSurface);
 
                 outQueue = inLogicalDevice.getQueue(familyIndices.graphicsFamily.value(), 0);
             }
 
-            void initPresentQueue(vk::Queue&                outQueue,
-                                  const vk::PhysicalDevice& inPhysicalDevice,
-                                  const vk::Device&         inLogicalDevice,
-                                  const vk::SurfaceKHR&     inSurface)
+            void initPresentQueue(
+                vk::Queue&                outQueue,
+                const vk::PhysicalDevice& inPhysicalDevice,
+                const vk::Device&         inLogicalDevice,
+                const vk::SurfaceKHR&     inSurface
+            )
             {
                 VulkanQueueFamilyIndices familyIndices(inPhysicalDevice, inSurface);
 

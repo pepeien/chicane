@@ -19,7 +19,6 @@ namespace Chicane
         {
             class CHICANE_RENDERER CommandList
             {
-
             public:
                 virtual ~CommandList() = default;
 

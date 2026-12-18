@@ -275,11 +275,13 @@ namespace Chicane
             return;
         }
 
-        Renderer::Debug::appendBox(outVertices,
-                                   center,
-                                   rotation,
-                                   Vec3(size.x * 0.5f, size.y * 0.5f, size.z * 0.5f),
-                                   inColor);
+        Renderer::Debug::appendBox(
+            outVertices,
+            center,
+            rotation,
+            Vec3(size.x * 0.5f, size.y * 0.5f, size.z * 0.5f),
+            inColor
+        );
     }
 
     void CPhysics::setShape(Kerb::BodyShape inType)

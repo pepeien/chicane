@@ -354,9 +354,11 @@ namespace Chicane
         {
             if (Instance* instance = m_scene->getInstance())
             {
-                instance->transport(TransportState::Pause,
-                                    TransportSystem::Scene | TransportSystem::Physics | TransportSystem::Animation |
-                                        TransportSystem::Audio);
+                instance->transport(
+                    TransportState::Pause,
+                    TransportSystem::Scene | TransportSystem::Physics | TransportSystem::Animation |
+                        TransportSystem::Audio
+                );
             }
         }
     }

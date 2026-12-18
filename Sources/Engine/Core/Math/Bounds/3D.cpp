@@ -264,9 +264,11 @@ namespace Chicane
 
     Bounds3D Bounds3D::sBox(const Vec3& inSize)
     {
-        const Vec3 half(std::max(inSize.x, 0.0f) * 0.5f,
-                        std::max(inSize.y, 0.0f) * 0.5f,
-                        std::max(inSize.z, 0.0f) * 0.5f);
+        const Vec3 half(
+            std::max(inSize.x, 0.0f) * 0.5f,
+            std::max(inSize.y, 0.0f) * 0.5f,
+            std::max(inSize.z, 0.0f) * 0.5f
+        );
 
         Vertex min;
         min.position = Vec3(-half.x, -half.y, -half.z);

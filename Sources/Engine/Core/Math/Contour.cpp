@@ -235,11 +235,13 @@ namespace Chicane
                 flat.push_back((point[1] - min.y) * scale);
             }
 
-            tessAddContour(tess,
-                           TESS_VERTEX_SIZE,
-                           flat.data(),
-                           static_cast<int>(sizeof(float) * TESS_VERTEX_SIZE),
-                           static_cast<int>(contour.size()));
+            tessAddContour(
+                tess,
+                TESS_VERTEX_SIZE,
+                flat.data(),
+                static_cast<int>(sizeof(float) * TESS_VERTEX_SIZE),
+                static_cast<int>(contour.size())
+            );
         }
 
         const int winding = bInIsEvenOdd ? TESS_WINDING_ODD : TESS_WINDING_NONZERO;

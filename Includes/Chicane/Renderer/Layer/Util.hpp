@@ -48,16 +48,19 @@ namespace Chicane
             if (bInHasTangent)
             {
                 attributes.push_back(
-                    {4, RHI::VertexFormat::Float4, static_cast<std::uint32_t>(offsetof(Vertex, tangent))});
+                    {4, RHI::VertexFormat::Float4, static_cast<std::uint32_t>(offsetof(Vertex, tangent))}
+                );
             }
 
             return attributes;
         }
 
-        inline void rhiWriteGroup(RHI::Device*                          inDevice,
-                                  RHI::BindGroup&                       outGroup,
-                                  RHI::BindGroupLayout                  inLayout,
-                                  const std::vector<RHI::BindResource>& inResources)
+        inline void rhiWriteGroup(
+            RHI::Device*                          inDevice,
+            RHI::BindGroup&                       outGroup,
+            RHI::BindGroupLayout                  inLayout,
+            const std::vector<RHI::BindResource>& inResources
+        )
         {
             if (outGroup.handle)
             {
@@ -68,11 +71,13 @@ namespace Chicane
             outGroup = inDevice->createBindGroup(inLayout, inResources);
         }
 
-        inline void rhiReplaceGroup(RHI::Device*                          inDevice,
-                                    std::vector<RHI::BindGroup>&          outGroups,
-                                    std::uint32_t                         inIndex,
-                                    RHI::BindGroupLayout                  inLayout,
-                                    const std::vector<RHI::BindResource>& inResources)
+        inline void rhiReplaceGroup(
+            RHI::Device*                          inDevice,
+            std::vector<RHI::BindGroup>&          outGroups,
+            std::uint32_t                         inIndex,
+            RHI::BindGroupLayout                  inLayout,
+            const std::vector<RHI::BindResource>& inResources
+        )
         {
             if (outGroups.size() <= inIndex)
             {
@@ -88,10 +93,9 @@ namespace Chicane
             inCommands->setLineWidth(1.0f);
         }
 
-        inline RHI::PassCreateInfo rhiScenePass(const RHI::Frame& inFrame,
-                                                bool              bInHasDepth,
-                                                RHI::LoadOp       inColorLoad,
-                                                RHI::LoadOp       inDepthLoad)
+        inline RHI::PassCreateInfo rhiScenePass(
+            const RHI::Frame& inFrame, bool bInHasDepth, RHI::LoadOp inColorLoad, RHI::LoadOp inDepthLoad
+        )
         {
             RHI::PassCreateInfo pass;
             pass.bHasColor   = true;

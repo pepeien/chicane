@@ -11,7 +11,6 @@ namespace Chicane
     {
         struct CHICANE_GRID StyleAnimatorTrack
         {
-
         public:
             StylePropertyId id   = StylePropertyId::Count;
             String          name = String::sEmpty();

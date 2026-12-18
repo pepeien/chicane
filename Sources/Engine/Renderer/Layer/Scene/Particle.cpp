@@ -86,7 +86,8 @@ namespace Chicane
                 {
                     {RHI_BINDING_CAMERA,    RHI::BindingType::UniformBuffer, rhi->cameraBuffer,   {}, {}, 0},
                     {RHI_BINDING_PARTICLES, RHI::BindingType::StorageBuffer, rhi->particleBuffer, {}, {}, 0}
-            });
+            }
+            );
 
             rhi->commands->beginPass(rhiScenePass(*rhi, true, RHI::LoadOp::Load, RHI::LoadOp::Load));
             rhiApplyView(rhi->commands, m_backend, this);

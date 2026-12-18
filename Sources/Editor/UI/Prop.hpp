@@ -95,18 +95,20 @@ namespace Editor
         }
 
         template <typename T>
-        inline Chicane::Serializable::AttributeSubscription bind(Chicane::Grid::Component* inComponent,
-                                                                 const Chicane::String&    inAttribute,
-                                                                 T&                        outValue)
+        inline Chicane::Serializable::AttributeSubscription bind(
+            Chicane::Grid::Component* inComponent, const Chicane::String& inAttribute, T& outValue
+        )
         {
             if (!inComponent)
             {
                 return {};
             }
 
-            return inComponent->watchAttribute(inAttribute,
-                                               [inComponent, inAttribute, &outValue](const Chicane::String& inValue)
-                                               { copy(inComponent, inAttribute, outValue); });
+            return inComponent->watchAttribute(
+                inAttribute,
+                [inComponent, inAttribute, &outValue](const Chicane::String& inValue)
+                { copy(inComponent, inAttribute, outValue); }
+            );
         }
 
         inline Chicane::Grid::View* findView(Chicane::Grid::Component* inComponent)

@@ -100,15 +100,15 @@ namespace Chicane
         {
             inColor.a = static_cast<std::uint8_t>(
                 std::clamp(static_cast<float>(inColor.a) * std::clamp(inOpacity, 0.0f, 1.0f), 0.0f, Svg::CHANNEL_MAX) +
-                Svg::HALF);
+                Svg::HALF
+            );
 
             return inColor;
         }
 
-        static bool parsePaint(const String&     inValue,
-                               const Color::Rgba inCurrent,
-                               Color::Rgba&      outColor,
-                               bool&             outEnabled)
+        static bool parsePaint(
+            const String& inValue, const Color::Rgba inCurrent, Color::Rgba& outColor, bool& outEnabled
+        )
         {
             const String value = inValue.trim();
 
@@ -348,10 +348,12 @@ namespace Chicane
             paint.opacity                = SvgPaint::OPACITY_DEFAULT_VALUE;
 
             parsePaint(attribute(inNode, SvgPaint::FILL_ATTRIBUTE_NAME), inCurrent, paint.fill, paint.bIsFillEnabled);
-            parsePaint(attribute(inNode, SvgPaint::STROKE_ATTRIBUTE_NAME),
-                       inCurrent,
-                       paint.stroke,
-                       paint.bIsStrokeEnabled);
+            parsePaint(
+                attribute(inNode, SvgPaint::STROKE_ATTRIBUTE_NAME),
+                inCurrent,
+                paint.stroke,
+                paint.bIsStrokeEnabled
+            );
 
             const String strokeWidth = attribute(inNode, SvgPaint::STROKE_WIDTH_ATTRIBUTE_NAME);
             if (!strokeWidth.isEmpty())
@@ -568,13 +570,15 @@ namespace Chicane
             return primitive;
         }
 
-        static void addArc(Curve&      outCurve,
-                           const Vec2& inFrom,
-                           const Vec2& inRadius,
-                           float       inXAngle,
-                           bool        bInIsLarge,
-                           bool        bInIsSweep,
-                           const Vec2& inTo)
+        static void addArc(
+            Curve&      outCurve,
+            const Vec2& inFrom,
+            const Vec2& inRadius,
+            float       inXAngle,
+            bool        bInIsLarge,
+            bool        bInIsSweep,
+            const Vec2& inTo
+        )
         {
             if (std::fabs(inRadius.x) < Svg::MIN_LENGTH || std::fabs(inRadius.y) < Svg::MIN_LENGTH)
             {
@@ -617,8 +621,10 @@ namespace Chicane
 
             const Vec2 centerPrime(c * ((radius.x * primed.y) / radius.y), c * -((radius.y * primed.x) / radius.x));
             const Vec2 mid = Svg::HALF * (inFrom + inTo);
-            const Vec2 center((cosA * centerPrime.x) - (sinA * centerPrime.y) + mid.x,
-                              (sinA * centerPrime.x) + (cosA * centerPrime.y) + mid.y);
+            const Vec2 center(
+                (cosA * centerPrime.x) - (sinA * centerPrime.y) + mid.x,
+                (sinA * centerPrime.x) + (cosA * centerPrime.y) + mid.y
+            );
 
             auto vectorAngle = [](const Vec2& inU, const Vec2& inV)
             {
@@ -665,14 +671,22 @@ namespace Chicane
                       1.0f)) /
                     Svg::ARC_CUBIC_SCALE;
 
-                const Vec2 p1 = {center.x + (radius.x * std::cos(t1) * cosA) - (radius.y * std::sin(t1) * sinA),
-                                 center.y + (radius.x * std::cos(t1) * sinA) + (radius.y * std::sin(t1) * cosA)};
-                const Vec2 p2 = {center.x + (radius.x * std::cos(t2) * cosA) - (radius.y * std::sin(t2) * sinA),
-                                 center.y + (radius.x * std::cos(t2) * sinA) + (radius.y * std::sin(t2) * cosA)};
-                const Vec2 d1 = {(-radius.x * std::sin(t1) * cosA) - (radius.y * std::cos(t1) * sinA),
-                                 (-radius.x * std::sin(t1) * sinA) + (radius.y * std::cos(t1) * cosA)};
-                const Vec2 d2 = {(-radius.x * std::sin(t2) * cosA) - (radius.y * std::cos(t2) * sinA),
-                                 (-radius.x * std::sin(t2) * sinA) + (radius.y * std::cos(t2) * cosA)};
+                const Vec2 p1 = {
+                    center.x + (radius.x * std::cos(t1) * cosA) - (radius.y * std::sin(t1) * sinA),
+                    center.y + (radius.x * std::cos(t1) * sinA) + (radius.y * std::sin(t1) * cosA)
+                };
+                const Vec2 p2 = {
+                    center.x + (radius.x * std::cos(t2) * cosA) - (radius.y * std::sin(t2) * sinA),
+                    center.y + (radius.x * std::cos(t2) * sinA) + (radius.y * std::sin(t2) * cosA)
+                };
+                const Vec2 d1 = {
+                    (-radius.x * std::sin(t1) * cosA) - (radius.y * std::cos(t1) * sinA),
+                    (-radius.x * std::sin(t1) * sinA) + (radius.y * std::cos(t1) * cosA)
+                };
+                const Vec2 d2 = {
+                    (-radius.x * std::sin(t2) * cosA) - (radius.y * std::cos(t2) * sinA),
+                    (-radius.x * std::sin(t2) * sinA) + (radius.y * std::cos(t2) * cosA)
+                };
 
                 if (i == 0 && outCurve.isEmpty())
                 {
@@ -943,18 +957,26 @@ namespace Chicane
             Curve curve;
             curve.setSegmentCount(Svg::BEZIER_SEGMENTS);
             curve.addPoint({inCenter.x + inRadius.x, inCenter.y});
-            curve.addBezierPoint({inCenter.x + inRadius.x, inCenter.y + kappa.y},
-                                 {inCenter.x + kappa.x, inCenter.y + inRadius.y},
-                                 {inCenter.x, inCenter.y + inRadius.y});
-            curve.addBezierPoint({inCenter.x - kappa.x, inCenter.y + inRadius.y},
-                                 {inCenter.x - inRadius.x, inCenter.y + kappa.y},
-                                 {inCenter.x - inRadius.x, inCenter.y});
-            curve.addBezierPoint({inCenter.x - inRadius.x, inCenter.y - kappa.y},
-                                 {inCenter.x - kappa.x, inCenter.y - inRadius.y},
-                                 {inCenter.x, inCenter.y - inRadius.y});
-            curve.addBezierPoint({inCenter.x + kappa.x, inCenter.y - inRadius.y},
-                                 {inCenter.x + inRadius.x, inCenter.y - kappa.y},
-                                 {inCenter.x + inRadius.x, inCenter.y});
+            curve.addBezierPoint(
+                {inCenter.x + inRadius.x, inCenter.y + kappa.y},
+                {inCenter.x + kappa.x, inCenter.y + inRadius.y},
+                {inCenter.x, inCenter.y + inRadius.y}
+            );
+            curve.addBezierPoint(
+                {inCenter.x - kappa.x, inCenter.y + inRadius.y},
+                {inCenter.x - inRadius.x, inCenter.y + kappa.y},
+                {inCenter.x - inRadius.x, inCenter.y}
+            );
+            curve.addBezierPoint(
+                {inCenter.x - inRadius.x, inCenter.y - kappa.y},
+                {inCenter.x - kappa.x, inCenter.y - inRadius.y},
+                {inCenter.x, inCenter.y - inRadius.y}
+            );
+            curve.addBezierPoint(
+                {inCenter.x + kappa.x, inCenter.y - inRadius.y},
+                {inCenter.x + inRadius.x, inCenter.y - kappa.y},
+                {inCenter.x + inRadius.x, inCenter.y}
+            );
 
             return curve;
         }
@@ -997,28 +1019,36 @@ namespace Chicane
 
             curve.addPoint({inOrigin.x + radius.x, inOrigin.y});
             curve.addPoint({end.x - radius.x, inOrigin.y});
-            curve.addBezierPoint({end.x - radius.x + kappa.x, inOrigin.y},
-                                 {end.x, inOrigin.y + radius.y - kappa.y},
-                                 {end.x, inOrigin.y + radius.y});
+            curve.addBezierPoint(
+                {end.x - radius.x + kappa.x, inOrigin.y},
+                {end.x, inOrigin.y + radius.y - kappa.y},
+                {end.x, inOrigin.y + radius.y}
+            );
             curve.addPoint({end.x, end.y - radius.y});
-            curve.addBezierPoint({end.x, end.y - radius.y + kappa.y},
-                                 {end.x - radius.x + kappa.x, end.y},
-                                 {end.x - radius.x, end.y});
+            curve.addBezierPoint(
+                {end.x, end.y - radius.y + kappa.y},
+                {end.x - radius.x + kappa.x, end.y},
+                {end.x - radius.x, end.y}
+            );
             curve.addPoint({inOrigin.x + radius.x, end.y});
-            curve.addBezierPoint({inOrigin.x + radius.x - kappa.x, end.y},
-                                 {inOrigin.x, end.y - radius.y + kappa.y},
-                                 {inOrigin.x, end.y - radius.y});
+            curve.addBezierPoint(
+                {inOrigin.x + radius.x - kappa.x, end.y},
+                {inOrigin.x, end.y - radius.y + kappa.y},
+                {inOrigin.x, end.y - radius.y}
+            );
             curve.addPoint({inOrigin.x, inOrigin.y + radius.y});
-            curve.addBezierPoint({inOrigin.x, inOrigin.y + radius.y - kappa.y},
-                                 {inOrigin.x + radius.x - kappa.x, inOrigin.y},
-                                 {inOrigin.x + radius.x, inOrigin.y});
+            curve.addBezierPoint(
+                {inOrigin.x, inOrigin.y + radius.y - kappa.y},
+                {inOrigin.x + radius.x - kappa.x, inOrigin.y},
+                {inOrigin.x + radius.x, inOrigin.y}
+            );
 
             return curve;
         }
 
-        static Curve::List toLocalContours(const std::vector<Curve>& inContours,
-                                           const SvgPaint&           inPaint,
-                                           const SvgViewBox&         inView)
+        static Curve::List toLocalContours(
+            const std::vector<Curve>& inContours, const SvgPaint& inPaint, const SvgViewBox& inView
+        )
         {
             Curve::List result;
 
@@ -1040,9 +1070,9 @@ namespace Chicane
             return result;
         }
 
-        static Primitive buildFill(const std::vector<Curve>& inContours,
-                                   const SvgPaint&           inPaint,
-                                   const SvgViewBox&         inView)
+        static Primitive buildFill(
+            const std::vector<Curve>& inContours, const SvgPaint& inPaint, const SvgViewBox& inView
+        )
         {
             const Curve::List local = toLocalContours(inContours, inPaint, inView);
             Primitive         glyph = contoursToGlyph(local);
@@ -1057,20 +1087,23 @@ namespace Chicane
             return toPrimitive(mesh.getPositions(), mesh.getIndices());
         }
 
-        static String makeGeometryKey(const char*               inKind,
-                                      const std::vector<Curve>& inContours,
-                                      const SvgPaint&           inPaint,
-                                      const SvgViewBox&         inView)
+        static String makeGeometryKey(
+            const char* inKind, const std::vector<Curve>& inContours, const SvgPaint& inPaint, const SvgViewBox& inView
+        )
         {
             String key = inKind;
             key.append('|');
-            key.append(String::sSprint("%.3f,%.3f,%.3f,%.3f|%.3f|%d|",
-                                       inView.origin.x,
-                                       inView.origin.y,
-                                       inView.size.x,
-                                       inView.size.y,
-                                       inPaint.strokeWidth,
-                                       inPaint.bIsEvenOdd ? 1 : 0));
+            key.append(
+                String::sSprint(
+                    "%.3f,%.3f,%.3f,%.3f|%.3f|%d|",
+                    inView.origin.x,
+                    inView.origin.y,
+                    inView.size.x,
+                    inView.size.y,
+                    inPaint.strokeWidth,
+                    inPaint.bIsEvenOdd ? 1 : 0
+                )
+            );
 
             for (const Curve& contour : inContours)
             {
@@ -1085,9 +1118,9 @@ namespace Chicane
             return key;
         }
 
-        static const Primitive& cachedFill(const std::vector<Curve>& inContours,
-                                           const SvgPaint&           inPaint,
-                                           const SvgViewBox&         inView)
+        static const Primitive& cachedFill(
+            const std::vector<Curve>& inContours, const SvgPaint& inPaint, const SvgViewBox& inView
+        )
         {
             static Primitive empty;
 
@@ -1098,24 +1131,26 @@ namespace Chicane
                 return *hit;
             }
 
-            tess.request(key,
-                         [inContours, inPaint, inView, key]()
-                         {
-                             Primitive primitive = buildFill(inContours, inPaint, inView);
-                             if (!primitive.outline.empty())
-                             {
-                                 primitive.glyph = key;
-                             }
+            tess.request(
+                key,
+                [inContours, inPaint, inView, key]()
+                {
+                    Primitive primitive = buildFill(inContours, inPaint, inView);
+                    if (!primitive.outline.empty())
+                    {
+                        primitive.glyph = key;
+                    }
 
-                             return primitive;
-                         });
+                    return primitive;
+                }
+            );
 
             return empty;
         }
 
-        static Primitive buildStroke(const std::vector<Curve>& inContours,
-                                     const SvgPaint&           inPaint,
-                                     const SvgViewBox&         inView)
+        static Primitive buildStroke(
+            const std::vector<Curve>& inContours, const SvgPaint& inPaint, const SvgViewBox& inView
+        )
         {
             Primitive primitive;
 
@@ -1124,10 +1159,16 @@ namespace Chicane
                 return primitive;
             }
 
-            const Vec2  scale(std::sqrt((inPaint.transform[0][0] * inPaint.transform[0][0]) +
-                                        (inPaint.transform[0][1] * inPaint.transform[0][1])),
-                              std::sqrt((inPaint.transform[1][0] * inPaint.transform[1][0]) +
-                                        (inPaint.transform[1][1] * inPaint.transform[1][1])));
+            const Vec2 scale(
+                std::sqrt(
+                    (inPaint.transform[0][0] * inPaint.transform[0][0]) +
+                    (inPaint.transform[0][1] * inPaint.transform[0][1])
+                ),
+                std::sqrt(
+                    (inPaint.transform[1][0] * inPaint.transform[1][0]) +
+                    (inPaint.transform[1][1] * inPaint.transform[1][1])
+                )
+            );
             const float half = inPaint.strokeWidth * Svg::HALF * ((scale.x + scale.y) * Svg::HALF);
 
             if (half <= 0.0f)
@@ -1177,13 +1218,15 @@ namespace Chicane
             auto emitQuad = [&](const Vec2& inLeftA, const Vec2& inLeftB, const Vec2& inRightB, const Vec2& inRightA)
             {
                 emitTriangle(inLeftA, inLeftB, inRightB, Vec2(0.0f, 0.0f), Vec2(0.0f, 1.0f), Vec2(1.0f, 1.0f), kRibbon);
-                emitTriangle(inLeftA,
-                             inRightB,
-                             inRightA,
-                             Vec2(0.0f, 0.0f),
-                             Vec2(1.0f, 1.0f),
-                             Vec2(1.0f, 0.0f),
-                             kRibbon);
+                emitTriangle(
+                    inLeftA,
+                    inRightB,
+                    inRightA,
+                    Vec2(0.0f, 0.0f),
+                    Vec2(1.0f, 1.0f),
+                    Vec2(1.0f, 0.0f),
+                    kRibbon
+                );
             };
 
             auto emitRadial = [&](const Vec2& inCenter, const Vec2& inFrom, const Vec2& inTo)
@@ -1226,7 +1269,7 @@ namespace Chicane
                 {
                     const float angle = Math::PI * (static_cast<float>(i) / SvgPaint::STROKE_ARC_SEGMENTS);
                     const Vec2  curr  = inCenter + scaleVec(inNormal, -std::cos(angle) * half) +
-                                        scaleVec(inOutbound, std::sin(angle) * half);
+                                      scaleVec(inOutbound, std::sin(angle) * half);
 
                     emitRadial(inCenter, prev, curr);
 
@@ -1385,9 +1428,11 @@ namespace Chicane
                                 join.x /= joinLength;
                                 join.y /= joinLength;
 
-                                const float cosine = std::clamp(join.x * inN.x + join.y * inN.y,
-                                                                SvgPaint::STROKE_MITER_COSINE_MIN,
-                                                                SvgPaint::STROKE_MITER_COSINE_MAX);
+                                const float cosine = std::clamp(
+                                    join.x * inN.x + join.y * inN.y,
+                                    SvgPaint::STROKE_MITER_COSINE_MIN,
+                                    SvgPaint::STROKE_MITER_COSINE_MAX
+                                );
 
                                 const bool bCosineStrokeMiterLimit =
                                     static_cast<bool>((1.0f / cosine) > SvgPaint::STROKE_MITER_LIMIT);
@@ -1467,9 +1512,9 @@ namespace Chicane
             return primitive;
         }
 
-        static const Primitive& cachedStroke(const std::vector<Curve>& inContours,
-                                             const SvgPaint&           inPaint,
-                                             const SvgViewBox&         inView)
+        static const Primitive& cachedStroke(
+            const std::vector<Curve>& inContours, const SvgPaint& inPaint, const SvgViewBox& inView
+        )
         {
             static Primitive empty;
 
@@ -1487,18 +1532,20 @@ namespace Chicane
 
         static bool skipSubtree(const String& inTag)
         {
-            return inTag.equals("defs",
-                                "clippath",
-                                "mask",
-                                "lineargradient",
-                                "radialgradient",
-                                "style",
-                                "title",
-                                "desc",
-                                "symbol",
-                                "use",
-                                "filter",
-                                "marker");
+            return inTag.equals(
+                "defs",
+                "clippath",
+                "mask",
+                "lineargradient",
+                "radialgradient",
+                "style",
+                "title",
+                "desc",
+                "symbol",
+                "use",
+                "filter",
+                "marker"
+            );
         }
 
         static bool hidden(const XmlNode& inNode)
@@ -1556,8 +1603,10 @@ namespace Chicane
 
             const Vec2& size   = getSize();
             const Vec2& origin = getPosition();
-            const Vec2  fit(m_viewBox.size.x > 0.0f ? size.x / m_viewBox.size.x : 0.0f,
-                            m_viewBox.size.y > 0.0f ? size.y / m_viewBox.size.y : 0.0f);
+            const Vec2  fit(
+                m_viewBox.size.x > 0.0f ? size.x / m_viewBox.size.x : 0.0f,
+                m_viewBox.size.y > 0.0f ? size.y / m_viewBox.size.y : 0.0f
+            );
             const float scale = std::max(m_viewBox.size.x, m_viewBox.size.y) * std::min(fit.x, fit.y);
 
             if (!bNeedsTessSync && size == m_syncedSize && origin == m_syncedPosition && scale == m_syncedScale)
@@ -1683,11 +1732,13 @@ namespace Chicane
         void Svg::rebuildShapes()
         {
             const Color::Rgba current   = style.foregroundColor.get();
-            const String      signature = String::sSprint("%d,%d,%d,%d",
-                                                          static_cast<int>(current.r),
-                                                          static_cast<int>(current.g),
-                                                          static_cast<int>(current.b),
-                                                          static_cast<int>(current.a));
+            const String      signature = String::sSprint(
+                "%d,%d,%d,%d",
+                static_cast<int>(current.r),
+                static_cast<int>(current.g),
+                static_cast<int>(current.b),
+                static_cast<int>(current.a)
+            );
 
             if (signature.equals(m_signature))
             {
@@ -1718,8 +1769,10 @@ namespace Chicane
             }
 
             m_viewBox   = view;
-            m_intrinsic = Vec2(parseNumber(parseText(attribute(m_source, WIDTH_ATTRIBUTE_NAME)), view.size.x),
-                               parseNumber(parseText(attribute(m_source, HEIGHT_ATTRIBUTE_NAME)), view.size.y));
+            m_intrinsic = Vec2(
+                parseNumber(parseText(attribute(m_source, WIDTH_ATTRIBUTE_NAME)), view.size.x),
+                parseNumber(parseText(attribute(m_source, HEIGHT_ATTRIBUTE_NAME)), view.size.y)
+            );
 
             const std::size_t shapeCount = m_shapes.size();
             std::size_t       index      = 0;
@@ -1764,21 +1817,29 @@ namespace Chicane
                     if (bTagMatchesCircle)
                     {
                         const float radius = parseNumber(parseText(attribute(child, R_ATTRIBUTE_NAME)));
-                        contours.push_back(
-                            makeEllipse(Vec2(parseNumber(parseText(attribute(child, CX_ATTRIBUTE_NAME))),
-                                             parseNumber(parseText(attribute(child, CY_ATTRIBUTE_NAME)))),
-                                        Vec2(radius, radius)));
+                        contours.push_back(makeEllipse(
+                            Vec2(
+                                parseNumber(parseText(attribute(child, CX_ATTRIBUTE_NAME))),
+                                parseNumber(parseText(attribute(child, CY_ATTRIBUTE_NAME)))
+                            ),
+                            Vec2(radius, radius)
+                        ));
                     }
 
                     const bool bTagMatchesEllipse = !bTagMatchesPath && !bTagMatchesCircle && (tag.equals(ELLIPSE_TAG));
 
                     if (bTagMatchesEllipse)
                     {
-                        contours.push_back(
-                            makeEllipse(Vec2(parseNumber(parseText(attribute(child, CX_ATTRIBUTE_NAME))),
-                                             parseNumber(parseText(attribute(child, CY_ATTRIBUTE_NAME)))),
-                                        Vec2(parseNumber(parseText(attribute(child, RX_ATTRIBUTE_NAME))),
-                                             parseNumber(parseText(attribute(child, RY_ATTRIBUTE_NAME))))));
+                        contours.push_back(makeEllipse(
+                            Vec2(
+                                parseNumber(parseText(attribute(child, CX_ATTRIBUTE_NAME))),
+                                parseNumber(parseText(attribute(child, CY_ATTRIBUTE_NAME)))
+                            ),
+                            Vec2(
+                                parseNumber(parseText(attribute(child, RX_ATTRIBUTE_NAME))),
+                                parseNumber(parseText(attribute(child, RY_ATTRIBUTE_NAME)))
+                            )
+                        ));
                     }
 
                     const bool bTagMatchesRect =
@@ -1786,13 +1847,20 @@ namespace Chicane
 
                     if (bTagMatchesRect)
                     {
-                        contours.push_back(
-                            makeRect(Vec2(parseNumber(parseText(attribute(child, X_ATTRIBUTE_NAME))),
-                                          parseNumber(parseText(attribute(child, Y_ATTRIBUTE_NAME)))),
-                                     Vec2(parseNumber(parseText(attribute(child, WIDTH_ATTRIBUTE_NAME))),
-                                          parseNumber(parseText(attribute(child, HEIGHT_ATTRIBUTE_NAME)))),
-                                     Vec2(parseNumber(parseText(attribute(child, RX_ATTRIBUTE_NAME))),
-                                          parseNumber(parseText(attribute(child, RY_ATTRIBUTE_NAME))))));
+                        contours.push_back(makeRect(
+                            Vec2(
+                                parseNumber(parseText(attribute(child, X_ATTRIBUTE_NAME))),
+                                parseNumber(parseText(attribute(child, Y_ATTRIBUTE_NAME)))
+                            ),
+                            Vec2(
+                                parseNumber(parseText(attribute(child, WIDTH_ATTRIBUTE_NAME))),
+                                parseNumber(parseText(attribute(child, HEIGHT_ATTRIBUTE_NAME)))
+                            ),
+                            Vec2(
+                                parseNumber(parseText(attribute(child, RX_ATTRIBUTE_NAME))),
+                                parseNumber(parseText(attribute(child, RY_ATTRIBUTE_NAME)))
+                            )
+                        ));
                     }
 
                     const bool bTagMatchesLine = !bTagMatchesPath && !bTagMatchesCircle && !bTagMatchesEllipse &&
@@ -1801,10 +1869,14 @@ namespace Chicane
                     if (bTagMatchesLine)
                     {
                         Curve line;
-                        line.addPoint(Vec2(parseNumber(parseText(attribute(child, X1_ATTRIBUTE_NAME))),
-                                           parseNumber(parseText(attribute(child, Y1_ATTRIBUTE_NAME)))));
-                        line.addPoint(Vec2(parseNumber(parseText(attribute(child, X2_ATTRIBUTE_NAME))),
-                                           parseNumber(parseText(attribute(child, Y2_ATTRIBUTE_NAME)))));
+                        line.addPoint(Vec2(
+                            parseNumber(parseText(attribute(child, X1_ATTRIBUTE_NAME))),
+                            parseNumber(parseText(attribute(child, Y1_ATTRIBUTE_NAME)))
+                        ));
+                        line.addPoint(Vec2(
+                            parseNumber(parseText(attribute(child, X2_ATTRIBUTE_NAME))),
+                            parseNumber(parseText(attribute(child, Y2_ATTRIBUTE_NAME)))
+                        ));
                         contours.push_back(line);
                     }
 
@@ -1846,8 +1918,10 @@ namespace Chicane
 
                         if (!primitive.isEmpty())
                         {
-                            acquireShape(index)->configure(primitive,
-                                                           withOpacity(paint.fill, paint.fillOpacity * paint.opacity));
+                            acquireShape(index)->configure(
+                                primitive,
+                                withOpacity(paint.fill, paint.fillOpacity * paint.opacity)
+                            );
                             index++;
                         }
                     }
@@ -1861,7 +1935,8 @@ namespace Chicane
                         {
                             acquireShape(index)->configure(
                                 primitive,
-                                withOpacity(paint.stroke, paint.strokeOpacity * paint.opacity));
+                                withOpacity(paint.stroke, paint.strokeOpacity * paint.opacity)
+                            );
                             index++;
                         }
                     }
@@ -1884,8 +1959,10 @@ namespace Chicane
         void Svg::syncShapes()
         {
             const Vec2& size = getSize();
-            const Vec2  fit(m_viewBox.size.x > 0.0f ? size.x / m_viewBox.size.x : 0.0f,
-                            m_viewBox.size.y > 0.0f ? size.y / m_viewBox.size.y : 0.0f);
+            const Vec2  fit(
+                m_viewBox.size.x > 0.0f ? size.x / m_viewBox.size.x : 0.0f,
+                m_viewBox.size.y > 0.0f ? size.y / m_viewBox.size.y : 0.0f
+            );
             const float scale = std::max(m_viewBox.size.x, m_viewBox.size.y) * std::min(fit.x, fit.y);
 
             for (SvgShape* shape : m_shapes)

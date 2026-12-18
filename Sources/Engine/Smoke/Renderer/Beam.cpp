@@ -34,9 +34,9 @@ namespace Chicane
             watchRefresh(COLOR_ATTRIBUTE_NAME);
         }
 
-        void RendererBeam::collect(const Particle::List& inParticles,
-                                   const PlayInfo&       inPlay,
-                                   Particle::List&       outDraws) const
+        void RendererBeam::collect(
+            const Particle::List& inParticles, const PlayInfo& inPlay, Particle::List& outDraws
+        ) const
         {
             const float additive = blend.equals(BLEND_TYPE_ADDITIVE) ? BLEND_ADDITIVE_VALUE : BLEND_ALPHA_VALUE;
 

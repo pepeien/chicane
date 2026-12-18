@@ -50,8 +50,8 @@ namespace Chicane
         friend Object;
 
     public:
-        using ActorsObservable   = EventObservable<std::vector<Actor*>>;
-        using ActorsSubscription = EventSubscription<std::vector<Actor*>>;
+        using ActorsObservable       = EventObservable<std::vector<Actor*>>;
+        using ActorsSubscription     = EventSubscription<std::vector<Actor*>>;
         using ComponentsObservable   = EventObservable<std::vector<Component*>>;
         using ComponentsSubscription = EventSubscription<std::vector<Component*>>;
 
@@ -95,10 +95,9 @@ namespace Chicane
         // Objects
         bool hasObject(const String& inId) const;
         // Helper
-        inline bool trace(SceneTraceRequest& outRequest,
-                          const Vec2&        inLocation,
-                          const Bounds2D&    inViewport,
-                          const CView*       inView) const
+        inline bool trace(
+            SceneTraceRequest& outRequest, const Vec2& inLocation, const Bounds2D& inViewport, const CView* inView
+        ) const
         {
             if (inViewport.isEmpty() || !inView)
             {
@@ -117,10 +116,12 @@ namespace Chicane
             }
             else
             {
-                data.projection = Mat4::sPerspective(inView->getFieldOfView() * Math::DEG_TO_RAD,
-                                                     aspect,
-                                                     inView->getNearClip(),
-                                                     inView->getFarClip());
+                data.projection = Mat4::sPerspective(
+                    inView->getFieldOfView() * Math::DEG_TO_RAD,
+                    aspect,
+                    inView->getNearClip(),
+                    inView->getFarClip()
+                );
             }
 
             Vec3 nearPoint;
@@ -135,9 +136,11 @@ namespace Chicane
             return outRequest.isValid();
         }
         template <typename T = Object>
-        inline bool trace(SceneTraceResponse&               outResponse,
-                          const SceneTraceRequest&          inRequest,
-                          const std::vector<const Object*>& inIgnored = {}) const
+        inline bool trace(
+            SceneTraceResponse&               outResponse,
+            const SceneTraceRequest&          inRequest,
+            const std::vector<const Object*>& inIgnored = {}
+        ) const
         {
             std::vector<SceneTraceResponse> responses;
             if (!traceMulti<T>(responses, inRequest, inIgnored) || responses.empty())
@@ -150,11 +153,13 @@ namespace Chicane
             return true;
         }
         template <typename T = Object>
-        inline bool trace(SceneTraceResponse&               outResponse,
-                          const Vec2&                       inLocation,
-                          const Bounds2D&                   inViewport,
-                          const CView*                      inView,
-                          const std::vector<const Object*>& inIgnored = {}) const
+        inline bool trace(
+            SceneTraceResponse&               outResponse,
+            const Vec2&                       inLocation,
+            const Bounds2D&                   inViewport,
+            const CView*                      inView,
+            const std::vector<const Object*>& inIgnored = {}
+        ) const
         {
             std::vector<SceneTraceResponse> responses;
             if (!traceMulti<T>(responses, inLocation, inViewport, inView, inIgnored) || responses.empty())
@@ -167,11 +172,13 @@ namespace Chicane
             return true;
         }
         template <typename T = Object>
-        inline bool traceMulti(std::vector<SceneTraceResponse>&  outResponses,
-                               const Vec2&                       inLocation,
-                               const Bounds2D&                   inViewport,
-                               const CView*                      inView,
-                               const std::vector<const Object*>& inIgnored = {}) const
+        inline bool traceMulti(
+            std::vector<SceneTraceResponse>&  outResponses,
+            const Vec2&                       inLocation,
+            const Bounds2D&                   inViewport,
+            const CView*                      inView,
+            const std::vector<const Object*>& inIgnored = {}
+        ) const
         {
             SceneTraceRequest request;
             if (!trace(request, inLocation, inViewport, inView))
@@ -182,9 +189,11 @@ namespace Chicane
             return traceMulti<T>(outResponses, request, inIgnored);
         }
         template <typename T = Object>
-        inline bool traceMulti(std::vector<SceneTraceResponse>&  outResponses,
-                               const SceneTraceRequest&          inRequest,
-                               const std::vector<const Object*>& inIgnored = {}) const
+        inline bool traceMulti(
+            std::vector<SceneTraceResponse>&  outResponses,
+            const SceneTraceRequest&          inRequest,
+            const std::vector<const Object*>& inIgnored = {}
+        ) const
         {
             outResponses.clear();
             if (!inRequest.isValid())
@@ -223,11 +232,13 @@ namespace Chicane
                 }
 
                 SceneTraceResponse response;
-                SceneTraceShapeUtility::fillResponse(response,
-                                                     inRequest.origin,
-                                                     inRequest.destination,
-                                                     object->getBounds(),
-                                                     enter);
+                SceneTraceShapeUtility::fillResponse(
+                    response,
+                    inRequest.origin,
+                    inRequest.destination,
+                    object->getBounds(),
+                    enter
+                );
                 response.object = object;
                 outResponses.push_back(response);
             };
@@ -308,10 +319,12 @@ namespace Chicane
                 return false;
             }
 
-            std::sort(outResponses.begin(),
-                      outResponses.end(),
-                      [](const SceneTraceResponse& inLeft, const SceneTraceResponse& inRight)
-                      { return inLeft.distance < inRight.distance; });
+            std::sort(
+                outResponses.begin(),
+                outResponses.end(),
+                [](const SceneTraceResponse& inLeft, const SceneTraceResponse& inRight)
+                { return inLeft.distance < inRight.distance; }
+            );
 
             return true;
         }
@@ -331,9 +344,9 @@ namespace Chicane
         void claim();
         void runOnOwner(std::function<void()> inWork);
         std::uint64_t subscribe(const String& inName, std::function<void(const String&)> inCallback);
-        std::uint64_t subscribe(const String&                      inId,
-                                const String&                      inName,
-                                std::function<void(const String&)> inCallback);
+        std::uint64_t subscribe(
+            const String& inId, const String& inName, std::function<void(const String&)> inCallback
+        );
         void unsubscribe(std::uint64_t inToken);
         void send(const String& inName, const String& inData = {});
         void sendTo(const String& inId, const String& inName, const String& inData = {});
@@ -343,7 +356,8 @@ namespace Chicane
         void enqueueFromView(const Script::Event& inEvent);
         std::uint64_t listen(Object* inObject, const String& inName, std::function<void(const SceneEvent&)> inCallback);
         void emitLocal(
-            Object* inSource, const String& inName, const String& inData, float inMinRange, float inMaxRange);
+            Object* inSource, const String& inName, const String& inData, float inMinRange, float inMaxRange
+        );
         void loadSceneScript(const FileSystem::Path& inTrack);
         void open(const FileSystem::Path& inFilepath);
         void save(const FileSystem::Path& inFilepath) const;
@@ -409,9 +423,11 @@ namespace Chicane
             return static_cast<T*>(adoptActor(new T(inParams...)));
         }
         void removeActor(Actor* inActor);
-        ActorsSubscription watchActors(ActorsSubscription::NextCallback     inNext,
-                                       ActorsSubscription::ErrorCallback    inError    = nullptr,
-                                       ActorsSubscription::CompleteCallback inComplete = nullptr);
+        ActorsSubscription watchActors(
+            ActorsSubscription::NextCallback     inNext,
+            ActorsSubscription::ErrorCallback    inError    = nullptr,
+            ActorsSubscription::CompleteCallback inComplete = nullptr
+        );
         std::vector<Component*> getComponents() const;
         template <class T>
         inline std::vector<T*> getComponents() const
@@ -470,9 +486,11 @@ namespace Chicane
             return static_cast<T*>(adoptComponent(new T(inParams...)));
         }
         void removeComponent(Component* inComponent);
-        ComponentsSubscription watchComponents(ComponentsSubscription::NextCallback     inNext,
-                                               ComponentsSubscription::ErrorCallback    inError    = nullptr,
-                                               ComponentsSubscription::CompleteCallback inComplete = nullptr);
+        ComponentsSubscription watchComponents(
+            ComponentsSubscription::NextCallback     inNext,
+            ComponentsSubscription::ErrorCallback    inError    = nullptr,
+            ComponentsSubscription::CompleteCallback inComplete = nullptr
+        );
         Object* getObject(const String& inId) const;
         void setObjectId(Object* inObject, const String& inId);
         template <typename T = Actor>
@@ -557,10 +575,12 @@ namespace Chicane
         void forgetId(const Object* inObject);
         void ensureUniqueId(const String& inId, const Object* inIgnored) const;
         void drainMutations();
-        void addLocalListener(Object*                                inObject,
-                              const String&                          inName,
-                              std::function<void(const SceneEvent&)> inCallback,
-                              std::uint64_t                          inToken);
+        void addLocalListener(
+            Object*                                inObject,
+            const String&                          inName,
+            std::function<void(const SceneEvent&)> inCallback,
+            std::uint64_t                          inToken
+        );
         void clearLocalListeners(Object* inObject);
         void releaseLocalName(Object* inObject, const String& inName);
         void pumpLocalEvents();

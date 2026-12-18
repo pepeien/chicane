@@ -53,19 +53,29 @@ namespace Chicane
     public:
         using SceneObservable   = EventObservable<std::shared_ptr<Scene>>;
         using SceneSubscription = EventSubscription<std::shared_ptr<Scene>>;
-        using ViewObservable   = EventObservable<std::shared_ptr<Grid::View>>;
-        using ViewSubscription = EventSubscription<std::shared_ptr<Grid::View>>;
-        using ViewTargetMap = std::map<String, InstanceViewTargetBinding>;
+        using ViewObservable    = EventObservable<std::shared_ptr<Grid::View>>;
+        using ViewSubscription  = EventSubscription<std::shared_ptr<Grid::View>>;
+        using ViewTargetMap     = std::map<String, InstanceViewTargetBinding>;
+
+    public:
+        static Instance* sStarting();
+
+    private:
+        // Lifecycle
+        static void sRegister(Instance* inInstance);
+        static void sUnregister(Instance* inInstance);
+        static void sFrameAll();
+        static void sStopOthers(Instance* inKeep);
 
     public:
         explicit Instance(Application& inApplication);
         ~Instance();
-        Instance(const Instance&)            = delete;
-        Instance(Instance&&)            = delete;
+        Instance(const Instance&) = delete;
+        Instance(Instance&&)      = delete;
 
     public:
         Instance& operator=(const Instance&) = delete;
-        Instance& operator=(Instance&&) = delete;
+        Instance& operator=(Instance&&)      = delete;
 
     public:
         bool hasTools() const;
@@ -82,7 +92,6 @@ namespace Chicane
         void start(const InstanceCreateInfo& inCreateInfo);
         std::unique_ptr<Instance> spawn(const InstanceCreateInfo& inCreateInfo);
         void stop();
-        static Instance* sStarting();
         Instance& getHost();
         const Instance& getHost() const;
         template <class T>
@@ -178,9 +187,11 @@ namespace Chicane
 
             m_sceneObservable.next(getScene());
         }
-        SceneSubscription watchScene(SceneSubscription::NextCallback     inNext,
-                                     SceneSubscription::ErrorCallback    inError    = nullptr,
-                                     SceneSubscription::CompleteCallback inComplete = nullptr);
+        SceneSubscription watchScene(
+            SceneSubscription::NextCallback     inNext,
+            SceneSubscription::ErrorCallback    inError    = nullptr,
+            SceneSubscription::CompleteCallback inComplete = nullptr
+        );
         // UI
         template <class T = Grid::View>
         std::shared_ptr<T> getView() const
@@ -211,9 +222,11 @@ namespace Chicane
 
             m_viewObservable.next(getView());
         }
-        ViewSubscription watchView(ViewSubscription::NextCallback     inNext,
-                                   ViewSubscription::ErrorCallback    inError    = nullptr,
-                                   ViewSubscription::CompleteCallback inComplete = nullptr);
+        ViewSubscription watchView(
+            ViewSubscription::NextCallback     inNext,
+            ViewSubscription::ErrorCallback    inError    = nullptr,
+            ViewSubscription::CompleteCallback inComplete = nullptr
+        );
         Window* getWindow() const;
         // Viewport
         Vec<2, std::uint32_t> getScreenViewport() const;
@@ -257,11 +270,6 @@ namespace Chicane
         void shutdownEngines();
         void bindOwner();
         void bindWorld(Scene* inScene);
-        // Lifecycle
-        static void sRegister(Instance* inInstance);
-        static void sUnregister(Instance* inInstance);
-        static void sFrameAll();
-        static void sStopOthers(Instance* inKeep);
         void render();
         void queueBoxPreviews();
         void snapshotRendererState();
@@ -284,20 +292,24 @@ namespace Chicane
         void snapshotScreenViewport(const std::shared_ptr<Grid::View>& inView);
         void snapshotViewTargets();
         void applyViewTargetSizes(const std::map<String, std::pair<std::uint32_t, std::uint32_t>>& inSizes);
-        void collectViewportSizes(const std::shared_ptr<Grid::View>&                         inView,
-                                  std::map<String, std::pair<std::uint32_t, std::uint32_t>>& outSizes) const;
-        void buildUICommands(std::shared_ptr<Grid::View>               inView,
-                             std::vector<Renderer::DrawPoly2DCommand>& ioBuffers,
-                             std::vector<Grid::Component*>&            ioDrawables,
-                             std::atomic<std::size_t>&                 ioWriteIndex,
-                             std::atomic<std::size_t>&                 ioReadIndex);
+        void collectViewportSizes(
+            const std::shared_ptr<Grid::View>&                         inView,
+            std::map<String, std::pair<std::uint32_t, std::uint32_t>>& outSizes
+        ) const;
+        void buildUICommands(
+            std::shared_ptr<Grid::View>               inView,
+            std::vector<Renderer::DrawPoly2DCommand>& ioBuffers,
+            std::vector<Grid::Component*>&            ioDrawables,
+            std::atomic<std::size_t>&                 ioWriteIndex,
+            std::atomic<std::size_t>&                 ioReadIndex
+        );
 
     private:
-        std::atomic<bool>                                                                       m_bIsRunning;
-        bool                                     m_bStarted = false;
-        std::shared_ptr<const ViewTargetMap>     m_publishedViewTargets = std::make_shared<ViewTargetMap>();
+        std::atomic<bool>                    m_bIsRunning;
+        bool                                 m_bStarted             = false;
+        std::shared_ptr<const ViewTargetMap> m_publishedViewTargets = std::make_shared<ViewTargetMap>();
         // Status
-        InstanceTelemetry                                                                       m_telemetry;
+        InstanceTelemetry                    m_telemetry;
         std::array<std::atomic<InstanceState>, static_cast<std::size_t>(InstanceSystem::Count)> m_states;
         // Scene
         std::shared_ptr<Scene>                                                                  m_scene;
@@ -305,43 +317,43 @@ namespace Chicane
         std::thread                                                                             m_sceneThread;
         std::vector<Renderer::DrawPoly3DCommand>                                                m_sceneCommandBuffers;
         std::vector<std::vector<Renderer::ViewTargetCommand>>                                   m_viewTargetBuffers;
-        std::atomic<std::size_t>                 m_sceneWriteIndex;
-        std::atomic<std::size_t>                 m_sceneReadIndex;
-        std::atomic<std::size_t>                 m_sceneBusyIndex;
-        SceneObservable                          m_sceneObservable;
+        std::atomic<std::size_t>                                                                m_sceneWriteIndex;
+        std::atomic<std::size_t>                                                                m_sceneReadIndex;
+        std::atomic<std::size_t>                                                                m_sceneBusyIndex;
+        SceneObservable                                                                         m_sceneObservable;
         // Grid
-        std::shared_ptr<Grid::View>              m_view;
-        std::mutex                               m_scriptViewsMutex;
-        std::vector<Grid::View*>                 m_scriptViews;
-        std::thread                              m_viewThread;
-        std::vector<Renderer::DrawPoly2DCommand> m_viewCommandBuffers;
-        std::vector<Grid::Component*>            m_viewDrawables;
-        std::atomic<std::size_t>                 m_viewWriteIndex;
-        std::atomic<std::size_t>                 m_viewReadIndex;
-        std::atomic<std::uint32_t>               m_screenViewportX;
-        std::atomic<std::uint32_t>               m_screenViewportY;
-        std::atomic<std::uint32_t>               m_screenViewportWidth;
-        std::atomic<std::uint32_t>               m_screenViewportHeight;
-        ViewObservable                           m_viewObservable;
+        std::shared_ptr<Grid::View>                                                             m_view;
+        std::mutex                                                                              m_scriptViewsMutex;
+        std::vector<Grid::View*>                                                                m_scriptViews;
+        std::thread                                                                             m_viewThread;
+        std::vector<Renderer::DrawPoly2DCommand>                                                m_viewCommandBuffers;
+        std::vector<Grid::Component*>                                                           m_viewDrawables;
+        std::atomic<std::size_t>                                                                m_viewWriteIndex;
+        std::atomic<std::size_t>                                                                m_viewReadIndex;
+        std::atomic<std::uint32_t>                                                              m_screenViewportX;
+        std::atomic<std::uint32_t>                                                              m_screenViewportY;
+        std::atomic<std::uint32_t>                                                              m_screenViewportWidth;
+        std::atomic<std::uint32_t>                                                              m_screenViewportHeight;
+        ViewObservable                                                                          m_viewObservable;
         // Window
-        std::unique_ptr<Window>                  m_window;
-        Window*                                  m_spawnParent = nullptr;
-        WindowSizeSubscription                   m_windowSizeSubscription;
-        Application*                             m_application = nullptr;
-        std::function<void()>                    m_onFrame;
-        std::function<void()>                    m_onClosed;
-        std::map<String, std::unique_ptr<Tool>>  m_tools;
-        Box::Engine                              m_box;
-        Drift::Engine                            m_drift;
-        Smoke::Engine                            m_smoke;
-        std::unique_ptr<Kerb::Engine>            m_kerb;
-        std::unique_ptr<Screech::Manager>        m_screech;
-        Box::AssetSubscription                   m_boxSubscription;
-        Box::PreviewSubscription                 m_boxPreviewSubscription;
+        std::unique_ptr<Window>                                                                 m_window;
+        Window*                                                                                 m_spawnParent = nullptr;
+        WindowSizeSubscription                  m_windowSizeSubscription;
+        Application*                            m_application = nullptr;
+        std::function<void()>                   m_onFrame;
+        std::function<void()>                   m_onClosed;
+        std::map<String, std::unique_ptr<Tool>> m_tools;
+        Box::Engine                             m_box;
+        Drift::Engine                           m_drift;
+        Smoke::Engine                           m_smoke;
+        std::unique_ptr<Kerb::Engine>           m_kerb;
+        std::unique_ptr<Screech::Manager>       m_screech;
+        Box::AssetSubscription                  m_boxSubscription;
+        Box::PreviewSubscription                m_boxPreviewSubscription;
         // Renderer
-        std::unique_ptr<Renderer::Instance>      m_renderer;
-        std::atomic<std::uint16_t>               m_featureFlags;
-        std::atomic<std::uint32_t>               m_rendererWidth;
-        std::atomic<std::uint32_t>               m_rendererHeight;
+        std::unique_ptr<Renderer::Instance>     m_renderer;
+        std::atomic<std::uint16_t>              m_featureFlags;
+        std::atomic<std::uint32_t>              m_rendererWidth;
+        std::atomic<std::uint32_t>              m_rendererHeight;
     };
 }

@@ -14,7 +14,15 @@ namespace Chicane
         class CHICANE_BOX Asset : public Serializable
         {
         public:
+            static constexpr inline const char*         TAG                    = "Asset";
+            static constexpr inline const char*         VALUE_TAG              = "Value";
+            static constexpr inline const std::uint32_t CURRENT_VERSION        = 1;
+            static constexpr inline const char*         VERSION_ATTRIBUTE_NAME = "version";
+            static constexpr inline const char*         ID_ATTRIBUTE_NAME      = "id";
+
+        public:
             Asset(const FileSystem::Path& inFilepath);
+
             virtual ~Asset() = default;
 
         public:
@@ -42,13 +50,6 @@ namespace Chicane
         private:
             void createXML(const FileSystem::Path& inFilepath);
             void fetchXML(const FileSystem::Path& inFilepath);
-
-        public:
-            static constexpr inline const char*         TAG       = "Asset";
-            static constexpr inline const char*         VALUE_TAG = "Value";
-            static constexpr inline const std::uint32_t CURRENT_VERSION = 1;
-            static constexpr inline const char*         VERSION_ATTRIBUTE_NAME = "version";
-            static constexpr inline const char*         ID_ATTRIBUTE_NAME      = "id";
 
         protected:
             AssetHeader m_header;

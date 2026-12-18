@@ -14,21 +14,34 @@ namespace Editor
     class Outliner : public Chicane::Grid::Container
     {
     public:
+        // Attributes
+        static constexpr inline const char* ON_ITEM_SELECTION_ATTRIBUTE = "onItemSelection";
+        static constexpr inline const char* ON_ITEM_TOGGLE_ATTRIBUTE    = "onItemToggle";
+        static constexpr inline const char* ON_ITEM_EDIT_ATTRIBUTE      = "onItemEdit";
+        static constexpr inline const char* ON_ITEM_ID_INPUT_ATTRIBUTE  = "onItemIdInput";
+        static constexpr inline const char* ON_ITEM_ID_COMMIT_ATTRIBUTE = "onItemIdCommit";
+
+    public:
         CH_CONSTRUCTOR()
         Outliner(const Chicane::XmlNode& inNode);
 
     public:
         bool onEvent(const Chicane::WindowEvent& inEvent) override;
+
         void tick(float inDeltaTime) override;
 
     public:
-        void syncRowSelection();
         CH_FUNCTION()
         void onItemSelection(Chicane::Object* inItem);
+
         CH_FUNCTION()
         void onItemToggle(Chicane::Object* inItem);
+
         CH_FUNCTION()
         void onItemIdInput(Chicane::Object* inItem, Chicane::String inValue);
+
+    public:
+        void syncRowSelection();
 
     private:
         bool isItemBodyAt(const Chicane::Vec2& inLocation) const;
@@ -37,14 +50,6 @@ namespace Editor
         void beginRename();
         void commitRename();
         void focusRenameInput();
-
-    public:
-        // Attributes
-        static constexpr inline const char* ON_ITEM_SELECTION_ATTRIBUTE = "onItemSelection";
-        static constexpr inline const char* ON_ITEM_TOGGLE_ATTRIBUTE    = "onItemToggle";
-        static constexpr inline const char* ON_ITEM_EDIT_ATTRIBUTE      = "onItemEdit";
-        static constexpr inline const char* ON_ITEM_ID_INPUT_ATTRIBUTE  = "onItemIdInput";
-        static constexpr inline const char* ON_ITEM_ID_COMMIT_ATTRIBUTE = "onItemIdCommit";
 
     private:
         bool m_bShouldFocusRename;

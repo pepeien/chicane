@@ -169,23 +169,29 @@ namespace Editor
         Chicane::Renderer::RHI::Frame*  rhi    = static_cast<Chicane::Renderer::RHI::Frame*>(inData);
         Chicane::Renderer::RHI::Device* device = m_backend->getRHIDevice();
 
-        Chicane::Renderer::rhiReplaceGroup(device,
-                                           m_groups,
-                                           rhi->frameIndex,
-                                           m_layout,
-                                           {
-                                               {Chicane::Renderer::RHI_BINDING_CAMERA,
-                                                Chicane::Renderer::RHI::BindingType::UniformBuffer,
-                                                rhi->cameraBuffer,
-                                                {},
-                                                {},
-                                                0}
-        });
+        Chicane::Renderer::rhiReplaceGroup(
+            device,
+            m_groups,
+            rhi->frameIndex,
+            m_layout,
+            {
+                {Chicane::Renderer::RHI_BINDING_CAMERA,
+                 Chicane::Renderer::RHI::BindingType::UniformBuffer,
+                 rhi->cameraBuffer,
+                 {},
+                 {},
+                 0}
+        }
+        );
 
-        rhi->commands->beginPass(Chicane::Renderer::rhiScenePass(*rhi,
-                                                                 true,
-                                                                 Chicane::Renderer::RHI::LoadOp::Load,
-                                                                 Chicane::Renderer::RHI::LoadOp::Load));
+        rhi->commands->beginPass(
+            Chicane::Renderer::rhiScenePass(
+                *rhi,
+                true,
+                Chicane::Renderer::RHI::LoadOp::Load,
+                Chicane::Renderer::RHI::LoadOp::Load
+            )
+        );
         Chicane::Renderer::rhiApplyView(rhi->commands, m_backend, this);
         rhi->commands->bindPipeline(m_pipeline);
         rhi->commands->bindGroup(0, m_groups.at(rhi->frameIndex));
@@ -312,11 +318,13 @@ namespace Editor
         return std::clamp(distance * ICON_SIZE_SCALE, ICON_SIZE_MIN, ICON_SIZE_MAX);
     }
 
-    void LIcon::drawIcon(Chicane::Renderer::RHI::Frame* inFrame,
-                         const Chicane::Vec3&           inPosition,
-                         float                          inSize,
-                         const Chicane::Vec4&           inColor,
-                         Chicane::Renderer::Draw::Id    inTexture) const
+    void LIcon::drawIcon(
+        Chicane::Renderer::RHI::Frame* inFrame,
+        const Chicane::Vec3&           inPosition,
+        float                          inSize,
+        const Chicane::Vec4&           inColor,
+        Chicane::Renderer::Draw::Id    inTexture
+    ) const
     {
         if (!inFrame || inTexture <= Chicane::Renderer::Draw::InvalidId)
         {

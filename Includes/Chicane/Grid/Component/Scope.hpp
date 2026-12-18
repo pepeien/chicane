@@ -10,13 +10,12 @@ namespace Chicane
 
         struct CHICANE_GRID Scope
         {
+        public:
+            static Component* sCurrent();
 
         public:
             explicit Scope(Component* inComponent);
-
             ~Scope();
-
-            static Component* sCurrent();
 
         public:
             Component* previous = nullptr;

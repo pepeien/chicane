@@ -10,13 +10,6 @@ namespace Chicane
     struct CHICANE_CORE Bounds2D
     {
     public:
-        Bounds2D();
-
-    public:
-        bool contains(const Vec2& inPoint) const;
-        bool containsRounded(const Vec2& inPoint, const Vec4& inHorizontalRadius, const Vec4& inVerticalRadius) const;
-        bool overlaps(const Bounds2D& inOther) const;
-        bool isEmpty() const;
         static inline const Bounds2D& sUnconstrained()
         {
             static Bounds2D result = {};
@@ -27,6 +20,15 @@ namespace Chicane
 
             return result;
         }
+
+    public:
+        Bounds2D();
+
+    public:
+        bool contains(const Vec2& inPoint) const;
+        bool containsRounded(const Vec2& inPoint, const Vec4& inHorizontalRadius, const Vec4& inVerticalRadius) const;
+        bool overlaps(const Bounds2D& inOther) const;
+        bool isEmpty() const;
         Bounds2D intersect(const Bounds2D& inOther) const;
         void add(const Bounds2D& inBounds);
         void set(float inTop, float inLeft, float inBottom, float inRight);

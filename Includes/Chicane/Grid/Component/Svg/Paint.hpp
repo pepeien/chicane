@@ -15,17 +15,6 @@ namespace Chicane
         struct CHICANE_GRID SvgPaint
         {
         public:
-            SvgPaint();
-            SvgPaint(const Color::Rgba& inColor);
-
-        public:
-            static SvgLineCap sParseLineCap(const String& inValue);
-            static SvgLineJoin sParseLineJoin(const String& inValue);
-
-        public:
-            bool        bIsStrokeEnabled;
-            bool        bIsEvenOdd;
-            bool        bIsFillEnabled;
             // Paint
             static constexpr inline const char* PAINT_INHERIT     = "inherit";
             static constexpr inline const char* PAINT_NONE        = "none";
@@ -33,11 +22,13 @@ namespace Chicane
             static constexpr inline const char* PAINT_CURRENT     = "currentColor";
             static constexpr inline const char* PAINT_CURRENT_ALT = "currentcolor";
             static constexpr inline const char* PAINT_URL_PREFIX  = "url(";
+
             // Fill
             static constexpr inline const char* FILL_ATTRIBUTE_NAME         = "fill";
             static constexpr inline const char* FILL_OPACITY_ATTRIBUTE_NAME = "fill-opacity";
             static constexpr inline const char* FILL_RULE_ATTRIBUTE_NAME    = "fill-rule";
             static constexpr inline const char* FILL_RULE_TYPE_EVENODD      = "evenodd";
+
             // Stroke
             static constexpr inline const char* STROKE_ATTRIBUTE_NAME          = "stroke";
             static constexpr inline const char* STROKE_WIDTH_ATTRIBUTE_NAME    = "stroke-width";
@@ -56,12 +47,27 @@ namespace Chicane
             static constexpr inline const float STROKE_MITER_COSINE_MIN        = 0.15f;
             static constexpr inline const float STROKE_MITER_COSINE_MAX        = 1.0f;
             static constexpr inline const int   STROKE_ARC_SEGMENTS            = 16;
+
             // Opacity
             static constexpr inline const char* OPACITY_ATTRIBUTE_NAME = "opacity";
             static constexpr inline const float OPACITY_DEFAULT_VALUE  = 1.0f;
+
             // Transform
             static constexpr inline const char* TRANSFORM_ATTRIBUTE_NAME = "transform";
             static constexpr inline const char* STYLE_ATTRIBUTE_NAME     = "style";
+
+        public:
+            static SvgLineCap sParseLineCap(const String& inValue);
+            static SvgLineJoin sParseLineJoin(const String& inValue);
+
+        public:
+            SvgPaint();
+            SvgPaint(const Color::Rgba& inColor);
+
+        public:
+            bool        bIsStrokeEnabled;
+            bool        bIsEvenOdd;
+            bool        bIsFillEnabled;
             Color::Rgba fill;
             Color::Rgba stroke;
             float       strokeWidth;

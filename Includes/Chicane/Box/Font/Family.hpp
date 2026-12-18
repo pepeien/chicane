@@ -16,18 +16,23 @@ namespace Chicane
             using Kernings = std::unordered_map<std::uint64_t, float>;
 
         public:
-            FontFamily();
-
-        public:
-            bool hasGlyph(char inCharacter) const;
-            bool hasGlyph(char32_t inCode) const;
-            bool isVariable() const;
             static inline const FontFamily& sEmpty()
             {
                 static const FontFamily result;
 
                 return result;
             }
+
+        private:
+            static std::uint64_t sKerningKey(char32_t inLeft, char32_t inRight);
+
+        public:
+            FontFamily();
+
+        public:
+            bool hasGlyph(char inCharacter) const;
+            bool hasGlyph(char32_t inCode) const;
+            bool isVariable() const;
             const String& getName() const;
             void setName(const String& inValue);
             const String& getFamily() const;
@@ -48,9 +53,6 @@ namespace Chicane
             const FontGlyph& getGlyph(char32_t inCode) const;
             void addGlyph(const Glyphs& inValue);
             void addGlyph(const FontGlyph& inValue);
-
-        private:
-            static std::uint64_t sKerningKey(char32_t inLeft, char32_t inRight);
 
         private:
             String   m_name;

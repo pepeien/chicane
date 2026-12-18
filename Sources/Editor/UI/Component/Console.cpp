@@ -299,9 +299,11 @@ namespace Editor
         Chicane::Log::info("Commands:");
         for (const ConsoleCommand& entry : m_commands)
         {
-            Chicane::Log::emmit(Chicane::Color::HEX_COLOR_WHITE,
-                                CONSOLE_ID,
-                                entry.bHasArgument ? entry.name + " <argument>" : entry.name);
+            Chicane::Log::emmit(
+                Chicane::Color::HEX_COLOR_WHITE,
+                CONSOLE_ID,
+                entry.bHasArgument ? entry.name + " <argument>" : entry.name
+            );
         }
     }
 

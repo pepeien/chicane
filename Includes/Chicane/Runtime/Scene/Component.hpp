@@ -11,6 +11,9 @@ namespace Chicane
     class CHICANE_RUNTIME Component : public Object
     {
     public:
+        static constexpr inline const char* TAG_ID = "Component";
+
+    public:
         CH_CONSTRUCTOR()
         Component();
 
@@ -25,9 +28,6 @@ namespace Chicane
         void activate();
         CH_FUNCTION()
         void deactivate();
-
-    public:
-        static constexpr inline const char* TAG_ID = "Component";
 
     protected:
         bool m_bIsActive;

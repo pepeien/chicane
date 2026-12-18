@@ -11,8 +11,8 @@ namespace Chicane
         public:
             bool bIsOfType  = false;
             bool bIsFromEnd = false;
-            int  step     = 0;
-            int  offset   = 1;
+            int  step       = 0;
+            int  offset     = 1;
         };
     }
 }

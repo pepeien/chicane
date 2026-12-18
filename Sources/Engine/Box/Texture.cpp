@@ -150,7 +150,8 @@ namespace Chicane
             }
 
             std::shared_ptr<ImageMipChain> chain = std::make_shared<ImageMipChain>(
-                Image::sMakeMipChain(*source, Image::MAX_SIZE, m_bIsNormal || looksLikeNormal()));
+                Image::sMakeMipChain(*source, Image::MAX_SIZE, m_bIsNormal || looksLikeNormal())
+            );
             if (chain->isEmpty())
             {
                 return false;
@@ -267,11 +268,15 @@ namespace Chicane
 
             for (int i = 0; i < count; i++)
             {
-                m_frames.push_back(std::make_shared<Image>(m_data->getPixels(i),
-                                                           m_data->getWidth(),
-                                                           m_data->getHeight(),
-                                                           m_data->getChannel(),
-                                                           m_data->getFormat()));
+                m_frames.push_back(
+                    std::make_shared<Image>(
+                        m_data->getPixels(i),
+                        m_data->getWidth(),
+                        m_data->getHeight(),
+                        m_data->getChannel(),
+                        m_data->getFormat()
+                    )
+                );
                 m_delays.push_back(m_data->getDelay(i));
             }
 
@@ -286,7 +291,8 @@ namespace Chicane
             if (m_frames.empty() && m_data)
             {
                 m_chains.push_back(
-                    std::make_shared<ImageMipChain>(Image::sMakeMipChain(*m_data, Image::MAX_SIZE, bIsNormal)));
+                    std::make_shared<ImageMipChain>(Image::sMakeMipChain(*m_data, Image::MAX_SIZE, bIsNormal))
+                );
                 m_chains.back()->ensureDecoded(m_chains.back()->streamTailMinMip());
 
                 return;

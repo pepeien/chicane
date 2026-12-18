@@ -52,15 +52,17 @@ namespace Editor
         return Chicane::String("Assets/Editor/Meshes/Gizmo/") + folder + "/" + inAxis + ".bmsh";
     }
 
-    static bool closestOnAxis(const Chicane::Vec3& inOrigin,
-                              const Chicane::Vec3& inDirection,
-                              const Chicane::Vec3& inAxisOrigin,
-                              const Chicane::Vec3& inAxis,
-                              float                inMin,
-                              float                inMax,
-                              float&               outRay,
-                              float&               outAxis,
-                              float&               outDistance)
+    static bool closestOnAxis(
+        const Chicane::Vec3& inOrigin,
+        const Chicane::Vec3& inDirection,
+        const Chicane::Vec3& inAxisOrigin,
+        const Chicane::Vec3& inAxis,
+        float                inMin,
+        float                inMax,
+        float&               outRay,
+        float&               outAxis,
+        float&               outDistance
+    )
     {
         const Chicane::Vec3 offset = inOrigin - inAxisOrigin;
         const float         a      = inDirection.dot(inDirection);
@@ -98,11 +100,13 @@ namespace Editor
         return true;
     }
 
-    static bool intersectPlane(const Chicane::Vec3& inOrigin,
-                               const Chicane::Vec3& inDirection,
-                               const Chicane::Vec3& inPoint,
-                               const Chicane::Vec3& inNormal,
-                               Chicane::Vec3&       outHit)
+    static bool intersectPlane(
+        const Chicane::Vec3& inOrigin,
+        const Chicane::Vec3& inDirection,
+        const Chicane::Vec3& inPoint,
+        const Chicane::Vec3& inNormal,
+        Chicane::Vec3&       outHit
+    )
     {
         const float denom = inDirection.dot(inNormal);
         if (std::fabs(denom) < 0.0001f)
@@ -121,14 +125,16 @@ namespace Editor
         return true;
     }
 
-    static bool closestOnRing(const Chicane::Vec3& inOrigin,
-                              const Chicane::Vec3& inDirection,
-                              const Chicane::Vec3& inCenter,
-                              const Chicane::Vec3& inAxis,
-                              float                inRadius,
-                              float                inTube,
-                              float&               outRay,
-                              float&               outDistance)
+    static bool closestOnRing(
+        const Chicane::Vec3& inOrigin,
+        const Chicane::Vec3& inDirection,
+        const Chicane::Vec3& inCenter,
+        const Chicane::Vec3& inAxis,
+        float                inRadius,
+        float                inTube,
+        float&               outRay,
+        float&               outDistance
+    )
     {
         const Chicane::Vec3 axis = inAxis.normalize();
         Chicane::Vec3       hit  = Chicane::Vec3::sZero();
@@ -671,7 +677,8 @@ namespace Editor
                 }
 
                 bindInput(Tool::sInstance().getController());
-            });
+            }
+        );
     }
 
     void Gizmo::unbindController()
@@ -703,30 +710,35 @@ namespace Editor
 
                 m_cursor = inEvent.location;
                 onCursor(m_cursor);
-            });
+            }
+        );
 
-        inController->bindEvent(Chicane::Input::MouseButton::Left,
-                                Chicane::Input::Status::Pressed,
-                                [this, listening]()
-                                {
-                                    if (!listening || !*listening)
-                                    {
-                                        return;
-                                    }
+        inController->bindEvent(
+            Chicane::Input::MouseButton::Left,
+            Chicane::Input::Status::Pressed,
+            [this, listening]()
+            {
+                if (!listening || !*listening)
+                {
+                    return;
+                }
 
-                                    onPress();
-                                });
-        inController->bindEvent(Chicane::Input::MouseButton::Left,
-                                Chicane::Input::Status::Released,
-                                [this, listening]()
-                                {
-                                    if (!listening || !*listening)
-                                    {
-                                        return;
-                                    }
+                onPress();
+            }
+        );
+        inController->bindEvent(
+            Chicane::Input::MouseButton::Left,
+            Chicane::Input::Status::Released,
+            [this, listening]()
+            {
+                if (!listening || !*listening)
+                {
+                    return;
+                }
 
-                                    onRelease();
-                                });
+                onRelease();
+            }
+        );
     }
 
     void Gizmo::setHandleActive(Chicane::CMesh* inMesh, bool bInIsActive)
@@ -880,14 +892,16 @@ namespace Editor
             {
                 float ray      = 0.0f;
                 float distance = 0.0f;
-                if (closestOnRing(rayO,
-                                  rayD,
-                                  origin,
-                                  axisDirection(inAxis),
-                                  RING_RADIUS * scale,
-                                  RING_TUBE * scale,
-                                  ray,
-                                  distance))
+                if (closestOnRing(
+                        rayO,
+                        rayD,
+                        origin,
+                        axisDirection(inAxis),
+                        RING_RADIUS * scale,
+                        RING_TUBE * scale,
+                        ray,
+                        distance
+                    ))
                 {
                     consider(inMesh, distance, ray);
                 }
@@ -898,15 +912,17 @@ namespace Editor
             float ray      = 0.0f;
             float along    = 0.0f;
             float distance = 0.0f;
-            closestOnAxis(rayO,
-                          rayD,
-                          origin,
-                          axisDirection(inAxis),
-                          AXIS_START * scale,
-                          AXIS_END * scale,
-                          ray,
-                          along,
-                          distance);
+            closestOnAxis(
+                rayO,
+                rayD,
+                origin,
+                axisDirection(inAxis),
+                AXIS_START * scale,
+                AXIS_END * scale,
+                ray,
+                along,
+                distance
+            );
             if (distance <= AXIS_PICK * scale)
             {
                 consider(inMesh, distance, ray);

@@ -152,10 +152,9 @@ namespace Chicane
             nextFrame.wait();
             resolveGpuTimestamp(m_currentFrameIndex);
 
-            const auto [result, imageIndex] = logicalDevice.acquireNextImageKHR(swapchain.instance,
-                                                                                UINT64_MAX,
-                                                                                nextFrame.imageAvailableSemaphore,
-                                                                                nullptr);
+            const auto [result, imageIndex] =
+                logicalDevice
+                    .acquireNextImageKHR(swapchain.instance, UINT64_MAX, nextFrame.imageAvailableSemaphore, nullptr);
             if (result == vk::Result::eErrorOutOfDateKHR)
             {
                 rebuildSwapchain();
@@ -186,24 +185,30 @@ namespace Chicane
                     CH_TRACER_SCOPE_NAMED("View Targets");
                     renderViewTargets(m_rhiFrame, true);
                 }
-                renderLayers(inFrame,
-                             &m_rhiFrame,
-                             [](const Layer* inLayer) { return !inLayer->getId().equals(UI_LAYER_ID); });
+                renderLayers(
+                    inFrame,
+                    &m_rhiFrame,
+                    [](const Layer* inLayer) { return !inLayer->getId().equals(UI_LAYER_ID); }
+                );
                 if (!isScreenComposited(inFrame))
                 {
                     CH_TRACER_SCOPE_NAMED("Bloom");
-                    bloom.apply(m_rhiFrame.commands,
-                                m_rhiFrame.sceneColor,
-                                m_rhiFrame.presentColor,
-                                m_rhiFrame.width,
-                                m_rhiFrame.height,
-                                inFrame.hasFeature(RendererFeature::HDR),
-                                m_rhiFrame.frameIndex,
-                                inFrame.hasFeature(RendererFeature::Bloom));
+                    bloom.apply(
+                        m_rhiFrame.commands,
+                        m_rhiFrame.sceneColor,
+                        m_rhiFrame.presentColor,
+                        m_rhiFrame.width,
+                        m_rhiFrame.height,
+                        inFrame.hasFeature(RendererFeature::HDR),
+                        m_rhiFrame.frameIndex,
+                        inFrame.hasFeature(RendererFeature::Bloom)
+                    );
                 }
-                renderLayers(inFrame,
-                             &m_rhiFrame,
-                             [](const Layer* inLayer) { return inLayer->getId().equals(UI_LAYER_ID); });
+                renderLayers(
+                    inFrame,
+                    &m_rhiFrame,
+                    [](const Layer* inLayer) { return inLayer->getId().equals(UI_LAYER_ID); }
+                );
 
                 writeGpuTimestampEnd(nextFrame.commandBuffer, m_currentFrameIndex);
                 m_rhiFrame.commands->preparePresent(m_rhiFrame.presentColor);
@@ -211,7 +216,8 @@ namespace Chicane
             nextFrame.end();
 
             const std::array<vk::PipelineStageFlags, 1> waitStages = {
-                vk::PipelineStageFlagBits::eColorAttachmentOutput};
+                vk::PipelineStageFlagBits::eColorAttachmentOutput
+            };
 
             vk::SubmitInfo submitInfo;
             submitInfo.waitSemaphoreCount   = 1;
@@ -311,18 +317,20 @@ namespace Chicane
             barrier.subresourceRange.layerCount     = 1;
 
             frames.at(m_currentFrameIndex)
-                .commandBuffer.pipelineBarrier(srcStage,
-                                               vk::PipelineStageFlagBits::eTopOfPipe,
-                                               vk::DependencyFlags(),
-                                               nullptr,
-                                               nullptr,
-                                               barrier);
+                .commandBuffer.pipelineBarrier(
+                    srcStage,
+                    vk::PipelineStageFlagBits::eTopOfPipe,
+                    vk::DependencyFlags(),
+                    nullptr,
+                    nullptr,
+                    barrier
+                );
             device->rememberLayout(image, vk::ImageLayout::eUndefined);
         }
 
-        bool VulkanBackend::captureScreen(std::uint32_t&              outWidth,
-                                          std::uint32_t&              outHeight,
-                                          std::vector<unsigned char>& outRgba)
+        bool VulkanBackend::captureScreen(
+            std::uint32_t& outWidth, std::uint32_t& outHeight, std::vector<unsigned char>& outRgba
+        )
         {
             outWidth  = 0;
             outHeight = 0;
@@ -374,12 +382,14 @@ namespace Chicane
             toTransfer.subresourceRange.baseArrayLayer = 0;
             toTransfer.subresourceRange.layerCount     = 1;
 
-            mainCommandBuffer.pipelineBarrier(vk::PipelineStageFlagBits::eBottomOfPipe,
-                                              vk::PipelineStageFlagBits::eTransfer,
-                                              vk::DependencyFlags(),
-                                              nullptr,
-                                              nullptr,
-                                              toTransfer);
+            mainCommandBuffer.pipelineBarrier(
+                vk::PipelineStageFlagBits::eBottomOfPipe,
+                vk::PipelineStageFlagBits::eTransfer,
+                vk::DependencyFlags(),
+                nullptr,
+                nullptr,
+                toTransfer
+            );
 
             vk::BufferImageCopy region;
             region.bufferOffset                    = 0;
@@ -392,10 +402,12 @@ namespace Chicane
             region.imageOffset                     = vk::Offset3D{0, 0, 0};
             region.imageExtent                     = vk::Extent3D{width, height, 1};
 
-            mainCommandBuffer.copyImageToBuffer(image.colorImage.instance,
-                                                vk::ImageLayout::eTransferSrcOptimal,
-                                                staging.instance,
-                                                region);
+            mainCommandBuffer.copyImageToBuffer(
+                image.colorImage.instance,
+                vk::ImageLayout::eTransferSrcOptimal,
+                staging.instance,
+                region
+            );
 
             vk::ImageMemoryBarrier toPresent = toTransfer;
             toPresent.oldLayout              = vk::ImageLayout::eTransferSrcOptimal;
@@ -403,12 +415,14 @@ namespace Chicane
             toPresent.srcAccessMask          = vk::AccessFlagBits::eTransferRead;
             toPresent.dstAccessMask          = vk::AccessFlagBits::eMemoryRead;
 
-            mainCommandBuffer.pipelineBarrier(vk::PipelineStageFlagBits::eTransfer,
-                                              vk::PipelineStageFlagBits::eBottomOfPipe,
-                                              vk::DependencyFlags(),
-                                              nullptr,
-                                              nullptr,
-                                              toPresent);
+            mainCommandBuffer.pipelineBarrier(
+                vk::PipelineStageFlagBits::eTransfer,
+                vk::PipelineStageFlagBits::eBottomOfPipe,
+                vk::DependencyFlags(),
+                nullptr,
+                nullptr,
+                toPresent
+            );
 
             VulkanCommandBufferWorker::endJob(mainCommandBuffer, graphicsQueue, "Capture Screen");
 
@@ -653,12 +667,14 @@ namespace Chicane
 
         void VulkanBackend::buildSwapchain()
         {
-            if (!VulkanSwapchain::init(swapchain,
-                                       physicalDevice,
-                                       logicalDevice,
-                                       surface,
-                                       {},
-                                       getSwapchainFallbackExtent()))
+            if (!VulkanSwapchain::init(
+                    swapchain,
+                    physicalDevice,
+                    logicalDevice,
+                    surface,
+                    {},
+                    getSwapchainFallbackExtent()
+                ))
             {
                 throw std::runtime_error("Failed to create the swapchain");
             }
@@ -706,12 +722,14 @@ namespace Chicane
             logicalDevice.waitIdle();
 
             VulkanSwapchainBundle next = {};
-            if (!VulkanSwapchain::init(next,
-                                       physicalDevice,
-                                       logicalDevice,
-                                       surface,
-                                       swapchain.instance,
-                                       getSwapchainFallbackExtent()))
+            if (!VulkanSwapchain::init(
+                    next,
+                    physicalDevice,
+                    logicalDevice,
+                    surface,
+                    swapchain.instance,
+                    getSwapchainFallbackExtent()
+                ))
             {
                 return;
             }
@@ -827,13 +845,15 @@ namespace Chicane
             }
 
             std::array<std::uint64_t, 2> timestamps = {0, 0};
-            vk::Result                   result     = logicalDevice.getQueryPoolResults(m_timestampQueryPool,
-                                                                                        inFrameIndex * 2U,
-                                                                                        2U,
-                                                                                        sizeof(timestamps),
-                                                                                        timestamps.data(),
-                                                                                        sizeof(std::uint64_t),
-                                                                                        vk::QueryResultFlagBits::e64);
+            vk::Result                   result     = logicalDevice.getQueryPoolResults(
+                m_timestampQueryPool,
+                inFrameIndex * 2U,
+                2U,
+                sizeof(timestamps),
+                timestamps.data(),
+                sizeof(std::uint64_t),
+                vk::QueryResultFlagBits::e64
+            );
 
             if (result != vk::Result::eSuccess)
             {
@@ -863,9 +883,8 @@ namespace Chicane
                 return;
             }
 
-            inCommandBuffer.writeTimestamp(vk::PipelineStageFlagBits::eBottomOfPipe,
-                                           m_timestampQueryPool,
-                                           inFrameIndex * 2U + 1U);
+            inCommandBuffer
+                .writeTimestamp(vk::PipelineStageFlagBits::eBottomOfPipe, m_timestampQueryPool, inFrameIndex * 2U + 1U);
         }
 
         void VulkanBackend::buildLayers()
@@ -897,17 +916,20 @@ namespace Chicane
             VulkanDescriptorPoolCreateInfo descriptorPoolCreateInfo;
             descriptorPoolCreateInfo.maxSets = setCount;
             descriptorPoolCreateInfo.sizes.push_back(
-                {vk::DescriptorType::eCombinedImageSampler, getResourceBudgetCount(Resource::Texture) * setCount});
+                {vk::DescriptorType::eCombinedImageSampler, getResourceBudgetCount(Resource::Texture) * setCount}
+            );
 
             VulkanDescriptorPool::init(textureDescriptor.pool, logicalDevice, descriptorPoolCreateInfo);
 
             textureDescriptorSets.resize(setCount);
             for (vk::DescriptorSet& set : textureDescriptorSets)
             {
-                VulkanDescriptorSetLayout::allocate(set,
-                                                    logicalDevice,
-                                                    textureDescriptor.setLayout,
-                                                    textureDescriptor.pool);
+                VulkanDescriptorSetLayout::allocate(
+                    set,
+                    logicalDevice,
+                    textureDescriptor.setLayout,
+                    textureDescriptor.pool
+                );
             }
 
             textureDescriptor.set = textureDescriptorSets.front();

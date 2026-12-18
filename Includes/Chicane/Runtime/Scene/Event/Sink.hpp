@@ -12,6 +12,6 @@ namespace Chicane
     {
     public:
         std::atomic<bool>      bIsOpen = true;
-        Mailbox<SceneEventHit> hits  = {};
+        Mailbox<SceneEventHit> hits    = {};
     };
 }

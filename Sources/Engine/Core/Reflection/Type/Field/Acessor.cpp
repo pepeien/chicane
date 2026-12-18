@@ -9,18 +9,20 @@
 
 namespace Chicane
 {
-    ReflectionFieldAccessor::ReflectionFieldAccessor(std::size_t                       inOffset,
-                                                     std::size_t                       inPtrOffset,
-                                                     std::size_t                       inSize,
-                                                     const ReflectionFieldInfo::Names& inNames,
-                                                     const String&                     inTypeName,
-                                                     ReflectionFieldInfo::TypeIndex    inTypeIndex,
-                                                     bool                              bInNeedsDeref,
-                                                     bool                              bInIsIterable,
-                                                     ReflectionFieldInfo::TypeIndex    inElementIndex,
-                                                     ReflectionFieldIterable           inIterable,
-                                                     const void*                       inBoundInstance,
-                                                     bool                              bInIsTransient)
+    ReflectionFieldAccessor::ReflectionFieldAccessor(
+        std::size_t                       inOffset,
+        std::size_t                       inPtrOffset,
+        std::size_t                       inSize,
+        const ReflectionFieldInfo::Names& inNames,
+        const String&                     inTypeName,
+        ReflectionFieldInfo::TypeIndex    inTypeIndex,
+        bool                              bInNeedsDeref,
+        bool                              bInIsIterable,
+        ReflectionFieldInfo::TypeIndex    inElementIndex,
+        ReflectionFieldIterable           inIterable,
+        const void*                       inBoundInstance,
+        bool                              bInIsTransient
+    )
         : offset(inOffset),
           ptrOffset(inPtrOffset),
           size(inSize),
@@ -165,36 +167,40 @@ namespace Chicane
             }
         }
 
-        return {0,
-                0,
-                elementSize,
-                {},
-                iterable.elementTypeName,
-                iterable.elementIndex,
-                false,
-                false,
-                std::nullopt,
-                {},
-                element,
-                false};
+        return {
+            0,
+            0,
+            elementSize,
+            {},
+            iterable.elementTypeName,
+            iterable.elementIndex,
+            false,
+            false,
+            std::nullopt,
+            {},
+            element,
+            false
+        };
     }
 
     ReflectionFieldAccessor ReflectionFieldAccessor::bind(const void* inInstance) const
     {
         const void* instance = boundInstance != nullptr ? boundInstance : inInstance;
 
-        return {offset,
-                ptrOffset,
-                size,
-                names,
-                typeName,
-                typeIndex,
-                bNeedsDeref,
-                bIsIterable,
-                elementIndex,
-                iterable,
-                instance,
-                bIsTransient};
+        return {
+            offset,
+            ptrOffset,
+            size,
+            names,
+            typeName,
+            typeIndex,
+            bNeedsDeref,
+            bIsIterable,
+            elementIndex,
+            iterable,
+            instance,
+            bIsTransient
+        };
     }
 
     String ReflectionFieldAccessor::toString(const void* inInstance) const

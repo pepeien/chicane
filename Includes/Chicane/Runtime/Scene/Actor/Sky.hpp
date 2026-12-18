@@ -15,6 +15,14 @@ namespace Chicane
     class CHICANE_RUNTIME ASky : public Actor
     {
     public:
+        // Tag
+        static constexpr inline const char* TAG_ID = "ASky";
+        // Attributes
+        static constexpr inline const char* SKY_ATTRIBUTE_NAME       = "sky";
+        static constexpr inline const char* INTENSITY_ATTRIBUTE_NAME = "intensity";
+        static constexpr inline const char* EXPOSURE_ATTRIBUTE_NAME  = "exposure";
+
+    public:
         CH_CONSTRUCTOR()
         ASky();
 
@@ -38,12 +46,6 @@ namespace Chicane
     public:
         CH_FIELD()
         bool bIsVisible;
-        // Tag
-        static constexpr inline const char* TAG_ID = "ASky";
-        // Attributes
-        static constexpr inline const char* SKY_ATTRIBUTE_NAME       = "sky";
-        static constexpr inline const char* INTENSITY_ATTRIBUTE_NAME = "intensity";
-        static constexpr inline const char* EXPOSURE_ATTRIBUTE_NAME  = "exposure";
         CH_FIELD()
         FileSystem::Path sky;
         CH_FIELD()

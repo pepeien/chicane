@@ -12,6 +12,21 @@ namespace Chicane
         struct CHICANE_KERB Gravity
         {
         public:
+            static constexpr float FactorNone = 0.0f;
+            static constexpr float FactorFull = 1.0f;
+            static constexpr float Zero       = 0.0f;
+            static constexpr float Mercury    = 3.70f;
+            static constexpr float Venus      = 8.87f;
+            static constexpr float Earth      = 9.81f;
+            static constexpr float Moon       = 1.62f;
+            static constexpr float Mars       = 3.71f;
+            static constexpr float Jupiter    = 24.79f;
+            static constexpr float Saturn     = 10.44f;
+            static constexpr float Uranus     = 8.69f;
+            static constexpr float Neptune    = 11.15f;
+            static constexpr float Pluto      = 0.62f;
+
+        public:
             static constexpr float sOf(Planet inPlanet)
             {
                 switch (inPlanet)
@@ -49,21 +64,6 @@ namespace Chicane
                 }
             }
             static Vec3 sDown(float inAcceleration) { return Vec3::sUp() * -inAcceleration; }
-
-        public:
-            static constexpr float FactorNone = 0.0f;
-            static constexpr float FactorFull = 1.0f;
-            static constexpr float Zero    = 0.0f;
-            static constexpr float Mercury = 3.70f;
-            static constexpr float Venus   = 8.87f;
-            static constexpr float Earth   = 9.81f;
-            static constexpr float Moon    = 1.62f;
-            static constexpr float Mars    = 3.71f;
-            static constexpr float Jupiter = 24.79f;
-            static constexpr float Saturn  = 10.44f;
-            static constexpr float Uranus  = 8.69f;
-            static constexpr float Neptune = 11.15f;
-            static constexpr float Pluto   = 0.62f;
         };
     }
 }

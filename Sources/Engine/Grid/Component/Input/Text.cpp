@@ -107,8 +107,10 @@ namespace Chicane
               m_caret(0),
               m_anchor(0)
         {
-            load("Assets/Engine/UI/Components/Input/Text/Index.grid",
-                 "Assets/Engine/UI/Components/Input/Text/Index.decal");
+            load(
+                "Assets/Engine/UI/Components/Input/Text/Index.grid",
+                "Assets/Engine/UI/Components/Input/Text/Index.decal"
+            );
             hoistChrome();
             setAttribute(FOCUSABLE_ATTRIBUTE_NAME, "true");
         }
@@ -224,7 +226,7 @@ namespace Chicane
             const Input::KeyboardEvent event  = *static_cast<Input::KeyboardEvent*>(inEvent.data);
             const bool                 bShift = hasModifier(event.modifier, Input::KeyboardButtonModifier::Shift);
             const bool                 bCtrl  = hasModifier(event.modifier, Input::KeyboardButtonModifier::Ctrl) ||
-                                                hasModifier(event.modifier, Input::KeyboardButtonModifier::Gui);
+                               hasModifier(event.modifier, Input::KeyboardButtonModifier::Gui);
 
             if (bCtrl && event.button == Input::KeyboardButton::A)
             {
@@ -371,13 +373,15 @@ namespace Chicane
             m_anchor                = std::min(m_anchor, count);
 
             const Color::Rgba color     = style.foregroundColor.get();
-            const String      nextColor = String::sSprint("#%02X%02X%02X%02X",
-                                                          static_cast<unsigned>(color.r),
-                                                          static_cast<unsigned>(color.g),
-                                                          static_cast<unsigned>(color.b),
-                                                          static_cast<unsigned>(color.a));
-            const std::size_t start     = std::min(m_caret, m_anchor);
-            const std::size_t end       = std::max(m_caret, m_anchor);
+            const String      nextColor = String::sSprint(
+                "#%02X%02X%02X%02X",
+                static_cast<unsigned>(color.r),
+                static_cast<unsigned>(color.g),
+                static_cast<unsigned>(color.b),
+                static_cast<unsigned>(color.a)
+            );
+            const std::size_t start = std::min(m_caret, m_anchor);
+            const std::size_t end   = std::max(m_caret, m_anchor);
             const Vec2        nextCaret(getInsertionX(m_caret), 0.0f);
             Vec2              nextSelection(nextCaret.x, 0.0f);
             float             nextWidth = 0.0f;
@@ -688,8 +692,10 @@ namespace Chicane
             }
 
             const std::size_t stop = std::min(end, codes.size());
-            codes.erase(codes.begin() + static_cast<std::ptrdiff_t>(start),
-                        codes.begin() + static_cast<std::ptrdiff_t>(stop));
+            codes.erase(
+                codes.begin() + static_cast<std::ptrdiff_t>(start),
+                codes.begin() + static_cast<std::ptrdiff_t>(stop)
+            );
             value    = fromCodepoints(codes);
             m_caret  = start;
             m_anchor = start;

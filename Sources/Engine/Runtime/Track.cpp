@@ -26,12 +26,14 @@ namespace Chicane
     {
         static bool isTransformAttribute(const String& inName)
         {
-            return inName.equals(RELATIVE_TRANSLATION_ATTRIBUTE_NAME,
-                                 RELATIVE_ROTATION_ATTRIBUTE_NAME,
-                                 RELATIVE_SCALE_ATTRIBUTE_NAME,
-                                 ABSOLUTE_TRANSLATION_ATTRIBUTE_NAME,
-                                 ABSOLUTE_ROTATION_ATTRIBUTE_NAME,
-                                 ABSOLUTE_SCALE_ATTRIBUTE_NAME);
+            return inName.equals(
+                RELATIVE_TRANSLATION_ATTRIBUTE_NAME,
+                RELATIVE_ROTATION_ATTRIBUTE_NAME,
+                RELATIVE_SCALE_ATTRIBUTE_NAME,
+                ABSOLUTE_TRANSLATION_ATTRIBUTE_NAME,
+                ABSOLUTE_ROTATION_ATTRIBUTE_NAME,
+                ABSOLUTE_SCALE_ATTRIBUTE_NAME
+            );
         }
 
         static bool isRelativeIdentity(const Object& inObject)
@@ -235,12 +237,14 @@ namespace Chicane
             return nullptr;
         }
 
-        static bool writeFields(XmlNode&                  outNode,
-                                const Object&             inObject,
-                                const ReflectionTypeInfo& inRoot,
-                                const ReflectionTypeInfo& inType,
-                                const String&             inPrefix,
-                                const Object*             inBaseline)
+        static bool writeFields(
+            XmlNode&                  outNode,
+            const Object&             inObject,
+            const ReflectionTypeInfo& inRoot,
+            const ReflectionTypeInfo& inType,
+            const String&             inPrefix,
+            const Object*             inBaseline
+        )
         {
             bool bIsDirty = false;
 
@@ -478,9 +482,9 @@ namespace Chicane
             inObject.parse(inNode);
         }
 
-        static Object* findNativeMatch(Object&                            inParent,
-                                       const XmlNode&                     inNode,
-                                       const std::unordered_set<Object*>& inConsumed)
+        static Object* findNativeMatch(
+            Object& inParent, const XmlNode& inNode, const std::unordered_set<Object*>& inConsumed
+        )
         {
             const String id = inNode.getAttribute(ID_ATTRIBUTE_NAME);
             if (!id.isEmpty())
@@ -531,10 +535,9 @@ namespace Chicane
             return count == 1 ? unique : nullptr;
         }
 
-        static Object* spawnObject(Scene&                       inScene,
-                                   const XmlNode&               inNode,
-                                   Object*                      inParent,
-                                   std::unordered_set<Object*>& ioConsumed)
+        static Object* spawnObject(
+            Scene& inScene, const XmlNode& inNode, Object* inParent, std::unordered_set<Object*>& ioConsumed
+        )
         {
             if (inNode.empty() || !inNode.isElement())
             {

@@ -12,6 +12,16 @@ namespace Editor
     class Navigation
     {
     public:
+        static constexpr inline const float ORBIT_SPEED     = 0.4f;
+        static constexpr inline const float PAN_SPEED       = 0.0025f;
+        static constexpr inline const float ZOOM_DRAG_SPEED = 0.01f;
+        static constexpr inline const float ZOOM_WHEEL      = 0.85f;
+        static constexpr inline const float MIN_DISTANCE    = 0.25f;
+        static constexpr inline const float MAX_DISTANCE    = 100000.0f;
+        static constexpr inline const float MIN_PITCH       = -89.0f;
+        static constexpr inline const float MAX_PITCH       = 89.0f;
+
+    public:
         Navigation();
 
     public:
@@ -34,16 +44,6 @@ namespace Editor
         void zoom(float inDelta);
         void start();
         void stop();
-
-    public:
-        static constexpr inline const float ORBIT_SPEED     = 0.4f;
-        static constexpr inline const float PAN_SPEED       = 0.0025f;
-        static constexpr inline const float ZOOM_DRAG_SPEED = 0.01f;
-        static constexpr inline const float ZOOM_WHEEL      = 0.85f;
-        static constexpr inline const float MIN_DISTANCE    = 0.25f;
-        static constexpr inline const float MAX_DISTANCE    = 100000.0f;
-        static constexpr inline const float MIN_PITCH       = -89.0f;
-        static constexpr inline const float MAX_PITCH       = 89.0f;
 
     private:
         Chicane::ACharacter*                   m_character;

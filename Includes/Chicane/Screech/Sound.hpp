@@ -26,7 +26,7 @@ namespace Chicane
         public:
             Sound();
             ~Sound();
-            Sound(const Sound&)            = delete;
+            Sound(const Sound&) = delete;
 
         public:
             Sound& operator=(const Sound&) = delete;

@@ -8,10 +8,12 @@ namespace Chicane
     {
         namespace VulkanCommandBufferPool
         {
-            void init(vk::CommandPool&          outCommandPool,
-                      const vk::Device&         inLogicalDevice,
-                      const vk::PhysicalDevice& inPhysicalDevice,
-                      const vk::SurfaceKHR&     inSurface)
+            void init(
+                vk::CommandPool&          outCommandPool,
+                const vk::Device&         inLogicalDevice,
+                const vk::PhysicalDevice& inPhysicalDevice,
+                const vk::SurfaceKHR&     inSurface
+            )
             {
                 VulkanQueueFamilyIndices queueFamilyIndices(inPhysicalDevice, inSurface);
 

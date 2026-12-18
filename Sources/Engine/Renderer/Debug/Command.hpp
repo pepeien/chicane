@@ -14,9 +14,9 @@ namespace Chicane
             {
             public:
                 bool             bWillExpireOneFrame = false;
-                TraceCommandKind kind            = TraceCommandKind::Push;
-                Vertex::List     vertices        = {};
-                float            duration        = 0.0f;
+                TraceCommandKind kind                = TraceCommandKind::Push;
+                Vertex::List     vertices            = {};
+                float            duration            = 0.0f;
             };
         }
     }

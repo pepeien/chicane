@@ -151,10 +151,12 @@ namespace Editor
             return false;
         }
 
-        return inComponent->getTag().equals(Chicane::Grid::Button::TAG_ID,
-                                            Chicane::Grid::InputSelect::TAG_ID,
-                                            Chicane::Grid::InputSelectOption::TAG_ID,
-                                            HeaderMenu::TAG_ID);
+        return inComponent->getTag().equals(
+            Chicane::Grid::Button::TAG_ID,
+            Chicane::Grid::InputSelect::TAG_ID,
+            Chicane::Grid::InputSelectOption::TAG_ID,
+            HeaderMenu::TAG_ID
+        );
     }
 
     bool Header::isControlHit(const Chicane::Vec2& inLocation) const

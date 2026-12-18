@@ -614,11 +614,13 @@ namespace Chicane
 
         const Image image(inPath);
 
-        SDL_Surface* icon = SDL_CreateSurfaceFrom(image.getWidth(),
-                                                  image.getHeight(),
-                                                  SDL_PIXELFORMAT_RGBA32,
-                                                  image.getPixels(),
-                                                  image.getPitch());
+        SDL_Surface* icon = SDL_CreateSurfaceFrom(
+            image.getWidth(),
+            image.getHeight(),
+            SDL_PIXELFORMAT_RGBA32,
+            image.getPixels(),
+            image.getPitch()
+        );
 
         if (!icon || !SDL_SetWindowIcon(static_cast<SDL_Window*>(m_instance), icon))
         {
@@ -664,8 +666,10 @@ namespace Chicane
         const std::uint32_t defaultWidth  = static_cast<std::uint32_t>(DEFAULT_WINDOW_WIDTH);
         const std::uint32_t defaultHeight = static_cast<std::uint32_t>(DEFAULT_WINDOW_HEIGHT);
 
-        setSize(std::min(m_settings.size.x == 0 ? defaultWidth : m_settings.size.x, displayWidth),
-                std::min(m_settings.size.y == 0 ? defaultHeight : m_settings.size.y, displayHeight));
+        setSize(
+            std::min(m_settings.size.x == 0 ? defaultWidth : m_settings.size.x, displayWidth),
+            std::min(m_settings.size.y == 0 ? defaultHeight : m_settings.size.y, displayHeight)
+        );
 
         setPosition(SDL_WINDOWPOS_CENTERED_DISPLAY(display), SDL_WINDOWPOS_CENTERED_DISPLAY(display));
 
@@ -818,12 +822,16 @@ namespace Chicane
         {
             SDL_PropertiesID properties = SDL_CreateProperties();
             SDL_SetStringProperty(properties, SDL_PROP_WINDOW_CREATE_TITLE_STRING, m_settings.title.toChar());
-            SDL_SetNumberProperty(properties,
-                                  SDL_PROP_WINDOW_CREATE_WIDTH_NUMBER,
-                                  m_settings.size.x > 0 ? static_cast<Sint64>(m_settings.size.x) : 1280);
-            SDL_SetNumberProperty(properties,
-                                  SDL_PROP_WINDOW_CREATE_HEIGHT_NUMBER,
-                                  m_settings.size.y > 0 ? static_cast<Sint64>(m_settings.size.y) : 720);
+            SDL_SetNumberProperty(
+                properties,
+                SDL_PROP_WINDOW_CREATE_WIDTH_NUMBER,
+                m_settings.size.x > 0 ? static_cast<Sint64>(m_settings.size.x) : 1280
+            );
+            SDL_SetNumberProperty(
+                properties,
+                SDL_PROP_WINDOW_CREATE_HEIGHT_NUMBER,
+                m_settings.size.y > 0 ? static_cast<Sint64>(m_settings.size.y) : 720
+            );
             SDL_SetNumberProperty(properties, SDL_PROP_WINDOW_CREATE_FLAGS_NUMBER, static_cast<Sint64>(flag));
             SDL_SetPointerProperty(properties, SDL_PROP_WINDOW_CREATE_PARENT_POINTER, m_parent->m_instance);
             m_instance = SDL_CreateWindowWithProperties(properties);
@@ -1015,9 +1023,9 @@ namespace Chicane
 
         const bool bSameEnabled = static_cast<bool>(m_bMouseClipped == bEnabled);
         const bool bSameRect    = std::lround(m_mouseClip.left) == std::lround(inRect.left) &&
-                                  std::lround(m_mouseClip.top) == std::lround(inRect.top) &&
-                                  std::lround(m_mouseClip.right) == std::lround(inRect.right) &&
-                                  std::lround(m_mouseClip.bottom) == std::lround(inRect.bottom);
+                               std::lround(m_mouseClip.top) == std::lround(inRect.top) &&
+                               std::lround(m_mouseClip.right) == std::lround(inRect.right) &&
+                               std::lround(m_mouseClip.bottom) == std::lround(inRect.bottom);
 
         if (bSameEnabled && bSameRect)
         {
@@ -1441,29 +1449,36 @@ namespace Chicane
 
                     return SDL_HITTEST_NORMAL;
                 },
-                this))
+                this
+            ))
         {
             emmitWarning("Failed to set the window move hit test");
         }
     }
 
-    WindowEventSubscription Window::watchEvent(WindowEventSubscription::NextCallback     inNext,
-                                               WindowEventSubscription::ErrorCallback    inError,
-                                               WindowEventSubscription::CompleteCallback inComplete)
+    WindowEventSubscription Window::watchEvent(
+        WindowEventSubscription::NextCallback     inNext,
+        WindowEventSubscription::ErrorCallback    inError,
+        WindowEventSubscription::CompleteCallback inComplete
+    )
     {
         return m_eventObservable.subscribe(inNext, inError, inComplete);
     }
 
-    WindowSizeSubscription Window::watchSize(WindowSizeSubscription::NextCallback     inNext,
-                                             WindowSizeSubscription::ErrorCallback    inError,
-                                             WindowSizeSubscription::CompleteCallback inComplete)
+    WindowSizeSubscription Window::watchSize(
+        WindowSizeSubscription::NextCallback     inNext,
+        WindowSizeSubscription::ErrorCallback    inError,
+        WindowSizeSubscription::CompleteCallback inComplete
+    )
     {
         return m_sizeObservable.subscribe(inNext, inError, inComplete).next(m_settings.size);
     }
 
-    WindowBackendSubscription Window::watchBackend(WindowBackendSubscription::NextCallback     inNext,
-                                                   WindowBackendSubscription::ErrorCallback    inError,
-                                                   WindowBackendSubscription::CompleteCallback inComplete)
+    WindowBackendSubscription Window::watchBackend(
+        WindowBackendSubscription::NextCallback     inNext,
+        WindowBackendSubscription::ErrorCallback    inError,
+        WindowBackendSubscription::CompleteCallback inComplete
+    )
     {
         return m_backendObservable.subscribe(inNext, inError, inComplete).next(m_settings.backend);
     }

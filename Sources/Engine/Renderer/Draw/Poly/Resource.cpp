@@ -36,10 +36,12 @@ namespace Chicane
                 return findId(inData.reference);
             }
 
-            return findHash(inData.indices.data(),
-                            inData.indices.size() * sizeof(Vertex::Index),
-                            inData.vertices.data(),
-                            inData.vertices.size() * sizeof(Vertex));
+            return findHash(
+                inData.indices.data(),
+                inData.indices.size() * sizeof(Vertex::Index),
+                inData.vertices.data(),
+                inData.vertices.size() * sizeof(Vertex)
+            );
         }
 
         Draw::Id DrawPolyResource::findId(const Draw::Reference& inReference)
@@ -119,11 +121,13 @@ namespace Chicane
                 m_stableVertexCount = m_vertices.size();
                 m_stableIndexCount  = m_indices.size();
 
-                addHash(inData.indices.data(),
-                        inData.indices.size() * sizeof(Vertex::Index),
-                        inData.vertices.data(),
-                        inData.vertices.size() * sizeof(Vertex),
-                        draw.id);
+                addHash(
+                    inData.indices.data(),
+                    inData.indices.size() * sizeof(Vertex::Index),
+                    inData.vertices.data(),
+                    inData.vertices.size() * sizeof(Vertex),
+                    draw.id
+                );
             }
 
             return draw.id;

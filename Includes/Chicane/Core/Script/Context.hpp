@@ -13,9 +13,16 @@ namespace Chicane
         class CHICANE_CORE Context
         {
         public:
+            static constexpr inline const char* FLAG_MODULE    = "Chicane.flag";
+            static constexpr inline const char* STEWARD_MODULE = "Chicane.stew";
+
+        public:
+            static Context* sFrom(lua_State* inState);
+
+        public:
             Context();
             ~Context();
-            Context(const Context&)            = delete;
+            Context(const Context&) = delete;
             Context(Context&& inOther) noexcept;
 
         public:
@@ -30,7 +37,6 @@ namespace Chicane
             bool pushGlobalFunction(const String& inName);
             bool callGlobal(const String& inName, int inArgs = 0);
             bool callRef(int inRef, int inArgs = 0);
-            static Context* sFrom(lua_State* inState);
             lua_State* state() const;
             void close();
             void setUser(void* inUser);
@@ -45,10 +51,6 @@ namespace Chicane
             void installRequire();
             void denyUnsafeGlobals();
             void bindSelf();
-
-        public:
-            static constexpr inline const char* FLAG_MODULE    = "Chicane.flag";
-            static constexpr inline const char* STEWARD_MODULE = "Chicane.stew";
 
         private:
             lua_State*  m_state;

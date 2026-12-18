@@ -83,7 +83,8 @@ static std::uint32_t bitReverse(std::uint32_t inValue, int inBits)
 }
 
 static void writeBits(
-    std::vector<unsigned char>& outValue, std::uint32_t& outBuffer, int& outCount, std::uint32_t inBits, int inSize)
+    std::vector<unsigned char>& outValue, std::uint32_t& outBuffer, int& outCount, std::uint32_t inBits, int inSize
+)
 {
     outBuffer |= inBits << outCount;
     outCount += inSize;
@@ -95,10 +96,9 @@ static void writeBits(
     }
 }
 
-static void writeFixedHuffman(std::vector<unsigned char>& outValue,
-                              std::uint32_t&              outBuffer,
-                              int&                        outCount,
-                              int                         inSymbol)
+static void writeFixedHuffman(
+    std::vector<unsigned char>& outValue, std::uint32_t& outBuffer, int& outCount, int inSymbol
+)
 {
     const bool bSymbolAtMost143 = static_cast<bool>(inSymbol <= 143);
 
@@ -128,7 +128,8 @@ static void writeFixedHuffman(std::vector<unsigned char>& outValue,
 }
 
 static void writeLengthDistance(
-    std::vector<unsigned char>& outValue, std::uint32_t& outBuffer, int& outCount, int inLength, int inDistance)
+    std::vector<unsigned char>& outValue, std::uint32_t& outBuffer, int& outCount, int inLength, int inDistance
+)
 {
     static const std::array<int, 29> lengthBase    = {3,  4,  5,  6,  7,  8,  9,  10, 11,  13,  15,  17,  19,  23, 27,
                                                       31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258};
@@ -151,11 +152,13 @@ static void writeLengthDistance(
     writeFixedHuffman(outValue, outBuffer, outCount, 257 + lengthCode);
     if (lengthExtra.at(static_cast<std::size_t>(lengthCode)) > 0)
     {
-        writeBits(outValue,
-                  outBuffer,
-                  outCount,
-                  static_cast<std::uint32_t>(inLength - lengthBase.at(static_cast<std::size_t>(lengthCode))),
-                  lengthExtra.at(static_cast<std::size_t>(lengthCode)));
+        writeBits(
+            outValue,
+            outBuffer,
+            outCount,
+            static_cast<std::uint32_t>(inLength - lengthBase.at(static_cast<std::size_t>(lengthCode))),
+            lengthExtra.at(static_cast<std::size_t>(lengthCode))
+        );
     }
 
     int distanceCode = 0;
@@ -169,11 +172,13 @@ static void writeLengthDistance(
     writeBits(outValue, outBuffer, outCount, bitReverse(static_cast<std::uint32_t>(distanceCode), 5), 5);
     if (distanceExtra.at(static_cast<std::size_t>(distanceCode)) > 0)
     {
-        writeBits(outValue,
-                  outBuffer,
-                  outCount,
-                  static_cast<std::uint32_t>(inDistance - distanceBase.at(static_cast<std::size_t>(distanceCode))),
-                  distanceExtra.at(static_cast<std::size_t>(distanceCode)));
+        writeBits(
+            outValue,
+            outBuffer,
+            outCount,
+            static_cast<std::uint32_t>(inDistance - distanceBase.at(static_cast<std::size_t>(distanceCode))),
+            distanceExtra.at(static_cast<std::size_t>(distanceCode))
+        );
     }
 }
 
@@ -195,10 +200,11 @@ static std::vector<unsigned char> deflateZlib(const unsigned char* inData, std::
 
     auto hashOf = [](const unsigned char* inBytes) -> int
     {
-        return static_cast<int>(((static_cast<std::uint32_t>(inBytes[0]) << 16) ^
-                                 (static_cast<std::uint32_t>(inBytes[1]) << 8) ^
-                                 static_cast<std::uint32_t>(inBytes[2])) &
-                                32767u);
+        return static_cast<int>(
+            ((static_cast<std::uint32_t>(inBytes[0]) << 16) ^ (static_cast<std::uint32_t>(inBytes[1]) << 8) ^
+             static_cast<std::uint32_t>(inBytes[2])) &
+            32767u
+        );
     };
 
     std::size_t index = 0;
@@ -280,10 +286,9 @@ static constexpr const char* PNG_IHDR_CHUNK_TYPE = "IHDR";
 static constexpr const char* PNG_IDAT_CHUNK_TYPE = "IDAT";
 static constexpr const char* PNG_IEND_CHUNK_TYPE = "IEND";
 
-static void appendChunk(std::vector<unsigned char>& outValue,
-                        const char*                 inType,
-                        const unsigned char*        inData,
-                        std::size_t                 inSize)
+static void appendChunk(
+    std::vector<unsigned char>& outValue, const char* inType, const unsigned char* inData, std::size_t inSize
+)
 {
     appendU32(outValue, static_cast<std::uint32_t>(inSize));
 
@@ -362,8 +367,9 @@ namespace Chicane
         {
             if (!decodeHdrFile(inLocation))
             {
-                throw std::runtime_error("Failed to open [" + inLocation.toString() + "] image (" +
-                                         String(stbi_failure_reason()) + ")");
+                throw std::runtime_error(
+                    "Failed to open [" + inLocation.toString() + "] image (" + String(stbi_failure_reason()) + ")"
+                );
             }
 
             return;
@@ -379,8 +385,9 @@ namespace Chicane
 
         if (!m_pixels)
         {
-            throw std::runtime_error("Failed to open [" + inLocation.toString() + "] image (" +
-                                     String(stbi_failure_reason()) + ")");
+            throw std::runtime_error(
+                "Failed to open [" + inLocation.toString() + "] image (" + String(stbi_failure_reason()) + ")"
+            );
         }
 
         if (m_format > 0)
@@ -425,7 +432,7 @@ namespace Chicane
 
         const std::size_t bytes = static_cast<std::size_t>(inWidth) * static_cast<std::size_t>(inHeight) *
                                   static_cast<std::size_t>(inChannel);
-        m_pixels                = static_cast<Pixels>(std::malloc(bytes));
+        m_pixels = static_cast<Pixels>(std::malloc(bytes));
 
         if (!m_pixels)
         {
@@ -479,12 +486,14 @@ namespace Chicane
             return;
         }
 
-        m_pixels = stbi_load_from_memory(inData.data(),
-                                         static_cast<int>(inData.size()),
-                                         &m_width,
-                                         &m_height,
-                                         &m_channel,
-                                         m_format);
+        m_pixels = stbi_load_from_memory(
+            inData.data(),
+            static_cast<int>(inData.size()),
+            &m_width,
+            &m_height,
+            &m_channel,
+            m_format
+        );
 
         if (!m_pixels)
         {
@@ -508,14 +517,16 @@ namespace Chicane
         int  z      = 0;
         int  comp   = 0;
 
-        m_pixels = stbi_load_gif_from_memory(inData.data(),
-                                             static_cast<int>(inData.size()),
-                                             &delays,
-                                             &x,
-                                             &y,
-                                             &z,
-                                             &comp,
-                                             m_format);
+        m_pixels = stbi_load_gif_from_memory(
+            inData.data(),
+            static_cast<int>(inData.size()),
+            &delays,
+            &x,
+            &y,
+            &z,
+            &comp,
+            m_format
+        );
 
         if (!m_pixels)
         {
@@ -575,12 +586,14 @@ namespace Chicane
             return false;
         }
 
-        m_floats = stbi_loadf_from_memory(inData.data(),
-                                          static_cast<int>(inData.size()),
-                                          &m_width,
-                                          &m_height,
-                                          &m_channel,
-                                          STBI_rgb_alpha);
+        m_floats = stbi_loadf_from_memory(
+            inData.data(),
+            static_cast<int>(inData.size()),
+            &m_width,
+            &m_height,
+            &m_channel,
+            STBI_rgb_alpha
+        );
         if (!m_floats)
         {
             return false;
@@ -933,8 +946,10 @@ namespace Chicane
                 for (int x = 0; x < m_width; x++)
                 {
                     const Vec2 delta(x - center.x, dy);
-                    Vec2       source(cosA * delta.x + sinA * delta.y + center.x,
-                                      -sinA * delta.x + cosA * delta.y + center.y);
+                    Vec2       source(
+                        cosA * delta.x + sinA * delta.y + center.x,
+                        -sinA * delta.x + cosA * delta.y + center.y
+                    );
 
                     source.x = std::clamp(source.x, 0.0f, (float)(m_width - 1));
                     source.y = std::clamp(source.y, 0.0f, (float)(m_height - 1));

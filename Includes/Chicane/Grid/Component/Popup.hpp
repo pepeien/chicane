@@ -13,17 +13,18 @@ namespace Chicane
         class CHICANE_GRID Popup : public Component
         {
         public:
-            inline Popup(const XmlNode& inNode)
-                : Component(inNode)
-            {}
-
-        public:
             // Tag
             static constexpr inline const char* TAG_ID = "Popup";
+
             // Attributes
             static constexpr inline const char* IS_OPEN_ATTRIBUTE_NAME        = "isOpen";
             static constexpr inline const char* IS_CONSTRAINED_ATTRIBUTE_NAME = "isConstrained";
             static constexpr inline const char* IS_RESIZABLE_ATTRIBUTE_NAME   = "isResizable";
+
+        public:
+            inline Popup(const XmlNode& inNode)
+                : Component(inNode)
+            {}
         };
     }
 }

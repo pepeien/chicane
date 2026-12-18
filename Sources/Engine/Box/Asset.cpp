@@ -8,29 +8,33 @@ namespace Chicane
             : Serializable(),
               m_header()
         {
-            watchAttribute(VERSION_ATTRIBUTE_NAME,
-                           [this](const String& inValue)
-                           {
-                               if (inValue.isEmpty())
-                               {
-                                   return;
-                               }
+            watchAttribute(
+                VERSION_ATTRIBUTE_NAME,
+                [this](const String& inValue)
+                {
+                    if (inValue.isEmpty())
+                    {
+                        return;
+                    }
 
-                               const std::uint32_t version = Xml::parseUint(inValue, m_header.version);
-                               if (version > 0)
-                               {
-                                   m_header.version = version;
-                               }
-                           });
+                    const std::uint32_t version = Xml::parseUint(inValue, m_header.version);
+                    if (version > 0)
+                    {
+                        m_header.version = version;
+                    }
+                }
+            );
 
-            watchAttribute(ID_ATTRIBUTE_NAME,
-                           [this](const String& inValue)
-                           {
-                               if (!inValue.isEmpty())
-                               {
-                                   m_header.id = inValue;
-                               }
-                           });
+            watchAttribute(
+                ID_ATTRIBUTE_NAME,
+                [this](const String& inValue)
+                {
+                    if (!inValue.isEmpty())
+                    {
+                        m_header.id = inValue;
+                    }
+                }
+            );
 
             if (inSource.isEmpty())
             {
@@ -247,7 +251,8 @@ namespace Chicane
             if (!root.getName().equals(TAG))
             {
                 throw std::runtime_error(
-                    String::sSprint("Asset files root element must be have [%s] as a tag", TAG).toStandard());
+                    String::sSprint("Asset files root element must be have [%s] as a tag", TAG).toStandard()
+                );
             }
         }
     }

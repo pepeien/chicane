@@ -22,16 +22,18 @@ namespace Chicane
             using Keyframes = std::unordered_map<String, StyleKeyframe::List>;
 
         public:
-            StyleFile();
-
-        public:
-            bool hasKeyframes(const String& inName) const;
             static inline const StyleFile& sEmpty()
             {
                 static const StyleFile result;
 
                 return result;
             }
+
+        public:
+            StyleFile();
+
+        public:
+            bool hasKeyframes(const String& inName) const;
             void parse(const FileSystem::Path& inLocation);
             void parse(const String& inValue);
             const StyleImport::List& getImports() const;

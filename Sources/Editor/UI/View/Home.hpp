@@ -22,6 +22,12 @@ namespace Editor
     class HomeView : public Chicane::Grid::View
     {
     public:
+        static constexpr inline const char* WORKSPACE_VIEWPORT = "viewport";
+        static constexpr inline const char* WORKSPACE_ASSETS   = "assets";
+        static constexpr inline const char* STATE_ACTIVE       = "active";
+        static constexpr inline const char* STATE_IDLE         = "idle";
+
+    public:
         explicit HomeView(Chicane::Box::Engine* inBox);
         ~HomeView() override;
 
@@ -34,32 +40,46 @@ namespace Editor
     public:
         CH_FUNCTION()
         void onAssetImport();
+
         CH_FUNCTION()
         void onThemeSwitch(Chicane::String inValue);
+
         CH_FUNCTION()
         void onItemSelection(Chicane::Object* inItem);
+
         CH_FUNCTION()
         void onItemToggle(Chicane::Object* inItem);
+
         CH_FUNCTION()
         void onItemEdit();
+
         CH_FUNCTION()
         void onItemDelete();
+
         CH_FUNCTION()
         void onItemIdInput(Chicane::Object* inItem, Chicane::String inValue);
+
         CH_FUNCTION()
         void onItemIdCommit();
+
         CH_FUNCTION()
         void onWorkspaceViewport();
+
         CH_FUNCTION()
         void onWorkspaceAssets();
+
         CH_FUNCTION()
         void onTrackNew();
+
         CH_FUNCTION()
         void onTrackOpen();
+
         CH_FUNCTION()
         void onTrackSave();
+
         CH_FUNCTION()
         void onTrackSaveAs();
+
         CH_FUNCTION()
         void onExplorerAssetDrop(Chicane::String inPath);
 
@@ -72,10 +92,9 @@ namespace Editor
         void requestOutlinerRebuild();
         void flushPendingRebuilds();
         void rebuildOutliner();
-        void appendOutlinerNode(Chicane::Object*                      inObject,
-                                int                                   inDepth,
-                                bool                                  bInIsVisible,
-                                std::unordered_set<Chicane::Object*>& outLive);
+        void appendOutlinerNode(
+            Chicane::Object* inObject, int inDepth, bool bInIsVisible, std::unordered_set<Chicane::Object*>& outLive
+        );
         void expandOutlinerAncestors(Chicane::Object* inItem);
         void syncOutlinerSelection();
         void commitOutlinerEdit(bool bInShouldRebuild = true);
@@ -84,26 +103,31 @@ namespace Editor
     public:
         CH_FIELD()
         bool bIsViewportWorkspace;
+
         CH_FIELD()
         bool bIsAssetsWorkspace;
-        static constexpr inline const char* WORKSPACE_VIEWPORT = "viewport";
-        static constexpr inline const char* WORKSPACE_ASSETS   = "assets";
-        static constexpr inline const char* STATE_ACTIVE       = "active";
-        static constexpr inline const char* STATE_IDLE         = "idle";
+
         CH_FIELD()
         OutlinerNode::List outlinerNodes;
+
         CH_FIELD()
         Chicane::Object* selectedItem;
+
         CH_FIELD()
         Chicane::String theme;
+
         CH_FIELD()
         Chicane::String workspace;
+
         CH_FIELD()
         Chicane::String viewportTabState;
+
         CH_FIELD()
         Chicane::String assetsTabState;
+
         CH_FIELD()
         Chicane::String selectedFolderPath;
+
         CH_FIELD()
         Chicane::String selectedAssetName;
 

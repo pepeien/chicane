@@ -16,6 +16,15 @@ namespace Editor
     class ViewerScene : public Scene
     {
     public:
+        static constexpr inline const char* NAME                      = "Viewer Scene";
+        static constexpr inline const char* PREVIEW_SHAPE_SHADER_BALL = Chicane::PreviewService::SHAPE_SHADER_BALL;
+        static constexpr inline const char* PREVIEW_SHAPE_SPHERE      = Chicane::PreviewService::SHAPE_SPHERE;
+        static constexpr inline const char* PREVIEW_SHAPE_TORUS       = Chicane::PreviewService::SHAPE_TORUS;
+        static constexpr inline const char* PREVIEW_SHAPE_CUBE        = Chicane::PreviewService::SHAPE_CUBE;
+        static constexpr inline const char* PREVIEW_SHAPE_KNOB        = "Small Knob";
+        static constexpr inline const char* PREVIEW_MODEL_KNOB        = "Assets/Editor/Models/Preview/Knob.bmdl";
+
+    public:
         ViewerScene();
         ~ViewerScene() override;
 
@@ -40,15 +49,6 @@ namespace Editor
             Chicane::Object* inParent, const std::vector<Chicane::Box::MeshGroup>& inGroups, bool bInHasGroups
         );
         Chicane::String uniqueLabel(const Chicane::String& inBase) const;
-
-    public:
-        static constexpr inline const char* NAME = "Viewer Scene";
-        static constexpr inline const char* PREVIEW_SHAPE_SHADER_BALL = Chicane::PreviewService::SHAPE_SHADER_BALL;
-        static constexpr inline const char* PREVIEW_SHAPE_SPHERE      = Chicane::PreviewService::SHAPE_SPHERE;
-        static constexpr inline const char* PREVIEW_SHAPE_TORUS       = Chicane::PreviewService::SHAPE_TORUS;
-        static constexpr inline const char* PREVIEW_SHAPE_CUBE        = Chicane::PreviewService::SHAPE_CUBE;
-        static constexpr inline const char* PREVIEW_SHAPE_KNOB        = "Small Knob";
-        static constexpr inline const char* PREVIEW_MODEL_KNOB = "Assets/Editor/Models/Preview/Knob.bmdl";
 
     private:
         Chicane::String              m_previewShape;

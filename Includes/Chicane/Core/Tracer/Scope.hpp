@@ -7,7 +7,7 @@ namespace Chicane
     struct TracerScope
     {
     public:
-        TracerScope(const TracerScope&)            = delete;
+        TracerScope(const TracerScope&) = delete;
         explicit TracerScope(const TracerLocation* inLocation)
             : m_zone(TracerZone::sBegin(inLocation))
         {}

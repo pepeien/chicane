@@ -30,7 +30,6 @@ namespace Chicane
         {
             class CHICANE_RENDERER Device
             {
-
             public:
                 virtual ~Device() = default;
 

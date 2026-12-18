@@ -18,8 +18,8 @@ namespace Chicane
                 bool          bHasDepth = false;
                 Attachment    color     = {};
                 Attachment    depth     = {};
-                std::uint32_t width  = 0;
-                std::uint32_t height = 0;
+                std::uint32_t width     = 0;
+                std::uint32_t height    = 0;
             };
         }
     }

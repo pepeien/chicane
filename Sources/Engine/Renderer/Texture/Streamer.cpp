@@ -30,16 +30,21 @@ namespace Chicane
             }
 
             const float mip = std::log2(
-                std::max(static_cast<float>(std::max(1u, inTexture.width)) / std::max(inScreenPx, 1.0f), 1.0f));
+                std::max(static_cast<float>(std::max(1u, inTexture.width)) / std::max(inScreenPx, 1.0f), 1.0f)
+            );
 
-            return std::min(inTexture.getMipCount() - 1,
-                            static_cast<std::uint32_t>(std::max(0.0f, std::floor(mip - 0.5f))));
+            return std::min(
+                inTexture.getMipCount() - 1,
+                static_cast<std::uint32_t>(std::max(0.0f, std::floor(mip - 0.5f)))
+            );
         }
 
-        void TextureStreamer::tick(const Frame&         inFrame,
-                                   DrawTextureResource& inResources,
-                                   std::size_t          inBudgetBytes,
-                                   std::uint32_t        inScreenHeight)
+        void TextureStreamer::tick(
+            const Frame&         inFrame,
+            DrawTextureResource& inResources,
+            std::size_t          inBudgetBytes,
+            std::uint32_t        inScreenHeight
+        )
         {
             pumpDecoded(inResources);
 
@@ -65,9 +70,9 @@ namespace Chicane
             const Vec4& camera = inFrame.getCamera().translation;
             for (const DrawPoly3DInstance& instance : inFrame.getInstances3D())
             {
-                const float scale         = std::max({columnLength(instance.model, 0),
-                                                      columnLength(instance.model, 1),
-                                                      columnLength(instance.model, 2)});
+                const float scale = std::max(
+                    {columnLength(instance.model, 0), columnLength(instance.model, 1), columnLength(instance.model, 2)}
+                );
                 const float radius        = std::max(scale * 0.5f, 0.01f);
                 const Vec3  origin        = instance.model.getTranslation();
                 const float dx            = origin.x - camera.x;
@@ -144,17 +149,19 @@ namespace Chicane
                 ranked.push_back(priority);
             }
 
-            std::sort(ranked.begin(),
-                      ranked.end(),
-                      [](const TextureStreamerPriority& inLeft, const TextureStreamerPriority& inRight)
-                      {
-                          if (inLeft.bIsPinned != inRight.bIsPinned)
-                          {
-                              return inLeft.bIsPinned;
-                          }
+            std::sort(
+                ranked.begin(),
+                ranked.end(),
+                [](const TextureStreamerPriority& inLeft, const TextureStreamerPriority& inRight)
+                {
+                    if (inLeft.bIsPinned != inRight.bIsPinned)
+                    {
+                        return inLeft.bIsPinned;
+                    }
 
-                          return inLeft.screenPx > inRight.screenPx;
-                      });
+                    return inLeft.screenPx > inRight.screenPx;
+                }
+            );
 
             std::uint32_t promotions = 0;
             for (const TextureStreamerPriority& priority : ranked)
@@ -190,8 +197,10 @@ namespace Chicane
                     target = want;
                 }
 
-                const std::size_t nextBytes    = Image::sMipChainBytes(Image::sMipDimension(texture->width, target),
-                                                                       Image::sMipDimension(texture->height, target));
+                const std::size_t nextBytes = Image::sMipChainBytes(
+                    Image::sMipDimension(texture->width, target),
+                    Image::sMipDimension(texture->height, target)
+                );
                 const std::size_t currentBytes = texture->getResidentBytes();
                 if (inBudgetBytes > 0 && promotions > 0 && used - currentBytes + nextBytes > inBudgetBytes)
                 {
@@ -208,17 +217,19 @@ namespace Chicane
             if (inBudgetBytes > 0 && used > inBudgetBytes)
             {
                 std::vector<TextureStreamerPriority> eviction = ranked;
-                std::sort(eviction.begin(),
-                          eviction.end(),
-                          [](const TextureStreamerPriority& inLeft, const TextureStreamerPriority& inRight)
-                          {
-                              if (inLeft.bIsPinned != inRight.bIsPinned)
-                              {
-                                  return !inLeft.bIsPinned && inRight.bIsPinned;
-                              }
+                std::sort(
+                    eviction.begin(),
+                    eviction.end(),
+                    [](const TextureStreamerPriority& inLeft, const TextureStreamerPriority& inRight)
+                    {
+                        if (inLeft.bIsPinned != inRight.bIsPinned)
+                        {
+                            return !inLeft.bIsPinned && inRight.bIsPinned;
+                        }
 
-                              return inLeft.screenPx < inRight.screenPx;
-                          });
+                        return inLeft.screenPx < inRight.screenPx;
+                    }
+                );
 
                 for (const TextureStreamerPriority& priority : eviction)
                 {
@@ -313,7 +324,8 @@ namespace Chicane
                     {
                         mailbox->ready.push({id, inMip, image});
                     }
-                });
+                }
+            );
         }
     }
 }

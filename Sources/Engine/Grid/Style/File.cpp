@@ -126,10 +126,12 @@ namespace Chicane
                         StyleKeyframe::List& frames = m_keyframes[name];
                         frames.push_back(keyframe);
 
-                        std::sort(frames.begin(),
-                                  frames.end(),
-                                  [](const StyleKeyframe& inLeft, const StyleKeyframe& inRight)
-                                  { return inLeft.offset < inRight.offset; });
+                        std::sort(
+                            frames.begin(),
+                            frames.end(),
+                            [](const StyleKeyframe& inLeft, const StyleKeyframe& inRight)
+                            { return inLeft.offset < inRight.offset; }
+                        );
                     }
 
                     return;
@@ -404,12 +406,13 @@ namespace Chicane
                     {
                         const String suffix = trimmedSelector.substr(1);
 
-                        const bool bParentHasPseudo = Style::sHasPseudoClass(inSelector);
-                        const bool isCompoundContinuation =
-                            !suffix.isEmpty() && !suffix.startsWithChars(Style::PSEUDO_CLASS_SELECTOR,
-                                                                         Style::CLASS_SELECTOR,
-                                                                         Style::ID_SELECTOR,
-                                                                         Style::SELECTOR_SEPARATOR_SPACE);
+                        const bool bParentHasPseudo       = Style::sHasPseudoClass(inSelector);
+                        const bool isCompoundContinuation = !suffix.isEmpty() && !suffix.startsWithChars(
+                                                                                     Style::PSEUDO_CLASS_SELECTOR,
+                                                                                     Style::CLASS_SELECTOR,
+                                                                                     Style::ID_SELECTOR,
+                                                                                     Style::SELECTOR_SEPARATOR_SPACE
+                                                                                 );
 
                         const bool bParentHasPseudoAndCompoundContinuation =
                             static_cast<bool>(bParentHasPseudo && isCompoundContinuation);

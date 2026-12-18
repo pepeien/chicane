@@ -30,17 +30,19 @@ namespace Chicane
         }
 
     public:
+        static QuatFloat sFromAxis(const Vec3& inAxis, float inAngle);
+        static QuatFloat sFromEuler(const Vec3& inAngles);
+        static QuatFloat sFromMatrix(const Mat3& inMatrix);
+        static QuatFloat sLerp(const QuatFloat& inFrom, const QuatFloat& inTo, float inAmount);
+        static QuatFloat sLookAt(const Vec3& inDirection, const Vec3& inUp);
+
+    public:
         template <typename... A>
         constexpr QuatFloat(A... args)
             : Quat<float>(args...)
         {}
 
     public:
-        static QuatFloat sFromAxis(const Vec3& inAxis, float inAngle);
-        static QuatFloat sFromEuler(const Vec3& inAngles);
-        static QuatFloat sFromMatrix(const Mat3& inMatrix);
-        static QuatFloat sLerp(const QuatFloat& inFrom, const QuatFloat& inTo, float inAmount);
-        static QuatFloat sLookAt(const Vec3& inDirection, const Vec3& inUp);
         inline float dot(const QuatFloat& inValue) const
         {
             return (w * inValue.w) + (x * inValue.x) + (y * inValue.y) + (z * inValue.z);

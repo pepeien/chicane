@@ -13,31 +13,6 @@ namespace Chicane
         using TextParser = std::function<String(const String&)>;
 
     public:
-        void setIsAsobute(bool bInIsAbsolute);
-        void setFontSize(float inValue);
-        void setRoot(const Vec2& inValue);
-        void setParent(const Vec2& inValue);
-        void setTextParser(TextParser inValue);
-        float parse(const String& inValue, SizeDirection inDirection) const;
-
-    private:
-        String parseText(const String& inValue) const;
-        String extractCalculationBody(const String& inValue) const;
-        float parseCalculation(const String& inValue, SizeDirection inDirection) const;
-        float parseExpression(const String& inValue, SizeDirection inDirection) const;
-        float parseEM(const String& inValue) const;
-        float parseEM(float inValue) const;
-        float parsePercentage(const String& inValue, SizeDirection inDirection) const;
-        float parsePercentage(float inValue, SizeDirection inDirection) const;
-        float parseViewportHeight(const String& inValue) const;
-        float parseViewportHeight(float inValue) const;
-        float parseViewportWidth(const String& inValue) const;
-        float parseViewportWidth(float inValue) const;
-        float parsePixel(const String& inValue) const;
-        float parseNumberUnit(const String& inValue, const String& inUnit) const;
-        float parseNumber(const String& inValue) const;
-
-    public:
         // Keywords
         static constexpr inline const char*   AUTO_KEYWORD = "auto";
         // Unit
@@ -62,11 +37,36 @@ namespace Chicane
             CALCULATION_OPERATOR_SUM, CALCULATION_OPERATOR_SUB, CALCULATION_OPERATOR_MUL, CALCULATION_OPERATOR_DIV
         };
 
+    public:
+        void setIsAsobute(bool bInIsAbsolute);
+        void setFontSize(float inValue);
+        void setRoot(const Vec2& inValue);
+        void setParent(const Vec2& inValue);
+        void setTextParser(TextParser inValue);
+        float parse(const String& inValue, SizeDirection inDirection) const;
+
+    private:
+        String parseText(const String& inValue) const;
+        String extractCalculationBody(const String& inValue) const;
+        float parseCalculation(const String& inValue, SizeDirection inDirection) const;
+        float parseExpression(const String& inValue, SizeDirection inDirection) const;
+        float parseEM(const String& inValue) const;
+        float parseEM(float inValue) const;
+        float parsePercentage(const String& inValue, SizeDirection inDirection) const;
+        float parsePercentage(float inValue, SizeDirection inDirection) const;
+        float parseViewportHeight(const String& inValue) const;
+        float parseViewportHeight(float inValue) const;
+        float parseViewportWidth(const String& inValue) const;
+        float parseViewportWidth(float inValue) const;
+        float parsePixel(const String& inValue) const;
+        float parseNumberUnit(const String& inValue, const String& inUnit) const;
+        float parseNumber(const String& inValue) const;
+
     private:
         bool       m_bIsAbsolute = false;
-        float      m_fontSize = 0.0f;
-        Vec2       m_root   = Vec2::sZero();
-        Vec2       m_parent = Vec2::sZero();
-        TextParser m_textParser = nullptr;
+        float      m_fontSize    = 0.0f;
+        Vec2       m_root        = Vec2::sZero();
+        Vec2       m_parent      = Vec2::sZero();
+        TextParser m_textParser  = nullptr;
     };
 }

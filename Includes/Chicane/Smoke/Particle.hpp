@@ -18,7 +18,7 @@ namespace Chicane
             using List = std::vector<Particle>;
 
         public:
-            bool  bIsAlive     = true;
+            bool  bIsAlive   = true;
             Vec3  position   = Vec3::sZero();
             Vec3  velocity   = Vec3::sZero();
             Vec3  axis       = Vec3::sZero();

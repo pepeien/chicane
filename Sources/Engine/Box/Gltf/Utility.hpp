@@ -28,14 +28,18 @@ namespace Chicane
     {
         inline const Mat3 BASIS(Vec3(-1.0f, 0.0f, 0.0f), Vec3(0.0f, 0.0f, 1.0f), Vec3(0.0f, 1.0f, 0.0f));
         inline const Mat3 BASIS_INVERSE(Vec3(-1.0f, 0.0f, 0.0f), Vec3(0.0f, 0.0f, 1.0f), Vec3(0.0f, 1.0f, 0.0f));
-        inline const Mat4 BASIS4(Vec4(-1.0f, 0.0f, 0.0f, 0.0f),
-                                 Vec4(0.0f, 0.0f, 1.0f, 0.0f),
-                                 Vec4(0.0f, 1.0f, 0.0f, 0.0f),
-                                 Vec4(0.0f, 0.0f, 0.0f, 1.0f));
-        inline const Mat4 BASIS4_INVERSE(Vec4(-1.0f, 0.0f, 0.0f, 0.0f),
-                                         Vec4(0.0f, 0.0f, 1.0f, 0.0f),
-                                         Vec4(0.0f, 1.0f, 0.0f, 0.0f),
-                                         Vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        inline const Mat4 BASIS4(
+            Vec4(-1.0f, 0.0f, 0.0f, 0.0f),
+            Vec4(0.0f, 0.0f, 1.0f, 0.0f),
+            Vec4(0.0f, 1.0f, 0.0f, 0.0f),
+            Vec4(0.0f, 0.0f, 0.0f, 1.0f)
+        );
+        inline const Mat4 BASIS4_INVERSE(
+            Vec4(-1.0f, 0.0f, 0.0f, 0.0f),
+            Vec4(0.0f, 0.0f, 1.0f, 0.0f),
+            Vec4(0.0f, 1.0f, 0.0f, 0.0f),
+            Vec4(0.0f, 0.0f, 0.0f, 1.0f)
+        );
 
         inline Mat3 rotationMatrix(const QuatFloat& inValue)
         {
@@ -82,22 +86,32 @@ namespace Chicane
 
         inline Mat4 toMatrix(const double inMatrix[16])
         {
-            return Mat4(Vec4(static_cast<float>(inMatrix[0]),
-                             static_cast<float>(inMatrix[1]),
-                             static_cast<float>(inMatrix[2]),
-                             static_cast<float>(inMatrix[3])),
-                        Vec4(static_cast<float>(inMatrix[4]),
-                             static_cast<float>(inMatrix[5]),
-                             static_cast<float>(inMatrix[6]),
-                             static_cast<float>(inMatrix[7])),
-                        Vec4(static_cast<float>(inMatrix[8]),
-                             static_cast<float>(inMatrix[9]),
-                             static_cast<float>(inMatrix[10]),
-                             static_cast<float>(inMatrix[11])),
-                        Vec4(static_cast<float>(inMatrix[12]),
-                             static_cast<float>(inMatrix[13]),
-                             static_cast<float>(inMatrix[14]),
-                             static_cast<float>(inMatrix[15])));
+            return Mat4(
+                Vec4(
+                    static_cast<float>(inMatrix[0]),
+                    static_cast<float>(inMatrix[1]),
+                    static_cast<float>(inMatrix[2]),
+                    static_cast<float>(inMatrix[3])
+                ),
+                Vec4(
+                    static_cast<float>(inMatrix[4]),
+                    static_cast<float>(inMatrix[5]),
+                    static_cast<float>(inMatrix[6]),
+                    static_cast<float>(inMatrix[7])
+                ),
+                Vec4(
+                    static_cast<float>(inMatrix[8]),
+                    static_cast<float>(inMatrix[9]),
+                    static_cast<float>(inMatrix[10]),
+                    static_cast<float>(inMatrix[11])
+                ),
+                Vec4(
+                    static_cast<float>(inMatrix[12]),
+                    static_cast<float>(inMatrix[13]),
+                    static_cast<float>(inMatrix[14]),
+                    static_cast<float>(inMatrix[15])
+                )
+            );
         }
 
         inline Transform transformFromMatrix(const Mat4& inMatrix)
@@ -146,16 +160,22 @@ namespace Chicane
                 return toMatrix(inNode.matrix);
             }
 
-            const Vec3      translation(static_cast<float>(inNode.translation[0]),
-                                        static_cast<float>(inNode.translation[1]),
-                                        static_cast<float>(inNode.translation[2]));
-            const QuatFloat rotation(static_cast<float>(inNode.rotation[3]),
-                                     static_cast<float>(inNode.rotation[0]),
-                                     static_cast<float>(inNode.rotation[1]),
-                                     static_cast<float>(inNode.rotation[2]));
-            const Vec3      scale(static_cast<float>(inNode.scale[0]),
-                                  static_cast<float>(inNode.scale[1]),
-                                  static_cast<float>(inNode.scale[2]));
+            const Vec3 translation(
+                static_cast<float>(inNode.translation[0]),
+                static_cast<float>(inNode.translation[1]),
+                static_cast<float>(inNode.translation[2])
+            );
+            const QuatFloat rotation(
+                static_cast<float>(inNode.rotation[3]),
+                static_cast<float>(inNode.rotation[0]),
+                static_cast<float>(inNode.rotation[1]),
+                static_cast<float>(inNode.rotation[2])
+            );
+            const Vec3 scale(
+                static_cast<float>(inNode.scale[0]),
+                static_cast<float>(inNode.scale[1]),
+                static_cast<float>(inNode.scale[2])
+            );
 
             return Mat4::sTranslate(translation) * rotation.toMatrix() * Mat4::sScale(scale);
         }
@@ -168,16 +188,22 @@ namespace Chicane
             }
 
             Transform transform;
-            transform.setTranslation(convertVector(static_cast<float>(inNode.translation[0]),
-                                                   static_cast<float>(inNode.translation[1]),
-                                                   static_cast<float>(inNode.translation[2])));
-            transform.setRotation(convertRotation(static_cast<float>(inNode.rotation[0]),
-                                                  static_cast<float>(inNode.rotation[1]),
-                                                  static_cast<float>(inNode.rotation[2]),
-                                                  static_cast<float>(inNode.rotation[3])));
-            transform.setScale(convertScale(static_cast<float>(inNode.scale[0]),
-                                            static_cast<float>(inNode.scale[1]),
-                                            static_cast<float>(inNode.scale[2])));
+            transform.setTranslation(convertVector(
+                static_cast<float>(inNode.translation[0]),
+                static_cast<float>(inNode.translation[1]),
+                static_cast<float>(inNode.translation[2])
+            ));
+            transform.setRotation(convertRotation(
+                static_cast<float>(inNode.rotation[0]),
+                static_cast<float>(inNode.rotation[1]),
+                static_cast<float>(inNode.rotation[2]),
+                static_cast<float>(inNode.rotation[3])
+            ));
+            transform.setScale(convertScale(
+                static_cast<float>(inNode.scale[0]),
+                static_cast<float>(inNode.scale[1]),
+                static_cast<float>(inNode.scale[2])
+            ));
 
             return transform;
         }

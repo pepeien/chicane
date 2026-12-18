@@ -12,6 +12,9 @@ namespace Editor
     class Attributes : public Chicane::Grid::Container
     {
     public:
+        static constexpr inline const char* ON_ATTRIBUTE_COMMIT_ATTRIBUTE = "onAttributeCommit";
+
+    public:
         CH_CONSTRUCTOR()
         Attributes(const Chicane::XmlNode& inNode);
 
@@ -23,8 +26,5 @@ namespace Editor
 
     private:
         const AttributeGroup::List* groups() const;
-
-    public:
-        static constexpr inline const char* ON_ATTRIBUTE_COMMIT_ATTRIBUTE = "onAttributeCommit";
     };
 }

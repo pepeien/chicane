@@ -66,12 +66,14 @@ namespace Chicane
             }
         }
 
-        void Animator::tween(const String&             inName,
-                             const std::vector<float>& inFrom,
-                             const std::vector<float>& inTo,
-                             float                     inDuration,
-                             float                     inDelay,
-                             const EasingCurve&        inEasing)
+        void Animator::tween(
+            const String&             inName,
+            const std::vector<float>& inFrom,
+            const std::vector<float>& inTo,
+            float                     inDuration,
+            float                     inDelay,
+            const EasingCurve&        inEasing
+        )
         {
             auto found = m_tweens.find(inName);
 

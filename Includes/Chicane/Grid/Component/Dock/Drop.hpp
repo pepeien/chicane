@@ -13,6 +13,13 @@ namespace Chicane
         class CHICANE_GRID DockDrop : public Component
         {
         public:
+            // Tag
+            static constexpr inline const char* TAG_ID = "DockDrop";
+
+            // Values
+            static constexpr inline const float BORDER_RADIUS_IN_PX = 4.0f;
+
+        public:
             DockDrop();
 
         public:
@@ -22,12 +29,6 @@ namespace Chicane
         public:
             void configure(const Bounds2D& inBox, const Color::Rgba& inColor);
             void hide();
-
-        public:
-            // Tag
-            static constexpr inline const char* TAG_ID = "DockDrop";
-            // Values
-            static constexpr inline const float BORDER_RADIUS_IN_PX = 4.0f;
 
         private:
             float m_depthBias;

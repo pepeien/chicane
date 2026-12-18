@@ -40,7 +40,8 @@ namespace Chicane
                     }
 
                     ListingService::sInstance().finish(dir, std::move(children));
-                });
+                }
+            );
         }
 
         void ListingService::drain(std::vector<Listing>& outReady)

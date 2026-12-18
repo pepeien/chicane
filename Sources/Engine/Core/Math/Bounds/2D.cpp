@@ -20,9 +20,9 @@ namespace Chicane
         return (inPoint.x >= left && inPoint.x <= right) && (inPoint.y >= top && inPoint.y <= bottom);
     }
 
-    bool Bounds2D::containsRounded(const Vec2& inPoint,
-                                   const Vec4& inHorizontalRadius,
-                                   const Vec4& inVerticalRadius) const
+    bool Bounds2D::containsRounded(
+        const Vec2& inPoint, const Vec4& inHorizontalRadius, const Vec4& inVerticalRadius
+    ) const
     {
         if (!contains(inPoint))
         {
@@ -49,34 +49,42 @@ namespace Chicane
 
         if (x < inHorizontalRadius.x && y < inVerticalRadius.x)
         {
-            return insideCorner(x - inHorizontalRadius.x,
-                                y - inVerticalRadius.x,
-                                inHorizontalRadius.x,
-                                inVerticalRadius.x);
+            return insideCorner(
+                x - inHorizontalRadius.x,
+                y - inVerticalRadius.x,
+                inHorizontalRadius.x,
+                inVerticalRadius.x
+            );
         }
 
         if (x > width - inHorizontalRadius.y && y < inVerticalRadius.y)
         {
-            return insideCorner(x - (width - inHorizontalRadius.y),
-                                y - inVerticalRadius.y,
-                                inHorizontalRadius.y,
-                                inVerticalRadius.y);
+            return insideCorner(
+                x - (width - inHorizontalRadius.y),
+                y - inVerticalRadius.y,
+                inHorizontalRadius.y,
+                inVerticalRadius.y
+            );
         }
 
         if (x > width - inHorizontalRadius.z && y > height - inVerticalRadius.z)
         {
-            return insideCorner(x - (width - inHorizontalRadius.z),
-                                y - (height - inVerticalRadius.z),
-                                inHorizontalRadius.z,
-                                inVerticalRadius.z);
+            return insideCorner(
+                x - (width - inHorizontalRadius.z),
+                y - (height - inVerticalRadius.z),
+                inHorizontalRadius.z,
+                inVerticalRadius.z
+            );
         }
 
         if (x < inHorizontalRadius.w && y > height - inVerticalRadius.w)
         {
-            return insideCorner(x - inHorizontalRadius.w,
-                                y - (height - inVerticalRadius.w),
-                                inHorizontalRadius.w,
-                                inVerticalRadius.w);
+            return insideCorner(
+                x - inHorizontalRadius.w,
+                y - (height - inVerticalRadius.w),
+                inHorizontalRadius.w,
+                inVerticalRadius.w
+            );
         }
 
         return true;
@@ -126,10 +134,12 @@ namespace Chicane
 
     void Bounds2D::transform(const Mat3& inMatrix)
     {
-        const Vec3 corners[4] = {inMatrix * Vec3(m_baseLeft, m_baseTop, 1.0f),
-                                 inMatrix * Vec3(m_baseRight, m_baseTop, 1.0f),
-                                 inMatrix * Vec3(m_baseLeft, m_baseBottom, 1.0f),
-                                 inMatrix * Vec3(m_baseRight, m_baseBottom, 1.0f)};
+        const Vec3 corners[4] = {
+            inMatrix * Vec3(m_baseLeft, m_baseTop, 1.0f),
+            inMatrix * Vec3(m_baseRight, m_baseTop, 1.0f),
+            inMatrix * Vec3(m_baseLeft, m_baseBottom, 1.0f),
+            inMatrix * Vec3(m_baseRight, m_baseBottom, 1.0f)
+        };
 
         left   = corners[0].x;
         right  = corners[0].x;

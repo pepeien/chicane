@@ -17,7 +17,15 @@ namespace Chicane
     class CHICANE_RUNTIME PreviewService
     {
     public:
-        PreviewService();
+        static constexpr inline const char* CAMERA_ID         = "Camera";
+        static constexpr inline const char* SHAPE_SHADER_BALL = "Shader Ball";
+        static constexpr inline const char* SHAPE_SPHERE      = "Sphere";
+        static constexpr inline const char* SHAPE_TORUS       = "Torus";
+        static constexpr inline const char* SHAPE_CUBE        = "Cube";
+        static constexpr inline const char* MODEL_SHADER_BALL = "Assets/Engine/Models/ShaderBall.bmdl";
+        static constexpr inline const char* MODEL_SPHERE      = "Assets/Engine/Models/Shape/Sphere.bmdl";
+        static constexpr inline const char* MODEL_TORUS       = "Assets/Engine/Models/Shape/Torus.bmdl";
+        static constexpr inline const char* MODEL_CUBE        = "Assets/Engine/Models/Shape/Cube.bmdl";
 
     public:
         static inline PreviewService& sInstance()
@@ -26,6 +34,11 @@ namespace Chicane
 
             return *service;
         }
+
+    public:
+        PreviewService();
+
+    public:
         void openStage(Scene& inScene);
         ACamera* spawnCamera(Scene& inScene);
         void activateCamera(Scene& inScene);
@@ -55,17 +68,6 @@ namespace Chicane
         void spawnSky(Scene& inScene, const FileSystem::Path& inSky);
         void destroyActors(Scene& inScene);
         void removeTempFiles();
-
-    public:
-        static constexpr inline const char* CAMERA_ID = "Camera";
-        static constexpr inline const char* SHAPE_SHADER_BALL = "Shader Ball";
-        static constexpr inline const char* SHAPE_SPHERE      = "Sphere";
-        static constexpr inline const char* SHAPE_TORUS       = "Torus";
-        static constexpr inline const char* SHAPE_CUBE        = "Cube";
-        static constexpr inline const char* MODEL_SHADER_BALL = "Assets/Engine/Models/ShaderBall.bmdl";
-        static constexpr inline const char* MODEL_SPHERE      = "Assets/Engine/Models/Shape/Sphere.bmdl";
-        static constexpr inline const char* MODEL_TORUS       = "Assets/Engine/Models/Shape/Torus.bmdl";
-        static constexpr inline const char* MODEL_CUBE        = "Assets/Engine/Models/Shape/Cube.bmdl";
 
     private:
         Scene*                        m_stageScene;

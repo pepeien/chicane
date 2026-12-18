@@ -22,16 +22,18 @@ namespace Chicane
             using Builder = std::function<Primitive()>;
 
         public:
-            SvgTessellation() = default;
-
-        public:
-            bool pump();
             static inline SvgTessellation& sInstance()
             {
                 static SvgTessellation result;
 
                 return result;
             }
+
+        public:
+            SvgTessellation() = default;
+
+        public:
+            bool pump();
             const Primitive* find(const std::string& inKey) const;
             void request(const std::string& inKey, Builder inBuild);
             std::uint64_t generation() const;

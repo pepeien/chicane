@@ -22,6 +22,19 @@ namespace Chicane
         class CHICANE_SMOKE RendererSprite : public Module
         {
         public:
+            // Tag
+            static constexpr inline const char* TAG_ID = "Renderer::Sprite";
+
+            // Attributes
+            static constexpr inline const char* BLEND_ATTRIBUTE_NAME   = "blend";
+            static constexpr inline const char* TEXTURE_ATTRIBUTE_NAME = "texture";
+
+            // Values
+            static constexpr inline const char* BLEND_TYPE_ADDITIVE  = "Additive";
+            static constexpr inline const float BLEND_ADDITIVE_VALUE = 1.0f;
+            static constexpr inline const float BLEND_ALPHA_VALUE    = 0.0f;
+
+        public:
             CH_CONSTRUCTOR()
             RendererSprite(const XmlNode& inNode);
             RendererSprite();
@@ -33,15 +46,6 @@ namespace Chicane
             ) const override;
 
         public:
-            // Tag
-            static constexpr inline const char* TAG_ID = "Renderer::Sprite";
-            // Attributes
-            static constexpr inline const char* BLEND_ATTRIBUTE_NAME   = "blend";
-            static constexpr inline const char* TEXTURE_ATTRIBUTE_NAME = "texture";
-            // Values
-            static constexpr inline const char* BLEND_TYPE_ADDITIVE  = "Additive";
-            static constexpr inline const float BLEND_ADDITIVE_VALUE = 1.0f;
-            static constexpr inline const float BLEND_ALPHA_VALUE    = 0.0f;
             CH_FIELD()
             String blend;
             CH_FIELD()

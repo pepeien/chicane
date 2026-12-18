@@ -14,12 +14,12 @@ namespace Chicane
         class CHICANE_GRID Button : public Container
         {
         public:
-            CH_CONSTRUCTOR()
-            Button(const XmlNode& inNode);
-
-        public:
             // Header
             static constexpr inline const char* TAG_ID = "Button";
+
+        public:
+            CH_CONSTRUCTOR()
+            Button(const XmlNode& inNode);
         };
     }
 }

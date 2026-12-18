@@ -16,10 +16,6 @@ namespace Chicane
         using Job = std::function<void()>;
 
     public:
-        Worker();
-        ~Worker();
-
-    public:
         static inline Worker& sInstance()
         {
             static Worker result;
@@ -27,6 +23,12 @@ namespace Chicane
             return result;
         }
         static void sSubmit(Job inJob);
+
+    public:
+        Worker();
+        ~Worker();
+
+    public:
         void enqueue(Job inJob);
 
     private:

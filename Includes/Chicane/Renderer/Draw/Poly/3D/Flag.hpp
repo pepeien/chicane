@@ -21,14 +21,16 @@ namespace Chicane
 
         inline constexpr DrawPoly3DFlag operator|(DrawPoly3DFlag inLeft, DrawPoly3DFlag inRight)
         {
-            return static_cast<DrawPoly3DFlag>(static_cast<std::uint32_t>(inLeft) |
-                                               static_cast<std::uint32_t>(inRight));
+            return static_cast<DrawPoly3DFlag>(
+                static_cast<std::uint32_t>(inLeft) | static_cast<std::uint32_t>(inRight)
+            );
         }
 
         inline constexpr DrawPoly3DFlag operator&(DrawPoly3DFlag inLeft, DrawPoly3DFlag inRight)
         {
-            return static_cast<DrawPoly3DFlag>(static_cast<std::uint32_t>(inLeft) &
-                                               static_cast<std::uint32_t>(inRight));
+            return static_cast<DrawPoly3DFlag>(
+                static_cast<std::uint32_t>(inLeft) & static_cast<std::uint32_t>(inRight)
+            );
         }
 
         inline DrawPoly3DFlag& operator|=(DrawPoly3DFlag& inLeft, DrawPoly3DFlag inRight)

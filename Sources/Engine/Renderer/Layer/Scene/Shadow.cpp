@@ -90,7 +90,8 @@ namespace Chicane
                 {
                     {RHI_BINDING_LIGHT,          RHI::BindingType::StorageBuffer, rhi->lightBuffer,      {}, {}, 0},
                     {RHI_BINDING_MESH_INSTANCES, RHI::BindingType::StorageBuffer, rhi->instance3DBuffer, {}, {}, 0}
-            });
+            }
+            );
 
             for (std::uint32_t cascade = 0; cascade < SHADOW_CASCADE_COUNT; cascade++)
             {
@@ -103,7 +104,8 @@ namespace Chicane
                 pass.height      = SHADOW_MAP_HEIGHT;
                 rhi->commands->beginPass(pass);
                 rhi->commands->setViewport(
-                    {Vec2(static_cast<float>(SHADOW_MAP_WIDTH), static_cast<float>(SHADOW_MAP_HEIGHT))});
+                    {Vec2(static_cast<float>(SHADOW_MAP_WIDTH), static_cast<float>(SHADOW_MAP_HEIGHT))}
+                );
                 rhi->commands->setScissor({0, 0, SHADOW_MAP_WIDTH, SHADOW_MAP_HEIGHT});
                 rhi->commands->setLineWidth(1.0f);
                 rhi->commands->bindPipeline(m_pipeline);
@@ -115,11 +117,13 @@ namespace Chicane
                 rhi->commands->bindIndexBuffer(parent->modelIndexBuffer);
                 for (const DrawPoly& draw : inFrame.getShadowDraws())
                 {
-                    rhi->commands->drawIndexed(draw.indexCount,
-                                               draw.instanceCount,
-                                               draw.indexStart,
-                                               draw.vertexStart,
-                                               draw.instanceStart);
+                    rhi->commands->drawIndexed(
+                        draw.indexCount,
+                        draw.instanceCount,
+                        draw.indexStart,
+                        draw.vertexStart,
+                        draw.instanceStart
+                    );
                 }
                 rhi->commands->endPass();
             }

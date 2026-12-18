@@ -6,9 +6,11 @@ namespace Chicane
     {
         namespace VulkanDescriptorSetLayout
         {
-            void init(vk::DescriptorSetLayout&                          outDescriptorSetLayout,
-                      const vk::Device&                                 inLogicalDevice,
-                      const VulkanDescriptorSetLayoutBidingsCreateInfo& inBidingsCreateInfo)
+            void init(
+                vk::DescriptorSetLayout&                          outDescriptorSetLayout,
+                const vk::Device&                                 inLogicalDevice,
+                const VulkanDescriptorSetLayoutBidingsCreateInfo& inBidingsCreateInfo
+            )
             {
                 std::vector<vk::DescriptorSetLayoutBinding> setLayoutBidings;
                 setLayoutBidings.reserve(inBidingsCreateInfo.count);
@@ -41,10 +43,12 @@ namespace Chicane
                 outDescriptorSetLayout = inLogicalDevice.createDescriptorSetLayout(setLayoutCreateInfo);
             }
 
-            void allocate(vk::DescriptorSet&             outDescriptorSet,
-                          const vk::Device&              inLogicalDevice,
-                          const vk::DescriptorSetLayout& inLayout,
-                          const vk::DescriptorPool&      inPool)
+            void allocate(
+                vk::DescriptorSet&             outDescriptorSet,
+                const vk::Device&              inLogicalDevice,
+                const vk::DescriptorSetLayout& inLayout,
+                const vk::DescriptorPool&      inPool
+            )
             {
                 vk::DescriptorSetAllocateInfo descriptorSetallocationInfo;
                 descriptorSetallocationInfo.descriptorSetCount = 1;

@@ -41,7 +41,8 @@ namespace Chicane
                     }
 
                     service->finish(inFilePath);
-                });
+                }
+            );
         }
 
         bool AssetService::isPending(const FileSystem::Path& inFilePath) const

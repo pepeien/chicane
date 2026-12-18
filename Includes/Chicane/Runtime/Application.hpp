@@ -12,31 +12,33 @@ namespace Chicane
     class CHICANE_RUNTIME Application
     {
     public:
-        Application();
-        Application(int inArgCount, char* inArgValues[]);
-        virtual ~Application();
-        Application(const Application&)            = delete;
-        Application(Application&&)            = delete;
-
-    public:
-        Application& operator=(const Application&) = delete;
-        Application& operator=(Application&&) = delete;
-
-    public:
-        bool hasArg(const String& inName) const;
         static Application& sInstance();
         static void sBind(Application* inApplication);
         static Application* sBound();
-        const ApplicationArgs& getArgs() const;
-        const std::vector<String>& getArgValues(const String& inName) const;
-        std::vector<FileSystem::Path> getArgPaths(const String& inName) const;
-        Instance& getHost();
-        const Instance& getHost() const;
 
     private:
         static ApplicationArgs sParseArgs(int inArgCount, char* inArgValues[]);
         static void sRegister(Application* inApplication);
         static void sUnregister(Application* inApplication);
+
+    public:
+        Application();
+        Application(int inArgCount, char* inArgValues[]);
+        virtual ~Application();
+        Application(const Application&) = delete;
+        Application(Application&&)      = delete;
+
+    public:
+        Application& operator=(const Application&) = delete;
+        Application& operator=(Application&&)      = delete;
+
+    public:
+        bool hasArg(const String& inName) const;
+        const ApplicationArgs& getArgs() const;
+        const std::vector<String>& getArgValues(const String& inName) const;
+        std::vector<FileSystem::Path> getArgPaths(const String& inName) const;
+        Instance& getHost();
+        const Instance& getHost() const;
 
     protected:
         ApplicationArgs           m_args;

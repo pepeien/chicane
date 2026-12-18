@@ -64,7 +64,7 @@ namespace Chicane
             std::uint64_t commandKey(vk::CommandBuffer inCommandBuffer) const;
 
         private:
-            bool                                                                 m_bIsInPass     = false;
+            bool                                                                 m_bIsInPass = false;
             VulkanRHIDevice*                                                     m_device;
             vk::CommandBuffer                                                    m_commands    = nullptr;
             VulkanRHIPipelineData*                                               m_pipeline    = nullptr;

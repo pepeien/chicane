@@ -7,7 +7,6 @@
 CH_TYPE()
 class Apple : public Chicane::Actor
 {
-
 public:
     Apple();
 

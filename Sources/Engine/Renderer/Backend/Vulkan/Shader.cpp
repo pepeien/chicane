@@ -8,8 +8,9 @@ namespace Chicane
     {
         namespace VulkanShader
         {
-            vk::PipelineShaderStageCreateInfo initShaderStage(const vk::Device&                  inLogicalDevice,
-                                                              const VulkanShaderStageCreateInfo& inCreateInfo)
+            vk::PipelineShaderStageCreateInfo initShaderStage(
+                const vk::Device& inLogicalDevice, const VulkanShaderStageCreateInfo& inCreateInfo
+            )
             {
                 const std::vector<char> shaderCode = FileSystem::read(inCreateInfo.path);
 

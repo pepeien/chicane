@@ -19,6 +19,12 @@ namespace Chicane
                 return inLeft.m_id != inRight.m_id;
             }
 
+        private:
+            static constexpr std::uint32_t Invalid = 0xffffffffu;
+
+        public:
+            static Body sInvalid() { return {}; }
+
         public:
             Body() = default;
             explicit Body(std::uint32_t inId)
@@ -27,12 +33,10 @@ namespace Chicane
 
         public:
             bool isValid() const { return m_id != Invalid; }
-            static Body sInvalid() { return {}; }
             std::uint32_t value() const { return m_id; }
 
         private:
-            static constexpr std::uint32_t Invalid = 0xffffffffu;
-            std::uint32_t                  m_id = Invalid;
+            std::uint32_t m_id = Invalid;
         };
     }
 }

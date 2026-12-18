@@ -15,6 +15,19 @@ namespace Chicane
         struct CHICANE_BOX MeshGroup
         {
         public:
+            // Tag
+            static constexpr inline const char* TAG = "Group";
+
+            // Attributes
+            static constexpr inline const char* ID_ATTRIBUTE_NAME                = "id";
+            static constexpr inline const char* BONE_ATTRIBUTE_NAME              = "bone";
+            static constexpr inline const char* TRANSLATION_ATTRIBUTE_NAME       = "translation";
+            static constexpr inline const char* ROTATION_ATTRIBUTE_NAME          = "rotation";
+            static constexpr inline const char* SCALE_ATTRIBUTE_NAME             = "scale";
+            static constexpr inline const char* EMISSIVE_STRENGTH_ATTRIBUTE_NAME = "emissiveStrength";
+            static constexpr inline const char* TILE_SIZE_ATTRIBUTE_NAME         = "tileSize";
+
+        public:
             bool isValid() const;
             bool hasMaterial() const;
             const String& getId() const;
@@ -38,18 +51,6 @@ namespace Chicane
             void setEmissiveStrength(float inValue);
             float getTileSize() const;
             void setTileSize(float inValue);
-
-        public:
-            // Tag
-            static constexpr inline const char* TAG = "Group";
-            // Attributes
-            static constexpr inline const char* ID_ATTRIBUTE_NAME                = "id";
-            static constexpr inline const char* BONE_ATTRIBUTE_NAME              = "bone";
-            static constexpr inline const char* TRANSLATION_ATTRIBUTE_NAME       = "translation";
-            static constexpr inline const char* ROTATION_ATTRIBUTE_NAME          = "rotation";
-            static constexpr inline const char* SCALE_ATTRIBUTE_NAME             = "scale";
-            static constexpr inline const char* EMISSIVE_STRENGTH_ATTRIBUTE_NAME = "emissiveStrength";
-            static constexpr inline const char* TILE_SIZE_ATTRIBUTE_NAME         = "tileSize";
 
         private:
             String         m_id               = "";

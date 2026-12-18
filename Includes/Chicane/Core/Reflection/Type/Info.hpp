@@ -30,22 +30,9 @@ namespace Chicane
         using AnyUnpacker    = std::function<const void*(const std::any&)>;
 
     public:
-        ReflectionTypeInfo(
-            ReflectionProperty  inProperty,
-            std::size_t         inSize,
-            TypeIdex            inTypeIndex,
-            const Constructors& inConstructors,
-            const Methods&      inMethods,
-            const Fields&       inFields,
-            Stringifier         inStringifier,
-            AnyStringifier      inAnyStringifier,
-            AnyUnpacker         inAnyUnpacker = {}
-        );
-        ReflectionTypeInfo();
+        static constexpr inline const char OBJECT_SEPARATOR = '.';
 
     public:
-        bool containsName(const String& inValue) const;
-        bool isTransient() const;
         template <typename T>
         static Stringifier sMakeStringifier()
         {
@@ -60,45 +47,6 @@ namespace Chicane
         static AnyUnpacker sMakeAnyUnpacker()
         {
             return [](const std::any& inValue) -> const void* { return std::any_cast<T>(&inValue); };
-        }
-        const String& getName() const;
-        const Names& getNames() const;
-        const String& getGroup() const;
-        const String& getDescription() const;
-        const ReflectionFieldInfo* findField(const String& inName) const;
-        const ReflectionTypeMethodInfo* findMethod(const String& inName) const;
-        ReflectionFieldAccessor resolve(const String& inAccessor) const;
-        const void* unpack(const std::any& inValue) const;
-        String stringify(const std::any& inValue) const;
-        template <typename T>
-        T* create(std::vector<std::any> inArgs = {}) const
-        {
-            for (const Constructor constructor : constructors)
-            {
-                try
-                {
-                    if (void* instance = constructor(inArgs))
-                    {
-                        return static_cast<T*>(instance);
-                    }
-                }
-                catch (const std::bad_any_cast&)
-                {
-                    continue;
-                }
-                catch (const std::runtime_error& error)
-                {
-                    const std::string message = error.what();
-                    if (message.find("Missing reflected constructor") != std::string::npos)
-                    {
-                        continue;
-                    }
-
-                    throw std::runtime_error("Failed to construct [" + getName() + "]: " + message);
-                }
-            }
-
-            throw std::runtime_error("No matching reflected constructor for type [" + getName() + "]");
         }
 
     private:
@@ -140,7 +88,63 @@ namespace Chicane
         }
 
     public:
-        static constexpr inline const char OBJECT_SEPARATOR = '.';
+        ReflectionTypeInfo(
+            ReflectionProperty  inProperty,
+            std::size_t         inSize,
+            TypeIdex            inTypeIndex,
+            const Constructors& inConstructors,
+            const Methods&      inMethods,
+            const Fields&       inFields,
+            Stringifier         inStringifier,
+            AnyStringifier      inAnyStringifier,
+            AnyUnpacker         inAnyUnpacker = {}
+        );
+        ReflectionTypeInfo();
+
+    public:
+        bool containsName(const String& inValue) const;
+        bool isTransient() const;
+        const String& getName() const;
+        const Names& getNames() const;
+        const String& getGroup() const;
+        const String& getDescription() const;
+        const ReflectionFieldInfo* findField(const String& inName) const;
+        const ReflectionTypeMethodInfo* findMethod(const String& inName) const;
+        ReflectionFieldAccessor resolve(const String& inAccessor) const;
+        const void* unpack(const std::any& inValue) const;
+        String stringify(const std::any& inValue) const;
+        template <typename T>
+        T* create(std::vector<std::any> inArgs = {}) const
+        {
+            for (const Constructor constructor : constructors)
+            {
+                try
+                {
+                    if (void* instance = constructor(inArgs))
+                    {
+                        return static_cast<T*>(instance);
+                    }
+                }
+                catch (const std::bad_any_cast&)
+                {
+                    continue;
+                }
+                catch (const std::runtime_error& error)
+                {
+                    const std::string message = error.what();
+                    if (message.find("Missing reflected constructor") != std::string::npos)
+                    {
+                        continue;
+                    }
+
+                    throw std::runtime_error("Failed to construct [" + getName() + "]: " + message);
+                }
+            }
+
+            throw std::runtime_error("No matching reflected constructor for type [" + getName() + "]");
+        }
+
+    public:
         ReflectionProperty property;
         std::size_t        size;
         TypeIdex           typeIndex;

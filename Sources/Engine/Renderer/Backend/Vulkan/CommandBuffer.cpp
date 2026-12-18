@@ -8,8 +8,9 @@ namespace Chicane
     {
         namespace VulkanCommandBuffer
         {
-            void init(std::vector<vk::CommandBuffer>&      outCommandBuffers,
-                      const VulkanCommandBufferCreateInfo& inCreateInfo)
+            void init(
+                std::vector<vk::CommandBuffer>& outCommandBuffers, const VulkanCommandBufferCreateInfo& inCreateInfo
+            )
             {
                 vk::CommandBufferAllocateInfo allocateInfo;
                 allocateInfo.commandPool        = inCreateInfo.commandPool;

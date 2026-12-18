@@ -82,7 +82,7 @@ namespace Chicane
     {
         Renderer::Light light = {};
         light.type            = type;
-        light.bCanCastShadows     = type == LightType::Environment ? false : bCanCastShadows;
+        light.bCanCastShadows = type == LightType::Environment ? false : bCanCastShadows;
         light.color           = color;
         light.intensity       = intensity;
         light.range           = range;

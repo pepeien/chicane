@@ -25,7 +25,6 @@ namespace Chicane
 
         class CHICANE_RENDERER VulkanRHIDevice : public RHI::Device
         {
-
         public:
             explicit VulkanRHIDevice(VulkanBackend* inBackend);
             ~VulkanRHIDevice() override;

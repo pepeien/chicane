@@ -130,12 +130,14 @@ namespace Chicane
 
         if (bIsOrthographic)
         {
-            view.projection = Mat4::sOrtho(-static_cast<float>(inWidth),
-                                           static_cast<float>(inWidth),
-                                           -static_cast<float>(inHeight),
-                                           static_cast<float>(inHeight),
-                                           view.clip.x,
-                                           view.clip.y);
+            view.projection = Mat4::sOrtho(
+                -static_cast<float>(inWidth),
+                static_cast<float>(inWidth),
+                -static_cast<float>(inHeight),
+                static_cast<float>(inHeight),
+                view.clip.x,
+                view.clip.y
+            );
         }
 
         if (!bIsOrthographic)
@@ -147,10 +149,12 @@ namespace Chicane
         return view;
     }
 
-    static void gatherViewTargetMeshes(const std::vector<CMesh*>&                    inMeshes,
-                                       const CView*                                  inView,
-                                       const ViewFrustum&                            inFrustum,
-                                       std::vector<Renderer::DrawPoly3DCommandMesh>& outMeshes)
+    static void gatherViewTargetMeshes(
+        const std::vector<CMesh*>&                    inMeshes,
+        const CView*                                  inView,
+        const ViewFrustum&                            inFrustum,
+        std::vector<Renderer::DrawPoly3DCommandMesh>& outMeshes
+    )
     {
         for (CMesh* mesh : inMeshes)
         {
@@ -171,7 +175,8 @@ namespace Chicane
     }
 
     static Renderer::DrawPoly3DCommandPoly makeLinePoly(
-        Vertex::List inVertices, Renderer::DrawPoly3DFlag inFlags = Renderer::DrawPoly3DFlag::None)
+        Vertex::List inVertices, Renderer::DrawPoly3DFlag inFlags = Renderer::DrawPoly3DFlag::None
+    )
     {
         Renderer::DrawPoly3DCommandPoly poly;
         poly.data.mode      = Renderer::DrawPolyMode::Line;
@@ -209,11 +214,13 @@ namespace Chicane
         if (const SceneTraceShapeRectangle* rectangle =
                 dynamic_cast<const SceneTraceShapeRectangle*>(inRequest.shape.get()))
         {
-            Renderer::Debug::appendRectangle(outVertices,
-                                             inRequest.origin,
-                                             inRequest.destination,
-                                             rectangle->halfExtents,
-                                             inColor);
+            Renderer::Debug::appendRectangle(
+                outVertices,
+                inRequest.origin,
+                inRequest.destination,
+                rectangle->halfExtents,
+                inColor
+            );
 
             return;
         }
@@ -221,13 +228,15 @@ namespace Chicane
         if (const SceneTraceShapeCylinder* cylinder =
                 dynamic_cast<const SceneTraceShapeCylinder*>(inRequest.shape.get()))
         {
-            Renderer::Debug::appendRadial(outVertices,
-                                          inRequest.origin,
-                                          inRequest.destination,
-                                          cylinder->getRadiusAt(0.0f),
-                                          cylinder->getRadiusAt(1.0f),
-                                          inColor,
-                                          cylinder->segmentCount);
+            Renderer::Debug::appendRadial(
+                outVertices,
+                inRequest.origin,
+                inRequest.destination,
+                cylinder->getRadiusAt(0.0f),
+                cylinder->getRadiusAt(1.0f),
+                inColor,
+                cylinder->segmentCount
+            );
 
             return;
         }
@@ -236,35 +245,41 @@ namespace Chicane
         {
             const float length = SceneTraceShapeUtility::axisLength(inRequest.origin, inRequest.destination);
 
-            Renderer::Debug::appendRadial(outVertices,
-                                          inRequest.origin,
-                                          inRequest.destination,
-                                          cone->getRadiusAt(0.0f, length),
-                                          cone->getRadiusAt(1.0f, length),
-                                          inColor,
-                                          cone->segmentCount);
+            Renderer::Debug::appendRadial(
+                outVertices,
+                inRequest.origin,
+                inRequest.destination,
+                cone->getRadiusAt(0.0f, length),
+                cone->getRadiusAt(1.0f, length),
+                inColor,
+                cone->segmentCount
+            );
 
             return;
         }
 
         if (const SceneTraceShapePyramid* pyramid = dynamic_cast<const SceneTraceShapePyramid*>(inRequest.shape.get()))
         {
-            Renderer::Debug::appendPyramid(outVertices,
-                                           inRequest.origin,
-                                           inRequest.destination,
-                                           pyramid->getHalfExtentsAt(1.0f),
-                                           inColor);
+            Renderer::Debug::appendPyramid(
+                outVertices,
+                inRequest.origin,
+                inRequest.destination,
+                pyramid->getHalfExtentsAt(1.0f),
+                inColor
+            );
 
             return;
         }
 
         if (const SceneTraceShapeBox* box = dynamic_cast<const SceneTraceShapeBox*>(inRequest.shape.get()))
         {
-            Renderer::Debug::appendBox(outVertices,
-                                       inRequest.origin,
-                                       QuatFloat(1.0f, 0.0f, 0.0f, 0.0f),
-                                       box->halfExtents,
-                                       inColor);
+            Renderer::Debug::appendBox(
+                outVertices,
+                inRequest.origin,
+                QuatFloat(1.0f, 0.0f, 0.0f, 0.0f),
+                box->halfExtents,
+                inColor
+            );
 
             return;
         }
@@ -278,12 +293,14 @@ namespace Chicane
 
         if (const SceneTraceShapeMesh* mesh = dynamic_cast<const SceneTraceShapeMesh*>(inRequest.shape.get()))
         {
-            Renderer::Debug::appendMesh(outVertices,
-                                        inRequest.origin,
-                                        inRequest.destination,
-                                        mesh->getVertices(),
-                                        mesh->getIndices(),
-                                        inColor);
+            Renderer::Debug::appendMesh(
+                outVertices,
+                inRequest.origin,
+                inRequest.destination,
+                mesh->getVertices(),
+                mesh->getIndices(),
+                inColor
+            );
         }
     }
 
@@ -437,14 +454,16 @@ namespace Chicane
         m_sceneBusyIndex.store(m_sceneCommandBuffers.size(), std::memory_order_relaxed);
         m_viewCommandBuffers.resize(2);
 
-        Script::Channel::setScenePush(this,
-                                      [this](const Script::Event& event)
-                                      {
-                                          if (const std::shared_ptr<Scene> scene = getScene())
-                                          {
-                                              scene->enqueueFromView(event);
-                                          }
-                                      });
+        Script::Channel::setScenePush(
+            this,
+            [this](const Script::Event& event)
+            {
+                if (const std::shared_ptr<Scene> scene = getScene())
+                {
+                    scene->enqueueFromView(event);
+                }
+            }
+        );
     }
 
     Instance::~Instance()
@@ -917,7 +936,8 @@ namespace Chicane
                             }
 
                             setState(InstanceSystem::Scene, InstanceState::Playing);
-                        });
+                        }
+                    );
 
                     return;
                 }
@@ -1018,16 +1038,20 @@ namespace Chicane
         }
     }
 
-    Instance::SceneSubscription Instance::watchScene(SceneSubscription::NextCallback     inNext,
-                                                     SceneSubscription::ErrorCallback    inError,
-                                                     SceneSubscription::CompleteCallback inComplete)
+    Instance::SceneSubscription Instance::watchScene(
+        SceneSubscription::NextCallback     inNext,
+        SceneSubscription::ErrorCallback    inError,
+        SceneSubscription::CompleteCallback inComplete
+    )
     {
         return m_sceneObservable.subscribe(inNext, inError, inComplete).next(getScene());
     }
 
-    Instance::ViewSubscription Instance::watchView(ViewSubscription::NextCallback     inNext,
-                                                   ViewSubscription::ErrorCallback    inError,
-                                                   ViewSubscription::CompleteCallback inComplete)
+    Instance::ViewSubscription Instance::watchView(
+        ViewSubscription::NextCallback     inNext,
+        ViewSubscription::ErrorCallback    inError,
+        ViewSubscription::CompleteCallback inComplete
+    )
     {
         return m_viewObservable.subscribe(inNext, inError, inComplete).next(getView());
     }
@@ -1074,10 +1098,12 @@ namespace Chicane
         const std::uint32_t y = m_screenViewportY.load(std::memory_order_relaxed);
 
         Bounds2D result = {};
-        result.set(static_cast<float>(y),
-                   static_cast<float>(x),
-                   static_cast<float>(y + height),
-                   static_cast<float>(x + width));
+        result.set(
+            static_cast<float>(y),
+            static_cast<float>(x),
+            static_cast<float>(y + height),
+            static_cast<float>(x + width)
+        );
 
         return result;
     }
@@ -1264,7 +1290,8 @@ namespace Chicane
                         m_window->setCursor(view->getPointer());
                     }
                 }
-            });
+            }
+        );
         m_window->watchBackend(
             [this](WindowBackend)
             {
@@ -1272,7 +1299,8 @@ namespace Chicane
                 {
                     renderer->reloadBackend();
                 }
-            });
+            }
+        );
     }
 
     void Instance::initRenderer(const Renderer::Settings& inSettings)
@@ -1411,7 +1439,8 @@ namespace Chicane
                 data.image         = inPreview->image;
                 data.bIsStreamable = false;
                 m_renderer->queueTexture(data);
-            });
+            }
+        );
 
         for (const Box::Asset* asset : m_box.getLoaded())
         {
@@ -1734,14 +1763,16 @@ namespace Chicane
 
         if (bHasActiveCamera)
         {
-            inScene->forEachInFrustum(activeCamera->getFrustum(),
-                                      [&addCandidateMesh](Object* object)
-                                      {
-                                          if (CMesh* mesh = dynamic_cast<CMesh*>(object))
-                                          {
-                                              addCandidateMesh(mesh);
-                                          }
-                                      });
+            inScene->forEachInFrustum(
+                activeCamera->getFrustum(),
+                [&addCandidateMesh](Object* object)
+                {
+                    if (CMesh* mesh = dynamic_cast<CMesh*>(object))
+                    {
+                        addCandidateMesh(mesh);
+                    }
+                }
+            );
 
             std::vector<Object*> attached = {activeCamera};
             while (!attached.empty())
@@ -1788,7 +1819,7 @@ namespace Chicane
 
             const bool bIsAttachedToCamera = activeCamera != nullptr && mesh->isDescendantOf(activeCamera);
             const bool bIsCulled           = !has(mesh->rendering, MeshRendering::Uncullable) && !bIsAttachedToCamera &&
-                                             activeCamera != nullptr && !activeCamera->canSee(mesh);
+                                   activeCamera != nullptr && !activeCamera->canSee(mesh);
             if (bIsCulled)
             {
                 return;
@@ -1808,35 +1839,36 @@ namespace Chicane
 
             const std::size_t workers = std::min(candidateMeshes.size(), static_cast<std::size_t>(cores));
             std::vector<Renderer::DrawPoly3DCommandMesh::List> chunks(workers);
-            WorkerPool::sParallel(workers,
-                                  [&candidateMeshes, &chunks, activeCamera, workers](std::size_t worker)
-                                  {
-                                      const std::size_t begin = (candidateMeshes.size() * worker) / workers;
-                                      const std::size_t end   = (candidateMeshes.size() * (worker + 1)) / workers;
-                                      Renderer::DrawPoly3DCommandMesh::List& out = chunks[worker];
-                                      out.reserve(end - begin);
+            WorkerPool::sParallel(
+                workers,
+                [&candidateMeshes, &chunks, activeCamera, workers](std::size_t worker)
+                {
+                    const std::size_t                      begin = (candidateMeshes.size() * worker) / workers;
+                    const std::size_t                      end   = (candidateMeshes.size() * (worker + 1)) / workers;
+                    Renderer::DrawPoly3DCommandMesh::List& out   = chunks[worker];
+                    out.reserve(end - begin);
 
-                                      for (std::size_t index = begin; index < end; index++)
-                                      {
-                                          CMesh* mesh = candidateMeshes[index];
-                                          if (!mesh->isVisibleTo(activeCamera))
-                                          {
-                                              continue;
-                                          }
+                    for (std::size_t index = begin; index < end; index++)
+                    {
+                        CMesh* mesh = candidateMeshes[index];
+                        if (!mesh->isVisibleTo(activeCamera))
+                        {
+                            continue;
+                        }
 
-                                          const bool bIsAttachedToCamera =
-                                              activeCamera != nullptr && mesh->isDescendantOf(activeCamera);
-                                          const bool bIsCulled = !has(mesh->rendering, MeshRendering::Uncullable) &&
-                                                                 !bIsAttachedToCamera && activeCamera != nullptr &&
-                                                                 !activeCamera->canSee(mesh);
-                                          if (bIsCulled)
-                                          {
-                                              continue;
-                                          }
+                        const bool bIsAttachedToCamera = activeCamera != nullptr && mesh->isDescendantOf(activeCamera);
+                        const bool bIsCulled           = !has(mesh->rendering, MeshRendering::Uncullable) &&
+                                               !bIsAttachedToCamera && activeCamera != nullptr &&
+                                               !activeCamera->canSee(mesh);
+                        if (bIsCulled)
+                        {
+                            continue;
+                        }
 
-                                          mesh->appendDrawMeshes(out);
-                                      }
-                                  });
+                        mesh->appendDrawMeshes(out);
+                    }
+                }
+            );
 
             std::size_t totalCommandMeshes = 0;
             for (const auto& list : chunks)
@@ -1972,11 +2004,13 @@ namespace Chicane
                 Mat4 transform = Mat4::sTranslate(cameraPos) * Mat4::sScale(Vec3(scale));
                 transform      = transform * parsed.transform.getMatrix();
 
-                Renderer::Debug::appendMesh(skyLines,
-                                            transform,
-                                            parsed.vertices,
-                                            parsed.indices,
-                                            Renderer::Debug::MESH_COLOR);
+                Renderer::Debug::appendMesh(
+                    skyLines,
+                    transform,
+                    parsed.vertices,
+                    parsed.indices,
+                    Renderer::Debug::MESH_COLOR
+                );
             }
         }
 
@@ -1990,10 +2024,12 @@ namespace Chicane
                     continue;
                 }
 
-                mesh->appendDebugWireframe(skeletonLines,
-                                           command.meshes,
-                                           Box::Model::SPHERE_REFERENCE,
-                                           Renderer::Debug::SKELETON_COLOR);
+                mesh->appendDebugWireframe(
+                    skeletonLines,
+                    command.meshes,
+                    Box::Model::SPHERE_REFERENCE,
+                    Renderer::Debug::SKELETON_COLOR
+                );
             }
         }
 
@@ -2043,79 +2079,79 @@ namespace Chicane
         }
 
         std::vector<Renderer::ViewTargetCommand> built(pending.size());
-        WorkerPool::sParallel(pending.size(),
-                              [this, &pending, &command, &built, inScene](std::size_t index)
-                              {
-                                  const String&                    name    = pending.at(index).first;
-                                  const InstanceViewTargetBinding& binding = pending.at(index).second;
-                                  Scene* viewScene = binding.world ? binding.world : binding.view->getScene();
+        WorkerPool::sParallel(
+            pending.size(),
+            [this, &pending, &command, &built, inScene](std::size_t index)
+            {
+                const String&                    name      = pending.at(index).first;
+                const InstanceViewTargetBinding& binding   = pending.at(index).second;
+                Scene*                           viewScene = binding.world ? binding.world : binding.view->getScene();
 
-                                  ViewSettings settings;
-                                  settings.projection = binding.view->getProjectionType();
-                                  settings.viewport   = {binding.width, binding.height};
-                                  settings.aspectRatio =
-                                      static_cast<float>(binding.width) / static_cast<float>(binding.height);
-                                  settings.fieldOfView = binding.view->getFieldOfView();
-                                  settings.nearClip    = binding.view->getNearClip();
-                                  settings.farClip     = binding.view->getFarClip();
+                ViewSettings settings;
+                settings.projection  = binding.view->getProjectionType();
+                settings.viewport    = {binding.width, binding.height};
+                settings.aspectRatio = static_cast<float>(binding.width) / static_cast<float>(binding.height);
+                settings.fieldOfView = binding.view->getFieldOfView();
+                settings.nearClip    = binding.view->getNearClip();
+                settings.farClip     = binding.view->getFarClip();
 
-                                  ViewFrustum frustum;
-                                  frustum.update(binding.view, settings);
+                ViewFrustum frustum;
+                frustum.update(binding.view, settings);
 
-                                  Renderer::ViewTargetCommand& draw = built.at(index);
-                                  draw.name                         = name;
-                                  draw.width                        = binding.width;
-                                  draw.height                       = binding.height;
-                                  binding.view->onResize({binding.width, binding.height});
-                                  draw.command.camera = previewView(*binding.view, binding.width, binding.height);
+                Renderer::ViewTargetCommand& draw = built.at(index);
+                draw.name                         = name;
+                draw.width                        = binding.width;
+                draw.height                       = binding.height;
+                binding.view->onResize({binding.width, binding.height});
+                draw.command.camera = previewView(*binding.view, binding.width, binding.height);
 
-                                  if (viewScene == inScene.get())
-                                  {
-                                      draw.command.lights    = command.lights;
-                                      draw.command.sky       = command.sky;
-                                      draw.command.particles = command.particles;
-                                      draw.command.polys     = command.polys;
-                                  }
-                                  else if (viewScene)
-                                  {
-                                      for (CLight* light : viewScene->getActiveComponents<CLight>())
-                                      {
-                                          if (light)
-                                          {
-                                              draw.command.lights.push_back(light->getLight());
-                                          }
-                                      }
+                if (viewScene == inScene.get())
+                {
+                    draw.command.lights    = command.lights;
+                    draw.command.sky       = command.sky;
+                    draw.command.particles = command.particles;
+                    draw.command.polys     = command.polys;
+                }
+                else if (viewScene)
+                {
+                    for (CLight* light : viewScene->getActiveComponents<CLight>())
+                    {
+                        if (light)
+                        {
+                            draw.command.lights.push_back(light->getLight());
+                        }
+                    }
 
-                                      for (ASky* sky : viewScene->getActors<ASky>())
-                                      {
-                                          const Box::Sky* asset = sky->getSky();
-                                          if (!asset)
-                                          {
-                                              continue;
-                                          }
+                    for (ASky* sky : viewScene->getActors<ASky>())
+                    {
+                        const Box::Sky* asset = sky->getSky();
+                        if (!asset)
+                        {
+                            continue;
+                        }
 
-                                          Renderer::DrawSkyData data;
-                                          data.reference  = asset->getFilepath();
-                                          data.model      = resolveModelDrawId(m_box, asset->getModel());
-                                          data.kind       = asset->getKind() == Box::SkyKind::Panorama
-                                                                ? Renderer::DrawSkyKind::Panorama
-                                                                : Renderer::DrawSkyKind::Cube;
-                                          data.exposure   = sky->getExposure();
-                                          data.bIsVisible = sky->isVisible();
+                        Renderer::DrawSkyData data;
+                        data.reference  = asset->getFilepath();
+                        data.model      = resolveModelDrawId(m_box, asset->getModel());
+                        data.kind       = asset->getKind() == Box::SkyKind::Panorama ? Renderer::DrawSkyKind::Panorama
+                                                                                     : Renderer::DrawSkyKind::Cube;
+                        data.exposure   = sky->getExposure();
+                        data.bIsVisible = sky->isVisible();
 
-                                          for (const Box::AssetReference& texture : asset->getTextures())
-                                          {
-                                              data.textures.push_back(texture.getReference());
-                                          }
+                        for (const Box::AssetReference& texture : asset->getTextures())
+                        {
+                            data.textures.push_back(texture.getReference());
+                        }
 
-                                          draw.command.sky = data;
-                                      }
-                                  }
+                        draw.command.sky = data;
+                    }
+                }
 
-                                  const std::vector<CMesh*> meshes =
-                                      viewScene ? viewScene->getActiveComponents<CMesh>() : std::vector<CMesh*>{};
-                                  gatherViewTargetMeshes(meshes, binding.view, frustum, draw.command.meshes);
-                              });
+                const std::vector<CMesh*> meshes =
+                    viewScene ? viewScene->getActiveComponents<CMesh>() : std::vector<CMesh*>{};
+                gatherViewTargetMeshes(meshes, binding.view, frustum, draw.command.meshes);
+            }
+        );
 
         views.reserve(built.size());
         for (Renderer::ViewTargetCommand& draw : built)
@@ -2126,7 +2162,8 @@ namespace Chicane
         m_sceneReadIndex.store(index, std::memory_order_release);
         m_sceneWriteIndex.store(
             nextSceneWriteIndex(index, m_sceneBusyIndex.load(std::memory_order_acquire), m_sceneCommandBuffers.size()),
-            std::memory_order_relaxed);
+            std::memory_order_relaxed
+        );
     }
 
     void Instance::setViewTarget(const String& inName, CView* inView, Scene* inWorld)
@@ -2338,34 +2375,36 @@ namespace Chicane
                 float            bestArea   = -1.0f;
                 float            screenArea = -1.0f;
                 Grid::Component* screen     = nullptr;
-                visitPaint(inView.get(),
-                           [&](Grid::Component* child)
-                           {
-                               Grid::Viewport* candidate = dynamic_cast<Grid::Viewport*>(child);
-                               if (!candidate || !candidate->isDisplayable())
-                               {
-                                   return false;
-                               }
+                visitPaint(
+                    inView.get(),
+                    [&](Grid::Component* child)
+                    {
+                        Grid::Viewport* candidate = dynamic_cast<Grid::Viewport*>(child);
+                        if (!candidate || !candidate->isDisplayable())
+                        {
+                            return false;
+                        }
 
-                               const Bounds2D bounds = candidate->getDrawBounds();
-                               const float    area   = std::max(0.0f, bounds.right - bounds.left) *
-                                                       std::max(0.0f, bounds.bottom - bounds.top);
-                               const bool     bScreen =
-                                   candidate->target.isEmpty() || candidate->target.equals(Renderer::SCREEN_TARGET_ID);
-                               if (bScreen && area > screenArea)
-                               {
-                                   screenArea = area;
-                                   screen     = candidate;
-                               }
+                        const Bounds2D bounds = candidate->getDrawBounds();
+                        const float    area =
+                            std::max(0.0f, bounds.right - bounds.left) * std::max(0.0f, bounds.bottom - bounds.top);
+                        const bool bScreen =
+                            candidate->target.isEmpty() || candidate->target.equals(Renderer::SCREEN_TARGET_ID);
+                        if (bScreen && area > screenArea)
+                        {
+                            screenArea = area;
+                            screen     = candidate;
+                        }
 
-                               if (area > bestArea)
-                               {
-                                   bestArea = area;
-                                   viewport = candidate;
-                               }
+                        if (area > bestArea)
+                        {
+                            bestArea = area;
+                            viewport = candidate;
+                        }
 
-                               return false;
-                           });
+                        return false;
+                    }
+                );
 
                 if (screen)
                 {
@@ -2378,10 +2417,14 @@ namespace Chicane
         {
             const Bounds2D bounds = viewport->getDrawBounds();
 
-            size     = {static_cast<std::uint32_t>(std::max(0.0f, std::round(bounds.right - bounds.left))),
-                        static_cast<std::uint32_t>(std::max(0.0f, std::round(bounds.bottom - bounds.top)))};
-            position = {static_cast<std::uint32_t>(std::max(0.0f, std::round(bounds.left))),
-                        static_cast<std::uint32_t>(std::max(0.0f, std::round(bounds.top)))};
+            size = {
+                static_cast<std::uint32_t>(std::max(0.0f, std::round(bounds.right - bounds.left))),
+                static_cast<std::uint32_t>(std::max(0.0f, std::round(bounds.bottom - bounds.top)))
+            };
+            position = {
+                static_cast<std::uint32_t>(std::max(0.0f, std::round(bounds.left))),
+                static_cast<std::uint32_t>(std::max(0.0f, std::round(bounds.top)))
+            };
         }
 
         m_screenViewportX.store(position.x, std::memory_order_relaxed);
@@ -2390,43 +2433,47 @@ namespace Chicane
         m_screenViewportHeight.store(size.y, std::memory_order_relaxed);
     }
 
-    void Instance::collectViewportSizes(const std::shared_ptr<Grid::View>&                         inView,
-                                        std::map<String, std::pair<std::uint32_t, std::uint32_t>>& outSizes) const
+    void Instance::collectViewportSizes(
+        const std::shared_ptr<Grid::View>& inView, std::map<String, std::pair<std::uint32_t, std::uint32_t>>& outSizes
+    ) const
     {
         if (!inView)
         {
             return;
         }
 
-        visitPaint(inView.get(),
-                   [&](Grid::Component* child)
-                   {
-                       Grid::Viewport* viewport = dynamic_cast<Grid::Viewport*>(child);
-                       if (!viewport || !viewport->isDisplayable())
-                       {
-                           return false;
-                       }
+        visitPaint(
+            inView.get(),
+            [&](Grid::Component* child)
+            {
+                Grid::Viewport* viewport = dynamic_cast<Grid::Viewport*>(child);
+                if (!viewport || !viewport->isDisplayable())
+                {
+                    return false;
+                }
 
-                       const String& target = viewport->target;
-                       if (target.isEmpty() || target.equals(Renderer::SCREEN_TARGET_ID))
-                       {
-                           return false;
-                       }
+                const String& target = viewport->target;
+                if (target.isEmpty() || target.equals(Renderer::SCREEN_TARGET_ID))
+                {
+                    return false;
+                }
 
-                       const Bounds2D                                bounds = viewport->getDrawBounds();
-                       const std::pair<std::uint32_t, std::uint32_t> size   = {
-                           static_cast<std::uint32_t>(std::max(0.0f, std::round(bounds.right - bounds.left))),
-                           static_cast<std::uint32_t>(std::max(0.0f, std::round(bounds.bottom - bounds.top)))};
-                       const auto found = outSizes.find(target);
-                       if (found == outSizes.end() ||
-                           static_cast<std::uint64_t>(size.first) * size.second >
-                               static_cast<std::uint64_t>(found->second.first) * found->second.second)
-                       {
-                           outSizes[target] = size;
-                       }
+                const Bounds2D                                bounds = viewport->getDrawBounds();
+                const std::pair<std::uint32_t, std::uint32_t> size   = {
+                    static_cast<std::uint32_t>(std::max(0.0f, std::round(bounds.right - bounds.left))),
+                    static_cast<std::uint32_t>(std::max(0.0f, std::round(bounds.bottom - bounds.top)))
+                };
+                const auto found = outSizes.find(target);
+                if (found == outSizes.end() ||
+                    static_cast<std::uint64_t>(size.first) * size.second >
+                        static_cast<std::uint64_t>(found->second.first) * found->second.second)
+                {
+                    outSizes[target] = size;
+                }
 
-                       return false;
-                   });
+                return false;
+            }
+        );
     }
 
     void Instance::snapshotViewTargets()
@@ -2459,11 +2506,13 @@ namespace Chicane
         std::atomic_store(&m_publishedViewTargets, std::make_shared<const ViewTargetMap>(std::move(next)));
     }
 
-    void Instance::buildUICommands(std::shared_ptr<Grid::View>               inView,
-                                   std::vector<Renderer::DrawPoly2DCommand>& ioBuffers,
-                                   std::vector<Grid::Component*>&            ioDrawables,
-                                   std::atomic<std::size_t>&                 ioWriteIndex,
-                                   std::atomic<std::size_t>&                 ioReadIndex)
+    void Instance::buildUICommands(
+        std::shared_ptr<Grid::View>               inView,
+        std::vector<Renderer::DrawPoly2DCommand>& ioBuffers,
+        std::vector<Grid::Component*>&            ioDrawables,
+        std::atomic<std::size_t>&                 ioWriteIndex,
+        std::atomic<std::size_t>&                 ioReadIndex
+    )
     {
         if (!inView || !inView->consumeCommandsDirty() || ioBuffers.empty())
         {
@@ -2510,26 +2559,27 @@ namespace Chicane
             const Vec3             mapped       = paint * Vec3(visualCenter.x, visualCenter.y, 1.0f);
 
             Renderer::DrawPoly2DCommandFill subcommand;
-            subcommand.polygon             = primitive.reference;
-            subcommand.vertices            = primitive.getSharedVertices();
-            subcommand.indices             = primitive.getSharedIndices();
-            subcommand.instance.view       = viewSize;
-            subcommand.instance.scale      = component->getScale();
-            subcommand.instance.size       = size;
-            subcommand.instance.offset     = Vec2::sZero();
-            subcommand.instance.position   = {mapped.x - (size.x * 0.5f),
-                                              mapped.y - (size.y * 0.5f),
-                                              component->getDepth()};
+            subcommand.polygon         = primitive.reference;
+            subcommand.vertices        = primitive.getSharedVertices();
+            subcommand.indices         = primitive.getSharedIndices();
+            subcommand.instance.view   = viewSize;
+            subcommand.instance.scale  = component->getScale();
+            subcommand.instance.size   = size;
+            subcommand.instance.offset = Vec2::sZero();
+            subcommand.instance
+                .position = {mapped.x - (size.x * 0.5f), mapped.y - (size.y * 0.5f), component->getDepth()};
             subcommand.instance.transformX = {paint[0][0], paint[0][1]};
             subcommand.instance.transformY = {paint[1][0], paint[1][1]};
             subcommand.instance.clip       = {clip.left, clip.top, clip.right, clip.bottom};
             component->getPaintRadius(subcommand.instance.radiusX, subcommand.instance.radiusY);
-            component->getOverflowRoundClips(subcommand.instance.innerClip,
-                                             subcommand.instance.innerClipRadiusX,
-                                             subcommand.instance.innerClipRadiusY,
-                                             subcommand.instance.outerClip,
-                                             subcommand.instance.outerClipRadiusX,
-                                             subcommand.instance.outerClipRadiusY);
+            component->getOverflowRoundClips(
+                subcommand.instance.innerClip,
+                subcommand.instance.innerClipRadiusX,
+                subcommand.instance.innerClipRadiusY,
+                subcommand.instance.outerClip,
+                subcommand.instance.outerClipRadiusX,
+                subcommand.instance.outerClipRadiusY
+            );
             const String backgroundImage = style.background.image.getRaw();
             const bool   bImageGradient  = Grid::StyleGradient::sIsDeclaration(backgroundImage);
             const bool   bColorGradient  = Grid::StyleGradient::sIsDeclaration(style.background.color.getRaw());
@@ -2557,7 +2607,8 @@ namespace Chicane
                 }
 
                 const std::uint32_t count = static_cast<std::uint32_t>(
-                    std::min(inGradient.stops.size(), static_cast<std::size_t>(Grid::StyleGradient::MAX_STOPS)));
+                    std::min(inGradient.stops.size(), static_cast<std::size_t>(Grid::StyleGradient::MAX_STOPS))
+                );
 
                 outFill.instance.gradientType      = static_cast<std::int32_t>(inGradient.type);
                 outFill.instance.gradientStopCount = static_cast<std::int32_t>(count);
@@ -2677,7 +2728,8 @@ namespace Chicane
             command.fills.begin(),
             command.fills.end(),
             [](const Renderer::DrawPoly2DCommandFill& inLeft, const Renderer::DrawPoly2DCommandFill& inRight)
-            { return inLeft.instance.position.z < inRight.instance.position.z; });
+            { return inLeft.instance.position.z < inRight.instance.position.z; }
+        );
 
         ioReadIndex.store(index, std::memory_order_release);
         ioWriteIndex.store(1 - index, std::memory_order_relaxed);

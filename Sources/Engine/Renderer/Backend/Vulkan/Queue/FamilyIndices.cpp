@@ -4,8 +4,9 @@ namespace Chicane
 {
     namespace Renderer
     {
-        VulkanQueueFamilyIndices::VulkanQueueFamilyIndices(const vk::PhysicalDevice& inPhysicalDevice,
-                                                           const vk::SurfaceKHR&     inSurface)
+        VulkanQueueFamilyIndices::VulkanQueueFamilyIndices(
+            const vk::PhysicalDevice& inPhysicalDevice, const vk::SurfaceKHR& inSurface
+        )
         {
             std::vector<vk::QueueFamilyProperties> queueFamilies = inPhysicalDevice.getQueueFamilyProperties();
 

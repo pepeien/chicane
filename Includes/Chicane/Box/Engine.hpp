@@ -27,13 +27,13 @@ namespace Chicane
 
         public:
             Engine();
-            ~Engine() = default;
-            Engine(const Engine&)            = delete;
-            Engine(Engine&&)            = delete;
+            ~Engine()             = default;
+            Engine(const Engine&) = delete;
+            Engine(Engine&&)      = delete;
 
         public:
             Engine& operator=(const Engine&) = delete;
-            Engine& operator=(Engine&&) = delete;
+            Engine& operator=(Engine&&)      = delete;
 
         public:
             bool embedPreview(const FileSystem::Path& inFilePath);
@@ -112,16 +112,16 @@ namespace Chicane
             const AssetPreview* insertPreview(std::unique_ptr<AssetPreview> inPreview);
 
         private:
-            AssetObservable   m_assetObservable;
-            PreviewObservable m_previewObservable;
-            std::recursive_mutex              m_cacheWriter;
-            std::shared_ptr<const AssetCache> m_cache;
+            AssetObservable                                                             m_assetObservable;
+            PreviewObservable                                                           m_previewObservable;
+            std::recursive_mutex                                                        m_cacheWriter;
+            std::shared_ptr<const AssetCache>                                           m_cache;
             std::unordered_map<FileSystem::Path, PreviewCacheEntry>                     m_previewCache;
             std::list<FileSystem::Path>                                                 m_previewOrder;
             std::unordered_map<FileSystem::Path, std::list<FileSystem::Path>::iterator> m_previewOrderIt;
-            AssetService   m_assets;
-            PreviewService m_previews;
-            Mailbox<PreviewUpload> m_previewUploads;
+            AssetService                                                                m_assets;
+            PreviewService                                                              m_previews;
+            Mailbox<PreviewUpload>                                                      m_previewUploads;
         };
     }
 }

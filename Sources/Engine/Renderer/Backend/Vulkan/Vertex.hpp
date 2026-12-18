@@ -12,7 +12,8 @@ namespace Chicane
         {
             CHICANE_RENDERER vk::VertexInputBindingDescription getBindingDescription();
             CHICANE_RENDERER std::vector<vk::VertexInputAttributeDescription> getAttributeDescriptions(
-                bool bInHasTangent = false);
+                bool bInHasTangent = false
+            );
         }
     }
 }

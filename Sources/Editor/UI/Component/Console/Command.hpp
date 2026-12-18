@@ -7,7 +7,7 @@ namespace Editor
     struct ConsoleCommand
     {
     public:
-        bool bHasArgument = false;
+        bool            bHasArgument = false;
         Chicane::String name;
         Chicane::String method;
     };

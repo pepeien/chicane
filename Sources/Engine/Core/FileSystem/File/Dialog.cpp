@@ -29,16 +29,19 @@ namespace Chicane
             std::wstring wLocation = std::wstring(location.begin(), location.end());
 
             IFileOpenDialog* dialog = nullptr;
-            if (SUCCEEDED(CoCreateInstance(CLSID_FileOpenDialog,
-                                           nullptr,
-                                           CLSCTX_ALL,
-                                           IID_IFileOpenDialog,
-                                           reinterpret_cast<void**>(&dialog))))
+            if (SUCCEEDED(CoCreateInstance(
+                    CLSID_FileOpenDialog,
+                    nullptr,
+                    CLSCTX_ALL,
+                    IID_IFileOpenDialog,
+                    reinterpret_cast<void**>(&dialog)
+                )))
             {
                 DWORD options;
                 dialog->GetOptions(&options);
-                dialog->SetOptions(options | FOS_NOCHANGEDIR | FOS_FILEMUSTEXIST |
-                                   (bCanSelectMany ? FOS_ALLOWMULTISELECT : 0));
+                dialog->SetOptions(
+                    options | FOS_NOCHANGEDIR | FOS_FILEMUSTEXIST | (bCanSelectMany ? FOS_ALLOWMULTISELECT : 0)
+                );
 
                 dialog->SetTitle(wInTitle.c_str());
 
@@ -215,8 +218,9 @@ namespace Chicane
                     filter.title.isEmpty() ? String("File filter " + std::to_string(filterCount)) : filter.title;
                 const String extensionsDisplay = getExtensionsFilter(filter, ",");
                 const String extensionsFilter  = getExtensionsFilter(filter, " ");
-                command.append(" --file-filter='" + title.trim() + " (" + extensionsDisplay + ") | " +
-                               extensionsFilter + "'");
+                command.append(
+                    " --file-filter='" + title.trim() + " (" + extensionsDisplay + ") | " + extensionsFilter + "'"
+                );
 
                 filterCount++;
             }

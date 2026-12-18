@@ -42,22 +42,29 @@ namespace Chicane
         public:
             using LayerList = std::vector<std::shared_ptr<Layer>>;
 
+        protected:
+            static bool isViewTargetLayer(const Layer* inLayer);
+
         public:
             Backend();
+
             virtual ~Backend() = default;
 
         public:
-            virtual bool captureScreen(std::uint32_t&              outWidth,
-                                       std::uint32_t&              outHeight,
-                                       std::vector<unsigned char>& outRgba);
+            virtual bool captureScreen(
+                std::uint32_t& outWidth, std::uint32_t& outHeight, std::vector<unsigned char>& outRgba
+            );
+
             // Lifecycle
             virtual void onInit();
             virtual void onShutdown();
+
             // Event
             virtual void onResize();
             virtual void onLoad(DrawPolyType inType, const DrawPolyResource& inResource);
             virtual void onLoad(const DrawTextureResource& inResources);
             virtual void onLoad(const DrawSkyResource& inResource);
+
             // Render
             virtual void onBeginRender();
             virtual void onRender(const Frame& inFrame);
@@ -73,24 +80,28 @@ namespace Chicane
             bool isPreviewPass() const;
             bool hasFeature(RendererFeature inFeature) const;
             bool isStatus(BackendStatus inValue) const;
+
             // Renderer
             const Instance* getRenderer() const;
+
             // View
             int registerViewTarget(const String& inName);
             int viewTargetSlot(const String& inName) const;
             Draw::Id viewTargetTexture(std::uint32_t inSlot) const;
             RHI::Image viewTargetImage(std::uint32_t inSlot) const;
             RHI::Image viewPlaceholder() const;
+
             // Layer
             std::vector<Layer*> findLayers(std::function<bool(const Layer* inLayer)> inPredicate) const;
             void removeLayer(const String& inId);
             template <typename Target = Layer>
             inline Target* getLayer(const String& inId) const
             {
-                auto found = std::find_if(m_layers.begin(),
-                                          m_layers.end(),
-                                          [&inId](const std::shared_ptr<Layer>& inLayer)
-                                          { return inLayer->getId().equals(inId); });
+                auto found = std::find_if(
+                    m_layers.begin(),
+                    m_layers.end(),
+                    [&inId](const std::shared_ptr<Layer>& inLayer) { return inLayer->getId().equals(inId); }
+                );
 
                 if (found == m_layers.end())
                 {
@@ -102,12 +113,14 @@ namespace Chicane
             template <typename Target = Layer, typename... Params>
             inline void addLayer(const ListPush<Layer*>& inSettings, Params... inParams)
             {
-                LayerList::iterator location = inSettings.predicate
-                                                   ? std::find_if(m_layers.begin(),
-                                                                  m_layers.end(),
-                                                                  [&](const std::shared_ptr<Layer>& inLayer)
-                                                                  { return inSettings.predicate(inLayer.get()); })
-                                                   : m_layers.end();
+                LayerList::iterator location =
+                    inSettings.predicate
+                        ? std::find_if(
+                              m_layers.begin(),
+                              m_layers.end(),
+                              [&](const std::shared_ptr<Layer>& inLayer) { return inSettings.predicate(inLayer.get()); }
+                          )
+                        : m_layers.end();
 
                 switch (inSettings.strategy)
                 {
@@ -162,19 +175,23 @@ namespace Chicane
             std::size_t getResourceSize(Resource inType);
             std::size_t getResourceBudget(Resource inType);
             std::uint32_t getResourceBudgetCount(Resource inType);
+
             // RHI
             RHI::Device* getRHIDevice() const;
+
             // Telemetry
             float getGpuDelta() const;
 
         protected:
             bool isScreenComposited(const Frame& inFrame) const;
-            static bool isViewTargetLayer(const Layer* inLayer);
+
             // Layer
             Viewport getLayerViewport(Layer* inLayer) const;
-            void renderLayers(const Frame&                              inFrame,
-                              void*                                     inData   = nullptr,
-                              std::function<bool(const Layer* inLayer)> inFilter = nullptr);
+            void renderLayers(
+                const Frame&                              inFrame,
+                void*                                     inData   = nullptr,
+                std::function<bool(const Layer* inLayer)> inFilter = nullptr
+            );
             void shutdownLayers();
             void rebuildLayers();
             void destroyLayers();

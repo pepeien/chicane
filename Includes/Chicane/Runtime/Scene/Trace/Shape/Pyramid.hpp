@@ -8,7 +8,6 @@ namespace Chicane
 {
     class CHICANE_RUNTIME SceneTraceShapePyramid : public SceneTraceShape
     {
-
     public:
         explicit SceneTraceShapePyramid(const Vec2& inHalfExtents);
         SceneTraceShapePyramid() = default;

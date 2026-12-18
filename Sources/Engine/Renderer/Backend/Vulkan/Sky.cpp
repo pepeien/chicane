@@ -93,11 +93,8 @@ namespace Chicane
 
         void VulkanSky::bind(const vk::CommandBuffer& inCommandBuffer, const vk::PipelineLayout& inPipelineLayout)
         {
-            inCommandBuffer.bindDescriptorSets(vk::PipelineBindPoint::eGraphics,
-                                               inPipelineLayout,
-                                               1,
-                                               m_descriptor.set,
-                                               nullptr);
+            inCommandBuffer
+                .bindDescriptorSets(vk::PipelineBindPoint::eGraphics, inPipelineLayout, 1, m_descriptor.set, nullptr);
         }
 
         vk::DescriptorImageInfo VulkanSky::getDescriptorImageInfo() const
@@ -138,14 +135,14 @@ namespace Chicane
         void VulkanSky::initInstance(std::uint32_t inCount)
         {
             VulkanImageCreateInfo createInfo;
-            createInfo.width         = extent.width;
-            createInfo.height        = extent.height;
-            createInfo.count         = inCount;
-            createInfo.mipLevels     = m_mipLevels;
-            createInfo.tiling        = vk::ImageTiling::eOptimal;
-            createInfo.flags         = vk::ImageCreateFlagBits::eCubeCompatible;
-            createInfo.usage         = vk::ImageUsageFlagBits::eTransferDst | vk::ImageUsageFlagBits::eTransferSrc |
-                                       vk::ImageUsageFlagBits::eSampled;
+            createInfo.width     = extent.width;
+            createInfo.height    = extent.height;
+            createInfo.count     = inCount;
+            createInfo.mipLevels = m_mipLevels;
+            createInfo.tiling    = vk::ImageTiling::eOptimal;
+            createInfo.flags     = vk::ImageCreateFlagBits::eCubeCompatible;
+            createInfo.usage     = vk::ImageUsageFlagBits::eTransferDst | vk::ImageUsageFlagBits::eTransferSrc |
+                               vk::ImageUsageFlagBits::eSampled;
             createInfo.format        = vk::Format::eR16G16B16A16Sfloat;
             createInfo.logicalDevice = m_logicalDevice;
 
@@ -218,46 +215,56 @@ namespace Chicane
                     }
                 }
 
-                std::memcpy(static_cast<char*>(writeLocation) + static_cast<std::size_t>(offset),
-                            linear.data(),
-                            static_cast<std::size_t>(faceBytes));
+                std::memcpy(
+                    static_cast<char*>(writeLocation) + static_cast<std::size_t>(offset),
+                    linear.data(),
+                    static_cast<std::size_t>(faceBytes)
+                );
 
                 offset += faceBytes;
             }
 
-            VulkanImage::transitionLayout(m_commandBuffer,
-                                          m_queue,
-                                          instance,
-                                          vk::ImageLayout::eUndefined,
-                                          vk::ImageLayout::eTransferDstOptimal,
-                                          faces,
-                                          m_mipLevels);
+            VulkanImage::transitionLayout(
+                m_commandBuffer,
+                m_queue,
+                instance,
+                vk::ImageLayout::eUndefined,
+                vk::ImageLayout::eTransferDstOptimal,
+                faces,
+                m_mipLevels
+            );
 
-            VulkanImage::copyBufferToImage(m_commandBuffer,
-                                           m_queue,
-                                           stagingBuffer.instance,
-                                           instance,
-                                           extent.width,
-                                           extent.height,
-                                           faces);
+            VulkanImage::copyBufferToImage(
+                m_commandBuffer,
+                m_queue,
+                stagingBuffer.instance,
+                instance,
+                extent.width,
+                extent.height,
+                faces
+            );
 
-            VulkanImage::generateMipmaps(m_commandBuffer,
-                                         m_queue,
-                                         instance,
-                                         extent.width,
-                                         extent.height,
-                                         faces,
-                                         m_mipLevels);
+            VulkanImage::generateMipmaps(
+                m_commandBuffer,
+                m_queue,
+                instance,
+                extent.width,
+                extent.height,
+                faces,
+                m_mipLevels
+            );
 
             stagingBuffer.destroy();
         }
 
         void VulkanSky::initDescriptorSet()
         {
-            VulkanDescriptorSetLayout::allocate(m_descriptor.set,
-                                                m_logicalDevice,
-                                                m_descriptor.setLayout,
-                                                m_descriptor.pool);
+            VulkanDescriptorSetLayout::allocate(
+                m_descriptor.set,
+                m_logicalDevice,
+                m_descriptor.setLayout,
+                m_descriptor.pool
+            );
 
             vk::DescriptorImageInfo descriptorInfo;
             descriptorInfo.imageLayout = vk::ImageLayout::eShaderReadOnlyOptimal;

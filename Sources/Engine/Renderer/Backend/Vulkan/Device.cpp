@@ -47,9 +47,9 @@ namespace Chicane
                 throw std::runtime_error("Failed to pick a suitable physical device");
             }
 
-            void initLogicalDevice(vk::Device&               outDevice,
-                                   const vk::PhysicalDevice& inPhysicalDevice,
-                                   const vk::SurfaceKHR&     inSurface)
+            void initLogicalDevice(
+                vk::Device& outDevice, const vk::PhysicalDevice& inPhysicalDevice, const vk::SurfaceKHR& inSurface
+            )
             {
                 VulkanQueueFamilyIndices familyIndices(inPhysicalDevice, inSurface);
 
@@ -67,10 +67,14 @@ namespace Chicane
 
                 for (std::uint32_t uniqueIndice : uniqueIndices)
                 {
-                    queueCreateInfos.push_back(vk::DeviceQueueCreateInfo(vk::DeviceQueueCreateFlags(),
-                                                                         familyIndices.graphicsFamily.value(),
-                                                                         1,
-                                                                         &queuePriority));
+                    queueCreateInfos.push_back(
+                        vk::DeviceQueueCreateInfo(
+                            vk::DeviceQueueCreateFlags(),
+                            familyIndices.graphicsFamily.value(),
+                            1,
+                            &queuePriority
+                        )
+                    );
                 }
 
                 vk::PhysicalDeviceFeatures features             = vk::PhysicalDeviceFeatures();
@@ -86,35 +90,40 @@ namespace Chicane
                 vulkan12Features.shaderSampledImageArrayNonUniformIndexing = true;
                 vulkan12Features.descriptorBindingPartiallyBound           = true;
 
-                vk::DeviceCreateInfo logicalDeviceInfo =
-                    vk::DeviceCreateInfo(vk::DeviceCreateFlags(),
+                vk::DeviceCreateInfo logicalDeviceInfo = vk::DeviceCreateInfo(
+                    vk::DeviceCreateFlags(),
 
-                                         static_cast<std::uint32_t>(queueCreateInfos.size()),
-                                         queueCreateInfos.data(),
+                    static_cast<std::uint32_t>(queueCreateInfos.size()),
+                    queueCreateInfos.data(),
 
-                                         static_cast<std::uint32_t>(LAYERS.size()),
-                                         LAYERS.data(),
+                    static_cast<std::uint32_t>(LAYERS.size()),
+                    LAYERS.data(),
 
-                                         static_cast<std::uint32_t>(EXTENSIONS.size()),
-                                         EXTENSIONS.data(),
+                    static_cast<std::uint32_t>(EXTENSIONS.size()),
+                    EXTENSIONS.data(),
 
-                                         &features);
+                    &features
+                );
                 logicalDeviceInfo.pNext = &vulkan12Features;
 
                 outDevice = inPhysicalDevice.createDevice(logicalDeviceInfo);
             }
 
-            std::uint32_t findMemoryTypeIndex(const vk::PhysicalDevice& inPhysicalDevice,
-                                              std::uint32_t             inSupportedMemoryIndices,
-                                              vk::MemoryPropertyFlags   inRequestMemoryProperties)
+            std::uint32_t findMemoryTypeIndex(
+                const vk::PhysicalDevice& inPhysicalDevice,
+                std::uint32_t             inSupportedMemoryIndices,
+                vk::MemoryPropertyFlags   inRequestMemoryProperties
+            )
             {
                 vk::PhysicalDeviceMemoryProperties memoryProperties = inPhysicalDevice.getMemoryProperties();
 
                 for (std::uint32_t i = 0; i < memoryProperties.memoryTypeCount; i++)
                 {
                     bool bIsSupported  = static_cast<bool>(inSupportedMemoryIndices & (1 << i));
-                    bool bIsSufficient = static_cast<bool>((memoryProperties.memoryTypes[i].propertyFlags &
-                                                            inRequestMemoryProperties) == inRequestMemoryProperties);
+                    bool bIsSufficient = static_cast<bool>(
+                        (memoryProperties.memoryTypes[i].propertyFlags & inRequestMemoryProperties) ==
+                        inRequestMemoryProperties
+                    );
 
                     if (bIsSupported && bIsSufficient)
                     {

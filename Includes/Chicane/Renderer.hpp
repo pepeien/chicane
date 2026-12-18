@@ -64,7 +64,8 @@ namespace Chicane
         static constexpr inline const std::uint32_t TEXTURE_CLASS_COUNT                                  = 6;
         static constexpr inline const std::uint32_t TEXTURE_CLASS_BINDING                                = 6;
         static constexpr inline const std::array<std::uint32_t, TEXTURE_CLASS_COUNT> TEXTURE_CLASS_SIZES = {
-            128, 256, 512, 1024, 2048, 4096};
+            128, 256, 512, 1024, 2048, 4096
+        };
 
         // Images
         static constexpr inline const std::uint32_t MAX_PARTICLES        = 4096;

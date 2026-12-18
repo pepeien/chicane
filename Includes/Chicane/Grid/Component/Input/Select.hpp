@@ -20,6 +20,15 @@ namespace Chicane
         class CHICANE_GRID InputSelect : public Container
         {
         public:
+            // Tag
+            static constexpr inline const char* TAG_ID = "Input::Select";
+
+            // Properties
+            static constexpr inline const char* VALUE_ATTRIBUTE_NAME       = "value";
+            static constexpr inline const char* PLACEHOLDER_ATTRIBUTE_NAME = "placeholder";
+            static constexpr inline const char* ON_INPUT_ATTRIBUTE_NAME    = "onInput";
+
+        public:
             CH_CONSTRUCTOR()
             InputSelect(const XmlNode& inNode);
 
@@ -60,12 +69,6 @@ namespace Chicane
         public:
             CH_FIELD()
             bool bIsOpen;
-            // Tag
-            static constexpr inline const char* TAG_ID = "Input::Select";
-            // Properties
-            static constexpr inline const char* VALUE_ATTRIBUTE_NAME       = "value";
-            static constexpr inline const char* PLACEHOLDER_ATTRIBUTE_NAME = "placeholder";
-            static constexpr inline const char* ON_INPUT_ATTRIBUTE_NAME    = "onInput";
             CH_FIELD()
             String value;
             CH_FIELD()

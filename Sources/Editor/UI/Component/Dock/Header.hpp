@@ -10,6 +10,13 @@ namespace Editor
     class DockHeader : public Chicane::Grid::Container
     {
     public:
+        // Properties
+        static constexpr inline const char* LABEL_ATTRIBUTE_NAME     = "label";
+        // Values
+        static constexpr inline const char* PIN_STATE_UNPINNED_VALUE = "unpinned";
+        static constexpr inline const char* PIN_STATE_PINNED_VALUE   = "pinned";
+
+    public:
         CH_CONSTRUCTOR()
         DockHeader(const Chicane::XmlNode& inNode);
 
@@ -28,11 +35,6 @@ namespace Editor
         void refreshLabel();
 
     public:
-        // Properties
-        static constexpr inline const char* LABEL_ATTRIBUTE_NAME = "label";
-        // Values
-        static constexpr inline const char* PIN_STATE_UNPINNED_VALUE = "unpinned";
-        static constexpr inline const char* PIN_STATE_PINNED_VALUE   = "pinned";
         CH_FIELD()
         Chicane::String label;
         CH_FIELD()

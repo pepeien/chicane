@@ -32,43 +32,54 @@ namespace Chicane
                 return aspect;
             }
 
-            CHICANE_RENDERER vk::Format findSupportedFormat(const vk::PhysicalDevice&      inPhysicalDevice,
-                                                            const std::vector<vk::Format>& inCandidates,
-                                                            const vk::ImageTiling&         inTiling,
-                                                            const vk::FormatFeatureFlags&  inFeatures);
+            CHICANE_RENDERER vk::Format findSupportedFormat(
+                const vk::PhysicalDevice&      inPhysicalDevice,
+                const std::vector<vk::Format>& inCandidates,
+                const vk::ImageTiling&         inTiling,
+                const vk::FormatFeatureFlags&  inFeatures
+            );
 
-            CHICANE_RENDERER void init(VulkanImageInfo&                   outImage,
-                                       const VulkanImageCreateInfo&       inCreateInfo,
-                                       const VulkanImageMemoryCreateInfo& inMemoryCreateInfo);
-            CHICANE_RENDERER void initSampler(vk::Sampler&                        outSampler,
-                                              const VulkanImageSamplerCreateInfo& inCreateInfo);
-            CHICANE_RENDERER void initView(vk::ImageView&                   outImageView,
-                                           const vk::Image&                 inInstance,
-                                           const VulkanImageViewCreateInfo& inCreateInfo);
+            CHICANE_RENDERER void init(
+                VulkanImageInfo&                   outImage,
+                const VulkanImageCreateInfo&       inCreateInfo,
+                const VulkanImageMemoryCreateInfo& inMemoryCreateInfo
+            );
+            CHICANE_RENDERER void initSampler(
+                vk::Sampler& outSampler, const VulkanImageSamplerCreateInfo& inCreateInfo
+            );
+            CHICANE_RENDERER void initView(
+                vk::ImageView& outImageView, const vk::Image& inInstance, const VulkanImageViewCreateInfo& inCreateInfo
+            );
 
-            CHICANE_RENDERER void transitionLayout(const vk::CommandBuffer& inCommandBuffer,
-                                                   const vk::Queue&         inQueue,
-                                                   const vk::Image&         inImage,
-                                                   const vk::ImageLayout&   inOldLayout,
-                                                   const vk::ImageLayout&   inNewLayout,
-                                                   std::uint32_t            inCount,
-                                                   std::uint32_t            inLevelCount = 1,
-                                                   vk::ImageAspectFlags     inAspect = vk::ImageAspectFlagBits::eColor);
-            CHICANE_RENDERER void generateMipmaps(const vk::CommandBuffer& inCommandBuffer,
-                                                  const vk::Queue&         inQueue,
-                                                  const vk::Image&         inImage,
-                                                  std::uint32_t            inWidth,
-                                                  std::uint32_t            inHeight,
-                                                  std::uint32_t            inCount,
-                                                  std::uint32_t            inLevelCount);
-            CHICANE_RENDERER void copyBufferToImage(const vk::CommandBuffer& inCommandBuffer,
-                                                    const vk::Queue&         inQueue,
-                                                    const vk::Buffer&        inSourceBuffer,
-                                                    const vk::Image&         inDestinationImage,
-                                                    std::uint32_t            inWidth,
-                                                    std::uint32_t            inHeight,
-                                                    std::uint32_t            inCount,
-                                                    std::uint32_t            inMipLevel = 0);
+            CHICANE_RENDERER void transitionLayout(
+                const vk::CommandBuffer& inCommandBuffer,
+                const vk::Queue&         inQueue,
+                const vk::Image&         inImage,
+                const vk::ImageLayout&   inOldLayout,
+                const vk::ImageLayout&   inNewLayout,
+                std::uint32_t            inCount,
+                std::uint32_t            inLevelCount = 1,
+                vk::ImageAspectFlags     inAspect     = vk::ImageAspectFlagBits::eColor
+            );
+            CHICANE_RENDERER void generateMipmaps(
+                const vk::CommandBuffer& inCommandBuffer,
+                const vk::Queue&         inQueue,
+                const vk::Image&         inImage,
+                std::uint32_t            inWidth,
+                std::uint32_t            inHeight,
+                std::uint32_t            inCount,
+                std::uint32_t            inLevelCount
+            );
+            CHICANE_RENDERER void copyBufferToImage(
+                const vk::CommandBuffer& inCommandBuffer,
+                const vk::Queue&         inQueue,
+                const vk::Buffer&        inSourceBuffer,
+                const vk::Image&         inDestinationImage,
+                std::uint32_t            inWidth,
+                std::uint32_t            inHeight,
+                std::uint32_t            inCount,
+                std::uint32_t            inMipLevel = 0
+            );
         }
     }
 }

@@ -14,6 +14,10 @@ namespace Chicane
         class CHICANE_GRID Logger : public Container
         {
         public:
+            // Tag
+            static constexpr inline const char* TAG_ID = "Logger";
+
+        public:
             CH_CONSTRUCTOR()
             Logger(const XmlNode& inNode);
 
@@ -21,8 +25,6 @@ namespace Chicane
             void onTick(float inDeltaTime) override;
 
         public:
-            // Tag
-            static constexpr inline const char* TAG_ID = "Logger";
             CH_FIELD()
             Log::List logs;
         };

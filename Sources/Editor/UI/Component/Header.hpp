@@ -20,27 +20,41 @@ namespace Editor
     class Header : public Chicane::Grid::Container
     {
     public:
+        static constexpr inline const char* THEME_ATTRIBUTE                 = "theme";
+        static constexpr inline const char* VIEWPORT_TAB_STATE_ATTRIBUTE    = "viewportTabState";
+        static constexpr inline const char* ASSETS_TAB_STATE_ATTRIBUTE      = "assetsTabState";
+        static constexpr inline const char* ON_WORKSPACE_VIEWPORT_ATTRIBUTE = "onWorkspaceViewport";
+        static constexpr inline const char* ON_WORKSPACE_ASSETS_ATTRIBUTE   = "onWorkspaceAssets";
+
+    public:
         CH_CONSTRUCTOR()
         Header(const Chicane::XmlNode& inNode);
+
         ~Header() override;
 
     public:
         bool onEvent(const Chicane::WindowEvent& inEvent) override;
+
         void tick(float inDeltaTime) override;
 
     protected:
         void onTick(float inDeltaTime) override;
+
         void onBlur() override;
 
     public:
         CH_FUNCTION()
         void onMinimize();
+
         CH_FUNCTION()
         void onMaximize();
+
         CH_FUNCTION()
         void onClose();
+
         CH_FUNCTION()
         void onWorkspaceViewport();
+
         CH_FUNCTION()
         void onWorkspaceAssets();
 
@@ -48,34 +62,38 @@ namespace Editor
         bool isControl(const Chicane::Grid::Component* inComponent) const;
         bool isControlHit(const Chicane::Vec2& inLocation) const;
         bool isMoveRegion(int inX, int inY) const;
+
         void closeMenus();
         void publishMoveHitSnapshot();
+
         void bindMoveHitTest();
+
         void unbindMoveHitTest();
         void initFileMenu();
+
         void initSettingsMenu();
+
         void syncMenuChecks();
 
     public:
-        static constexpr inline const char* THEME_ATTRIBUTE                 = "theme";
-        static constexpr inline const char* VIEWPORT_TAB_STATE_ATTRIBUTE    = "viewportTabState";
-        static constexpr inline const char* ASSETS_TAB_STATE_ATTRIBUTE      = "assetsTabState";
-        static constexpr inline const char* ON_WORKSPACE_VIEWPORT_ATTRIBUTE = "onWorkspaceViewport";
-        static constexpr inline const char* ON_WORKSPACE_ASSETS_ATTRIBUTE   = "onWorkspaceAssets";
         CH_FIELD()
         Chicane::String maximizeState;
+
         CH_FIELD()
         HeaderMenuItem::List menus;
+
         CH_FIELD()
         Chicane::String theme;
+
         CH_FIELD()
         Chicane::String viewportTabState;
+
         CH_FIELD()
         Chicane::String assetsTabState;
 
     private:
-        void*                               m_moveWindow = nullptr;
+        void*                                m_moveWindow = nullptr;
         std::array<HeaderMoveHitSnapshot, 2> m_moveHits;
-        std::atomic<std::uint8_t>      m_moveHitIndex = 0;
+        std::atomic<std::uint8_t>            m_moveHitIndex = 0;
     };
 }

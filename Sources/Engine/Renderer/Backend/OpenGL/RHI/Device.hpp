@@ -29,7 +29,6 @@ namespace Chicane
 
         class CHICANE_RENDERER OpenGLRHIDevice : public RHI::Device
         {
-
         public:
             explicit OpenGLRHIDevice(OpenGLBackend* inBackend);
             ~OpenGLRHIDevice() override;

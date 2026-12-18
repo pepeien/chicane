@@ -9,7 +9,6 @@ namespace Chicane
 {
     class CHICANE_RUNTIME SceneTraceShape
     {
-
     public:
         virtual ~SceneTraceShape() = default;
 

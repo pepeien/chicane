@@ -10,6 +10,13 @@ namespace Editor
     class AttributesTab : public Chicane::Grid::Component
     {
     public:
+        // Attributes
+        static constexpr inline const char* LABEL_ATTRIBUTE_NAME    = "label";
+        // Values
+        static constexpr inline const char* VISILITY_STATUS_HIDDEN  = "hidden";
+        static constexpr inline const char* VISILITY_STATUS_VISIBLE = "visible";
+
+    public:
         CH_CONSTRUCTOR()
         AttributesTab(const Chicane::XmlNode& inNode);
 
@@ -24,11 +31,6 @@ namespace Editor
         void refreshLabel();
 
     public:
-        // Attributes
-        static constexpr inline const char* LABEL_ATTRIBUTE_NAME = "label";
-        // Values
-        static constexpr inline const char* VISILITY_STATUS_HIDDEN  = "hidden";
-        static constexpr inline const char* VISILITY_STATUS_VISIBLE = "visible";
         CH_FIELD()
         Chicane::String contentVisibility;
         CH_FIELD()

@@ -143,8 +143,9 @@ namespace Chicane
                         if (Drift::Player* player = m_animator.getPlayer())
                         {
                             player->setDelay(outStyle.animation.delay);
-                            player->setDirection(outStyle.animation.bIsReverse ? Drift::Direction::Reverse
-                                                                               : Drift::Direction::Forward);
+                            player->setDirection(
+                                outStyle.animation.bIsReverse ? Drift::Direction::Reverse : Drift::Direction::Forward
+                            );
                             player->setFillForwards(outStyle.animation.bShouldFillForwards);
                             player->setFillBackwards(outStyle.animation.bShouldFillBackwards);
 

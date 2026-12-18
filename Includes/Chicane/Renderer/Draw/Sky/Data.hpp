@@ -13,10 +13,10 @@ namespace Chicane
         {
         public:
             bool                bIsVisible = true;
-            Draw::Reference     model    = "";
-            Draw::ReferenceList textures = {};
-            DrawSkyKind         kind     = DrawSkyKind::Cube;
-            float               exposure = 1.0f;
+            Draw::Reference     model      = "";
+            Draw::ReferenceList textures   = {};
+            DrawSkyKind         kind       = DrawSkyKind::Cube;
+            float               exposure   = 1.0f;
         };
     }
 }

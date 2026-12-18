@@ -483,10 +483,11 @@ namespace Editor
 
                 const float halfVertical =
                     std::tan(camera->getFieldOfView() * 0.5f * Chicane::Math::DEG_TO_RAD) * depth;
-                const Chicane::SceneTraceRequest request =
-                    Chicane::SceneTraceRequest::sPyramid(origin,
-                                                         destination,
-                                                         Chicane::Vec2(halfVertical * aspect, halfVertical));
+                const Chicane::SceneTraceRequest request = Chicane::SceneTraceRequest::sPyramid(
+                    origin,
+                    destination,
+                    Chicane::Vec2(halfVertical * aspect, halfVertical)
+                );
                 const Chicane::SceneTraceShapePyramid* pyramid =
                     dynamic_cast<const Chicane::SceneTraceShapePyramid*>(request.shape.get());
                 if (!pyramid)
@@ -494,11 +495,13 @@ namespace Editor
                     continue;
                 }
 
-                Chicane::Renderer::Debug::appendPyramid(vertices,
-                                                        origin,
-                                                        destination,
-                                                        pyramid->getHalfExtentsAt(1.0f),
-                                                        color);
+                Chicane::Renderer::Debug::appendPyramid(
+                    vertices,
+                    origin,
+                    destination,
+                    pyramid->getHalfExtentsAt(1.0f),
+                    color
+                );
             }
 
             for (Chicane::CLight* light : getComponents<Chicane::CLight>())
@@ -535,13 +538,15 @@ namespace Editor
                 }
 
                 const float axis = Chicane::SceneTraceShapeUtility::axisLength(origin, destination);
-                Chicane::Renderer::Debug::appendRadial(vertices,
-                                                       origin,
-                                                       destination,
-                                                       cone->getRadiusAt(0.0f, axis),
-                                                       cone->getRadiusAt(1.0f, axis),
-                                                       color,
-                                                       cone->segmentCount);
+                Chicane::Renderer::Debug::appendRadial(
+                    vertices,
+                    origin,
+                    destination,
+                    cone->getRadiusAt(0.0f, axis),
+                    cone->getRadiusAt(1.0f, axis),
+                    color,
+                    cone->segmentCount
+                );
             }
         }
 

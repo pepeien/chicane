@@ -14,7 +14,6 @@ namespace Editor
         CH_TYPE(Type = (Manual), Alias = (Editor::Page::AssetManager))
         class AssetManager : public Chicane::Grid::Dock
         {
-
         public:
             CH_CONSTRUCTOR()
             AssetManager(const Chicane::XmlNode& inNode);

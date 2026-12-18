@@ -77,7 +77,7 @@ namespace Editor
             return;
         }
 
-        Chicane::Grid::Component* input    = findRenameInput();
+        Chicane::Grid::Component* input      = findRenameInput();
         const bool                bIsFocused = input && input->isFocused();
         if (bIsFocused)
         {
@@ -234,14 +234,14 @@ namespace Editor
     void Outliner::beginRename()
     {
         m_bShouldFocusRename = true;
-        m_bIsRenameFocused     = false;
+        m_bIsRenameFocused   = false;
         Prop::invoke(this, ON_ITEM_EDIT_ATTRIBUTE);
     }
 
     void Outliner::commitRename()
     {
         m_bShouldFocusRename = false;
-        m_bIsRenameFocused     = false;
+        m_bIsRenameFocused   = false;
         Prop::invoke(this, ON_ITEM_ID_COMMIT_ATTRIBUTE);
     }
 
@@ -261,6 +261,6 @@ namespace Editor
 
         view->focusOn(input);
         m_bShouldFocusRename = false;
-        m_bIsRenameFocused     = true;
+        m_bIsRenameFocused   = true;
     }
 }

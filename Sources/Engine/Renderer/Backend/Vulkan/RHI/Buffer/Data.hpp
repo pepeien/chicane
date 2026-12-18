@@ -12,10 +12,10 @@ namespace Chicane
         public:
             bool                 bIsHost  = false;
             bool                 bIsOwned = true;
-            VulkanBuffer         buffer = {};
-            vk::DeviceSize       size   = 0;
-            vk::BufferUsageFlags usage  = {};
-            void*                mapped = nullptr;
+            VulkanBuffer         buffer   = {};
+            vk::DeviceSize       size     = 0;
+            vk::BufferUsageFlags usage    = {};
+            void*                mapped   = nullptr;
         };
     }
 }

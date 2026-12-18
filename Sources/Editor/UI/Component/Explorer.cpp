@@ -463,10 +463,12 @@ namespace Editor
             }
         }
 
-        std::sort(folders.begin(),
-                  folders.end(),
-                  [&](std::size_t inA, std::size_t inB)
-                  { return inItems.at(inA).name.toLower() < inItems.at(inB).name.toLower(); });
+        std::sort(
+            folders.begin(),
+            folders.end(),
+            [&](std::size_t inA, std::size_t inB)
+            { return inItems.at(inA).name.toLower() < inItems.at(inB).name.toLower(); }
+        );
 
         for (const std::size_t index : folders)
         {
@@ -536,17 +538,19 @@ namespace Editor
             gridItems.push_back(entry);
         }
 
-        std::sort(gridItems.begin(),
-                  gridItems.end(),
-                  [&](const Chicane::FileSystem::Item& inA, const Chicane::FileSystem::Item& inB)
-                  {
-                      if (sortBy.equals(SORT_MATCH) && inA.type != inB.type)
-                      {
-                          return inA.type == Chicane::FileSystem::ItemType::Folder;
-                      }
+        std::sort(
+            gridItems.begin(),
+            gridItems.end(),
+            [&](const Chicane::FileSystem::Item& inA, const Chicane::FileSystem::Item& inB)
+            {
+                if (sortBy.equals(SORT_MATCH) && inA.type != inB.type)
+                {
+                    return inA.type == Chicane::FileSystem::ItemType::Folder;
+                }
 
-                      return inA.name.toLower() < inB.name.toLower();
-                  });
+                return inA.name.toLower() < inB.name.toLower();
+            }
+        );
     }
 
     void Explorer::refreshToggleStates()
@@ -587,9 +591,10 @@ namespace Editor
     {
         m_iconSizeFactor = std::clamp(inFactor, 0.0f, 1.0f);
         iconSizePercent  = m_iconSizeFactor * 100.0f;
-        iconSize =
-            Chicane::String::sSprint("%.2fem",
-                                     ICON_SIZE_MIN_EM + m_iconSizeFactor * (ICON_SIZE_MAX_EM - ICON_SIZE_MIN_EM));
+        iconSize         = Chicane::String::sSprint(
+            "%.2fem",
+            ICON_SIZE_MIN_EM + m_iconSizeFactor * (ICON_SIZE_MAX_EM - ICON_SIZE_MIN_EM)
+        );
     }
 
     Chicane::Grid::Scrollable* Explorer::findScrollableAt(const Chicane::Vec2& inLocation) const
@@ -742,8 +747,10 @@ namespace Editor
         const float         listIconEm = iconEm * LIST_ICON_SCALE;
         const bool          bHasIconSizeChanged = std::abs(iconEm - m_gridIconEm) > 0.001f;
         const Chicane::Vec2 gap(bIsVertical ? 0.0f : GRID_GAP_EM * em, (bIsVertical ? LIST_GAP_EM : GRID_GAP_EM) * em);
-        const Chicane::Vec2 cell(bIsVertical ? std::max(view.x, 1.0f) : iconEm * em,
-                                 bIsVertical ? (listIconEm + LIST_ROW_PAD_EM) * em : (iconEm * em));
+        const Chicane::Vec2 cell(
+            bIsVertical ? std::max(view.x, 1.0f) : iconEm * em,
+            bIsVertical ? (listIconEm + LIST_ROW_PAD_EM) * em : (iconEm * em)
+        );
 
         m_gridLayout = layout;
         m_gridIconEm = iconEm;
@@ -757,9 +764,10 @@ namespace Editor
         }
 
         const std::size_t   rows = (count + columns - 1) / columns;
-        const Chicane::Vec2 contentSize(bIsVertical ? view.x
-                                                    : (columns * cell.x + (columns > 0 ? (columns - 1) * gap.x : 0.0f)),
-                                        rows * cell.y + (rows > 0 ? (rows - 1) * gap.y : 0.0f));
+        const Chicane::Vec2 contentSize(
+            bIsVertical ? view.x : (columns * cell.x + (columns > 0 ? (columns - 1) * gap.x : 0.0f)),
+            rows * cell.y + (rows > 0 ? (rows - 1) * gap.y : 0.0f)
+        );
 
         if (scrollable)
         {
@@ -904,8 +912,9 @@ namespace Editor
         refreshGrid();
     }
 
-    const Chicane::FileSystem::Item* Explorer::findFolder(const Chicane::FileSystem::Item& inRoot,
-                                                          const Chicane::String&           inPath) const
+    const Chicane::FileSystem::Item* Explorer::findFolder(
+        const Chicane::FileSystem::Item& inRoot, const Chicane::String& inPath
+    ) const
     {
         if (sToPathKey(inRoot.path).equals(inPath))
         {
@@ -926,7 +935,8 @@ namespace Editor
     Chicane::FileSystem::Item* Explorer::findFolder(Chicane::FileSystem::Item& inRoot, const Chicane::String& inPath)
     {
         return const_cast<Chicane::FileSystem::Item*>(
-            findFolder(static_cast<const Chicane::FileSystem::Item&>(inRoot), inPath));
+            findFolder(static_cast<const Chicane::FileSystem::Item&>(inRoot), inPath)
+        );
     }
 
     void Explorer::expandAncestors(const Chicane::String& inPath)

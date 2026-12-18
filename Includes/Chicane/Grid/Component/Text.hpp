@@ -17,6 +17,10 @@ namespace Chicane
         class CHICANE_GRID Text : public Scrollable
         {
         public:
+            // Tag
+            static constexpr inline const char* TAG_ID = "Text";
+
+        public:
             CH_CONSTRUCTOR()
             Text(const XmlNode& inNode);
             ~Text() override;
@@ -52,10 +56,6 @@ namespace Chicane
             void applyTextAlignment(std::size_t inStart, std::size_t inEnd, float inLineWidth);
             void syncGlyphs();
             TextGlyph* acquireGlyph(std::size_t inIndex);
-
-        public:
-            // Tag
-            static constexpr inline const char* TAG_ID = "Text";
 
         private:
             String                  m_text;

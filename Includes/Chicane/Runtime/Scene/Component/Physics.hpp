@@ -25,6 +25,9 @@ namespace Chicane
     class CHICANE_RUNTIME CPhysics : public Component
     {
     public:
+        static void dispatchContacts(Kerb::Engine& inKerb);
+
+    public:
         CH_CONSTRUCTOR()
         CPhysics();
         ~CPhysics() override;
@@ -40,7 +43,6 @@ namespace Chicane
 
     public:
         bool hasBody() const;
-        static void dispatchContacts(Kerb::Engine& inKerb);
         void setShape(Kerb::BodyShape inType);
         void setShape(const Kerb::BodyPolygon& inPolygon);
         Kerb::BodyShape getShape() const;
@@ -83,17 +85,17 @@ namespace Chicane
         Transform makeBodyTransform(const Vec3& inLocation) const;
 
     public:
-        bool       m_bIsSyncingBody;
-        bool       m_bIsPullingActor;
+        bool m_bIsSyncingBody;
+        bool m_bIsPullingActor;
         CH_FIELD(Group = "Body")
         Kerb::BodyCreateInfo body;
-        Kerb::Body m_body;
-        Vec3       m_syncedScale;
-        Vec3       m_syncedLocalSize;
-        Vec3       m_syncedRelativeTranslation;
-        Vec3       m_syncedRelativeRotation;
-        Vec3       m_syncedParentTranslation;
-        Vec3       m_syncedParentRotation;
-        Vec3       m_actorToBody;
+        Kerb::Body           m_body;
+        Vec3                 m_syncedScale;
+        Vec3                 m_syncedLocalSize;
+        Vec3                 m_syncedRelativeTranslation;
+        Vec3                 m_syncedRelativeRotation;
+        Vec3                 m_syncedParentTranslation;
+        Vec3                 m_syncedParentRotation;
+        Vec3                 m_actorToBody;
     };
 }

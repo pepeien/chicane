@@ -172,10 +172,12 @@ namespace Chicane
             {
                 CH_TRACER_SCOPE_NAMED("Texture Stream");
 
-                m_textureStreamer.tick(currentFrame,
-                                       m_textureResources,
-                                       m_backend->getResourceBudget(Resource::Texture),
-                                       getResolution().y);
+                m_textureStreamer.tick(
+                    currentFrame,
+                    m_textureResources,
+                    m_backend->getResourceBudget(Resource::Texture),
+                    getResolution().y
+                );
             }
 
             if (m_textureResources.isDirty())
@@ -379,7 +381,7 @@ namespace Chicane
             {
                 const DrawSky& current = m_skyResource.getDraw();
                 bool           bIsSame = current.kind == sky.kind && current.model.id == sky.model.id &&
-                                         current.textures.size() == sky.textures.size();
+                               current.textures.size() == sky.textures.size();
                 if (bIsSame)
                 {
                     for (std::size_t index = 0; index < current.textures.size(); index++)
@@ -423,8 +425,10 @@ namespace Chicane
 
         void Instance::disableFeature(RendererFeature inFeature)
         {
-            m_features.fetch_and(static_cast<std::uint16_t>(~static_cast<std::uint16_t>(inFeature)),
-                                 std::memory_order_relaxed);
+            m_features.fetch_and(
+                static_cast<std::uint16_t>(~static_cast<std::uint16_t>(inFeature)),
+                std::memory_order_relaxed
+            );
         }
 
         void Instance::toggleFeature(RendererFeature inFeature)
@@ -696,9 +700,10 @@ namespace Chicane
                         }
                         for (std::uint8_t slot = 0; slot < TEXTURE_MATERIAL_COUNT; slot++)
                         {
-                            instance.textures[slot] =
-                                resolveTextureId(mesh.textures[slot],
-                                                 slot == static_cast<std::uint8_t>(TextureMaterial::Albedo));
+                            instance.textures[slot] = resolveTextureId(
+                                mesh.textures[slot],
+                                slot == static_cast<std::uint8_t>(TextureMaterial::Albedo)
+                            );
                         }
 
                         frame.draw(resolvePolyId(mesh.model), instance);
@@ -741,9 +746,10 @@ namespace Chicane
                 }
                 for (std::uint8_t slot = 0; slot < TEXTURE_MATERIAL_COUNT; slot++)
                 {
-                    instance.textures[slot] =
-                        resolveTextureId(mesh.textures[slot],
-                                         slot == static_cast<std::uint8_t>(TextureMaterial::Albedo));
+                    instance.textures[slot] = resolveTextureId(
+                        mesh.textures[slot],
+                        slot == static_cast<std::uint8_t>(TextureMaterial::Albedo)
+                    );
                 }
 
                 drawPoly(resolvePolyId(mesh.model), instance);

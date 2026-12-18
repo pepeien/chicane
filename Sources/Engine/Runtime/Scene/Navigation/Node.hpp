@@ -8,8 +8,8 @@ namespace Chicane
         {
         public:
             bool  bIsClosed = false;
-            float g      = 0.0f;
-            int   parent = -1;
+            float g         = 0.0f;
+            int   parent    = -1;
         };
     }
 }

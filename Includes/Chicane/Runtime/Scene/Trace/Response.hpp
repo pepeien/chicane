@@ -14,7 +14,6 @@ namespace Chicane
     CH_TYPE(Type = (Manual), Alias = (Trace))
     struct CHICANE_RUNTIME SceneTraceResponse
     {
-
     public:
         CH_FUNCTION()
         const Vec3& getLocation() const { return location; }

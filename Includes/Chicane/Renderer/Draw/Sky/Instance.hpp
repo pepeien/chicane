@@ -12,8 +12,8 @@ namespace Chicane
         {
         public:
             bool     bIsVisible = true;
-            DrawPoly model    = {};
-            float    exposure = 1.0f;
+            DrawPoly model      = {};
+            float    exposure   = 1.0f;
         };
     }
 }

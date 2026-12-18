@@ -31,6 +31,14 @@ namespace Chicane
             using ConstIterator = Source::const_iterator;
 
         public:
+            static constexpr inline const char SEPARATOR = ' ';
+            static constexpr inline const char SELECTOR  = '.';
+
+        private:
+            static String sNormalize(const String& inValue);
+            static void sInsertTokens(Source& outSource, const String& inValue);
+
+        public:
             ClassList();
             explicit ClassList(const String& inValue);
             ClassList(const ClassList& inOther);
@@ -86,13 +94,7 @@ namespace Chicane
             ConstIterator end() const;
 
         private:
-            static String sNormalize(const String& inValue);
-            static void sInsertTokens(Source& outSource, const String& inValue);
             void commit(Source inSource);
-
-        public:
-            static constexpr inline const char SEPARATOR = ' ';
-            static constexpr inline const char SELECTOR  = '.';
 
         private:
             Source m_source;

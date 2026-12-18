@@ -23,14 +23,18 @@ namespace Chicane
             using List        = std::vector<StyleGradient>;
 
         public:
+            static constexpr inline const std::uint32_t MAX_STOPS = 8;
+
+        public:
             static bool sIsDeclaration(const String& inValue);
             static bool sIsActive(const List& inLayers);
-            bool isActive() const;
             static StyleGradient sParse(const String& inValue, const ColorParser& inParseColor);
             static List sParseList(const String& inValue, const ColorParser& inParseColor);
 
         public:
-            static constexpr inline const std::uint32_t MAX_STOPS = 8;
+            bool isActive() const;
+
+        public:
             StyleGradientType              type = StyleGradientType::None;
             Vec2                           axis = Vec2(0.0f, 1.0f);
             std::vector<StyleGradientStop> stops;

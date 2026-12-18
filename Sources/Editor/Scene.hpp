@@ -20,6 +20,9 @@ namespace Editor
     class Scene : public Chicane::Scene
     {
     public:
+        static constexpr inline const char* DEFAULT_SCRIPT = "Assets/Editor/Scenes/Default.track";
+
+    public:
         Scene();
         ~Scene() override;
 
@@ -60,14 +63,11 @@ namespace Editor
         Chicane::Object* helperTarget(const Chicane::Object* inObject) const;
         Chicane::Object* selectableFromHit(Chicane::Object* inObject) const;
 
-    public:
-        static constexpr inline const char* DEFAULT_SCRIPT = "Assets/Editor/Scenes/Default.track";
-
     private:
         bool                                              m_bIsSyncingHelpers;
         bool                                              m_bDoesSelectionUseHelpers;
-        Gizmo*           m_gizmo;
-        Chicane::Object* m_selected;
+        Gizmo*                                            m_gizmo;
+        Chicane::Object*                                  m_selected;
         ComponentsSubscription                            m_helperSubscription;
         std::unordered_map<Chicane::Object*, SceneHelper> m_helpers;
         std::vector<Chicane::CMesh*>                      m_outlined;

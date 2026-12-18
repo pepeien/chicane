@@ -21,7 +21,6 @@ namespace Chicane
             using Map  = std::map<DrawPolyType, List>;
 
         public:
-            bool isLineList() const { return topology == DrawPolyTopology::LineList || indexCount == 0; }
             static inline const DrawPoly& sEmpty()
             {
                 static const DrawPoly result;
@@ -30,8 +29,11 @@ namespace Chicane
             }
 
         public:
-            DrawPolyMode     mode     = DrawPolyMode::Fill;
-            DrawPolyTopology topology = DrawPolyTopology::TriangleList;
+            bool isLineList() const { return topology == DrawPolyTopology::LineList || indexCount == 0; }
+
+        public:
+            DrawPolyMode     mode          = DrawPolyMode::Fill;
+            DrawPolyTopology topology      = DrawPolyTopology::TriangleList;
             std::uint32_t    vertexStart   = 0U;
             std::uint32_t    vertexCount   = 0U;
             std::uint32_t    indexStart    = 0U;

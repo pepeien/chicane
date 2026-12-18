@@ -25,7 +25,8 @@ namespace Chicane
         std::uint64_t VulkanRHICommandList::commandKey(vk::CommandBuffer inCommandBuffer) const
         {
             return static_cast<std::uint64_t>(
-                reinterpret_cast<std::uintptr_t>(static_cast<VkCommandBuffer>(inCommandBuffer)));
+                reinterpret_cast<std::uintptr_t>(static_cast<VkCommandBuffer>(inCommandBuffer))
+            );
         }
 
         void VulkanRHICommandList::destroyPassObjects(std::vector<VulkanRHIPassObjects>& inObjects)
@@ -196,11 +197,11 @@ namespace Chicane
             {
                 Renderer::VulkanRHIImageData* image = static_cast<VulkanRHIImageData*>(inCreateInfo.color.image.handle);
                 vk::AttachmentDescription     color;
-                color.format  = image->info.format != vk::Format::eUndefined ? image->info.format
-                                                                             : m_device->toVkFormat(image->format);
-                color.samples = vk::SampleCountFlagBits::e1;
-                color.loadOp  = toLoad(inCreateInfo.color.load);
-                color.storeOp = vk::AttachmentStoreOp::eStore;
+                color.format        = image->info.format != vk::Format::eUndefined ? image->info.format
+                                                                                   : m_device->toVkFormat(image->format);
+                color.samples       = vk::SampleCountFlagBits::e1;
+                color.loadOp        = toLoad(inCreateInfo.color.load);
+                color.storeOp       = vk::AttachmentStoreOp::eStore;
                 color.initialLayout = inCreateInfo.color.load == RHI::LoadOp::Clear
                                           ? vk::ImageLayout::eUndefined
                                           : vk::ImageLayout::eColorAttachmentOptimal;
@@ -214,11 +215,11 @@ namespace Chicane
             {
                 Renderer::VulkanRHIImageData* image = static_cast<VulkanRHIImageData*>(inCreateInfo.depth.image.handle);
                 vk::AttachmentDescription     depth;
-                depth.format  = image->info.format != vk::Format::eUndefined ? image->info.format
-                                                                             : m_device->toVkFormat(image->format);
-                depth.samples = vk::SampleCountFlagBits::e1;
-                depth.loadOp  = toLoad(inCreateInfo.depth.load);
-                depth.storeOp = vk::AttachmentStoreOp::eStore;
+                depth.format         = image->info.format != vk::Format::eUndefined ? image->info.format
+                                                                                    : m_device->toVkFormat(image->format);
+                depth.samples        = vk::SampleCountFlagBits::e1;
+                depth.loadOp         = toLoad(inCreateInfo.depth.load);
+                depth.storeOp        = vk::AttachmentStoreOp::eStore;
                 depth.stencilLoadOp  = toLoad(inCreateInfo.depth.load);
                 depth.stencilStoreOp = vk::AttachmentStoreOp::eStore;
                 depth.initialLayout  = inCreateInfo.depth.load == RHI::LoadOp::Clear
@@ -252,8 +253,9 @@ namespace Chicane
             return m_device->backend()->logicalDevice.createRenderPass(info);
         }
 
-        vk::Framebuffer VulkanRHICommandList::framebuffer(const RHI::PassCreateInfo& inCreateInfo,
-                                                          vk::RenderPass             inPass)
+        vk::Framebuffer VulkanRHICommandList::framebuffer(
+            const RHI::PassCreateInfo& inCreateInfo, vk::RenderPass inPass
+        )
         {
             std::vector<vk::ImageView> views;
             if (inCreateInfo.bHasColor)
@@ -308,10 +310,12 @@ namespace Chicane
             std::vector<vk::ClearValue> clears;
             if (inCreateInfo.bHasColor)
             {
-                vk::ClearColorValue color(inCreateInfo.color.clear.x,
-                                          inCreateInfo.color.clear.y,
-                                          inCreateInfo.color.clear.z,
-                                          inCreateInfo.color.clear.w);
+                vk::ClearColorValue color(
+                    inCreateInfo.color.clear.x,
+                    inCreateInfo.color.clear.y,
+                    inCreateInfo.color.clear.z,
+                    inCreateInfo.color.clear.w
+                );
                 clears.push_back(color);
             }
 
@@ -401,19 +405,23 @@ namespace Chicane
             m_commands.pushConstants(m_pipeline->pipeline.layout, m_pipeline->pushStages, 0, inSize, inData);
         }
 
-        void VulkanRHICommandList::draw(std::uint32_t inVertexCount,
-                                        std::uint32_t inInstanceCount,
-                                        std::uint32_t inFirstVertex,
-                                        std::uint32_t inFirstInstance)
+        void VulkanRHICommandList::draw(
+            std::uint32_t inVertexCount,
+            std::uint32_t inInstanceCount,
+            std::uint32_t inFirstVertex,
+            std::uint32_t inFirstInstance
+        )
         {
             m_commands.draw(inVertexCount, inInstanceCount, inFirstVertex, inFirstInstance);
         }
 
-        void VulkanRHICommandList::drawIndexed(std::uint32_t inIndexCount,
-                                               std::uint32_t inInstanceCount,
-                                               std::uint32_t inFirstIndex,
-                                               std::int32_t  inVertexOffset,
-                                               std::uint32_t inFirstInstance)
+        void VulkanRHICommandList::drawIndexed(
+            std::uint32_t inIndexCount,
+            std::uint32_t inInstanceCount,
+            std::uint32_t inFirstIndex,
+            std::int32_t  inVertexOffset,
+            std::uint32_t inFirstInstance
+        )
         {
             m_commands.drawIndexed(inIndexCount, inInstanceCount, inFirstIndex, inVertexOffset, inFirstInstance);
         }
@@ -445,12 +453,14 @@ namespace Chicane
             m_commands.setLineWidth(inWidth);
         }
 
-        void VulkanRHICommandList::blitColor(RHI::Image    inSource,
-                                             RHI::Image    inDestination,
-                                             std::int32_t  inX,
-                                             std::int32_t  inY,
-                                             std::uint32_t inWidth,
-                                             std::uint32_t inHeight)
+        void VulkanRHICommandList::blitColor(
+            RHI::Image    inSource,
+            RHI::Image    inDestination,
+            std::int32_t  inX,
+            std::int32_t  inY,
+            std::uint32_t inWidth,
+            std::uint32_t inHeight
+        )
         {
             Renderer::VulkanRHIImageData* source = static_cast<VulkanRHIImageData*>(inSource.handle);
             Renderer::VulkanRHIImageData* dest   = static_cast<VulkanRHIImageData*>(inDestination.handle);
@@ -492,12 +502,14 @@ namespace Chicane
             region.dstOffsets[0]                 = vk::Offset3D(0, 0, 0);
             region.dstOffsets[1]                 = vk::Offset3D(dstExtentX, dstExtentY, 1);
 
-            m_commands.blitImage(source->info.instance,
-                                 vk::ImageLayout::eTransferSrcOptimal,
-                                 dest->info.instance,
-                                 vk::ImageLayout::eTransferDstOptimal,
-                                 region,
-                                 vk::Filter::eNearest);
+            m_commands.blitImage(
+                source->info.instance,
+                vk::ImageLayout::eTransferSrcOptimal,
+                dest->info.instance,
+                vk::ImageLayout::eTransferDstOptimal,
+                region,
+                vk::Filter::eNearest
+            );
 
             auto transition = [&](std::uint32_t          inLevel,
                                   vk::ImageLayout        inOldLayout,
@@ -520,25 +532,29 @@ namespace Chicane
                 barrier.subresourceRange.levelCount     = 1;
                 barrier.subresourceRange.baseArrayLayer = 0;
                 barrier.subresourceRange.layerCount     = 1;
-                m_commands.pipelineBarrier(inSourceStage,
-                                           inDestinationStage,
-                                           vk::DependencyFlags(),
-                                           nullptr,
-                                           nullptr,
-                                           barrier);
+                m_commands.pipelineBarrier(
+                    inSourceStage,
+                    inDestinationStage,
+                    vk::DependencyFlags(),
+                    nullptr,
+                    nullptr,
+                    barrier
+                );
             };
 
             std::uint32_t mipWidth  = static_cast<std::uint32_t>(dstExtentX);
             std::uint32_t mipHeight = static_cast<std::uint32_t>(dstExtentY);
             for (std::uint32_t level = 1; level < levels; level++)
             {
-                transition(level - 1,
-                           vk::ImageLayout::eTransferDstOptimal,
-                           vk::ImageLayout::eTransferSrcOptimal,
-                           vk::AccessFlagBits::eTransferWrite,
-                           vk::AccessFlagBits::eTransferRead,
-                           vk::PipelineStageFlagBits::eTransfer,
-                           vk::PipelineStageFlagBits::eTransfer);
+                transition(
+                    level - 1,
+                    vk::ImageLayout::eTransferDstOptimal,
+                    vk::ImageLayout::eTransferSrcOptimal,
+                    vk::AccessFlagBits::eTransferWrite,
+                    vk::AccessFlagBits::eTransferRead,
+                    vk::PipelineStageFlagBits::eTransfer,
+                    vk::PipelineStageFlagBits::eTransfer
+                );
 
                 const std::uint32_t nextWidth  = std::max(1u, mipWidth / 2);
                 const std::uint32_t nextHeight = std::max(1u, mipHeight / 2);
@@ -559,32 +575,38 @@ namespace Chicane
                 blit.dstOffsets[1] =
                     vk::Offset3D(static_cast<std::int32_t>(nextWidth), static_cast<std::int32_t>(nextHeight), 1);
 
-                m_commands.blitImage(dest->info.instance,
-                                     vk::ImageLayout::eTransferSrcOptimal,
-                                     dest->info.instance,
-                                     vk::ImageLayout::eTransferDstOptimal,
-                                     blit,
-                                     vk::Filter::eLinear);
+                m_commands.blitImage(
+                    dest->info.instance,
+                    vk::ImageLayout::eTransferSrcOptimal,
+                    dest->info.instance,
+                    vk::ImageLayout::eTransferDstOptimal,
+                    blit,
+                    vk::Filter::eLinear
+                );
 
-                transition(level - 1,
-                           vk::ImageLayout::eTransferSrcOptimal,
-                           vk::ImageLayout::eShaderReadOnlyOptimal,
-                           vk::AccessFlagBits::eTransferRead,
-                           vk::AccessFlagBits::eShaderRead,
-                           vk::PipelineStageFlagBits::eTransfer,
-                           vk::PipelineStageFlagBits::eFragmentShader);
+                transition(
+                    level - 1,
+                    vk::ImageLayout::eTransferSrcOptimal,
+                    vk::ImageLayout::eShaderReadOnlyOptimal,
+                    vk::AccessFlagBits::eTransferRead,
+                    vk::AccessFlagBits::eShaderRead,
+                    vk::PipelineStageFlagBits::eTransfer,
+                    vk::PipelineStageFlagBits::eFragmentShader
+                );
 
                 mipWidth  = nextWidth;
                 mipHeight = nextHeight;
             }
 
-            transition(levels - 1,
-                       vk::ImageLayout::eTransferDstOptimal,
-                       vk::ImageLayout::eShaderReadOnlyOptimal,
-                       vk::AccessFlagBits::eTransferWrite,
-                       vk::AccessFlagBits::eShaderRead,
-                       vk::PipelineStageFlagBits::eTransfer,
-                       vk::PipelineStageFlagBits::eFragmentShader);
+            transition(
+                levels - 1,
+                vk::ImageLayout::eTransferDstOptimal,
+                vk::ImageLayout::eShaderReadOnlyOptimal,
+                vk::AccessFlagBits::eTransferWrite,
+                vk::AccessFlagBits::eShaderRead,
+                vk::PipelineStageFlagBits::eTransfer,
+                vk::PipelineStageFlagBits::eFragmentShader
+            );
 
             m_device->rememberLayout(dest, vk::ImageLayout::eShaderReadOnlyOptimal);
             setLayout(source, vk::ImageLayout::eColorAttachmentOptimal);

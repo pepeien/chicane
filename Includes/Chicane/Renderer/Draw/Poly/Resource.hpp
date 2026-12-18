@@ -26,6 +26,10 @@ namespace Chicane
             using GlyphOutlines = std::vector<float>;
 
         public:
+            static constexpr inline const Draw::Id GlyphHeaderSize = 6;
+            static constexpr inline const Draw::Id GlyphCurveSize  = 6;
+
+        public:
             bool isEmpty() const;
             const Draws& getDraws() const;
             const Vertex::List& getVertices() const;
@@ -45,18 +49,14 @@ namespace Chicane
         private:
             String generateInternalReference(DrawPolyMode inMode, Draw::Id inId) const;
 
-        public:
-            static constexpr inline const Draw::Id GlyphHeaderSize = 6;
-            static constexpr inline const Draw::Id GlyphCurveSize  = 6;
-
         private:
-            Draws           m_draws    = {};
-            Vertex::List    m_vertices = {};
-            Vertex::Indices m_indices  = {};
+            Draws           m_draws             = {};
+            Vertex::List    m_vertices          = {};
+            Vertex::Indices m_indices           = {};
             std::size_t     m_stableVertexCount = 0;
             std::size_t     m_stableIndexCount  = 0;
-            Glyphs          m_glyphs        = {};
-            GlyphOutlines   m_glyphOutlines = {};
+            Glyphs          m_glyphs            = {};
+            GlyphOutlines   m_glyphOutlines     = {};
         };
     }
 }
