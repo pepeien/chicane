@@ -361,21 +361,6 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "run",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_WINDOW_RUN_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
                 "name": "isOpen",
                 "parameters": [],
                 "modifiers": [
@@ -603,6 +588,21 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_WINDOW_INIT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "run",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_WINDOW_RUN_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -920,6 +920,21 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_WINDOW_SETPOSITION_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "centralize",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_WINDOW_CENTRALIZE_DESCRIPTION"
             },
             {
                 "accessor": "public",
