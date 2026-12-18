@@ -15,10 +15,10 @@ namespace Chicane
         struct CHICANE_GRID ViewInputQueue
         {
         public:
-            using Events = std::array<ViewInputQueueEvent, CAPACITY>;
+            static constexpr std::size_t CAPACITY = 2048;
 
         public:
-            static constexpr std::size_t CAPACITY = 2048;
+            using Events = std::array<ViewInputQueueEvent, CAPACITY>;
 
         public:
             Events                   events = {};

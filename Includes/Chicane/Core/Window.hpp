@@ -49,9 +49,9 @@ namespace Chicane
         ~Window();
 
     public:
-        bool run();
         bool isOpen() const;
         bool hasInstance() const;
+
         // Status
         bool isFocused() const;
         bool focusesOnClick() const;
@@ -62,46 +62,64 @@ namespace Chicane
         std::unique_ptr<Window> spawn(const WindowSettings& inSettings);
         Window* parent() const;
         const std::vector<Window*>& children() const;
+
         // Lifecycle
         void init(const WindowSettings& inSettings);
+        bool run();
         void restart();
         void requestClose();
         std::uint32_t getId() const;
+
         // Settings
         void setTitle(const String& inTitle);
+
         void setIcon(const FileSystem::Path& inPath);
+
         const Vec<2, std::uint32_t>& getSize() const;
         void setSize(const Vec<2, std::uint32_t>& inValue);
         void setSize(int inWidth, int inHeight);
+
         const Vec<2, std::uint32_t>& getPosition() const;
         void setPosition(const Vec<2, std::uint32_t>& inValue);
         void setPosition(int inX, int inY);
+        void centralize();
+
         std::uint32_t getDisplay() const;
         void setDisplay(std::uint32_t inIndex);
+
         WindowType getType() const;
         void setType(WindowType inType);
+
         WindowBackend getBackend() const;
+
         void initInstance();
         void* getInstance() const; // SDL_Window*
         void destroyInstance();
+
         void switchFocus();
         void raise();
         void focus();
         void blur();
         void setFocusesOnClick(bool bInValue);
+
         void startTextInput();
         void stopTextInput();
+
         WindowCursor getCursor() const;
         void setCursor(WindowCursor inValue);
         void setMouseClip(const Bounds2D& inRect, bool bEnabled);
+
         void enableResizing(); // Windowed and WindowedBorderless
         void disableResizing();
+
         void minimize();
         void maximize();
         void restore();
         void close();
         void hide();
+
         void setMoveHitTest(const std::function<bool(int, int)>& inHitTest);
+
         // Event
         WindowEventSubscription watchEvent(
             WindowEventSubscription::NextCallback     inNext,
@@ -124,11 +142,13 @@ namespace Chicane
 
     private:
         bool hidesCursor() const;
+
         // Settings
         void refreshSize();
         void refreshPosition();
         void applyMoveHitTest();
         void maximizeToDisplay();
+
         // Helpers
         void emmitWarning(const String& inMessage);
         void emmitError(const String& inMessage);

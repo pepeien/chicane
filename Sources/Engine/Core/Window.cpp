@@ -26,7 +26,7 @@ namespace Chicane
 
     static std::unordered_map<std::uint32_t, Window*> g_windows;
     static Window*                                    g_current    = nullptr;
-    static int                                        g_sdlUsers   = 0;
+    static int                                        g_userCount  = 0;
     static bool                                       g_bWantsQuit = false;
 
     Window* Window::sFind(std::uint32_t inId)
@@ -161,7 +161,7 @@ namespace Chicane
           m_sizeObservable({}),
           m_backendObservable({})
     {
-        if (g_sdlUsers == 0)
+        if (g_userCount == 0)
         {
             SDL_SetHint(SDL_HINT_JOYSTICK_GAMEINPUT, "0");
             SDL_SetHint(SDL_HINT_JOYSTICK_GAMEINPUT_RAW, "0");
@@ -180,7 +180,7 @@ namespace Chicane
             }
         }
 
-        ++g_sdlUsers;
+        g_userCount++;
 
         if (!g_current)
         {
@@ -229,14 +229,16 @@ namespace Chicane
             }
 
             SDL_DestroyCursor(static_cast<SDL_Cursor*>(cursor));
+
             cursor = nullptr;
         }
 
-        --g_sdlUsers;
-        if (g_sdlUsers <= 0)
+        g_userCount--;
+        if (g_userCount <= 0)
         {
-            g_sdlUsers   = 0;
+            g_userCount  = 0;
             g_bWantsQuit = false;
+
             SDL_Quit();
         }
     }
@@ -269,33 +271,6 @@ namespace Chicane
         }
     }
 
-    std::unique_ptr<Window> Window::spawn(const WindowSettings& inSettings)
-    {
-        WindowSettings settings = inSettings;
-
-        if (settings.backend == WindowBackend::Undefined)
-        {
-            settings.backend = getBackend();
-        }
-
-        std::unique_ptr<Window> child = std::make_unique<Window>();
-        child->m_parent               = this;
-        m_children.push_back(child.get());
-        child->init(settings);
-
-        return child;
-    }
-
-    Window* Window::parent() const
-    {
-        return m_parent;
-    }
-
-    const std::vector<Window*>& Window::children() const
-    {
-        return m_children;
-    }
-
     bool Window::run()
     {
         CH_TRACER_SCOPE_NAMED("Input");
@@ -310,6 +285,34 @@ namespace Chicane
         drainWorker();
 
         return isOpen();
+    }
+
+    std::unique_ptr<Window> Window::spawn(const WindowSettings& inSettings)
+    {
+        WindowSettings settings = inSettings;
+
+        if (settings.backend == WindowBackend::Undefined)
+        {
+            settings.backend = getBackend();
+        }
+
+        std::unique_ptr<Window> child = std::make_unique<Window>();
+        child->m_parent               = this;
+
+        m_children.push_back(child.get());
+        child->init(settings);
+
+        return child;
+    }
+
+    Window* Window::parent() const
+    {
+        return m_parent;
+    }
+
+    const std::vector<Window*>& Window::children() const
+    {
+        return m_children;
     }
 
     bool Window::isOpen() const
@@ -579,6 +582,11 @@ namespace Chicane
 
         m_settings.position.x = inX;
         m_settings.position.y = inY;
+    }
+
+    void Window::centralize()
+    {
+        setPosition(SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
     }
 
     void Window::setTitle(const String& inTitle)

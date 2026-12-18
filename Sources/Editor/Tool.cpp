@@ -94,6 +94,7 @@ namespace Editor
             window->setType(Chicane::WindowType::WindowedBorderless);
             window->setFocusesOnClick(false);
             window->raise();
+            window->centralize();
         }
 
         inInstance.setView<HomeView>();
