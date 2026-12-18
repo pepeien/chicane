@@ -296,343 +296,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "isHdr",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_IMAGE_ISHDR_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "ImageVendor",
-                    "suffix": "",
-                    "path": "Core/Image/Vendor",
-                    "templates": []
-                },
-                "name": "getVendor",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_IMAGE_GETVENDOR_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "int",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "getFrameCount",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_IMAGE_GETFRAMECOUNT_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "int",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "getDelay",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "int",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inFrame"
-                    }
-                ],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_IMAGE_GETDELAY_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "const ",
-                    "name": "Pixels",
-                    "suffix": "",
-                    "path": "Core/Image",
-                    "templates": []
-                },
-                "name": "getPixels",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_IMAGE_GETPIXELS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "const ",
-                    "name": "Pixels",
-                    "suffix": "",
-                    "path": "Core/Image",
-                    "templates": []
-                },
-                "name": "getPixels",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "int",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inFrame"
-                    }
-                ],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_IMAGE_GETPIXELS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "const ",
-                    "name": "FloatPixels",
-                    "suffix": "",
-                    "path": "Core/Image",
-                    "templates": []
-                },
-                "name": "getFloatPixels",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_IMAGE_GETFLOATPIXELS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "blit",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "Pixels",
-                            "suffix": "",
-                            "path": "Core/Image",
-                            "templates": []
-                        },
-                        "name": "outPixels"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "int",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "outWidth"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "int",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "outHeight"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "int",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inFrame"
-                    }
-                ],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_IMAGE_BLIT_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "blitFloat",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "FloatPixels",
-                            "suffix": "",
-                            "path": "Core/Image",
-                            "templates": []
-                        },
-                        "name": "outPixels"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "int",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "outWidth"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "int",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "outHeight"
-                    }
-                ],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_IMAGE_BLITFLOAT_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "Raw",
-                    "suffix": "",
-                    "path": "Core/Image",
-                    "templates": []
-                },
-                "name": "encode",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_IMAGE_ENCODE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "std::uint32_t",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "getMemorySize",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_IMAGE_GETMEMORYSIZE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "flipHorizontally",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_IMAGE_FLIPHORIZONTALLY_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "flipVertically",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_IMAGE_FLIPVERTICALLY_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "rotateBy",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "float",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inAngle"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_IMAGE_ROTATEBY_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "ImageVendor",
                     "suffix": "",
                     "path": "Core/Image/Vendor",
@@ -1057,6 +720,343 @@
                     "static"
                 ],
                 "description": "CHICANE_IMAGE_SFLIPY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "isHdr",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_IMAGE_ISHDR_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "ImageVendor",
+                    "suffix": "",
+                    "path": "Core/Image/Vendor",
+                    "templates": []
+                },
+                "name": "getVendor",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_IMAGE_GETVENDOR_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "int",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "getFrameCount",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_IMAGE_GETFRAMECOUNT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "int",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "getDelay",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "int",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inFrame"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_IMAGE_GETDELAY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "Pixels",
+                    "suffix": "",
+                    "path": "Core/Image",
+                    "templates": []
+                },
+                "name": "getPixels",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_IMAGE_GETPIXELS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "Pixels",
+                    "suffix": "",
+                    "path": "Core/Image",
+                    "templates": []
+                },
+                "name": "getPixels",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "int",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inFrame"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_IMAGE_GETPIXELS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "FloatPixels",
+                    "suffix": "",
+                    "path": "Core/Image",
+                    "templates": []
+                },
+                "name": "getFloatPixels",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_IMAGE_GETFLOATPIXELS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "blit",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Pixels",
+                            "suffix": "",
+                            "path": "Core/Image",
+                            "templates": []
+                        },
+                        "name": "outPixels"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "int",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "outWidth"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "int",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "outHeight"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "int",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inFrame"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_IMAGE_BLIT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "blitFloat",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "FloatPixels",
+                            "suffix": "",
+                            "path": "Core/Image",
+                            "templates": []
+                        },
+                        "name": "outPixels"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "int",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "outWidth"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "int",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "outHeight"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_IMAGE_BLITFLOAT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Raw",
+                    "suffix": "",
+                    "path": "Core/Image",
+                    "templates": []
+                },
+                "name": "encode",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_IMAGE_ENCODE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "std::uint32_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "getMemorySize",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_IMAGE_GETMEMORYSIZE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "flipHorizontally",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_IMAGE_FLIPHORIZONTALLY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "flipVertically",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_IMAGE_FLIPVERTICALLY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "rotateBy",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "float",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inAngle"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_IMAGE_ROTATEBY_DESCRIPTION"
             },
             {
                 "accessor": "protected",

@@ -31,23 +31,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "String",
-                    "suffix": "",
-                    "path": "Core/String",
-                    "templates": []
-                },
-                "name": "textureId",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_BOX_ASSETPREVIEW_TEXTUREID_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "bool",
                     "suffix": "",
                     "path": "",
@@ -823,6 +806,23 @@
                     "static"
                 ],
                 "description": "CHICANE_BOX_ASSETPREVIEW_SREAD_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "textureId",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_BOX_ASSETPREVIEW_TEXTUREID_DESCRIPTION"
             },
             {
                 "accessor": "public",

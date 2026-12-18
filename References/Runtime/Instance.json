@@ -239,6 +239,124 @@
                 "return": {
                     "prefix": "",
                     "name": "Instance",
+                    "suffix": "*",
+                    "path": "Runtime/Instance",
+                    "templates": []
+                },
+                "name": "sStarting",
+                "parameters": [],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_INSTANCE_SSTARTING_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "sRegister",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Instance",
+                            "suffix": "*",
+                            "path": "Runtime/Instance",
+                            "templates": []
+                        },
+                        "name": "inInstance"
+                    }
+                ],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_INSTANCE_SREGISTER_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "sUnregister",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Instance",
+                            "suffix": "*",
+                            "path": "Runtime/Instance",
+                            "templates": []
+                        },
+                        "name": "inInstance"
+                    }
+                ],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_INSTANCE_SUNREGISTER_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "sFrameAll",
+                "parameters": [],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_INSTANCE_SFRAMEALL_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "sStopOthers",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Instance",
+                            "suffix": "*",
+                            "path": "Runtime/Instance",
+                            "templates": []
+                        },
+                        "name": "inKeep"
+                    }
+                ],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_INSTANCE_SSTOPOTHERS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Instance",
                     "suffix": "&",
                     "path": "Runtime/Instance",
                     "templates": []
@@ -1557,23 +1675,6 @@
                 "description": "CHICANE_INSTANCE_PUSHTRACE_DESCRIPTION"
             },
             {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "Instance",
-                    "suffix": "*",
-                    "path": "Runtime/Instance",
-                    "templates": []
-                },
-                "name": "sStarting",
-                "parameters": [],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_INSTANCE_SSTARTING_DESCRIPTION"
-            },
-            {
                 "accessor": "private",
                 "type": "standard",
                 "return": {
@@ -2492,107 +2593,6 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_INSTANCE_BUILDUICOMMANDS_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "sRegister",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "Instance",
-                            "suffix": "*",
-                            "path": "Runtime/Instance",
-                            "templates": []
-                        },
-                        "name": "inInstance"
-                    }
-                ],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_INSTANCE_SREGISTER_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "sUnregister",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "Instance",
-                            "suffix": "*",
-                            "path": "Runtime/Instance",
-                            "templates": []
-                        },
-                        "name": "inInstance"
-                    }
-                ],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_INSTANCE_SUNREGISTER_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "sFrameAll",
-                "parameters": [],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_INSTANCE_SFRAMEALL_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "sStopOthers",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "Instance",
-                            "suffix": "*",
-                            "path": "Runtime/Instance",
-                            "templates": []
-                        },
-                        "name": "inKeep"
-                    }
-                ],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_INSTANCE_SSTOPOTHERS_DESCRIPTION"
             }
         ],
         "members": [

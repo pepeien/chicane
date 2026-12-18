@@ -309,6 +309,190 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "Stringifier",
+                    "suffix": "",
+                    "path": "Core/Reflection/Type/Info",
+                    "templates": []
+                },
+                "name": "sMakeStringifier",
+                "parameters": [],
+                "modifiers": [
+                    "static",
+                    "inline"
+                ],
+                "description": "CHICANE_REFLECTIONTYPEINFO_SMAKESTRINGIFIER_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "AnyStringifier",
+                    "suffix": "",
+                    "path": "Core/Reflection/Type/Info",
+                    "templates": []
+                },
+                "name": "sMakeAnyStringifier",
+                "parameters": [],
+                "modifiers": [
+                    "static",
+                    "inline"
+                ],
+                "description": "CHICANE_REFLECTIONTYPEINFO_SMAKEANYSTRINGIFIER_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "AnyUnpacker",
+                    "suffix": "",
+                    "path": "Core/Reflection/Type/Info",
+                    "templates": []
+                },
+                "name": "sMakeAnyUnpacker",
+                "parameters": [],
+                "modifiers": [
+                    "static",
+                    "inline"
+                ],
+                "description": "CHICANE_REFLECTIONTYPEINFO_SMAKEANYUNPACKER_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "sStringify",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "void",
+                            "suffix": "*",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inInstance"
+                    }
+                ],
+                "modifiers": [
+                    "static",
+                    "inline"
+                ],
+                "description": "CHICANE_REFLECTIONTYPEINFO_SSTRINGIFY_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "sStringifyAny",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "std::any",
+                            "suffix": "&",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inValue"
+                    }
+                ],
+                "modifiers": [
+                    "static",
+                    "inline"
+                ],
+                "description": "CHICANE_REFLECTIONTYPEINFO_SSTRINGIFYANY_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Stringifier",
+                    "suffix": "",
+                    "path": "Core/Reflection/Type/Info",
+                    "templates": []
+                },
+                "name": "sMakeStringifier",
+                "parameters": [],
+                "modifiers": [
+                    "static",
+                    "inline"
+                ],
+                "description": "CHICANE_REFLECTIONTYPEINFO_SMAKESTRINGIFIER_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Stringifier",
+                    "suffix": "",
+                    "path": "Core/Reflection/Type/Info",
+                    "templates": []
+                },
+                "name": "sMakeStringifier",
+                "parameters": [],
+                "modifiers": [
+                    "static",
+                    "inline"
+                ],
+                "description": "CHICANE_REFLECTIONTYPEINFO_SMAKESTRINGIFIER_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "AnyStringifier",
+                    "suffix": "",
+                    "path": "Core/Reflection/Type/Info",
+                    "templates": []
+                },
+                "name": "sMakeAnyStringifier",
+                "parameters": [],
+                "modifiers": [
+                    "static",
+                    "inline"
+                ],
+                "description": "CHICANE_REFLECTIONTYPEINFO_SMAKEANYSTRINGIFIER_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "AnyStringifier",
+                    "suffix": "",
+                    "path": "Core/Reflection/Type/Info",
+                    "templates": []
+                },
+                "name": "sMakeAnyStringifier",
+                "parameters": [],
+                "modifiers": [
+                    "static",
+                    "inline"
+                ],
+                "description": "CHICANE_REFLECTIONTYPEINFO_SMAKEANYSTRINGIFIER_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "bool",
                     "suffix": "",
                     "path": "",
@@ -593,190 +777,6 @@
                     "const"
                 ],
                 "description": "CHICANE_REFLECTIONTYPEINFO_CREATE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "Stringifier",
-                    "suffix": "",
-                    "path": "Core/Reflection/Type/Info",
-                    "templates": []
-                },
-                "name": "sMakeStringifier",
-                "parameters": [],
-                "modifiers": [
-                    "static",
-                    "inline"
-                ],
-                "description": "CHICANE_REFLECTIONTYPEINFO_SMAKESTRINGIFIER_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "AnyStringifier",
-                    "suffix": "",
-                    "path": "Core/Reflection/Type/Info",
-                    "templates": []
-                },
-                "name": "sMakeAnyStringifier",
-                "parameters": [],
-                "modifiers": [
-                    "static",
-                    "inline"
-                ],
-                "description": "CHICANE_REFLECTIONTYPEINFO_SMAKEANYSTRINGIFIER_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "AnyUnpacker",
-                    "suffix": "",
-                    "path": "Core/Reflection/Type/Info",
-                    "templates": []
-                },
-                "name": "sMakeAnyUnpacker",
-                "parameters": [],
-                "modifiers": [
-                    "static",
-                    "inline"
-                ],
-                "description": "CHICANE_REFLECTIONTYPEINFO_SMAKEANYUNPACKER_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "String",
-                    "suffix": "",
-                    "path": "Core/String",
-                    "templates": []
-                },
-                "name": "sStringify",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "void",
-                            "suffix": "*",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inInstance"
-                    }
-                ],
-                "modifiers": [
-                    "static",
-                    "inline"
-                ],
-                "description": "CHICANE_REFLECTIONTYPEINFO_SSTRINGIFY_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "String",
-                    "suffix": "",
-                    "path": "Core/String",
-                    "templates": []
-                },
-                "name": "sStringifyAny",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "std::any",
-                            "suffix": "&",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inValue"
-                    }
-                ],
-                "modifiers": [
-                    "static",
-                    "inline"
-                ],
-                "description": "CHICANE_REFLECTIONTYPEINFO_SSTRINGIFYANY_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "Stringifier",
-                    "suffix": "",
-                    "path": "Core/Reflection/Type/Info",
-                    "templates": []
-                },
-                "name": "sMakeStringifier",
-                "parameters": [],
-                "modifiers": [
-                    "static",
-                    "inline"
-                ],
-                "description": "CHICANE_REFLECTIONTYPEINFO_SMAKESTRINGIFIER_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "Stringifier",
-                    "suffix": "",
-                    "path": "Core/Reflection/Type/Info",
-                    "templates": []
-                },
-                "name": "sMakeStringifier",
-                "parameters": [],
-                "modifiers": [
-                    "static",
-                    "inline"
-                ],
-                "description": "CHICANE_REFLECTIONTYPEINFO_SMAKESTRINGIFIER_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "AnyStringifier",
-                    "suffix": "",
-                    "path": "Core/Reflection/Type/Info",
-                    "templates": []
-                },
-                "name": "sMakeAnyStringifier",
-                "parameters": [],
-                "modifiers": [
-                    "static",
-                    "inline"
-                ],
-                "description": "CHICANE_REFLECTIONTYPEINFO_SMAKEANYSTRINGIFIER_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "AnyStringifier",
-                    "suffix": "",
-                    "path": "Core/Reflection/Type/Info",
-                    "templates": []
-                },
-                "name": "sMakeAnyStringifier",
-                "parameters": [],
-                "modifiers": [
-                    "static",
-                    "inline"
-                ],
-                "description": "CHICANE_REFLECTIONTYPEINFO_SMAKEANYSTRINGIFIER_DESCRIPTION"
             }
         ],
         "members": [

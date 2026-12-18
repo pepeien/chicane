@@ -164,146 +164,6 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "toPosition",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "Mat4",
-                            "suffix": "&",
-                            "path": "Core/Math/Mat/Mat4",
-                            "templates": []
-                        },
-                        "name": "inView"
-                    },
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "Mat4",
-                            "suffix": "&",
-                            "path": "Core/Math/Mat/Mat4",
-                            "templates": []
-                        },
-                        "name": "inProjection"
-                    },
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "Vec2",
-                            "suffix": "&",
-                            "path": "Core/Math/Vec/Vec2",
-                            "templates": []
-                        },
-                        "name": "inViewport"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "Vec2",
-                            "suffix": "&",
-                            "path": "Core/Math/Vec/Vec2",
-                            "templates": []
-                        },
-                        "name": "outPosition"
-                    }
-                ],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_MAT4_TOPOSITION_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "Vec3",
-                    "suffix": "",
-                    "path": "Core/Math/Vec/Vec3",
-                    "templates": []
-                },
-                "name": "getTranslation",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_MAT4_GETTRANSLATION_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "Mat4",
-                    "suffix": "",
-                    "path": "Core/Math/Mat/Mat4",
-                    "templates": []
-                },
-                "name": "inverse",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_MAT4_INVERSE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "Vec2",
-                    "suffix": "",
-                    "path": "Core/Math/Vec/Vec2",
-                    "templates": []
-                },
-                "name": "toPosition",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "Mat4",
-                            "suffix": "&",
-                            "path": "Core/Math/Mat/Mat4",
-                            "templates": []
-                        },
-                        "name": "inView"
-                    },
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "Mat4",
-                            "suffix": "&",
-                            "path": "Core/Math/Mat/Mat4",
-                            "templates": []
-                        },
-                        "name": "inProjection"
-                    },
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "Vec2",
-                            "suffix": "&",
-                            "path": "Core/Math/Vec/Vec2",
-                            "templates": []
-                        },
-                        "name": "inViewport"
-                    }
-                ],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_MAT4_TOPOSITION_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
                 "name": "sToPosition",
                 "parameters": [
                     {
@@ -742,6 +602,146 @@
                     "inline"
                 ],
                 "description": "CHICANE_MAT4_SLOOKAT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "toPosition",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Mat4",
+                            "suffix": "&",
+                            "path": "Core/Math/Mat/Mat4",
+                            "templates": []
+                        },
+                        "name": "inView"
+                    },
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Mat4",
+                            "suffix": "&",
+                            "path": "Core/Math/Mat/Mat4",
+                            "templates": []
+                        },
+                        "name": "inProjection"
+                    },
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Vec2",
+                            "suffix": "&",
+                            "path": "Core/Math/Vec/Vec2",
+                            "templates": []
+                        },
+                        "name": "inViewport"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Vec2",
+                            "suffix": "&",
+                            "path": "Core/Math/Vec/Vec2",
+                            "templates": []
+                        },
+                        "name": "outPosition"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_MAT4_TOPOSITION_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Vec3",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec3",
+                    "templates": []
+                },
+                "name": "getTranslation",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_MAT4_GETTRANSLATION_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Mat4",
+                    "suffix": "",
+                    "path": "Core/Math/Mat/Mat4",
+                    "templates": []
+                },
+                "name": "inverse",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_MAT4_INVERSE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Vec2",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec2",
+                    "templates": []
+                },
+                "name": "toPosition",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Mat4",
+                            "suffix": "&",
+                            "path": "Core/Math/Mat/Mat4",
+                            "templates": []
+                        },
+                        "name": "inView"
+                    },
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Mat4",
+                            "suffix": "&",
+                            "path": "Core/Math/Mat/Mat4",
+                            "templates": []
+                        },
+                        "name": "inProjection"
+                    },
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Vec2",
+                            "suffix": "&",
+                            "path": "Core/Math/Vec/Vec2",
+                            "templates": []
+                        },
+                        "name": "inViewport"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_MAT4_TOPOSITION_DESCRIPTION"
             }
         ],
         "members": [

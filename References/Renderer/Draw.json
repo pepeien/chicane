@@ -55,6 +55,38 @@
         "members": [
             {
                 "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "Id",
+                    "suffix": "",
+                    "path": "Renderer/Draw",
+                    "templates": []
+                },
+                "name": "InvalidId",
+                "description": "CHICANE_RENDERER_DRAW_INVALIDID_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "InvalidReference",
+                "description": "CHICANE_RENDERER_DRAW_INVALIDREFERENCE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
                 "modifiers": [],
                 "type": {
                     "prefix": "",
@@ -91,38 +123,6 @@
                 },
                 "name": "reference",
                 "description": "CHICANE_RENDERER_DRAW_REFERENCE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [
-                    "static",
-                    "constexpr"
-                ],
-                "type": {
-                    "prefix": "const ",
-                    "name": "Id",
-                    "suffix": "",
-                    "path": "Renderer/Draw",
-                    "templates": []
-                },
-                "name": "InvalidId",
-                "description": "CHICANE_RENDERER_DRAW_INVALIDID_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [
-                    "static",
-                    "constexpr"
-                ],
-                "type": {
-                    "prefix": "const ",
-                    "name": "char",
-                    "suffix": "*",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "InvalidReference",
-                "description": "CHICANE_RENDERER_DRAW_INVALIDREFERENCE_DESCRIPTION"
             }
         ],
         "description": "CHICANE_RENDERER_DRAW_DESCRIPTION"

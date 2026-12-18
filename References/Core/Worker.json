@@ -67,32 +67,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "enqueue",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "Job",
-                            "suffix": "",
-                            "path": "Core/Worker",
-                            "templates": []
-                        },
-                        "name": "inJob"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_WORKER_ENQUEUE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "Worker",
                     "suffix": "&",
                     "path": "Core/Worker",
@@ -133,6 +107,32 @@
                     "static"
                 ],
                 "description": "CHICANE_WORKER_SSUBMIT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "enqueue",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Job",
+                            "suffix": "",
+                            "path": "Core/Worker",
+                            "templates": []
+                        },
+                        "name": "inJob"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_WORKER_ENQUEUE_DESCRIPTION"
             },
             {
                 "accessor": "private",

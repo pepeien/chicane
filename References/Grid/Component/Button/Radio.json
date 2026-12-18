@@ -298,58 +298,6 @@
         "members": [
             {
                 "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsChecked",
-                "description": "CHICANE_GRID_BUTTONRADIO_BISCHECKED_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "String",
-                    "suffix": "",
-                    "path": "Core/String",
-                    "templates": []
-                },
-                "name": "group",
-                "description": "CHICANE_GRID_BUTTONRADIO_GROUP_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "String",
-                    "suffix": "",
-                    "path": "Core/String",
-                    "templates": []
-                },
-                "name": "value",
-                "description": "CHICANE_GRID_BUTTONRADIO_VALUE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "String",
-                    "suffix": "",
-                    "path": "Core/String",
-                    "templates": []
-                },
-                "name": "checkState",
-                "description": "CHICANE_GRID_BUTTONRADIO_CHECKSTATE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
                 "modifiers": [
                     "static",
                     "constexpr"
@@ -459,6 +407,58 @@
                 },
                 "name": "STATE_IDLE",
                 "description": "CHICANE_GRID_BUTTONRADIO_STATE_IDLE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bIsChecked",
+                "description": "CHICANE_GRID_BUTTONRADIO_BISCHECKED_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "group",
+                "description": "CHICANE_GRID_BUTTONRADIO_GROUP_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "value",
+                "description": "CHICANE_GRID_BUTTONRADIO_VALUE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "checkState",
+                "description": "CHICANE_GRID_BUTTONRADIO_CHECKSTATE_DESCRIPTION"
             },
             {
                 "accessor": "private",

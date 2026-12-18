@@ -83,6 +83,24 @@
                 "accessor": "public",
                 "type": "standard",
                 "return": {
+                    "prefix": "const ",
+                    "name": "StyleFile",
+                    "suffix": "&",
+                    "path": "Grid/Style/File",
+                    "templates": []
+                },
+                "name": "sEmpty",
+                "parameters": [],
+                "modifiers": [
+                    "static",
+                    "inline"
+                ],
+                "description": "CHICANE_GRID_STYLEFILE_SEMPTY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
                     "prefix": "",
                     "name": "bool",
                     "suffix": "",
@@ -509,24 +527,6 @@
                     "const"
                 ],
                 "description": "CHICANE_GRID_STYLEFILE_GETKEYFRAMES_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "const ",
-                    "name": "StyleFile",
-                    "suffix": "&",
-                    "path": "Grid/Style/File",
-                    "templates": []
-                },
-                "name": "sEmpty",
-                "parameters": [],
-                "modifiers": [
-                    "static",
-                    "inline"
-                ],
-                "description": "CHICANE_GRID_STYLEFILE_SEMPTY_DESCRIPTION"
             },
             {
                 "accessor": "private",

@@ -31,6 +31,24 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "PreviewService",
+                    "suffix": "&",
+                    "path": "Runtime/Preview/Service",
+                    "templates": []
+                },
+                "name": "sInstance",
+                "parameters": [],
+                "modifiers": [
+                    "static",
+                    "inline"
+                ],
+                "description": "CHICANE_PREVIEWSERVICE_SINSTANCE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "void",
                     "suffix": "",
                     "path": "",
@@ -547,24 +565,6 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_PREVIEWSERVICE_SPAWNMESHACTOR_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "PreviewService",
-                    "suffix": "&",
-                    "path": "Runtime/Preview/Service",
-                    "templates": []
-                },
-                "name": "sInstance",
-                "parameters": [],
-                "modifiers": [
-                    "static",
-                    "inline"
-                ],
-                "description": "CHICANE_PREVIEWSERVICE_SINSTANCE_DESCRIPTION"
             },
             {
                 "accessor": "private",

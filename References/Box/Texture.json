@@ -57,6 +57,23 @@
                 "accessor": "public",
                 "type": "standard",
                 "return": {
+                    "prefix": "const ",
+                    "name": "Texture",
+                    "suffix": "*",
+                    "path": "Box/Texture",
+                    "templates": []
+                },
+                "name": "sGetDefault",
+                "parameters": [],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_BOX_TEXTURE_SGETDEFAULT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
                     "prefix": "",
                     "name": "bool",
                     "suffix": "",
@@ -419,23 +436,6 @@
                     "const"
                 ],
                 "description": "CHICANE_BOX_TEXTURE_GETFRAMEID_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "const ",
-                    "name": "Texture",
-                    "suffix": "*",
-                    "path": "Box/Texture",
-                    "templates": []
-                },
-                "name": "sGetDefault",
-                "parameters": [],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_BOX_TEXTURE_SGETDEFAULT_DESCRIPTION"
             },
             {
                 "accessor": "private",

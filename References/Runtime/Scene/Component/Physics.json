@@ -47,6 +47,34 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "dispatchContacts",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Kerb::Engine",
+                            "suffix": "&",
+                            "path": "Kerb/Engine",
+                            "templates": []
+                        },
+                        "name": "inKerb"
+                    }
+                ],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_CPHYSICS_DISPATCHCONTACTS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "bool",
                     "suffix": "",
                     "path": "",
@@ -866,34 +894,6 @@
                     "const"
                 ],
                 "description": "CHICANE_CPHYSICS_MAKEBODYTRANSFORM_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "dispatchContacts",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "Kerb::Engine",
-                            "suffix": "&",
-                            "path": "Kerb/Engine",
-                            "templates": []
-                        },
-                        "name": "inKerb"
-                    }
-                ],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_CPHYSICS_DISPATCHCONTACTS_DESCRIPTION"
             }
         ],
         "members": [

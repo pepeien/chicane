@@ -63,6 +63,62 @@
                     "path": "Box/Font/Vendor",
                     "templates": []
                 },
+                "name": "sParseVendor",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "String",
+                            "suffix": "&",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        "name": "inValue"
+                    }
+                ],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_BOX_FONT_SPARSEVENDOR_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "String",
+                    "suffix": "&",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "sGetVendorExtension",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "FontVendor",
+                            "suffix": "",
+                            "path": "Box/Font/Vendor",
+                            "templates": []
+                        },
+                        "name": "inValue"
+                    }
+                ],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_BOX_FONT_SGETVENDOREXTENSION_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "FontVendor",
+                    "suffix": "",
+                    "path": "Box/Font/Vendor",
+                    "templates": []
+                },
                 "name": "getVendor",
                 "parameters": [],
                 "modifiers": [
@@ -243,62 +299,6 @@
                     "const"
                 ],
                 "description": "CHICANE_BOX_FONT_GETINSTANCES_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "FontVendor",
-                    "suffix": "",
-                    "path": "Box/Font/Vendor",
-                    "templates": []
-                },
-                "name": "sParseVendor",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "String",
-                            "suffix": "&",
-                            "path": "Core/String",
-                            "templates": []
-                        },
-                        "name": "inValue"
-                    }
-                ],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_BOX_FONT_SPARSEVENDOR_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "const ",
-                    "name": "String",
-                    "suffix": "&",
-                    "path": "Core/String",
-                    "templates": []
-                },
-                "name": "sGetVendorExtension",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "FontVendor",
-                            "suffix": "",
-                            "path": "Box/Font/Vendor",
-                            "templates": []
-                        },
-                        "name": "inValue"
-                    }
-                ],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_BOX_FONT_SGETVENDOREXTENSION_DESCRIPTION"
             },
             {
                 "accessor": "private",

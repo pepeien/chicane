@@ -621,6 +621,120 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "Vec4",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec4",
+                    "templates": []
+                },
+                "name": "sZero",
+                "parameters": [],
+                "modifiers": [
+                    "static",
+                    "inline",
+                    "constexpr"
+                ],
+                "description": "CHICANE_VEC4_SZERO_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Vec4",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec4",
+                    "templates": []
+                },
+                "name": "sOne",
+                "parameters": [],
+                "modifiers": [
+                    "static",
+                    "inline",
+                    "constexpr"
+                ],
+                "description": "CHICANE_VEC4_SONE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Vec4",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec4",
+                    "templates": []
+                },
+                "name": "sRight",
+                "parameters": [],
+                "modifiers": [
+                    "static",
+                    "inline",
+                    "constexpr"
+                ],
+                "description": "CHICANE_VEC4_SRIGHT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Vec4",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec4",
+                    "templates": []
+                },
+                "name": "sForward",
+                "parameters": [],
+                "modifiers": [
+                    "static",
+                    "inline",
+                    "constexpr"
+                ],
+                "description": "CHICANE_VEC4_SFORWARD_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Vec4",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec4",
+                    "templates": []
+                },
+                "name": "sUp",
+                "parameters": [],
+                "modifiers": [
+                    "static",
+                    "inline",
+                    "constexpr"
+                ],
+                "description": "CHICANE_VEC4_SUP_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Vec4",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec4",
+                    "templates": []
+                },
+                "name": "sSentinel",
+                "parameters": [],
+                "modifiers": [
+                    "static",
+                    "inline",
+                    "constexpr"
+                ],
+                "description": "CHICANE_VEC4_SSENTINEL_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "",
                     "suffix": "",
                     "path": "",
@@ -864,120 +978,6 @@
                     "const"
                 ],
                 "description": "CHICANE_VEC4_TOSTRING_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "Vec4",
-                    "suffix": "",
-                    "path": "Core/Math/Vec/Vec4",
-                    "templates": []
-                },
-                "name": "sZero",
-                "parameters": [],
-                "modifiers": [
-                    "static",
-                    "inline",
-                    "constexpr"
-                ],
-                "description": "CHICANE_VEC4_SZERO_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "Vec4",
-                    "suffix": "",
-                    "path": "Core/Math/Vec/Vec4",
-                    "templates": []
-                },
-                "name": "sOne",
-                "parameters": [],
-                "modifiers": [
-                    "static",
-                    "inline",
-                    "constexpr"
-                ],
-                "description": "CHICANE_VEC4_SONE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "Vec4",
-                    "suffix": "",
-                    "path": "Core/Math/Vec/Vec4",
-                    "templates": []
-                },
-                "name": "sRight",
-                "parameters": [],
-                "modifiers": [
-                    "static",
-                    "inline",
-                    "constexpr"
-                ],
-                "description": "CHICANE_VEC4_SRIGHT_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "Vec4",
-                    "suffix": "",
-                    "path": "Core/Math/Vec/Vec4",
-                    "templates": []
-                },
-                "name": "sForward",
-                "parameters": [],
-                "modifiers": [
-                    "static",
-                    "inline",
-                    "constexpr"
-                ],
-                "description": "CHICANE_VEC4_SFORWARD_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "Vec4",
-                    "suffix": "",
-                    "path": "Core/Math/Vec/Vec4",
-                    "templates": []
-                },
-                "name": "sUp",
-                "parameters": [],
-                "modifiers": [
-                    "static",
-                    "inline",
-                    "constexpr"
-                ],
-                "description": "CHICANE_VEC4_SUP_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "Vec4",
-                    "suffix": "",
-                    "path": "Core/Math/Vec/Vec4",
-                    "templates": []
-                },
-                "name": "sSentinel",
-                "parameters": [],
-                "modifiers": [
-                    "static",
-                    "inline",
-                    "constexpr"
-                ],
-                "description": "CHICANE_VEC4_SSENTINEL_DESCRIPTION"
             }
         ],
         "members": [

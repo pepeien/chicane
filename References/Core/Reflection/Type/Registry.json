@@ -111,21 +111,6 @@
         ],
         "functions": [
             {
-                "accessor": "private",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "ReflectionTypeRegistry",
-                    "suffix": "&",
-                    "path": "Core/Reflection/Type/Registry",
-                    "templates": []
-                },
-                "name": "operator=",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_REFLECTIONTYPEREGISTRY_OPERATOR=_DESCRIPTION"
-            },
-            {
                 "accessor": "public",
                 "type": "standard",
                 "return": {
@@ -141,6 +126,21 @@
                     "static"
                 ],
                 "description": "CHICANE_REFLECTIONTYPEREGISTRY_SINSTANCE_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "ReflectionTypeRegistry",
+                    "suffix": "&",
+                    "path": "Core/Reflection/Type/Registry",
+                    "templates": []
+                },
+                "name": "operator=",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_REFLECTIONTYPEREGISTRY_OPERATOR=_DESCRIPTION"
             },
             {
                 "accessor": "public",

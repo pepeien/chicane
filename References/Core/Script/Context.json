@@ -89,6 +89,34 @@
                 "return": {
                     "prefix": "",
                     "name": "Context",
+                    "suffix": "*",
+                    "path": "Core/Script/Context",
+                    "templates": []
+                },
+                "name": "sFrom",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "lua_State",
+                            "suffix": "*",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inState"
+                    }
+                ],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_SCRIPT_CONTEXT_SFROM_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Context",
                     "suffix": "&",
                     "path": "Core/Script/Context",
                     "templates": []
@@ -483,34 +511,6 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_SCRIPT_CONTEXT_REPORTERROR_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "Context",
-                    "suffix": "*",
-                    "path": "Core/Script/Context",
-                    "templates": []
-                },
-                "name": "sFrom",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "lua_State",
-                            "suffix": "*",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inState"
-                    }
-                ],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_SCRIPT_CONTEXT_SFROM_DESCRIPTION"
             },
             {
                 "accessor": "private",

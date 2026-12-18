@@ -63,6 +63,107 @@
                     "path": "Box/Model/Vendor",
                     "templates": []
                 },
+                "name": "sParseVendor",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "String",
+                            "suffix": "&",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        "name": "inValue"
+                    }
+                ],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_BOX_MODEL_SPARSEVENDOR_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "String",
+                    "suffix": "&",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "sGetVendorExtension",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "ModelVendor",
+                            "suffix": "",
+                            "path": "Box/Model/Vendor",
+                            "templates": []
+                        },
+                        "name": "inValue"
+                    }
+                ],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_BOX_MODEL_SGETVENDOREXTENSION_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "Model",
+                    "suffix": "*",
+                    "path": "Box/Model",
+                    "templates": []
+                },
+                "name": "sGetDefault",
+                "parameters": [],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_BOX_MODEL_SGETDEFAULT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "sGenerateTangents",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "ModelParsed",
+                            "suffix": "&",
+                            "path": "Box/Model/Parsed",
+                            "templates": []
+                        },
+                        "name": "outModel"
+                    }
+                ],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_BOX_MODEL_SGENERATETANGENTS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "ModelVendor",
+                    "suffix": "",
+                    "path": "Box/Model/Vendor",
+                    "templates": []
+                },
                 "name": "getVendor",
                 "parameters": [],
                 "modifiers": [
@@ -272,107 +373,6 @@
                     "const"
                 ],
                 "description": "CHICANE_BOX_MODEL_GETUNIQUEID_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "ModelVendor",
-                    "suffix": "",
-                    "path": "Box/Model/Vendor",
-                    "templates": []
-                },
-                "name": "sParseVendor",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "String",
-                            "suffix": "&",
-                            "path": "Core/String",
-                            "templates": []
-                        },
-                        "name": "inValue"
-                    }
-                ],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_BOX_MODEL_SPARSEVENDOR_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "const ",
-                    "name": "String",
-                    "suffix": "&",
-                    "path": "Core/String",
-                    "templates": []
-                },
-                "name": "sGetVendorExtension",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "ModelVendor",
-                            "suffix": "",
-                            "path": "Box/Model/Vendor",
-                            "templates": []
-                        },
-                        "name": "inValue"
-                    }
-                ],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_BOX_MODEL_SGETVENDOREXTENSION_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "const ",
-                    "name": "Model",
-                    "suffix": "*",
-                    "path": "Box/Model",
-                    "templates": []
-                },
-                "name": "sGetDefault",
-                "parameters": [],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_BOX_MODEL_SGETDEFAULT_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "sGenerateTangents",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "ModelParsed",
-                            "suffix": "&",
-                            "path": "Box/Model/Parsed",
-                            "templates": []
-                        },
-                        "name": "outModel"
-                    }
-                ],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_BOX_MODEL_SGENERATETANGENTS_DESCRIPTION"
             },
             {
                 "accessor": "private",

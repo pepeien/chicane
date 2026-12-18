@@ -290,45 +290,6 @@
         "members": [
             {
                 "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsLooping",
-                "description": "CHICANE_SMOKE_SYSTEM_BISLOOPING_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "String",
-                    "suffix": "",
-                    "path": "Core/String",
-                    "templates": []
-                },
-                "name": "name",
-                "description": "CHICANE_SMOKE_SYSTEM_NAME_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "float",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "duration",
-                "description": "CHICANE_SMOKE_SYSTEM_DURATION_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
                 "modifiers": [
                     "static",
                     "constexpr"
@@ -390,6 +351,45 @@
                 },
                 "name": "LOOPING_ATTRIBUTE_NAME",
                 "description": "CHICANE_SMOKE_SYSTEM_LOOPING_ATTRIBUTE_NAME_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bIsLooping",
+                "description": "CHICANE_SMOKE_SYSTEM_BISLOOPING_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "name",
+                "description": "CHICANE_SMOKE_SYSTEM_NAME_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "duration",
+                "description": "CHICANE_SMOKE_SYSTEM_DURATION_DESCRIPTION"
             },
             {
                 "accessor": "private",

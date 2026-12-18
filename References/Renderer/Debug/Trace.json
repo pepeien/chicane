@@ -33,6 +33,22 @@
         "members": [
             {
                 "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "DEFAULT_DURATION",
+                "description": "CHICANE_RENDERER_DEBUG_TRACE_DEFAULT_DURATION_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
                 "modifiers": [],
                 "type": {
                     "prefix": "",
@@ -82,22 +98,6 @@
                 },
                 "name": "expireAt",
                 "description": "CHICANE_RENDERER_DEBUG_TRACE_EXPIREAT_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [
-                    "static",
-                    "constexpr"
-                ],
-                "type": {
-                    "prefix": "const ",
-                    "name": "float",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "DEFAULT_DURATION",
-                "description": "CHICANE_RENDERER_DEBUG_TRACE_DEFAULT_DURATION_DESCRIPTION"
             }
         ],
         "description": "CHICANE_RENDERER_DEBUG_TRACE_DESCRIPTION"

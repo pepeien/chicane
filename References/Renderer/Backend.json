@@ -71,6 +71,34 @@
         ],
         "functions": [
             {
+                "accessor": "protected",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "isViewTargetLayer",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Layer",
+                            "suffix": "*",
+                            "path": "Renderer/Layer",
+                            "templates": []
+                        },
+                        "name": "inLayer"
+                    }
+                ],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_RENDERER_BACKEND_ISVIEWTARGETLAYER_DESCRIPTION"
+            },
+            {
                 "accessor": "public",
                 "type": "virtual",
                 "return": {
@@ -1364,34 +1392,6 @@
                     "const"
                 ],
                 "description": "CHICANE_RENDERER_BACKEND_PREVIEWSCISSOR_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "isViewTargetLayer",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "Layer",
-                            "suffix": "*",
-                            "path": "Renderer/Layer",
-                            "templates": []
-                        },
-                        "name": "inLayer"
-                    }
-                ],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_RENDERER_BACKEND_ISVIEWTARGETLAYER_DESCRIPTION"
             },
             {
                 "accessor": "private",

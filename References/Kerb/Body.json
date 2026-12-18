@@ -135,6 +135,24 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "Body",
+                    "suffix": "",
+                    "path": "Kerb/Body",
+                    "templates": []
+                },
+                "name": "sInvalid",
+                "parameters": [],
+                "modifiers": [
+                    "static",
+                    "inline"
+                ],
+                "description": "CHICANE_KERB_BODY_SINVALID_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "bool",
                     "suffix": "",
                     "path": "",
@@ -165,24 +183,6 @@
                     "const"
                 ],
                 "description": "CHICANE_KERB_BODY_VALUE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "Body",
-                    "suffix": "",
-                    "path": "Kerb/Body",
-                    "templates": []
-                },
-                "name": "sInvalid",
-                "parameters": [],
-                "modifiers": [
-                    "static",
-                    "inline"
-                ],
-                "description": "CHICANE_KERB_BODY_SINVALID_DESCRIPTION"
             }
         ],
         "members": [

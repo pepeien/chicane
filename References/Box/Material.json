@@ -84,6 +84,23 @@
                 "accessor": "public",
                 "type": "standard",
                 "return": {
+                    "prefix": "const ",
+                    "name": "Material",
+                    "suffix": "*",
+                    "path": "Box/Material",
+                    "templates": []
+                },
+                "name": "sGetDefault",
+                "parameters": [],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_BOX_MATERIAL_SGETDEFAULT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
                     "prefix": "",
                     "name": "bool",
                     "suffix": "",
@@ -297,23 +314,6 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_BOX_MATERIAL_SETTEXTURE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "const ",
-                    "name": "Material",
-                    "suffix": "*",
-                    "path": "Box/Material",
-                    "templates": []
-                },
-                "name": "sGetDefault",
-                "parameters": [],
-                "modifiers": [
-                    "static"
-                ],
-                "description": "CHICANE_BOX_MATERIAL_SGETDEFAULT_DESCRIPTION"
             },
             {
                 "accessor": "private",
