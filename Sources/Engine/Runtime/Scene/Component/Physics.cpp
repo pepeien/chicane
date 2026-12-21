@@ -38,8 +38,8 @@ namespace Chicane
         const Vec3 half = inBounds.getSize() * inScale * 0.5f;
 
         Vertex::List corners(2);
-        corners[0].position = inCenter - half;
-        corners[1].position = inCenter + half;
+        corners.at(0).position = inCenter - half;
+        corners.at(1).position = inCenter + half;
 
         Bounds3D bounds(corners);
         bounds.transform(Mat4(1.0f));
@@ -51,15 +51,7 @@ namespace Chicane
         : Component(),
           body({}),
           m_body(Kerb::Body::sInvalid()),
-          m_syncedScale(Vec3::sOne()),
-          m_syncedLocalSize(Vec3::sZero()),
-          m_syncedRelativeTranslation(Vec3::sZero()),
-          m_syncedRelativeRotation(Vec3::sZero()),
-          m_syncedParentTranslation(Vec3::sZero()),
-          m_syncedParentRotation(Vec3::sZero()),
-          m_actorToBody(Vec3::sZero()),
-          m_bIsSyncingBody(false),
-          m_bIsPullingActor(false)
+          m_flags(PhysicsFlags::None)
     {}
 
     CPhysics::~CPhysics()
@@ -97,15 +89,15 @@ namespace Chicane
         }
 
         const Transform transform = getKerb()->getBodyTransform(m_body, true);
-        const Vec3      location  = transform.getTranslation() - m_actorToBody;
+        const Vec3      location  = transform.getTranslation() - m_sync.actorToBody;
         if (!m_parent || !changed(location, m_parent->getTranslation()))
         {
             return;
         }
 
-        m_bIsPullingActor = true;
+        m_flags |= PhysicsFlags::PullingActor;
         m_parent->setAbsoluteTranslation(location);
-        m_bIsPullingActor = false;
+        m_flags &= ~PhysicsFlags::PullingActor;
     }
 
     void CPhysics::onActivation()
@@ -492,7 +484,7 @@ namespace Chicane
             return;
         }
 
-        CH_TRACER_SCOPE_NAMED("Contacts");
+        CH_TRACER_SCOPE_SLICE("Physics", "Component", "Contacts");
 
         std::unordered_set<std::uint64_t> seen;
         seen.reserve(contacts.size());
@@ -545,9 +537,10 @@ namespace Chicane
 
         captureSyncedTransform();
 
-        body.bounds   = scaledWorldBounds(m_parent->getBounds(), colliderCenter(), getRelativeScale());
-        m_actorToBody = colliderCenter() - m_parent->getTranslation();
-        m_body        = getKerb()->createBody(body);
+        const Vec3 center  = m_parent->getBounds().getCenter() + (getTranslation() - getAbsoluteTranslation());
+        m_sync.actorToBody = center - m_parent->getTranslation();
+        body.bounds        = scaledWorldBounds(m_parent->getBounds(), center, getRelativeScale());
+        m_body             = getKerb()->createBody(body);
 
         if (!hasBody())
         {
@@ -597,28 +590,29 @@ namespace Chicane
 
     void CPhysics::syncBody()
     {
-        if (m_bIsSyncingBody || !isAttached() || !hasBody() || !m_parent)
+        if (has(m_flags, PhysicsFlags::SyncingBody) || !isAttached() || !hasBody() || !m_parent)
         {
             return;
         }
 
         const Vec3 scale     = getScale();
         const Vec3 localSize = localBoundsSize(m_parent->getBounds());
-        if (changed(scale, m_syncedScale) || changed(localSize, m_syncedLocalSize))
+        if (changed(scale, m_sync.scale) || changed(localSize, m_sync.localSize))
         {
-            m_bIsSyncingBody = true;
+            m_flags |= PhysicsFlags::SyncingBody;
             rebuildBody();
-            m_bIsSyncingBody = false;
+            m_flags &= ~PhysicsFlags::SyncingBody;
 
             return;
         }
 
-        const bool bRelativeMoved = changed(getRelativeTranslation(), m_syncedRelativeTranslation) ||
-                                    changed(getRelativeRotation().getAngles(), m_syncedRelativeRotation);
-        const bool bParentMoved =
-            m_parent && (changed(m_parent->getTranslation(), m_syncedParentTranslation) ||
-                         changed(m_parent->getAbsoluteRotation().getAngles(), m_syncedParentRotation));
-        const bool bAuthoredMove = bParentMoved && !m_bIsPullingActor;
+        const bool bRelativeMoved = changed(getRelativeTranslation(), m_sync.relativeTranslation) ||
+                                    changed(getRelativeRotation().getAngles(), m_sync.relativeRotation);
+        const bool bParentTranslated = m_parent && changed(m_parent->getTranslation(), m_sync.parentTranslation);
+        const bool bParentRotated =
+            m_parent && changed(m_parent->getAbsoluteRotation().getAngles(), m_sync.parentRotation);
+        const bool bParentMoved  = bParentTranslated || bParentRotated;
+        const bool bAuthoredMove = bParentMoved && !has(m_flags, PhysicsFlags::PullingActor);
         const bool bPushBody     = body.motion != Kerb::MotionType::Dynamic || bRelativeMoved || bAuthoredMove;
 
         if (bPushBody)
@@ -626,7 +620,8 @@ namespace Chicane
             applyBodyTransform();
         }
 
-        if (bAuthoredMove && body.motion == Kerb::MotionType::Dynamic && getKerb())
+        if (bParentTranslated && !has(m_flags, PhysicsFlags::PullingActor) &&
+            body.motion == Kerb::MotionType::Dynamic && getKerb())
         {
             getKerb()->setBodyLinearVelocity(m_body, Vec3::sZero());
         }
@@ -666,12 +661,12 @@ namespace Chicane
 
     void CPhysics::captureSyncedTransform()
     {
-        m_syncedScale               = getScale();
-        m_syncedLocalSize           = m_parent ? localBoundsSize(m_parent->getBounds()) : Vec3::sZero();
-        m_syncedRelativeTranslation = getRelativeTranslation();
-        m_syncedRelativeRotation    = getRelativeRotation().getAngles();
-        m_syncedParentTranslation   = m_parent ? m_parent->getTranslation() : Vec3::sZero();
-        m_syncedParentRotation      = m_parent ? m_parent->getAbsoluteRotation().getAngles() : Vec3::sZero();
+        m_sync.scale               = getScale();
+        m_sync.localSize           = m_parent ? localBoundsSize(m_parent->getBounds()) : Vec3::sZero();
+        m_sync.relativeTranslation = getRelativeTranslation();
+        m_sync.relativeRotation    = getRelativeRotation().getAngles();
+        m_sync.parentTranslation   = m_parent ? m_parent->getTranslation() : Vec3::sZero();
+        m_sync.parentRotation      = m_parent ? m_parent->getAbsoluteRotation().getAngles() : Vec3::sZero();
     }
 
     Vec3 CPhysics::colliderCenter() const
@@ -681,7 +676,7 @@ namespace Chicane
             return getTranslation();
         }
 
-        return m_parent->getBounds().getCenter() + (getTranslation() - getAbsoluteTranslation());
+        return m_parent->getTranslation() + m_sync.actorToBody;
     }
 
     void CPhysics::applyBodyTransform()
@@ -691,7 +686,6 @@ namespace Chicane
             return;
         }
 
-        m_actorToBody = colliderCenter() - m_parent->getTranslation();
         getKerb()->setBodyTransform(m_body, makeBodyTransform(colliderCenter()));
     }
 

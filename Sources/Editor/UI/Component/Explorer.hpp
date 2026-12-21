@@ -170,6 +170,10 @@ namespace Editor
         Chicane::Grid::Component*       m_gridContent;
         Chicane::String                 m_gridLayout;
         float                           m_gridIconEm;
+        Chicane::Vec2                   m_gridView;
+        float                           m_gridScrollY;
+        std::size_t                     m_gridCount;
+        std::uint64_t                   m_gridSignature;
         Chicane::XmlDocument            m_tileDocument;
         ExplorerItem*                   m_dragGhost;
         ExplorerItem*                   m_dragSource;

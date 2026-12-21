@@ -22,8 +22,13 @@ namespace Chicane
             Keyframe(const Time& inTime, const std::vector<float>& inValue, const EasingCurve& inEasing);
 
         public:
+            // Time
             Time               time;
+
+            // Value
             std::vector<float> value;
+
+            // Easing
             EasingCurve        easing;
         };
     }

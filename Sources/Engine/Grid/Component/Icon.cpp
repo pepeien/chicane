@@ -38,7 +38,7 @@ namespace Chicane
               m_nameBinding(getAttribute(NAME_ATTRIBUTE_NAME)),
               m_sourceBinding(getAttribute(SOURCE_ATTRIBUTE_NAME)),
               m_resolvedName(String::sEmpty()),
-              m_usageAttributes(m_attributes)
+              m_usageAttributes(m_attributes.values)
         {
             importStyleFile("Assets/Engine/UI/Components/Icon/Index.decal");
 

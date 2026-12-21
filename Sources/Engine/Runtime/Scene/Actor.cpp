@@ -6,17 +6,17 @@ namespace Chicane
 {
     Actor::Actor()
         : Object(),
-          m_bCanCollide(false)
+          m_flags(ActorFlags::None)
     {}
 
     bool Actor::canCollide() const
     {
-        return m_bCanCollide;
+        return has(m_flags, ActorFlags::CanCollide);
     }
 
     void Actor::setCanCollide(bool bInCanCollide)
     {
-        m_bCanCollide = bInCanCollide;
+        ((bInCanCollide) ? (m_flags |= ActorFlags::CanCollide) : (m_flags &= ~ActorFlags::CanCollide));
     }
 
     bool Actor::isCollidingWith(const Actor* inSubject) const

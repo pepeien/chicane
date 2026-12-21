@@ -15,7 +15,7 @@ namespace Chicane
             fetchDataFromXML();
         }
 
-        const Sound::Raw& Sound::getData() const
+        const SoundRaw& Sound::getData() const
         {
             return m_data;
         }
@@ -30,7 +30,7 @@ namespace Chicane
             setData(FileSystem::readUnsigned(inFilepath));
         }
 
-        void Sound::setData(const Raw& inData)
+        void Sound::setData(const SoundRaw& inData)
         {
             if (!setPayload(Base64::encode(inData)))
             {

@@ -31,20 +31,29 @@ namespace Chicane
             virtual ~Skeleton() = default;
 
         public:
+            // Status
             bool hasBone(const String& inId) const;
+
+            // Bone
             const SkeletonBone::List& getBones() const;
             void setBones(const SkeletonBone::List& inBones);
-            const SkeletonBoneEntry::List& getEntries() const;
             const SkeletonBone* getBone(const String& inId) const;
             std::int32_t findIndex(const String& inId) const;
 
+            // Entry
+            const SkeletonBoneEntry::List& getEntries() const;
+
         private:
+            // Fetch
             void fetchBones();
             void rebuildEntries();
             void writeBones();
 
         private:
+            // Bone
             SkeletonBone::List      m_bones;
+
+            // Entry
             SkeletonBoneEntry::List m_entries;
         };
     }

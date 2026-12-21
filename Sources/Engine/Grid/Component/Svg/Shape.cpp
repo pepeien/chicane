@@ -13,7 +13,7 @@ namespace Chicane
 
         bool SvgShape::isDrawable() const
         {
-            if (!hasParent() || !m_parent->isDisplayable() || m_parent->isCulled())
+            if (!hasParent() || !m_hierarchy.parent->isDisplayable() || m_hierarchy.parent->isCulled())
             {
                 return false;
             }

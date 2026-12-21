@@ -17,7 +17,9 @@
 
 #include "Chicane/Grid.hpp"
 #include "Chicane/Grid/Style/Alignment.hpp"
+#include "Chicane/Grid/Style/Animated.hpp"
 #include "Chicane/Grid/Style/Animation.hpp"
+#include "Chicane/Grid/Style/Snapshot.hpp"
 #include "Chicane/Grid/Style/Background.hpp"
 #include "Chicane/Grid/Style/Border.hpp"
 #include "Chicane/Grid/Style/Corners.hpp"
@@ -48,11 +50,6 @@ namespace Chicane
         CH_TYPE(Manual)
         struct CHICANE_GRID Style
         {
-        public:
-            using AnimatedValues = std::array<float, StylePropertyTable::VALUE_COUNT>;
-            using AnimatedMask   = std::bitset<StylePropertyTable::COUNT>;
-            using Transitions    = std::array<const StyleTransition*, StylePropertyTable::COUNT>;
-
         public:
             // Extension
             static constexpr inline const char*            FILE_EXTENSION_NAME = "decal";
@@ -444,8 +441,8 @@ namespace Chicane
             void snapshot();
             void restore();
             void writeAnimated(StylePropertyId inId, const float* inValues);
-            const AnimatedValues& getSnapshotValues() const;
-            const AnimatedMask& getSnapshotMask() const;
+            const StyleAnimatedValues& getSnapshotValues() const;
+            const StyleAnimatedMask& getSnapshotMask() const;
             const StyleTransition* findTransition(StylePropertyId inId) const;
             StyleTransform getTransform() const;
             Vec2 getTransformOrigin() const;
@@ -506,6 +503,7 @@ namespace Chicane
             // Visiblity
             StyleProperty<StyleDisplay>   display;
             StyleProperty<float>          zIndex; // [0.0f, 999.9f]
+
             // Size
             StyleSize                     width;
             StyleSize                     height;
@@ -552,10 +550,8 @@ namespace Chicane
             StyleAnimation                animation;
 
         private:
-            const Component* m_parent;
-            AnimatedValues   m_snapshot;
-            AnimatedMask     m_snapshotMask;
-            Transitions      m_transitionLookup;
+            // Snapshot
+            StyleSnapshot m_snapshot;
         };
 
         CHICANE_GRID std::vector<String> splitOneliner(const String& inValue);

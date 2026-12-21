@@ -18,16 +18,19 @@ namespace Chicane
             Clip(const String& inName);
 
         public:
+            // Track
             Track* getTrack(const String& inName);
             const Track* getTrack(const String& inName) const;
-
             void addTrack(const Track& inValue);
 
         public:
+            // Properties
             String      name;
             Time        duration;
             Loop        loop;
             int         iterations;
+
+            // Track
             Track::List tracks;
         };
     }

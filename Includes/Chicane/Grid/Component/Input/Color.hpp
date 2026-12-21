@@ -11,6 +11,7 @@
 
 #include "Chicane/Grid.hpp"
 #include "Chicane/Grid/Component/Container.hpp"
+#include "Chicane/Grid/Component/Input/Color/Flags.hpp"
 
 namespace Chicane
 {
@@ -142,8 +143,8 @@ namespace Chicane
             std::vector<String> presets;
 
         private:
-            bool m_bIsPickingWheel;
-            bool m_bIsPickingValue;
+            // Flags
+            InputColorFlags m_flags;
         };
     }
 }

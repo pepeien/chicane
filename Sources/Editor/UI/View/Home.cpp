@@ -53,6 +53,8 @@
 #include "Editor/UI/Pages/Viewport.hpp"
 #include "Editor/UI/Component/Telemetry.hpp"
 
+#include <Chicane/Core/Tracer.hpp>
+
 namespace Editor
 {
     static constexpr inline const char* OUTLINER_EXPAND_LEAF      = "leaf";
@@ -301,8 +303,11 @@ namespace Editor
 
     void HomeView::tick(float inDeltaTime)
     {
-        watchOutliner();
-        flushPendingRebuilds();
+        {
+            CH_TRACER_SCOPE_SLICE("Editor", "Home", "Outliner");
+            watchOutliner();
+            flushPendingRebuilds();
+        }
 
         Chicane::Grid::View::tick(inDeltaTime);
     }
@@ -334,12 +339,12 @@ namespace Editor
     void HomeView::watchOutliner()
     {
         const auto watch = [this](
-                               const std::shared_ptr<Chicane::Scene>&  inScene,
-                               Chicane::Scene*&                        outWatched,
-                               Chicane::Scene::ActorsSubscription&     outActors,
-                               Chicane::Scene::ComponentsSubscription& outComponents,
-                               std::uint64_t&                          outActorSignature,
-                               std::uint64_t&                          outComponentSignature
+                               const std::shared_ptr<Chicane::Scene>& inScene,
+                               Chicane::Scene*&                       outWatched,
+                               Chicane::SceneActorsSubscription&      outActors,
+                               Chicane::SceneComponentsSubscription&  outComponents,
+                               std::uint64_t&                         outActorSignature,
+                               std::uint64_t&                         outComponentSignature
                            )
         {
             Chicane::Scene* scene = inScene.get();

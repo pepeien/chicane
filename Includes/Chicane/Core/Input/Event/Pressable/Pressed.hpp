@@ -1,7 +1,6 @@
 #pragma once
 
 #include "Chicane/Core.hpp"
-#include "Chicane/Core/Time.hpp"
 
 namespace Chicane
 {
@@ -10,8 +9,7 @@ namespace Chicane
         template <typename B>
         struct PressablePressed
         {
-            B           button;
-            Time::Point lastFire;
+            B button;
         };
     }
 }

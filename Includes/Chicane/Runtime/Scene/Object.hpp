@@ -14,11 +14,12 @@
 #include "Chicane/Box/Engine.hpp"
 #include "Chicane/Drift/Engine.hpp"
 #include "Chicane/Kerb/Engine.hpp"
-#include "Chicane/Screech/Manager.hpp"
+#include "Chicane/Screech/Engine.hpp"
 #include "Chicane/Smoke/Engine.hpp"
 
 #include "Chicane/Runtime.hpp"
 #include "Chicane/Runtime/Scene/Event.hpp"
+#include "Chicane/Runtime/Scene/Object/Flags.hpp"
 #include "Chicane/Runtime/Scene/Object/Origin.hpp"
 
 namespace Chicane
@@ -125,7 +126,7 @@ namespace Chicane
         Box::Engine* getBox() const;
         Kerb::Engine* getKerb() const;
         Drift::Engine* getDrift() const;
-        Screech::Manager* getScreech() const;
+        Screech::Engine* getScreech() const;
         Smoke::Engine* getSmoke() const;
 
     protected:
@@ -141,17 +142,25 @@ namespace Chicane
         void removeAttachment(Object* inObject);
 
     protected:
-        bool                 m_bHasLoaded;
-        bool                 m_bCanTick;
-        bool                 m_bCanCollide;
+        // Flags
+        ObjectFlags          m_flags;
+
+        // Origin
         ObjectOrigin         m_origin;
+
+        // Identity
         String               m_id;
+
+        // Hierarchy
         Object*              m_parent;
         EventSubscription<>  m_parentSubscription;
         std::vector<Object*> m_attachments;
 
     private:
+        // Spatial
         std::atomic<bool> m_bIsSpatialDirty;
+
+        // Scene
         Scene*            m_scene;
     };
 }

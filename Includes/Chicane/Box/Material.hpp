@@ -5,11 +5,10 @@
 
 #pragma once
 
-#include <map>
-
 #include "Chicane/Box.hpp"
 #include "Chicane/Box/Asset.hpp"
 #include "Chicane/Box/Asset/Reference.hpp"
+#include "Chicane/Box/Material/Textures.hpp"
 
 #include "Chicane/Core/Texture/Material.hpp"
 
@@ -19,9 +18,6 @@ namespace Chicane
     {
         class CHICANE_BOX Material : public Asset
         {
-        public:
-            using TextureMaps = std::map<TextureMaterial, AssetReference>;
-
         public:
             // File
             static constexpr inline const char* EXTENSION = ".bmat";
@@ -44,20 +40,25 @@ namespace Chicane
             virtual ~Material() = default;
 
         public:
+            // Status
             bool isValid() const;
             bool hasTexture(TextureMaterial inType) const;
-            const TextureMaps& getTextures() const;
+
+            // Texture
+            const MaterialTextureMaps& getTextures() const;
             const AssetReference& getTexture(TextureMaterial inType = TextureMaterial::Albedo) const;
             void setTexture(TextureMaterial inType, const XmlNode& inNode, const FileSystem::Path& inBase = {});
             void setTexture(TextureMaterial inType, const String& inSource, const String& inReference);
             void setTexture(const String& inSource, const String& inReference);
 
         private:
+            // Texture
             void fetchTextures();
             void saveTextures();
 
         private:
-            TextureMaps m_textures = {};
+            // Texture
+            MaterialTextureMaps m_textures = {};
         };
     }
 }

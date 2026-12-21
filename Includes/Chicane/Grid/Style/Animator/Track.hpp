@@ -12,7 +12,10 @@ namespace Chicane
         struct CHICANE_GRID StyleAnimatorTrack
         {
         public:
-            StylePropertyId id   = StylePropertyId::Count;
+            // Property
+            StylePropertyId id = StylePropertyId::Count;
+
+            // Track
             String          name = String::sEmpty();
         };
     }

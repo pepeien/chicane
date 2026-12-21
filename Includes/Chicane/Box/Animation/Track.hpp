@@ -31,7 +31,10 @@ namespace Chicane
             void addKeyframe(const AnimationKeyframe& inValue);
 
         public:
+            // Properties
             String                  name;
+
+            // Keyframe
             AnimationKeyframe::List keyframes;
         };
     }

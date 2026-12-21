@@ -51,6 +51,7 @@ namespace Editor
         info.window.type     = Chicane::WindowType::WindowedBorderless;
         info.window.size     = {1480, 860};
         info.window.position = {72, 72};
+        info.id              = "Editor";
 
         if (Chicane::Window* window = inInstance.getWindow())
         {

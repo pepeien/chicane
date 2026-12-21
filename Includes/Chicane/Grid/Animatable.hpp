@@ -7,6 +7,7 @@
 #include "Chicane/Drift/Clip.hpp"
 
 #include "Chicane/Grid.hpp"
+#include "Chicane/Grid/Animatable/Flags.hpp"
 #include "Chicane/Grid/Style.hpp"
 #include "Chicane/Grid/Style/Animator.hpp"
 #include "Chicane/Grid/Style/Keyframe.hpp"
@@ -24,25 +25,35 @@ namespace Chicane
         public:
             Animatable();
 
-        protected:
-            inline virtual bool canPlayAnimation() const { return true; }
-            inline virtual const StyleKeyframe::List* findKeyframes(const String& inName) const { return nullptr; }
-            inline virtual Drift::Clip makeAnimationClip(const StyleKeyframe::List& inKeyframes) const { return {}; }
-
         public:
+            // Lifecycle
             void replayAnimation();
 
         protected:
+            // Status
+            inline virtual bool canPlayAnimation() const { return true; }
+
+            // Keyframe
+            inline virtual const StyleKeyframe::List* findKeyframes(const String& inName) const { return nullptr; }
+
+            // Clip
+            inline virtual Drift::Clip makeAnimationClip(const StyleKeyframe::List& inKeyframes) const { return {}; }
+
+            // Lifecycle
             void tickAnimation(Style& outStyle, float inDeltaTime);
 
         protected:
-            bool          m_bIsAnimationReady;
-            bool          m_bIsReplayingAnimation;
-            StyleAnimator m_animator;
-            String        m_animationClip;
-            String        m_lastTransformRaw;
-            String        m_lastTranslateRaw;
-            float         m_animationDelta;
+            // Flags
+            AnimatableFlags m_animationFlags;
+
+            // Animator
+            StyleAnimator   m_animator;
+            String          m_animationClip;
+
+            // Cache
+            String          m_lastTransformRaw;
+            String          m_lastTranslateRaw;
+            float           m_animationDelta;
         };
     }
 }

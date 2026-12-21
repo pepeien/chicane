@@ -10,16 +10,12 @@ namespace Chicane
     namespace Drift
     {
         Tween::Tween()
-            : m_from({}),
-              m_to({}),
-              m_duration(0.0f),
-              m_delay(0.0f),
-              m_elapsed(0.0f),
-              m_speed(1.0f),
+            : m_status(Status::Stopped),
+              m_flags(TweenFlags::None),
+              m_range(),
+              m_timing(),
               m_loop(Loop::Once),
-              m_status(Status::Stopped),
               m_easing(EasingCurve::sEase()),
-              m_bIsFinished(false),
               m_onComplete()
         {}
 
@@ -35,8 +31,9 @@ namespace Chicane
                 reset();
             }
 
-            m_status      = Status::Playing;
-            m_bIsFinished = false;
+            m_status = Status::Playing;
+
+            setFlags(TweenFlags::Finished, false);
         }
 
         void Tween::pause()
@@ -58,8 +55,9 @@ namespace Chicane
 
         void Tween::reset()
         {
-            m_elapsed     = -std::max(0.0f, m_delay);
-            m_bIsFinished = false;
+            m_timing.elapsed = -std::max(0.0f, m_timing.delay);
+
+            setFlags(TweenFlags::Finished, false);
         }
 
         void Tween::tick(float inDeltaTime)
@@ -69,25 +67,25 @@ namespace Chicane
                 return;
             }
 
-            if (m_duration <= 0.0f)
+            if (m_timing.duration <= 0.0f)
             {
-                m_elapsed = m_duration;
+                m_timing.elapsed = m_timing.duration;
 
                 finish();
 
                 return;
             }
 
-            m_elapsed += inDeltaTime * std::max(0.0f, m_speed);
+            m_timing.elapsed += inDeltaTime * std::max(0.0f, m_timing.speed);
 
-            if (m_elapsed < m_duration)
+            if (m_timing.elapsed < m_timing.duration)
             {
                 return;
             }
 
             if (m_loop == Loop::Once)
             {
-                m_elapsed = m_duration;
+                m_timing.elapsed = m_timing.duration;
 
                 finish();
 
@@ -96,14 +94,14 @@ namespace Chicane
 
             if (m_loop == Loop::Repeat)
             {
-                m_elapsed = std::fmod(m_elapsed, m_duration);
+                m_timing.elapsed = std::fmod(m_timing.elapsed, m_timing.duration);
 
                 return;
             }
 
-            const float span = m_duration * 2.0f;
+            const float span = m_timing.duration * 2.0f;
 
-            m_elapsed = std::fmod(m_elapsed, span);
+            m_timing.elapsed = std::fmod(m_timing.elapsed, span);
         }
 
         bool Tween::isPlaying() const
@@ -123,12 +121,12 @@ namespace Chicane
 
         bool Tween::isFinished() const
         {
-            return m_bIsFinished;
+            return hasFlags(TweenFlags::Finished);
         }
 
         bool Tween::hasStarted() const
         {
-            return m_elapsed >= 0.0f;
+            return m_timing.elapsed >= 0.0f;
         }
 
         Status Tween::getStatus() const
@@ -136,54 +134,59 @@ namespace Chicane
             return m_status;
         }
 
+        TweenFlags Tween::getFlags() const
+        {
+            return m_flags;
+        }
+
         void Tween::setFrom(const std::vector<float>& inValue)
         {
-            m_from = inValue;
+            m_range.from = inValue;
         }
 
         const std::vector<float>& Tween::getFrom() const
         {
-            return m_from;
+            return m_range.from;
         }
 
         void Tween::setTo(const std::vector<float>& inValue)
         {
-            m_to = inValue;
+            m_range.to = inValue;
         }
 
         const std::vector<float>& Tween::getTo() const
         {
-            return m_to;
+            return m_range.to;
         }
 
         void Tween::setDuration(float inValue)
         {
-            m_duration = std::max(0.0f, inValue);
+            m_timing.duration = std::max(0.0f, inValue);
         }
 
         float Tween::getDuration() const
         {
-            return m_duration;
+            return m_timing.duration;
         }
 
         void Tween::setDelay(float inValue)
         {
-            m_delay = std::max(0.0f, inValue);
+            m_timing.delay = std::max(0.0f, inValue);
         }
 
         float Tween::getDelay() const
         {
-            return m_delay;
+            return m_timing.delay;
         }
 
         void Tween::setSpeed(float inValue)
         {
-            m_speed = std::max(0.0f, inValue);
+            m_timing.speed = std::max(0.0f, inValue);
         }
 
         float Tween::getSpeed() const
         {
-            return m_speed;
+            return m_timing.speed;
         }
 
         void Tween::setLoop(Loop inValue)
@@ -208,37 +211,38 @@ namespace Chicane
 
         float Tween::getElapsed() const
         {
-            return m_elapsed;
+            return m_timing.elapsed;
         }
 
         float Tween::getProgress() const
         {
-            if (m_duration <= 0.0f)
+            if (m_timing.duration <= 0.0f)
             {
                 return 1.0f;
             }
 
-            if (m_elapsed <= 0.0f)
+            if (m_timing.elapsed <= 0.0f)
             {
                 return 0.0f;
             }
 
             if (m_loop == Loop::PingPong)
             {
-                const float span  = m_duration * 2.0f;
-                const float cycle = std::fmod(m_elapsed, span);
-                const float linear =
-                    cycle <= m_duration ? (cycle / m_duration) : (1.0f - ((cycle - m_duration) / m_duration));
+                const float span   = m_timing.duration * 2.0f;
+                const float cycle  = std::fmod(m_timing.elapsed, span);
+                const float linear = cycle <= m_timing.duration
+                                         ? (cycle / m_timing.duration)
+                                         : (1.0f - ((cycle - m_timing.duration) / m_timing.duration));
 
                 return std::clamp(linear, 0.0f, 1.0f);
             }
 
-            return std::clamp(m_elapsed / m_duration, 0.0f, 1.0f);
+            return std::clamp(m_timing.elapsed / m_timing.duration, 0.0f, 1.0f);
         }
 
         std::vector<float> Tween::getValue() const
         {
-            return mix(m_from, m_to, easedProgress());
+            return mix(m_range.from, m_range.to, easedProgress());
         }
 
         Tween::CompleteSubscription Tween::watchComplete(
@@ -250,15 +254,33 @@ namespace Chicane
             return m_onComplete.subscribe(inNext, inError, inComplete);
         }
 
+        bool Tween::hasFlags(TweenFlags inFlag) const
+        {
+            return has(m_flags, inFlag);
+        }
+
+        void Tween::setFlags(TweenFlags inFlag, bool bInIsEnabled)
+        {
+            if (bInIsEnabled)
+            {
+                m_flags |= inFlag;
+
+                return;
+            }
+
+            m_flags &= ~inFlag;
+        }
+
         void Tween::finish()
         {
-            if (m_bIsFinished)
+            if (hasFlags(TweenFlags::Finished))
             {
                 return;
             }
 
-            m_status      = Status::Stopped;
-            m_bIsFinished = true;
+            m_status = Status::Stopped;
+
+            setFlags(TweenFlags::Finished, true);
 
             m_onComplete.next();
         }

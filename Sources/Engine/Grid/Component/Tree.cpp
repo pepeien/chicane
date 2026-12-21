@@ -34,7 +34,8 @@ namespace Chicane
     {
         bool Component::isRoot() const
         {
-            return (!m_parent && !m_root) || (m_parent == this && m_root == this);
+            return (!m_hierarchy.parent && !m_hierarchy.root) ||
+                   (m_hierarchy.parent == this && m_hierarchy.root == this);
         }
 
         bool Component::canAdopt(Component* inComponent) const
@@ -45,7 +46,7 @@ namespace Chicane
             }
 
             for (const Component* ancestor = this; ancestor != nullptr;
-                 ancestor                  = ancestor->isRoot() ? nullptr : ancestor->m_parent)
+                 ancestor                  = ancestor->isRoot() ? nullptr : ancestor->m_hierarchy.parent)
             {
                 if (ancestor == inComponent)
                 {
@@ -58,12 +59,12 @@ namespace Chicane
 
         bool Component::hasRoot() const
         {
-            return m_root != nullptr;
+            return m_hierarchy.root != nullptr;
         }
 
         Component* Component::getRoot() const
         {
-            return m_root;
+            return m_hierarchy.root;
         }
 
         void Component::setRoot(Component* inComponent)
@@ -73,11 +74,11 @@ namespace Chicane
                 return;
             }
 
-            m_root = inComponent;
+            m_hierarchy.root = inComponent;
 
-            for (Component* child : m_children)
+            for (Component* child : m_hierarchy.children)
             {
-                child->setRoot(m_root);
+                child->setRoot(m_hierarchy.root);
             }
         }
 
@@ -94,12 +95,12 @@ namespace Chicane
 
         bool Component::hasParent() const
         {
-            return m_parent != nullptr && !isRoot();
+            return m_hierarchy.parent != nullptr && !isRoot();
         }
 
         Component* Component::getParent() const
         {
-            return isRoot() ? nullptr : m_parent;
+            return isRoot() ? nullptr : m_hierarchy.parent;
         }
 
         void Component::setParent(Component* inComponent)
@@ -109,7 +110,7 @@ namespace Chicane
                 return;
             }
 
-            m_parent = inComponent;
+            m_hierarchy.parent = inComponent;
 
             onAdoption(inComponent);
         }
@@ -123,10 +124,10 @@ namespace Chicane
 
             if (!style.isPosition(StylePosition::Absolute))
             {
-                return m_parent;
+                return m_hierarchy.parent;
             }
 
-            for (const Component* ancestor = m_parent; ancestor != nullptr; ancestor = ancestor->getParent())
+            for (const Component* ancestor = m_hierarchy.parent; ancestor != nullptr; ancestor = ancestor->getParent())
             {
                 if (ancestor->isRoot() || ancestor->getStyle().isPositioned())
                 {
@@ -134,7 +135,7 @@ namespace Chicane
                 }
             }
 
-            return hasRoot() ? m_root : this;
+            return hasRoot() ? m_hierarchy.root : this;
         }
 
         bool Component::hasNeighbours() const
@@ -146,7 +147,7 @@ namespace Chicane
 
             std::vector<const Component*> neighbours;
 
-            for (const Component* children : m_parent->getChildren())
+            for (const Component* children : m_hierarchy.parent->getChildren())
             {
                 if (this == children)
                 {
@@ -166,7 +167,7 @@ namespace Chicane
                 return nullptr;
             }
 
-            const std::vector<Component*>& neighbours = m_parent->getChildren();
+            const std::vector<Component*>& neighbours = m_hierarchy.parent->getChildren();
 
             const std::size_t location = std::find_if(
                                              neighbours.begin(),
@@ -186,17 +187,17 @@ namespace Chicane
 
         bool Component::hasChildren() const
         {
-            return !m_children.empty();
+            return !m_hierarchy.children.empty();
         }
 
         const std::vector<Component*>& Component::getChildren() const
         {
-            return m_children;
+            return m_hierarchy.children;
         }
 
         const std::vector<Component*>& Component::getPaintChildren() const
         {
-            return m_paintChildren;
+            return m_hierarchy.paintChildren;
         }
 
         std::vector<Component*> Component::getChildrenFlat() const
@@ -220,7 +221,7 @@ namespace Chicane
                 const Component* node = stack.back();
                 stack.pop_back();
 
-                const std::vector<Component*> children = node->m_paintChildren;
+                const std::vector<Component*> children = node->m_hierarchy.paintChildren;
                 std::vector<Component*>       next;
                 next.reserve(children.size());
 
@@ -244,12 +245,12 @@ namespace Chicane
 
         void Component::setPeripherals(const std::vector<Component*>& inPeripherals)
         {
-            if (m_peripherals == inPeripherals)
+            if (m_hierarchy.peripherals == inPeripherals)
             {
                 return;
             }
 
-            m_peripherals = inPeripherals;
+            m_hierarchy.peripherals = inPeripherals;
 
             rebuildPaintChildren();
         }
@@ -285,9 +286,9 @@ namespace Chicane
         bool Component::broadcastEvent(const WindowEvent& inEvent)
         {
             std::vector<Component*> stack;
-            stack.reserve(m_children.size());
+            stack.reserve(m_hierarchy.children.size());
 
-            for (auto it = m_children.rbegin(); it != m_children.rend(); it++)
+            for (auto it = m_hierarchy.children.rbegin(); it != m_hierarchy.children.rend(); it++)
             {
                 if (*it)
                 {
@@ -310,7 +311,7 @@ namespace Chicane
                     return true;
                 }
 
-                for (auto it = child->m_children.rbegin(); it != child->m_children.rend(); it++)
+                for (auto it = child->m_hierarchy.children.rbegin(); it != child->m_hierarchy.children.rend(); it++)
                 {
                     if (*it)
                     {
@@ -386,20 +387,25 @@ namespace Chicane
                 return false;
             }
 
-            inComponent->setRoot(m_root);
+            inComponent->setRoot(m_hierarchy.root);
             inComponent->setParent(this);
-            inComponent->setStyleFile(inComponent->m_bHasOwnStyle ? inComponent->m_styleFile : m_styleFile);
+            inComponent->setStyleFile(
+                inComponent->hasState(ComponentFlags::HasOwnStyle) ? inComponent->m_styleState.file : m_styleState.file
+            );
 
-            const bool bIndexSize = static_cast<bool>(inIndex >= m_children.size());
+            const bool bIndexSize = static_cast<bool>(inIndex >= m_hierarchy.children.size());
 
             if (bIndexSize)
             {
-                m_children.push_back(inComponent);
+                m_hierarchy.children.push_back(inComponent);
             }
 
             if (!bIndexSize)
             {
-                m_children.insert(m_children.begin() + static_cast<std::ptrdiff_t>(inIndex), inComponent);
+                m_hierarchy.children.insert(
+                    m_hierarchy.children.begin() + static_cast<std::ptrdiff_t>(inIndex),
+                    inComponent
+                );
             }
 
             onAdopted(inComponent);
@@ -425,17 +431,17 @@ namespace Chicane
                 return;
             }
 
-            const auto found = std::find(m_children.begin(), m_children.end(), inComponent);
-            if (found == m_children.end())
+            const auto found = std::find(m_hierarchy.children.begin(), m_hierarchy.children.end(), inComponent);
+            if (found == m_hierarchy.children.end())
             {
                 return;
             }
 
-            m_children.erase(found);
+            m_hierarchy.children.erase(found);
 
-            if (inComponent->m_parent == this)
+            if (inComponent->m_hierarchy.parent == this)
             {
-                inComponent->m_parent = nullptr;
+                inComponent->m_hierarchy.parent = nullptr;
             }
 
             rebuildPaintChildren();
@@ -449,17 +455,17 @@ namespace Chicane
                 return;
             }
 
-            const auto found = std::find(m_children.begin(), m_children.end(), inComponent);
-            if (found == m_children.end())
+            const auto found = std::find(m_hierarchy.children.begin(), m_hierarchy.children.end(), inComponent);
+            if (found == m_hierarchy.children.end())
             {
                 return;
             }
 
-            m_children.erase(found);
+            m_hierarchy.children.erase(found);
 
-            if (inComponent->m_parent == this)
+            if (inComponent->m_hierarchy.parent == this)
             {
-                inComponent->m_parent = nullptr;
+                inComponent->m_hierarchy.parent = nullptr;
             }
 
             delete inComponent;

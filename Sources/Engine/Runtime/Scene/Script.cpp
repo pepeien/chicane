@@ -467,13 +467,13 @@ namespace Chicane
           m_context(),
           m_onLoad(LUA_NOREF),
           m_onTick(LUA_NOREF),
-          m_bIsClosing(false),
+          m_flags(SceneScriptFlags::None),
           m_subscriptions({})
     {}
 
     SceneScript::~SceneScript()
     {
-        m_bIsClosing = true;
+        m_flags |= SceneScriptFlags::Closing;
         clearSubscriptions();
         m_context.close();
     }
@@ -526,7 +526,7 @@ namespace Chicane
 
     bool SceneScript::isBound() const
     {
-        return !m_bIsClosing && m_context.isOpen();
+        return !has(m_flags, SceneScriptFlags::Closing) && m_context.isOpen();
     }
 
     std::uint64_t SceneScript::subscribe(const String& inName, int inRef)

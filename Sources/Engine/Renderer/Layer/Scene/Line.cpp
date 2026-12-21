@@ -309,7 +309,7 @@ namespace Chicane
 
         void LSceneLine::onRender(const Frame& inFrame, void* inData)
         {
-            CH_TRACER_SCOPE_NAMED("Debug Lines");
+            CH_TRACER_SCOPE_SLICE("Renderer", "Scene", "Lines");
 
             RHI::Frame*  rhi    = static_cast<RHI::Frame*>(inData);
             LScene*      parent = m_backend->getLayer<LScene>(SCENE_LAYER_ID);

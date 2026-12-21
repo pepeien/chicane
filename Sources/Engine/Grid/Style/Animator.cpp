@@ -27,12 +27,12 @@ namespace Chicane
         }
 
         StyleAnimator::StyleAnimator()
-            : m_active({}),
+            : m_flags(StyleAnimatorFlags::None),
+              m_active({}),
               m_slots({}),
               m_tweens({}),
               m_player({}),
               m_playerTracks({}),
-              m_bHasPlayer(false),
               m_dirty(StylePropertyDirty::None)
         {
             m_slots.fill(INVALID_SLOT);
@@ -57,7 +57,7 @@ namespace Chicane
                 stopTween(m_tweens.at(index).id);
             }
 
-            if (m_bHasPlayer)
+            if (has(m_flags, StyleAnimatorFlags::HasPlayer))
             {
                 m_player.tick(inDeltaTime);
 
@@ -194,7 +194,7 @@ namespace Chicane
             m_player.setClip(inClip);
             m_player.reset();
             m_player.play();
-            m_bHasPlayer = true;
+            m_flags |= StyleAnimatorFlags::HasPlayer;
 
             m_playerTracks.clear();
 
@@ -219,23 +219,23 @@ namespace Chicane
 
         bool StyleAnimator::hasPlayer() const
         {
-            return m_bHasPlayer;
+            return has(m_flags, StyleAnimatorFlags::HasPlayer);
         }
 
         Drift::Player* StyleAnimator::getPlayer()
         {
-            return m_bHasPlayer ? &m_player : nullptr;
+            return has(m_flags, StyleAnimatorFlags::HasPlayer) ? &m_player : nullptr;
         }
 
         const Drift::Player* StyleAnimator::getPlayer() const
         {
-            return m_bHasPlayer ? &m_player : nullptr;
+            return has(m_flags, StyleAnimatorFlags::HasPlayer) ? &m_player : nullptr;
         }
 
         void StyleAnimator::stopPlayer()
         {
-            m_bHasPlayer = false;
-            m_player     = {};
+            m_flags &= ~StyleAnimatorFlags::HasPlayer;
+            m_player = {};
             m_playerTracks.clear();
 
             refreshDirty();
@@ -254,7 +254,7 @@ namespace Chicane
 
         bool StyleAnimator::isIdle() const
         {
-            return m_tweens.empty() && !m_bHasPlayer;
+            return m_tweens.empty() && !has(m_flags, StyleAnimatorFlags::HasPlayer);
         }
 
         StylePropertyDirty StyleAnimator::getDirty() const

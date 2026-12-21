@@ -3,20 +3,17 @@
 namespace Chicane
 {
     Serializable::Serializable()
-        : m_filepath(),
-          m_document(),
-          m_source(),
-          m_attributes({}),
-          m_watchers({})
+        : m_file(),
+          m_attributes()
     {}
 
     void Serializable::load(const FileSystem::Path& inFilepath)
     {
         setFilepath(inFilepath);
 
-        m_document = XmlDocument::sLoad(inFilepath);
+        m_file.document = XmlDocument::sLoad(inFilepath);
 
-        bindSource(m_document.getFirstChild());
+        bindSource(m_file.document.getFirstChild());
 
         onAttributeSync();
     }
@@ -33,76 +30,76 @@ namespace Chicane
 
     void Serializable::save()
     {
-        save(m_filepath);
+        save(m_file.filepath);
     }
 
     void Serializable::save(const FileSystem::Path& inFilepath)
     {
         setFilepath(inFilepath);
         writeAttributesToSource();
-        m_document.save(inFilepath);
+        m_file.document.save(inFilepath);
     }
 
     void Serializable::parse(const XmlNode& inNode)
     {
-        m_document.reset();
-        bindSource(inNode.isEmpty() ? XmlNode() : m_document.appendCopy(inNode));
+        m_file.document.reset();
+        bindSource(inNode.isEmpty() ? XmlNode() : m_file.document.appendCopy(inNode));
         onAttributeSync();
     }
 
     XmlNode Serializable::createRoot(const String& inName)
     {
-        m_document.reset();
-        bindSource(m_document.appendChild(inName));
+        m_file.document.reset();
+        bindSource(m_file.document.appendChild(inName));
         onAttributeSync();
 
-        return m_source;
+        return m_file.source;
     }
 
     const FileSystem::Path& Serializable::getFilepath() const
     {
-        return m_filepath;
+        return m_file.filepath;
     }
 
     void Serializable::setFilepath(const FileSystem::Path& inFilepath)
     {
-        m_filepath = inFilepath;
+        m_file.filepath = inFilepath;
     }
 
     const XmlDocument& Serializable::getDocument() const
     {
-        return m_document;
+        return m_file.document;
     }
 
     XmlDocument& Serializable::getDocument()
     {
-        return m_document;
+        return m_file.document;
     }
 
     const XmlNode& Serializable::getSource() const
     {
-        return m_source;
+        return m_file.source;
     }
 
     XmlNode& Serializable::getSource()
     {
-        return m_source;
+        return m_file.source;
     }
 
     const Serializable::AttributeMap& Serializable::getAttributes() const
     {
-        return m_attributes;
+        return m_attributes.values;
     }
 
     bool Serializable::hasAttribute(const String& inName) const
     {
-        return m_attributes.find(inName) != m_attributes.end();
+        return m_attributes.values.find(inName) != m_attributes.values.end();
     }
 
     const String& Serializable::getAttribute(const String& inName) const
     {
-        const auto found = m_attributes.find(inName);
-        if (found == m_attributes.end())
+        const auto found = m_attributes.values.find(inName);
+        if (found == m_attributes.values.end())
         {
             return String::sEmpty();
         }
@@ -117,16 +114,16 @@ namespace Chicane
             return;
         }
 
-        const auto found = m_attributes.find(inName);
-        if (found != m_attributes.end() && found->second.equals(inValue))
+        const auto found = m_attributes.values.find(inName);
+        if (found != m_attributes.values.end() && found->second.equals(inValue))
         {
             return;
         }
 
-        m_attributes[inName] = inValue;
-        if (!m_source.isEmpty())
+        m_attributes.values[inName] = inValue;
+        if (!m_file.source.isEmpty())
         {
-            m_source.setAttribute(inName, inValue);
+            m_file.source.setAttribute(inName, inValue);
         }
 
         emitAttribute(inName, inValue);
@@ -139,10 +136,10 @@ namespace Chicane
             return;
         }
 
-        m_attributes.erase(inName);
-        if (!m_source.isEmpty())
+        m_attributes.values.erase(inName);
+        if (!m_file.source.isEmpty())
         {
-            m_source.removeAttribute(inName);
+            m_file.source.removeAttribute(inName);
         }
 
         emitAttribute(inName, String::sEmpty());
@@ -212,20 +209,20 @@ namespace Chicane
         const String& inName, const AttributeCallback& inCallback
     )
     {
-        return m_watchers[inName].subscribe(inCallback).next(getAttribute(inName));
+        return m_attributes.watchers[inName].subscribe(inCallback).next(getAttribute(inName));
     }
 
     void Serializable::bindSource(const XmlNode& inNode)
     {
-        m_source = inNode;
+        m_file.source = inNode;
     }
 
     void Serializable::syncAttributes()
     {
-        const AttributeMap previous = m_attributes;
-        const AttributeMap next     = m_source.isEmpty() ? AttributeMap{} : m_source.getAttributes();
+        const AttributeMap previous = m_attributes.values;
+        const AttributeMap next     = m_file.source.isEmpty() ? AttributeMap{} : m_file.source.getAttributes();
 
-        m_attributes = next;
+        m_attributes.values = next;
 
         for (const auto& [name, value] : previous)
         {
@@ -251,8 +248,8 @@ namespace Chicane
 
     void Serializable::emitAttribute(const String& inName, const String& inValue)
     {
-        const auto found = m_watchers.find(inName);
-        if (found != m_watchers.end())
+        const auto found = m_attributes.watchers.find(inName);
+        if (found != m_attributes.watchers.end())
         {
             found->second.next(inValue);
         }
@@ -262,14 +259,14 @@ namespace Chicane
 
     void Serializable::writeAttributesToSource()
     {
-        if (m_source.isEmpty())
+        if (m_file.source.isEmpty())
         {
             return;
         }
 
-        for (const auto& [name, value] : m_attributes)
+        for (const auto& [name, value] : m_attributes.values)
         {
-            m_source.setAttribute(name, value);
+            m_file.source.setAttribute(name, value);
         }
     }
 }

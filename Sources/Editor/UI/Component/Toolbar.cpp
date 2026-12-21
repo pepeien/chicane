@@ -5,6 +5,7 @@
 #include <unordered_set>
 
 #include <Chicane/Core/Log.hpp>
+#include <Chicane/Core/Tracer.hpp>
 #include <Chicane/Core/Input/Mouse/Button.hpp>
 #include <Chicane/Core/Input/Mouse/Button/Event.hpp>
 #include <Chicane/Core/Reflection/Type/Registry.hpp>
@@ -147,6 +148,8 @@ namespace Editor
 
     void Toolbar::onTick(float inDeltaTime)
     {
+        CH_TRACER_SCOPE_SLICE("Editor", "Toolbar", "Tick");
+
         Chicane::Grid::Container::onTick(inDeltaTime);
 
         Prop::copy(this, ORIENTATION_ATTRIBUTE, orientation);
@@ -154,19 +157,40 @@ namespace Editor
         Prop::copy(this, ROTATE_STATE_ATTRIBUTE, rotateState);
         Prop::copy(this, SCALE_STATE_ATTRIBUTE, scaleState);
 
-        settingsState           = bIsSettingsOpen ? "active" : "idle";
+        const Chicane::String nextSettings = bIsSettingsOpen ? "active" : "idle";
+        if (!settingsState.equals(nextSettings))
+        {
+            settingsState = nextSettings;
+        }
         bShouldShowSettingsHint = !bIsSettingsOpen;
-        addState                = bIsAddOpen ? "active" : "idle";
-        bShouldShowAddHint      = !bIsAddOpen;
+
+        const Chicane::String nextAdd = bIsAddOpen ? "active" : "idle";
+        if (!addState.equals(nextAdd))
+        {
+            addState = nextAdd;
+        }
+        bShouldShowAddHint = !bIsAddOpen;
 
         const std::shared_ptr<Chicane::Scene> scene    = Tool::sInstance().getHomeScene();
         Chicane::Director*                    director = scene ? scene->getDirector() : nullptr;
         const bool                            bPlaying = director && director->isPlaying();
         const bool                            bPaused  = director && director->isPaused();
 
-        playState  = bPlaying ? "active" : "idle";
-        pauseState = bPaused ? "active" : "idle";
-        stopState  = (!bPlaying && !bPaused) ? "active" : "idle";
+        const Chicane::String nextPlay  = bPlaying ? "active" : "idle";
+        const Chicane::String nextPause = bPaused ? "active" : "idle";
+        const Chicane::String nextStop  = (!bPlaying && !bPaused) ? "active" : "idle";
+        if (!playState.equals(nextPlay))
+        {
+            playState = nextPlay;
+        }
+        if (!pauseState.equals(nextPause))
+        {
+            pauseState = nextPause;
+        }
+        if (!stopState.equals(nextStop))
+        {
+            stopState = nextStop;
+        }
     }
 
     void Toolbar::onBlur()

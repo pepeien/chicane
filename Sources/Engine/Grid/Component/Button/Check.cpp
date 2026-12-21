@@ -11,7 +11,7 @@ namespace Chicane
             : Container(inNode),
               bIsChecked(false),
               checkState(STATE_IDLE),
-              m_bIsEdited(false)
+              m_flags(InputFlags::None)
         {
             load(
                 "Assets/Engine/UI/Components/Button/Check/Index.grid",
@@ -75,8 +75,8 @@ namespace Chicane
                 return;
             }
 
-            bIsChecked  = bInIsChecked;
-            m_bIsEdited = true;
+            bIsChecked = bInIsChecked;
+            m_flags |= InputFlags::Edited;
             refreshState();
             commit();
             emitInput();
@@ -92,7 +92,7 @@ namespace Chicane
                 return;
             }
 
-            if (!isReference(raw) && m_bIsEdited)
+            if (!isReference(raw) && has(m_flags, InputFlags::Edited))
             {
                 refreshState();
 

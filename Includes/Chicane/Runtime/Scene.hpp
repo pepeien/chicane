@@ -28,12 +28,18 @@
 
 #include "Chicane/Runtime.hpp"
 #include "Chicane/Runtime/Scene/Actor.hpp"
+#include "Chicane/Runtime/Scene/Actors.hpp"
 #include "Chicane/Runtime/Scene/Component.hpp"
+#include "Chicane/Runtime/Scene/Components.hpp"
 #include "Chicane/Runtime/Scene/Component/View.hpp"
 #include "Chicane/Runtime/Scene/Director.hpp"
 #include "Chicane/Runtime/Scene/Event.hpp"
-#include "Chicane/Runtime/Scene/Event/Slot.hpp"
-#include "Chicane/Runtime/Scene/Event/Token.hpp"
+#include "Chicane/Runtime/Scene/Events.hpp"
+#include "Chicane/Runtime/Scene/Events/Types.hpp"
+#include "Chicane/Runtime/Scene/Flags.hpp"
+#include "Chicane/Runtime/Scene/Ids.hpp"
+#include "Chicane/Runtime/Scene/Runtime.hpp"
+#include "Chicane/Runtime/Scene/Spatial.hpp"
 #include "Chicane/Runtime/Scene/SpatialCell.hpp"
 #include "Chicane/Runtime/Scene/Trace/Request.hpp"
 #include "Chicane/Runtime/Scene/Trace/Response.hpp"
@@ -48,12 +54,6 @@ namespace Chicane
     class CHICANE_RUNTIME Scene
     {
         friend Object;
-
-    public:
-        using ActorsObservable       = EventObservable<std::vector<Actor*>>;
-        using ActorsSubscription     = EventSubscription<std::vector<Actor*>>;
-        using ComponentsObservable   = EventObservable<std::vector<Component*>>;
-        using ComponentsSubscription = EventSubscription<std::vector<Component*>>;
 
     public:
         Scene();
@@ -73,9 +73,9 @@ namespace Chicane
         template <class T>
         inline bool hasActors() const
         {
-            auto found = m_actors.find(std::type_index(typeid(T)));
+            auto found = m_actors.items.find(std::type_index(typeid(T)));
 
-            return found != m_actors.end() && !found->second.empty();
+            return found != m_actors.items.end() && !found->second.empty();
         }
         bool hasActor(const String& inId) const;
         template <class T>
@@ -88,9 +88,9 @@ namespace Chicane
         template <class T>
         inline bool hasComponents() const
         {
-            auto found = m_components.find(std::type_index(typeid(T)));
+            auto found = m_components.items.find(std::type_index(typeid(T)));
 
-            return found != m_components.end() && !found->second.empty();
+            return found != m_components.items.end() && !found->second.empty();
         }
         // Objects
         bool hasObject(const String& inId) const;
@@ -201,7 +201,7 @@ namespace Chicane
                 return false;
             }
 
-            CH_TRACER_SCOPE_NAMED("Trace");
+            CH_TRACER_SCOPE_SLICE("Scene", "Trace", "Request");
 
             std::unordered_set<const Object*> ignored(inIgnored.begin(), inIgnored.end());
 
@@ -245,7 +245,7 @@ namespace Chicane
 
             if constexpr (std::is_same_v<T, Object>)
             {
-                for (const auto& entry : m_actors)
+                for (const auto& entry : m_actors.items)
                 {
                     for (Actor* actor : entry.second)
                     {
@@ -253,7 +253,7 @@ namespace Chicane
                     }
                 }
 
-                for (const auto& entry : m_components)
+                for (const auto& entry : m_components.items)
                 {
                     for (Component* component : entry.second)
                     {
@@ -264,7 +264,7 @@ namespace Chicane
 
             if constexpr (!std::is_same_v<T, Object> && std::is_same_v<T, Actor>)
             {
-                for (const auto& entry : m_actors)
+                for (const auto& entry : m_actors.items)
                 {
                     for (Actor* actor : entry.second)
                     {
@@ -275,7 +275,7 @@ namespace Chicane
 
             if constexpr (!std::is_same_v<T, Object> && !std::is_same_v<T, Actor> && std::is_same_v<T, Component>)
             {
-                for (const auto& entry : m_components)
+                for (const auto& entry : m_components.items)
                 {
                     for (Component* component : entry.second)
                     {
@@ -287,8 +287,8 @@ namespace Chicane
             if constexpr (!std::is_same_v<T, Object> && !std::is_same_v<T, Actor> && !std::is_same_v<T, Component> &&
                           std::is_base_of_v<Actor, T>)
             {
-                auto found = m_actors.find(std::type_index(typeid(T)));
-                if (found == m_actors.end() || found->second.empty())
+                auto found = m_actors.items.find(std::type_index(typeid(T)));
+                if (found == m_actors.items.end() || found->second.empty())
                 {
                     return false;
                 }
@@ -302,8 +302,8 @@ namespace Chicane
             if constexpr (!std::is_same_v<T, Object> && !std::is_same_v<T, Actor> && !std::is_same_v<T, Component> &&
                           !std::is_base_of_v<Actor, T> && std::is_base_of_v<Component, T>)
             {
-                auto found = m_components.find(std::type_index(typeid(T)));
-                if (found == m_components.end() || found->second.empty())
+                auto found = m_components.items.find(std::type_index(typeid(T)));
+                if (found == m_components.items.end() || found->second.empty())
                 {
                     return false;
                 }
@@ -336,7 +336,7 @@ namespace Chicane
         template <class T>
         inline T* getDirector() const
         {
-            return dynamic_cast<T*>(m_director.get());
+            return dynamic_cast<T*>(m_runtime.director.get());
         }
         void load();
         void unload();
@@ -379,8 +379,8 @@ namespace Chicane
         {
             std::vector<T*> result;
 
-            auto            found = m_actors.find(std::type_index(typeid(T)));
-            if (found == m_actors.end())
+            auto            found = m_actors.items.find(std::type_index(typeid(T)));
+            if (found == m_actors.items.end())
             {
                 return result;
             }
@@ -397,8 +397,8 @@ namespace Chicane
         template <class T, class Function>
         inline void forEachActor(Function&& inFunction) const
         {
-            auto found = m_actors.find(std::type_index(typeid(T)));
-            if (found == m_actors.end())
+            auto found = m_actors.items.find(std::type_index(typeid(T)));
+            if (found == m_actors.items.end())
             {
                 return;
             }
@@ -423,10 +423,10 @@ namespace Chicane
             return static_cast<T*>(adoptActor(new T(inParams...)));
         }
         void removeActor(Actor* inActor);
-        ActorsSubscription watchActors(
-            ActorsSubscription::NextCallback     inNext,
-            ActorsSubscription::ErrorCallback    inError    = nullptr,
-            ActorsSubscription::CompleteCallback inComplete = nullptr
+        SceneActorsSubscription watchActors(
+            SceneActorsSubscription::NextCallback     inNext,
+            SceneActorsSubscription::ErrorCallback    inError    = nullptr,
+            SceneActorsSubscription::CompleteCallback inComplete = nullptr
         );
         std::vector<Component*> getComponents() const;
         template <class T>
@@ -434,8 +434,8 @@ namespace Chicane
         {
             std::vector<T*> result;
 
-            auto            found = m_components.find(std::type_index(typeid(T)));
-            if (found == m_components.end())
+            auto            found = m_components.items.find(std::type_index(typeid(T)));
+            if (found == m_components.items.end())
             {
                 return result;
             }
@@ -460,8 +460,8 @@ namespace Chicane
         {
             std::vector<T*> result;
 
-            auto            found = m_components.find(std::type_index(typeid(T)));
-            if (found == m_components.end())
+            auto            found = m_components.items.find(std::type_index(typeid(T)));
+            if (found == m_components.items.end())
             {
                 return result;
             }
@@ -486,10 +486,10 @@ namespace Chicane
             return static_cast<T*>(adoptComponent(new T(inParams...)));
         }
         void removeComponent(Component* inComponent);
-        ComponentsSubscription watchComponents(
-            ComponentsSubscription::NextCallback     inNext,
-            ComponentsSubscription::ErrorCallback    inError    = nullptr,
-            ComponentsSubscription::CompleteCallback inComplete = nullptr
+        SceneComponentsSubscription watchComponents(
+            SceneComponentsSubscription::NextCallback     inNext,
+            SceneComponentsSubscription::ErrorCallback    inError    = nullptr,
+            SceneComponentsSubscription::CompleteCallback inComplete = nullptr
         );
         Object* getObject(const String& inId) const;
         void setObjectId(Object* inObject, const String& inId);
@@ -498,11 +498,11 @@ namespace Chicane
         {
             if (typeid(T) == typeid(Actor))
             {
-                return m_actorCount;
+                return m_actors.count;
             }
 
-            auto found = m_actors.find(std::type_index(typeid(T)));
-            if (found == m_actors.end())
+            auto found = m_actors.items.find(std::type_index(typeid(T)));
+            if (found == m_actors.items.end())
             {
                 return 0;
             }
@@ -514,11 +514,11 @@ namespace Chicane
         {
             if (typeid(T) == typeid(Component))
             {
-                return m_componentCount;
+                return m_components.count;
             }
 
-            auto found = m_components.find(std::type_index(typeid(T)));
-            if (found == m_components.end())
+            auto found = m_components.items.find(std::type_index(typeid(T)));
+            if (found == m_components.items.end())
             {
                 return 0;
             }
@@ -530,7 +530,7 @@ namespace Chicane
         {
             std::unordered_set<Object*> seen;
 
-            for (const auto& [key, cell] : m_cells)
+            for (const auto& [key, cell] : m_spatial.cells)
             {
                 if (!inFrustum.contains(cell.min, cell.max))
                 {
@@ -590,32 +590,25 @@ namespace Chicane
         void loadObject(Object* inObject);
 
     private:
-        bool                                                                                 m_bIsLoaded;
-        Instance*                                                                            m_instance;
-        Script::Queue                                                                        m_fromViews;
-        std::unique_ptr<Director>                                                            m_director;
-        int                                                                                  m_deferredLoads;
-        std::size_t                                                                          m_actorCount;
-        std::unordered_map<std::type_index, std::vector<Actor*>>                             m_actors;
-        ActorsObservable                                                                     m_actorsObservable;
-        std::size_t                                                                          m_componentCount;
-        std::unordered_map<std::type_index, std::vector<Component*>>                         m_components;
-        ComponentsObservable                                                                 m_componentsObservable;
-        FileSystem::Path                                                                     m_filepath;
-        float                                                                                m_cellSize;
-        std::unordered_map<std::uint64_t, SceneSpatialCell>                                  m_cells;
-        std::unordered_map<Object*, std::vector<std::uint64_t>>                              m_objectCells;
-        std::vector<std::uint64_t>                                                           m_cellKeys;
-        std::unordered_map<String, Object*>                                                  m_ids;
-        std::unordered_map<String, std::uint32_t>                                            m_idSerial;
-        std::atomic<std::thread::id>                                                         m_owner;
-        Mailbox<std::function<void()>>                                                       m_mutations;
-        Script::Bus                                                                          m_bus;
-        std::unique_ptr<SceneScript>                                                         m_sceneScript;
-        std::uint64_t                                                                        m_localNext;
-        std::unordered_map<std::uint64_t, SceneEventToken>                                   m_localTokens;
-        std::unordered_map<Object*, std::unordered_map<String, std::vector<SceneEventSlot>>> m_local;
-        std::unordered_map<String, std::vector<Object*>>                                     m_localNames;
-        std::shared_ptr<SceneEventSink>                                                      m_localSink;
+        // Flags
+        SceneFlags      m_flags;
+
+        // Runtime
+        SceneRuntime    m_runtime;
+
+        // Actors
+        SceneActors     m_actors;
+
+        // Components
+        SceneComponents m_components;
+
+        // Spatial
+        SceneSpatial    m_spatial;
+
+        // Ids
+        SceneIds        m_ids;
+
+        // Events
+        SceneEvents     m_events;
     };
 }

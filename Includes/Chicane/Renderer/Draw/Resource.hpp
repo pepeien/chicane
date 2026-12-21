@@ -7,6 +7,8 @@
 
 #include "Chicane/Renderer.hpp"
 #include "Chicane/Renderer/Draw.hpp"
+#include "Chicane/Renderer/Draw/Resource/Flags.hpp"
+#include "Chicane/Renderer/Draw/Resource/Hashes.hpp"
 
 namespace Chicane
 {
@@ -16,14 +18,21 @@ namespace Chicane
         struct DrawResource
         {
         public:
-            using HashTable = std::unordered_map<Hash::Value, Draw::Id>;
+            inline bool isDirty() const { return has(m_flags, DrawResourceFlags::Dirty); }
+            inline bool isVolatile() const { return has(m_flags, DrawResourceFlags::Volatile); }
+            inline void markAsDirty() { m_flags |= DrawResourceFlags::Dirty; }
+            inline void markAsClean() { m_flags &= ~DrawResourceFlags::Dirty; }
+            inline void setIsVolatile(bool bInIsVolatile)
+            {
+                if (bInIsVolatile)
+                {
+                    m_flags |= DrawResourceFlags::Volatile;
 
-        public:
-            inline bool isDirty() const { return m_bIsDirty; }
-            inline bool isVolatile() const { return m_bIsVolatile; }
-            inline void markAsDirty() { m_bIsDirty = true; }
-            inline void markAsClean() { m_bIsDirty = false; }
-            inline void setIsVolatile(bool bInIsVolatile) { m_bIsVolatile = bInIsVolatile; }
+                    return;
+                }
+
+                m_flags &= ~DrawResourceFlags::Volatile;
+            }
 
         protected:
             inline Draw::Id findHash(
@@ -81,9 +90,11 @@ namespace Chicane
             void clearHashes() { m_hashes.clear(); }
 
         private:
-            bool      m_bIsDirty    = false;
-            bool      m_bIsVolatile = false;
-            HashTable m_hashes      = {};
+            // Flags
+            DrawResourceFlags     m_flags = DrawResourceFlags::None;
+
+            // Hash
+            DrawResourceHashTable m_hashes = {};
         };
     }
 }

@@ -34,12 +34,12 @@ namespace Chicane
     {
         void Component::refreshStyleRuleset()
         {
-            if (m_bIsAnimationReady)
+            if (has(m_animationFlags, AnimatableFlags::AnimationReady))
             {
                 style.snapshot();
             }
 
-            m_styleVariables.clear();
+            m_styleState.variables.clear();
 
             style.resetValues();
 
@@ -60,19 +60,19 @@ namespace Chicane
             };
 
             std::vector<StyleFile*> ancestors;
-            for (Component* ancestor = m_parent; ancestor && ancestor != this;)
+            for (Component* ancestor = m_hierarchy.parent; ancestor && ancestor != this;)
             {
-                if (ancestor->m_styleFile)
+                if (ancestor->m_styleState.file)
                 {
-                    ancestors.push_back(ancestor->m_styleFile);
+                    ancestors.push_back(ancestor->m_styleState.file);
                 }
 
-                if (ancestor->m_bHasOwnStyle)
+                if (ancestor->hasState(ComponentFlags::HasOwnStyle))
                 {
-                    ancestors.push_back(ancestor->m_styles.get());
+                    ancestors.push_back(ancestor->m_styleState.styles.get());
                 }
 
-                Component* next = ancestor->m_parent;
+                Component* next = ancestor->m_hierarchy.parent;
                 if (!next || next == ancestor)
                 {
                     break;
@@ -86,10 +86,10 @@ namespace Chicane
                 addFile(*it);
             }
 
-            addFile(m_styleFile);
-            if (m_bHasOwnStyle)
+            addFile(m_styleState.file);
+            if (hasState(ComponentFlags::HasOwnStyle))
             {
-                addFile(m_styles.get());
+                addFile(m_styleState.styles.get());
             }
 
             const String inlineStyle =
@@ -108,8 +108,10 @@ namespace Chicane
 
             for (StyleFile* file : files)
             {
-                const std::uint32_t origin =
-                    (file == m_styleFile || (m_bHasOwnStyle && file == m_styles.get())) ? 1U : 0U;
+                const std::uint32_t origin = (file == m_styleState.file || (hasState(ComponentFlags::HasOwnStyle) &&
+                                                                            file == m_styleState.styles.get()))
+                                                 ? 1U
+                                                 : 0U;
 
                 for (const StyleRuleset& source : file->getRulesets())
                 {
@@ -185,7 +187,7 @@ namespace Chicane
                 {
                     if (key.startsWith(Style::VARIABLE_KEYWORD))
                     {
-                        m_styleVariables[key.substr(1)] = value;
+                        m_styleState.variables[key.substr(1)] = value;
 
                         continue;
                     }
@@ -200,7 +202,7 @@ namespace Chicane
                 {
                     if (key.startsWith(Style::VARIABLE_KEYWORD))
                     {
-                        m_styleVariables[key.substr(1)] = value;
+                        m_styleState.variables[key.substr(1)] = value;
 
                         continue;
                     }
@@ -216,47 +218,50 @@ namespace Chicane
 
             if (hasParent() && !isRoot() && properties.find(Style::FOREGROUND_COLOR_ATTRIBUTE_NAME) == properties.end())
             {
-                style.foregroundColor.copyValue(m_parent->getStyle().foregroundColor);
+                style.foregroundColor.copyValue(m_hierarchy.parent->getStyle().foregroundColor);
             }
 
-            m_live = String::sEmpty();
+            m_hash.live = String::sEmpty();
             for (const auto& [key, value] : properties)
             {
                 if (value.contains("ref(") || isReference(value))
                 {
-                    if (!m_live.isEmpty())
+                    if (!m_hash.live.isEmpty())
                     {
-                        m_live.append('\n');
+                        m_hash.live.append('\n');
                     }
 
-                    m_live.append(value);
+                    m_hash.live.append(value);
                 }
             }
 
-            setFlag(ComponentDirty::LiveBind, isReference(getAttribute(CLASS_ATTRIBUTE_NAME)) || !m_live.isEmpty());
+            setFlag(
+                ComponentDirty::LiveBind,
+                isReference(getAttribute(CLASS_ATTRIBUTE_NAME)) || !m_hash.live.isEmpty()
+            );
 
             style.restore();
         }
 
         bool Component::hasStyleFile() const
         {
-            return m_styleFile != nullptr;
+            return m_styleState.file != nullptr;
         }
 
         const StyleFile* Component::getStyleFile() const
         {
-            return m_styleFile;
+            return m_styleState.file;
         }
 
         void Component::setStyleFile(StyleFile* inSource)
         {
-            m_styleFile = inSource;
+            m_styleState.file = inSource;
 
             refreshStyleRuleset();
 
-            for (Component* child : m_children)
+            for (Component* child : m_hierarchy.children)
             {
-                child->setStyleFile(child->m_bHasOwnStyle ? child->m_styleFile : inSource);
+                child->setStyleFile(child->hasState(ComponentFlags::HasOwnStyle) ? child->m_styleState.file : inSource);
             }
         }
 
@@ -267,14 +272,14 @@ namespace Chicane
                 return;
             }
 
-            if (!m_styles)
+            if (!m_styleState.styles)
             {
-                m_styles = std::make_unique<StyleFile>();
+                m_styleState.styles = std::make_unique<StyleFile>();
             }
 
-            m_styles->parse(inValue);
-            m_bHasOwnStyle = true;
-            setStyleFile(m_styles.get());
+            m_styleState.styles->parse(inValue);
+            setState(ComponentFlags::HasOwnStyle, true);
+            setStyleFile(m_styleState.styles.get());
         }
 
         void Component::addStyleRuleset(const StyleRuleset::List& inSources)
@@ -284,7 +289,7 @@ namespace Chicane
                 return;
             }
 
-            m_styleFile->addRuleset(inSources);
+            m_styleState.file->addRuleset(inSources);
 
             refreshStyleRuleset();
         }
@@ -311,15 +316,15 @@ namespace Chicane
 
         const String& Component::getStyleVariable(const String& inName) const
         {
-            const auto found = m_styleVariables.find(inName);
-            if (found != m_styleVariables.end())
+            const auto found = m_styleState.variables.find(inName);
+            if (found != m_styleState.variables.end())
             {
                 return found->second;
             }
 
             if (hasStyleFile())
             {
-                const String& value = m_styleFile->getVariable(inName);
+                const String& value = m_styleState.file->getVariable(inName);
                 if (!value.isEmpty())
                 {
                     return value;
@@ -328,7 +333,7 @@ namespace Chicane
 
             if (hasParent() && !isRoot())
             {
-                return m_parent->getStyleVariable(inName);
+                return m_hierarchy.parent->getStyleVariable(inName);
             }
 
             return String::sEmpty();
@@ -338,7 +343,7 @@ namespace Chicane
         {
             refreshStyleRuleset();
 
-            for (Component* child : m_children)
+            for (Component* child : m_hierarchy.children)
             {
                 child->refreshStyleSubtree();
             }
@@ -490,7 +495,7 @@ namespace Chicane
                 return true;
             }
 
-            Component* ancestor = m_parent;
+            Component* ancestor = m_hierarchy.parent;
             int        index    = static_cast<int>(parts.size()) - 2;
             while (ancestor && ancestor != this && index >= 0)
             {
@@ -499,7 +504,7 @@ namespace Chicane
                     index--;
                 }
 
-                Component* next = ancestor->m_parent;
+                Component* next = ancestor->m_hierarchy.parent;
                 if (!next || next == ancestor)
                 {
                     break;
@@ -529,7 +534,7 @@ namespace Chicane
                     continue;
                 }
 
-                if (inSelector.bIsOfType && !sibling->getTag().equals(inComponent.getTag()))
+                if (has(inSelector.flags, StyleSiblingFlags::OfType) && !sibling->getTag().equals(inComponent.getTag()))
                 {
                     continue;
                 }
@@ -547,7 +552,7 @@ namespace Chicane
                 return false;
             }
 
-            const int index = inSelector.bIsFromEnd ? (count - position + 1) : position;
+            const int index = has(inSelector.flags, StyleSiblingFlags::FromEnd) ? (count - position + 1) : position;
             if (index <= 0)
             {
                 return false;
@@ -584,7 +589,7 @@ namespace Chicane
                 return true;
             }
 
-            Component* ancestor = m_parent;
+            Component* ancestor = m_hierarchy.parent;
             int        index    = static_cast<int>(inSelector.chain.size()) - 2;
 
             while (ancestor && ancestor != this && index >= 0)
@@ -594,7 +599,7 @@ namespace Chicane
                     index--;
                 }
 
-                Component* next = ancestor->m_parent;
+                Component* next = ancestor->m_hierarchy.parent;
                 if (!next || next == ancestor)
                 {
                     break;
@@ -670,9 +675,10 @@ namespace Chicane
             };
 
             std::vector<StyleFile*> ancestors;
-            for (const Component* ancestor = m_parent; ancestor && ancestor != this; ancestor = ancestor->m_parent)
+            for (const Component* ancestor = m_hierarchy.parent; ancestor && ancestor != this;
+                 ancestor                  = ancestor->m_hierarchy.parent)
             {
-                addFile(ancestor->m_styleFile);
+                addFile(ancestor->m_styleState.file);
 
                 if (ancestor->isRoot())
                 {
@@ -685,11 +691,11 @@ namespace Chicane
                 addFile(*iterator);
             }
 
-            addFile(m_styleFile);
+            addFile(m_styleState.file);
 
-            if (m_bHasOwnStyle)
+            if (hasState(ComponentFlags::HasOwnStyle))
             {
-                addFile(m_styles.get());
+                addFile(m_styleState.styles.get());
             }
 
             for (auto iterator = files.rbegin(); iterator != files.rend(); iterator++)
@@ -708,7 +714,7 @@ namespace Chicane
             Drift::Clip clip(style.animation.name);
             clip.duration   = Time::sFromMilliseconds(style.animation.duration);
             clip.iterations = style.animation.iterations;
-            clip.loop       = style.animation.bIsAlternate
+            clip.loop       = has(style.animation.flags, StyleAnimationFlags::Alternate)
                                   ? Drift::Loop::PingPong
                                   : (style.animation.iterations == 1 ? Drift::Loop::Once : Drift::Loop::Repeat);
 

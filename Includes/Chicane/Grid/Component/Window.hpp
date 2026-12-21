@@ -1,8 +1,5 @@
 #pragma once
 
-#include <cstdint>
-
-#include "Chicane/Core/Math/Vec/Vec2.hpp"
 #include "Chicane/Core/Reflection.hpp"
 #include "Chicane/Core/String.hpp"
 #include "Chicane/Core/Window/Event.hpp"
@@ -10,6 +7,9 @@
 
 #include "Chicane/Grid.hpp"
 #include "Chicane/Grid/Component/Container.hpp"
+#include "Chicane/Grid/Component/Window/Flags.hpp"
+#include "Chicane/Grid/Component/Window/Move.hpp"
+#include "Chicane/Grid/Component/Window/Resize.hpp"
 
 namespace Chicane
 {
@@ -41,32 +41,53 @@ namespace Chicane
             Window(const XmlNode& inNode);
 
         public:
+            // Event
             bool onEvent(const WindowEvent& inEvent) override;
+
+            // Lifecycle
             void tick(float inDeltaTime) override;
 
         protected:
+            // Layout
             void refreshSize() override;
             void refreshPosition() override;
 
         public:
+            // Status
             bool isGrabbable() const;
             bool isResizable() const;
             bool hasAssignedHandle() const;
             bool isAssignedHandle(const Component* inComponent) const;
+            WindowFlags getFlags() const;
+
+            // Lifecycle
             CH_FUNCTION()
             void dismiss();
+
+            // Settings
             void setGrabbable(bool bInIsGrabbable);
             void setResizable(bool bInIsResizable);
             Component* findAssignedHandle() const;
 
         private:
+            // Status
+            bool hasFlags(WindowFlags inFlag) const;
+            void setFlags(WindowFlags inFlag, bool bInIsEnabled);
+
+            // Handle
             bool canMoveFrom(Component* inHit) const;
+
+            // Lifecycle
             void refreshOpenState();
             void refreshTitleVisibility();
+
+            // Move
             void beginMove(const Vec2& inLocation);
             void updateMove(const Vec2& inLocation);
             void endMove();
             void shift(const Vec2& inDelta);
+
+            // Resize
             std::uint8_t hitResize(const Vec2& inLocation) const;
             void beginResize(std::uint8_t inEdge, const Vec2& inLocation);
             void updateResize(const Vec2& inLocation);
@@ -78,24 +99,28 @@ namespace Chicane
             float resizeGrip() const;
 
         public:
+            // Flags
             CH_FIELD()
             bool bIsVisible;
             CH_FIELD()
             bool bHasTitle;
+
+            // Properties
             CH_FIELD()
             String title;
 
         private:
-            bool         m_bIsGrabbable;
-            bool         m_bIsResizable;
-            bool         m_bIsMoving;
-            bool         m_bHasExtent;
+            // Flags
+            WindowFlags  m_flags;
+
+            // Handle
             String       m_handleId;
-            Vec2         m_move;
-            Vec2         m_moveCursor;
-            Vec2         m_extent;
-            std::uint8_t m_resizeEdge;
-            Vec2         m_resizeCursor;
+
+            // Move
+            WindowMove   m_move;
+
+            // Resize
+            WindowResize m_resize;
         };
     }
 }

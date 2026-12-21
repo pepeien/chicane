@@ -39,21 +39,32 @@ namespace Chicane
             virtual ~Animation() = default;
 
         public:
+            // Status
             bool hasSkeleton() const;
+
+            // Skeleton
             const AssetReference& getSkeleton() const;
             void setSkeleton(const FileSystem::Path& inSource);
             void setSkeleton(const AssetReference& inValue);
+
+            // Clip
             const AnimationClip& getClip() const;
             void setClip(const AnimationClip& inClip);
 
         private:
+            // Fetch
             void fetchSkeleton();
             void fetchClip();
+
+            // Write
             void writeSkeleton();
             void writeClip();
 
         private:
+            // Skeleton
             AssetReference m_skeleton;
+
+            // Clip
             AnimationClip  m_clip;
         };
     }

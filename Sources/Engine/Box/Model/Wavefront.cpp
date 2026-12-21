@@ -66,7 +66,7 @@ namespace Chicane
                 outMap.insert(std::make_pair(dataSet, currentIndex));
             }
 
-            ModelParsed::Map parse(const ModelRaw& inData)
+            ModelParsedMap parse(const ModelRaw& inData)
             {
                 String data = String(inData.begin(), inData.end());
                 data.append('\n');
@@ -78,7 +78,7 @@ namespace Chicane
                     return {};
                 }
 
-                ModelParsed::Map result;
+                ModelParsedMap result;
 
                 std::vector<std::uint32_t> faceIndexOffsets(mesh->face_count);
                 {

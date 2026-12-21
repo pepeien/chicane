@@ -9,6 +9,7 @@
 
 #include "Chicane/Grid.hpp"
 #include "Chicane/Grid/Component/Container.hpp"
+#include "Chicane/Grid/Component/Input/Flags.hpp"
 #include "Chicane/Grid/Component/Input/Slider/Range/Drag.hpp"
 
 namespace Chicane
@@ -86,7 +87,10 @@ namespace Chicane
             String highText;
 
         private:
-            bool                 m_bIsEdited;
+            // Flags
+            InputFlags           m_flags;
+
+            // Drag
             InputRangeSliderDrag m_drag;
             float                m_spanWidth;
             float                m_grabOffset;

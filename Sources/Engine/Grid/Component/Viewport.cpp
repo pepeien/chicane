@@ -35,9 +35,9 @@ namespace Chicane
 
         void Viewport::refreshSize()
         {
-            if (hasParent() && m_parent->getTag().equals(DockPanel::TAG_ID))
+            if (hasParent() && m_hierarchy.parent->getTag().equals(DockPanel::TAG_ID))
             {
-                const Vec2 inner = m_parent->getInnerLayoutSize();
+                const Vec2 inner = m_hierarchy.parent->getInnerLayoutSize();
                 setSize(std::max(0.0f, inner.x), std::max(0.0f, inner.y));
 
                 return;
@@ -48,12 +48,12 @@ namespace Chicane
 
         void Viewport::refreshPosition()
         {
-            if (hasParent() && m_parent->getTag().equals(DockPanel::TAG_ID))
+            if (hasParent() && m_hierarchy.parent->getTag().equals(DockPanel::TAG_ID))
             {
-                const Style& parentStyle = m_parent->getStyle();
+                const Style& parentStyle = m_hierarchy.parent->getStyle();
                 setPosition(
-                    m_parent->getPosition().x + parentStyle.insetLeft(),
-                    m_parent->getPosition().y + parentStyle.insetTop()
+                    m_hierarchy.parent->getPosition().x + parentStyle.insetLeft(),
+                    m_hierarchy.parent->getPosition().y + parentStyle.insetTop()
                 );
                 addCursor(style.insetLeft(), style.insetTop());
 

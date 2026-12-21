@@ -102,7 +102,7 @@ namespace Chicane
 
         void LSceneForeground::onRender(const Frame& inFrame, void* inData)
         {
-            CH_TRACER_SCOPE_NAMED("Foreground");
+            CH_TRACER_SCOPE_SLICE("Renderer", "Scene", "Foreground");
 
             RHI::Frame*  rhi    = static_cast<RHI::Frame*>(inData);
             LScene*      parent = m_backend->getLayer<LScene>(SCENE_LAYER_ID);

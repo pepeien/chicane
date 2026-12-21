@@ -4,24 +4,24 @@ namespace Chicane
 {
     Component::Component()
         : Object(),
-          m_bIsActive(false)
+          m_flags(SceneComponentFlags::None)
     {}
 
     bool Component::isActive() const
     {
-        return m_bIsActive;
+        return has(m_flags, SceneComponentFlags::Active);
     }
 
     void Component::activate()
     {
-        m_bIsActive = true;
+        m_flags |= SceneComponentFlags::Active;
 
         onActivation();
     }
 
     void Component::deactivate()
     {
-        m_bIsActive = false;
+        m_flags &= ~SceneComponentFlags::Active;
 
         onDeactivation();
     }

@@ -70,10 +70,10 @@ namespace Chicane
         setupEvents();
     }
 
-    Controller::PawnSubscription Controller::watchAttachment(
-        PawnSubscription::NextCallback     inNext,
-        PawnSubscription::ErrorCallback    inError,
-        PawnSubscription::CompleteCallback inComplete
+    ControllerPawnSubscription Controller::watchAttachment(
+        ControllerPawnSubscription::NextCallback     inNext,
+        ControllerPawnSubscription::ErrorCallback    inError,
+        ControllerPawnSubscription::CompleteCallback inComplete
     )
     {
         return m_pawnObservable.subscribe(inNext, inError, inComplete).next(m_pawn);
@@ -212,10 +212,6 @@ namespace Chicane
         {
             return;
         }
-
-        m_mouseButtonEvents.repeat();
-        m_keyboardKeyEvents.repeat();
-        m_gamepadButtonEvents.repeat();
 
         m_pawn->onInput();
     }

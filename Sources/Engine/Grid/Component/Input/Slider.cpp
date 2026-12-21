@@ -26,8 +26,7 @@ namespace Chicane
               max(100.0f),
               step(0.0f),
               percentage(0.0f),
-              m_bIsSliding(false),
-              m_bIsEdited(false)
+              m_flags(InputSliderFlags::None)
         {
             load(
                 "Assets/Engine/UI/Components/Input/Slider/Index.grid",
@@ -41,12 +40,12 @@ namespace Chicane
         {
             if (inEvent.type == WindowEventType::MouseButtonUp)
             {
-                if (!m_bIsSliding)
+                if (!has(m_flags, InputSliderFlags::Sliding))
                 {
                     return false;
                 }
 
-                m_bIsSliding = false;
+                m_flags &= ~InputSliderFlags::Sliding;
 
                 return true;
             }
@@ -64,7 +63,7 @@ namespace Chicane
                     return false;
                 }
 
-                m_bIsSliding = true;
+                m_flags |= InputSliderFlags::Sliding;
                 applyAt(event.location);
 
                 return true;
@@ -72,7 +71,7 @@ namespace Chicane
 
             if (inEvent.type == WindowEventType::MouseMotion)
             {
-                if (!m_bIsSliding || !inEvent.data)
+                if (!has(m_flags, InputSliderFlags::Sliding) || !inEvent.data)
                 {
                     return false;
                 }
@@ -160,8 +159,8 @@ namespace Chicane
                 return;
             }
 
-            value       = next;
-            m_bIsEdited = true;
+            value = next;
+            m_flags |= InputSliderFlags::Edited;
             refreshPercentage();
             commit();
             emitInput();
@@ -178,8 +177,9 @@ namespace Chicane
                 std::swap(min, max);
             }
 
-            const String raw                 = getAttribute(VALUE_ATTRIBUTE_NAME);
-            const bool bRawEmptyAndReference = static_cast<bool>(!raw.isEmpty() && (isReference(raw) || !m_bIsEdited));
+            const String raw = getAttribute(VALUE_ATTRIBUTE_NAME);
+            const bool   bRawEmptyAndReference =
+                static_cast<bool>(!raw.isEmpty() && (isReference(raw) || !has(m_flags, InputSliderFlags::Edited)));
 
             if (bRawEmptyAndReference)
             {

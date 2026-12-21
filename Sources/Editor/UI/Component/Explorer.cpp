@@ -9,6 +9,7 @@
 #include <Chicane/Core/Input/Mouse/Button/Event.hpp>
 #include <Chicane/Core/Input/Mouse/Motion/Event.hpp>
 #include <Chicane/Core/Input/Mouse/Wheel/Event.hpp>
+#include <Chicane/Core/Tracer.hpp>
 #include <Chicane/Core/Window/Event/Type.hpp>
 #include <Chicane/Grid/Component.hpp>
 #include <Chicane/Grid/Component/Scrollable.hpp>
@@ -88,6 +89,10 @@ namespace Editor
           m_gridContent(nullptr),
           m_gridLayout(Chicane::String::sEmpty()),
           m_gridIconEm(-1.0f),
+          m_gridView(Chicane::Vec2::sZero()),
+          m_gridScrollY(-1.0f),
+          m_gridCount(0),
+          m_gridSignature(0),
           m_dragGhost(nullptr),
           m_dragSource(nullptr),
           m_dragItem({}),
@@ -175,8 +180,14 @@ namespace Editor
 
     void Explorer::tick(float inDeltaTime)
     {
-        Chicane::Grid::Container::tick(inDeltaTime);
-        syncGridTiles();
+        {
+            CH_TRACER_SCOPE_SLICE("Editor", "Explorer", "Tick");
+            Chicane::Grid::Container::tick(inDeltaTime);
+        }
+        {
+            CH_TRACER_SCOPE_SLICE("Editor", "Explorer", "Tiles");
+            syncGridTiles();
+        }
     }
 
     void Explorer::onTick(float inDeltaTime)
@@ -718,6 +729,33 @@ namespace Editor
 
         Chicane::Grid::Scrollable* scrollable = dynamic_cast<Chicane::Grid::Scrollable*>(content);
         const std::size_t          count      = gridItems.size();
+        const Chicane::Vec2        innerNow   = content->getInnerLayoutSize();
+        const float                scrollNow  = scrollable ? scrollable->getScroll().y : 0.0f;
+        const float   iconEmNow = ICON_SIZE_MIN_EM + m_iconSizeFactor * (ICON_SIZE_MAX_EM - ICON_SIZE_MIN_EM);
+        std::uint64_t signature = 14695981039346656037ull;
+        for (const Chicane::FileSystem::Item& item : gridItems)
+        {
+            const std::string path = item.path.lexicallyNormal().toString().toStandard();
+            for (unsigned char ch : path)
+            {
+                signature ^= static_cast<std::uint64_t>(ch);
+                signature *= 1099511628211ull;
+            }
+        }
+
+        if (count == m_gridCount && signature == m_gridSignature && layout.equals(m_gridLayout) &&
+            std::abs(scrollNow - m_gridScrollY) < 0.01f && std::abs(innerNow.x - m_gridView.x) < 0.01f &&
+            std::abs(innerNow.y - m_gridView.y) < 0.01f && std::abs(iconEmNow - m_gridIconEm) < 0.001f &&
+            (count == 0 || m_tiles.size() > 0))
+        {
+            return;
+        }
+
+        m_gridSignature = signature;
+
+        m_gridCount   = count;
+        m_gridView    = innerNow;
+        m_gridScrollY = scrollNow;
 
         if (count == 0)
         {

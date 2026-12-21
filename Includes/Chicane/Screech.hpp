@@ -21,6 +21,6 @@ namespace Chicane
 {
     namespace Screech
     {
-        class Manager;
+        class Engine;
     }
 }

@@ -22,75 +22,89 @@ namespace Chicane
         DockPanel::DockPanel(const XmlNode& inNode)
             : Container(inNode),
               orientation(ORIENTATION_LANDSCAPE),
-              m_side(DockSide::Fill),
-              m_size(String::sEmpty()),
-              m_minSize(String::sEmpty()),
-              m_maxSize(String::sEmpty()),
-              m_handleId(String::sEmpty()),
-              m_bIsResizable(true),
-              m_bIsGrabbable(true),
-              m_extent(-1.0f),
-              m_floatPosition(Vec2::sZero()),
-              m_floatSize(Vec2::sZero()),
-              m_handle(new DockHandle())
+              m_panel()
         {
+            m_panel.handle = new DockHandle();
+
             refreshAttributes();
 
-            m_handle->setParent(this);
+            m_panel.handle->setParent(this);
 
             refreshPeripherals();
         }
 
         DockPanel::~DockPanel()
         {
-            delete m_handle;
-            m_handle = nullptr;
+            delete m_panel.handle;
+            m_panel.handle = nullptr;
         }
 
         DockSide DockPanel::getSide() const
         {
-            return m_side;
+            return m_panel.side;
         }
 
         void DockPanel::setSide(DockSide inSide)
         {
-            if (m_side == inSide)
+            if (m_panel.side == inSide)
             {
                 return;
             }
 
-            m_side = inSide;
+            m_panel.side = inSide;
             setAttribute(SIDE_ATTRIBUTE_NAME, toSideString(inSide));
 
-            if (m_parent)
+            if (m_hierarchy.parent)
             {
-                m_parent->markLayoutDirty();
+                m_hierarchy.parent->markLayoutDirty();
             }
         }
 
         bool DockPanel::isFill() const
         {
-            return m_side == DockSide::Fill;
+            return m_panel.side == DockSide::Fill;
         }
 
         bool DockPanel::isFloating() const
         {
-            return m_side == DockSide::Float;
+            return m_panel.side == DockSide::Float;
         }
 
         bool DockPanel::isResizable() const
         {
-            return m_bIsResizable && !isFill() && !isFloating();
+            return hasFlags(DockPanelFlags::Resizable) && !isFill() && !isFloating();
         }
 
         bool DockPanel::isGrabbable() const
         {
-            return m_bIsGrabbable;
+            return hasFlags(DockPanelFlags::Grabbable);
+        }
+
+        DockPanelFlags DockPanel::getFlags() const
+        {
+            return m_panel.flags;
+        }
+
+        bool DockPanel::hasFlags(DockPanelFlags inFlag) const
+        {
+            return has(m_panel.flags, inFlag);
+        }
+
+        void DockPanel::setFlags(DockPanelFlags inFlag, bool bInIsEnabled)
+        {
+            if (bInIsEnabled)
+            {
+                m_panel.flags |= inFlag;
+
+                return;
+            }
+
+            m_panel.flags &= ~inFlag;
         }
 
         void DockPanel::setGrabbable(bool bInIsGrabbable)
         {
-            m_bIsGrabbable = bInIsGrabbable;
+            setFlags(DockPanelFlags::Grabbable, bInIsGrabbable);
             setAttribute(IS_GRABBABLE_ATTRIBUTE_NAME, bInIsGrabbable ? "true" : "false");
 
             refreshHandle();
@@ -98,24 +112,24 @@ namespace Chicane
 
         const String& DockPanel::getHandleId() const
         {
-            return m_handleId;
+            return m_panel.handleId;
         }
 
         Component* DockPanel::findAssignedHandle() const
         {
-            if (m_handleId.isEmpty())
+            if (m_panel.handleId.isEmpty())
             {
                 return nullptr;
             }
 
-            if (getId().equals(m_handleId))
+            if (getId().equals(m_panel.handleId))
             {
                 return const_cast<DockPanel*>(this);
             }
 
             for (Component* child : Component::getChildrenFlat())
             {
-                if (child && child->getId().equals(m_handleId))
+                if (child && child->getId().equals(m_panel.handleId))
                 {
                     return child;
                 }
@@ -126,104 +140,104 @@ namespace Chicane
 
         const String& DockPanel::getSizeValue() const
         {
-            return m_size;
+            return m_panel.size;
         }
 
         const String& DockPanel::getMinSizeValue() const
         {
-            return m_minSize;
+            return m_panel.minSize;
         }
 
         const String& DockPanel::getMaxSizeValue() const
         {
-            return m_maxSize;
+            return m_panel.maxSize;
         }
 
         bool DockPanel::hasExtent() const
         {
-            return m_extent >= 0.0f;
+            return m_panel.extent >= 0.0f;
         }
 
         float DockPanel::getExtent() const
         {
-            return m_extent;
+            return m_panel.extent;
         }
 
         void DockPanel::setExtent(float inValue)
         {
             const float extent = std::max(0.0f, inValue);
-            if (m_extent == extent)
+            if (m_panel.extent == extent)
             {
                 return;
             }
 
-            m_extent = extent;
+            m_panel.extent = extent;
 
-            if (m_parent)
+            if (m_hierarchy.parent)
             {
-                m_parent->markLayoutDirty();
+                m_hierarchy.parent->markLayoutDirty();
             }
         }
 
         void DockPanel::clearExtent()
         {
-            if (m_extent < 0.0f)
+            if (m_panel.extent < 0.0f)
             {
                 return;
             }
 
-            m_extent = -1.0f;
+            m_panel.extent = -1.0f;
 
-            if (m_parent)
+            if (m_hierarchy.parent)
             {
-                m_parent->markLayoutDirty();
+                m_hierarchy.parent->markLayoutDirty();
             }
         }
 
         const Vec2& DockPanel::getFloatPosition() const
         {
-            return m_floatPosition;
+            return m_panel.floatPosition;
         }
 
         void DockPanel::setFloatPosition(const Vec2& inValue)
         {
-            if (m_floatPosition.x == inValue.x && m_floatPosition.y == inValue.y)
+            if (m_panel.floatPosition.x == inValue.x && m_panel.floatPosition.y == inValue.y)
             {
                 return;
             }
 
-            m_floatPosition = inValue;
+            m_panel.floatPosition = inValue;
 
-            if (m_parent)
+            if (m_hierarchy.parent)
             {
-                m_parent->markLayoutDirty();
+                m_hierarchy.parent->markLayoutDirty();
             }
         }
 
         const Vec2& DockPanel::getFloatSize() const
         {
-            return m_floatSize;
+            return m_panel.floatSize;
         }
 
         void DockPanel::setFloatSize(const Vec2& inValue)
         {
             const Vec2 size(std::max(0.0f, inValue.x), std::max(0.0f, inValue.y));
-            if (m_floatSize.x == size.x && m_floatSize.y == size.y)
+            if (m_panel.floatSize.x == size.x && m_panel.floatSize.y == size.y)
             {
                 return;
             }
 
-            m_floatSize = size;
+            m_panel.floatSize = size;
 
-            if (m_parent)
+            if (m_hierarchy.parent)
             {
-                m_parent->markLayoutDirty();
+                m_hierarchy.parent->markLayoutDirty();
             }
         }
 
         DockHandle* DockPanel::getHandle() const
         {
-            return m_handle;
+            return m_panel.handle;
         }
 
         bool DockPanel::hasAssignedHandle() const
@@ -233,12 +247,12 @@ namespace Chicane
 
         bool DockPanel::isAssignedHandle(const Component* inComponent) const
         {
-            if (!inComponent || m_handleId.isEmpty())
+            if (!inComponent || m_panel.handleId.isEmpty())
             {
                 return false;
             }
 
-            return inComponent->getId().equals(m_handleId);
+            return inComponent->getId().equals(m_panel.handleId);
         }
 
         DockPanel* DockPanel::sFindFrom(Component* inComponent)
@@ -266,9 +280,9 @@ namespace Chicane
         {
             std::vector<Component*> peripherals;
 
-            if (m_handle)
+            if (m_panel.handle)
             {
-                peripherals.push_back(m_handle);
+                peripherals.push_back(m_panel.handle);
             }
 
             setPinnedPeripherals(peripherals);
@@ -314,10 +328,10 @@ namespace Chicane
                 return;
             }
 
-            const Style& parentStyle = m_parent->getStyle();
+            const Style& parentStyle = m_hierarchy.parent->getStyle();
             setPosition(
-                m_parent->getPosition().x + parentStyle.insetLeft() + slot->box.left,
-                m_parent->getPosition().y + parentStyle.insetTop() + slot->box.top
+                m_hierarchy.parent->getPosition().x + parentStyle.insetLeft() + slot->box.left,
+                m_hierarchy.parent->getPosition().y + parentStyle.insetTop() + slot->box.top
             );
             addCursor(style.insetLeft(), style.insetTop());
 
@@ -328,34 +342,35 @@ namespace Chicane
 
         const DockRegion* DockPanel::region() const
         {
-            const Dock* dock =
-                static_cast<const Dock*>(hasParent() && m_parent->getTag().equals(Dock::TAG_ID) ? m_parent : nullptr);
+            const Dock* dock = static_cast<const Dock*>(
+                hasParent() && m_hierarchy.parent->getTag().equals(Dock::TAG_ID) ? m_hierarchy.parent : nullptr
+            );
 
             return dock ? dock->findRegion(this) : nullptr;
         }
 
         void DockPanel::refreshHandle()
         {
-            if (!m_handle)
+            if (!m_panel.handle)
             {
                 return;
             }
 
-            m_handle->setRoot(m_root);
-            m_handle->setParent(this);
-            m_handle->setStyleFile(m_styleFile);
+            m_panel.handle->setRoot(m_hierarchy.root);
+            m_panel.handle->setParent(this);
+            m_panel.handle->setStyleFile(m_styleState.file);
 
             const Vec2& size = getSize();
             if (!isDisplayable() || !isGrabbable() || size.x <= 0.0f || size.y <= 0.0f || hasAssignedHandle())
             {
-                m_handle->hide();
+                m_panel.handle->hide();
 
                 return;
             }
 
             Bounds2D box;
             box.set(0.0f, 0.0f, std::min(Dock::HANDLE_THICKNESS, size.y), size.x);
-            m_handle->configure(box, HANDLE_COLOR);
+            m_panel.handle->configure(box, HANDLE_COLOR);
         }
 
         void DockPanel::refreshOrientation()
@@ -381,13 +396,17 @@ namespace Chicane
 
         void DockPanel::refreshAttributes()
         {
-            m_side         = parseSide(parseText(getAttribute(SIDE_ATTRIBUTE_NAME)).trim());
-            m_size         = parseText(getAttribute(SIZE_ATTRIBUTE_NAME)).trim();
-            m_minSize      = parseText(getAttribute(MIN_SIZE_ATTRIBUTE_NAME)).trim();
-            m_maxSize      = parseText(getAttribute(MAX_SIZE_ATTRIBUTE_NAME)).trim();
-            m_handleId     = parseText(getAttribute(HANDLE_ATTRIBUTE_NAME)).trim();
-            m_bIsResizable = parseFlag(getAttribute(IS_RESIZABLE_ATTRIBUTE_NAME), !isFill() && !isFloating());
-            m_bIsGrabbable = parseFlag(getAttribute(IS_GRABBABLE_ATTRIBUTE_NAME), true);
+            m_panel.side     = parseSide(parseText(getAttribute(SIDE_ATTRIBUTE_NAME)).trim());
+            m_panel.size     = parseText(getAttribute(SIZE_ATTRIBUTE_NAME)).trim();
+            m_panel.minSize  = parseText(getAttribute(MIN_SIZE_ATTRIBUTE_NAME)).trim();
+            m_panel.maxSize  = parseText(getAttribute(MAX_SIZE_ATTRIBUTE_NAME)).trim();
+            m_panel.handleId = parseText(getAttribute(HANDLE_ATTRIBUTE_NAME)).trim();
+            ((parseFlag(getAttribute(IS_RESIZABLE_ATTRIBUTE_NAME), !isFill() && !isFloating()))
+                 ? (m_panel.flags |= DockPanelFlags::Resizable)
+                 : (m_panel.flags &= ~DockPanelFlags::Resizable));
+            ((parseFlag(getAttribute(IS_GRABBABLE_ATTRIBUTE_NAME), true))
+                 ? (m_panel.flags |= DockPanelFlags::Grabbable)
+                 : (m_panel.flags &= ~DockPanelFlags::Grabbable));
         }
 
         DockSide DockPanel::parseSide(const String& inValue) const

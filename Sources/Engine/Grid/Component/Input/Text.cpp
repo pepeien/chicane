@@ -101,8 +101,7 @@ namespace Chicane
               selection(Vec2::sZero()),
               selectionWidth(0.0f),
               caretColor("#252525FF"),
-              m_bIsEdited(false),
-              m_bIsSelecting(false),
+              m_flags(InputTextFlags::None),
               m_pendingText(String::sEmpty()),
               m_caret(0),
               m_anchor(0)
@@ -141,12 +140,12 @@ namespace Chicane
 
             if (inEvent.type == WindowEventType::MouseButtonUp)
             {
-                if (!m_bIsSelecting)
+                if (!has(m_flags, InputTextFlags::Selecting))
                 {
                     return false;
                 }
 
-                m_bIsSelecting = false;
+                m_flags &= ~InputTextFlags::Selecting;
 
                 return true;
             }
@@ -166,7 +165,7 @@ namespace Chicane
 
                 if (event.clicks >= 2)
                 {
-                    m_bIsSelecting = false;
+                    m_flags &= ~InputTextFlags::Selecting;
                     selectAll();
 
                     return true;
@@ -177,7 +176,7 @@ namespace Chicane
 
             if (inEvent.type == WindowEventType::MouseMotion)
             {
-                if (!m_bIsSelecting || !inEvent.data)
+                if (!has(m_flags, InputTextFlags::Selecting) || !inEvent.data)
                 {
                     return false;
                 }
@@ -310,7 +309,7 @@ namespace Chicane
 
         void InputText::onFocus()
         {
-            if (!m_bIsSelecting)
+            if (!has(m_flags, InputTextFlags::Selecting))
             {
                 selectAll();
             }
@@ -321,8 +320,8 @@ namespace Chicane
 
         void InputText::onBlur()
         {
-            m_pendingText  = String::sEmpty();
-            m_bIsSelecting = false;
+            m_pendingText = String::sEmpty();
+            m_flags &= ~InputTextFlags::Selecting;
             collapseSelection();
             setTextInputActive(false);
             refreshStyleSubtree();
@@ -356,7 +355,7 @@ namespace Chicane
                 return;
             }
 
-            if (!isReference(raw) && m_bIsEdited)
+            if (!isReference(raw) && has(m_flags, InputTextFlags::Edited))
             {
                 return;
             }
@@ -451,10 +450,10 @@ namespace Chicane
             const std::size_t           at       = std::min(m_caret, codes.size());
 
             codes.insert(codes.begin() + static_cast<std::ptrdiff_t>(at), incoming.begin(), incoming.end());
-            value       = fromCodepoints(codes);
-            m_caret     = at + incoming.size();
-            m_anchor    = m_caret;
-            m_bIsEdited = true;
+            value    = fromCodepoints(codes);
+            m_caret  = at + incoming.size();
+            m_anchor = m_caret;
+            m_flags |= InputTextFlags::Edited;
             setText(value);
 
             commit();
@@ -466,7 +465,7 @@ namespace Chicane
             if (hasSelection())
             {
                 deleteSelection();
-                m_bIsEdited = true;
+                m_flags |= InputTextFlags::Edited;
                 setText(value);
                 commit();
                 emitInput();
@@ -487,10 +486,10 @@ namespace Chicane
 
             const std::size_t at = std::min(m_caret, codes.size());
             codes.erase(codes.begin() + static_cast<std::ptrdiff_t>(at - 1));
-            value       = fromCodepoints(codes);
-            m_caret     = at - 1;
-            m_anchor    = m_caret;
-            m_bIsEdited = true;
+            value    = fromCodepoints(codes);
+            m_caret  = at - 1;
+            m_anchor = m_caret;
+            m_flags |= InputTextFlags::Edited;
             setText(value);
 
             commit();
@@ -502,7 +501,7 @@ namespace Chicane
             if (hasSelection())
             {
                 deleteSelection();
-                m_bIsEdited = true;
+                m_flags |= InputTextFlags::Edited;
                 setText(value);
                 commit();
                 emitInput();
@@ -517,9 +516,9 @@ namespace Chicane
             }
 
             codes.erase(codes.begin() + static_cast<std::ptrdiff_t>(m_caret));
-            value       = fromCodepoints(codes);
-            m_anchor    = m_caret;
-            m_bIsEdited = true;
+            value    = fromCodepoints(codes);
+            m_anchor = m_caret;
+            m_flags |= InputTextFlags::Edited;
             setText(value);
 
             commit();
@@ -703,7 +702,7 @@ namespace Chicane
 
         bool InputText::beginSelect(const Vec2& inLocation, bool bInShouldExtend)
         {
-            m_bIsSelecting = true;
+            m_flags |= InputTextFlags::Selecting;
             setCaret(hitIndex(inLocation), bInShouldExtend);
 
             return true;

@@ -12,7 +12,10 @@ namespace Chicane
         struct CHICANE_GRID StyleAnimatorTween
         {
         public:
-            StylePropertyId id    = StylePropertyId::Count;
+            // Property
+            StylePropertyId id = StylePropertyId::Count;
+
+            // Tween
             Drift::Tween    tween = {};
         };
     }

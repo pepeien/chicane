@@ -5,6 +5,7 @@
 #include "Chicane/Drift/Easing/Curve.hpp"
 
 #include "Chicane/Grid.hpp"
+#include "Chicane/Grid/Style/Animation/Flags.hpp"
 
 namespace Chicane
 {
@@ -16,16 +17,17 @@ namespace Chicane
             StyleAnimation();
 
         public:
-            bool               bIsReverse;
-            bool               bIsAlternate;
-            bool               bIsPaused;
-            bool               bShouldFillForwards;
-            bool               bShouldFillBackwards;
-            String             name;
-            float              duration;
-            float              delay;
-            int                iterations;
-            Drift::EasingCurve easing;
+            // Flags
+            StyleAnimationFlags flags;
+
+            // Properties
+            String              name;
+            float               duration;
+            float               delay;
+            int                 iterations;
+
+            // Easing
+            Drift::EasingCurve  easing;
         };
     }
 }

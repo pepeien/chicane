@@ -1,6 +1,7 @@
 #include "Chicane/Grid/Component/View.reflected.hpp"
 
 #include <algorithm>
+#include <memory>
 #include <stdexcept>
 #include <unordered_set>
 
@@ -23,26 +24,20 @@ namespace Chicane
     {
         View::View()
             : Container(TAG_ID),
-              m_path(""),
-              m_route(String::sEmpty()),
-              m_routes({}),
-              m_hovered(nullptr),
-              m_focused(nullptr),
-              m_dragging(nullptr),
-              m_inputs(std::make_unique<ViewInputQueue>()),
-              m_pointer(WindowCursor::Default),
-              m_cursor(Vec2::sZero()),
-              m_roundedAncestors({}),
-              m_bus()
+              m_flags(ViewFlags::AdvanceTicks),
+              m_routing(),
+              m_interaction(),
+              m_scriptState()
         {
-            m_root   = this;
-            m_parent = this;
+            m_interaction.inputs = std::make_unique<ViewInputQueue>();
+            m_hierarchy.root     = this;
+            m_hierarchy.parent   = this;
         }
 
         View::View(Box::Engine* inBox)
             : View()
         {
-            m_box = inBox;
+            m_scriptState.box = inBox;
         }
 
         View::View(const FileSystem::Path& inTemplate, const FileSystem::Path& inStyle)
@@ -74,32 +69,54 @@ namespace Chicane
 
         Box::Engine* View::getBox() const
         {
-            return m_box;
+            return m_scriptState.box;
         }
 
         void View::setBox(Box::Engine* inBox)
         {
-            m_box = inBox;
+            m_scriptState.box = inBox;
         }
 
         Instance* View::getInstance() const
         {
-            return m_instance;
+            return m_scriptState.instance;
         }
 
         void View::setInstance(Instance* inInstance)
         {
-            m_instance = inInstance;
+            m_scriptState.instance = inInstance;
         }
 
         void View::enqueueFromScene(const Script::Event& inEvent)
         {
-            m_fromScene.push(inEvent);
+            m_scriptState.fromScene.push(inEvent);
         }
 
-        void View::setAdvanceTicks(bool bAdvance)
+        bool View::hasFlags(ViewFlags inFlag) const
         {
-            m_bAdvanceTicks = bAdvance;
+            return has(m_flags, inFlag);
+        }
+
+        ViewFlags View::getFlags() const
+        {
+            return m_flags;
+        }
+
+        void View::setFlags(ViewFlags inFlag, bool bInIsEnabled)
+        {
+            if (bInIsEnabled)
+            {
+                m_flags |= inFlag;
+
+                return;
+            }
+
+            m_flags &= ~inFlag;
+        }
+
+        void View::setAdvanceTicks(bool bInAdvanceTicks)
+        {
+            setFlags(ViewFlags::AdvanceTicks, bInAdvanceTicks);
         }
 
         void View::tick(float inDelta)
@@ -112,25 +129,38 @@ namespace Chicane
                 return;
             }
 
-            CH_TRACER_SCOPE_NAMED("UI Layout");
+            CH_TRACER_SCOPE_SLICE("UI", "Layout", "Tick");
 
-            pumpEvents();
-
-            if (m_bAdvanceTicks)
             {
+                CH_TRACER_SCOPE_SLICE("UI", "Layout", "Events");
+                pumpEvents();
+            }
+
+            if (has(m_flags, ViewFlags::AdvanceTicks))
+            {
+                CH_TRACER_SCOPE_SLICE("UI", "Layout", "Tree");
                 Container::tick(inDelta);
             }
 
-            m_roundedAncestors.clear();
+            m_interaction.roundedAncestors.clear();
 
             ComponentPaintContext context;
-            context.roundedAncestors = &m_roundedAncestors;
+            context.roundedAncestors = &m_interaction.roundedAncestors;
 
-            paint(context);
+            {
+                CH_TRACER_SCOPE_SLICE("UI", "Layout", "Paint");
+                paint(context);
+            }
 
-            pump();
+            {
+                CH_TRACER_SCOPE_SLICE("UI", "Layout", "Input");
+                pump();
+            }
 
-            m_pointer.store(resolvePointer(), std::memory_order_relaxed);
+            {
+                CH_TRACER_SCOPE_SLICE("UI", "Layout", "Pointer");
+                m_interaction.pointer.store(resolvePointer(), std::memory_order_relaxed);
+            }
         }
 
         void View::collectDrawables(std::vector<Component*>& outComponents)
@@ -181,29 +211,29 @@ namespace Chicane
         {
             Component::load(inTemplate, inStyle);
 
-            if (!inTemplate.isEmpty() && !String(m_source.getName()).equals(TAG_ID))
+            if (!inTemplate.isEmpty() && !String(m_file.source.getName()).equals(TAG_ID))
             {
                 throw std::runtime_error("UI document root element must be a " + String(TAG_ID));
             }
 
-            m_path = getAttribute(PATH_ATTRIBUTE_NAME);
+            m_routing.path = getAttribute(PATH_ATTRIBUTE_NAME);
         }
 
         std::uint64_t View::subscribe(const String& inName, std::function<void(const String&)> inCallback)
         {
-            return m_bus.subscribe(inName, std::move(inCallback));
+            return m_scriptState.bus.subscribe(inName, std::move(inCallback));
         }
 
         std::uint64_t View::subscribe(
             const String& inId, const String& inName, std::function<void(const String&)> inCallback
         )
         {
-            return m_bus.subscribe(inId, inName, std::move(inCallback));
+            return m_scriptState.bus.subscribe(inId, inName, std::move(inCallback));
         }
 
         void View::unsubscribe(std::uint64_t inToken)
         {
-            m_bus.unsubscribe(inToken);
+            m_scriptState.bus.unsubscribe(inToken);
         }
 
         void View::send(const String& inName, const String& inData)
@@ -229,17 +259,17 @@ namespace Chicane
 
         void View::receive(const String& inName, const String& inData)
         {
-            m_bus.send(inName, inData);
+            m_scriptState.bus.send(inName, inData);
         }
 
         void View::receive(const String& inId, const String& inName, const String& inData)
         {
-            m_bus.send(inId, inName, inData);
+            m_scriptState.bus.send(inId, inName, inData);
         }
 
         void View::pumpEvents()
         {
-            for (const Script::Event& event : m_fromScene.drain())
+            for (const Script::Event& event : m_scriptState.fromScene.drain())
             {
                 if (event.id.isEmpty())
                 {
@@ -259,7 +289,7 @@ namespace Chicane
 
         void View::addRoute(const Route& inRoute)
         {
-            for (Route& route : m_routes)
+            for (Route& route : m_routing.routes)
             {
                 if (!route.path.equals(inRoute.path))
                 {
@@ -271,22 +301,22 @@ namespace Chicane
                 return;
             }
 
-            m_routes.push_back(inRoute);
+            m_routing.routes.push_back(inRoute);
         }
 
         void View::navigate(const String& inPath)
         {
-            m_route = inPath;
+            m_routing.route = inPath;
         }
 
         const String& View::getRoute() const
         {
-            return m_route;
+            return m_routing.route;
         }
 
         const Route* View::findRoute(const String& inPath) const
         {
-            for (const Route& route : m_routes)
+            for (const Route& route : m_routing.routes)
             {
                 if (route.path.equals(inPath))
                 {
@@ -331,9 +361,9 @@ namespace Chicane
 
         const StyleFile& View::getStyleFile() const
         {
-            if (m_styles)
+            if (m_styleState.styles)
             {
-                return *m_styles;
+                return *m_styleState.styles;
             }
 
             return StyleFile::sEmpty();
@@ -392,9 +422,9 @@ namespace Chicane
                     syncDragging(nullptr);
                 }
 
-                if (m_focused)
+                if (m_interaction.focused)
                 {
-                    m_focused->onEvent(inEvent);
+                    m_interaction.focused->onEvent(inEvent);
                 }
 
                 return;
@@ -414,7 +444,7 @@ namespace Chicane
                 if (inEvent.type == WindowEventType::MouseMotion && inEvent.data)
                 {
                     const Input::MouseMotionEvent event = *static_cast<Input::MouseMotionEvent*>(inEvent.data);
-                    m_cursor                            = event.location;
+                    m_interaction.cursor                = event.location;
                     syncHovered(resolveHit(getHitAt(event.location)));
                 }
 
@@ -427,7 +457,7 @@ namespace Chicane
             if (inEvent.type == WindowEventType::MouseButtonDown)
             {
                 Input::MouseButtonEvent event = *static_cast<Input::MouseButtonEvent*>(inEvent.data);
-                m_cursor                      = event.location;
+                m_interaction.cursor          = event.location;
                 Component* hit                = resolveHit(getHitAt(event.location));
                 syncHovered(hit);
                 syncFocused(resolveFocus(hit));
@@ -465,7 +495,7 @@ namespace Chicane
                     return;
                 }
 
-                Component* node = m_hovered;
+                Component* node = m_interaction.hovered;
                 while (node && node != this)
                 {
                     if (node->onEvent(inEvent))
@@ -485,7 +515,7 @@ namespace Chicane
             if (inEvent.type == WindowEventType::KeyDown || inEvent.type == WindowEventType::KeyUp ||
                 inEvent.type == WindowEventType::TextInput)
             {
-                Component* node = m_focused;
+                Component* node = m_interaction.focused;
                 while (node && node != this)
                 {
                     if (node->onEvent(inEvent))
@@ -505,22 +535,22 @@ namespace Chicane
 
         WindowCursor View::getPointer() const
         {
-            return m_pointer.load(std::memory_order_relaxed);
+            return m_interaction.pointer.load(std::memory_order_relaxed);
         }
 
         const Vec2& View::getCursor() const
         {
-            return m_cursor;
+            return m_interaction.cursor;
         }
 
         Component* View::getHovered() const
         {
-            return m_hovered;
+            return m_interaction.hovered;
         }
 
         WindowCursor View::resolvePointer() const
         {
-            Component* node = m_hovered;
+            Component* node = m_interaction.hovered;
             while (node)
             {
                 if (!node->getStyle().cursor.getRaw().isEmpty())
@@ -559,7 +589,7 @@ namespace Chicane
                 return;
             }
 
-            ViewInputQueue&   queue = *m_inputs;
+            ViewInputQueue&   queue = *m_interaction.inputs;
             const std::size_t write = queue.write.load(std::memory_order_relaxed);
             const std::size_t next  = (write + 1) % ViewInputQueue::CAPACITY;
 
@@ -612,7 +642,7 @@ namespace Chicane
 
         void View::pump()
         {
-            ViewInputQueue&   queue = *m_inputs;
+            ViewInputQueue&   queue = *m_interaction.inputs;
             std::size_t       read  = queue.read.load(std::memory_order_relaxed);
             const std::size_t write = queue.write.load(std::memory_order_acquire);
 
@@ -692,17 +722,17 @@ namespace Chicane
 
         void View::clearInteraction(Component* inComponent)
         {
-            if (m_hovered == inComponent)
+            if (m_interaction.hovered == inComponent)
             {
-                m_hovered = nullptr;
+                m_interaction.hovered = nullptr;
             }
 
-            if (m_focused == inComponent)
+            if (m_interaction.focused == inComponent)
             {
-                m_focused = nullptr;
+                m_interaction.focused = nullptr;
             }
 
-            if (m_dragging == inComponent)
+            if (m_interaction.dragging == inComponent)
             {
                 syncDragging(nullptr);
             }
@@ -717,7 +747,7 @@ namespace Chicane
         {
             Component* hit = (inComponent == this) ? nullptr : inComponent;
 
-            if (m_hovered == hit)
+            if (m_interaction.hovered == hit)
             {
                 return;
             }
@@ -737,7 +767,7 @@ namespace Chicane
             }
 
             std::vector<Component*> previous;
-            node = m_hovered;
+            node = m_interaction.hovered;
             while (node && node != this)
             {
                 previous.push_back(node);
@@ -787,28 +817,28 @@ namespace Chicane
                 }
             }
 
-            m_hovered = hit;
+            m_interaction.hovered = hit;
         }
 
         void View::syncFocused(Component* inComponent)
         {
             Component* next = (inComponent == this) ? nullptr : inComponent;
 
-            if (m_focused == next)
+            if (m_interaction.focused == next)
             {
                 return;
             }
 
-            if (m_focused)
+            if (m_interaction.focused)
             {
-                m_focused->setFocused(false);
+                m_interaction.focused->setFocused(false);
             }
 
-            m_focused = next;
+            m_interaction.focused = next;
 
-            if (m_focused)
+            if (m_interaction.focused)
             {
-                m_focused->setFocused(true);
+                m_interaction.focused->setFocused(true);
             }
         }
 
@@ -816,7 +846,7 @@ namespace Chicane
         {
             Component* hit = (inComponent == this) ? nullptr : inComponent;
 
-            if (m_dragging == hit)
+            if (m_interaction.dragging == hit)
             {
                 return;
             }
@@ -836,7 +866,7 @@ namespace Chicane
             }
 
             std::vector<Component*> previous;
-            node = m_dragging;
+            node = m_interaction.dragging;
             while (node && node != this)
             {
                 previous.push_back(node);
@@ -886,7 +916,7 @@ namespace Chicane
                 }
             }
 
-            m_dragging = hit;
+            m_interaction.dragging = hit;
         }
     }
 }

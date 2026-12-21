@@ -10,7 +10,7 @@ namespace Chicane
 
             cursor  = inPoint;
             contour = inPoint;
-            bIsOpen = true;
+            flags |= FontGlyphCurveCollectorFlags::Open;
         }
 
         void FontGlyphCurveCollector::lineTo(const Vec2& inPoint)
@@ -30,7 +30,7 @@ namespace Chicane
 
         void FontGlyphCurveCollector::close()
         {
-            if (!bIsOpen)
+            if (!has(flags, FontGlyphCurveCollectorFlags::Open))
             {
                 return;
             }
@@ -40,7 +40,7 @@ namespace Chicane
                 lineTo(contour);
             }
 
-            bIsOpen = false;
+            flags &= ~FontGlyphCurveCollectorFlags::Open;
         }
 
         Vec2 FontGlyphCurveCollector::getMidPoint(const Vec2& inLeft, const Vec2& inRight)

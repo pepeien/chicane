@@ -32,8 +32,19 @@
 #include "Chicane/Grid/Component/ClassList.hpp"
 #include "Chicane/Grid/Component/Dirty.hpp"
 #include "Chicane/Grid/Component/DrawCache.hpp"
+#include "Chicane/Grid/Component/DirectiveFor.hpp"
+#include "Chicane/Grid/Component/Flags.hpp"
+#include "Chicane/Grid/Component/Hash.hpp"
+#include "Chicane/Grid/Component/Hierarchy.hpp"
+#include "Chicane/Grid/Component/Imports.hpp"
+#include "Chicane/Grid/Component/Layout.hpp"
+#include "Chicane/Grid/Component/Modifier.hpp"
 #include "Chicane/Grid/Component/PaintContext.hpp"
+#include "Chicane/Grid/Component/Properties.hpp"
+#include "Chicane/Grid/Component/Runtime.hpp"
 #include "Chicane/Grid/Component/Status.hpp"
+#include "Chicane/Grid/Component/StyleState.hpp"
+#include "Chicane/Grid/Component/Types.hpp"
 #include "Chicane/Grid/Primitive.hpp"
 #include "Chicane/Grid/Style.hpp"
 #include "Chicane/Grid/Style/File.hpp"
@@ -49,12 +60,6 @@ namespace Chicane
         CH_TYPE(Manual)
         class CHICANE_GRID Component : public Animatable, public Serializable
         {
-        public:
-            using Directive  = std::function<void(const String&)>;
-            using Directives = std::unordered_map<String, Directive>;
-            using Variables  = std::unordered_map<String, ReflectionFieldAccessor>;
-            using Imports    = std::unordered_map<String, const ReflectionTypeInfo*>;
-
         public:
             // Directive
             static constexpr inline const char* IF_DIRECTIVE_KEYWORD  = "dir:if";
@@ -116,6 +121,7 @@ namespace Chicane
             virtual void onRefresh() { return; }
             virtual void onAdoption(Component* inChild) { return; }
             virtual void onAdopted(Component* inParent) { return; }
+
             // Mouse Events
             virtual void onHover() { return; }
             virtual void onLeave() { return; }
@@ -124,6 +130,7 @@ namespace Chicane
             virtual void onBlur() { return; }
             virtual void onDrag() { return; }
             virtual void onDragEnd() { return; }
+
             // Refresh Events
             virtual void refreshPrimitive() { return; }
             virtual void refreshStyleRuleset();
@@ -139,6 +146,7 @@ namespace Chicane
             CH_FUNCTION()
             bool isVisible() const;
 
+        public:
             // Checkers
             bool isRoot() const;
             bool isDisplayable() const;
@@ -151,6 +159,7 @@ namespace Chicane
             bool escapesOverflow() const;
             bool hasStatus(ComponentStatus inStatus) const;
             bool hasFlag(ComponentDirty inFlag) const;
+            bool hasState(ComponentFlags inFlag) const;
             bool canAdopt(Component* inComponent) const;
 
             // Style
@@ -165,7 +174,6 @@ namespace Chicane
             bool hasParent() const;
             bool hasNeighbours() const;
             bool hasChildren() const;
-            bool consumeCommandsDirty();
             bool containsPoint(const Vec2& inLocation) const;
             bool containsNode(const Component* inNode) const;
             bool broadcastEvent(const WindowEvent& inEvent);
@@ -173,16 +181,25 @@ namespace Chicane
 
             // Draw
             bool hasPrimitive() const;
+            bool consumeCommandsDirty();
+
+            // Script
             bool callScript(const String& inName, const std::vector<String>& inArgs = {}) const;
+
+            // Properties
             CH_FUNCTION()
             String getClassName() const;
             CH_FUNCTION()
             void setClassName(const String& inValue);
             CH_FUNCTION()
             void addClassName(const String& inValue);
+
+            // Status
             void setEscapesOverflow(bool bInShouldEscapeOverflow);
             ComponentStatus getStatus() const;
+            ComponentFlags getState() const;
             void setFlag(ComponentDirty inFlag, bool bInIsEnabled = true);
+            void setState(ComponentFlags inFlag, bool bInIsEnabled = true);
 
             // Mouse Events
             void hover();
@@ -213,7 +230,9 @@ namespace Chicane
             // Directive
             void refreshDirectives();
             void runDirective(const String& inKey, const String& inValue);
-            void setDirective(const String& inKey, const Directive& inValue);
+            void setDirective(const String& inKey, const ComponentDirective& inValue);
+
+            // Style
             const StyleFile* getStyleFile() const;
             void setStyleFile(StyleFile* inSource);
             void importStyleFile(const FileSystem::Path& inValue);
@@ -228,6 +247,8 @@ namespace Chicane
             // Reference
             ReflectionFieldAccessor getField(const String& inId) const;
             ReflectionTypeMethod getMethod(const String& inId) const;
+
+            // Hierarchy
             Component* getRoot() const;
             void setRoot(Component* inComponent);
             Box::Engine* getBox() const;
@@ -237,18 +258,9 @@ namespace Chicane
             Component* getNeighbour(int inJumps) const;
             const std::vector<Component*>& getChildren() const;
 
-            // Hiearchy
             const std::vector<Component*>& getPaintChildren() const;
             std::vector<Component*> getChildrenFlat() const;
             void appendChildrenFlat(std::vector<Component*>& outChildren) const;
-            void markStyleDirty();
-            void markLayoutDirty();
-            void markStyleDirtySubtree();
-            void markLayoutDirtySubtree();
-            void markPaintDirty();
-            void markPaintDirtySubtree();
-            void paint(const ComponentPaintContext& inContext);
-            Component* getHitAt(const Vec2& inLocation) const;
             void addChildren(const XmlNode& inNode);
             void addChild(Component* inComponent, std::size_t inIndex = SIZE_MAX);
             void releaseChild(Component* inComponent);
@@ -258,6 +270,16 @@ namespace Chicane
             Vec2 getChildrenContentSizeFromOrigin(float inOriginX, float inOriginY) const;
             Vec2 getChildrenContentSize() const;
             Vec2 getChildIntrinsicSize(const Component* inChild) const;
+
+            // Draw
+            void markStyleDirty();
+            void markLayoutDirty();
+            void markStyleDirtySubtree();
+            void markLayoutDirtySubtree();
+            void markPaintDirty();
+            void markPaintDirtySubtree();
+            void paint(const ComponentPaintContext& inContext);
+            Component* getHitAt(const Vec2& inLocation) const;
 
             // Positioning
             const Vec2& getSize() const;
@@ -313,11 +335,18 @@ namespace Chicane
             void releaseScript();
 
         protected:
+            // Reference
             bool isReference(const String& inValue) const;
             bool isMethod(const String& inValue) const;
+
+            // Hierarchy
             bool isCulledByAncestor() const;
             bool adoptChild(Component* inComponent, std::size_t inIndex = SIZE_MAX);
+
+            // Directive
             bool hideIfDirective();
+
+            // Properties
             void onClassListChanged();
             template <typename T>
             inline void import()
@@ -342,35 +371,55 @@ namespace Chicane
 
                     if (!selector.isEmpty())
                     {
-                        m_imports.insert_or_assign(selector, type);
+                        m_imports.types.insert_or_assign(selector, type);
                     }
                 }
             }
+
+            // Lifecycle
             void load(const FileSystem::Path& inTemplate, const FileSystem::Path& inStyle = {});
+            Component* cloneTemplate() const;
+
+            // Hierarchy
             void addProjectedContent(const XmlNode& inSlot);
+            void rebuildPaintChildren();
+            void setPeripherals(const std::vector<Component*>& inPeripherals);
+
+            // Properties
             void refreshClassName();
             void refreshId();
+
+            // Style
             void refreshStyle();
+
+            // Layout
             void refreshBounds();
             void resetFlowCursor();
             void reflowChildPositions();
+
+            // Reference
             String parseReference(const String& inValue) const;
             String parseMethod(const String& inValue) const;
             void addVariable(const String& inId, const ReflectionFieldAccessor& inValue);
-            Component* cloneTemplate() const;
             const ReflectionTypeInfo* findImported(const String& inSelector) const;
+
+            // Directive
             void syncForLoop(
                 const String& inVariableId, const ReflectionFieldAccessor& inAccessor, const void* inInstance
             );
+
+            // Script
             ReflectionTypeMethod getMethod(const String& inId, const Component* inParamContext) const;
             void populateMethodParams(ReflectionTypeMethod& outMethod, const String& inSignature) const;
             std::vector<String> splitMethodParams(const String& inValue) const;
-            void rebuildPaintChildren();
+
+            // Animation
             void replayAnimations();
+
+            // Draw
             Mat3 computeLocalPaintMatrix(const StyleTransform& inTransform) const;
             void paintRadius(const std::vector<const Component*>& inRoundedAncestors);
             void paintRoundClips(const std::vector<const Component*>& inRoundedAncestors);
-            void setPeripherals(const std::vector<Component*>& inPeripherals);
 
         private:
             void publishPaintDirty();
@@ -380,68 +429,46 @@ namespace Chicane
         public:
             CH_FIELD()
             Style style;
+
             CH_FIELD()
             ClassList classList;
 
         protected:
-            bool                             m_bIsDescendantPaintDirty;
-            bool                             m_bIsCommandsDirty;
-            bool                             m_bHasOwnStyle;
-            bool                             m_bShouldDeferFlowPosition;
-            bool                             m_bIsFlowDirty;
-
-            // Properties
-            String                           m_tag;
-            String                           m_id;
-            ClassList::ChangesSubscription   m_classListSubscription;
-
             // Status
             ComponentStatus                  m_status;
             ComponentDirty                   m_flags;
+            ComponentFlags                   m_state;
+
+            // Properties
+            ComponentProperties              m_properties;
 
             // Hash
-            String                           m_live;
-            std::uint64_t                    m_liveHash;
+            ComponentHash                    m_hash;
 
             // Modifier
-            Directives                       m_directives;
+            ComponentModifier                m_modifier;
 
             // Runtime
-            Variables                        m_variables;
+            ComponentRuntime                 m_runtime;
 
             // Style
-            StyleFile::Variables             m_styleVariables;
-            StyleFile*                       m_styleFile;
-            std::unique_ptr<StyleFile>       m_styles;
+            ComponentStyleState              m_styleState;
 
             // Imports
-            Imports                          m_imports;
-            Component*                       m_importOwner;
+            ComponentImports                 m_imports;
 
             // Hierarchy
-            Component*                       m_root;
-            Component*                       m_parent;
-            std::vector<Component*>          m_children;
-            std::vector<Component*>          m_peripherals;
-            std::vector<Component*>          m_paintChildren;
+            ComponentHierarchy               m_hierarchy;
 
-            // Position
-            Vec2                             m_size;
-            Vec2                             m_scale;
-            Vec2                             m_offset;
-            Vec2                             m_cursor;
-            float                            m_scratch;
-            Vec2                             m_layoutParentSize;
-            float                            m_layoutParentFontSize;
+            // Layout
+            ComponentLayout                  m_layout;
 
             // Draw
             Primitive                        m_primitive;
             DrawCache                        m_draw;
 
             // For-loop
-            std::vector<Component*>          m_forInstances;
-            String                           m_forVariable;
-            std::any                         m_forSource;
+            DirectiveFor                     m_for;
 
             // Script
             std::unique_ptr<ComponentScript> m_script;

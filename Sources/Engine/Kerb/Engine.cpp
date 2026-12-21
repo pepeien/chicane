@@ -1,5 +1,7 @@
 #include "Chicane/Kerb/Engine.hpp"
 
+#include "Chicane/Kerb.hpp"
+
 #include <algorithm>
 #include <cstdint>
 #include <mutex>
@@ -620,34 +622,47 @@ namespace Chicane
         }
 
         Engine::Engine()
-            : m_implementation(std::make_unique<Implementation>())
-        {}
+            : m_implementation(nullptr)
+        {
+            Kerb::init();
+
+            try
+            {
+                m_implementation = std::make_unique<Implementation>();
+            }
+            catch (...)
+            {
+                Kerb::shutdown();
+
+                throw;
+            }
+        }
 
         Engine::~Engine()
         {
-            if (!m_implementation)
+            if (m_implementation)
             {
-                return;
-            }
-
-            JPH::BodyInterface& interface = m_implementation->bodies();
-            for (const JPH::BodyID id : m_implementation->ids)
-            {
-                if (id.IsInvalid())
+                JPH::BodyInterface& interface = m_implementation->bodies();
+                for (const JPH::BodyID id : m_implementation->ids)
                 {
-                    continue;
+                    if (id.IsInvalid())
+                    {
+                        continue;
+                    }
+
+                    if (interface.IsAdded(id))
+                    {
+                        interface.RemoveBody(id);
+                    }
+
+                    interface.DestroyBody(id);
                 }
 
-                if (interface.IsAdded(id))
-                {
-                    interface.RemoveBody(id);
-                }
-
-                interface.DestroyBody(id);
+                m_implementation->ids.clear();
+                m_implementation.reset();
             }
 
-            m_implementation->ids.clear();
-            m_implementation.reset();
+            Kerb::shutdown();
         }
 
         const Vec3& Engine::getGravity() const
@@ -662,7 +677,7 @@ namespace Chicane
 
         void Engine::Implementation::applyPendingWrites()
         {
-            CH_TRACER_SCOPE_NAMED("Physics Writes");
+            CH_TRACER_SCOPE_SLICE("Physics", "Engine", "Writes");
 
             const std::vector<PendingWrite> writes = pending.drain();
 
@@ -700,7 +715,7 @@ namespace Chicane
                 return;
             }
 
-            CH_TRACER_SCOPE_NAMED("Physics");
+            CH_TRACER_SCOPE_SLICE("Physics", "Engine", "Tick");
 
             m_implementation->applyPendingWrites();
             m_implementation->accumulator += std::min(std::max(inDeltaTime, 0.0f), 0.25f);
@@ -740,7 +755,7 @@ namespace Chicane
                 }
 
                 {
-                    CH_TRACER_SCOPE_NAMED("Physics Step");
+                    CH_TRACER_SCOPE_SLICE("Physics", "Engine", "Step");
 
                     m_implementation->system.Update(
                         FIXED_STEP,

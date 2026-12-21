@@ -5,27 +5,34 @@
 #include <miniaudio.h>
 
 #include "Chicane/Screech.hpp"
+#include "Chicane/Screech/Sound/Implementation/Flags.hpp"
 
 namespace Chicane
 {
     namespace Screech
     {
-        struct Sound::Implementation
+        struct SoundImplementation
         {
         public:
-            bool       bHasDecoder = false;
-            bool       bHasSound   = false;
+            // Flags
+            SoundImplementationFlags flags = SoundImplementationFlags::None;
+
+            // Decoder
             ma_decoder decoder{};
-            ma_sound   sound{};
-            Sound::Raw data;
+
+            // Sound
+            ma_sound sound{};
+
+            // Data
+            SoundRaw data;
         };
 
         Sound::Sound()
             : m_bAlive(true),
               m_status(SoundStatus::Stopped),
               m_settings({}),
-              m_manager(nullptr),
-              m_data(std::make_unique<Implementation>())
+              m_engine(nullptr),
+              m_data(std::make_unique<SoundImplementation>())
         {}
 
         Sound::~Sound()
@@ -37,31 +44,31 @@ namespace Chicane
         {
             m_bAlive.store(false, std::memory_order_release);
 
-            if (m_manager)
+            if (m_engine)
             {
-                Manager* manager = m_manager;
-                m_manager        = nullptr;
-                manager->untrack(this);
+                Engine* engine = m_engine;
+                m_engine       = nullptr;
+                engine->untrack(this);
             }
 
-            if (m_data->bHasSound)
+            if (has(m_data->flags, SoundImplementationFlags::HasSound))
             {
                 ma_sound_set_end_callback(&m_data->sound, NULL, NULL);
                 ma_sound_stop(&m_data->sound);
                 ma_sound_uninit(&m_data->sound);
-                m_data->bHasSound = false;
+                m_data->flags &= ~SoundImplementationFlags::HasSound;
             }
 
-            if (m_data->bHasDecoder)
+            if (has(m_data->flags, SoundImplementationFlags::HasDecoder))
             {
                 ma_decoder_uninit(&m_data->decoder);
-                m_data->bHasDecoder = false;
+                m_data->flags &= ~SoundImplementationFlags::HasDecoder;
             }
 
             m_status = SoundStatus::Stopped;
         }
 
-        void Sound::setData(const Raw& inValue, Manager& inManager)
+        void Sound::setData(const SoundRaw& inValue, Engine& inEngine)
         {
             shutdown();
 
@@ -75,10 +82,10 @@ namespace Chicane
                 throw std::runtime_error("Failed to initialize sound decoder");
             }
 
-            m_data->bHasDecoder = true;
+            m_data->flags |= SoundImplementationFlags::HasDecoder;
 
             if (ma_sound_init_from_data_source(
-                    static_cast<ma_engine*>(inManager.getEngine()),
+                    static_cast<ma_engine*>(inEngine.getBackend()),
                     &m_data->decoder,
                     MA_SOUND_FLAG_DECODE,
                     NULL,
@@ -86,15 +93,15 @@ namespace Chicane
                 ) != MA_SUCCESS)
             {
                 ma_decoder_uninit(&m_data->decoder);
-                m_data->bHasDecoder = false;
+                m_data->flags &= ~SoundImplementationFlags::HasDecoder;
 
                 throw std::runtime_error("Failed to initialize sound from decoder");
             }
 
-            m_data->bHasSound = true;
-            m_manager         = &inManager;
+            m_data->flags |= SoundImplementationFlags::HasSound;
+            m_engine = &inEngine;
             m_bAlive.store(true, std::memory_order_release);
-            inManager.track(this);
+            inEngine.track(this);
         }
 
         bool Sound::isPlaying() const
@@ -106,7 +113,7 @@ namespace Chicane
         {
             (void)inCallback;
 
-            if (!m_data->bHasSound)
+            if (!has(m_data->flags, SoundImplementationFlags::HasSound))
             {
                 return false;
             }
@@ -152,7 +159,7 @@ namespace Chicane
 
         bool Sound::pause()
         {
-            if (!m_data->bHasSound || isPaused())
+            if (!has(m_data->flags, SoundImplementationFlags::HasSound) || isPaused())
             {
                 return true;
             }
@@ -169,7 +176,7 @@ namespace Chicane
 
         bool Sound::resume()
         {
-            if (!m_data->bHasSound || !isPaused())
+            if (!has(m_data->flags, SoundImplementationFlags::HasSound) || !isPaused())
             {
                 return true;
             }
@@ -191,7 +198,7 @@ namespace Chicane
 
         bool Sound::stop()
         {
-            if (!m_data->bHasSound || isStopped())
+            if (!has(m_data->flags, SoundImplementationFlags::HasSound) || isStopped())
             {
                 return true;
             }

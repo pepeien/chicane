@@ -9,6 +9,9 @@
 #include "Chicane/Drift/Easing/Curve.hpp"
 #include "Chicane/Drift/Loop.hpp"
 #include "Chicane/Drift/Status.hpp"
+#include "Chicane/Drift/Tween/Flags.hpp"
+#include "Chicane/Drift/Tween/Range.hpp"
+#include "Chicane/Drift/Tween/Timing.hpp"
 
 namespace Chicane
 {
@@ -24,21 +27,29 @@ namespace Chicane
             Tween();
 
         public:
+            // Status
             bool isPlaying() const;
             bool isPaused() const;
             bool isStopped() const;
             bool isFinished() const;
             bool hasStarted() const;
+            Status getStatus() const;
+            TweenFlags getFlags() const;
+
+            // Lifecycle
             void play();
             void pause();
             void stop();
             void reset();
             void tick(float inDeltaTime);
-            Status getStatus() const;
+
+            // Range
             void setFrom(const std::vector<float>& inValue);
             const std::vector<float>& getFrom() const;
             void setTo(const std::vector<float>& inValue);
             const std::vector<float>& getTo() const;
+
+            // Settings
             void setDuration(float inValue);
             float getDuration() const;
             void setDelay(float inValue);
@@ -49,9 +60,13 @@ namespace Chicane
             Loop getLoop() const;
             void setEasing(const EasingCurve& inValue);
             const EasingCurve& getEasing() const;
+
+            // Sample
             float getElapsed() const;
             float getProgress() const;
             std::vector<float> getValue() const;
+
+            // Event
             CompleteSubscription watchComplete(
                 CompleteSubscription::EmptyCallback    inNext,
                 CompleteSubscription::ErrorCallback    inError    = nullptr,
@@ -59,20 +74,36 @@ namespace Chicane
             );
 
         private:
+            // Status
+            bool hasFlags(TweenFlags inFlag) const;
+            void setFlags(TweenFlags inFlag, bool bInIsEnabled);
+
+            // Lifecycle
             void finish();
+
+            // Sample
             float easedProgress() const;
 
         private:
-            bool               m_bIsFinished;
-            std::vector<float> m_from;
-            std::vector<float> m_to;
-            float              m_duration;
-            float              m_delay;
-            float              m_elapsed;
-            float              m_speed;
-            Loop               m_loop;
+            // Status
             Status             m_status;
+
+            // Flags
+            TweenFlags         m_flags;
+
+            // Range
+            TweenRange         m_range;
+
+            // Timing
+            TweenTiming        m_timing;
+
+            // Loop
+            Loop               m_loop;
+
+            // Easing
             EasingCurve        m_easing;
+
+            // Event
             CompleteObservable m_onComplete;
         };
     }

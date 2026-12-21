@@ -18,7 +18,7 @@ namespace Chicane
               placeholder(String::sEmpty()),
               bIsOpen(false),
               items({}),
-              m_bIsEdited(false),
+              m_flags(InputFlags::None),
               m_highlighted(INVALID_HIGHLIGHT)
         {
             load(
@@ -224,8 +224,8 @@ namespace Chicane
 
         void InputSelect::choose(String inValue)
         {
-            value       = inValue;
-            m_bIsEdited = true;
+            value = inValue;
+            m_flags |= InputFlags::Edited;
 
             refreshLabel();
             commit();
@@ -257,7 +257,7 @@ namespace Chicane
                 return;
             }
 
-            if (!isReference(raw) && m_bIsEdited)
+            if (!isReference(raw) && has(m_flags, InputFlags::Edited))
             {
                 return;
             }

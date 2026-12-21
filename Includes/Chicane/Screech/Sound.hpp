@@ -8,7 +8,9 @@
 #include "Chicane/Core/FileSystem.hpp"
 
 #include "Chicane/Screech.hpp"
-#include "Chicane/Screech/Manager.hpp"
+#include "Chicane/Screech/Engine.hpp"
+#include "Chicane/Screech/Sound/Implementation.hpp"
+#include "Chicane/Screech/Sound/Raw.hpp"
 #include "Chicane/Screech/Sound/Settings.hpp"
 #include "Chicane/Screech/Sound/Status.hpp"
 #include "Chicane/Screech/Sound/Vendor.hpp"
@@ -19,10 +21,6 @@ namespace Chicane
     {
         struct CHICANE_SCREECH Sound
         {
-        public:
-            struct Implementation;
-            using Raw = std::vector<unsigned char>;
-
         public:
             Sound();
             ~Sound();
@@ -39,15 +37,24 @@ namespace Chicane
             bool resume();
             bool isStopped() const;
             bool stop();
-            void setData(const Raw& inValue, Manager& inManager);
+            void setData(const SoundRaw& inValue, Engine& inEngine);
             void shutdown();
 
         private:
-            std::atomic<bool>               m_bAlive;
-            SoundStatus                     m_status;
-            SoundSettings                   m_settings;
-            Manager*                        m_manager;
-            std::unique_ptr<Implementation> m_data;
+            // Flags
+            std::atomic<bool>                    m_bAlive;
+
+            // Status
+            SoundStatus                          m_status;
+
+            // Settings
+            SoundSettings                        m_settings;
+
+            // Engine
+            Engine*                              m_engine;
+
+            // Data
+            std::unique_ptr<SoundImplementation> m_data;
         };
     }
 }

@@ -21,10 +21,16 @@ namespace Chicane
             Animator();
 
         public:
+            // Status
             bool hasTween(const String& inName) const;
             bool hasPlayer(const String& inName) const;
             bool isIdle() const;
+
+            // Lifecycle
             void tick(float inDeltaTime);
+            void stop();
+
+            // Tween
             void tween(
                 const String&             inName,
                 const std::vector<float>& inFrom,
@@ -36,15 +42,19 @@ namespace Chicane
             std::vector<float> getTweenValue(const String& inName) const;
             void stopTween(const String& inName);
             void stopTweens();
+
+            // Player
             void play(const String& inName, const Clip& inClip);
             Player* getPlayer(const String& inName);
             const Player* getPlayer(const String& inName) const;
             void stopPlayer(const String& inName);
             void stopPlayers();
-            void stop();
 
         private:
+            // Tween
             std::unordered_map<String, Tween>  m_tweens;
+
+            // Player
             std::unordered_map<String, Player> m_players;
         };
     }

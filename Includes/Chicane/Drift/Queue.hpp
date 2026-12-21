@@ -19,13 +19,18 @@ namespace Chicane
             Queue();
 
         public:
+            // Status
             bool has(const String& inName) const;
             bool isPlaying() const;
             bool isIdle() const;
+
+            // Clip
             void add(const Clip& inClip);
             void remove(const String& inName);
             void clear();
             const Clip* get(const String& inName) const;
+
+            // Playback
             void play(const String& inName);
             void enqueue(const String& inName);
             void stop();
@@ -36,11 +41,15 @@ namespace Chicane
             std::vector<float> sample(const String& inTrack) const;
 
         private:
+            // Playback
             void start(const String& inName);
             void advance();
 
         private:
+            // Clip
             std::unordered_map<String, Clip> m_clips;
+
+            // Playback
             std::vector<String>              m_pending;
             String                           m_playing;
             Player                           m_player;

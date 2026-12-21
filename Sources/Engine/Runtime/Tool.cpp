@@ -12,8 +12,8 @@ namespace Chicane
 
     void Tool::attach(Instance& inInstance)
     {
-        m_host     = &inInstance;
-        m_bIsGuest = inInstance.getScene() != nullptr;
+        m_host = &inInstance;
+        ((inInstance.getScene() != nullptr) ? (m_flags |= ToolFlags::Guest) : (m_flags &= ~ToolFlags::Guest));
 
         onAttach(inInstance);
     }
@@ -61,7 +61,7 @@ namespace Chicane
 
     bool Tool::isGuest() const
     {
-        return m_bIsGuest;
+        return has(m_flags, ToolFlags::Guest);
     }
 
     void Tool::bind(Instance& inInstance)
@@ -91,6 +91,6 @@ namespace Chicane
 
         m_instance = nullptr;
         m_host     = nullptr;
-        m_bIsGuest = false;
+        m_flags &= ~ToolFlags::Guest;
     }
 }

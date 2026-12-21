@@ -68,7 +68,7 @@ namespace Editor
         bool                                              m_bDoesSelectionUseHelpers;
         Gizmo*                                            m_gizmo;
         Chicane::Object*                                  m_selected;
-        ComponentsSubscription                            m_helperSubscription;
+        Chicane::SceneComponentsSubscription              m_helperSubscription;
         std::unordered_map<Chicane::Object*, SceneHelper> m_helpers;
         std::vector<Chicane::CMesh*>                      m_outlined;
     };

@@ -40,7 +40,7 @@ namespace Chicane
 
         bool DockHandle::isDrawable() const
         {
-            if (!hasParent() || !m_parent->isDisplayable())
+            if (!hasParent() || !m_hierarchy.parent->isDisplayable())
             {
                 return false;
             }
@@ -55,7 +55,7 @@ namespace Chicane
                 return 50.0f + m_depthBias;
             }
 
-            return m_parent->getDepth() + 50.0f + m_depthBias;
+            return m_hierarchy.parent->getDepth() + 50.0f + m_depthBias;
         }
 
         void DockHandle::configure(const Bounds2D& inBox, const Color::Rgba& inColor)
@@ -83,7 +83,7 @@ namespace Chicane
                 return;
             }
 
-            const Vec2& origin = m_parent->getPosition();
+            const Vec2& origin = m_hierarchy.parent->getPosition();
             setPosition(origin.x + inBox.left, origin.y + inBox.top);
         }
 

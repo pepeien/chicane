@@ -44,17 +44,25 @@ namespace Chicane
         void placeEnvironmentLightAtSun();
 
     public:
+        // Flags
         CH_FIELD()
         bool bIsVisible;
+
+        // Asset
         CH_FIELD()
         FileSystem::Path sky;
+
+        // Light
         CH_FIELD()
         float intensity;
         CH_FIELD()
         float exposure;
 
     protected:
+        // Asset
         const Box::Sky* m_asset;
+
+        // Light
         CLight*         m_sun;
     };
 }

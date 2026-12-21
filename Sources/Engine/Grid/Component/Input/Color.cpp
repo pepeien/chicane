@@ -279,8 +279,7 @@ namespace Chicane
               valueThumbY(0.0f),
               alphaUnit(1.0f),
               presets({"#FFFFFF", "#000000", "#808080", "#FF0000", "#0000FF"}),
-              m_bIsPickingWheel(false),
-              m_bIsPickingValue(false)
+              m_flags(InputColorFlags::None)
         {
             load(
                 "Assets/Engine/UI/Components/Input/Color/Index.grid",
@@ -293,10 +292,10 @@ namespace Chicane
         {
             if (inEvent.type == WindowEventType::MouseButtonUp)
             {
-                if (m_bIsPickingWheel || m_bIsPickingValue)
+                if (has(m_flags, InputColorFlags::PickingWheel) || has(m_flags, InputColorFlags::PickingValue))
                 {
-                    m_bIsPickingWheel = false;
-                    m_bIsPickingValue = false;
+                    m_flags &= ~InputColorFlags::PickingWheel;
+                    m_flags &= ~InputColorFlags::PickingValue;
 
                     return true;
                 }
@@ -332,16 +331,16 @@ namespace Chicane
 
                 if (pickWheelAt(event.location))
                 {
-                    m_bIsPickingWheel = true;
-                    m_bIsPickingValue = false;
+                    m_flags |= InputColorFlags::PickingWheel;
+                    m_flags &= ~InputColorFlags::PickingValue;
 
                     return true;
                 }
 
                 if (pickValueAt(event.location))
                 {
-                    m_bIsPickingValue = true;
-                    m_bIsPickingWheel = false;
+                    m_flags |= InputColorFlags::PickingValue;
+                    m_flags &= ~InputColorFlags::PickingWheel;
 
                     return true;
                 }
@@ -357,14 +356,14 @@ namespace Chicane
                 }
 
                 const Input::MouseMotionEvent event = *static_cast<Input::MouseMotionEvent*>(inEvent.data);
-                if (m_bIsPickingWheel)
+                if (has(m_flags, InputColorFlags::PickingWheel))
                 {
                     pickWheelAt(event.location);
 
                     return true;
                 }
 
-                if (m_bIsPickingValue)
+                if (has(m_flags, InputColorFlags::PickingValue))
                 {
                     pickValueAt(event.location);
 
@@ -834,7 +833,7 @@ namespace Chicane
             const float dx   = inLocation.x - (box.left + width * 0.5f);
             const float dy   = inLocation.y - (box.top + height * 0.5f);
             const float dist = std::sqrt(dx * dx + dy * dy);
-            if (!m_bIsPickingWheel && dist > radius)
+            if (!has(m_flags, InputColorFlags::PickingWheel) && dist > radius)
             {
                 return false;
             }
@@ -863,7 +862,7 @@ namespace Chicane
                 return false;
             }
 
-            if (!m_bIsPickingValue && !box.contains(inLocation))
+            if (!has(m_flags, InputColorFlags::PickingValue) && !box.contains(inLocation))
             {
                 return false;
             }

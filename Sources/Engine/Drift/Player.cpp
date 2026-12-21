@@ -10,17 +10,12 @@ namespace Chicane
     namespace Drift
     {
         Player::Player()
-            : m_clip(),
-              m_elapsed(0.0f),
-              m_delay(0.0f),
-              m_remainingDelay(0.0f),
-              m_speed(1.0f),
-              m_iteration(0),
+            : m_status(Status::Stopped),
+              m_flags(PlayerFlags::None),
+              m_clip(),
+              m_timing(),
               m_direction(Direction::Forward),
-              m_status(Status::Stopped),
-              m_bShouldFillBackwards(false),
-              m_bShouldFillForwards(false),
-              m_bIsFinished(false),
+              m_fill(PlayerFill::None),
               m_onComplete()
         {}
 
@@ -36,8 +31,9 @@ namespace Chicane
                 reset();
             }
 
-            m_status      = Status::Playing;
-            m_bIsFinished = false;
+            m_status = Status::Playing;
+
+            setFlags(PlayerFlags::Finished, false);
         }
 
         void Player::pause()
@@ -59,10 +55,11 @@ namespace Chicane
 
         void Player::reset()
         {
-            m_elapsed        = 0.0f;
-            m_remainingDelay = std::max(0.0f, m_delay);
-            m_iteration      = 0;
-            m_bIsFinished    = false;
+            m_timing.elapsed        = 0.0f;
+            m_timing.remainingDelay = std::max(0.0f, m_timing.delay);
+            m_timing.iteration      = 0;
+
+            setFlags(PlayerFlags::Finished, false);
         }
 
         void Player::tick(float inDeltaTime)
@@ -72,26 +69,26 @@ namespace Chicane
                 return;
             }
 
-            const float step = inDeltaTime * std::max(0.0f, m_speed);
+            const float step = inDeltaTime * std::max(0.0f, m_timing.speed);
 
-            const bool bRemainingDelayPositive = static_cast<bool>(m_remainingDelay > 0.0f);
+            const bool bRemainingDelayPositive = static_cast<bool>(m_timing.remainingDelay > 0.0f);
 
             if (bRemainingDelayPositive)
             {
-                m_remainingDelay -= step;
+                m_timing.remainingDelay -= step;
 
-                if (m_remainingDelay > 0.0f)
+                if (m_timing.remainingDelay > 0.0f)
                 {
                     return;
                 }
 
-                m_elapsed        = -m_remainingDelay;
-                m_remainingDelay = 0.0f;
+                m_timing.elapsed        = -m_timing.remainingDelay;
+                m_timing.remainingDelay = 0.0f;
             }
 
             if (!bRemainingDelayPositive)
             {
-                m_elapsed += step;
+                m_timing.elapsed += step;
             }
 
             const float duration = std::max(0.0f, m_clip.duration.miliseconds());
@@ -103,17 +100,17 @@ namespace Chicane
                 return;
             }
 
-            while (m_elapsed >= duration)
+            while (m_timing.elapsed >= duration)
             {
-                m_iteration++;
+                m_timing.iteration++;
 
                 const bool bIsOnce     = m_clip.loop == Loop::Once;
                 const bool bIsFinite   = m_clip.iterations > 1;
-                const bool bShouldStop = bIsOnce || (bIsFinite && m_iteration >= m_clip.iterations);
+                const bool bShouldStop = bIsOnce || (bIsFinite && m_timing.iteration >= m_clip.iterations);
 
                 if (bShouldStop)
                 {
-                    m_elapsed = duration;
+                    m_timing.elapsed = duration;
 
                     finish();
 
@@ -125,7 +122,7 @@ namespace Chicane
                     m_direction = m_direction == Direction::Forward ? Direction::Reverse : Direction::Forward;
                 }
 
-                m_elapsed -= duration;
+                m_timing.elapsed -= duration;
             }
         }
 
@@ -146,17 +143,22 @@ namespace Chicane
 
         bool Player::isWaiting() const
         {
-            return m_remainingDelay > 0.0f;
+            return m_timing.remainingDelay > 0.0f;
         }
 
         bool Player::isFinished() const
         {
-            return m_bIsFinished;
+            return hasFlags(PlayerFlags::Finished);
         }
 
         Status Player::getStatus() const
         {
             return m_status;
+        }
+
+        PlayerFlags Player::getFlags() const
+        {
+            return m_flags;
         }
 
         void Player::setClip(const Clip& inValue)
@@ -176,23 +178,23 @@ namespace Chicane
 
         void Player::setSpeed(float inValue)
         {
-            m_speed = std::max(0.0f, inValue);
+            m_timing.speed = std::max(0.0f, inValue);
         }
 
         float Player::getSpeed() const
         {
-            return m_speed;
+            return m_timing.speed;
         }
 
         void Player::setDelay(float inValue)
         {
-            m_delay          = std::max(0.0f, inValue);
-            m_remainingDelay = m_delay;
+            m_timing.delay          = std::max(0.0f, inValue);
+            m_timing.remainingDelay = m_timing.delay;
         }
 
         float Player::getDelay() const
         {
-            return m_delay;
+            return m_timing.delay;
         }
 
         void Player::setDirection(Direction inValue)
@@ -207,27 +209,32 @@ namespace Chicane
 
         void Player::setFillBackwards(bool bInShouldFillBackwards)
         {
-            m_bShouldFillBackwards = bInShouldFillBackwards;
+            setFill(PlayerFill::Backwards, bInShouldFillBackwards);
         }
 
         bool Player::fillsBackwards() const
         {
-            return m_bShouldFillBackwards;
+            return hasFill(PlayerFill::Backwards);
         }
 
         void Player::setFillForwards(bool bInShouldFillForwards)
         {
-            m_bShouldFillForwards = bInShouldFillForwards;
+            setFill(PlayerFill::Forwards, bInShouldFillForwards);
         }
 
         bool Player::fillsForwards() const
         {
-            return m_bShouldFillForwards;
+            return hasFill(PlayerFill::Forwards);
+        }
+
+        PlayerFill Player::getFill() const
+        {
+            return m_fill;
         }
 
         float Player::getElapsed() const
         {
-            return m_elapsed;
+            return m_timing.elapsed;
         }
 
         float Player::getProgress() const
@@ -261,15 +268,50 @@ namespace Chicane
             return m_onComplete.subscribe(inNext, inError, inComplete);
         }
 
+        bool Player::hasFlags(PlayerFlags inFlag) const
+        {
+            return has(m_flags, inFlag);
+        }
+
+        void Player::setFlags(PlayerFlags inFlag, bool bInIsEnabled)
+        {
+            if (bInIsEnabled)
+            {
+                m_flags |= inFlag;
+
+                return;
+            }
+
+            m_flags &= ~inFlag;
+        }
+
+        bool Player::hasFill(PlayerFill inFlag) const
+        {
+            return has(m_fill, inFlag);
+        }
+
+        void Player::setFill(PlayerFill inFlag, bool bInIsEnabled)
+        {
+            if (bInIsEnabled)
+            {
+                m_fill |= inFlag;
+
+                return;
+            }
+
+            m_fill &= ~inFlag;
+        }
+
         void Player::finish()
         {
-            if (m_bIsFinished)
+            if (hasFlags(PlayerFlags::Finished))
             {
                 return;
             }
 
-            m_status      = Status::Stopped;
-            m_bIsFinished = true;
+            m_status = Status::Stopped;
+
+            setFlags(PlayerFlags::Finished, true);
 
             m_onComplete.next();
         }
@@ -280,10 +322,10 @@ namespace Chicane
 
             if (isWaiting())
             {
-                return m_bShouldFillBackwards ? (m_direction == Direction::Reverse ? duration : 0.0f) : 0.0f;
+                return fillsBackwards() ? (m_direction == Direction::Reverse ? duration : 0.0f) : 0.0f;
             }
 
-            const float elapsed = std::clamp(m_elapsed, 0.0f, duration);
+            const float elapsed = std::clamp(m_timing.elapsed, 0.0f, duration);
 
             if (m_direction == Direction::Reverse)
             {

@@ -9,6 +9,7 @@
 
 #include "Chicane/Grid.hpp"
 #include "Chicane/Grid/Component.hpp"
+#include "Chicane/Grid/Component/Scrollable/Flags.hpp"
 #include "Chicane/Grid/Component/ScrollBar/Properties.hpp"
 
 namespace Chicane
@@ -69,13 +70,18 @@ namespace Chicane
             );
 
         protected:
-            bool                    m_bHasVirtualContent;
-            bool                    m_bShouldReserveHorizontalBar;
-            bool                    m_bShouldReserveVerticalBar;
+            // Flags
+            ScrollableFlags         m_flags;
+
+            // Scroll
             Vec2                    m_currentPosition;
             Vec2                    m_virtualContentSize;
+
+            // Bar
             ScrollBarProperties     m_horizontalBar;
             ScrollBarProperties     m_verticalBar;
+
+            // Hierarchy
             std::vector<Component*> m_pinnedPeripherals;
         };
     }

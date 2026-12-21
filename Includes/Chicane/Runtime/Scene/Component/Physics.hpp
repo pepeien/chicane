@@ -17,6 +17,8 @@
 #include "Chicane/Runtime.hpp"
 #include "Chicane/Runtime/Scene/Actor.hpp"
 #include "Chicane/Runtime/Scene/Component.hpp"
+#include "Chicane/Runtime/Scene/Component/Physics/Flags.hpp"
+#include "Chicane/Runtime/Scene/Component/Physics/Sync.hpp"
 
 namespace Chicane
 {
@@ -85,17 +87,15 @@ namespace Chicane
         Transform makeBodyTransform(const Vec3& inLocation) const;
 
     public:
-        bool m_bIsSyncingBody;
-        bool m_bIsPullingActor;
+        // Flags
+        PhysicsFlags m_flags;
+
+        // Body
         CH_FIELD(Group = "Body")
         Kerb::BodyCreateInfo body;
         Kerb::Body           m_body;
-        Vec3                 m_syncedScale;
-        Vec3                 m_syncedLocalSize;
-        Vec3                 m_syncedRelativeTranslation;
-        Vec3                 m_syncedRelativeRotation;
-        Vec3                 m_syncedParentTranslation;
-        Vec3                 m_syncedParentRotation;
-        Vec3                 m_actorToBody;
+
+        // Sync
+        PhysicsSync          m_sync;
     };
 }

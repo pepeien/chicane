@@ -8,6 +8,7 @@
 #include "Chicane/Box.hpp"
 #include "Chicane/Box/Asset.hpp"
 #include "Chicane/Box/Model/Parsed.hpp"
+#include "Chicane/Box/Model/Parsed/Map.hpp"
 #include "Chicane/Box/Model/Raw.hpp"
 #include "Chicane/Box/Model/Vendor.hpp"
 
@@ -45,26 +46,35 @@ namespace Chicane
             virtual ~Model() = default;
 
         public:
+            // Vendor
             ModelVendor getVendor() const;
             void setVendor(const String& inValue);
             void setVendor(ModelVendor inValue);
-            const ModelParsed::Map& getData() const;
+
+            // Data
+            const ModelParsedMap& getData() const;
             void setData(const FileSystem::Path& inFilepath);
             void setData(const ModelRaw& inData);
-            void setCooked(const ModelParsed::Map& inData);
+            void setCooked(const ModelParsedMap& inData);
             const ModelParsed& getModel(const String& inId) const;
             String getUniqueId(const String& inId) const;
 
         private:
+            // Fetch
             void fetchVendorFromXML();
             void fetchDataFromXML();
             void bakePreview();
-            ModelParsed::Map parseData(const ModelRaw& inValue) const;
-            ModelParsed::Map normalizeData(const ModelParsed::Map& inValue) const;
+
+            // Parse
+            ModelParsedMap parseData(const ModelRaw& inValue) const;
+            ModelParsedMap normalizeData(const ModelParsedMap& inValue) const;
 
         private:
-            ModelVendor      m_vendor;
-            ModelParsed::Map m_data;
+            // Vendor
+            ModelVendor    m_vendor;
+
+            // Data
+            ModelParsedMap m_data;
         };
     }
 }

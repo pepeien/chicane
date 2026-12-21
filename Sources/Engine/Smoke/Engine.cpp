@@ -28,7 +28,7 @@ namespace Chicane
 
         void Engine::tick(float inDeltaTime)
         {
-            CH_TRACER_SCOPE_NAMED("Effects");
+            CH_TRACER_SCOPE_SLICE("Smoke", "Engine", "Tick");
 
             std::lock_guard<std::mutex> lock(m_mutex);
 

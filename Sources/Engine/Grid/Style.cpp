@@ -169,22 +169,22 @@ namespace Chicane
 
                 if (startsWithToken(inSelector, index, Style::PSEUDO_LAST_CHILD))
                 {
-                    selector.bIsFromEnd = true;
+                    selector.flags |= StyleSiblingFlags::FromEnd;
                     consider(index, std::strlen(Style::PSEUDO_LAST_CHILD), selector);
                     continue;
                 }
 
                 if (startsWithToken(inSelector, index, Style::PSEUDO_FIRST_OF_TYPE))
                 {
-                    selector.bIsOfType = true;
+                    selector.flags |= StyleSiblingFlags::OfType;
                     consider(index, std::strlen(Style::PSEUDO_FIRST_OF_TYPE), selector);
                     continue;
                 }
 
                 if (startsWithToken(inSelector, index, Style::PSEUDO_LAST_OF_TYPE))
                 {
-                    selector.bIsOfType  = true;
-                    selector.bIsFromEnd = true;
+                    selector.flags |= StyleSiblingFlags::OfType;
+                    selector.flags |= StyleSiblingFlags::FromEnd;
                     consider(index, std::strlen(Style::PSEUDO_LAST_OF_TYPE), selector);
                     continue;
                 }
@@ -214,7 +214,8 @@ namespace Chicane
                         continue;
                     }
 
-                    selector.bIsOfType = bIsOfTypeToken[token];
+                    ((bIsOfTypeToken[token]) ? (selector.flags |= StyleSiblingFlags::OfType)
+                                             : (selector.flags &= ~StyleSiblingFlags::OfType));
                     consider(index, close - index + 1, selector);
                 }
             }
@@ -412,10 +413,7 @@ namespace Chicane
               cursor(WindowCursor::Default),
               transitions({}),
               animation({}),
-              m_parent(nullptr),
-              m_snapshot({}),
-              m_snapshotMask({}),
-              m_transitionLookup({})
+              m_snapshot()
         {
             display.parseWith(
                 [this](const String& inValue)
@@ -448,18 +446,20 @@ namespace Chicane
                 {
                     if (isFillPercent(inValue) && canKeepFillPercent(SizeDirection::Horizontal))
                     {
-                        const Component* layoutParent = m_parent->getParent();
+                        const Component* layoutParent = m_snapshot.parent->getParent();
                         if (layoutParent)
                         {
-                            const float share = layoutParent->getRemainingContentSize(m_parent).x;
+                            const float share = layoutParent->getRemainingContentSize(m_snapshot.parent).x;
                             if (share > 0.01f)
                             {
                                 return share;
                             }
                         }
 
-                        const float current =
-                            preservedFillPercent(width.value.get(), hasParent() ? m_parent->getSize().x : 0.0f);
+                        const float current = preservedFillPercent(
+                            width.value.get(),
+                            hasParent() ? m_snapshot.parent->getSize().x : 0.0f
+                        );
 
                         if (current > 0.01f)
                         {
@@ -477,18 +477,20 @@ namespace Chicane
                 {
                     if (isFillPercent(inValue) && canKeepFillPercent(SizeDirection::Vertical))
                     {
-                        const Component* layoutParent = m_parent->getParent();
+                        const Component* layoutParent = m_snapshot.parent->getParent();
                         if (layoutParent)
                         {
-                            const float share = layoutParent->getRemainingContentSize(m_parent).y;
+                            const float share = layoutParent->getRemainingContentSize(m_snapshot.parent).y;
                             if (share > 0.01f)
                             {
                                 return share;
                             }
                         }
 
-                        const float current =
-                            preservedFillPercent(height.value.get(), hasParent() ? m_parent->getSize().y : 0.0f);
+                        const float current = preservedFillPercent(
+                            height.value.get(),
+                            hasParent() ? m_snapshot.parent->getSize().y : 0.0f
+                        );
 
                         if (current > 0.01f)
                         {
@@ -610,7 +612,7 @@ namespace Chicane
             radius.parseWith(
                 [this](const String& inValue, SizeDirection inDirection)
                 {
-                    Vec2 box = hasParent() ? m_parent->getSize() : Vec2::sZero();
+                    Vec2 box = hasParent() ? m_snapshot.parent->getSize() : Vec2::sZero();
 
                     return parseSize(inValue, inDirection, &box);
                 }
@@ -1019,15 +1021,15 @@ namespace Chicane
 
         void Style::snapshot()
         {
-            m_snapshotMask.reset();
+            m_snapshot.mask.reset();
 
             for (std::size_t i = 0; i < StylePropertyTable::COUNT; i++)
             {
                 const StylePropertyId id = static_cast<StylePropertyId>(i);
 
-                if (readAnimated(id, m_snapshot.data() + StylePropertyTable::sOffset(id)))
+                if (readAnimated(id, m_snapshot.values.data() + StylePropertyTable::sOffset(id)))
                 {
-                    m_snapshotMask.set(i);
+                    m_snapshot.mask.set(i);
                 }
             }
         }
@@ -1036,7 +1038,7 @@ namespace Chicane
         {
             for (std::size_t i = 0; i < StylePropertyTable::COUNT; i++)
             {
-                if (!m_snapshotMask.test(i))
+                if (!m_snapshot.mask.test(i))
                 {
                     continue;
                 }
@@ -1049,7 +1051,7 @@ namespace Chicane
                     continue;
                 }
 
-                writeAnimated(id, m_snapshot.data() + StylePropertyTable::sOffset(id));
+                writeAnimated(id, m_snapshot.values.data() + StylePropertyTable::sOffset(id));
             }
         }
 
@@ -1072,7 +1074,7 @@ namespace Chicane
                 return false;
             }
 
-            const Component* layoutParent = m_parent->getParent();
+            const Component* layoutParent = m_snapshot.parent->getParent();
             if (!layoutParent)
             {
                 return false;
@@ -1131,14 +1133,14 @@ namespace Chicane
             height.clamp(outHeight);
         }
 
-        const Style::AnimatedValues& Style::getSnapshotValues() const
+        const StyleAnimatedValues& Style::getSnapshotValues() const
         {
-            return m_snapshot;
+            return m_snapshot.values;
         }
 
-        const Style::AnimatedMask& Style::getSnapshotMask() const
+        const StyleAnimatedMask& Style::getSnapshotMask() const
         {
-            return m_snapshotMask;
+            return m_snapshot.mask;
         }
 
         bool Style::readAnimated(StylePropertyId inId, float* outValues) const
@@ -1167,7 +1169,7 @@ namespace Chicane
 
         void Style::refreshTransitionLookup()
         {
-            m_transitionLookup.fill(nullptr);
+            m_snapshot.transitions.fill(nullptr);
 
             for (std::size_t i = 0; i < StylePropertyTable::COUNT; i++)
             {
@@ -1200,28 +1202,28 @@ namespace Chicane
                     }
                 }
 
-                m_transitionLookup.at(i) = specific ? specific : (shorthand ? shorthand : all);
+                m_snapshot.transitions.at(i) = specific ? specific : (shorthand ? shorthand : all);
             }
         }
 
         const StyleTransition* Style::findTransition(StylePropertyId inId) const
         {
-            return m_transitionLookup.at(static_cast<std::size_t>(inId));
+            return m_snapshot.transitions.at(static_cast<std::size_t>(inId));
         }
 
         bool Style::hasParent() const
         {
-            return m_parent != nullptr;
+            return m_snapshot.parent != nullptr;
         }
 
         void Style::setParent(const Component* inComponent)
         {
-            if (m_parent == inComponent)
+            if (m_snapshot.parent == inComponent)
             {
                 return;
             }
 
-            m_parent = inComponent;
+            m_snapshot.parent = inComponent;
 
             refresh();
         }
@@ -1325,7 +1327,7 @@ namespace Chicane
 
             if (hasParent())
             {
-                const Vec2& size = m_parent->getSize();
+                const Vec2& size = m_snapshot.parent->getSize();
                 radius.constrain(size.x, size.y);
             }
         }
@@ -1436,7 +1438,7 @@ namespace Chicane
 
         Vec2 Style::getTransformOrigin() const
         {
-            return getTransformOrigin(hasParent() ? m_parent->getBorderSize() : Vec2::sZero());
+            return getTransformOrigin(hasParent() ? m_snapshot.parent->getBorderSize() : Vec2::sZero());
         }
 
         Vec2 Style::getTransformOrigin(const Vec2& inBox) const
@@ -1494,7 +1496,7 @@ namespace Chicane
                 return result;
             }
 
-            Vec2 selfBox = hasParent() ? m_parent->getBorderSize() : Vec2::sZero();
+            Vec2 selfBox = hasParent() ? m_snapshot.parent->getBorderSize() : Vec2::sZero();
 
             for (const String& block : splitOneliner(value))
             {
@@ -1598,7 +1600,7 @@ namespace Chicane
                 return Vec2::sZero();
             }
 
-            Vec2 selfBox = hasParent() ? m_parent->getBorderSize() : Vec2::sZero();
+            Vec2 selfBox = hasParent() ? m_snapshot.parent->getBorderSize() : Vec2::sZero();
 
             const float x = parseSize(tokens.at(0).trim(), SizeDirection::Horizontal, &selfBox);
             const float y =
@@ -1694,7 +1696,7 @@ namespace Chicane
 
         Vec2 Style::parseTransformOrigin(const String& inValue) const
         {
-            return parseTransformOrigin(inValue, hasParent() ? m_parent->getBorderSize() : Vec2::sZero());
+            return parseTransformOrigin(inValue, hasParent() ? m_snapshot.parent->getBorderSize() : Vec2::sZero());
         }
 
         Vec2 Style::parseTransformOrigin(const String& inValue, const Vec2& inBox) const
@@ -1798,7 +1800,7 @@ namespace Chicane
         {
             if (wordBreak.getRaw().isEmpty())
             {
-                wordBreak.set(hasParent() ? m_parent->getStyle().wordBreak.get() : StyleWordBreak::Normal);
+                wordBreak.set(hasParent() ? m_snapshot.parent->getStyle().wordBreak.get() : StyleWordBreak::Normal);
 
                 return;
             }
@@ -1810,7 +1812,7 @@ namespace Chicane
         {
             if (cursor.getRaw().isEmpty())
             {
-                cursor.set(hasParent() ? m_parent->getStyle().cursor.get() : WindowCursor::Default);
+                cursor.set(hasParent() ? m_snapshot.parent->getStyle().cursor.get() : WindowCursor::Default);
 
                 return;
             }
@@ -2009,7 +2011,7 @@ namespace Chicane
             if (hasParent())
             {
                 const Component* sizeRoot = nullptr;
-                for (const Component* node = m_parent; node; node = node->getParent())
+                for (const Component* node = m_snapshot.parent; node; node = node->getParent())
                 {
                     if (dynamic_cast<const Viewport*>(node))
                     {
@@ -2019,9 +2021,9 @@ namespace Chicane
                     }
                 }
 
-                if (!sizeRoot && m_parent->hasRoot())
+                if (!sizeRoot && m_snapshot.parent->hasRoot())
                 {
-                    sizeRoot = m_parent->getRoot();
+                    sizeRoot = m_snapshot.parent->getRoot();
                 }
 
                 if (sizeRoot)
@@ -2041,13 +2043,13 @@ namespace Chicane
 
             if (bHasParent)
             {
-                const Component* containingBlock = m_parent->getContainingBlock();
-                if (containingBlock && containingBlock != m_parent)
+                const Component* containingBlock = m_snapshot.parent->getContainingBlock();
+                if (containingBlock && containingBlock != m_snapshot.parent)
                 {
-                    const bool bIsAbsolute = m_parent->getStyle().isPosition(StylePosition::Absolute);
+                    const bool bIsAbsolute = m_snapshot.parent->getStyle().isPosition(StylePosition::Absolute);
                     result.setParent(
                         bIsAbsolute ? containingBlock->getInnerLayoutSize()
-                                    : percentContainingSize(containingBlock, m_parent)
+                                    : percentContainingSize(containingBlock, m_snapshot.parent)
                     );
                 }
             }
@@ -2080,7 +2082,8 @@ namespace Chicane
                 return FONT_WEIGHT_BOLD_VALUE;
             }
 
-            const float inherited = hasParent() ? m_parent->getStyle().font.weight.get() : FONT_WEIGHT_NORMAL_VALUE;
+            const float inherited =
+                hasParent() ? m_snapshot.parent->getStyle().font.weight.get() : FONT_WEIGHT_NORMAL_VALUE;
 
             if (value.equals(FONT_WEIGHT_TYPE_BOLDER))
             {
@@ -2215,7 +2218,7 @@ namespace Chicane
                     continue;
                 }
 
-                const String resolved = m_parent->getStyleVariable(value.substr(i + 1, end - i - 1));
+                const String resolved = m_snapshot.parent->getStyleVariable(value.substr(i + 1, end - i - 1));
                 if (resolved.isEmpty())
                 {
                     expanded.append(value.substr(i, end - i));
@@ -2253,7 +2256,7 @@ namespace Chicane
                 value = converted;
             } while (!value.equals(previous));
 
-            return m_parent->parseText(value);
+            return m_snapshot.parent->parseText(value);
         }
 
         void Style::parseTransitions(const StyleRuleset::Properties& inProperties)
@@ -2378,22 +2381,44 @@ namespace Chicane
                 return;
             }
 
+            auto setAnimationFlag = [&](StyleAnimationFlags inFlag, bool bInIsEnabled)
+            {
+                if (bInIsEnabled)
+                {
+                    animation.flags |= inFlag;
+
+                    return;
+                }
+
+                animation.flags &= ~inFlag;
+            };
+
             auto parseDirection = [&](const String& inValue)
             {
                 const String value = inValue.trim().toLower();
 
-                animation.bIsReverse =
-                    value.equals(ANIMATION_DIRECTION_TYPE_REVERSE, ANIMATION_DIRECTION_TYPE_ALTERNATE_REVERSE);
-                animation.bIsAlternate =
-                    value.equals(ANIMATION_DIRECTION_TYPE_ALTERNATE, ANIMATION_DIRECTION_TYPE_ALTERNATE_REVERSE);
+                setAnimationFlag(
+                    StyleAnimationFlags::Reverse,
+                    value.equals(ANIMATION_DIRECTION_TYPE_REVERSE, ANIMATION_DIRECTION_TYPE_ALTERNATE_REVERSE)
+                );
+                setAnimationFlag(
+                    StyleAnimationFlags::Alternate,
+                    value.equals(ANIMATION_DIRECTION_TYPE_ALTERNATE, ANIMATION_DIRECTION_TYPE_ALTERNATE_REVERSE)
+                );
             };
 
             auto parseFill = [&](const String& inValue)
             {
                 const String value = inValue.trim().toLower();
 
-                animation.bShouldFillForwards  = value.equals(ANIMATION_FILL_TYPE_FORWARDS, ANIMATION_FILL_TYPE_BOTH);
-                animation.bShouldFillBackwards = value.equals(ANIMATION_FILL_TYPE_BACKWARDS, ANIMATION_FILL_TYPE_BOTH);
+                setAnimationFlag(
+                    StyleAnimationFlags::FillForwards,
+                    value.equals(ANIMATION_FILL_TYPE_FORWARDS, ANIMATION_FILL_TYPE_BOTH)
+                );
+                setAnimationFlag(
+                    StyleAnimationFlags::FillBackwards,
+                    value.equals(ANIMATION_FILL_TYPE_BACKWARDS, ANIMATION_FILL_TYPE_BOTH)
+                );
             };
 
             auto parseIterations = [&](const String& inValue)
@@ -2485,7 +2510,10 @@ namespace Chicane
 
                         if (value.equals(ANIMATION_PLAY_STATE_TYPE_RUNNING, ANIMATION_PLAY_STATE_TYPE_PAUSED))
                         {
-                            animation.bIsPaused = value.equals(ANIMATION_PLAY_STATE_TYPE_PAUSED);
+                            setAnimationFlag(
+                                StyleAnimationFlags::Paused,
+                                value.equals(ANIMATION_PLAY_STATE_TYPE_PAUSED)
+                            );
 
                             continue;
                         }
@@ -2541,10 +2569,13 @@ namespace Chicane
 
             if (bHasPlayState)
             {
-                animation.bIsPaused = inProperties.at(ANIMATION_PLAY_STATE_ATTRIBUTE_NAME)
-                                          .trim()
-                                          .toLower()
-                                          .equals(ANIMATION_PLAY_STATE_TYPE_PAUSED);
+                setAnimationFlag(
+                    StyleAnimationFlags::Paused,
+                    inProperties.at(ANIMATION_PLAY_STATE_ATTRIBUTE_NAME)
+                        .trim()
+                        .toLower()
+                        .equals(ANIMATION_PLAY_STATE_TYPE_PAUSED)
+                );
             }
         }
 

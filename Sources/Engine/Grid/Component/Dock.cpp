@@ -168,7 +168,7 @@ namespace Chicane
                 applyResizeCursor(m_resize.panel->getSide());
             }
 
-            const bool bPanelAndActive = !bPanel && (m_drag.panel && m_drag.bIsActive);
+            const bool bPanelAndActive = !bPanel && (m_drag.panel && has(m_drag.flags, DockDragFlags::Active));
 
             if (bPanelAndActive)
             {
@@ -194,7 +194,7 @@ namespace Chicane
             outFills.clear();
             outFloats.clear();
 
-            for (Component* child : m_children)
+            for (Component* child : m_hierarchy.children)
             {
                 DockPanel* panel = asPanel(child);
                 if (!panel || !panel->isDisplayable())
@@ -256,14 +256,14 @@ namespace Chicane
             m_regions.clear();
 
             const Vec2 content(
-                std::max(0.0f, m_size.x - style.insetHorizontal()),
-                std::max(0.0f, m_size.y - style.insetVertical())
+                std::max(0.0f, m_layout.size.x - style.insetHorizontal()),
+                std::max(0.0f, m_layout.size.y - style.insetVertical())
             );
 
             Bounds2D remaining;
             remaining.set(0.0f, 0.0f, content.y, content.x);
 
-            for (Component* child : m_children)
+            for (Component* child : m_hierarchy.children)
             {
                 if (DockPanel* panel = asPanel(child))
                 {
@@ -307,7 +307,8 @@ namespace Chicane
 
                 region.box.set(outRemaining.top, outRemaining.left, outRemaining.bottom, outRemaining.left + extent);
                 region.gap.set(outRemaining.top, region.box.right, outRemaining.bottom, region.box.right + gap);
-                region.bCanResize = inPanel->isResizable() && gap > 0.0f;
+                ((inPanel->isResizable() && gap > 0.0f) ? (region.flags |= DockRegionFlags::CanResize)
+                                                        : (region.flags &= ~DockRegionFlags::CanResize));
                 outRemaining.left = region.box.right + gap;
 
                 break;
@@ -319,7 +320,8 @@ namespace Chicane
 
                 region.box.set(outRemaining.top, outRemaining.right - extent, outRemaining.bottom, outRemaining.right);
                 region.gap.set(outRemaining.top, region.box.left - gap, outRemaining.bottom, region.box.left);
-                region.bCanResize  = inPanel->isResizable() && gap > 0.0f;
+                ((inPanel->isResizable() && gap > 0.0f) ? (region.flags |= DockRegionFlags::CanResize)
+                                                        : (region.flags &= ~DockRegionFlags::CanResize));
                 outRemaining.right = region.box.left - gap;
 
                 break;
@@ -331,8 +333,9 @@ namespace Chicane
 
                 region.box.set(outRemaining.top, outRemaining.left, outRemaining.top + extent, outRemaining.right);
                 region.gap.set(region.box.bottom, outRemaining.left, region.box.bottom + gap, outRemaining.right);
-                region.bCanResize = inPanel->isResizable() && gap > 0.0f;
-                outRemaining.top  = region.box.bottom + gap;
+                ((inPanel->isResizable() && gap > 0.0f) ? (region.flags |= DockRegionFlags::CanResize)
+                                                        : (region.flags &= ~DockRegionFlags::CanResize));
+                outRemaining.top = region.box.bottom + gap;
 
                 break;
             }
@@ -344,7 +347,8 @@ namespace Chicane
                 region.box
                     .set(outRemaining.bottom - extent, outRemaining.left, outRemaining.bottom, outRemaining.right);
                 region.gap.set(region.box.top - gap, outRemaining.left, region.box.top, outRemaining.right);
-                region.bCanResize   = inPanel->isResizable() && gap > 0.0f;
+                ((inPanel->isResizable() && gap > 0.0f) ? (region.flags |= DockRegionFlags::CanResize)
+                                                        : (region.flags &= ~DockRegionFlags::CanResize));
                 outRemaining.bottom = region.box.top - gap;
 
                 break;
@@ -410,12 +414,12 @@ namespace Chicane
 
             if (size.x <= 0.0f)
             {
-                size.x = parseExtent(DEFAULT_WIDTH_SIZE, SizeDirection::Horizontal, m_size);
+                size.x = parseExtent(DEFAULT_WIDTH_SIZE, SizeDirection::Horizontal, m_layout.size);
             }
 
             if (size.y <= 0.0f)
             {
-                size.y = parseExtent(DEFAULT_HEIGHT_SIZE, SizeDirection::Vertical, m_size);
+                size.y = parseExtent(DEFAULT_HEIGHT_SIZE, SizeDirection::Vertical, m_layout.size);
             }
 
             const Vec2 position = inPanel->getFloatPosition();
@@ -432,11 +436,11 @@ namespace Chicane
                 return;
             }
 
-            m_drop->setRoot(m_root);
+            m_drop->setRoot(m_hierarchy.root);
             m_drop->setParent(this);
-            m_drop->setStyleFile(m_styleFile);
+            m_drop->setStyleFile(m_styleState.file);
 
-            if (!m_drag.panel || !m_drag.bIsActive || m_drag.drop == DockSide::Float)
+            if (!m_drag.panel || !has(m_drag.flags, DockDragFlags::Active) || m_drag.drop == DockSide::Float)
             {
                 m_drop->hide();
 
@@ -497,7 +501,7 @@ namespace Chicane
         {
             outPanel = nullptr;
 
-            for (Component* child : m_children)
+            for (Component* child : m_hierarchy.children)
             {
                 DockPanel* panel = asPanel(child);
                 if (!panel)
@@ -506,7 +510,7 @@ namespace Chicane
                 }
 
                 const DockRegion* region = findRegion(panel);
-                if (!region || !region->bCanResize)
+                if (!region || !has(region->flags, DockRegionFlags::CanResize))
                 {
                     continue;
                 }
@@ -545,8 +549,8 @@ namespace Chicane
             result.set(
                 origin.y + style.insetTop(),
                 origin.x + style.insetLeft(),
-                origin.y + style.insetTop() + std::max(0.0f, m_size.y - style.insetVertical()),
-                origin.x + style.insetLeft() + std::max(0.0f, m_size.x - style.insetHorizontal())
+                origin.y + style.insetTop() + std::max(0.0f, m_layout.size.y - style.insetVertical()),
+                origin.x + style.insetLeft() + std::max(0.0f, m_layout.size.x - style.insetHorizontal())
             );
 
             return result;
@@ -555,8 +559,8 @@ namespace Chicane
         Bounds2D Dock::getDropPreview(DockSide inSide) const
         {
             const Vec2 content(
-                std::max(0.0f, m_size.x - style.insetHorizontal()),
-                std::max(0.0f, m_size.y - style.insetVertical())
+                std::max(0.0f, m_layout.size.x - style.insetHorizontal()),
+                std::max(0.0f, m_layout.size.y - style.insetVertical())
             );
 
             const Vec2 band(
@@ -706,13 +710,14 @@ namespace Chicane
                 return;
             }
 
-            m_drag.panel     = inPanel;
-            m_drag.cursor    = inLocation;
-            m_drag.grab      = inLocation - inPanel->getDrawPosition();
-            m_drag.bIsActive = inPanel->isFloating();
-            m_drag.drop      = inPanel->getSide();
+            m_drag.panel  = inPanel;
+            m_drag.cursor = inLocation;
+            m_drag.grab   = inLocation - inPanel->getDrawPosition();
+            ((inPanel->isFloating()) ? (m_drag.flags |= DockDragFlags::Active)
+                                     : (m_drag.flags &= ~DockDragFlags::Active));
+            m_drag.drop = inPanel->getSide();
 
-            if (m_drag.bIsActive)
+            if (has(m_drag.flags, DockDragFlags::Active))
             {
                 applyDragCursor();
             }
@@ -725,7 +730,7 @@ namespace Chicane
                 return;
             }
 
-            if (!m_drag.bIsActive)
+            if (!has(m_drag.flags, DockDragFlags::Active))
             {
                 const float dx = inLocation.x - m_drag.cursor.x;
                 const float dy = inLocation.y - m_drag.cursor.y;
@@ -735,7 +740,7 @@ namespace Chicane
                     return;
                 }
 
-                m_drag.bIsActive = true;
+                m_drag.flags |= DockDragFlags::Active;
                 m_drag.panel->setSide(DockSide::Float);
                 m_drag.panel->clearExtent();
                 raise(m_drag.panel);
@@ -743,8 +748,8 @@ namespace Chicane
 
             const Vec2 origin(getDrawPosition().x + style.insetLeft(), getDrawPosition().y + style.insetTop());
             const Vec2 content(
-                std::max(0.0f, m_size.x - style.insetHorizontal()),
-                std::max(0.0f, m_size.y - style.insetVertical())
+                std::max(0.0f, m_layout.size.x - style.insetHorizontal()),
+                std::max(0.0f, m_layout.size.y - style.insetVertical())
             );
 
             Vec2 size = m_drag.panel->getFloatSize();
@@ -774,7 +779,7 @@ namespace Chicane
 
         void Dock::endDrag()
         {
-            if (m_drag.panel && m_drag.bIsActive)
+            if (m_drag.panel && has(m_drag.flags, DockDragFlags::Active))
             {
                 const bool bDropFloat = static_cast<bool>(m_drag.drop == DockSide::Float);
 
@@ -821,14 +826,14 @@ namespace Chicane
                 return;
             }
 
-            const auto found = std::find(m_children.begin(), m_children.end(), inPanel);
-            if (found == m_children.end())
+            const auto found = std::find(m_hierarchy.children.begin(), m_hierarchy.children.end(), inPanel);
+            if (found == m_hierarchy.children.end())
             {
                 return;
             }
 
-            m_children.erase(found);
-            m_children.push_back(inPanel);
+            m_hierarchy.children.erase(found);
+            m_hierarchy.children.push_back(inPanel);
         }
 
         DockSide Dock::pickDropSide(const Vec2& inLocation) const

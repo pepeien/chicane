@@ -34,7 +34,7 @@ namespace Chicane
               m_drag(InputRangeSliderDrag::None),
               m_spanWidth(0.0f),
               m_grabOffset(0.0f),
-              m_bIsEdited(false)
+              m_flags(InputFlags::None)
         {
             load(
                 "Assets/Engine/UI/Components/Input/Slider/Range/Index.grid",
@@ -226,12 +226,12 @@ namespace Chicane
             float        nextLow  = low;
             float        nextHigh = high;
 
-            if (!rawLow.isEmpty() && (isReference(rawLow) || !m_bIsEdited))
+            if (!rawLow.isEmpty() && (isReference(rawLow) || !has(m_flags, InputFlags::Edited)))
             {
                 nextLow = SliderMath::parseNumber(parseText(rawLow), nextLow);
             }
 
-            if (!rawHigh.isEmpty() && (isReference(rawHigh) || !m_bIsEdited))
+            if (!rawHigh.isEmpty() && (isReference(rawHigh) || !has(m_flags, InputFlags::Edited)))
             {
                 nextHigh = SliderMath::parseNumber(parseText(rawHigh), nextHigh);
             }
@@ -334,9 +334,9 @@ namespace Chicane
                 return;
             }
 
-            low         = nextLow;
-            high        = nextHigh;
-            m_bIsEdited = true;
+            low  = nextLow;
+            high = nextHigh;
+            m_flags |= InputFlags::Edited;
             refreshPercents();
             refreshValueText();
             commit();

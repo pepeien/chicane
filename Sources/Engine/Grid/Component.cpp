@@ -70,7 +70,7 @@ namespace Chicane
             Component* instance = type->create<Component>({inNode});
             if (instance)
             {
-                instance->m_importOwner = Scope::sCurrent();
+                instance->m_imports.owner = Scope::sCurrent();
             }
 
             return instance;
@@ -174,13 +174,13 @@ namespace Chicane
 
                         if (accessor.isValid() && accessor.bIsIterable)
                         {
-                            m_forVariable = variableId;
+                            m_for.variable = variableId;
 
                             if (accessor.iterable.snapshotFunction)
                             {
                                 const void* container = accessor.address(owner);
                                 const void* frozen =
-                                    container ? accessor.iterable.snapshotFunction(container, m_forSource) : nullptr;
+                                    container ? accessor.iterable.snapshotFunction(container, m_for.source) : nullptr;
 
                                 if (frozen)
                                 {
@@ -196,7 +196,7 @@ namespace Chicane
                                 }
                             }
 
-                            m_forSource = {};
+                            m_for.source = {};
 
                             syncForLoop(variableId, accessor, owner);
 
@@ -224,17 +224,17 @@ namespace Chicane
                         return;
                     }
 
-                    m_forSource                      = method.invoke();
-                    ReflectionFieldAccessor accessor = methodInfo->makeAccessor(m_forSource);
+                    m_for.source                     = method.invoke();
+                    ReflectionFieldAccessor accessor = methodInfo->makeAccessor(m_for.source);
 
                     if (!accessor.isValid())
                     {
-                        m_forSource = {};
+                        m_for.source = {};
 
                         return;
                     }
 
-                    m_forVariable = variableId;
+                    m_for.variable = variableId;
                     syncForLoop(variableId, accessor, nullptr);
                 }
             );
@@ -244,44 +244,25 @@ namespace Chicane
             : Animatable(),
               style({}),
               classList(),
-              m_tag(inTag),
-              m_id(String::sEmpty()),
-              m_classListSubscription({}),
               m_status(ComponentStatus::None),
               m_flags(ComponentDirty::Style | ComponentDirty::Layout),
-              m_bIsDescendantPaintDirty(false),
-              m_bIsCommandsDirty(false),
-              m_live(String::sEmpty()),
-              m_liveHash(0),
-              m_directives({}),
-              m_variables({}),
-              m_styleVariables({}),
-              m_styleFile(nullptr),
-              m_styles(nullptr),
-              m_bHasOwnStyle(false),
-              m_imports({}),
-              m_importOwner(nullptr),
-              m_root(nullptr),
-              m_parent(nullptr),
-              m_children({}),
-              m_peripherals({}),
-              m_paintChildren({}),
-              m_size(Vec2::sZero()),
-              m_scale(Vec2::sZero()),
-              m_offset(Vec2::sZero()),
-              m_cursor(Vec2::sZero()),
-              m_scratch(0.0f),
-              m_layoutParentSize(Vec2(-1.0f)),
-              m_layoutParentFontSize(-1.0f),
-              m_bShouldDeferFlowPosition(false),
-              m_bIsFlowDirty(false),
+              m_state(ComponentFlags::None),
+              m_properties(),
+              m_hash(),
+              m_modifier(),
+              m_runtime(),
+              m_styleState(),
+              m_imports(),
+              m_hierarchy(),
+              m_layout(),
               m_primitive({}),
               m_draw({}),
-              m_forInstances({}),
-              m_forVariable(String::sEmpty()),
-              m_forSource({}),
+              m_for(),
               m_script(nullptr)
         {
+            m_properties.tag = inTag;
+            m_properties.id  = String::sEmpty();
+
             style.setParent(this);
 
             classList.watchChanges([this]() { onClassListChanged(); });
@@ -293,39 +274,39 @@ namespace Chicane
         {
             Script::Handle::remove(this);
 
-            if (View* view = dynamic_cast<View*>(m_root))
+            if (View* view = dynamic_cast<View*>(m_hierarchy.root))
             {
                 view->clearInteraction(this);
             }
 
-            for (Component* child : m_children)
+            for (Component* child : m_hierarchy.children)
             {
                 delete child;
 
                 child = nullptr;
             }
 
-            m_children.clear();
+            m_hierarchy.children.clear();
         }
 
         const String& Component::getTag() const
         {
-            return m_tag;
+            return m_properties.tag;
         }
 
         String Component::getId() const
         {
-            return m_id;
+            return m_properties.id;
         }
 
         void Component::setId(const String& inValue)
         {
-            if (m_id.equals(inValue))
+            if (m_properties.id.equals(inValue))
             {
                 return;
             }
 
-            m_id = inValue;
+            m_properties.id = inValue;
 
             markStyleDirty();
             markLayoutDirty();
@@ -368,8 +349,8 @@ namespace Chicane
                 throw std::runtime_error("UI document root element must not have any siblings");
             }
 
-            std::vector<Component*> projected = m_children;
-            m_children.clear();
+            std::vector<Component*> projected = m_hierarchy.children;
+            m_hierarchy.children.clear();
 
             Scope      scope(this);
             Projection projection(projected);
@@ -470,13 +451,13 @@ namespace Chicane
 
         Component* Component::cloneTemplate() const
         {
-            if (m_source.empty())
+            if (m_file.source.empty())
             {
                 return nullptr;
             }
 
-            Scope      scope(m_importOwner);
-            Component* clone = sCreate(m_source);
+            Scope      scope(m_imports.owner);
+            Component* clone = sCreate(m_file.source);
             if (!clone)
             {
                 return nullptr;
@@ -499,9 +480,9 @@ namespace Chicane
                 return nullptr;
             }
 
-            const auto found = m_imports.find(inSelector);
+            const auto found = m_imports.types.find(inSelector);
 
-            return found != m_imports.end() ? found->second : nullptr;
+            return found != m_imports.types.end() ? found->second : nullptr;
         }
     }
 }

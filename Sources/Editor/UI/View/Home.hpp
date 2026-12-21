@@ -132,22 +132,22 @@ namespace Editor
         Chicane::String selectedAssetName;
 
     private:
-        std::atomic<bool>                      m_bIsOutlinerDirty;
-        Chicane::String                        m_activeWorkspace;
-        std::unordered_set<Chicane::Object*>   m_expandedOutlinerItems;
-        Chicane::Object*                       m_editingOutlinerItem;
-        Chicane::String                        m_outlinerEditId;
-        Chicane::Scene*                        m_watchedHomeScene;
-        Chicane::Scene*                        m_watchedViewerScene;
-        Chicane::Scene::ActorsSubscription     m_homeActorSubscription;
-        Chicane::Scene::ComponentsSubscription m_homeComponentSubscription;
-        Chicane::Scene::ActorsSubscription     m_viewerActorSubscription;
-        Chicane::Scene::ComponentsSubscription m_viewerComponentSubscription;
-        std::uint64_t                          m_homeActorSignature;
-        std::uint64_t                          m_homeComponentSignature;
-        std::uint64_t                          m_viewerActorSignature;
-        std::uint64_t                          m_viewerComponentSignature;
-        std::shared_ptr<bool>                  m_bIsListening;
-        Chicane::Controller::PawnSubscription  m_pawnSubscription;
+        std::atomic<bool>                    m_bIsOutlinerDirty;
+        Chicane::String                      m_activeWorkspace;
+        std::unordered_set<Chicane::Object*> m_expandedOutlinerItems;
+        Chicane::Object*                     m_editingOutlinerItem;
+        Chicane::String                      m_outlinerEditId;
+        Chicane::Scene*                      m_watchedHomeScene;
+        Chicane::Scene*                      m_watchedViewerScene;
+        Chicane::SceneActorsSubscription     m_homeActorSubscription;
+        Chicane::SceneComponentsSubscription m_homeComponentSubscription;
+        Chicane::SceneActorsSubscription     m_viewerActorSubscription;
+        Chicane::SceneComponentsSubscription m_viewerComponentSubscription;
+        std::uint64_t                        m_homeActorSignature;
+        std::uint64_t                        m_homeComponentSignature;
+        std::uint64_t                        m_viewerActorSignature;
+        std::uint64_t                        m_viewerComponentSignature;
+        std::shared_ptr<bool>                m_bIsListening;
+        Chicane::ControllerPawnSubscription  m_pawnSubscription;
     };
 }

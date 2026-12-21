@@ -14,8 +14,13 @@ namespace Chicane
         struct CHICANE_RENDERER Settings
         {
         public:
-            Vec<2, std::uint32_t> resolution     = Vec<2, std::uint32_t>(0U);
+            // Resolution
+            Vec<2, std::uint32_t> resolution = Vec<2, std::uint32_t>(0U);
+
+            // Frame
             std::uint32_t         framesInFlight = 3;
+
+            // Resource
             ResourceBudget        resourceBudget = {
                 {Resource::Scene,          0.4f         }, // VRAM 40%
                 {Resource::SceneIndices,   0.4f * 0.2f  }, // Scene 20%

@@ -133,8 +133,13 @@ namespace Chicane
             String textureId() const;
 
         public:
+            // File
             FileSystem::Path path;
+
+            // Type
             AssetType        type = AssetType::Undefined;
+
+            // Image
             Image::Instance  image;
         };
 

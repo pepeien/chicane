@@ -31,6 +31,8 @@
 #include "Chicane/Renderer/Draw/Sky/Resource.hpp"
 #include "Chicane/Renderer/Frame.hpp"
 #include "Chicane/Renderer/Frame/Submit.hpp"
+#include "Chicane/Renderer/Instance/Draw.hpp"
+#include "Chicane/Renderer/Instance/Frames.hpp"
 #include "Chicane/Renderer/Instance/ViewTarget.hpp"
 #include "Chicane/Renderer/Settings.hpp"
 #include "Chicane/Renderer/Target.hpp"
@@ -154,32 +156,22 @@ namespace Chicane
 
         private:
             // Window
-            const Window*                   m_window;
+            const Window*              m_window;
 
             // Settings
-            Settings                        m_settings;
+            Settings                   m_settings;
 
             // Frame
-            std::vector<Frame>              m_frames;
-            std::uint32_t                   m_currentFrame;
-            std::vector<InstanceViewTarget> m_viewTargets;
+            InstanceFrames             m_frames;
 
             // Draw
-            DrawPolyResource::Map           m_polyResources;
-            DrawTextureResource             m_textureResources;
-            DrawSkyResource                 m_skyResource;
-            TextureStreamer                 m_textureStreamer;
-            Mailbox<DrawPolyData>           m_pendingPolys;
-            Mailbox<DrawTextureData>        m_pendingTextures;
-            Mailbox<DrawGlyphData>          m_pendingGlyphs;
-            Draw::Reference                 m_fallbackPoly;
-            Draw::Reference                 m_fallbackTexture;
+            InstanceDraw               m_draw;
 
             // Feature
-            std::atomic<std::uint16_t>      m_features;
+            std::atomic<std::uint16_t> m_features;
 
             // Backend
-            std::unique_ptr<Backend>        m_backend;
+            std::unique_ptr<Backend>   m_backend;
         };
     }
 }

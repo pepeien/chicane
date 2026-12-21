@@ -129,7 +129,7 @@ namespace Chicane
 
         InputSelect* InputSelectOption::findInputSelect() const
         {
-            Component* node = m_parent;
+            Component* node = m_hierarchy.parent;
             while (node)
             {
                 if (node->getTag().equals(InputSelect::TAG_ID))

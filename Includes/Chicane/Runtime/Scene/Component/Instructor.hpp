@@ -9,6 +9,7 @@
 
 #include "Chicane/Runtime.hpp"
 #include "Chicane/Runtime/Scene/Component.hpp"
+#include "Chicane/Runtime/Scene/Component/Instructor/Flags.hpp"
 #include "Chicane/Runtime/Scene/Component/Instructor/Mark.hpp"
 #include "Chicane/Runtime/Scene/Component/Instructor/State.hpp"
 #include "Chicane/Runtime/Scene/Navigation.hpp"
@@ -89,19 +90,30 @@ namespace Chicane
         String goalLabel() const;
 
     private:
-        bool                        m_bIsPathDirty;
+        // Flags
+        InstructorFlags             m_flags;
+
+        // State
         InstructorState             m_state;
+
+        // Goal
         InstructorMark              m_goal;
         std::vector<InstructorMark> m_waypoints;
         std::size_t                 m_waypointIndex;
+
+        // Path
         Navigation::Path            m_path;
         std::size_t                 m_pathIndex;
         float                       m_sinceRepath;
+
+        // Settings
         float                       m_moveScale;
         float                       m_cellSize;
         float                       m_agentRadius;
         float                       m_acceptance;
         float                       m_delta;
+
+        // Event
         String                      m_listenedId;
         String                      m_listenedSelf;
         std::vector<std::uint64_t>  m_eventTokens;

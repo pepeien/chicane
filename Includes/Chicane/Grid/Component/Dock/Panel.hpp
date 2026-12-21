@@ -1,6 +1,5 @@
 #pragma once
 
-#include "Chicane/Core/Math/Vec/Vec2.hpp"
 #include "Chicane/Core/Reflection.hpp"
 #include "Chicane/Core/String.hpp"
 #include "Chicane/Core/Xml.hpp"
@@ -9,6 +8,8 @@
 #include "Chicane/Grid/Component.hpp"
 #include "Chicane/Grid/Component/Container.hpp"
 #include "Chicane/Grid/Component/Dock/Handle.hpp"
+#include "Chicane/Grid/Component/Dock/Panel/Flags.hpp"
+#include "Chicane/Grid/Component/Dock/Panel/State.hpp"
 #include "Chicane/Grid/Component/Dock/Side.hpp"
 
 namespace Chicane
@@ -56,11 +57,15 @@ namespace Chicane
             ~DockPanel() override;
 
         protected:
+            // Lifecycle
             void onRefresh() override;
+
+            // Layout
             void refreshSize() override;
             void refreshPosition() override;
 
         public:
+            // Status
             bool isFill() const;
             bool isFloating() const;
             bool isResizable() const;
@@ -68,27 +73,44 @@ namespace Chicane
             bool hasAssignedHandle() const;
             bool isAssignedHandle(const Component* inComponent) const;
             bool hasExtent() const;
+            DockPanelFlags getFlags() const;
+
+            // Side
             DockSide getSide() const;
             void setSide(DockSide inSide);
+
+            // Settings
             void setGrabbable(bool bInIsGrabbable);
+
+            // Handle
             const String& getHandleId() const;
             Component* findAssignedHandle() const;
+            DockHandle* getHandle() const;
+
+            // Size
             const String& getSizeValue() const;
             const String& getMinSizeValue() const;
             const String& getMaxSizeValue() const;
             float getExtent() const;
             void setExtent(float inValue);
             void clearExtent();
+
+            // Float
             const Vec2& getFloatPosition() const;
             void setFloatPosition(const Vec2& inValue);
             const Vec2& getFloatSize() const;
             void setFloatSize(const Vec2& inValue);
-            DockHandle* getHandle() const;
 
         protected:
+            // Hierarchy
             void refreshPeripherals();
 
         private:
+            // Status
+            bool hasFlags(DockPanelFlags inFlag) const;
+            void setFlags(DockPanelFlags inFlag, bool bInIsEnabled);
+
+            // Properties
             bool parseFlag(const String& inValue, bool bInFallback) const;
             void refreshAttributes();
             void refreshHandle();
@@ -98,21 +120,13 @@ namespace Chicane
             String toSideString(DockSide inSide) const;
 
         public:
+            // Properties
             CH_FIELD()
             String orientation;
 
         private:
-            bool        m_bIsResizable;
-            bool        m_bIsGrabbable;
-            DockSide    m_side;
-            String      m_size;
-            String      m_minSize;
-            String      m_maxSize;
-            String      m_handleId;
-            float       m_extent;
-            Vec2        m_floatPosition;
-            Vec2        m_floatSize;
-            DockHandle* m_handle;
+            // State
+            DockPanelState m_panel;
         };
     }
 }

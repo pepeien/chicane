@@ -3,7 +3,7 @@
 #include "Chicane/Box.hpp"
 #include "Chicane/Box/Engine.hpp"
 #include "Chicane/Box/Sound.hpp"
-#include "Chicane/Screech/Manager.hpp"
+#include "Chicane/Screech/Engine.hpp"
 
 namespace Chicane
 {
@@ -11,7 +11,7 @@ namespace Chicane
         : Component(),
           sound(),
           m_instance(),
-          m_bIsLoaded(false)
+          m_flags(SoundComponentFlags::None)
     {
         applyDefaultBounds();
     }
@@ -25,7 +25,7 @@ namespace Chicane
 
         inParent->addBounds(getBounds());
 
-        if (!m_bIsLoaded && !sound.isEmpty())
+        if (!has(m_flags, SoundComponentFlags::Loaded) && !sound.isEmpty())
         {
             load(sound);
         }
@@ -41,16 +41,16 @@ namespace Chicane
 
     void CSound::load(const FileSystem::Path& inFilePath)
     {
-        sound       = inFilePath;
-        m_bIsLoaded = false;
+        sound = inFilePath;
+        m_flags &= ~SoundComponentFlags::Loaded;
 
         if (inFilePath.isEmpty())
         {
             return;
         }
 
-        Box::Engine*      box     = getBox();
-        Screech::Manager* screech = getScreech();
+        Box::Engine*     box     = getBox();
+        Screech::Engine* screech = getScreech();
         if (!box || !screech)
         {
             return;
@@ -59,18 +59,18 @@ namespace Chicane
         if (const Box::Sound* asset = box->load<Box::Sound>(inFilePath))
         {
             m_instance.setData(asset->getData(), *screech);
-            m_bIsLoaded = true;
+            m_flags |= SoundComponentFlags::Loaded;
         }
     }
 
     void CSound::play()
     {
-        if (!m_bIsLoaded && !sound.isEmpty())
+        if (!has(m_flags, SoundComponentFlags::Loaded) && !sound.isEmpty())
         {
             load(sound);
         }
 
-        if (!m_bIsLoaded)
+        if (!has(m_flags, SoundComponentFlags::Loaded))
         {
             return;
         }
@@ -86,6 +86,6 @@ namespace Chicane
     void CSound::onUnload()
     {
         m_instance.shutdown();
-        m_bIsLoaded = false;
+        m_flags &= ~SoundComponentFlags::Loaded;
     }
 }

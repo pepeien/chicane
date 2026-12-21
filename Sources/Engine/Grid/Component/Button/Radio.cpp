@@ -13,7 +13,7 @@ namespace Chicane
               group(String::sEmpty()),
               value(String::sEmpty()),
               checkState(STATE_IDLE),
-              m_bIsEdited(false)
+              m_flags(InputFlags::None)
         {
             load(
                 "Assets/Engine/UI/Components/Button/Radio/Index.grid",
@@ -75,8 +75,8 @@ namespace Chicane
                 return;
             }
 
-            bIsChecked  = bInIsChecked;
-            m_bIsEdited = true;
+            bIsChecked = bInIsChecked;
+            m_flags |= InputFlags::Edited;
             refreshState();
             commit();
 
@@ -99,7 +99,7 @@ namespace Chicane
                 return;
             }
 
-            if (!isReference(raw) && m_bIsEdited)
+            if (!isReference(raw) && has(m_flags, InputFlags::Edited))
             {
                 refreshState();
 

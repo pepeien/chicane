@@ -22,17 +22,23 @@ namespace Chicane
             }
 
         public:
-            char32_t             code      = 0U;
-            String               name      = "";
+            // Identity
+            char32_t             code = 0U;
+            String               name = "";
+
+            // Metrics
             float                width     = 0.0f;
             float                height    = 0.0f;
             float                advance   = 0.0f;
             float                ascender  = 0.0f;
             float                descender = 0.0f;
             Vec2                 bearing   = Vec2::sZero();
-            Vertex::List         vertices  = {};
-            Vertex::Indices      indices   = {};
 
+            // Mesh
+            Vertex::List         vertices = {};
+            Vertex::Indices      indices  = {};
+
+            // Curve
             FontGlyphCurve::List curves    = {};
             Vec2                 boundsMin = Vec2::sZero();
             Vec2                 boundsMax = Vec2::sZero();

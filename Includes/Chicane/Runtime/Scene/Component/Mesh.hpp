@@ -110,15 +110,26 @@ namespace Chicane
         MeshRendering rendering;
 
     protected:
+        // Flags
         Renderer::DrawPoly3DFlag                          m_flags;
+
+        // Material
         float                                             m_emissiveStrength;
+
+        // Asset
         const Box::Mesh*                                  m_asset;
         const Box::Skeleton*                              m_skeleton;
+
+        // Animation
         std::vector<const Box::Animation*>                m_animations;
         std::unordered_map<String, const Box::Animation*> m_animationById;
         Drift::Queue                                      m_queue;
+
+        // Pose
         std::vector<Mat4>                                 m_bones;
         std::vector<Mat4>                                 m_skins;
+
+        // Draw
         std::vector<MeshDrawGroup>                        m_drawGroups;
     };
 }

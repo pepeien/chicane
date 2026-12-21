@@ -23,20 +23,19 @@ namespace Chicane
 
         Animatable::Animatable()
             : Transformable2D(),
+              m_animationFlags(AnimatableFlags::None),
               m_animator(),
               m_animationClip(String::sEmpty()),
               m_lastTransformRaw(String::sEmpty()),
               m_lastTranslateRaw(String::sEmpty()),
-              m_animationDelta(0.0f),
-              m_bIsAnimationReady(false),
-              m_bIsReplayingAnimation(false)
+              m_animationDelta(0.0f)
         {}
 
         void Animatable::replayAnimation()
         {
             m_animator.stopPlayer();
-            m_animationClip         = String::sEmpty();
-            m_bIsReplayingAnimation = true;
+            m_animationClip = String::sEmpty();
+            m_animationFlags |= AnimatableFlags::ReplayingAnimation;
         }
 
         void Animatable::tickAnimation(Style& outStyle, float inDeltaTime)
@@ -47,16 +46,17 @@ namespace Chicane
                 m_lastTranslateRaw = outStyle.translate.getRaw();
             };
 
-            if (!m_bIsAnimationReady)
+            if (!has(m_animationFlags, AnimatableFlags::AnimationReady))
             {
                 outStyle.snapshot();
-                m_bIsAnimationReady = true;
+                m_animationFlags |= AnimatableFlags::AnimationReady;
                 rememberResolved();
 
                 return;
             }
 
-            if (!canPlayAnimation() && !m_bIsReplayingAnimation && !m_animator.hasPlayer())
+            if (!canPlayAnimation() && !has(m_animationFlags, AnimatableFlags::ReplayingAnimation) &&
+                !m_animator.hasPlayer())
             {
                 m_animator.stop();
                 m_animationClip = "";
@@ -66,10 +66,10 @@ namespace Chicane
                 return;
             }
 
-            m_bIsReplayingAnimation = false;
+            m_animationFlags &= ~AnimatableFlags::ReplayingAnimation;
 
-            const Style::AnimatedValues& visual     = outStyle.getSnapshotValues();
-            const Style::AnimatedMask&   visualMask = outStyle.getSnapshotMask();
+            const StyleAnimatedValues& visual     = outStyle.getSnapshotValues();
+            const StyleAnimatedMask&   visualMask = outStyle.getSnapshotMask();
 
             float target[MAX_PROPERTY_ARITY] = {};
 
@@ -144,12 +144,13 @@ namespace Chicane
                         {
                             player->setDelay(outStyle.animation.delay);
                             player->setDirection(
-                                outStyle.animation.bIsReverse ? Drift::Direction::Reverse : Drift::Direction::Forward
+                                has(outStyle.animation.flags, StyleAnimationFlags::Reverse) ? Drift::Direction::Reverse
+                                                                                            : Drift::Direction::Forward
                             );
-                            player->setFillForwards(outStyle.animation.bShouldFillForwards);
-                            player->setFillBackwards(outStyle.animation.bShouldFillBackwards);
+                            player->setFillForwards(has(outStyle.animation.flags, StyleAnimationFlags::FillForwards));
+                            player->setFillBackwards(has(outStyle.animation.flags, StyleAnimationFlags::FillBackwards));
 
-                            if (outStyle.animation.bIsPaused)
+                            if (has(outStyle.animation.flags, StyleAnimationFlags::Paused))
                             {
                                 player->pause();
                             }
@@ -164,7 +165,7 @@ namespace Chicane
 
                 if (bHasPlayer)
                 {
-                    const bool bPaused2 = static_cast<bool>(outStyle.animation.bIsPaused);
+                    const bool bPaused2 = has(outStyle.animation.flags, StyleAnimationFlags::Paused);
 
                     if (bPaused2)
                     {

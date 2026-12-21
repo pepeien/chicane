@@ -81,7 +81,7 @@ namespace Chicane
 
             try
             {
-                CH_TRACER_SCOPE_NAMED("Worker Job");
+                CH_TRACER_SCOPE_SLICE("Worker", "Pool", "Job");
                 job();
             }
             catch (...)

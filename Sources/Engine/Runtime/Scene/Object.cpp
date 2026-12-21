@@ -108,9 +108,7 @@ namespace Chicane
     Object::Object()
         : Transformable(),
           Serializable(),
-          m_bHasLoaded(false),
-          m_bCanTick(false),
-          m_bCanCollide(false),
+          m_flags(ObjectFlags::None),
           m_origin(ObjectOrigin::Instance),
           m_id(""),
           m_parent(nullptr),
@@ -166,7 +164,7 @@ namespace Chicane
     {
         Instance* instance = getInstance();
 
-        return instance && instance->hasKerb() ? &instance->getKerb() : nullptr;
+        return instance ? &instance->getKerb() : nullptr;
     }
 
     Drift::Engine* Object::getDrift() const
@@ -176,11 +174,11 @@ namespace Chicane
         return instance ? &instance->getDrift() : nullptr;
     }
 
-    Screech::Manager* Object::getScreech() const
+    Screech::Engine* Object::getScreech() const
     {
         Instance* instance = getInstance();
 
-        return instance && instance->hasScreech() ? &instance->getScreech() : nullptr;
+        return instance ? &instance->getScreech() : nullptr;
     }
 
     Smoke::Engine* Object::getSmoke() const
@@ -224,7 +222,7 @@ namespace Chicane
 
     bool Object::canTick() const
     {
-        return m_bCanTick;
+        return has(m_flags, ObjectFlags::CanTick);
     }
 
     const String& Object::getId() const
@@ -479,7 +477,7 @@ namespace Chicane
 
     void Object::setCanTick(bool bInCanTick)
     {
-        m_bCanTick = bInCanTick;
+        ((bInCanTick) ? (m_flags |= ObjectFlags::CanTick) : (m_flags &= ~ObjectFlags::CanTick));
     }
 
     void Object::tick(float inDeltaTime)

@@ -3,7 +3,9 @@
 #include "Chicane/Core/String.hpp"
 
 #include "Chicane/Screech.hpp"
+#include "Chicane/Screech/Device/Flags.hpp"
 #include "Chicane/Screech/Device/Format.hpp"
+#include "Chicane/Screech/Device/Formats.hpp"
 #include "Chicane/Screech/Device/Id.hpp"
 #include "Chicane/Screech/Device/Type.hpp"
 
@@ -15,9 +17,6 @@ namespace Chicane
         struct CHICANE_SCREECH Device
         {
         public:
-            using Formats = std::vector<DeviceFormat>;
-
-        public:
             Device(void* inData, DeviceType inType);
             Device();
 
@@ -25,12 +24,19 @@ namespace Chicane
             void* getInstance() const;
 
         private:
-            bool       m_bIsSystemDefault;
-            void*      m_instance;
-            String     m_name;
-            DeviceId   m_id;
-            DeviceType m_type;
-            Formats    m_formats;
+            // Flags
+            DeviceFlags   m_flags;
+
+            // Instance
+            void*         m_instance;
+
+            // Identity
+            String        m_name;
+            DeviceId      m_id;
+            DeviceType    m_type;
+
+            // Format
+            DeviceFormats m_formats;
         };
     }
 }

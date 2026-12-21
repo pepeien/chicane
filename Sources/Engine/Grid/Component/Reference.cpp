@@ -9,6 +9,7 @@
 #include <unordered_set>
 
 #include "Chicane/Core/Math.hpp"
+#include "Chicane/Core/Tracer.hpp"
 #include "Chicane/Core/Math/Mat/Mat3.hpp"
 #include "Chicane/Core/Reflection/Type/Registry.hpp"
 #include "Chicane/Core/Script/Handle.hpp"
@@ -34,19 +35,26 @@ namespace Chicane
     {
         void Component::refreshDirectives()
         {
-            const auto ifAttribute  = m_attributes.find(IF_DIRECTIVE_KEYWORD);
-            const auto forAttribute = m_attributes.find(FOR_DIRECTIVE_KEYWORD);
-            const bool bHasIf       = ifAttribute != m_attributes.end() && !ifAttribute->second.isEmpty();
-            const bool bHasFor      = forAttribute != m_attributes.end() && !forAttribute->second.isEmpty();
+            const auto ifAttribute  = m_attributes.values.find(IF_DIRECTIVE_KEYWORD);
+            const auto forAttribute = m_attributes.values.find(FOR_DIRECTIVE_KEYWORD);
+            const bool bHasIf       = ifAttribute != m_attributes.values.end() && !ifAttribute->second.isEmpty();
+            const bool bHasFor      = forAttribute != m_attributes.values.end() && !forAttribute->second.isEmpty();
 
             if (!bHasIf && !bHasFor)
             {
                 return;
             }
 
+            CH_TRACER_SCOPE_SLICE("UI", "Refresh", "Directives");
+
             if (bHasIf)
             {
-                runDirective(IF_DIRECTIVE_KEYWORD, ifAttribute->second);
+                const String resolved = parseText(ifAttribute->second);
+                if (!resolved.equals(m_modifier.resolvedIf))
+                {
+                    m_modifier.resolvedIf = resolved;
+                    runDirective(IF_DIRECTIVE_KEYWORD, ifAttribute->second);
+                }
             }
 
             if (bHasFor)
@@ -57,9 +65,9 @@ namespace Chicane
 
         void Component::runDirective(const String& inKey, const String& inValue)
         {
-            const auto& found = m_directives.find(inKey);
+            const auto& found = m_modifier.directives.find(inKey);
 
-            if (found == m_directives.end() || !found->second)
+            if (found == m_modifier.directives.end() || !found->second)
             {
                 return;
             }
@@ -67,9 +75,9 @@ namespace Chicane
             found->second(inValue);
         }
 
-        void Component::setDirective(const String& inKey, const Directive& inValue)
+        void Component::setDirective(const String& inKey, const ComponentDirective& inValue)
         {
-            m_directives[inKey] = inValue;
+            m_modifier.directives[inKey] = inValue;
         }
 
         ReflectionFieldAccessor Component::getField(const String& inId) const
@@ -79,9 +87,9 @@ namespace Chicane
                 return {};
             }
 
-            const auto& local = m_variables.find(inId);
+            const auto& local = m_runtime.variables.find(inId);
 
-            if (local != m_variables.end())
+            if (local != m_runtime.variables.end())
             {
                 return local->second;
             }
@@ -89,9 +97,9 @@ namespace Chicane
             const std::vector<String> parts = inId.split('.');
             if (parts.size() > 1)
             {
-                const auto& variable = m_variables.find(parts.at(0));
+                const auto& variable = m_runtime.variables.find(parts.at(0));
 
-                if (variable != m_variables.end())
+                if (variable != m_runtime.variables.end())
                 {
                     const ReflectionFieldAccessor& base = variable->second;
 
@@ -160,18 +168,18 @@ namespace Chicane
                     markStyleDirty();
                     markLayoutDirty();
 
-                    if (m_parent)
+                    if (m_hierarchy.parent)
                     {
-                        m_parent->markLayoutDirty();
+                        m_hierarchy.parent->markLayoutDirty();
                     }
                 }
 
                 return false;
             }
 
-            if (!bWasHidden && m_parent)
+            if (!bWasHidden && m_hierarchy.parent)
             {
-                m_parent->markLayoutDirty();
+                m_hierarchy.parent->markLayoutDirty();
             }
 
             style.display.set(StyleDisplay::None);
@@ -228,8 +236,8 @@ namespace Chicane
 
         void Component::refreshClassName()
         {
-            const auto found = m_attributes.find(CLASS_ATTRIBUTE_NAME);
-            if (found == m_attributes.end())
+            const auto found = m_attributes.values.find(CLASS_ATTRIBUTE_NAME);
+            if (found == m_attributes.values.end())
             {
                 return;
             }
@@ -245,14 +253,14 @@ namespace Chicane
 
         void Component::refreshId()
         {
-            const auto found = m_attributes.find(ID_ATTRIBUTE_NAME);
-            if (found == m_attributes.end() || !isReference(found->second))
+            const auto found = m_attributes.values.find(ID_ATTRIBUTE_NAME);
+            if (found == m_attributes.values.end() || !isReference(found->second))
             {
                 return;
             }
 
             const String id = parseText(found->second).trim();
-            if (id.equals(m_id))
+            if (id.equals(m_properties.id))
             {
                 return;
             }
@@ -301,7 +309,7 @@ namespace Chicane
                 return accessor.toString(instance);
             }
 
-            return hasParent() ? m_parent->parseReference(inValue) : inValue;
+            return hasParent() ? m_hierarchy.parent->parseReference(inValue) : inValue;
         }
 
         static std::size_t findMatchingClose(const String& inValue, std::size_t inOpen)
@@ -438,12 +446,12 @@ namespace Chicane
         {
             if (!inValue.isValid())
             {
-                m_variables.erase(inId);
+                m_runtime.variables.erase(inId);
 
                 return;
             }
 
-            m_variables[inId] = std::move(inValue);
+            m_runtime.variables[inId] = std::move(inValue);
         }
 
         void Component::syncForLoop(
@@ -458,14 +466,14 @@ namespace Chicane
             Component*        parent = getParent();
             const std::size_t count  = inAccessor.getSize(inInstance);
 
-            if (m_forInstances.empty())
+            if (m_for.instances.empty())
             {
-                m_forInstances.push_back(this);
+                m_for.instances.push_back(this);
             }
 
             bool bWasMutated = false;
 
-            while (m_forInstances.size() < count)
+            while (m_for.instances.size() < count)
             {
                 Component* instance = cloneTemplate();
                 if (!instance)
@@ -474,24 +482,24 @@ namespace Chicane
                 }
 
                 const std::vector<Component*>& siblings = parent->getChildren();
-                const auto        found = std::find(siblings.begin(), siblings.end(), m_forInstances.back());
+                const auto        found = std::find(siblings.begin(), siblings.end(), m_for.instances.back());
                 const std::size_t index = found == siblings.end()
                                               ? siblings.size()
                                               : static_cast<std::size_t>(std::distance(siblings.begin(), found) + 1);
 
                 parent->addChild(instance, index);
-                m_forInstances.push_back(instance);
+                m_for.instances.push_back(instance);
                 bWasMutated = true;
             }
 
-            while (m_forInstances.size() > std::max(count, static_cast<std::size_t>(1)))
+            while (m_for.instances.size() > std::max(count, static_cast<std::size_t>(1)))
             {
-                Component* extra = m_forInstances.back();
-                m_forInstances.pop_back();
+                Component* extra = m_for.instances.back();
+                m_for.instances.pop_back();
 
                 if (extra == this)
                 {
-                    m_forInstances.insert(m_forInstances.begin(), extra);
+                    m_for.instances.insert(m_for.instances.begin(), extra);
 
                     break;
                 }
@@ -501,14 +509,14 @@ namespace Chicane
                 bWasMutated = true;
             }
 
-            for (std::size_t i = 0; i < m_forInstances.size(); i++)
+            for (std::size_t i = 0; i < m_for.instances.size(); i++)
             {
-                Component* instance = m_forInstances.at(i);
+                Component* instance = m_for.instances.at(i);
 
                 if (i >= count)
                 {
                     instance->style.display.set(StyleDisplay::None);
-                    instance->m_variables.erase(inVariableId);
+                    instance->m_runtime.variables.erase(inVariableId);
 
                     continue;
                 }
@@ -675,7 +683,7 @@ namespace Chicane
                 return {};
             }
 
-            return m_parent->getMethod(inValue, inParamContext);
+            return m_hierarchy.parent->getMethod(inValue, inParamContext);
         }
 
         void Component::populateMethodParams(ReflectionTypeMethod& outMethod, const String& inSignature) const

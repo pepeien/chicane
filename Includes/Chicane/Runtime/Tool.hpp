@@ -3,6 +3,7 @@
 #include <memory>
 
 #include "Chicane/Runtime.hpp"
+#include "Chicane/Runtime/Tool/Flags.hpp"
 
 namespace Chicane
 {
@@ -34,7 +35,10 @@ namespace Chicane
         void close();
 
     private:
-        bool                      m_bIsGuest = false;
+        // Flags
+        ToolFlags                 m_flags = ToolFlags::None;
+
+        // Instance
         Instance*                 m_host     = nullptr;
         Instance*                 m_instance = nullptr;
         std::unique_ptr<Instance> m_owned;

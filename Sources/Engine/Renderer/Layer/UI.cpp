@@ -201,7 +201,7 @@ namespace Chicane
 
         void LUI::onRender(const Frame& inFrame, void* inData)
         {
-            CH_TRACER_SCOPE_NAMED("UI");
+            CH_TRACER_SCOPE_SLICE("Renderer", "UI", "Render");
 
             RHI::Frame*         rhi      = static_cast<RHI::Frame*>(inData);
             RHI::Device*        device   = m_backend->getRHIDevice();

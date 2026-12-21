@@ -7,6 +7,7 @@
 
 #include "Chicane/Box.hpp"
 #include "Chicane/Box/Asset.hpp"
+#include "Chicane/Box/Sound/Raw.hpp"
 
 namespace Chicane
 {
@@ -14,9 +15,6 @@ namespace Chicane
     {
         class CHICANE_BOX Sound : public Asset
         {
-        public:
-            using Raw = std::vector<unsigned char>;
-
         public:
             // File
             static constexpr inline const char* EXTENSION = ".bsnd";
@@ -30,16 +28,19 @@ namespace Chicane
             virtual ~Sound() = default;
 
         public:
-            const Raw& getData() const;
+            // Data
+            const SoundRaw& getData() const;
             void setData(const FileSystem::Path& inFilepath);
-            void setData(const Raw& inData);
+            void setData(const SoundRaw& inData);
 
         private:
+            // Fetch
             void fetchDataFromXML();
             void bakePreview();
 
         private:
-            Raw m_data;
+            // Data
+            SoundRaw m_data;
         };
     }
 }

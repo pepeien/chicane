@@ -1,25 +1,23 @@
 #pragma once
 
-#include <atomic>
-#include <cstdint>
 #include <functional>
-#include <memory>
+#include <vector>
 
 #include "Chicane/Core/FileSystem.hpp"
+#include "Chicane/Core/Math/Vec/Vec2.hpp"
 #include "Chicane/Core/Reflection.hpp"
-#include "Chicane/Core/Script/Bus.hpp"
 #include "Chicane/Core/Script/Event.hpp"
-#include "Chicane/Core/Script/Queue.hpp"
 #include "Chicane/Core/String.hpp"
 #include "Chicane/Core/Window/Cursor.hpp"
+#include "Chicane/Core/Window/Event.hpp"
 
 #include "Chicane/Grid.hpp"
 #include "Chicane/Grid/Component.hpp"
-#include "Chicane/Core/Script/Event.hpp"
-#include "Chicane/Core/Script/Queue.hpp"
-
 #include "Chicane/Grid/Component/Container.hpp"
-#include "Chicane/Grid/Component/View/InputQueue.hpp"
+#include "Chicane/Grid/Component/View/Flags.hpp"
+#include "Chicane/Grid/Component/View/Interaction.hpp"
+#include "Chicane/Grid/Component/View/Routing.hpp"
+#include "Chicane/Grid/Component/View/Script.hpp"
 #include "Chicane/Grid/Route.hpp"
 
 namespace Chicane
@@ -50,11 +48,16 @@ namespace Chicane
             ~View() override;
 
         public:
+            // Lifecycle
             void tick(float inDelta) override;
 
-        public:
+            // Status
+            bool hasFlags(ViewFlags inFlag) const;
+            ViewFlags getFlags() const;
+            void setAdvanceTicks(bool bInAdvanceTicks);
+
+            // Script
             bool callLuaGlobal(const String& inName, const std::vector<String>& inArgs = {});
-            void setAdvanceTicks(bool bAdvance);
 
             // Window
             void post(const WindowEvent& inEvent);
@@ -95,7 +98,10 @@ namespace Chicane
             void enqueueFromScene(const Script::Event& inEvent);
 
         protected:
+            // Lifecycle
             void load(const FileSystem::Path& inTemplate, const FileSystem::Path& inStyle = {});
+
+            // Window
             void handle(const WindowEvent& inEvent);
             void pump();
             WindowCursor resolvePointer() const;
@@ -105,28 +111,22 @@ namespace Chicane
             void syncFocused(Component* inComponent);
             void syncDragging(Component* inComponent);
 
+        private:
+            // Flags
+            void setFlags(ViewFlags inFlag, bool bInIsEnabled);
+
         protected:
-            bool                            m_bAdvanceTicks = true;
+            // Flags
+            ViewFlags       m_flags;
 
             // Routing
-            String                          m_path;
-            String                          m_route;
-            std::vector<Route>              m_routes;
+            ViewRouting     m_routing;
 
             // Interaction
-            Component*                      m_hovered;
-            Component*                      m_focused;
-            Component*                      m_dragging;
-            std::unique_ptr<ViewInputQueue> m_inputs;
-            std::atomic<WindowCursor>       m_pointer;
-            Vec2                            m_cursor;
-            std::vector<const Component*>   m_roundedAncestors;
+            ViewInteraction m_interaction;
 
             // Script
-            Script::Bus                     m_bus;
-            Script::Queue                   m_fromScene;
-            Box::Engine*                    m_box      = nullptr;
-            Instance*                       m_instance = nullptr;
+            ViewScript      m_scriptState;
         };
     }
 }

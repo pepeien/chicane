@@ -76,7 +76,7 @@ namespace Chicane
 
         void LSceneShadow::onRender(const Frame& inFrame, void* inData)
         {
-            CH_TRACER_SCOPE_NAMED("Shadows");
+            CH_TRACER_SCOPE_SLICE("Renderer", "Scene", "Shadows");
 
             RHI::Frame*  rhi    = static_cast<RHI::Frame*>(inData);
             LScene*      parent = m_backend->getLayer<LScene>(SCENE_LAYER_ID);

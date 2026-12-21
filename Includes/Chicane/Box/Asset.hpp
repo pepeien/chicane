@@ -14,11 +14,16 @@ namespace Chicane
         class CHICANE_BOX Asset : public Serializable
         {
         public:
-            static constexpr inline const char*         TAG                    = "Asset";
-            static constexpr inline const char*         VALUE_TAG              = "Value";
-            static constexpr inline const std::uint32_t CURRENT_VERSION        = 1;
+            // Tag
+            static constexpr inline const char*         TAG       = "Asset";
+            static constexpr inline const char*         VALUE_TAG = "Value";
+
+            // Attributes
             static constexpr inline const char*         VERSION_ATTRIBUTE_NAME = "version";
             static constexpr inline const char*         ID_ATTRIBUTE_NAME      = "id";
+
+            // Values
+            static constexpr inline const std::uint32_t CURRENT_VERSION = 1;
 
         public:
             Asset(const FileSystem::Path& inFilepath);
@@ -26,9 +31,11 @@ namespace Chicane
             virtual ~Asset() = default;
 
         public:
+            // Status
             bool isType(AssetType inType) const;
             bool isXMLEmpty() const;
-            bool setPayload(const String& inData);
+
+            // Header
             const AssetHeader& getHeader() const;
             void setHeader(const AssetHeader& inHeader);
             const FileSystem::Path& getFilepath() const;
@@ -39,19 +46,25 @@ namespace Chicane
             void setId(const String& inId);
             AssetType getType() const;
             void setType(AssetType inType);
+
+            // Payload
+            bool setPayload(const String& inData);
             XmlNode getXML() const;
             String getPayload() const;
             void saveXML();
 
         protected:
+            // Attributes
             String getXmlAttribute(const String& inId) const;
             void setXmlAttribute(const String& inId, const String& inData);
 
         private:
+            // XML
             void createXML(const FileSystem::Path& inFilepath);
             void fetchXML(const FileSystem::Path& inFilepath);
 
         protected:
+            // Header
             AssetHeader m_header;
         };
     }

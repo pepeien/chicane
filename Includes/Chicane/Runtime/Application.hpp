@@ -33,15 +33,21 @@ namespace Chicane
         Application& operator=(Application&&)      = delete;
 
     public:
+        // Args
         bool hasArg(const String& inName) const;
         const ApplicationArgs& getArgs() const;
         const std::vector<String>& getArgValues(const String& inName) const;
         std::vector<FileSystem::Path> getArgPaths(const String& inName) const;
+
+        // Instance
         Instance& getHost();
         const Instance& getHost() const;
 
     protected:
+        // Args
         ApplicationArgs           m_args;
+
+        // Instance
         std::unique_ptr<Instance> m_instance;
     };
 }

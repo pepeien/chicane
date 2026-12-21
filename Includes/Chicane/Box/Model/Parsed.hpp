@@ -1,7 +1,6 @@
 #pragma once
 
 #include <cstdint>
-#include <unordered_map>
 
 #include "Chicane/Box.hpp"
 
@@ -15,9 +14,6 @@ namespace Chicane
     {
         struct CHICANE_BOX ModelParsed
         {
-        public:
-            using Map = std::unordered_map<String, ModelParsed>;
-
         public:
             static inline const ModelParsed& sEmpty()
             {

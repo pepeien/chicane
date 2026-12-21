@@ -22,6 +22,7 @@ Application::Application(int inArgCount, char* inArgValues[])
     createInfo.window.type    = Chicane::WindowType::Windowed;
     createInfo.window.backend = Chicane::WindowBackend::Vulkan;
     createInfo.modules        = getArgPaths("module");
+    createInfo.id             = "Sample";
 
     // Setup
     createInfo.onSetup = []() { Game::boot(); };

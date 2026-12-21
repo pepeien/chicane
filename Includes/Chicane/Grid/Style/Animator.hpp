@@ -10,6 +10,7 @@
 #include "Chicane/Drift/Player.hpp"
 
 #include "Chicane/Grid.hpp"
+#include "Chicane/Grid/Style/Animator/Flags.hpp"
 #include "Chicane/Grid/Style/Animator/Track.hpp"
 #include "Chicane/Grid/Style/Animator/Tween.hpp"
 #include "Chicane/Grid/Style/Property/Dirty.hpp"
@@ -33,11 +34,17 @@ namespace Chicane
             StyleAnimator();
 
         public:
+            // Status
             bool hasTween(StylePropertyId inId) const;
-            bool readTween(StylePropertyId inId, float* outValues) const;
             bool hasPlayer() const;
             bool isIdle() const;
+
+            // Lifecycle
             void tick(float inDeltaTime);
+            void stop();
+
+            // Tween
+            bool readTween(StylePropertyId inId, float* outValues) const;
             void tween(
                 StylePropertyId           inId,
                 const float*              inFrom,
@@ -49,24 +56,35 @@ namespace Chicane
             void stopTween(StylePropertyId inId);
             void stopTweens();
             const std::vector<StyleAnimatorTween>& getTweens() const;
+
+            // Player
             void play(const Drift::Clip& inClip);
             Drift::Player* getPlayer();
             const Drift::Player* getPlayer() const;
             void stopPlayer();
             const std::vector<StyleAnimatorTrack>& getPlayerTracks() const;
-            void stop();
+
+            // Dirty
             StylePropertyDirty getDirty() const;
 
         private:
+            // Dirty
             void refreshDirty();
 
         private:
-            bool                            m_bHasPlayer;
+            // Flags
+            StyleAnimatorFlags              m_flags;
+
+            // Tween
             Mask                            m_active;
             Slots                           m_slots;
             std::vector<StyleAnimatorTween> m_tweens;
+
+            // Player
             Drift::Player                   m_player;
             std::vector<StyleAnimatorTrack> m_playerTracks;
+
+            // Dirty
             StylePropertyDirty              m_dirty;
         };
     }

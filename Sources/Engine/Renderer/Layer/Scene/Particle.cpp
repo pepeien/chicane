@@ -73,7 +73,7 @@ namespace Chicane
 
         void LSceneParticle::onRender(const Frame& inFrame, void* inData)
         {
-            CH_TRACER_SCOPE_NAMED("Particles");
+            CH_TRACER_SCOPE_SLICE("Renderer", "Scene", "Particles");
 
             RHI::Frame*  rhi    = static_cast<RHI::Frame*>(inData);
             RHI::Device* device = m_backend->getRHIDevice();

@@ -405,18 +405,18 @@ namespace Chicane
         m_controllerId = String::sEmpty();
     }
 
-    Director::ControllerMap Director::detachControllers(String& outOwnedId)
+    DirectorControllerMap Director::detachControllers(String& outOwnedId)
     {
         outOwnedId     = m_controllerId;
         m_controllerId = String::sEmpty();
 
-        ControllerMap controllers = std::move(m_controllers);
+        DirectorControllerMap controllers = std::move(m_controllers);
         m_controllers.clear();
 
         return controllers;
     }
 
-    void Director::attachControllers(ControllerMap inControllers, const String& inOwnedId)
+    void Director::attachControllers(DirectorControllerMap inControllers, const String& inOwnedId)
     {
         m_controllers  = std::move(inControllers);
         m_controllerId = inOwnedId;

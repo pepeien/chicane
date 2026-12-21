@@ -75,9 +75,16 @@ namespace Chicane
         void updateView();
 
     protected:
+        // Frustum
         ViewFrustum m_frustum;
+
+        // Data
         View        m_data;
+
+        // Focus
         Vec3        m_focusPoint;
+
+        // Target
         String      m_target;
     };
 }

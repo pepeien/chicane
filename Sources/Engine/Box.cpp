@@ -56,10 +56,10 @@ namespace Chicane
         }
 
         static void appendGeometry(
-            const ModelParsed::Map& inModels,
-            Vertex::List&           outVertices,
-            Vertex::Indices&        outIndices,
-            const Mat4&             inTransform = Mat4(1.0f)
+            const ModelParsedMap& inModels,
+            Vertex::List&         outVertices,
+            Vertex::Indices&      outIndices,
+            const Mat4&           inTransform = Mat4(1.0f)
         )
         {
             for (const auto& entry : inModels)
@@ -250,8 +250,8 @@ namespace Chicane
 
             if (FileSystem::exists(modelPath))
             {
-                const Model             model(modelPath);
-                const ModelParsed::Map& models = model.getData();
+                const Model           model(modelPath);
+                const ModelParsedMap& models = model.getData();
                 if (!models.empty())
                 {
                     Vertex::List    vertices = {};
@@ -339,8 +339,8 @@ namespace Chicane
                         continue;
                     }
 
-                    const Model             model(modelPath);
-                    const ModelParsed::Map& models = model.getData();
+                    const Model           model(modelPath);
+                    const ModelParsedMap& models = model.getData();
                     if (models.empty())
                     {
                         continue;
@@ -352,8 +352,8 @@ namespace Chicane
                         found = models.begin();
                     }
 
-                    ModelParsed::Map selected = {};
-                    selected[found->first]    = found->second;
+                    ModelParsedMap selected = {};
+                    selected[found->first]  = found->second;
 
                     PreviewGeometryBatch batch;
                     appendGeometry(selected, batch.vertices, batch.indices, group.getModelMatrix());
@@ -489,8 +489,8 @@ namespace Chicane
 
                 if (FileSystem::exists(modelPath))
                 {
-                    const Model             model(modelPath);
-                    const ModelParsed::Map& models = model.getData();
+                    const Model           model(modelPath);
+                    const ModelParsedMap& models = model.getData();
                     if (!models.empty())
                     {
                         auto found = models.find(sky.getModel().getReference());
@@ -499,8 +499,8 @@ namespace Chicane
                             found = models.begin();
                         }
 
-                        ModelParsed::Map selected = {};
-                        selected[found->first]    = found->second;
+                        ModelParsedMap selected = {};
+                        selected[found->first]  = found->second;
                         appendGeometry(selected, vertices, indices);
                     }
                 }

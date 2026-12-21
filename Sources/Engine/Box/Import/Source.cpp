@@ -131,7 +131,7 @@ namespace Chicane
             return result;
         }
 
-        static void sGenerateTangents(ModelParsed::Map& outGeometry)
+        static void sGenerateTangents(ModelParsedMap& outGeometry)
         {
             std::vector<ModelParsed*> models;
             models.reserve(outGeometry.size());
@@ -377,8 +377,8 @@ namespace Chicane
                     const auto materialMaps = textures.materials.find(inIndex);
                     if (materialMaps != textures.materials.end())
                     {
-                        Material::TextureMaps maps       = {};
-                        bool                  bHasAlbedo = false;
+                        MaterialTextureMaps maps       = {};
+                        bool                bHasAlbedo = false;
                         for (const auto& [map, imageIndex] : materialMaps->second)
                         {
                             if (imageIndex < 0 || static_cast<std::size_t>(imageIndex) >= written.size())

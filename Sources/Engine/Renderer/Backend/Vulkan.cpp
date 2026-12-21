@@ -146,7 +146,7 @@ namespace Chicane
                 return;
             }
 
-            CH_TRACER_SCOPE_NAMED("Vulkan");
+            CH_TRACER_SCOPE_SLICE("Renderer", "Vulkan", "Present");
 
             VulkanFrame& nextFrame = frames.at(m_currentFrameIndex);
             nextFrame.wait();
@@ -182,7 +182,7 @@ namespace Chicane
 
                 fillRhiFrame(nextFrame, nextImage);
                 {
-                    CH_TRACER_SCOPE_NAMED("View Targets");
+                    CH_TRACER_SCOPE_SLICE("Renderer", "Vulkan", "ViewTargets");
                     renderViewTargets(m_rhiFrame, true);
                 }
                 renderLayers(
@@ -192,7 +192,7 @@ namespace Chicane
                 );
                 if (!isScreenComposited(inFrame))
                 {
-                    CH_TRACER_SCOPE_NAMED("Bloom");
+                    CH_TRACER_SCOPE_SLICE("Renderer", "Vulkan", "Bloom");
                     bloom.apply(
                         m_rhiFrame.commands,
                         m_rhiFrame.sceneColor,
@@ -535,9 +535,9 @@ namespace Chicane
 
         RHI::Viewport VulkanBackend::getRHIViewport(Layer* inLayer) const
         {
-            if (m_bIsPreviewPass)
+            if (has(m_flags, BackendFlags::PreviewPass))
             {
-                return m_previewViewport;
+                return m_view.previewViewport;
             }
 
             const vk::Viewport viewport = getVkViewport(inLayer);
@@ -552,7 +552,7 @@ namespace Chicane
 
         RHI::Scissor VulkanBackend::getRHIScissor(Layer* inLayer) const
         {
-            if (m_bIsPreviewPass)
+            if (has(m_flags, BackendFlags::PreviewPass))
             {
                 return previewScissor();
             }

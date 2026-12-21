@@ -58,9 +58,9 @@ namespace Editor
         void activatePawnCameras(const std::shared_ptr<Chicane::Scene>& inScene, Character* inCharacter);
 
     private:
-        bool                                 m_bLayersAdded = false;
-        std::shared_ptr<Chicane::Scene>      m_homeScene;
-        std::shared_ptr<ViewerScene>         m_viewerScene;
-        Chicane::Instance::SceneSubscription m_sceneSubscription;
+        bool                               m_bLayersAdded = false;
+        std::shared_ptr<Chicane::Scene>    m_homeScene;
+        std::shared_ptr<ViewerScene>       m_viewerScene;
+        Chicane::InstanceSceneSubscription m_sceneSubscription;
     };
 }

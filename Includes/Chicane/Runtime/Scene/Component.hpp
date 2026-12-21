@@ -3,6 +3,7 @@
 #include "Chicane/Core/Reflection.hpp"
 
 #include "Chicane/Runtime.hpp"
+#include "Chicane/Runtime/Scene/Component/Flags.hpp"
 #include "Chicane/Runtime/Scene/Object.hpp"
 
 namespace Chicane
@@ -30,6 +31,7 @@ namespace Chicane
         void deactivate();
 
     protected:
-        bool m_bIsActive;
+        // Flags
+        SceneComponentFlags m_flags;
     };
 }

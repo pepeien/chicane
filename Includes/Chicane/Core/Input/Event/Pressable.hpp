@@ -10,7 +10,6 @@
 #include "Chicane/Core/Input/Event/Events.hpp"
 #include "Chicane/Core/Input/Event/Pressable/Pressed.hpp"
 #include "Chicane/Core/Input/Status.hpp"
-#include "Chicane/Core/Time.hpp"
 
 namespace Chicane
 {
@@ -21,9 +20,6 @@ namespace Chicane
         {
         public:
             using Events = std::unordered_map<B, std::unordered_map<Status, std::vector<std::function<void()>>>>;
-
-        public:
-            static constexpr float REPEAT_INTERVAL_MS = 16.0f;
 
         public:
             inline PressableEvents()
@@ -61,12 +57,7 @@ namespace Chicane
 
                 invoke(callbacks);
             }
-            inline void repeat()
-            {
-                const std::vector<std::function<void()>> callbacks = collectRepeat();
-
-                invoke(callbacks);
-            }
+            inline void repeat() { return; }
             inline void clear()
             {
                 std::lock_guard<std::mutex> lock(m_mutex);
@@ -96,57 +87,12 @@ namespace Chicane
             {
                 std::lock_guard<std::mutex> lock(m_mutex);
 
-                store(inButton, inStatus);
-
-                if (inStatus != Status::Pressed)
-                {
-                    return callbacksFor(inButton, inStatus);
-                }
-
-                return takePressed();
-            }
-            inline std::vector<std::function<void()>> collectRepeat()
-            {
-                std::lock_guard<std::mutex> lock(m_mutex);
-
-                if (m_pressed.empty())
+                if (!store(inButton, inStatus))
                 {
                     return {};
                 }
 
-                const Time::Point now    = Time::Clock::now();
-                bool              bIsDue = false;
-                for (const PressablePressed<B>& entry : m_pressed)
-                {
-                    if (Time::sMiliseconds(now - entry.lastFire) >= REPEAT_INTERVAL_MS)
-                    {
-                        bIsDue = true;
-
-                        break;
-                    }
-                }
-
-                if (!bIsDue)
-                {
-                    return {};
-                }
-
-                return takePressed();
-            }
-            inline std::vector<std::function<void()>> takePressed()
-            {
-                const Time::Point                  now = Time::Clock::now();
-                std::vector<std::function<void()>> callbacks;
-
-                for (PressablePressed<B>& entry : m_pressed)
-                {
-                    entry.lastFire = now;
-
-                    const std::vector<std::function<void()>> pressed = callbacksFor(entry.button, Status::Pressed);
-                    callbacks.insert(callbacks.end(), pressed.begin(), pressed.end());
-                }
-
-                return callbacks;
+                return callbacksFor(inButton, inStatus);
             }
             inline void invoke(const std::vector<std::function<void()>>& inCallbacks) const
             {
@@ -168,26 +114,30 @@ namespace Chicane
                     [inButton](const PressablePressed<B>& inEntry) { return inEntry.button == inButton; }
                 );
             }
-            inline void store(B inButton, Status inStatus)
+            inline bool store(B inButton, Status inStatus)
             {
                 auto foundButton = findPressed(inButton);
 
                 if (inStatus == Status::Pressed)
                 {
-                    if (foundButton == m_pressed.end())
+                    if (foundButton != m_pressed.end())
                     {
-                        m_pressed.push_back({inButton, Time::Clock::now()});
+                        return false;
                     }
 
-                    return;
+                    m_pressed.push_back({inButton});
+
+                    return true;
                 }
 
                 if (foundButton == m_pressed.end())
                 {
-                    return;
+                    return false;
                 }
 
                 m_pressed.erase(foundButton);
+
+                return true;
             }
 
         private:

@@ -53,11 +53,18 @@ namespace Chicane
             void setTileSize(float inValue);
 
         private:
-            String         m_id               = "";
-            String         m_bone             = "";
-            AssetReference m_model            = {};
-            AssetReference m_material         = {};
-            Transform      m_transform        = {};
+            // Identity
+            String         m_id   = "";
+            String         m_bone = "";
+
+            // Asset
+            AssetReference m_model    = {};
+            AssetReference m_material = {};
+
+            // Transform
+            Transform      m_transform = {};
+
+            // Material
             float          m_emissiveStrength = 1.0f;
             float          m_tileSize         = 0.0f;
         };

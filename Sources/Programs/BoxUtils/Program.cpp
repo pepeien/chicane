@@ -324,8 +324,8 @@ void Program::createMesh(
     Chicane::Box::Mesh asset(output);
     asset.setId(inId);
 
-    Chicane::Box::Model            model(models.at(0));
-    Chicane::Box::ModelParsed::Map modelGroups = model.getData();
+    Chicane::Box::Model          model(models.at(0));
+    Chicane::Box::ModelParsedMap modelGroups = model.getData();
 
     if (modelGroups.empty())
     {
@@ -782,8 +782,8 @@ void Program::createSky(
         root.removeAttribute(Chicane::Box::Sky::KIND_ATTRIBUTE_NAME);
     }
 
-    Chicane::Box::Model            model(modelPath);
-    Chicane::Box::ModelParsed::Map modelGroups = model.getData();
+    Chicane::Box::Model          model(modelPath);
+    Chicane::Box::ModelParsedMap modelGroups = model.getData();
     if (modelGroups.empty())
     {
         throw std::runtime_error(

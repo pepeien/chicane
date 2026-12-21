@@ -10,6 +10,7 @@
 #include "Chicane/Grid/Component/View.hpp"
 #include "Chicane/Runtime.hpp"
 #include "Chicane/Runtime/Controller.hpp"
+#include "Chicane/Runtime/Scene/Director/Controllers.hpp"
 
 namespace Chicane
 {
@@ -21,8 +22,6 @@ namespace Chicane
         friend class Scene;
 
     public:
-        using ControllerMap = std::map<String, std::unique_ptr<Controller>>;
-
     public:
         CH_CONSTRUCTOR()
         Director();
@@ -68,12 +67,15 @@ namespace Chicane
     private:
         void releaseController();
         void clearControllers();
-        ControllerMap detachControllers(String& outOwnedId);
-        void attachControllers(ControllerMap inControllers, const String& inOwnedId);
+        DirectorControllerMap detachControllers(String& outOwnedId);
+        void attachControllers(DirectorControllerMap inControllers, const String& inOwnedId);
 
     private:
-        Scene*        m_scene;
-        String        m_controllerId;
-        ControllerMap m_controllers;
+        // Scene
+        Scene*                m_scene;
+
+        // Controller
+        String                m_controllerId;
+        DirectorControllerMap m_controllers;
     };
 }

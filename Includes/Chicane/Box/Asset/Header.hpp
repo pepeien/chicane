@@ -22,7 +22,10 @@ namespace Chicane
             void fetchType();
 
         public:
+            // File
             FileSystem::Path filepath;
+
+            // Header
             std::uint32_t    version;
             String           id;
             AssetType        type;

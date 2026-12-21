@@ -9,7 +9,7 @@ namespace Editor
         AssetManager::AssetManager(const Chicane::XmlNode& inNode)
             : Chicane::Grid::Dock(inNode)
         {
-            m_tag = Chicane::Grid::Dock::TAG_ID;
+            m_properties.tag = Chicane::Grid::Dock::TAG_ID;
             markStyleDirty();
         }
 

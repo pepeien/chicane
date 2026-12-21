@@ -63,7 +63,7 @@ namespace Chicane
         {
             markStyleDirty();
 
-            for (Component* child : m_children)
+            for (Component* child : m_hierarchy.children)
             {
                 child->markStyleDirtySubtree();
             }
@@ -73,7 +73,7 @@ namespace Chicane
         {
             markLayoutDirty();
 
-            for (Component* child : m_children)
+            for (Component* child : m_hierarchy.children)
             {
                 child->markLayoutDirtySubtree();
             }
@@ -100,12 +100,12 @@ namespace Chicane
                 publishPaintDirty();
             }
 
-            if (!m_paintChildren.empty())
+            if (!m_hierarchy.paintChildren.empty())
             {
-                m_bIsDescendantPaintDirty = true;
+                setState(ComponentFlags::DescendantPaintDirty, true);
             }
 
-            for (Component* child : m_paintChildren)
+            for (Component* child : m_hierarchy.paintChildren)
             {
                 if (child)
                 {
@@ -116,26 +116,30 @@ namespace Chicane
 
         bool Component::consumeCommandsDirty()
         {
-            const bool bDirty  = m_bIsCommandsDirty;
-            m_bIsCommandsDirty = false;
+            const bool bDirty = hasState(ComponentFlags::CommandsDirty);
+            setState(ComponentFlags::CommandsDirty, false);
 
             return bDirty;
         }
 
         void Component::publishPaintDirty()
         {
-            Component* root          = m_root ? m_root : this;
-            root->m_bIsCommandsDirty = true;
+            Component* root = m_hierarchy.root ? m_hierarchy.root : this;
+            root->setState(ComponentFlags::CommandsDirty, true);
 
-            for (Component* ancestor = (!isRoot() && m_parent && m_parent != this) ? m_parent : nullptr; ancestor;
-                 ancestor = (ancestor->isRoot() || ancestor->m_parent == ancestor) ? nullptr : ancestor->m_parent)
+            for (Component* ancestor =
+                     (!isRoot() && m_hierarchy.parent && m_hierarchy.parent != this) ? m_hierarchy.parent : nullptr;
+                 ancestor;
+                 ancestor = (ancestor->isRoot() || ancestor->m_hierarchy.parent == ancestor)
+                                ? nullptr
+                                : ancestor->m_hierarchy.parent)
             {
-                if (ancestor->m_bIsDescendantPaintDirty)
+                if (ancestor->hasState(ComponentFlags::DescendantPaintDirty))
                 {
                     break;
                 }
 
-                ancestor->m_bIsDescendantPaintDirty = true;
+                ancestor->setState(ComponentFlags::DescendantPaintDirty, true);
             }
         }
 
@@ -143,12 +147,12 @@ namespace Chicane
         {
             setFlag(ComponentDirty::Paint);
 
-            if (!m_paintChildren.empty())
+            if (!m_hierarchy.paintChildren.empty())
             {
-                m_bIsDescendantPaintDirty = true;
+                setState(ComponentFlags::DescendantPaintDirty, true);
             }
 
-            for (Component* child : m_paintChildren)
+            for (Component* child : m_hierarchy.paintChildren)
             {
                 if (child)
                 {
@@ -160,14 +164,14 @@ namespace Chicane
         void Component::paint(const ComponentPaintContext& inContext)
         {
             const bool bSelf    = hasFlag(ComponentDirty::Paint);
-            const bool bDescend = m_bIsDescendantPaintDirty;
+            const bool bDescend = hasState(ComponentFlags::DescendantPaintDirty);
 
             if (!bSelf && !bDescend)
             {
                 return;
             }
 
-            m_bIsDescendantPaintDirty = false;
+            setState(ComponentFlags::DescendantPaintDirty, false);
 
             if (style.isDisplay(StyleDisplay::None))
             {
@@ -196,8 +200,8 @@ namespace Chicane
                 box.set(
                     m_draw.position.y,
                     m_draw.position.x,
-                    m_draw.position.y + m_size.y,
-                    m_draw.position.x + m_size.x
+                    m_draw.position.y + m_layout.size.y,
+                    m_draw.position.x + m_layout.size.x
                 );
                 box.transform(m_draw.matrix);
                 m_draw.bounds = box;
@@ -253,14 +257,14 @@ namespace Chicane
 
             const Scrollable* scroller = dynamic_cast<const Scrollable*>(this);
 
-            for (Component* child : m_paintChildren)
+            for (Component* child : m_hierarchy.paintChildren)
             {
                 if (!child || child == this)
                 {
                     continue;
                 }
 
-                if (!child->hasFlag(ComponentDirty::Paint) && !child->m_bIsDescendantPaintDirty)
+                if (!child->hasFlag(ComponentDirty::Paint) && !child->hasState(ComponentFlags::DescendantPaintDirty))
                 {
                     continue;
                 }
@@ -407,7 +411,7 @@ namespace Chicane
                     continue;
                 }
 
-                const std::vector<Component*> children = node->m_paintChildren;
+                const std::vector<Component*> children = node->m_hierarchy.paintChildren;
                 for (auto it = children.rbegin(); it != children.rend(); it++)
                 {
                     Component* child = *it;
@@ -463,8 +467,8 @@ namespace Chicane
             Bounds2D   box;
             box.left   = position.x;
             box.top    = position.y;
-            box.right  = position.x + m_size.x;
-            box.bottom = position.y + m_size.y;
+            box.right  = position.x + m_layout.size.x;
+            box.bottom = position.y + m_layout.size.y;
 
             if (!box.containsRounded(local, style.radius.horizontal(), style.radius.vertical()))
             {
@@ -481,7 +485,7 @@ namespace Chicane
                 return true;
             }
 
-            const Component* ancestor = m_parent;
+            const Component* ancestor = m_hierarchy.parent;
             while (ancestor && ancestor != this)
             {
                 if (ancestor->getStyle().isClippingOverflow() && !ancestor->getDrawBounds().containsRounded(
@@ -506,7 +510,7 @@ namespace Chicane
 
         Vec2 Component::getDrawPosition() const
         {
-            const Scrollable* scroller = hasParent() ? dynamic_cast<const Scrollable*>(m_parent) : nullptr;
+            const Scrollable* scroller = hasParent() ? dynamic_cast<const Scrollable*>(m_hierarchy.parent) : nullptr;
             if (!scroller || !scroller->isScrollPinned(this))
             {
                 return m_draw.position;
@@ -514,7 +518,7 @@ namespace Chicane
 
             Vec2 result = getPosition();
 
-            const Component* ancestor = hasParent() ? m_parent->getParent() : nullptr;
+            const Component* ancestor = hasParent() ? m_hierarchy.parent->getParent() : nullptr;
             while (ancestor && ancestor != this)
             {
                 const Vec2 scroll = ancestor->getScrollOffset();
@@ -637,7 +641,7 @@ namespace Chicane
 
         bool Component::isCulledByAncestor() const
         {
-            if (m_size.x <= 0.0f || m_size.y <= 0.0f)
+            if (m_layout.size.x <= 0.0f || m_layout.size.y <= 0.0f)
             {
                 return false;
             }
@@ -649,7 +653,7 @@ namespace Chicane
             }
 
             Bounds2D    draw = getDrawBounds();
-            const float pad  = std::max(m_size.x, m_size.y) + 64.0f;
+            const float pad  = std::max(m_layout.size.x, m_layout.size.y) + 64.0f;
             draw.left -= pad;
             draw.top -= pad;
             draw.right += pad;
@@ -660,8 +664,8 @@ namespace Chicane
 
         void Component::rebuildPaintChildren()
         {
-            m_paintChildren.clear();
-            m_paintChildren.reserve(m_children.size() + m_peripherals.size());
+            m_hierarchy.paintChildren.clear();
+            m_hierarchy.paintChildren.reserve(m_hierarchy.children.size() + m_hierarchy.peripherals.size());
 
             auto append = [this](Component* node)
             {
@@ -671,7 +675,7 @@ namespace Chicane
                 }
 
                 for (const Component* ancestor = this; ancestor != nullptr;
-                     ancestor                  = ancestor->isRoot() ? nullptr : ancestor->m_parent)
+                     ancestor                  = ancestor->isRoot() ? nullptr : ancestor->m_hierarchy.parent)
                 {
                     if (ancestor == node)
                     {
@@ -679,7 +683,7 @@ namespace Chicane
                     }
                 }
 
-                for (Component* existing : m_paintChildren)
+                for (Component* existing : m_hierarchy.paintChildren)
                 {
                     if (existing == node)
                     {
@@ -687,15 +691,15 @@ namespace Chicane
                     }
                 }
 
-                m_paintChildren.push_back(node);
+                m_hierarchy.paintChildren.push_back(node);
             };
 
-            for (Component* child : m_children)
+            for (Component* child : m_hierarchy.children)
             {
                 append(child);
             }
 
-            for (Component* peripheral : m_peripherals)
+            for (Component* peripheral : m_hierarchy.peripherals)
             {
                 append(peripheral);
             }

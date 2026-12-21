@@ -95,7 +95,7 @@ namespace Chicane
             setAttribute(VENDOR_ATTRIBUTE_NAME, sGetVendorExtension(m_vendor));
         }
 
-        const ModelParsed::Map& Model::getData() const
+        const ModelParsedMap& Model::getData() const
         {
             return m_data;
         }
@@ -169,7 +169,7 @@ namespace Chicane
             return true;
         }
 
-        static ModelRaw encodeCooked(const ModelParsed::Map& inData)
+        static ModelRaw encodeCooked(const ModelParsedMap& inData)
         {
             ModelRaw raw;
             raw.push_back('B');
@@ -216,7 +216,7 @@ namespace Chicane
             return raw;
         }
 
-        static ModelParsed::Map decodeCooked(const ModelRaw& inRaw)
+        static ModelParsedMap decodeCooked(const ModelRaw& inRaw)
         {
             if (inRaw.size() < 8 || inRaw[0] != 'B' || inRaw[1] != 'M' || inRaw[2] != 'D' || inRaw[3] != '1')
             {
@@ -230,7 +230,7 @@ namespace Chicane
                 throw std::runtime_error("Cooked model data is invalid");
             }
 
-            ModelParsed::Map result;
+            ModelParsedMap result;
             for (std::uint32_t group = 0; group < count; group++)
             {
                 std::uint32_t nameSize = 0;
@@ -291,7 +291,7 @@ namespace Chicane
             return result;
         }
 
-        void Model::setCooked(const ModelParsed::Map& inData)
+        void Model::setCooked(const ModelParsedMap& inData)
         {
             setVendor(ModelVendor::Cooked);
             m_data = normalizeData(inData);
@@ -418,9 +418,9 @@ namespace Chicane
             AssetPreview::sWrite(getXML(), AssetType::Model, *preview->image);
         }
 
-        ModelParsed::Map Model::parseData(const ModelRaw& inValue) const
+        ModelParsedMap Model::parseData(const ModelRaw& inValue) const
         {
-            ModelParsed::Map result;
+            ModelParsedMap result;
 
             switch (m_vendor)
             {
@@ -552,7 +552,7 @@ namespace Chicane
             }
         }
 
-        ModelParsed::Map Model::normalizeData(const ModelParsed::Map& inValue) const
+        ModelParsedMap Model::normalizeData(const ModelParsedMap& inValue) const
         {
             if (inValue.empty())
             {
@@ -566,7 +566,7 @@ namespace Chicane
                 [&entries](std::size_t index) { Model::sGenerateTangents(entries[index].second); }
             );
 
-            ModelParsed::Map result;
+            ModelParsedMap result;
             for (auto& [name, model] : entries)
             {
                 result.emplace(std::move(name), std::move(model));

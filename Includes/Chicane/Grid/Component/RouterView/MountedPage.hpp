@@ -12,7 +12,11 @@ namespace Chicane
 
         struct CHICANE_GRID RouterViewMountedPage
         {
+        public:
+            // Route
             String     path = {};
+
+            // Page
             Component* page = nullptr;
         };
     }

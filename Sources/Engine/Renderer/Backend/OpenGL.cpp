@@ -229,13 +229,13 @@ namespace Chicane
 
         void OpenGLBackend::onRender(const Frame& inFrame)
         {
-            CH_TRACER_SCOPE_NAMED("OpenGL");
+            CH_TRACER_SCOPE_SLICE("Renderer", "OpenGL", "Present");
 
             m_currentFrameIndex = (m_currentFrameIndex + 1) % frames.size();
             prepareViewTargets();
             fillRhiFrame(inFrame);
             {
-                CH_TRACER_SCOPE_NAMED("View Targets");
+                CH_TRACER_SCOPE_SLICE("Renderer", "OpenGL", "ViewTargets");
                 renderViewTargets(m_rhiFrame, false);
             }
             renderLayers(
@@ -258,7 +258,7 @@ namespace Chicane
 
         void OpenGLBackend::onEndRender()
         {
-            CH_TRACER_SCOPE_NAMED("Swap");
+            CH_TRACER_SCOPE_SLICE("Renderer", "OpenGL", "Swap");
 
             endGpuQuery();
 
@@ -282,9 +282,9 @@ namespace Chicane
 
         RHI::Viewport OpenGLBackend::getRHIViewport(Layer* inLayer) const
         {
-            if (m_bIsPreviewPass)
+            if (has(m_flags, BackendFlags::PreviewPass))
             {
-                return m_previewViewport;
+                return m_view.previewViewport;
             }
 
             const Viewport viewport = getGLViewport(inLayer);
@@ -298,7 +298,7 @@ namespace Chicane
 
         RHI::Scissor OpenGLBackend::getRHIScissor(Layer* inLayer) const
         {
-            if (m_bIsPreviewPass)
+            if (has(m_flags, BackendFlags::PreviewPass))
             {
                 return previewScissor();
             }

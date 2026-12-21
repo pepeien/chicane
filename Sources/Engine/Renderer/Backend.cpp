@@ -20,13 +20,7 @@ namespace Chicane
             : m_renderer(nullptr),
               m_layers({}),
               m_rhi(nullptr),
-              m_VRAM(0U),
-              m_gpuDelta(0.0f),
-              m_bIsPreviewPass(false),
-              m_previewViewport({}),
-              m_viewSlots({}),
-              m_viewSlotCount(0),
-              m_viewPlaceholder({}),
+              m_flags(BackendFlags::None),
               m_status(BackendStatus::Shutdown)
         {}
 
@@ -102,7 +96,7 @@ namespace Chicane
 
         bool Backend::isPreviewPass() const
         {
-            return m_bIsPreviewPass;
+            return has(m_flags, BackendFlags::PreviewPass);
         }
 
         bool Backend::captureScreen(
@@ -169,7 +163,7 @@ namespace Chicane
 
         void Backend::removeLayer(const String& inId)
         {
-            for (LayerList::iterator it = m_layers.begin(); it != m_layers.end(); ++it)
+            for (BackendLayerList::iterator it = m_layers.begin(); it != m_layers.end(); ++it)
             {
                 if (!(*it) || !(*it)->getId().equals(inId))
                 {
@@ -242,7 +236,7 @@ namespace Chicane
 
             if (inType == Resource::Texture)
             {
-                return static_cast<std::size_t>(budget.at(inType) * static_cast<float>(m_VRAM));
+                return static_cast<std::size_t>(budget.at(inType) * static_cast<float>(m_telemetry.vram));
             }
 
             std::size_t bytes = getResourceSize(inType) * getResourceBudgetCount(inType) * 0.5f;
@@ -291,7 +285,7 @@ namespace Chicane
                 return 0U;
             }
 
-            std::uint32_t count = (budget.at(inType) * m_VRAM) / getResourceSize(inType);
+            std::uint32_t count = (budget.at(inType) * m_telemetry.vram) / getResourceSize(inType);
             if (inType == Resource::Texture)
             {
                 count = std::min(count, TEXTURE_SLOT_MAX);
@@ -336,7 +330,7 @@ namespace Chicane
 
         float Backend::getGpuDelta() const
         {
-            return m_gpuDelta;
+            return m_telemetry.gpuDelta;
         }
 
         Draw::Id Backend::getScreenTextureId() const
@@ -379,7 +373,7 @@ namespace Chicane
 
         void Backend::setGpuDelta(float inMilliseconds)
         {
-            m_gpuDelta = inMilliseconds;
+            m_telemetry.gpuDelta = inMilliseconds;
         }
 
         int Backend::registerViewTarget(const String& inName)
@@ -395,22 +389,22 @@ namespace Chicane
                 return existing;
             }
 
-            if (m_viewSlotCount >= VIEW_TARGET_MAX)
+            if (m_view.slotCount >= VIEW_TARGET_MAX)
             {
                 return -1;
             }
 
-            const std::uint32_t slot = m_viewSlotCount++;
-            m_viewSlots[slot].name   = inName;
+            const std::uint32_t slot = m_view.slotCount++;
+            m_view.slots[slot].name  = inName;
 
             return static_cast<int>(slot);
         }
 
         int Backend::viewTargetSlot(const String& inName) const
         {
-            for (std::uint32_t slot = 0; slot < m_viewSlotCount; slot++)
+            for (std::uint32_t slot = 0; slot < m_view.slotCount; slot++)
             {
-                if (m_viewSlots[slot].name.equals(inName))
+                if (m_view.slots[slot].name.equals(inName))
                 {
                     return static_cast<int>(slot);
                 }
@@ -421,37 +415,37 @@ namespace Chicane
 
         void Backend::assignViewTargetTexture(std::uint32_t inSlot, Draw::Id inTexture)
         {
-            if (inSlot >= m_viewSlotCount)
+            if (inSlot >= m_view.slotCount)
             {
                 return;
             }
 
-            m_viewSlots[inSlot].texture = inTexture;
+            m_view.slots[inSlot].texture = inTexture;
         }
 
         Draw::Id Backend::viewTargetTexture(std::uint32_t inSlot) const
         {
-            if (inSlot >= m_viewSlotCount)
+            if (inSlot >= m_view.slotCount)
             {
                 return Draw::InvalidId;
             }
 
-            return m_viewSlots[inSlot].texture;
+            return m_view.slots[inSlot].texture;
         }
 
         RHI::Image Backend::viewTargetImage(std::uint32_t inSlot) const
         {
-            if (inSlot == 0 || inSlot >= m_viewSlotCount || !m_viewSlots[inSlot].color.handle)
+            if (inSlot == 0 || inSlot >= m_view.slotCount || !m_view.slots[inSlot].color.handle)
             {
                 return {};
             }
 
-            return m_viewSlots[inSlot].color;
+            return m_view.slots[inSlot].color;
         }
 
         RHI::Image Backend::viewPlaceholder() const
         {
-            return m_viewPlaceholder;
+            return m_view.placeholder;
         }
 
         void Backend::discardViewTarget(RHI::Image)
@@ -459,7 +453,7 @@ namespace Chicane
 
         void Backend::ensureViewPlaceholder()
         {
-            if (!m_rhi || m_viewPlaceholder.handle)
+            if (!m_rhi || m_view.placeholder.handle)
             {
                 return;
             }
@@ -471,17 +465,17 @@ namespace Chicane
             placeholder.height     = 1;
             placeholder.bIsSampled = true;
             placeholder.bHasColor  = true;
-            m_viewPlaceholder      = m_rhi->createImage(placeholder);
+            m_view.placeholder     = m_rhi->createImage(placeholder);
         }
 
         void Backend::ensureViewTarget(std::uint32_t inSlot, std::uint32_t inWidth, std::uint32_t inHeight)
         {
-            if (!m_rhi || inSlot == 0 || inSlot >= m_viewSlotCount || inWidth == 0 || inHeight == 0)
+            if (!m_rhi || inSlot == 0 || inSlot >= m_view.slotCount || inWidth == 0 || inHeight == 0)
             {
                 return;
             }
 
-            BackendViewTargetSlot& slot = m_viewSlots[inSlot];
+            BackendViewTargetSlot& slot = m_view.slots[inSlot];
             if (!slot.camera.handle)
             {
                 RHI::BufferCreateInfo camera;
@@ -577,8 +571,8 @@ namespace Chicane
                 inBuffer = {};
             };
 
-            killImage(m_viewPlaceholder);
-            for (BackendViewTargetSlot& slot : m_viewSlots)
+            killImage(m_view.placeholder);
+            for (BackendViewTargetSlot& slot : m_view.slots)
             {
                 killImage(slot.color);
                 killImage(slot.depth);
@@ -627,8 +621,8 @@ namespace Chicane
                 }
 
                 const std::uint32_t index = static_cast<std::uint32_t>(slot);
-                discardViewTarget(m_viewSlots[index].color);
-                discardViewTarget(m_viewSlots[index].depth);
+                discardViewTarget(m_view.slots[index].color);
+                discardViewTarget(m_view.slots[index].depth);
                 uploadViewTarget(index, target.frame, bInShouldFlipY);
                 drawViewTarget(index, target.frame, ioFrame);
             }
@@ -636,12 +630,12 @@ namespace Chicane
 
         void Backend::uploadViewTarget(std::uint32_t inSlot, const Frame& inFrame, bool bInShouldFlipY)
         {
-            if (!m_rhi || inSlot >= m_viewSlotCount || !m_viewSlots[inSlot].camera.handle)
+            if (!m_rhi || inSlot >= m_view.slotCount || !m_view.slots[inSlot].camera.handle)
             {
                 return;
             }
 
-            BackendViewTargetSlot& slot = m_viewSlots[inSlot];
+            BackendViewTargetSlot& slot = m_view.slots[inSlot];
 
             View camera = inFrame.getCamera();
             if (bInShouldFlipY)
@@ -683,12 +677,12 @@ namespace Chicane
 
         void Backend::drawViewTarget(std::uint32_t inSlot, const Frame& inFrame, RHI::Frame& ioFrame)
         {
-            if (!m_renderer || inSlot >= m_viewSlotCount || !m_viewSlots[inSlot].color.handle)
+            if (!m_renderer || inSlot >= m_view.slotCount || !m_view.slots[inSlot].color.handle)
             {
                 return;
             }
 
-            BackendViewTargetSlot& slot   = m_viewSlots[inSlot];
+            BackendViewTargetSlot& slot   = m_view.slots[inSlot];
             const std::uint32_t    width  = slot.width;
             const std::uint32_t    height = slot.height;
 
@@ -722,16 +716,16 @@ namespace Chicane
                 {}
                 ~Restore()
                 {
-                    backend->m_bIsPreviewPass = false;
-                    frame.frameIndex          = index;
-                    frame.width               = width;
-                    frame.height              = height;
-                    frame.sceneColor          = color;
-                    frame.sceneDepth          = depth;
-                    frame.cameraBuffer        = camera;
-                    frame.lightBuffer         = light;
-                    frame.instance3DBuffer    = instances;
-                    frame.particleBuffer      = particles;
+                    backend->m_flags &= ~BackendFlags::PreviewPass;
+                    frame.frameIndex       = index;
+                    frame.width            = width;
+                    frame.height           = height;
+                    frame.sceneColor       = color;
+                    frame.sceneDepth       = depth;
+                    frame.cameraBuffer     = camera;
+                    frame.lightBuffer      = light;
+                    frame.instance3DBuffer = instances;
+                    frame.particleBuffer   = particles;
                 }
 
             public:
@@ -770,10 +764,10 @@ namespace Chicane
             ioFrame.instance3DBuffer = slot.instances;
             ioFrame.particleBuffer   = slot.particles;
 
-            m_previewViewport.position = Vec2::sZero();
-            m_previewViewport.size     = Vec2(static_cast<float>(width), static_cast<float>(height));
-            m_previewViewport.depth    = Vec2(0.0f, 1.0f);
-            m_bIsPreviewPass           = true;
+            m_view.previewViewport.position = Vec2::sZero();
+            m_view.previewViewport.size     = Vec2(static_cast<float>(width), static_cast<float>(height));
+            m_view.previewViewport.depth    = Vec2(0.0f, 1.0f);
+            m_flags |= BackendFlags::PreviewPass;
 
             renderLayers(inFrame, &ioFrame, [](const Layer* inLayer) { return isViewTargetLayer(inLayer); });
         }
@@ -781,10 +775,10 @@ namespace Chicane
         RHI::Scissor Backend::previewScissor() const
         {
             RHI::Scissor result;
-            result.x      = static_cast<std::int32_t>(m_previewViewport.position.x);
-            result.y      = static_cast<std::int32_t>(m_previewViewport.position.y);
-            result.width  = static_cast<std::uint32_t>(m_previewViewport.size.x);
-            result.height = static_cast<std::uint32_t>(m_previewViewport.size.y);
+            result.x      = static_cast<std::int32_t>(m_view.previewViewport.position.x);
+            result.y      = static_cast<std::int32_t>(m_view.previewViewport.position.y);
+            result.width  = static_cast<std::uint32_t>(m_view.previewViewport.size.x);
+            result.height = static_cast<std::uint32_t>(m_view.previewViewport.size.y);
 
             return result;
         }
@@ -858,7 +852,7 @@ namespace Chicane
 
         void Backend::setVRAM(std::size_t inBytes)
         {
-            m_VRAM = inBytes;
+            m_telemetry.vram = inBytes;
         }
 
         void Backend::setRenderer(const Instance* inValue)

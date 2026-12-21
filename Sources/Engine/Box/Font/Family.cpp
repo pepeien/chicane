@@ -127,7 +127,7 @@ namespace Chicane
             m_family = inValue;
         }
 
-        const FontFamily::Glyphs& FontFamily::getGlyphs() const
+        const FontFamilyGlyphs& FontFamily::getGlyphs() const
         {
             return m_glyphs;
         }
@@ -147,7 +147,7 @@ namespace Chicane
             return m_glyphs.at(inCode);
         }
 
-        void FontFamily::addGlyph(const Glyphs& inValue)
+        void FontFamily::addGlyph(const FontFamilyGlyphs& inValue)
         {
             for (const auto& [code, glyph] : inValue)
             {

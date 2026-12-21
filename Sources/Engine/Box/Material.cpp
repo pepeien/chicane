@@ -40,7 +40,7 @@ namespace Chicane
             return hasTexture(TextureMaterial::Albedo) && getTexture(TextureMaterial::Albedo).isValid();
         }
 
-        const Material::TextureMaps& Material::getTextures() const
+        const MaterialTextureMaps& Material::getTextures() const
         {
             return m_textures;
         }

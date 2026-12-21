@@ -26,8 +26,13 @@ namespace Chicane
             AnimationKeyframe();
 
         public:
+            // Time
             Time      time;
+
+            // Transform
             Transform transform;
+
+            // Easing
             String    easing;
         };
     }

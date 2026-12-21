@@ -8,6 +8,7 @@
 #include "Chicane/Core/String.hpp"
 
 #include "Chicane/Runtime.hpp"
+#include "Chicane/Runtime/Scene/Script/Flags.hpp"
 #include "Chicane/Runtime/Scene/Script/Subscription.hpp"
 
 struct lua_State;
@@ -44,11 +45,18 @@ namespace Chicane
         void clearSubscriptions();
 
     private:
-        bool                                 m_bIsClosing;
+        // Flags
+        SceneScriptFlags                     m_flags;
+
+        // Scene
         Scene*                               m_scene;
+
+        // Runtime
         Script::Context                      m_context;
         int                                  m_onLoad;
         int                                  m_onTick;
+
+        // Event
         std::vector<SceneScriptSubscription> m_subscriptions;
     };
 }

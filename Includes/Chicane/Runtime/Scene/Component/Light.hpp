@@ -38,16 +38,25 @@ namespace Chicane
         Renderer::Light getLight() const;
 
     public:
+        // Flags
         CH_FIELD()
         bool bCanCastShadows = false;
+
+        // Type
         CH_FIELD()
         LightType type = LightType::Directional;
+
+        // Color
         CH_FIELD()
         Vec3 color = Vec3(1.0f);
+
+        // Intensity
         CH_FIELD()
         float intensity = 1.0f;
         CH_FIELD()
         float range = 50.0f;
+
+        // Angle
         CH_FIELD()
         float innerAngle = 25.0f;
         CH_FIELD()

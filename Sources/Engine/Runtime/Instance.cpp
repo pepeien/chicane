@@ -7,9 +7,11 @@
 #include <cmath>
 #include <cstdlib>
 #include <exception>
+#include <functional>
 #include <memory>
 #include <mutex>
 #include <typeinfo>
+#include <unordered_map>
 #include <unordered_set>
 #include <vector>
 
@@ -38,12 +40,11 @@
 #include "Chicane/Core/Worker/Pool.hpp"
 #include "Chicane/Core/Time.hpp"
 
-#include "Chicane/Kerb.hpp"
 #include "Chicane/Kerb/Engine.hpp"
 
 #include "Chicane/Drift/Engine.hpp"
 
-#include "Chicane/Screech/Manager.hpp"
+#include "Chicane/Screech/Engine.hpp"
 
 #include "Chicane/Smoke.hpp"
 #include "Chicane/Smoke/Engine.hpp"
@@ -309,10 +310,37 @@ namespace Chicane
 
     void Instance::bindOwner()
     {
-        if (m_application)
+        if (m_application.application)
         {
-            Application::sBind(m_application);
+            Application::sBind(m_application.application);
         }
+    }
+
+    void Instance::applyTracerApplication() const
+    {
+        Tracer::sSetApplication(m_application.name);
+    }
+
+    void Instance::applyTracerThread(const char* inRole) const
+    {
+        applyTracerApplication();
+
+        if (!inRole || inRole[0] == '\0')
+        {
+            return;
+        }
+
+        if (m_application.name.isEmpty())
+        {
+            Tracer::sSetThreadName(inRole);
+
+            return;
+        }
+
+        String name = m_application.name;
+        name.append(' ');
+        name.append(inRole);
+        Tracer::sSetThreadName(name);
     }
 
     void Instance::sRegister(Instance* inInstance)
@@ -357,8 +385,8 @@ namespace Chicane
 
             if (!instance->isOpen())
             {
-                std::function<void()> onClosed = std::move(instance->m_onClosed);
-                instance->m_onClosed           = nullptr;
+                std::function<void()> onClosed   = std::move(instance->m_application.onClosed);
+                instance->m_application.onClosed = nullptr;
                 instance->stop();
 
                 if (onClosed)
@@ -389,8 +417,8 @@ namespace Chicane
 
         for (Instance* instance : others)
         {
-            std::function<void()> onClosed = std::move(instance->m_onClosed);
-            instance->m_onClosed           = nullptr;
+            std::function<void()> onClosed   = std::move(instance->m_application.onClosed);
+            instance->m_application.onClosed = nullptr;
             instance->stop();
 
             if (onClosed)
@@ -408,51 +436,16 @@ namespace Chicane
     }
 
     Instance::Instance(Application& inApplication)
-        : m_telemetry({}),
-          m_bIsRunning(false),
+        : m_bIsRunning(false),
+          m_flags(InstanceFlags::None),
+          m_telemetry({}),
           m_states{},
-          m_scene(nullptr),
-          m_sceneThread({}),
-          m_sceneCommandBuffers({}),
-          m_viewTargetBuffers({}),
-          m_publishedViewTargets(std::make_shared<ViewTargetMap>()),
-          m_sceneWriteIndex(0),
-          m_sceneReadIndex(1),
-          m_sceneBusyIndex(3),
-          m_sceneObservable({}),
-          m_view(nullptr),
-          m_viewThread({}),
-          m_viewCommandBuffers({}),
-          m_viewDrawables({}),
-          m_viewWriteIndex(0),
-          m_viewReadIndex(1),
-          m_screenViewportX(0),
-          m_screenViewportY(0),
-          m_screenViewportWidth(0),
-          m_screenViewportHeight(0),
-          m_viewObservable({}),
-          m_window(nullptr),
-          m_windowSizeSubscription({}),
-          m_application(&inApplication),
-          m_onFrame(nullptr),
-          m_onClosed(nullptr),
-          m_bStarted(false),
-          m_box(),
-          m_drift(),
-          m_smoke(m_box),
-          m_kerb(nullptr),
-          m_screech(nullptr),
+          m_scene(),
+          m_grid(),
           m_boxSubscription({}),
-          m_boxPreviewSubscription({}),
-          m_renderer(nullptr),
-          m_featureFlags(0),
-          m_rendererWidth(0),
-          m_rendererHeight(0)
+          m_boxPreviewSubscription({})
     {
-        m_sceneCommandBuffers.resize(3);
-        m_viewTargetBuffers.resize(3);
-        m_sceneBusyIndex.store(m_sceneCommandBuffers.size(), std::memory_order_relaxed);
-        m_viewCommandBuffers.resize(2);
+        m_application.application = &inApplication;
 
         Script::Channel::setScenePush(
             this,
@@ -473,13 +466,13 @@ namespace Chicane
 
     void Instance::run(const InstanceCreateInfo& inCreateInfo)
     {
-        Tracer::sSetThreadName("Main");
         start(inCreateInfo);
+        applyTracerThread("Main");
 
         while (isOpen())
         {
             Tracer::sMarkFrame();
-            CH_TRACER_SCOPE_NAMED("Frame");
+            CH_TRACER_SCOPE_SLICE("Runtime", "Instance", "Frame");
 
             try
             {
@@ -507,12 +500,15 @@ namespace Chicane
 
     void Instance::start(const InstanceCreateInfo& inCreateInfo)
     {
-        if (m_bStarted)
+        if (has(m_flags, InstanceFlags::Started))
         {
             return;
         }
 
-        CH_TRACER_SCOPE_NAMED("Startup");
+        m_application.name = inCreateInfo.id.isEmpty() ? String("Chicane") : inCreateInfo.id;
+        applyTracerApplication();
+
+        CH_TRACER_SCOPE_SLICE("Runtime", "Instance", "Startup");
 
         Instance* previous = g_starting;
         g_starting         = this;
@@ -522,11 +518,10 @@ namespace Chicane
 
         initWindow(inCreateInfo.window);
         initRenderer(inCreateInfo.renderer);
-        initEngines();
         initBox();
         initModules(inCreateInfo.modules);
 
-        m_onFrame = inCreateInfo.onFrame;
+        m_application.onFrame = inCreateInfo.onFrame;
 
         if (inCreateInfo.onSetup)
         {
@@ -541,20 +536,22 @@ namespace Chicane
             }
         }
 
+        applyTracerApplication();
+
         g_starting = previous;
 
         m_bIsRunning.store(true, std::memory_order_seq_cst);
-        m_bStarted = true;
+        m_flags |= InstanceFlags::Started;
         initScene();
         initUI();
     }
 
     std::unique_ptr<Instance> Instance::spawn(const InstanceCreateInfo& inCreateInfo)
     {
-        std::unique_ptr<Instance> child = std::make_unique<Instance>(*m_application);
+        std::unique_ptr<Instance> child = std::make_unique<Instance>(*m_application.application);
         if (inCreateInfo.window.bIsChild)
         {
-            child->m_spawnParent = m_window.get();
+            child->m_window.spawnParent = m_window.window.get();
         }
         child->start(inCreateInfo);
 
@@ -563,9 +560,9 @@ namespace Chicane
 
     Instance& Instance::getHost()
     {
-        if (m_application)
+        if (m_application.application)
         {
-            return m_application->getHost();
+            return m_application.application->getHost();
         }
 
         return *this;
@@ -573,9 +570,9 @@ namespace Chicane
 
     const Instance& Instance::getHost() const
     {
-        if (m_application)
+        if (m_application.application)
         {
-            return m_application->getHost();
+            return m_application.application->getHost();
         }
 
         return *this;
@@ -596,7 +593,7 @@ namespace Chicane
         Tool* tool = inTool.get();
         m_tools.emplace(inId, std::move(inTool));
 
-        if (m_bStarted)
+        if (has(m_flags, InstanceFlags::Started))
         {
             tool->attach(*this);
         }
@@ -639,35 +636,37 @@ namespace Chicane
 
     void Instance::stop()
     {
-        if (!m_bStarted)
+        if (!has(m_flags, InstanceFlags::Started))
         {
             return;
         }
 
-        CH_TRACER_SCOPE_NAMED("Shutdown");
+        CH_TRACER_SCOPE_SLICE("Runtime", "Instance", "Shutdown");
 
-        m_bStarted = false;
+        m_flags &= ~InstanceFlags::Started;
         m_bIsRunning.store(false, std::memory_order_seq_cst);
-        m_onClosed               = nullptr;
-        m_onFrame                = nullptr;
-        m_windowSizeSubscription = {};
+        m_application.onClosed    = nullptr;
+        m_application.onFrame     = nullptr;
+        m_window.sizeSubscription = {};
 
         shutdownScene();
         shutdownUI();
         {
-            std::lock_guard<std::mutex> lock(m_scriptViewsMutex);
-            m_scriptViews.clear();
+            std::lock_guard<std::mutex> lock(m_grid.scriptMutex);
+            m_grid.scriptViews.clear();
         }
         Script::Channel::setScenePush(this, nullptr);
-        m_view.reset();
+        m_grid.view.reset();
+        m_grid.observable.complete();
         detachTools();
         dropScene();
+        m_scene.observable.complete();
 
         shutdownBox();
         shutdownEngines();
         shutdownRenderer();
-        m_renderer.reset();
-        m_window.reset();
+        m_renderer.instance.reset();
+        m_window.window.reset();
 
         bool bLast = false;
         {
@@ -686,23 +685,24 @@ namespace Chicane
 
     void Instance::frame()
     {
-        if (!m_bStarted || !isOpen())
+        if (!has(m_flags, InstanceFlags::Started) || !isOpen())
         {
             return;
         }
 
         bindOwner();
+        applyTracerApplication();
 
         m_telemetry.loop.start();
         {
-            if (m_window)
+            if (m_window.window)
             {
                 Window* focused = Window::sGetFocused();
-                if (focused == m_window.get())
+                if (focused == m_window.window.get())
                 {
                     if (Controller* controller = windowController())
                     {
-                        CH_TRACER_SCOPE_NAMED("Controller");
+                        CH_TRACER_SCOPE_SLICE("Runtime", "Frame", "Controller");
                         controller->repeat();
                     }
                 }
@@ -710,35 +710,35 @@ namespace Chicane
 
             render();
 
-            if (m_onFrame)
+            if (m_application.onFrame)
             {
-                CH_TRACER_SCOPE_NAMED("Game");
-                m_onFrame();
+                CH_TRACER_SCOPE_SLICE("Runtime", "Frame", "Game");
+                m_application.onFrame();
             }
 
-            m_telemetry.renderer.frame.set(m_renderer ? m_renderer->getGpuDelta() : 0.0f);
+            m_telemetry.renderer.frame.set(m_renderer.instance ? m_renderer.instance->getGpuDelta() : 0.0f);
         }
         m_telemetry.loop.end();
     }
 
     bool Instance::isOpen() const
     {
-        return m_window && m_window->isOpen();
+        return m_window.window && m_window.window->isOpen();
     }
 
     void Instance::setCloseCallback(std::function<void()> inCallback)
     {
-        m_onClosed = std::move(inCallback);
+        m_application.onClosed = std::move(inCallback);
     }
 
     void Instance::render()
     {
-        CH_TRACER_SCOPE_NAMED("Render");
+        CH_TRACER_SCOPE_SLICE("Runtime", "Instance", "Render");
 
         snapshotRendererState();
         queueBoxPreviews();
 
-        if (!m_renderer)
+        if (!m_renderer.instance)
         {
             return;
         }
@@ -750,17 +750,17 @@ namespace Chicane
 
         if (!isState(InstanceSystem::Render, InstanceState::Paused))
         {
-            const std::size_t sceneIndex = m_sceneReadIndex.load(std::memory_order_acquire);
-            m_sceneBusyIndex.store(sceneIndex, std::memory_order_release);
+            const std::size_t sceneIndex = m_scene.readIndex.load(std::memory_order_acquire);
+            m_scene.busyIndex.store(sceneIndex, std::memory_order_release);
 
-            scene = m_sceneCommandBuffers.at(sceneIndex);
-            views = m_viewTargetBuffers.at(sceneIndex);
+            scene = m_scene.commandBuffers.at(sceneIndex);
+            views = m_scene.viewTargetBuffers.at(sceneIndex);
 
-            m_sceneBusyIndex.store(m_sceneCommandBuffers.size(), std::memory_order_release);
+            m_scene.busyIndex.store(m_scene.commandBuffers.size(), std::memory_order_release);
 
-            if (!m_viewCommandBuffers.empty())
+            if (!m_grid.commandBuffers.empty())
             {
-                ui = m_viewCommandBuffers.at(m_viewReadIndex.load(std::memory_order_acquire));
+                ui = m_grid.commandBuffers.at(m_grid.readIndex.load(std::memory_order_acquire));
             }
 
             submit.scene = &scene;
@@ -768,18 +768,18 @@ namespace Chicane
             submit.ui    = &ui;
         }
 
-        m_renderer->render(submit);
+        m_renderer.instance->render(submit);
     }
 
     void Instance::queueBoxPreviews()
     {
-        if (!m_renderer)
+        if (!m_renderer.instance)
         {
             return;
         }
 
         std::vector<Box::PreviewUpload> pending;
-        m_box.drainPreviews(pending);
+        m_systems.box.drainPreviews(pending);
 
         for (const Box::PreviewUpload& upload : pending)
         {
@@ -793,39 +793,42 @@ namespace Chicane
             data.image         = upload.image;
             data.bIsStreamable = false;
 
-            m_renderer->queueTexture(data);
+            m_renderer.instance->queueTexture(data);
         }
     }
 
     void Instance::snapshotRendererState()
     {
-        CH_TRACER_SCOPE_NAMED("Renderer Snapshot");
+        CH_TRACER_SCOPE_SLICE("Runtime", "Instance", "Snapshot");
 
-        if (!m_renderer)
+        if (!m_renderer.instance)
         {
-            m_featureFlags.store(0, std::memory_order_relaxed);
-            m_rendererWidth.store(0, std::memory_order_relaxed);
-            m_rendererHeight.store(0, std::memory_order_relaxed);
+            m_renderer.featureFlags.store(0, std::memory_order_relaxed);
+            m_renderer.width.store(0, std::memory_order_relaxed);
+            m_renderer.height.store(0, std::memory_order_relaxed);
 
             return;
         }
 
-        const Vec<2, std::uint32_t> resolution = m_renderer->getResolution();
+        const Vec<2, std::uint32_t> resolution = m_renderer.instance->getResolution();
 
-        m_featureFlags.store(static_cast<std::uint16_t>(m_renderer->getFeature()), std::memory_order_relaxed);
-        m_rendererWidth.store(resolution.x, std::memory_order_relaxed);
-        m_rendererHeight.store(resolution.y, std::memory_order_relaxed);
+        m_renderer.featureFlags.store(
+            static_cast<std::uint16_t>(m_renderer.instance->getFeature()),
+            std::memory_order_relaxed
+        );
+        m_renderer.width.store(resolution.x, std::memory_order_relaxed);
+        m_renderer.height.store(resolution.y, std::memory_order_relaxed);
     }
 
     bool Instance::hasSceneFeature(Renderer::RendererFeature inFeature) const
     {
-        return (static_cast<Renderer::RendererFeature>(m_featureFlags.load(std::memory_order_relaxed)) & inFeature) ==
-               inFeature;
+        return (static_cast<Renderer::RendererFeature>(m_renderer.featureFlags.load(std::memory_order_relaxed)) &
+                inFeature) == inFeature;
     }
 
     Vec<2, std::uint32_t> Instance::getRendererResolution() const
     {
-        return {m_rendererWidth.load(std::memory_order_relaxed), m_rendererHeight.load(std::memory_order_relaxed)};
+        return {m_renderer.width.load(std::memory_order_relaxed), m_renderer.height.load(std::memory_order_relaxed)};
     }
 
     const InstanceTelemetry& Instance::getTelemetry() const
@@ -989,30 +992,21 @@ namespace Chicane
             case TransportState::Play:
                 setState(InstanceSystem::Audio, InstanceState::Playing);
 
-                if (m_screech)
-                {
-                    m_screech->resume();
-                }
+                m_systems.screech.resume();
 
                 return;
 
             case TransportState::Pause:
                 setState(InstanceSystem::Audio, InstanceState::Paused);
 
-                if (m_screech)
-                {
-                    m_screech->pause();
-                }
+                m_systems.screech.pause();
 
                 return;
 
             case TransportState::Stop:
                 setState(InstanceSystem::Audio, InstanceState::Paused);
 
-                if (m_screech)
-                {
-                    m_screech->stop();
-                }
+                m_systems.screech.stop();
 
                 return;
             }
@@ -1038,27 +1032,27 @@ namespace Chicane
         }
     }
 
-    Instance::SceneSubscription Instance::watchScene(
-        SceneSubscription::NextCallback     inNext,
-        SceneSubscription::ErrorCallback    inError,
-        SceneSubscription::CompleteCallback inComplete
+    InstanceSceneSubscription Instance::watchScene(
+        InstanceSceneSubscription::NextCallback     inNext,
+        InstanceSceneSubscription::ErrorCallback    inError,
+        InstanceSceneSubscription::CompleteCallback inComplete
     )
     {
-        return m_sceneObservable.subscribe(inNext, inError, inComplete).next(getScene());
+        return m_scene.observable.subscribe(inNext, inError, inComplete).next(getScene());
     }
 
-    Instance::ViewSubscription Instance::watchView(
-        ViewSubscription::NextCallback     inNext,
-        ViewSubscription::ErrorCallback    inError,
-        ViewSubscription::CompleteCallback inComplete
+    InstanceViewSubscription Instance::watchView(
+        InstanceViewSubscription::NextCallback     inNext,
+        InstanceViewSubscription::ErrorCallback    inError,
+        InstanceViewSubscription::CompleteCallback inComplete
     )
     {
-        return m_viewObservable.subscribe(inNext, inError, inComplete).next(getView());
+        return m_grid.observable.subscribe(inNext, inError, inComplete).next(getView());
     }
 
     bool Instance::hasWindow() const
     {
-        return m_window && m_window.get() != nullptr;
+        return m_window.window && m_window.window.get() != nullptr;
     }
 
     Window* Instance::getWindow() const
@@ -1068,13 +1062,13 @@ namespace Chicane
             return nullptr;
         }
 
-        return m_window.get();
+        return m_window.window.get();
     }
 
     Vec<2, std::uint32_t> Instance::getScreenViewport() const
     {
-        const std::uint32_t width  = m_screenViewportWidth.load(std::memory_order_relaxed);
-        const std::uint32_t height = m_screenViewportHeight.load(std::memory_order_relaxed);
+        const std::uint32_t width  = m_grid.screenWidth.load(std::memory_order_relaxed);
+        const std::uint32_t height = m_grid.screenHeight.load(std::memory_order_relaxed);
 
         if (width > 0 && height > 0)
         {
@@ -1086,16 +1080,16 @@ namespace Chicane
 
     Bounds2D Instance::getScreenViewportRect() const
     {
-        const std::uint32_t width  = m_screenViewportWidth.load(std::memory_order_relaxed);
-        const std::uint32_t height = m_screenViewportHeight.load(std::memory_order_relaxed);
+        const std::uint32_t width  = m_grid.screenWidth.load(std::memory_order_relaxed);
+        const std::uint32_t height = m_grid.screenHeight.load(std::memory_order_relaxed);
 
         if (width == 0 || height == 0)
         {
             return {};
         }
 
-        const std::uint32_t x = m_screenViewportX.load(std::memory_order_relaxed);
-        const std::uint32_t y = m_screenViewportY.load(std::memory_order_relaxed);
+        const std::uint32_t x = m_grid.screenX.load(std::memory_order_relaxed);
+        const std::uint32_t y = m_grid.screenY.load(std::memory_order_relaxed);
 
         Bounds2D result = {};
         result.set(
@@ -1115,81 +1109,57 @@ namespace Chicane
 
     Renderer::Instance* Instance::getRenderer() const
     {
-        return m_renderer.get();
+        return m_renderer.instance.get();
     }
 
     Box::Engine& Instance::getBox()
     {
-        return m_box;
+        return m_systems.box;
     }
 
     const Box::Engine& Instance::getBox() const
     {
-        return m_box;
+        return m_systems.box;
     }
 
     bool Instance::hasKerb() const
     {
-        return static_cast<bool>(m_kerb);
+        return true;
     }
 
     Kerb::Engine& Instance::getKerb()
     {
-        if (!m_kerb)
-        {
-            Log::error("Kerb is not running");
-            std::abort();
-        }
-
-        return *m_kerb;
+        return m_systems.kerb;
     }
 
     const Kerb::Engine& Instance::getKerb() const
     {
-        if (!m_kerb)
-        {
-            Log::error("Kerb is not running");
-            std::abort();
-        }
-
-        return *m_kerb;
+        return m_systems.kerb;
     }
 
     Drift::Engine& Instance::getDrift()
     {
-        return m_drift;
+        return m_systems.drift;
     }
 
     const Drift::Engine& Instance::getDrift() const
     {
-        return m_drift;
+        return m_systems.drift;
     }
 
     bool Instance::hasScreech() const
     {
-        return static_cast<bool>(m_screech);
+        return true;
     }
 
-    Screech::Manager& Instance::getScreech()
+    Screech::Engine& Instance::getScreech()
     {
-        if (!m_screech)
-        {
-            Log::error("Screech is not running");
-            std::abort();
-        }
-
-        return *m_screech;
+        return m_systems.screech;
     }
 
-    const Screech::Manager& Instance::getScreech() const
+    const Screech::Engine& Instance::getScreech() const
     {
-        if (!m_screech)
-        {
-            Log::error("Screech is not running");
-            std::abort();
-        }
-
-        return *m_screech;
+        return m_systems.screech;
     }
 
     void Instance::addScriptView(Grid::View* inView)
@@ -1199,25 +1169,28 @@ namespace Chicane
             return;
         }
 
-        std::lock_guard<std::mutex> lock(m_scriptViewsMutex);
-        if (std::find(m_scriptViews.begin(), m_scriptViews.end(), inView) != m_scriptViews.end())
+        std::lock_guard<std::mutex> lock(m_grid.scriptMutex);
+        if (std::find(m_grid.scriptViews.begin(), m_grid.scriptViews.end(), inView) != m_grid.scriptViews.end())
         {
             return;
         }
 
-        m_scriptViews.push_back(inView);
+        m_grid.scriptViews.push_back(inView);
     }
 
     void Instance::removeScriptView(Grid::View* inView)
     {
-        std::lock_guard<std::mutex> lock(m_scriptViewsMutex);
-        m_scriptViews.erase(std::remove(m_scriptViews.begin(), m_scriptViews.end(), inView), m_scriptViews.end());
+        std::lock_guard<std::mutex> lock(m_grid.scriptMutex);
+        m_grid.scriptViews.erase(
+            std::remove(m_grid.scriptViews.begin(), m_grid.scriptViews.end(), inView),
+            m_grid.scriptViews.end()
+        );
     }
 
     void Instance::publishToViews(const Script::Event& inEvent)
     {
-        std::lock_guard<std::mutex> lock(m_scriptViewsMutex);
-        for (Grid::View* view : m_scriptViews)
+        std::lock_guard<std::mutex> lock(m_grid.scriptMutex);
+        for (Grid::View* view : m_grid.scriptViews)
         {
             if (view)
             {
@@ -1228,12 +1201,12 @@ namespace Chicane
 
     Smoke::Engine& Instance::getSmoke()
     {
-        return m_smoke;
+        return m_systems.smoke;
     }
 
     const Smoke::Engine& Instance::getSmoke() const
     {
-        return m_smoke;
+        return m_systems.smoke;
     }
 
     void Instance::bindWorld(Scene* inScene)
@@ -1253,46 +1226,46 @@ namespace Chicane
 
         shutdownRenderer();
 
-        m_window->setBackend(inBackend);
+        m_window.window->setBackend(inBackend);
     }
 
     void Instance::initWindow(const WindowSettings& inSettings)
     {
         if (!hasWindow())
         {
-            if (m_spawnParent)
+            if (m_window.spawnParent)
             {
-                m_window = m_spawnParent->spawn(inSettings);
+                m_window.window = m_window.spawnParent->spawn(inSettings);
             }
 
-            if (!m_window)
+            if (!m_window.window)
             {
-                m_window = Window::open(inSettings);
+                m_window.window = Window::open(inSettings);
             }
 
-            m_spawnParent = nullptr;
+            m_window.spawnParent = nullptr;
         }
 
         if (inSettings.position.x != 0 || inSettings.position.y != 0)
         {
-            m_window->setPosition(inSettings.position);
+            m_window.window->setPosition(inSettings.position);
         }
 
-        m_window->watchEvent(
+        m_window.window->watchEvent(
             [this](const WindowEvent& inEvent)
             {
                 if (std::shared_ptr<Grid::View> view = getView())
                 {
                     view->post(inEvent);
 
-                    if (m_window && !m_window->isFocused())
+                    if (m_window.window && !m_window.window->isFocused())
                     {
-                        m_window->setCursor(view->getPointer());
+                        m_window.window->setCursor(view->getPointer());
                     }
                 }
             }
         );
-        m_window->watchBackend(
+        m_window.window->watchBackend(
             [this](WindowBackend)
             {
                 if (Renderer::Instance* renderer = getRenderer())
@@ -1305,25 +1278,25 @@ namespace Chicane
 
     void Instance::initRenderer(const Renderer::Settings& inSettings)
     {
-        if (m_renderer || !hasWindow())
+        if (m_renderer.instance || !hasWindow())
         {
             return;
         }
 
-        m_renderer = std::make_unique<Renderer::Instance>();
-        m_renderer->init(inSettings);
-        m_renderer->setWindow(m_window.get());
+        m_renderer.instance = std::make_unique<Renderer::Instance>();
+        m_renderer.instance->init(inSettings);
+        m_renderer.instance->setWindow(m_window.window.get());
         snapshotRendererState();
     }
 
     void Instance::shutdownRenderer()
     {
-        if (!m_renderer)
+        if (!m_renderer.instance)
         {
             return;
         }
 
-        m_renderer->shutdown();
+        m_renderer.instance->shutdown();
     }
 
     void Instance::initModules(const std::vector<FileSystem::Path>& inModules)
@@ -1346,7 +1319,7 @@ namespace Chicane
 
     void Instance::uploadBoxAsset(const Box::Asset* inAsset)
     {
-        if (!inAsset || !m_renderer)
+        if (!inAsset || !m_renderer.instance)
         {
             return;
         }
@@ -1362,7 +1335,7 @@ namespace Chicane
                 data.mode      = Renderer::DrawPolyMode::Fill;
                 data.vertices  = polygon.vertices;
                 data.indices   = polygon.indices;
-                m_renderer->queuePoly(data);
+                m_renderer.instance->queuePoly(data);
             }
 
             return;
@@ -1380,7 +1353,7 @@ namespace Chicane
                 data.image         = texture->getFrame(i).lock();
                 data.mips          = texture->getMipChain(i);
                 data.bIsStreamable = true;
-                m_renderer->queueTexture(data);
+                m_renderer.instance->queueTexture(data);
             }
 
             return;
@@ -1417,7 +1390,7 @@ namespace Chicane
                         data.points.push_back(curve.end);
                     }
 
-                    m_renderer->queueGlyph(data);
+                    m_renderer.instance->queueGlyph(data);
                 }
             }
         }
@@ -1425,11 +1398,11 @@ namespace Chicane
 
     void Instance::initBox()
     {
-        m_boxSubscription        = m_box.watch([this](const Box::Asset* inAsset) { uploadBoxAsset(inAsset); });
-        m_boxPreviewSubscription = m_box.watchPreview(
+        m_boxSubscription        = m_systems.box.watch([this](const Box::Asset* inAsset) { uploadBoxAsset(inAsset); });
+        m_boxPreviewSubscription = m_systems.box.watchPreview(
             [this](const Box::AssetPreview* inPreview)
             {
-                if (!inPreview || !inPreview->image || !m_renderer)
+                if (!inPreview || !inPreview->image || !m_renderer.instance)
                 {
                     return;
                 }
@@ -1438,30 +1411,30 @@ namespace Chicane
                 data.reference     = inPreview->textureId();
                 data.image         = inPreview->image;
                 data.bIsStreamable = false;
-                m_renderer->queueTexture(data);
+                m_renderer.instance->queueTexture(data);
             }
         );
 
-        for (const Box::Asset* asset : m_box.getLoaded())
+        for (const Box::Asset* asset : m_systems.box.getLoaded())
         {
             uploadBoxAsset(asset);
         }
 
-        m_box.load(Box::Font::DEFAULT_SOURCE);
-        m_box.load(Box::Model::DEFAULT_SOURCE);
-        m_box.load(Box::Mesh::SPHERE_SOURCE);
-        m_box.load(Box::Texture::DEFAULT_SOURCE);
+        m_systems.box.load(Box::Font::DEFAULT_SOURCE);
+        m_systems.box.load(Box::Model::DEFAULT_SOURCE);
+        m_systems.box.load(Box::Mesh::SPHERE_SOURCE);
+        m_systems.box.load(Box::Texture::DEFAULT_SOURCE);
 
-        if (m_renderer)
+        if (m_renderer.instance)
         {
-            if (const Box::Model* model = m_box.load<Box::Model>(Box::Model::DEFAULT_SOURCE))
+            if (const Box::Model* model = m_systems.box.load<Box::Model>(Box::Model::DEFAULT_SOURCE))
             {
-                m_renderer->setFallbackPoly(model->getUniqueId(Box::Model::DEFAULT_REFERENCE));
+                m_renderer.instance->setFallbackPoly(model->getUniqueId(Box::Model::DEFAULT_REFERENCE));
             }
 
-            m_renderer->setFallbackTexture(Box::Texture::DEFAULT_REFERENCE);
+            m_renderer.instance->setFallbackTexture(Box::Texture::DEFAULT_REFERENCE);
             queueBoxPreviews();
-            m_renderer->uploadQueued();
+            m_renderer.instance->uploadQueued();
         }
     }
 
@@ -1471,42 +1444,33 @@ namespace Chicane
         m_boxPreviewSubscription.complete();
     }
 
-    void Instance::initEngines()
-    {
-        Kerb::init();
-        m_kerb    = std::make_unique<Kerb::Engine>();
-        m_screech = std::make_unique<Screech::Manager>();
-    }
-
     void Instance::shutdownEngines()
     {
-        m_kerb.reset();
-        m_screech.reset();
-        m_drift.clear();
-        m_smoke.clear();
-        Kerb::shutdown();
+        m_systems.screech.stop();
+        m_systems.drift.clear();
+        m_systems.smoke.clear();
     }
 
     void Instance::initScene()
     {
-        m_sceneThread = std::thread(&Instance::tickScene, this);
+        m_scene.thread = std::thread(&Instance::tickScene, this);
     }
 
     void Instance::shutdownScene()
     {
-        if (m_sceneThread.joinable())
+        if (m_scene.thread.joinable())
         {
-            m_sceneThread.join();
+            m_scene.thread.join();
         }
     }
 
     void Instance::dropScene()
     {
         std::shared_ptr<Scene> scene = getScene();
-        m_sceneStack.clear();
-        std::atomic_store_explicit(&m_scene, std::shared_ptr<Scene>(), std::memory_order_release);
-        m_sceneObservable.next(nullptr);
-        std::atomic_store(&m_publishedViewTargets, std::make_shared<const ViewTargetMap>());
+        m_scene.stack.clear();
+        std::atomic_store_explicit(&m_scene.scene, std::shared_ptr<Scene>(), std::memory_order_release);
+        m_scene.observable.next(nullptr);
+        std::atomic_store(&m_grid.viewTargets, std::make_shared<const InstanceViewTargetMap>());
 
         if (scene)
         {
@@ -1522,7 +1486,7 @@ namespace Chicane
     void Instance::tickScene()
     {
         bindOwner();
-        Tracer::sSetThreadName("Scene");
+        applyTracerThread("Scene");
 
         Telemetry telemetry = {};
 
@@ -1531,7 +1495,7 @@ namespace Chicane
             telemetry.start();
             try
             {
-                m_box.pump();
+                m_systems.box.pump();
 
                 std::shared_ptr<Scene> scene = getScene();
 
@@ -1543,16 +1507,16 @@ namespace Chicane
                     continue;
                 }
 
-                CH_TRACER_SCOPE_NAMED("Scene Loop");
+                CH_TRACER_SCOPE_SLICE("Runtime", "Scene", "Loop");
 
                 scene->claim();
                 scene->pumpEvents();
 
-                if (!isState(InstanceSystem::Physics, InstanceState::Paused) && m_kerb)
+                if (!isState(InstanceSystem::Physics, InstanceState::Paused))
                 {
                     m_telemetry.physics.start();
                     {
-                        m_kerb->tick(telemetry.frame.delta * 0.001f);
+                        m_systems.kerb.tick(telemetry.frame.delta * 0.001f);
                     }
                     m_telemetry.physics.end();
                 }
@@ -1561,7 +1525,7 @@ namespace Chicane
                 {
                     m_telemetry.animation.start();
                     {
-                        m_drift.tick(telemetry.frame.delta);
+                        m_systems.drift.tick(telemetry.frame.delta);
                     }
                     m_telemetry.animation.end();
                 }
@@ -1573,7 +1537,7 @@ namespace Chicane
                     if (!isState(InstanceSystem::Scene, InstanceState::Paused))
                     {
                         tickViewTargetScenes(scene.get(), telemetry.frame.delta);
-                        m_smoke.tick(telemetry.frame.delta * 0.001f);
+                        m_systems.smoke.tick(telemetry.frame.delta * 0.001f);
                     }
                 }
                 m_telemetry.scene.end();
@@ -1596,7 +1560,7 @@ namespace Chicane
 
     void Instance::tickViewTargetScenes(Scene* inHost, float inDelta)
     {
-        const std::shared_ptr<const ViewTargetMap> targets = std::atomic_load(&m_publishedViewTargets);
+        const std::shared_ptr<const InstanceViewTargetMap> targets = std::atomic_load(&m_grid.viewTargets);
         if (!targets)
         {
             return;
@@ -1633,7 +1597,7 @@ namespace Chicane
 
     Controller* Instance::windowController() const
     {
-        Window* window = m_window.get();
+        Window* window = m_window.window.get();
         if (!window)
         {
             return nullptr;
@@ -1660,7 +1624,7 @@ namespace Chicane
             return controller;
         }
 
-        for (auto it = m_sceneStack.rbegin(); it != m_sceneStack.rend(); ++it)
+        for (auto it = m_scene.stack.rbegin(); it != m_scene.stack.rend(); ++it)
         {
             if (Controller* controller = fromScene(*it))
             {
@@ -1678,11 +1642,11 @@ namespace Chicane
             return;
         }
 
-        CH_TRACER_SCOPE_NAMED("Scene Commands");
+        CH_TRACER_SCOPE_SLICE("Runtime", "Scene", "Commands");
 
-        const std::size_t index = m_sceneWriteIndex.load(std::memory_order_relaxed);
+        const std::size_t index = m_scene.writeIndex.load(std::memory_order_relaxed);
 
-        Renderer::DrawPoly3DCommand& command = m_sceneCommandBuffers.at(index);
+        Renderer::DrawPoly3DCommand& command = m_scene.commandBuffers.at(index);
         command.clear();
 
         CCamera*                    activeCamera       = nullptr;
@@ -1902,7 +1866,7 @@ namespace Chicane
 
             Renderer::DrawSkyData data;
             data.reference  = asset->getFilepath();
-            data.model      = resolveModelDrawId(m_box, asset->getModel());
+            data.model      = resolveModelDrawId(m_systems.box, asset->getModel());
             data.kind       = asset->getKind() == Box::SkyKind::Panorama ? Renderer::DrawSkyKind::Panorama
                                                                          : Renderer::DrawSkyKind::Cube;
             data.exposure   = sky->getExposure();
@@ -1916,7 +1880,7 @@ namespace Chicane
             command.sky = data;
         }
 
-        for (const Smoke::Particle& particle : m_smoke.getParticles())
+        for (const Smoke::Particle& particle : m_systems.smoke.getParticles())
         {
             Renderer::DrawParticle draw;
             draw.positionRotation = Vec4(particle.position, particle.rotation);
@@ -1985,7 +1949,7 @@ namespace Chicane
                     continue;
                 }
 
-                const Box::Model* model = m_box.load<Box::Model>(asset->getModel().getSource());
+                const Box::Model* model = m_systems.box.load<Box::Model>(asset->getModel().getSource());
                 if (!model)
                 {
                     continue;
@@ -2050,7 +2014,7 @@ namespace Chicane
 
         std::vector<std::pair<String, InstanceViewTargetBinding>> requests;
         {
-            const std::shared_ptr<const ViewTargetMap> targets = std::atomic_load(&m_publishedViewTargets);
+            const std::shared_ptr<const InstanceViewTargetMap> targets = std::atomic_load(&m_grid.viewTargets);
             requests.reserve(targets->size());
             for (const auto& [name, binding] : *targets)
             {
@@ -2058,7 +2022,7 @@ namespace Chicane
             }
         }
 
-        std::vector<Renderer::ViewTargetCommand>& views = m_viewTargetBuffers.at(index);
+        std::vector<Renderer::ViewTargetCommand>& views = m_scene.viewTargetBuffers.at(index);
         views.clear();
 
         std::vector<std::pair<String, InstanceViewTargetBinding>> pending;
@@ -2132,7 +2096,7 @@ namespace Chicane
 
                         Renderer::DrawSkyData data;
                         data.reference  = asset->getFilepath();
-                        data.model      = resolveModelDrawId(m_box, asset->getModel());
+                        data.model      = resolveModelDrawId(m_systems.box, asset->getModel());
                         data.kind       = asset->getKind() == Box::SkyKind::Panorama ? Renderer::DrawSkyKind::Panorama
                                                                                      : Renderer::DrawSkyKind::Cube;
                         data.exposure   = sky->getExposure();
@@ -2159,9 +2123,13 @@ namespace Chicane
             views.push_back(std::move(draw));
         }
 
-        m_sceneReadIndex.store(index, std::memory_order_release);
-        m_sceneWriteIndex.store(
-            nextSceneWriteIndex(index, m_sceneBusyIndex.load(std::memory_order_acquire), m_sceneCommandBuffers.size()),
+        m_scene.readIndex.store(index, std::memory_order_release);
+        m_scene.writeIndex.store(
+            nextSceneWriteIndex(
+                index,
+                m_scene.busyIndex.load(std::memory_order_acquire),
+                m_scene.commandBuffers.size()
+            ),
             std::memory_order_relaxed
         );
     }
@@ -2173,8 +2141,8 @@ namespace Chicane
             return;
         }
 
-        const std::shared_ptr<const ViewTargetMap> current = std::atomic_load(&m_publishedViewTargets);
-        ViewTargetMap                              next    = *current;
+        const std::shared_ptr<const InstanceViewTargetMap> current = std::atomic_load(&m_grid.viewTargets);
+        InstanceViewTargetMap                              next    = *current;
         if (!inView)
         {
             next.erase(inName);
@@ -2185,7 +2153,7 @@ namespace Chicane
             next[inName].world = inWorld;
         }
 
-        std::atomic_store(&m_publishedViewTargets, std::make_shared<const ViewTargetMap>(std::move(next)));
+        std::atomic_store(&m_grid.viewTargets, std::make_shared<const InstanceViewTargetMap>(std::move(next)));
     }
 
     CView* Instance::getViewTargetView(const String& inName) const
@@ -2195,8 +2163,8 @@ namespace Chicane
             return nullptr;
         }
 
-        const std::shared_ptr<const ViewTargetMap> targets = std::atomic_load(&m_publishedViewTargets);
-        const auto                                 found   = targets->find(inName);
+        const std::shared_ptr<const InstanceViewTargetMap> targets = std::atomic_load(&m_grid.viewTargets);
+        const auto                                         found   = targets->find(inName);
         if (found == targets->end())
         {
             return nullptr;
@@ -2227,28 +2195,28 @@ namespace Chicane
     {
         watchView([&](std::shared_ptr<Grid::View> inView) { importViewAssets(inView); });
 
-        m_viewThread = std::thread(&Instance::tickUI, this);
+        m_grid.thread = std::thread(&Instance::tickUI, this);
     }
 
     void Instance::shutdownUI()
     {
-        if (m_viewThread.joinable())
+        if (m_grid.thread.joinable())
         {
-            m_viewThread.join();
+            m_grid.thread.join();
         }
     }
 
     void Instance::tickUI()
     {
         bindOwner();
-        Tracer::sSetThreadName("UI");
+        applyTracerThread("UI");
 
         Time::Point lastTick = Time::Clock::now();
 
         while (m_bIsRunning)
         {
-            m_box.pump();
-            m_box.pumpPreview();
+            m_systems.box.pump();
+            m_systems.box.pumpPreview();
 
             std::shared_ptr<Grid::View> view = getView();
             if (!view)
@@ -2263,7 +2231,7 @@ namespace Chicane
             const float       delta = std::min(Time::sMiliseconds(now - lastTick), 100.0f);
             lastTick                = now;
 
-            CH_TRACER_SCOPE_NAMED("UI Loop");
+            CH_TRACER_SCOPE_SLICE("UI", "Loop", "Tick");
 
             m_telemetry.ui.start();
 
@@ -2273,14 +2241,26 @@ namespace Chicane
                 if (view)
                 {
                     view->setAdvanceTicks(bAdvanceTicks);
-                    view->pumpEvents();
-                    view->setSize(m_window ? m_window->getSize() : getRendererResolution());
+                    {
+                        CH_TRACER_SCOPE_SLICE("UI", "Loop", "Events");
+                        view->pumpEvents();
+                    }
+                    {
+                        CH_TRACER_SCOPE_SLICE("UI", "Loop", "Size");
+                        view->setSize(m_window.window ? m_window.window->getSize() : getRendererResolution());
+                    }
                     view->tick(bAdvanceTicks ? delta : 0.0f);
-                    snapshotScreenViewport(view);
-                    buildUICommands(view, m_viewCommandBuffers, m_viewDrawables, m_viewWriteIndex, m_viewReadIndex);
+                    {
+                        CH_TRACER_SCOPE_SLICE("UI", "Loop", "Screen");
+                        snapshotScreenViewport(view);
+                    }
+                    buildUICommands(view, m_grid.commandBuffers, m_grid.drawables, m_grid.writeIndex, m_grid.readIndex);
                 }
 
-                snapshotViewTargets();
+                {
+                    CH_TRACER_SCOPE_SLICE("UI", "Loop", "Targets");
+                    snapshotViewTargets();
+                }
             }
             catch (const std::exception& exception)
             {
@@ -2344,7 +2324,7 @@ namespace Chicane
 
             case Grid::StyleImportType::Font:
             case Grid::StyleImportType::Texture:
-                m_box.load(FileSystem::Path(import.location.value));
+                m_systems.box.load(FileSystem::Path(import.location.value));
 
                 break;
 
@@ -2427,10 +2407,10 @@ namespace Chicane
             };
         }
 
-        m_screenViewportX.store(position.x, std::memory_order_relaxed);
-        m_screenViewportY.store(position.y, std::memory_order_relaxed);
-        m_screenViewportWidth.store(size.x, std::memory_order_relaxed);
-        m_screenViewportHeight.store(size.y, std::memory_order_relaxed);
+        m_grid.screenX.store(position.x, std::memory_order_relaxed);
+        m_grid.screenY.store(position.y, std::memory_order_relaxed);
+        m_grid.screenWidth.store(size.x, std::memory_order_relaxed);
+        m_grid.screenHeight.store(size.y, std::memory_order_relaxed);
     }
 
     void Instance::collectViewportSizes(
@@ -2485,8 +2465,8 @@ namespace Chicane
 
     void Instance::applyViewTargetSizes(const std::map<String, std::pair<std::uint32_t, std::uint32_t>>& inSizes)
     {
-        const std::shared_ptr<const ViewTargetMap> current = std::atomic_load(&m_publishedViewTargets);
-        ViewTargetMap                              next    = *current;
+        const std::shared_ptr<const InstanceViewTargetMap> current = std::atomic_load(&m_grid.viewTargets);
+        InstanceViewTargetMap                              next    = *current;
         for (auto& [name, binding] : next)
         {
             const auto found = inSizes.find(name);
@@ -2503,7 +2483,7 @@ namespace Chicane
             }
         }
 
-        std::atomic_store(&m_publishedViewTargets, std::make_shared<const ViewTargetMap>(std::move(next)));
+        std::atomic_store(&m_grid.viewTargets, std::make_shared<const InstanceViewTargetMap>(std::move(next)));
     }
 
     void Instance::buildUICommands(
@@ -2519,7 +2499,7 @@ namespace Chicane
             return;
         }
 
-        CH_TRACER_SCOPE_NAMED("UI Commands");
+        CH_TRACER_SCOPE_SLICE("UI", "Commands", "Build");
 
         const std::size_t index = ioWriteIndex.load(std::memory_order_relaxed);
 
@@ -2528,208 +2508,302 @@ namespace Chicane
 
         const Vec2& viewSize = inView->getSize();
 
-        inView->collectDrawables(ioDrawables);
-
-        for (Grid::Component* component : ioDrawables)
         {
-            const Bounds2D& clip = component->getOverflowClip();
-            Bounds2D        draw = component->getDrawBounds();
-            const float     blur = component->getFilterBlur();
+            CH_TRACER_SCOPE_SLICE("UI", "Commands", "Collect");
+            inView->collectDrawables(ioDrawables);
+        }
 
-            if (blur > 0.0f)
+        {
+            CH_TRACER_SCOPE_SLICE("UI", "Commands", "Fills");
+            for (Grid::Component* component : ioDrawables)
             {
-                const float halo = blur * 3.0f;
+                const Bounds2D& clip = component->getOverflowClip();
+                Bounds2D        draw = component->getDrawBounds();
+                const float     blur = component->getFilterBlur();
 
-                draw.left -= halo;
-                draw.top -= halo;
-                draw.right += halo;
-                draw.bottom += halo;
-            }
-
-            if (clip.isEmpty() || !draw.overlaps(clip))
-            {
-                continue;
-            }
-
-            const Grid::Primitive& primitive    = component->getPrimitive();
-            const Grid::Style&     style        = component->getStyle();
-            const Vec2             size         = component->getSize();
-            const Mat3             paint        = component->getPaintMatrix();
-            const Vec2             visualCenter = component->getVisualCenter();
-            const Vec3             mapped       = paint * Vec3(visualCenter.x, visualCenter.y, 1.0f);
-
-            Renderer::DrawPoly2DCommandFill subcommand;
-            subcommand.polygon         = primitive.reference;
-            subcommand.vertices        = primitive.getSharedVertices();
-            subcommand.indices         = primitive.getSharedIndices();
-            subcommand.instance.view   = viewSize;
-            subcommand.instance.scale  = component->getScale();
-            subcommand.instance.size   = size;
-            subcommand.instance.offset = Vec2::sZero();
-            subcommand.instance
-                .position = {mapped.x - (size.x * 0.5f), mapped.y - (size.y * 0.5f), component->getDepth()};
-            subcommand.instance.transformX = {paint[0][0], paint[0][1]};
-            subcommand.instance.transformY = {paint[1][0], paint[1][1]};
-            subcommand.instance.clip       = {clip.left, clip.top, clip.right, clip.bottom};
-            component->getPaintRadius(subcommand.instance.radiusX, subcommand.instance.radiusY);
-            component->getOverflowRoundClips(
-                subcommand.instance.innerClip,
-                subcommand.instance.innerClipRadiusX,
-                subcommand.instance.innerClipRadiusY,
-                subcommand.instance.outerClip,
-                subcommand.instance.outerClipRadiusX,
-                subcommand.instance.outerClipRadiusY
-            );
-            const String backgroundImage = style.background.image.getRaw();
-            const bool   bImageGradient  = Grid::StyleGradient::sIsDeclaration(backgroundImage);
-            const bool   bColorGradient  = Grid::StyleGradient::sIsDeclaration(style.background.color.getRaw());
-
-            subcommand.bHasTexture = !backgroundImage.isEmpty() && !bImageGradient;
-            subcommand.texture     = subcommand.bHasTexture ? backgroundImage : Renderer::Draw::InvalidReference;
-
-            subcommand.glyph        = primitive.glyph;
-            subcommand.glyphOutline = primitive.getSharedOutline();
-            subcommand.glyphMin     = primitive.outlineMin;
-            subcommand.glyphMax     = primitive.outlineMax;
-
-            subcommand.instance.dilation     = primitive.dilation;
-            subcommand.instance.filterBlur   = blur;
-            subcommand.instance.backdropBlur = style.backdrop.blur.get();
-            subcommand.instance.color        = style.background.color.get();
-
-            const float opacity = component->getOpacity();
-
-            auto applyGradient = [](Renderer::DrawPoly2DCommandFill& outFill, const Grid::StyleGradient& inGradient)
-            {
-                if (!inGradient.isActive())
+                if (blur > 0.0f)
                 {
-                    return;
+                    const float halo = blur * 3.0f;
+
+                    draw.left -= halo;
+                    draw.top -= halo;
+                    draw.right += halo;
+                    draw.bottom += halo;
                 }
 
-                const std::uint32_t count = static_cast<std::uint32_t>(
-                    std::min(inGradient.stops.size(), static_cast<std::size_t>(Grid::StyleGradient::MAX_STOPS))
+                if (clip.isEmpty() || !draw.overlaps(clip))
+                {
+                    continue;
+                }
+
+                const Grid::Primitive& primitive    = component->getPrimitive();
+                const Grid::Style&     style        = component->getStyle();
+                const Vec2             size         = component->getSize();
+                const Mat3             paint        = component->getPaintMatrix();
+                const Vec2             visualCenter = component->getVisualCenter();
+                const Vec3             mapped       = paint * Vec3(visualCenter.x, visualCenter.y, 1.0f);
+
+                Renderer::DrawPoly2DCommandFill subcommand;
+                subcommand.polygon         = primitive.reference;
+                subcommand.vertices        = primitive.getSharedVertices();
+                subcommand.indices         = primitive.getSharedIndices();
+                subcommand.instance.view   = viewSize;
+                subcommand.instance.scale  = component->getScale();
+                subcommand.instance.size   = size;
+                subcommand.instance.offset = Vec2::sZero();
+                subcommand.instance
+                    .position = {mapped.x - (size.x * 0.5f), mapped.y - (size.y * 0.5f), component->getDepth()};
+                subcommand.instance.transformX = {paint[0][0], paint[0][1]};
+                subcommand.instance.transformY = {paint[1][0], paint[1][1]};
+                subcommand.instance.clip       = {clip.left, clip.top, clip.right, clip.bottom};
+                component->getPaintRadius(subcommand.instance.radiusX, subcommand.instance.radiusY);
+                component->getOverflowRoundClips(
+                    subcommand.instance.innerClip,
+                    subcommand.instance.innerClipRadiusX,
+                    subcommand.instance.innerClipRadiusY,
+                    subcommand.instance.outerClip,
+                    subcommand.instance.outerClipRadiusX,
+                    subcommand.instance.outerClipRadiusY
                 );
+                const String backgroundImage = style.background.image.getRaw();
+                const bool   bImageGradient  = Grid::StyleGradient::sIsDeclaration(backgroundImage);
+                const bool   bColorGradient  = Grid::StyleGradient::sIsDeclaration(style.background.color.getRaw());
 
-                outFill.instance.gradientType      = static_cast<std::int32_t>(inGradient.type);
-                outFill.instance.gradientStopCount = static_cast<std::int32_t>(count);
-                outFill.instance.gradientAxis      = inGradient.axis;
+                subcommand.bHasTexture = !backgroundImage.isEmpty() && !bImageGradient;
+                subcommand.texture     = subcommand.bHasTexture ? backgroundImage : Renderer::Draw::InvalidReference;
 
-                float offsets[Grid::StyleGradient::MAX_STOPS] = {};
-                for (std::uint32_t i = 0; i < count; i++)
+                subcommand.glyph        = primitive.glyph;
+                subcommand.glyphOutline = primitive.getSharedOutline();
+                subcommand.glyphMin     = primitive.outlineMin;
+                subcommand.glyphMax     = primitive.outlineMax;
+
+                subcommand.instance.dilation     = primitive.dilation;
+                subcommand.instance.filterBlur   = blur;
+                subcommand.instance.backdropBlur = style.backdrop.blur.get();
+                subcommand.instance.color        = style.background.color.get();
+
+                const float opacity = component->getOpacity();
+
+                auto applyGradient = [](Renderer::DrawPoly2DCommandFill& outFill, const Grid::StyleGradient& inGradient)
                 {
-                    outFill.instance.gradientStops[i] = inGradient.stops.at(i).color;
-                    offsets[i]                        = inGradient.stops.at(i).offset;
-                }
-
-                outFill.instance.gradientOffsets0 = Vec4(offsets[0], offsets[1], offsets[2], offsets[3]);
-                outFill.instance.gradientOffsets1 = Vec4(offsets[4], offsets[5], offsets[6], offsets[7]);
-
-                if (count > 0)
-                {
-                    outFill.instance.color = outFill.instance.gradientStops[0];
-                }
-            };
-
-            auto applyOpacity = [opacity](Renderer::DrawPoly2DCommandFill& outFill)
-            {
-                outFill.instance.color.a = (outFill.bHasTexture ? 255.0f : outFill.instance.color.a) * opacity;
-
-                if (outFill.instance.gradientStopCount > 0)
-                {
-                    for (std::int32_t i = 0; i < outFill.instance.gradientStopCount; i++)
+                    if (!inGradient.isActive())
                     {
-                        outFill.instance.gradientStops[i].a *= opacity;
+                        return;
+                    }
+
+                    const std::uint32_t count = static_cast<std::uint32_t>(
+                        std::min(inGradient.stops.size(), static_cast<std::size_t>(Grid::StyleGradient::MAX_STOPS))
+                    );
+
+                    outFill.instance.gradientType      = static_cast<std::int32_t>(inGradient.type);
+                    outFill.instance.gradientStopCount = static_cast<std::int32_t>(count);
+                    outFill.instance.gradientAxis      = inGradient.axis;
+
+                    float offsets[Grid::StyleGradient::MAX_STOPS] = {};
+                    for (std::uint32_t i = 0; i < count; i++)
+                    {
+                        outFill.instance.gradientStops[i] = inGradient.stops.at(i).color;
+                        offsets[i]                        = inGradient.stops.at(i).offset;
+                    }
+
+                    outFill.instance.gradientOffsets0 = Vec4(offsets[0], offsets[1], offsets[2], offsets[3]);
+                    outFill.instance.gradientOffsets1 = Vec4(offsets[4], offsets[5], offsets[6], offsets[7]);
+
+                    if (count > 0)
+                    {
+                        outFill.instance.color = outFill.instance.gradientStops[0];
+                    }
+                };
+
+                auto applyOpacity = [opacity](Renderer::DrawPoly2DCommandFill& outFill)
+                {
+                    outFill.instance.color.a = (outFill.bHasTexture ? 255.0f : outFill.instance.color.a) * opacity;
+
+                    if (outFill.instance.gradientStopCount > 0)
+                    {
+                        for (std::int32_t i = 0; i < outFill.instance.gradientStopCount; i++)
+                        {
+                            outFill.instance.gradientStops[i].a *= opacity;
+                        }
+                    }
+                };
+
+                auto stripOverlay = [](Renderer::DrawPoly2DCommandFill& outFill)
+                {
+                    outFill.bHasTexture                = false;
+                    outFill.texture                    = Renderer::Draw::InvalidReference;
+                    outFill.instance.backdropBlur      = 0.0f;
+                    outFill.instance.borderWidth       = Vec4::sZero();
+                    outFill.instance.borderColorTop    = Vec4::sZero();
+                    outFill.instance.borderColorRight  = Vec4::sZero();
+                    outFill.instance.borderColorBottom = Vec4::sZero();
+                    outFill.instance.borderColorLeft   = Vec4::sZero();
+                };
+
+                subcommand.instance.borderWidth = style.border.paintedWidths();
+
+                auto borderColor = [&](const auto& inProperty) -> Vec4
+                {
+                    Vec4 result = inProperty.getRaw().isEmpty() ? style.foregroundColor.get() : inProperty.get();
+                    result.a *= component->getOpacity();
+
+                    return result;
+                };
+
+                subcommand.instance.borderColorTop    = borderColor(style.border.colorTop);
+                subcommand.instance.borderColorRight  = borderColor(style.border.colorRight);
+                subcommand.instance.borderColorBottom = borderColor(style.border.colorBottom);
+                subcommand.instance.borderColorLeft   = borderColor(style.border.colorLeft);
+
+                const Grid::StyleGradient::List&        gradients = style.background.gradients;
+                std::vector<const Grid::StyleGradient*> layers;
+                layers.reserve(gradients.size());
+                for (const Grid::StyleGradient& layer : gradients)
+                {
+                    if (layer.isActive())
+                    {
+                        layers.push_back(&layer);
                     }
                 }
-            };
 
-            auto stripOverlay = [](Renderer::DrawPoly2DCommandFill& outFill)
-            {
-                outFill.bHasTexture                = false;
-                outFill.texture                    = Renderer::Draw::InvalidReference;
-                outFill.instance.backdropBlur      = 0.0f;
-                outFill.instance.borderWidth       = Vec4::sZero();
-                outFill.instance.borderColorTop    = Vec4::sZero();
-                outFill.instance.borderColorRight  = Vec4::sZero();
-                outFill.instance.borderColorBottom = Vec4::sZero();
-                outFill.instance.borderColorLeft   = Vec4::sZero();
-            };
+                const bool bShouldPaintSolid = !bColorGradient && style.background.color.get().a > 0.0f;
 
-            subcommand.instance.borderWidth = style.border.paintedWidths();
+                const bool bIsLayersEmpty = static_cast<bool>(layers.empty());
 
-            auto borderColor = [&](const auto& inProperty) -> Vec4
-            {
-                Vec4 result = inProperty.getRaw().isEmpty() ? style.foregroundColor.get() : inProperty.get();
-                result.a *= component->getOpacity();
-
-                return result;
-            };
-
-            subcommand.instance.borderColorTop    = borderColor(style.border.colorTop);
-            subcommand.instance.borderColorRight  = borderColor(style.border.colorRight);
-            subcommand.instance.borderColorBottom = borderColor(style.border.colorBottom);
-            subcommand.instance.borderColorLeft   = borderColor(style.border.colorLeft);
-
-            const Grid::StyleGradient::List&        gradients = style.background.gradients;
-            std::vector<const Grid::StyleGradient*> layers;
-            layers.reserve(gradients.size());
-            for (const Grid::StyleGradient& layer : gradients)
-            {
-                if (layer.isActive())
+                if (bIsLayersEmpty)
                 {
-                    layers.push_back(&layer);
-                }
-            }
-
-            const bool bShouldPaintSolid = !bColorGradient && style.background.color.get().a > 0.0f;
-
-            const bool bIsLayersEmpty = static_cast<bool>(layers.empty());
-
-            if (bIsLayersEmpty)
-            {
-                applyOpacity(subcommand);
-                command.fills.emplace_back(std::move(subcommand));
-            }
-
-            if (!bIsLayersEmpty)
-            {
-                if (bShouldPaintSolid)
-                {
-                    Renderer::DrawPoly2DCommandFill fill = subcommand;
-                    fill.bHasTexture                     = false;
-                    fill.texture                         = Renderer::Draw::InvalidReference;
-                    fill.instance.gradientType           = 0;
-                    fill.instance.gradientStopCount      = 0;
-                    stripOverlay(fill);
-                    applyOpacity(fill);
-                    command.fills.emplace_back(std::move(fill));
+                    applyOpacity(subcommand);
+                    command.fills.emplace_back(std::move(subcommand));
                 }
 
-                for (int i = static_cast<int>(layers.size()) - 1; i >= 0; i--)
+                if (!bIsLayersEmpty)
                 {
-                    Renderer::DrawPoly2DCommandFill fill = subcommand;
-                    fill.bHasTexture                     = false;
-                    fill.texture                         = Renderer::Draw::InvalidReference;
-                    applyGradient(fill, *layers.at(static_cast<std::size_t>(i)));
-
-                    if (i > 0)
+                    if (bShouldPaintSolid)
                     {
+                        Renderer::DrawPoly2DCommandFill fill = subcommand;
+                        fill.bHasTexture                     = false;
+                        fill.texture                         = Renderer::Draw::InvalidReference;
+                        fill.instance.gradientType           = 0;
+                        fill.instance.gradientStopCount      = 0;
                         stripOverlay(fill);
+                        applyOpacity(fill);
+                        command.fills.emplace_back(std::move(fill));
                     }
 
-                    applyOpacity(fill);
-                    command.fills.emplace_back(std::move(fill));
+                    for (int i = static_cast<int>(layers.size()) - 1; i >= 0; i--)
+                    {
+                        Renderer::DrawPoly2DCommandFill fill = subcommand;
+                        fill.bHasTexture                     = false;
+                        fill.texture                         = Renderer::Draw::InvalidReference;
+                        applyGradient(fill, *layers.at(static_cast<std::size_t>(i)));
+
+                        if (i > 0)
+                        {
+                            stripOverlay(fill);
+                        }
+
+                        applyOpacity(fill);
+                        command.fills.emplace_back(std::move(fill));
+                    }
                 }
             }
         }
 
-        // Sort draw order by z-index
-        std::stable_sort(
-            command.fills.begin(),
-            command.fills.end(),
-            [](const Renderer::DrawPoly2DCommandFill& inLeft, const Renderer::DrawPoly2DCommandFill& inRight)
-            { return inLeft.instance.position.z < inRight.instance.position.z; }
-        );
+        {
+            CH_TRACER_SCOPE_SLICE("UI", "Commands", "Sort");
+            std::stable_sort(
+                command.fills.begin(),
+                command.fills.end(),
+                [](const Renderer::DrawPoly2DCommandFill& inLeft, const Renderer::DrawPoly2DCommandFill& inRight)
+                { return inLeft.instance.position.z < inRight.instance.position.z; }
+            );
+        }
+
+        auto fillBatchKey = [](const Renderer::DrawPoly2DCommandFill& inFill) -> std::uint64_t
+        {
+            const String& key = !inFill.polygon.isEmpty() ? inFill.polygon : inFill.glyph;
+            if (key.isEmpty())
+            {
+                return 0;
+            }
+
+            return static_cast<std::uint64_t>(std::hash<String>{}(key));
+        };
+
+        auto fillBoundsOverlap = [](const Renderer::DrawPoly2DCommandFill& inLeft,
+                                    const Renderer::DrawPoly2DCommandFill& inRight) -> bool
+        {
+            const float leftA   = inLeft.instance.position.x;
+            const float topA    = inLeft.instance.position.y;
+            const float rightA  = leftA + std::max(inLeft.instance.size.x, inLeft.instance.scale.x);
+            const float bottomA = topA + std::max(inLeft.instance.size.y, inLeft.instance.scale.y);
+            const float leftB   = inRight.instance.position.x;
+            const float topB    = inRight.instance.position.y;
+            const float rightB  = leftB + std::max(inRight.instance.size.x, inRight.instance.scale.x);
+            const float bottomB = topB + std::max(inRight.instance.size.y, inRight.instance.scale.y);
+
+            return leftA < rightB && rightA > leftB && topA < bottomB && bottomA > topB;
+        };
+
+        {
+            CH_TRACER_SCOPE_SLICE("UI", "Commands", "Batch");
+
+            Renderer::DrawPoly2DCommandFill::List rebuilt;
+            rebuilt.reserve(command.fills.size());
+
+            std::unordered_map<std::uint64_t, std::size_t> lastIndex;
+            lastIndex.reserve(command.fills.size());
+
+            for (Renderer::DrawPoly2DCommandFill& fill : command.fills)
+            {
+                const bool          bHasKey = !fill.polygon.isEmpty() || !fill.glyph.isEmpty();
+                const std::uint64_t key     = bHasKey ? fillBatchKey(fill) : 0;
+                if (!bHasKey)
+                {
+                    rebuilt.emplace_back(std::move(fill));
+                    continue;
+                }
+
+                const auto found = lastIndex.find(key);
+                if (found == lastIndex.end() || found->second + 1 == rebuilt.size())
+                {
+                    lastIndex[key] = rebuilt.size();
+                    rebuilt.emplace_back(std::move(fill));
+                    continue;
+                }
+
+                const std::size_t last     = found->second;
+                bool              bBlocked = false;
+                for (std::size_t k = last + 1; k < rebuilt.size(); k++)
+                {
+                    if (fillBoundsOverlap(fill, rebuilt.at(k)))
+                    {
+                        bBlocked = true;
+                        break;
+                    }
+                }
+
+                if (bBlocked)
+                {
+                    lastIndex[key] = rebuilt.size();
+                    rebuilt.emplace_back(std::move(fill));
+                    continue;
+                }
+
+                rebuilt.insert(rebuilt.begin() + static_cast<std::ptrdiff_t>(last + 1), std::move(fill));
+                lastIndex[key] = last + 1;
+
+                for (auto& [otherKey, index] : lastIndex)
+                {
+                    if (index > last && otherKey != key)
+                    {
+                        index++;
+                    }
+                }
+            }
+
+            command.fills.swap(rebuilt);
+        }
 
         ioReadIndex.store(index, std::memory_order_release);
         ioWriteIndex.store(1 - index, std::memory_order_relaxed);

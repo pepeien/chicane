@@ -19,6 +19,7 @@
 #include <Chicane/Core/Reflection/Type/Field/Acessor.hpp>
 #include <Chicane/Core/Reflection/Type/Info.hpp>
 #include <Chicane/Core/Reflection/Type/Registry.hpp>
+#include <Chicane/Core/Tracer.hpp>
 #include <Chicane/Core/Window.hpp>
 #include <Chicane/Grid/Component/Container.hpp>
 #include <Chicane/Grid/Component/Viewport.hpp>
@@ -77,7 +78,7 @@ namespace Editor
               m_pawnSubscription({}),
               m_windowSubscription({})
         {
-            m_tag = Chicane::Grid::Dock::TAG_ID;
+            m_properties.tag = Chicane::Grid::Dock::TAG_ID;
             markStyleDirty();
             bindCursor();
             bindPlayCursor();
@@ -286,6 +287,11 @@ namespace Editor
                         return;
                     }
 
+                    if (m_bIsLeft)
+                    {
+                        return;
+                    }
+
                     m_bIsLeft = true;
 
                     if (Chicane::Controller* controller = Tool::sInstance().getController())
@@ -462,6 +468,8 @@ namespace Editor
 
         void Viewport::onTick(float)
         {
+            CH_TRACER_SCOPE_SLICE("Editor", "Viewport", "Tick");
+
             syncSessionView();
 
             HomeView*        view = home();
@@ -471,7 +479,10 @@ namespace Editor
                 syncViewPreview(item);
             }
 
-            refreshAttributes();
+            {
+                CH_TRACER_SCOPE_SLICE("Editor", "Viewport", "Attributes");
+                refreshAttributes();
+            }
 
             std::shared_ptr<Scene> scene = asEditorScene(workspaceScene(view));
             if (!scene)
@@ -485,13 +496,34 @@ namespace Editor
                 return;
             }
 
-            translateState = gizmo->getType() == GizmoType::Translation ? HomeView::STATE_ACTIVE : HomeView::STATE_IDLE;
-            rotateState    = gizmo->getType() == GizmoType::Rotation ? HomeView::STATE_ACTIVE : HomeView::STATE_IDLE;
-            scaleState     = gizmo->getType() == GizmoType::Scale ? HomeView::STATE_ACTIVE : HomeView::STATE_IDLE;
+            const Chicane::String nextTranslate =
+                gizmo->getType() == GizmoType::Translation ? HomeView::STATE_ACTIVE : HomeView::STATE_IDLE;
+            const Chicane::String nextRotate =
+                gizmo->getType() == GizmoType::Rotation ? HomeView::STATE_ACTIVE : HomeView::STATE_IDLE;
+            const Chicane::String nextScale =
+                gizmo->getType() == GizmoType::Scale ? HomeView::STATE_ACTIVE : HomeView::STATE_IDLE;
+            if (!translateState.equals(nextTranslate))
+            {
+                translateState = nextTranslate;
+            }
+            if (!rotateState.equals(nextRotate))
+            {
+                rotateState = nextRotate;
+            }
+            if (!scaleState.equals(nextScale))
+            {
+                scaleState = nextScale;
+            }
         }
 
         bool Viewport::isViewportAt(const Chicane::Vec2& inLocation) const
         {
+            const Chicane::Bounds2D viewportRect = Tool::sInstance().getViewportRect();
+            if (!viewportRect.isEmpty())
+            {
+                return viewportRect.contains(inLocation);
+            }
+
             HomeView* view = home();
             if (!view)
             {
@@ -543,20 +575,23 @@ namespace Editor
                 return;
             }
 
-            Chicane::Bounds2D         viewportRect = Tool::sInstance().getViewportRect();
-            Chicane::Grid::Component* hit          = view->getHitAt(inLocation);
-            for (Chicane::Grid::Component* node = hit; node != nullptr; node = node->getParent())
+            Chicane::Bounds2D viewportRect = Tool::sInstance().getViewportRect();
+            if (viewportRect.isEmpty())
             {
-                if (node->getTag().equals(Chicane::Grid::Viewport::TAG_ID))
+                Chicane::Grid::Component* hit = view->getHitAt(inLocation);
+                for (Chicane::Grid::Component* node = hit; node != nullptr; node = node->getParent())
                 {
-                    viewportRect = node->getDrawBounds();
+                    if (node->getTag().equals(Chicane::Grid::Viewport::TAG_ID))
+                    {
+                        viewportRect = node->getDrawBounds();
 
-                    break;
-                }
+                        break;
+                    }
 
-                if (node->isRoot())
-                {
-                    break;
+                    if (node->isRoot())
+                    {
+                        break;
+                    }
                 }
             }
 

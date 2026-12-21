@@ -6,6 +6,7 @@
 
 #include "Chicane/Grid.hpp"
 #include "Chicane/Grid/Component/Container.hpp"
+#include "Chicane/Grid/Component/Input/Flags.hpp"
 
 namespace Chicane
 {
@@ -64,7 +65,8 @@ namespace Chicane
             String checkState;
 
         private:
-            bool m_bIsEdited;
+            // Flags
+            InputFlags m_flags;
         };
     }
 }

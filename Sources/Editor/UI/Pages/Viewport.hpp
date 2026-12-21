@@ -113,7 +113,7 @@ namespace Editor
             Chicane::Vec2                          m_cursor;
             Chicane::Input::KeyboardButtonModifier m_modifiers;
             std::shared_ptr<bool>                  m_bIsListening;
-            Chicane::Controller::PawnSubscription  m_pawnSubscription;
+            Chicane::ControllerPawnSubscription    m_pawnSubscription;
             Chicane::WindowEventSubscription       m_windowSubscription;
         };
 

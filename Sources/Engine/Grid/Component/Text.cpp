@@ -5,6 +5,7 @@
 
 #include "Chicane/Box/Engine.hpp"
 #include "Chicane/Core/Math/Vertex.hpp"
+#include "Chicane/Core/Tracer.hpp"
 #include "Chicane/Core/Size.hpp"
 #include "Chicane/Grid/Component/Text/Glyph.hpp"
 
@@ -24,7 +25,7 @@ namespace Chicane
                 return inFamily.getGlyph(U'?');
             }
 
-            const Box::FontFamily::Glyphs& glyphs = inFamily.getGlyphs();
+            const Box::FontFamilyGlyphs& glyphs = inFamily.getGlyphs();
             if (!glyphs.empty())
             {
                 return glyphs.begin()->second;
@@ -43,7 +44,7 @@ namespace Chicane
                 return;
             }
 
-            const Box::FontFamily::Glyphs& glyphs = inFamily.getGlyphs();
+            const Box::FontFamilyGlyphs& glyphs = inFamily.getGlyphs();
             if (glyphs.empty())
             {
                 outAscender  = 1.0f;
@@ -194,18 +195,30 @@ namespace Chicane
                 return;
             }
 
+            CH_TRACER_SCOPE_SLICE("UI", "Refresh", "Text");
+
             const bool bIsTextDirty = hasFlag(ComponentDirty::Text);
             const bool bLaidOut     = hasFlag(ComponentDirty::LaidOut);
 
-            if (!bLaidOut && !bIsTextDirty && !m_layoutSignature.isEmpty())
+            if (!bIsTextDirty && !m_layoutSignature.isEmpty())
             {
                 if (!isReference(m_text))
                 {
+                    if (bLaidOut)
+                    {
+                        syncGlyphs();
+                    }
+
                     return;
                 }
 
                 if (parseText(m_text).equals(m_parsedText))
                 {
+                    if (bLaidOut)
+                    {
+                        syncGlyphs();
+                    }
+
                     return;
                 }
             }
@@ -382,9 +395,9 @@ namespace Chicane
             while (m_glyphs.size() <= inIndex)
             {
                 TextGlyph* glyph = new TextGlyph();
-                glyph->setRoot(m_root);
+                glyph->setRoot(m_hierarchy.root);
                 glyph->setParent(this);
-                glyph->setStyleFile(m_styleFile);
+                glyph->setStyleFile(m_styleState.file);
 
                 m_glyphs.push_back(glyph);
             }
@@ -421,8 +434,8 @@ namespace Chicane
             }
 
             setSize(
-                bIsWidthAuto ? m_contentSize.x + style.insetHorizontal() : m_size.x,
-                bIsHeightAuto ? m_contentSize.y + style.insetVertical() : m_size.y
+                bIsWidthAuto ? m_contentSize.x + style.insetHorizontal() : m_layout.size.x,
+                bIsHeightAuto ? m_contentSize.y + style.insetVertical() : m_layout.size.y
             );
         }
 
@@ -448,7 +461,7 @@ namespace Chicane
             const float          fontSize      = style.font.size.get();
             const float          letterSpacing = style.letterSpacing.get();
             const Color::Rgba    color         = style.foregroundColor.get();
-            const float          innerWidth    = std::max(0.0f, m_size.x - style.insetHorizontal());
+            const float          innerWidth    = std::max(0.0f, m_layout.size.x - style.insetHorizontal());
             const StyleWordBreak wordBreak     = style.wordBreak.get();
 
             float wrapWidth = 0.0f;
@@ -475,13 +488,13 @@ namespace Chicane
 
             if (hasParent())
             {
-                const Style& parentStyle = m_parent->getStyle();
+                const Style& parentStyle = m_hierarchy.parent->getStyle();
                 const float  parentInset = parentStyle.insetHorizontal();
                 const float  childGutter = ownInset + style.margin.left.get() + style.margin.right.get();
 
                 if (!parentStyle.width.isAuto())
                 {
-                    tighten(m_parent->getSize().x - parentInset - childGutter);
+                    tighten(m_hierarchy.parent->getSize().x - parentInset - childGutter);
                 }
 
                 if (parentStyle.width.hasMax())
@@ -661,7 +674,7 @@ namespace Chicane
                 return;
             }
 
-            const float inner = std::max(0.0f, m_size.x - style.insetHorizontal());
+            const float inner = std::max(0.0f, m_layout.size.x - style.insetHorizontal());
             float       shift = 0.0f;
 
             switch (style.align.get())

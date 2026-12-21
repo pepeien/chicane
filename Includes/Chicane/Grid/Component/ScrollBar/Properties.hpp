@@ -4,6 +4,7 @@
 
 #include "Chicane/Grid.hpp"
 #include "Chicane/Grid/Component/ScrollBar.hpp"
+#include "Chicane/Grid/Component/ScrollBar/Flags.hpp"
 
 namespace Chicane
 {
@@ -35,15 +36,19 @@ namespace Chicane
             }
 
         public:
-            bool       bIsVisible  = false;
-            bool       bIsDragging = false;
-            float      grab        = 0.0f;
+            // Flags
+            ScrollBarFlags flags = ScrollBarFlags::None;
 
-            Bounds2D   track = {};
-            Bounds2D   thumb = {};
+            // Drag
+            float          grab = 0.0f;
 
-            ScrollBar* trackBar = nullptr;
-            ScrollBar* thumbBar = nullptr;
+            // Bounds
+            Bounds2D       track = {};
+            Bounds2D       thumb = {};
+
+            // Parts
+            ScrollBar*     trackBar = nullptr;
+            ScrollBar*     thumbBar = nullptr;
         };
     }
 }

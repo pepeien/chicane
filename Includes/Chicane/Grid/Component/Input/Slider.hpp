@@ -6,6 +6,7 @@
 
 #include "Chicane/Grid.hpp"
 #include "Chicane/Grid/Component/Container.hpp"
+#include "Chicane/Grid/Component/Input/Slider/Flags.hpp"
 
 namespace Chicane
 {
@@ -57,8 +58,8 @@ namespace Chicane
             float percentage;
 
         private:
-            bool m_bIsSliding;
-            bool m_bIsEdited;
+            // Flags
+            InputSliderFlags m_flags;
         };
     }
 }

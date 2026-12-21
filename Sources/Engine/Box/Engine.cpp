@@ -47,16 +47,12 @@ namespace Chicane
         }
 
         Engine::Engine()
-            : m_assetObservable({}),
-              m_previewObservable({}),
-              m_cacheWriter(),
-              m_cache(std::make_shared<AssetCache>()),
-              m_previewCache(),
-              m_previewOrder(),
-              m_previewOrderIt(),
-              m_assets(),
+            : m_events(),
+              m_cache(),
+              m_previewStore(),
               m_previews(),
-              m_previewUploads()
+              m_previewUploads(),
+              m_assets()
         {}
 
         void Engine::enqueuePreview(const String& inReference, const Image::Instance& inImage)
@@ -76,19 +72,19 @@ namespace Chicane
 
         void Engine::erasePreview(const FileSystem::Path& inFilePath)
         {
-            if (const auto order = m_previewOrderIt.find(inFilePath); order != m_previewOrderIt.end())
+            if (const auto order = m_previewStore.orderIt.find(inFilePath); order != m_previewStore.orderIt.end())
             {
-                m_previewOrder.erase(order->second);
-                m_previewOrderIt.erase(order);
+                m_previewStore.order.erase(order->second);
+                m_previewStore.orderIt.erase(order);
             }
 
-            m_previewCache.erase(inFilePath);
+            m_previewStore.entries.erase(inFilePath);
         }
 
         const AssetPreview* Engine::touchPreview(const FileSystem::Path& inFilePath)
         {
-            const auto found = m_previewCache.find(inFilePath);
-            if (found == m_previewCache.end() || !found->second.preview)
+            const auto found = m_previewStore.entries.find(inFilePath);
+            if (found == m_previewStore.entries.end() || !found->second.preview)
             {
                 return nullptr;
             }
@@ -100,11 +96,11 @@ namespace Chicane
                 return nullptr;
             }
 
-            const auto order = m_previewOrderIt.find(inFilePath);
-            if (order != m_previewOrderIt.end())
+            const auto order = m_previewStore.orderIt.find(inFilePath);
+            if (order != m_previewStore.orderIt.end())
             {
-                m_previewOrder.splice(m_previewOrder.end(), m_previewOrder, order->second);
-                order->second = std::prev(m_previewOrder.end());
+                m_previewStore.order.splice(m_previewStore.order.end(), m_previewStore.order, order->second);
+                order->second = std::prev(m_previewStore.order.end());
             }
 
             return found->second.preview.get();
@@ -120,39 +116,39 @@ namespace Chicane
             const FileSystem::Path key = normalizePreviewPath(inPreview->path);
             inPreview->path            = key;
 
-            if (m_previewCache.find(key) == m_previewCache.end())
+            if (m_previewStore.entries.find(key) == m_previewStore.entries.end())
             {
-                while (m_previewCache.size() >= AssetPreview::CACHE_LIMIT && !m_previewOrder.empty())
+                while (m_previewStore.entries.size() >= AssetPreview::CACHE_LIMIT && !m_previewStore.order.empty())
                 {
-                    const FileSystem::Path oldest = m_previewOrder.front();
-                    m_previewOrder.pop_front();
-                    m_previewOrderIt.erase(oldest);
-                    m_previewCache.erase(oldest);
+                    const FileSystem::Path oldest = m_previewStore.order.front();
+                    m_previewStore.order.pop_front();
+                    m_previewStore.orderIt.erase(oldest);
+                    m_previewStore.entries.erase(oldest);
                 }
             }
 
-            if (const auto order = m_previewOrderIt.find(key); order != m_previewOrderIt.end())
+            if (const auto order = m_previewStore.orderIt.find(key); order != m_previewStore.orderIt.end())
             {
-                m_previewOrder.erase(order->second);
-                m_previewOrderIt.erase(order);
+                m_previewStore.order.erase(order->second);
+                m_previewStore.orderIt.erase(order);
             }
 
             PreviewCacheEntry entry;
-            entry.writeTime     = previewWriteTime(key);
-            entry.preview       = std::move(inPreview);
-            m_previewCache[key] = std::move(entry);
-            m_previewOrder.push_back(key);
-            m_previewOrderIt[key] = std::prev(m_previewOrder.end());
+            entry.writeTime             = previewWriteTime(key);
+            entry.preview               = std::move(inPreview);
+            m_previewStore.entries[key] = std::move(entry);
+            m_previewStore.order.push_back(key);
+            m_previewStore.orderIt[key] = std::prev(m_previewStore.order.end());
 
-            const AssetPreview* preview = m_previewCache.at(key).preview.get();
-            m_previewObservable.next(preview);
+            const AssetPreview* preview = m_previewStore.entries.at(key).preview.get();
+            m_events.preview.next(preview);
 
             return preview;
         }
 
         bool Engine::hasAsset(const FileSystem::Path& inSource) const
         {
-            const std::shared_ptr<const AssetCache> cache = std::atomic_load(&m_cache);
+            const std::shared_ptr<const AssetCache> cache = std::atomic_load(&m_cache.assets);
 
             return cache->find(inSource) != cache->end();
         }
@@ -163,19 +159,19 @@ namespace Chicane
             const Asset* created = nullptr;
             const T*     result  = nullptr;
             {
-                std::lock_guard<std::recursive_mutex> lock(m_cacheWriter);
-                std::shared_ptr<const AssetCache>     current = std::atomic_load(&m_cache);
+                std::lock_guard<std::recursive_mutex> lock(m_cache.writer);
+                std::shared_ptr<const AssetCache>     current = std::atomic_load(&m_cache.assets);
                 auto                                  found   = current->find(inSource);
                 if (found == current->end())
                 {
                     const std::shared_ptr<const T> asset = std::make_shared<const T>(inSource);
-                    current                              = std::atomic_load(&m_cache);
+                    current                              = std::atomic_load(&m_cache.assets);
                     found                                = current->find(inSource);
                     if (found == current->end())
                     {
                         const std::shared_ptr<AssetCache> next = std::make_shared<AssetCache>(*current);
                         next->emplace(inSource, asset);
-                        std::atomic_store(&m_cache, std::shared_ptr<const AssetCache>(next));
+                        std::atomic_store(&m_cache.assets, std::shared_ptr<const AssetCache>(next));
                         created = asset.get();
                         result  = asset.get();
                     }
@@ -435,7 +431,7 @@ namespace Chicane
 
         std::vector<const Asset*> Engine::getById(const String& inId) const
         {
-            const std::shared_ptr<const AssetCache> cache = std::atomic_load(&m_cache);
+            const std::shared_ptr<const AssetCache> cache = std::atomic_load(&m_cache.assets);
             std::vector<const Asset*>               result;
 
             for (const auto& [path, asset] : *cache)
@@ -453,7 +449,7 @@ namespace Chicane
 
         std::vector<const Asset*> Engine::getLoaded() const
         {
-            const std::shared_ptr<const AssetCache> cache = std::atomic_load(&m_cache);
+            const std::shared_ptr<const AssetCache> cache = std::atomic_load(&m_cache.assets);
             std::vector<const Asset*>               result;
             result.reserve(cache->size());
 
@@ -475,7 +471,7 @@ namespace Chicane
 
         const Font* Engine::findFont(const String& inFamily, float inWeight) const
         {
-            const std::shared_ptr<const AssetCache> cache     = std::atomic_load(&m_cache);
+            const std::shared_ptr<const AssetCache> cache     = std::atomic_load(&m_cache.assets);
             const Font*                             result    = nullptr;
             float                                   bestDelta = 0.0f;
 
@@ -523,7 +519,7 @@ namespace Chicane
                 return;
             }
 
-            m_assetObservable.next(inAsset);
+            m_events.asset.next(inAsset);
         }
 
         const Asset* Engine::decodeAsset(const FileSystem::Path& inFilePath)
@@ -619,7 +615,7 @@ namespace Chicane
 
         void Engine::pump()
         {
-            CH_TRACER_SCOPE_NAMED("Assets");
+            CH_TRACER_SCOPE_SLICE("Box", "Engine", "Pump");
 
             std::vector<const Asset*> ready;
             m_assets.drain(ready);
@@ -715,7 +711,7 @@ namespace Chicane
 
         void Engine::pumpPreview()
         {
-            CH_TRACER_SCOPE_NAMED("Asset Previews");
+            CH_TRACER_SCOPE_SLICE("Box", "Engine", "Previews");
 
             std::vector<std::unique_ptr<AssetPreview>> ready;
             m_previews.drain(ready);
@@ -732,7 +728,7 @@ namespace Chicane
             AssetSubscription::CompleteCallback inComplete
         )
         {
-            return m_assetObservable.subscribe(inNext, inError, inComplete);
+            return m_events.asset.subscribe(inNext, inError, inComplete);
         }
 
         PreviewSubscription Engine::watchPreview(
@@ -741,7 +737,7 @@ namespace Chicane
             PreviewSubscription::CompleteCallback inComplete
         )
         {
-            return m_previewObservable.subscribe(inNext, inError, inComplete);
+            return m_events.preview.subscribe(inNext, inError, inComplete);
         }
     }
 }

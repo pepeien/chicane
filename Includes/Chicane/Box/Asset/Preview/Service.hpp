@@ -20,14 +20,19 @@ namespace Chicane
             PreviewService() = default;
 
         public:
+            // Queue
             void enqueue(const FileSystem::Path& inFilePath);
             void drain(std::vector<std::unique_ptr<AssetPreview>>& outReady);
 
         private:
+            // Queue
             void finish(const FileSystem::Path& inFilePath, std::unique_ptr<AssetPreview> inPreview);
 
         private:
+            // Flight
             std::unordered_set<FileSystem::Path> m_inFlight;
+
+            // Ready
             Mailbox<PreviewServiceReady>         m_ready;
         };
     }

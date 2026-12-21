@@ -23,7 +23,7 @@ namespace Chicane
 {
     static void evaluateMeshPoses(Scene& inScene)
     {
-        CH_TRACER_SCOPE_NAMED("Mesh Poses");
+        CH_TRACER_SCOPE_SLICE("Scene", "Mesh", "Poses");
 
         std::vector<CMesh*> meshes;
         for (CMesh* mesh : inScene.getComponents<CMesh>())
@@ -39,12 +39,12 @@ namespace Chicane
 
     Instance* Scene::getInstance() const
     {
-        return m_instance;
+        return m_runtime.instance;
     }
 
     void Scene::setInstance(Instance* inInstance)
     {
-        m_instance = inInstance;
+        m_runtime.instance = inInstance;
     }
 
     void Scene::setDirector(const String& inTypeName)
@@ -64,8 +64,8 @@ namespace Chicane
             return;
         }
 
-        const bool bSameType = m_director && type->typeIndex.has_value() &&
-                               std::type_index(typeid(*m_director)) == type->typeIndex.value();
+        const bool bSameType = m_runtime.director && type->typeIndex.has_value() &&
+                               std::type_index(typeid(*m_runtime.director)) == type->typeIndex.value();
         if (bSameType)
         {
             return;
@@ -73,20 +73,20 @@ namespace Chicane
 
         std::map<String, std::unique_ptr<Controller>> controllers;
         String                                        ownedId;
-        if (m_director)
+        if (m_runtime.director)
         {
-            controllers = m_director->detachControllers(ownedId);
-            m_director->unload();
+            controllers = m_runtime.director->detachControllers(ownedId);
+            m_runtime.director->unload();
         }
 
-        m_director.reset(type->create<Director>());
-        if (!m_director)
+        m_runtime.director.reset(type->create<Director>());
+        if (!m_runtime.director)
         {
             return;
         }
 
-        m_director->attachControllers(std::move(controllers), ownedId);
-        m_director->setScene(this);
+        m_runtime.director->attachControllers(std::move(controllers), ownedId);
+        m_runtime.director->setScene(this);
     }
 
     void Scene::syncTrackDirector()
@@ -98,12 +98,12 @@ namespace Chicane
             return;
         }
 
-        if (m_filepath.isEmpty() || !FileSystem::exists(m_filepath))
+        if (m_runtime.filepath.isEmpty() || !FileSystem::exists(m_runtime.filepath))
         {
             return;
         }
 
-        const XmlDocument document = Xml::load(m_filepath);
+        const XmlDocument document = Xml::load(m_runtime.filepath);
         const XmlNode     root     = document.getFirstChild();
         if (root.empty())
         {
@@ -121,47 +121,27 @@ namespace Chicane
 
     Director* Scene::getDirector() const
     {
-        return m_director.get();
+        return m_runtime.director.get();
     }
 
     Scene::Scene()
-        : m_instance(nullptr),
-          m_director(),
-          m_bIsLoaded(false),
-          m_deferredLoads(0),
-          m_actorCount(0),
-          m_actors({}),
-          m_actorsObservable({}),
-          m_componentCount(0),
-          m_components({}),
-          m_componentsObservable({}),
-          m_filepath(),
-          m_cellSize(SceneTraceRequest::DEFAULT_CELL_SIZE),
-          m_cells({}),
-          m_objectCells({}),
-          m_owner(),
-          m_mutations(),
-          m_bus(),
-          m_sceneScript(),
-          m_localNext(1),
-          m_localTokens({}),
-          m_local({}),
-          m_localNames({}),
-          m_localSink(std::make_shared<SceneEventSink>())
-    {}
+        : m_flags(SceneFlags::None)
+    {
+        m_events.sink = std::make_shared<SceneEventSink>();
+    }
 
     Scene::~Scene()
     {
-        if (m_director)
+        if (m_runtime.director)
         {
-            m_director->unload();
+            m_runtime.director->unload();
         }
 
-        m_director.reset();
+        m_runtime.director.reset();
 
-        if (m_localSink)
+        if (m_events.sink)
         {
-            m_localSink->bIsOpen.store(false, std::memory_order_release);
+            m_events.sink->bIsOpen.store(false, std::memory_order_release);
         }
 
         claim();
@@ -173,19 +153,19 @@ namespace Chicane
 
     bool Scene::isLoaded() const
     {
-        return m_bIsLoaded;
+        return has(m_flags, SceneFlags::Loaded);
     }
 
     void Scene::load()
     {
-        CH_TRACER_SCOPE_NAMED("Scene Load");
+        CH_TRACER_SCOPE_SLICE("Scene", "Load", "Scene");
 
         claim();
 
-        if (!m_director)
+        if (!m_runtime.director)
         {
-            m_director = std::make_unique<Director>();
-            m_director->setScene(this);
+            m_runtime.director = std::make_unique<Director>();
+            m_runtime.director->setScene(this);
         }
 
         onLoad();
@@ -202,23 +182,23 @@ namespace Chicane
             loadObject(component);
         }
 
-        m_bIsLoaded = true;
+        m_flags |= SceneFlags::Loaded;
 
         drainMutations();
     }
 
     void Scene::unload()
     {
-        CH_TRACER_SCOPE_NAMED("Scene Unload");
+        CH_TRACER_SCOPE_SLICE("Scene", "Unload", "Scene");
 
-        if (m_director)
+        if (m_runtime.director)
         {
-            m_director->unload();
+            m_runtime.director->unload();
         }
 
-        m_bIsLoaded = false;
+        m_flags &= ~SceneFlags::Loaded;
 
-        for (auto& [type, components] : m_components)
+        for (auto& [type, components] : m_components.items)
         {
             for (Component* component : components)
             {
@@ -226,7 +206,7 @@ namespace Chicane
             }
         }
 
-        for (auto& [type, actors] : m_actors)
+        for (auto& [type, actors] : m_actors.items)
         {
             for (Actor* actor : actors)
             {
@@ -236,12 +216,12 @@ namespace Chicane
 
         onUnload();
 
-        m_sceneScript.reset();
+        m_runtime.script.reset();
     }
 
     void Scene::tick(float inDeltaTime)
     {
-        CH_TRACER_SCOPE_NAMED("Scene");
+        CH_TRACER_SCOPE_SLICE("Scene", "Tick", "Scene");
 
         claim();
         drainMutations();
@@ -253,10 +233,10 @@ namespace Chicane
             return;
         }
 
-        if (m_sceneScript)
+        if (m_runtime.script)
         {
-            CH_TRACER_SCOPE_NAMED("Scene Script");
-            m_sceneScript->tick(inDeltaTime);
+            CH_TRACER_SCOPE_SLICE("Scene", "Tick", "Script");
+            m_runtime.script->tick(inDeltaTime);
         }
 
         tickActors(inDeltaTime);
@@ -270,12 +250,12 @@ namespace Chicane
 
     void Scene::claim()
     {
-        m_owner.store(std::this_thread::get_id(), std::memory_order_release);
+        m_runtime.owner.store(std::this_thread::get_id(), std::memory_order_release);
     }
 
     bool Scene::ownsObjects() const
     {
-        const std::thread::id owner = m_owner.load(std::memory_order_acquire);
+        const std::thread::id owner = m_runtime.owner.load(std::memory_order_acquire);
 
         return owner == std::thread::id() || owner == std::this_thread::get_id();
     }
@@ -294,14 +274,14 @@ namespace Chicane
             return;
         }
 
-        m_mutations.push(std::move(inWork));
+        m_runtime.mutations.push(std::move(inWork));
     }
 
     void Scene::drainMutations()
     {
-        CH_TRACER_SCOPE_NAMED("Mutations");
+        CH_TRACER_SCOPE_SLICE("Scene", "Mutations", "Drain");
 
-        std::vector<std::function<void()>> mutations = m_mutations.drain();
+        std::vector<std::function<void()>> mutations = m_runtime.mutations.drain();
         for (std::function<void()>& mutation : mutations)
         {
             mutation();
@@ -310,9 +290,9 @@ namespace Chicane
 
     void Scene::open(const FileSystem::Path& inFilepath)
     {
-        CH_TRACER_SCOPE_NAMED("Scene Open");
+        CH_TRACER_SCOPE_SLICE("Scene", "Open", "Scene");
 
-        m_sceneScript.reset();
+        m_runtime.script.reset();
 
         Track::open(*this, inFilepath);
 
@@ -321,14 +301,14 @@ namespace Chicane
 
     std::uint64_t Scene::subscribe(const String& inName, std::function<void(const String&)> inCallback)
     {
-        return m_bus.subscribe(inName, std::move(inCallback));
+        return m_runtime.bus.subscribe(inName, std::move(inCallback));
     }
 
     std::uint64_t Scene::subscribe(
         const String& inId, const String& inName, std::function<void(const String&)> inCallback
     )
     {
-        return m_bus.subscribe(inId, inName, std::move(inCallback));
+        return m_runtime.bus.subscribe(inId, inName, std::move(inCallback));
     }
 
     void Scene::unsubscribe(std::uint64_t inToken)
@@ -338,7 +318,7 @@ namespace Chicane
             return;
         }
 
-        m_bus.unsubscribe(inToken);
+        m_runtime.bus.unsubscribe(inToken);
     }
 
     void Scene::send(const String& inName, const String& inData)
@@ -370,22 +350,22 @@ namespace Chicane
 
     void Scene::enqueueFromView(const Script::Event& inEvent)
     {
-        m_fromViews.push(inEvent);
+        m_runtime.fromViews.push(inEvent);
     }
 
     void Scene::receive(const String& inName, const String& inData)
     {
-        m_bus.send(inName, inData);
+        m_runtime.bus.send(inName, inData);
     }
 
     void Scene::receive(const String& inId, const String& inName, const String& inData)
     {
-        m_bus.send(inId, inName, inData);
+        m_runtime.bus.send(inId, inName, inData);
     }
 
     void Scene::pumpEvents()
     {
-        for (const Script::Event& event : m_fromViews.drain())
+        for (const Script::Event& event : m_runtime.fromViews.drain())
         {
             if (event.id.isEmpty())
             {
@@ -402,7 +382,7 @@ namespace Chicane
 
     void Scene::loadSceneScript(const FileSystem::Path& inTrack)
     {
-        m_sceneScript.reset();
+        m_runtime.script.reset();
 
         if (inTrack.isEmpty())
         {
@@ -415,10 +395,10 @@ namespace Chicane
             return;
         }
 
-        m_sceneScript = std::make_unique<SceneScript>(this);
-        if (!m_sceneScript->load(script))
+        m_runtime.script = std::make_unique<SceneScript>(this);
+        if (!m_runtime.script->load(script))
         {
-            m_sceneScript.reset();
+            m_runtime.script.reset();
         }
     }
 
@@ -429,7 +409,7 @@ namespace Chicane
 
     void Scene::save() const
     {
-        Track::save(*this, m_filepath);
+        Track::save(*this, m_runtime.filepath);
     }
 
     XmlDocument Scene::capture() const
@@ -454,39 +434,39 @@ namespace Chicane
 
     const FileSystem::Path& Scene::getFilepath() const
     {
-        return m_filepath;
+        return m_runtime.filepath;
     }
 
     void Scene::setFilepath(const FileSystem::Path& inFilepath)
     {
-        m_filepath = inFilepath;
+        m_runtime.filepath = inFilepath;
     }
 
     void Scene::loadObject(Object* inObject)
     {
-        if (!inObject || inObject->m_bHasLoaded)
+        if (!inObject || has(inObject->m_flags, ObjectFlags::HasLoaded))
         {
             return;
         }
 
-        inObject->m_bHasLoaded = true;
+        inObject->m_flags |= ObjectFlags::HasLoaded;
         inObject->onLoad();
     }
 
     void Scene::beginDeferredLoad()
     {
-        m_deferredLoads++;
+        m_runtime.deferredLoads++;
     }
 
     void Scene::endDeferredLoad()
     {
-        if (m_deferredLoads == 0)
+        if (m_runtime.deferredLoads == 0)
         {
             return;
         }
 
-        m_deferredLoads--;
-        if (m_deferredLoads > 0 || !isLoaded())
+        m_runtime.deferredLoads--;
+        if (m_runtime.deferredLoads > 0 || !isLoaded())
         {
             return;
         }
@@ -620,20 +600,20 @@ namespace Chicane
         }
 
         std::unordered_map<std::type_index, std::vector<Actor*>>::mapped_type& typed =
-            m_actors[std::type_index(typeid(*inActor))];
+            m_actors.items[std::type_index(typeid(*inActor))];
         typed.push_back(inActor);
-        m_actorCount++;
+        m_actors.count++;
 
         attachObject(inActor, Actor::TAG_ID);
 
-        if (isLoaded() && m_deferredLoads == 0)
+        if (isLoaded() && m_runtime.deferredLoads == 0)
         {
             loadObject(inActor);
         }
 
-        if (!m_actorsObservable.isEmpty())
+        if (!m_actors.observable.isEmpty())
         {
-            m_actorsObservable.next(getActors());
+            m_actors.observable.next(getActors());
         }
 
         return inActor;
@@ -654,20 +634,20 @@ namespace Chicane
         }
 
         std::unordered_map<std::type_index, std::vector<Component*>>::mapped_type& typed =
-            m_components[std::type_index(typeid(*inComponent))];
+            m_components.items[std::type_index(typeid(*inComponent))];
         typed.push_back(inComponent);
-        m_componentCount++;
+        m_components.count++;
 
         attachObject(inComponent, Component::TAG_ID);
 
-        if (isLoaded() && m_deferredLoads == 0)
+        if (isLoaded() && m_runtime.deferredLoads == 0)
         {
             loadObject(inComponent);
         }
 
-        if (!m_componentsObservable.isEmpty())
+        if (!m_components.observable.isEmpty())
         {
-            m_componentsObservable.next(getComponents());
+            m_components.observable.next(getComponents());
         }
 
         return inComponent;
@@ -675,15 +655,15 @@ namespace Chicane
 
     bool Scene::hasActors() const
     {
-        return m_actorCount > 0;
+        return m_actors.count > 0;
     }
 
     std::vector<Actor*> Scene::getActors() const
     {
         std::vector<Actor*> result;
-        result.reserve(m_actorCount);
+        result.reserve(m_actors.count);
 
-        for (const auto& [type, actors] : m_actors)
+        for (const auto& [type, actors] : m_actors.items)
         {
             result.insert(result.end(), actors.begin(), actors.end());
         }
@@ -721,8 +701,8 @@ namespace Chicane
 
     void Scene::unlinkActor(Actor* inActor, const std::type_index& inType)
     {
-        auto typed = m_actors.find(inType);
-        if (typed == m_actors.end())
+        auto typed = m_actors.items.find(inType);
+        if (typed == m_actors.items.end())
         {
             return;
         }
@@ -735,39 +715,39 @@ namespace Chicane
 
         forgetId(inActor);
         typed->second.erase(found);
-        m_actorCount--;
+        m_actors.count--;
 
         if (typed->second.empty())
         {
-            m_actors.erase(typed);
+            m_actors.items.erase(typed);
         }
 
-        if (!m_actorsObservable.isEmpty())
+        if (!m_actors.observable.isEmpty())
         {
-            m_actorsObservable.next(getActors());
+            m_actors.observable.next(getActors());
         }
     }
 
-    Scene::ActorsSubscription Scene::watchActors(
-        ActorsSubscription::NextCallback     inNext,
-        ActorsSubscription::ErrorCallback    inError,
-        ActorsSubscription::CompleteCallback inComplete
+    SceneActorsSubscription Scene::watchActors(
+        SceneActorsSubscription::NextCallback     inNext,
+        SceneActorsSubscription::ErrorCallback    inError,
+        SceneActorsSubscription::CompleteCallback inComplete
     )
     {
-        return m_actorsObservable.subscribe(inNext, inError, inComplete).next(getActors());
+        return m_actors.observable.subscribe(inNext, inError, inComplete).next(getActors());
     }
 
     bool Scene::hasComponents() const
     {
-        return m_componentCount > 0;
+        return m_components.count > 0;
     }
 
     std::vector<Component*> Scene::getComponents() const
     {
         std::vector<Component*> result;
-        result.reserve(m_componentCount);
+        result.reserve(m_components.count);
 
-        for (const auto& [type, components] : m_components)
+        for (const auto& [type, components] : m_components.items)
         {
             result.insert(result.end(), components.begin(), components.end());
         }
@@ -800,8 +780,8 @@ namespace Chicane
 
     void Scene::unlinkComponent(Component* inComponent, const std::type_index& inType)
     {
-        auto typed = m_components.find(inType);
-        if (typed == m_components.end())
+        auto typed = m_components.items.find(inType);
+        if (typed == m_components.items.end())
         {
             return;
         }
@@ -814,26 +794,26 @@ namespace Chicane
 
         forgetId(inComponent);
         typed->second.erase(found);
-        m_componentCount--;
+        m_components.count--;
 
         if (typed->second.empty())
         {
-            m_components.erase(typed);
+            m_components.items.erase(typed);
         }
 
-        if (!m_componentsObservable.isEmpty())
+        if (!m_components.observable.isEmpty())
         {
-            m_componentsObservable.next(getComponents());
+            m_components.observable.next(getComponents());
         }
     }
 
-    Scene::ComponentsSubscription Scene::watchComponents(
-        ComponentsSubscription::NextCallback     inNext,
-        ComponentsSubscription::ErrorCallback    inError,
-        ComponentsSubscription::CompleteCallback inComplete
+    SceneComponentsSubscription Scene::watchComponents(
+        SceneComponentsSubscription::NextCallback     inNext,
+        SceneComponentsSubscription::ErrorCallback    inError,
+        SceneComponentsSubscription::CompleteCallback inComplete
     )
     {
-        return m_componentsObservable.subscribe(inNext, inError, inComplete).next(getComponents());
+        return m_components.observable.subscribe(inNext, inError, inComplete).next(getComponents());
     }
 
     bool Scene::hasObject(const String& inId) const
@@ -848,8 +828,8 @@ namespace Chicane
             return nullptr;
         }
 
-        const auto found = m_ids.find(inId);
-        if (found == m_ids.end() || !found->second || found->second->isNative())
+        const auto found = m_ids.objects.find(inId);
+        if (found == m_ids.objects.end() || !found->second || found->second->isNative())
         {
             return nullptr;
         }
@@ -924,8 +904,8 @@ namespace Chicane
 
     String Scene::makeUniqueId(const String& inBase)
     {
-        const auto    serial    = m_idSerial.find(inBase);
-        std::uint32_t index     = serial == m_idSerial.end() ? 1 : serial->second;
+        const auto    serial    = m_ids.serial.find(inBase);
+        std::uint32_t index     = serial == m_ids.serial.end() ? 1 : serial->second;
         String        candidate = index <= 1 ? inBase : String::sSprint("%s%u", inBase.toChar(), index);
 
         while (hasObject(candidate))
@@ -934,7 +914,7 @@ namespace Chicane
             candidate = String::sSprint("%s%u", inBase.toChar(), index);
         }
 
-        m_idSerial[inBase] = index + 1;
+        m_ids.serial[inBase] = index + 1;
 
         return candidate;
     }
@@ -946,7 +926,7 @@ namespace Chicane
             return;
         }
 
-        m_ids[inObject->m_id] = inObject;
+        m_ids.objects[inObject->m_id] = inObject;
     }
 
     void Scene::forgetId(const Object* inObject)
@@ -956,21 +936,21 @@ namespace Chicane
             return;
         }
 
-        const auto found = m_ids.find(inObject->m_id);
-        if (found != m_ids.end() && found->second == inObject)
+        const auto found = m_ids.objects.find(inObject->m_id);
+        if (found != m_ids.objects.end() && found->second == inObject)
         {
-            m_ids.erase(found);
+            m_ids.objects.erase(found);
         }
     }
 
     void Scene::tickActors(float inDeltaTime)
     {
-        CH_TRACER_SCOPE_NAMED("Actors");
+        CH_TRACER_SCOPE_SLICE("Scene", "Tick", "Actors");
 
         std::vector<Actor*> actors;
-        actors.reserve(m_actorCount);
+        actors.reserve(m_actors.count);
 
-        for (const auto& [type, typed] : m_actors)
+        for (const auto& [type, typed] : m_actors.items)
         {
             for (Actor* actor : typed)
             {
@@ -996,7 +976,7 @@ namespace Chicane
 
     void Scene::deleteActors()
     {
-        for (auto& [type, actors] : m_actors)
+        for (auto& [type, actors] : m_actors.items)
         {
             for (Actor* actor : actors)
             {
@@ -1006,26 +986,26 @@ namespace Chicane
             }
         }
 
-        m_actors.clear();
-        m_actorCount = 0;
+        m_actors.items.clear();
+        m_actors.count = 0;
     }
 
     void Scene::tickComponents(float inDeltaTime)
     {
-        CH_TRACER_SCOPE_NAMED("Components");
+        CH_TRACER_SCOPE_SLICE("Scene", "Tick", "Components");
 
         if (!isSimulationPaused())
         {
-            if (Instance* instance = getInstance(); instance && instance->hasKerb())
+            if (Instance* instance = getInstance())
             {
                 CPhysics::dispatchContacts(instance->getKerb());
             }
         }
 
         std::vector<Component*> components;
-        components.reserve(m_componentCount);
+        components.reserve(m_components.count);
 
-        for (const auto& [type, typed] : m_components)
+        for (const auto& [type, typed] : m_components.items)
         {
             for (Component* component : typed)
             {
@@ -1058,7 +1038,7 @@ namespace Chicane
 
     void Scene::deleteComponents()
     {
-        for (auto& [type, components] : m_components)
+        for (auto& [type, components] : m_components.items)
         {
             for (Component* component : components)
             {
@@ -1068,15 +1048,15 @@ namespace Chicane
             }
         }
 
-        m_components.clear();
-        m_componentCount = 0;
+        m_components.items.clear();
+        m_components.count = 0;
     }
 
     void Scene::flushSpatial()
     {
-        CH_TRACER_SCOPE_NAMED("Spatial");
+        CH_TRACER_SCOPE_SLICE("Scene", "Spatial", "Flush");
 
-        for (auto& [type, actors] : m_actors)
+        for (auto& [type, actors] : m_actors.items)
         {
             for (Actor* actor : actors)
             {
@@ -1087,7 +1067,7 @@ namespace Chicane
             }
         }
 
-        for (auto& [type, components] : m_components)
+        for (auto& [type, components] : m_components.items)
         {
             for (Component* component : components)
             {
@@ -1113,16 +1093,16 @@ namespace Chicane
             return;
         }
 
-        m_cellKeys.clear();
-        collectCellKeys(inObject, m_cellKeys);
+        m_spatial.cellKeys.clear();
+        collectCellKeys(inObject, m_spatial.cellKeys);
 
-        auto found = m_objectCells.find(inObject);
-        if (found != m_objectCells.end() && found->second == m_cellKeys)
+        auto found = m_spatial.objectCells.find(inObject);
+        if (found != m_spatial.objectCells.end() && found->second == m_spatial.cellKeys)
         {
             return;
         }
 
-        const bool bFoundEnd = static_cast<bool>(found != m_objectCells.end());
+        const bool bFoundEnd = static_cast<bool>(found != m_spatial.objectCells.end());
 
         if (bFoundEnd)
         {
@@ -1131,12 +1111,12 @@ namespace Chicane
                 eraseFromCell(inObject, key);
             }
 
-            found->second = m_cellKeys;
+            found->second = m_spatial.cellKeys;
         }
 
         if (!bFoundEnd)
         {
-            found = m_objectCells.emplace(inObject, m_cellKeys).first;
+            found = m_spatial.objectCells.emplace(inObject, m_spatial.cellKeys).first;
         }
 
         for (std::uint64_t key : found->second)
@@ -1159,8 +1139,8 @@ namespace Chicane
             return;
         }
 
-        auto found = m_objectCells.find(inObject);
-        if (found == m_objectCells.end())
+        auto found = m_spatial.objectCells.find(inObject);
+        if (found == m_spatial.objectCells.end())
         {
             return;
         }
@@ -1170,17 +1150,17 @@ namespace Chicane
             eraseFromCell(inObject, key);
         }
 
-        m_objectCells.erase(found);
+        m_spatial.objectCells.erase(found);
     }
 
     float Scene::getCellSize() const
     {
-        return m_cellSize;
+        return m_spatial.cellSize;
     }
 
     void Scene::setCellSize(float inValue)
     {
-        m_cellSize = inValue;
+        m_spatial.cellSize = inValue;
     }
 
     std::uint64_t Scene::makeCellKey(int inX, int inY, int inZ) const
@@ -1193,9 +1173,9 @@ namespace Chicane
     std::uint64_t Scene::makeCellKey(const Vec3& inPosition) const
     {
         return makeCellKey(
-            static_cast<int>(std::floor(inPosition.x / m_cellSize)),
-            static_cast<int>(std::floor(inPosition.y / m_cellSize)),
-            static_cast<int>(std::floor(inPosition.z / m_cellSize))
+            static_cast<int>(std::floor(inPosition.x / m_spatial.cellSize)),
+            static_cast<int>(std::floor(inPosition.y / m_spatial.cellSize)),
+            static_cast<int>(std::floor(inPosition.z / m_spatial.cellSize))
         );
     }
 
@@ -1224,12 +1204,12 @@ namespace Chicane
             return;
         }
 
-        int minX = static_cast<int>(std::floor(min.x / m_cellSize));
-        int minY = static_cast<int>(std::floor(min.y / m_cellSize));
-        int minZ = static_cast<int>(std::floor(min.z / m_cellSize));
-        int maxX = static_cast<int>(std::floor(max.x / m_cellSize));
-        int maxY = static_cast<int>(std::floor(max.y / m_cellSize));
-        int maxZ = static_cast<int>(std::floor(max.z / m_cellSize));
+        int minX = static_cast<int>(std::floor(min.x / m_spatial.cellSize));
+        int minY = static_cast<int>(std::floor(min.y / m_spatial.cellSize));
+        int minZ = static_cast<int>(std::floor(min.z / m_spatial.cellSize));
+        int maxX = static_cast<int>(std::floor(max.x / m_spatial.cellSize));
+        int maxY = static_cast<int>(std::floor(max.y / m_spatial.cellSize));
+        int maxZ = static_cast<int>(std::floor(max.z / m_spatial.cellSize));
 
         static constexpr int MAX_SPAN = 32;
         maxX                          = std::min(maxX, minX + MAX_SPAN);
@@ -1255,7 +1235,7 @@ namespace Chicane
 
     void Scene::insertIntoCell(Object* inObject, std::uint64_t inKey)
     {
-        SceneSpatialCell& cell = m_cells[inKey];
+        SceneSpatialCell& cell = m_spatial.cells[inKey];
 
         if (cell.objects.empty())
         {
@@ -1270,11 +1250,12 @@ namespace Chicane
             const int cellZ = restore(z);
 
             cell.min = Vec3(
-                static_cast<float>(cellX) * m_cellSize,
-                static_cast<float>(cellY) * m_cellSize,
-                static_cast<float>(cellZ) * m_cellSize
+                static_cast<float>(cellX) * m_spatial.cellSize,
+                static_cast<float>(cellY) * m_spatial.cellSize,
+                static_cast<float>(cellZ) * m_spatial.cellSize
             );
-            cell.max = Vec3(cell.min.x + m_cellSize, cell.min.y + m_cellSize, cell.min.z + m_cellSize);
+            cell.max =
+                Vec3(cell.min.x + m_spatial.cellSize, cell.min.y + m_spatial.cellSize, cell.min.z + m_spatial.cellSize);
         }
 
         if (std::find(cell.objects.begin(), cell.objects.end(), inObject) != cell.objects.end())
@@ -1287,8 +1268,8 @@ namespace Chicane
 
     void Scene::eraseFromCell(Object* inObject, std::uint64_t inKey)
     {
-        auto found = m_cells.find(inKey);
-        if (found == m_cells.end())
+        auto found = m_spatial.cells.find(inKey);
+        if (found == m_spatial.cells.end())
         {
             return;
         }
@@ -1304,7 +1285,7 @@ namespace Chicane
 
         if (objects.empty())
         {
-            m_cells.erase(found);
+            m_spatial.cells.erase(found);
         }
     }
 }

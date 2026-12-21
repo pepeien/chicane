@@ -20,6 +20,7 @@
 #include "Chicane/Core/Window/Event.hpp"
 
 #include "Chicane/Runtime.hpp"
+#include "Chicane/Runtime/Controller/Events.hpp"
 
 namespace Chicane
 {
@@ -28,9 +29,6 @@ namespace Chicane
     class CHICANE_RUNTIME Controller
     {
     public:
-        using PawnObservable   = EventObservable<APawn*>;
-        using PawnSubscription = EventSubscription<APawn*>;
-
     public:
         Controller();
         virtual ~Controller();
@@ -53,10 +51,10 @@ namespace Chicane
         {
             return dynamic_cast<T*>(m_pawn);
         }
-        PawnSubscription watchAttachment(
-            PawnSubscription::NextCallback     inNext,
-            PawnSubscription::ErrorCallback    inError    = nullptr,
-            PawnSubscription::CompleteCallback inComplete = nullptr
+        ControllerPawnSubscription watchAttachment(
+            ControllerPawnSubscription::NextCallback     inNext,
+            ControllerPawnSubscription::ErrorCallback    inError    = nullptr,
+            ControllerPawnSubscription::CompleteCallback inComplete = nullptr
         );
         void attachTo(APawn* inPawn);
         void pushPawn(APawn* inPawn);
@@ -103,7 +101,7 @@ namespace Chicane
         // Pawn
         APawn*                                        m_pawn;
         std::vector<APawn*>                           m_pawnStack;
-        PawnObservable                                m_pawnObservable;
+        ControllerPawnObservable                      m_pawnObservable;
         // Mouse Events
         Vec2                                          m_pointer;
         Input::Events<Input::MouseMotionEvent>        m_mouseMotionEvents;

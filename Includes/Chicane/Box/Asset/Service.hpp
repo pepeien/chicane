@@ -24,17 +24,26 @@ namespace Chicane
             AssetService() = default;
 
         public:
+            // Status
             bool isPending(const FileSystem::Path& inFilePath) const;
+
+            // Queue
             void enqueue(Engine& inEngine, const FileSystem::Path& inFilePath);
             void queueNotify(const Asset* inAsset);
             void drain(std::vector<const Asset*>& outReady);
 
         private:
+            // Queue
             void finish(const FileSystem::Path& inFilePath);
 
         private:
+            // Lock
             mutable std::mutex                   m_mutex;
+
+            // Flight
             std::unordered_set<FileSystem::Path> m_inFlight;
+
+            // Ready
             Mailbox<FileSystem::Path>            m_ready;
             Mailbox<const Asset*>                m_notify;
         };

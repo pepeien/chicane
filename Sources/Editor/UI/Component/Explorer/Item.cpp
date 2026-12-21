@@ -397,10 +397,24 @@ namespace Editor
 
         if (m_item)
         {
-            itemName = m_item->name;
-            itemPath = m_item->path.lexicallyNormal().toString();
-            kind     = m_item->type == Chicane::FileSystem::ItemType::Folder ? ExplorerItemKind::Folder
-                                                                             : ExplorerItemKind::File;
+            if (!itemName.equals(m_item->name))
+            {
+                itemName = m_item->name;
+            }
+
+            const Chicane::String nextPath = m_item->path.lexicallyNormal().toString();
+            if (!itemPath.equals(nextPath))
+            {
+                itemPath = nextPath;
+            }
+
+            const ExplorerItemKind nextKind = m_item->type == Chicane::FileSystem::ItemType::Folder
+                                                  ? ExplorerItemKind::Folder
+                                                  : ExplorerItemKind::File;
+            if (kind != nextKind)
+            {
+                kind = nextKind;
+            }
         }
 
         typeClass = "file";

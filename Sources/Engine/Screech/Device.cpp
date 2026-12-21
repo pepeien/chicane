@@ -16,9 +16,9 @@ namespace Chicane
 
             ma_device_info* data = (ma_device_info*)(inData);
 
-            m_bIsSystemDefault = data->isDefault;
-            m_id               = DeviceId((void*)&data->id);
-            m_name             = data->name;
+            ((data->isDefault) ? (m_flags |= DeviceFlags::SystemDefault) : (m_flags &= ~DeviceFlags::SystemDefault));
+            m_id   = DeviceId((void*)&data->id);
+            m_name = data->name;
 
             for (std::uint32_t i = 0; i <= data->nativeDataFormatCount; i++)
             {
@@ -36,7 +36,7 @@ namespace Chicane
 
         Device::Device()
             : m_instance(nullptr),
-              m_bIsSystemDefault(false),
+              m_flags(DeviceFlags::None),
               m_id(),
               m_name(""),
               m_type(DeviceType::Unknown),

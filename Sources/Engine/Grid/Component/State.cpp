@@ -84,7 +84,7 @@ namespace Chicane
         {
             if (!isRoot())
             {
-                if (!m_parent || !m_parent->isDisplayable())
+                if (!m_hierarchy.parent || !m_hierarchy.parent->isDisplayable())
                 {
                     return false;
                 }
@@ -95,7 +95,7 @@ namespace Chicane
 
         bool Component::isSolid() const
         {
-            return m_size.x > 0.0f && m_size.y > 0.0f;
+            return m_layout.size.x > 0.0f && m_layout.size.y > 0.0f;
         }
 
         bool Component::isHovered() const
@@ -138,6 +138,16 @@ namespace Chicane
             return has(m_flags, inFlag);
         }
 
+        bool Component::hasState(ComponentFlags inFlag) const
+        {
+            return has(m_state, inFlag);
+        }
+
+        ComponentFlags Component::getState() const
+        {
+            return m_state;
+        }
+
         void Component::setFlag(ComponentDirty inFlag, bool bInIsEnabled)
         {
             const bool bHasEnabled = static_cast<bool>(bInIsEnabled);
@@ -151,6 +161,20 @@ namespace Chicane
             {
                 m_flags &= ~inFlag;
             }
+        }
+
+        void Component::setState(ComponentFlags inFlag, bool bInIsEnabled)
+        {
+            const bool bHasEnabled = static_cast<bool>(bInIsEnabled);
+
+            if (bHasEnabled)
+            {
+                m_state |= inFlag;
+
+                return;
+            }
+
+            m_state &= ~inFlag;
         }
 
         void Component::hover()
@@ -394,10 +418,10 @@ namespace Chicane
 
         void Component::onClassListChanged()
         {
-            const auto found = m_attributes.find(CLASS_ATTRIBUTE_NAME);
-            if (found == m_attributes.end() || !isReference(found->second))
+            const auto found = m_attributes.values.find(CLASS_ATTRIBUTE_NAME);
+            if (found == m_attributes.values.end() || !isReference(found->second))
             {
-                m_attributes[CLASS_ATTRIBUTE_NAME] = classList.toString();
+                m_attributes.values[CLASS_ATTRIBUTE_NAME] = classList.toString();
             }
 
             markStyleDirtySubtree();

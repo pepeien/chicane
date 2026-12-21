@@ -23,14 +23,19 @@ namespace Chicane
             Track(const String& inName);
 
         public:
+            // Keyframe
             void addKeyframe(const Keyframe& inValue);
             void addKeyframe(const Time& inTime, const std::vector<float>& inValue);
             void addKeyframe(const Time& inTime, const std::vector<float>& inValue, const EasingCurve& inEasing);
 
+            // Sample
             std::vector<float> sample(const Time& inTime) const;
 
         public:
+            // Properties
             String         name;
+
+            // Keyframe
             Keyframe::List keyframes;
         };
     }

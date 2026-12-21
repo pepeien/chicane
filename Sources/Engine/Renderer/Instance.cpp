@@ -45,17 +45,12 @@ namespace Chicane
         Instance::Instance()
             : m_window(nullptr),
               m_settings({}),
-              m_frames({}),
-              m_currentFrame(0U),
-              m_viewTargets({}),
-              m_polyResources({}),
-              m_textureResources({}),
-              m_skyResource({}),
-              m_fallbackPoly(Draw::InvalidReference),
-              m_fallbackTexture(Draw::InvalidReference),
               m_features(static_cast<std::uint16_t>(RendererFeature::Default)),
               m_backend(nullptr)
-        {}
+        {
+            m_draw.fallbackPoly    = Draw::InvalidReference;
+            m_draw.fallbackTexture = Draw::InvalidReference;
+        }
 
         void Instance::init(const Settings& inSettings)
         {
@@ -110,34 +105,34 @@ namespace Chicane
 
         void Instance::queuePoly(const DrawPolyData& inData)
         {
-            m_pendingPolys.push(inData);
+            m_draw.pendingPolys.push(inData);
         }
 
         void Instance::queueTexture(const DrawTextureData& inData)
         {
-            m_pendingTextures.push(inData);
+            m_draw.pendingTextures.push(inData);
         }
 
         void Instance::queueGlyph(const DrawGlyphData& inData)
         {
-            m_pendingGlyphs.push(inData);
+            m_draw.pendingGlyphs.push(inData);
         }
 
         void Instance::uploadQueued()
         {
-            CH_TRACER_SCOPE_NAMED("Preview Upload");
+            CH_TRACER_SCOPE_SLICE("Renderer", "Instance", "Upload");
 
-            for (const DrawPolyData& data : m_pendingPolys.drain())
+            for (const DrawPolyData& data : m_draw.pendingPolys.drain())
             {
                 loadPoly(DrawPolyType::e3D, data);
             }
 
-            for (const DrawTextureData& data : m_pendingTextures.drain())
+            for (const DrawTextureData& data : m_draw.pendingTextures.drain())
             {
                 loadTexture(data);
             }
 
-            for (const DrawGlyphData& data : m_pendingGlyphs.drain())
+            for (const DrawGlyphData& data : m_draw.pendingGlyphs.drain())
             {
                 loadGlyph(data);
             }
@@ -145,12 +140,12 @@ namespace Chicane
 
         void Instance::setFallbackPoly(const Draw::Reference& inReference)
         {
-            m_fallbackPoly = inReference;
+            m_draw.fallbackPoly = inReference;
         }
 
         void Instance::setFallbackTexture(const Draw::Reference& inReference)
         {
-            m_fallbackTexture = inReference;
+            m_draw.fallbackTexture = inReference;
         }
 
         void Instance::present()
@@ -160,41 +155,41 @@ namespace Chicane
                 return;
             }
 
-            CH_TRACER_SCOPE_NAMED("Renderer");
+            CH_TRACER_SCOPE_SLICE("Renderer", "Instance", "Present");
 
             syncDirtyResources();
 
             Frame& currentFrame = getCurrentFrame();
             currentFrame.setFeature(getFeature());
-            currentFrame.setup(m_polyResources);
-            currentFrame.setup(m_skyResource);
+            currentFrame.setup(m_draw.polyResources);
+            currentFrame.setup(m_draw.skyResource);
 
             {
-                CH_TRACER_SCOPE_NAMED("Texture Stream");
+                CH_TRACER_SCOPE_SLICE("Renderer", "Instance", "Stream");
 
-                m_textureStreamer.tick(
+                m_draw.textureStreamer.tick(
                     currentFrame,
-                    m_textureResources,
+                    m_draw.textureResources,
                     m_backend->getResourceBudget(Resource::Texture),
                     getResolution().y
                 );
             }
 
-            if (m_textureResources.isDirty())
+            if (m_draw.textureResources.isDirty())
             {
-                m_backend->onLoad(m_textureResources);
-                m_textureResources.markAsClean();
+                m_backend->onLoad(m_draw.textureResources);
+                m_draw.textureResources.markAsClean();
             }
 
-            for (InstanceViewTarget& target : m_viewTargets)
+            for (InstanceViewTarget& target : m_frames.viewTargets)
             {
                 target.frame.setFeature(getFeature());
-                target.frame.setup(m_polyResources);
-                target.frame.setup(m_skyResource);
+                target.frame.setup(m_draw.polyResources);
+                target.frame.setup(m_draw.skyResource);
             }
 
             {
-                CH_TRACER_SCOPE_NAMED("Draw");
+                CH_TRACER_SCOPE_SLICE("Renderer", "Instance", "Draw");
 
                 m_backend->onBeginRender();
                 m_backend->onRender(currentFrame);
@@ -202,15 +197,15 @@ namespace Chicane
             }
 
             currentFrame.reset();
-            for (InstanceViewTarget& target : m_viewTargets)
+            for (InstanceViewTarget& target : m_frames.viewTargets)
             {
                 target.frame.reset();
             }
-            m_viewTargets.clear();
+            m_frames.viewTargets.clear();
             resetResources();
             Debug::prune(true);
 
-            m_currentFrame = (m_currentFrame + 1) % m_frames.size();
+            m_frames.current = (m_frames.current + 1) % m_frames.frames.size();
         }
 
         void Instance::useCamera(const View& inData)
@@ -244,7 +239,7 @@ namespace Chicane
                 return;
             }
 
-            for (InstanceViewTarget& target : m_viewTargets)
+            for (InstanceViewTarget& target : m_frames.viewTargets)
             {
                 if (!target.name.equals(inName))
                 {
@@ -263,17 +258,17 @@ namespace Chicane
             target.frame  = std::move(inFrame);
             target.width  = inWidth;
             target.height = inHeight;
-            m_viewTargets.push_back(std::move(target));
+            m_frames.viewTargets.push_back(std::move(target));
         }
 
         void Instance::clearViewTargets()
         {
-            m_viewTargets.clear();
+            m_frames.viewTargets.clear();
         }
 
         const std::vector<InstanceViewTarget>& Instance::getViewTargets() const
         {
-            return m_viewTargets;
+            return m_frames.viewTargets;
         }
 
         void Instance::addLight(const Light::List& inData)
@@ -288,12 +283,12 @@ namespace Chicane
 
         Frame& Instance::getCurrentFrame()
         {
-            return m_frames.at(m_currentFrame);
+            return m_frames.frames.at(m_frames.current);
         }
 
         const Frame& Instance::getCurrentFrame() const
         {
-            return m_frames.at(m_currentFrame);
+            return m_frames.frames.at(m_frames.current);
         }
 
         Draw::Id Instance::findPoly(DrawPolyType inType, const Draw::Reference& inReference)
@@ -318,12 +313,12 @@ namespace Chicane
 
         Draw::Id Instance::findTexture(const Draw::Reference& inReference)
         {
-            return m_textureResources.findId(inReference);
+            return m_draw.textureResources.findId(inReference);
         }
 
         Draw::Id Instance::loadTexture(const DrawTextureData& inData)
         {
-            return m_textureResources.add(inData);
+            return m_draw.textureResources.add(inData);
         }
 
         Draw::Id Instance::findTarget(const Draw::Reference& inReference)
@@ -333,7 +328,7 @@ namespace Chicane
 
         Draw::Id Instance::findSky(const Draw::Reference& inReference)
         {
-            return m_skyResource.findId(inReference);
+            return m_draw.skyResource.findId(inReference);
         }
 
         static bool hasSkySample(const Image::Instance& inImage)
@@ -346,13 +341,13 @@ namespace Chicane
         {
             if (inData.reference.isEmpty())
             {
-                m_skyResource.clear();
+                m_draw.skyResource.clear();
 
                 return Draw::InvalidId;
             }
 
-            m_skyResource.exposure   = inData.exposure;
-            m_skyResource.bIsVisible = inData.bIsVisible;
+            m_draw.skyResource.exposure   = inData.exposure;
+            m_draw.skyResource.bIsVisible = inData.bIsVisible;
 
             DrawSky sky;
             sky.reference = inData.reference;
@@ -360,7 +355,7 @@ namespace Chicane
 
             for (const Draw::Reference& texture : inData.textures)
             {
-                const DrawTexture& draw = m_textureResources.getDraw(texture);
+                const DrawTexture& draw = m_draw.textureResources.getDraw(texture);
                 if (!hasSkySample(draw.getSampleImage()))
                 {
                     return Draw::InvalidId;
@@ -379,7 +374,7 @@ namespace Chicane
             const Draw::Id existing = findSky(inData.reference);
             if (existing != Draw::InvalidId)
             {
-                const DrawSky& current = m_skyResource.getDraw();
+                const DrawSky& current = m_draw.skyResource.getDraw();
                 bool           bIsSame = current.kind == sky.kind && current.model.id == sky.model.id &&
                                current.textures.size() == sky.textures.size();
                 if (bIsSame)
@@ -403,9 +398,9 @@ namespace Chicane
                 }
             }
 
-            m_skyResource.add(sky);
+            m_draw.skyResource.add(sky);
 
-            return m_skyResource.findId(sky.reference);
+            return m_draw.skyResource.findId(sky.reference);
         }
 
         void Instance::drawParticle(const DrawParticle& inData)
@@ -519,7 +514,7 @@ namespace Chicane
         {
             m_settings.framesInFlight = inValue;
 
-            m_frames.resize(inValue);
+            m_frames.frames.resize(inValue);
         }
 
         const ResourceBudget& Instance::getResourceBudget() const
@@ -580,9 +575,9 @@ namespace Chicane
 
         void Instance::syncDirtyResources()
         {
-            CH_TRACER_SCOPE_NAMED("Sync Resources");
+            CH_TRACER_SCOPE_SLICE("Renderer", "Instance", "Sync");
 
-            for (auto& [type, resource] : m_polyResources)
+            for (auto& [type, resource] : m_draw.polyResources)
             {
                 if (resource.isDirty())
                 {
@@ -592,42 +587,42 @@ namespace Chicane
                 }
             }
 
-            if (m_textureResources.isDirty())
+            if (m_draw.textureResources.isDirty())
             {
-                m_backend->onLoad(m_textureResources);
+                m_backend->onLoad(m_draw.textureResources);
 
-                m_textureResources.markAsClean();
+                m_draw.textureResources.markAsClean();
             }
 
-            if (m_skyResource.isDirty())
+            if (m_draw.skyResource.isDirty())
             {
-                m_backend->onLoad(m_skyResource);
+                m_backend->onLoad(m_draw.skyResource);
 
-                m_skyResource.markAsClean();
+                m_draw.skyResource.markAsClean();
             }
         }
 
         void Instance::markResourcesAsDirty()
         {
-            for (auto& [type, resource] : m_polyResources)
+            for (auto& [type, resource] : m_draw.polyResources)
             {
                 resource.markAsDirty();
             }
 
-            m_textureResources.markAsDirty();
+            m_draw.textureResources.markAsDirty();
 
-            m_skyResource.markAsDirty();
+            m_draw.skyResource.markAsDirty();
         }
 
         void Instance::resetResources()
         {
-            for (auto& [type, resource] : m_polyResources)
+            for (auto& [type, resource] : m_draw.polyResources)
             {
                 resource.reset();
             }
 
-            m_textureResources.reset();
-            m_skyResource.reset();
+            m_draw.textureResources.reset();
+            m_draw.skyResource.reset();
         }
 
         Draw::Id Instance::resolvePolyId(const Draw::Reference& inReference)
@@ -638,12 +633,12 @@ namespace Chicane
                 return id;
             }
 
-            if (m_fallbackPoly.isEmpty())
+            if (m_draw.fallbackPoly.isEmpty())
             {
                 return Draw::InvalidId;
             }
 
-            return findPoly(DrawPolyType::e3D, m_fallbackPoly);
+            return findPoly(DrawPolyType::e3D, m_draw.fallbackPoly);
         }
 
         Draw::Id Instance::resolveTextureId(const Draw::Reference& inReference, bool bInShouldUseDefault)
@@ -657,24 +652,24 @@ namespace Chicane
                 }
             }
 
-            if (!bInShouldUseDefault || m_fallbackTexture.isEmpty())
+            if (!bInShouldUseDefault || m_draw.fallbackTexture.isEmpty())
             {
                 return Draw::InvalidId;
             }
 
-            return findTexture(m_fallbackTexture);
+            return findTexture(m_draw.fallbackTexture);
         }
 
         void Instance::submitScene(const DrawPoly3DCommand& inCommand, const std::vector<ViewTargetCommand>& inViews)
         {
-            CH_TRACER_SCOPE_NAMED("Scene Submit");
+            CH_TRACER_SCOPE_SLICE("Renderer", "Instance", "Scene");
 
             useCamera(inCommand.camera);
             addLight(inCommand.lights);
             loadSky(inCommand.sky);
 
             {
-                CH_TRACER_SCOPE_NAMED("View Targets");
+                CH_TRACER_SCOPE_SLICE("Renderer", "Instance", "ViewTargets");
 
                 clearViewTargets();
                 for (const ViewTargetCommand& draw : inViews)
@@ -781,7 +776,7 @@ namespace Chicane
 
         void Instance::submitUI(const DrawPoly2DCommand& inCommand)
         {
-            CH_TRACER_SCOPE_NAMED("UI Submit");
+            CH_TRACER_SCOPE_SLICE("Renderer", "Instance", "UI");
 
             for (const DrawPoly2DCommandFill& fill : inCommand.fills)
             {
@@ -836,7 +831,7 @@ namespace Chicane
 
         DrawPolyResource& Instance::getPolyResource(DrawPolyType inType)
         {
-            return m_polyResources[inType];
+            return m_draw.polyResources[inType];
         }
     }
 }

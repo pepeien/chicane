@@ -74,7 +74,7 @@ namespace Chicane
           m_path(),
           m_pathIndex(0),
           m_sinceRepath(0.0f),
-          m_bIsPathDirty(false),
+          m_flags(InstructorFlags::None),
           m_moveScale(2.5f),
           m_cellSize(1.0f),
           m_agentRadius(0.35f),
@@ -152,16 +152,16 @@ namespace Chicane
 
     void CInstructor::setCellSize(float inSize)
     {
-        m_cellSize     = std::max(0.05f, inSize);
-        m_bIsPathDirty = true;
-        m_sinceRepath  = REPATH_SECONDS;
+        m_cellSize = std::max(0.05f, inSize);
+        m_flags |= InstructorFlags::PathDirty;
+        m_sinceRepath = REPATH_SECONDS;
     }
 
     void CInstructor::setAgentRadius(float inRadius)
     {
-        m_agentRadius  = std::max(0.0f, inRadius);
-        m_bIsPathDirty = true;
-        m_sinceRepath  = REPATH_SECONDS;
+        m_agentRadius = std::max(0.0f, inRadius);
+        m_flags |= InstructorFlags::PathDirty;
+        m_sinceRepath = REPATH_SECONDS;
     }
 
     void CInstructor::setAcceptance(float inRadius)
@@ -203,9 +203,9 @@ namespace Chicane
     {
         m_goal.point   = inPoint;
         m_goal.actorId = String::sEmpty();
-        m_bIsPathDirty = true;
-        m_sinceRepath  = REPATH_SECONDS;
-        m_pathIndex    = 0;
+        m_flags |= InstructorFlags::PathDirty;
+        m_sinceRepath = REPATH_SECONDS;
+        m_pathIndex   = 0;
         setState(InstructorState::Move);
     }
 
@@ -220,9 +220,9 @@ namespace Chicane
 
         m_goal.point   = Vec3::sZero();
         m_goal.actorId = inActorId;
-        m_bIsPathDirty = true;
-        m_sinceRepath  = REPATH_SECONDS;
-        m_pathIndex    = 0;
+        m_flags |= InstructorFlags::PathDirty;
+        m_sinceRepath = REPATH_SECONDS;
+        m_pathIndex   = 0;
         setState(InstructorState::Move);
     }
 
@@ -249,8 +249,8 @@ namespace Chicane
         m_path.points.clear();
         m_path.bWasFound = false;
         m_pathIndex      = 0;
-        m_bIsPathDirty   = false;
-        m_goal           = {};
+        m_flags &= ~InstructorFlags::PathDirty;
+        m_goal = {};
         setState(InstructorState::Idle);
         halt();
     }
@@ -345,10 +345,10 @@ namespace Chicane
 
         if (!m_goal.actorId.isEmpty() && m_sinceRepath >= REPATH_SECONDS)
         {
-            m_bIsPathDirty = true;
+            m_flags |= InstructorFlags::PathDirty;
         }
 
-        if (m_bIsPathDirty && m_sinceRepath >= REPATH_SECONDS)
+        if (has(m_flags, InstructorFlags::PathDirty) && m_sinceRepath >= REPATH_SECONDS)
         {
             rebuildPath();
         }
@@ -608,8 +608,8 @@ namespace Chicane
         m_goal.point      = point;
         if (moved > m_cellSize)
         {
-            m_bIsPathDirty = true;
-            m_sinceRepath  = REPATH_SECONDS;
+            m_flags |= InstructorFlags::PathDirty;
+            m_sinceRepath = REPATH_SECONDS;
         }
 
         return true;
@@ -625,7 +625,7 @@ namespace Chicane
         Scene* scene = getScene();
         if (!scene)
         {
-            m_bIsPathDirty = true;
+            m_flags |= InstructorFlags::PathDirty;
 
             return;
         }
@@ -638,8 +638,8 @@ namespace Chicane
         query.agentHalfHeight = halfHeight();
         query.ignored         = host();
 
-        m_path         = Navigation::find(*scene, query);
-        m_bIsPathDirty = !m_path.bWasFound;
+        m_path = Navigation::find(*scene, query);
+        ((!m_path.bWasFound) ? (m_flags |= InstructorFlags::PathDirty) : (m_flags &= ~InstructorFlags::PathDirty));
     }
 
     void CInstructor::consumePath()
@@ -733,9 +733,9 @@ namespace Chicane
             m_waypointIndex = index;
             m_goal          = m_waypoints[index];
             m_goal.point    = point;
-            m_bIsPathDirty  = true;
-            m_sinceRepath   = REPATH_SECONDS;
-            m_pathIndex     = 0;
+            m_flags |= InstructorFlags::PathDirty;
+            m_sinceRepath = REPATH_SECONDS;
+            m_pathIndex   = 0;
 
             return;
         }
@@ -759,9 +759,9 @@ namespace Chicane
         m_waypointIndex = inIndex;
         m_goal          = m_waypoints[inIndex];
         m_goal.point    = point;
-        m_bIsPathDirty  = true;
-        m_sinceRepath   = REPATH_SECONDS;
-        m_pathIndex     = 0;
+        m_flags |= InstructorFlags::PathDirty;
+        m_sinceRepath = REPATH_SECONDS;
+        m_pathIndex   = 0;
 
         return true;
     }

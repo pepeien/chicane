@@ -5,6 +5,7 @@
 #include "Chicane/Core/String.hpp"
 
 #include "Chicane/Grid.hpp"
+#include "Chicane/Grid/Component/Input/Text/Flags.hpp"
 #include "Chicane/Grid/Component/Text.hpp"
 
 namespace Chicane
@@ -71,11 +72,13 @@ namespace Chicane
             String caretColor;
 
         private:
-            bool        m_bIsEdited;
-            bool        m_bIsSelecting;
-            String      m_pendingText;
-            std::size_t m_caret;
-            std::size_t m_anchor;
+            // Flags
+            InputTextFlags m_flags;
+
+            // Edit
+            String         m_pendingText;
+            std::size_t    m_caret;
+            std::size_t    m_anchor;
         };
     }
 }

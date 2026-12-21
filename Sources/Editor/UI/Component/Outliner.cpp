@@ -2,6 +2,7 @@
 
 #include <Chicane/Core/Input/Mouse/Button/Event.hpp>
 #include <Chicane/Core/Reflection/Type/Field/Acessor.hpp>
+#include <Chicane/Core/Tracer.hpp>
 #include <Chicane/Core/Window/Event/Type.hpp>
 #include <Chicane/Grid/Component.hpp>
 #include <Chicane/Grid/Component/Input/Text.hpp>
@@ -61,6 +62,8 @@ namespace Editor
 
     void Outliner::tick(float inDeltaTime)
     {
+        CH_TRACER_SCOPE_SLICE("Editor", "Outliner", "Rows");
+
         Chicane::Grid::Container::tick(inDeltaTime);
 
         syncRowSelection();

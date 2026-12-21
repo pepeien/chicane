@@ -243,7 +243,7 @@ namespace Chicane
             {
                 try
                 {
-                    CH_TRACER_SCOPE_NAMED("Parallel Job");
+                    CH_TRACER_SCOPE_SLICE("Worker", "Parallel", "Job");
 
                     for (std::size_t step = 0; step < count; step++)
                     {

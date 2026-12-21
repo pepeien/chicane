@@ -14,9 +14,15 @@ namespace Chicane
         {
             struct CHICANE_BOX Entry
             {
+            public:
+                // Identity
                 String      id;
+
+                // Vendor
                 ImageVendor vendor = ImageVendor::Undefined;
-                Image::Raw  data   = {};
+
+                // Data
+                Image::Raw  data = {};
             };
         }
     }

@@ -1,8 +1,10 @@
+#include "Chicane/Core/Tracer.hpp"
 #include "Chicane/Core/Tracer/Zone.hpp"
 
 #if defined(CHICANE_TRACER)
 
     #include <cstddef>
+    #include <cstdio>
     #include <cstring>
 
     #if !defined(NOMINMAX)
@@ -56,6 +58,26 @@ namespace Chicane
         }
 
         std::memcpy(&zone, &context, sizeof(zone));
+
+        const char* application = Tracer::sGetApplication();
+        if (application[0] != '\0' && inLocation->name && inLocation->name[0] != '\0')
+        {
+            const std::size_t applicationSize = std::strlen(application);
+            const bool        bPrefixed       = std::strncmp(inLocation->name, application, applicationSize) == 0 &&
+                                   inLocation->name[applicationSize] == ':';
+
+            if (!bPrefixed)
+            {
+                thread_local char t_zoneName[192] = {};
+                const int         written =
+                    std::snprintf(t_zoneName, sizeof(t_zoneName), "%s::%s", application, inLocation->name);
+
+                if (written > 0)
+                {
+                    ___tracy_emit_zone_name(context, t_zoneName, static_cast<std::size_t>(written));
+                }
+            }
+        }
 #endif
 
         return zone;

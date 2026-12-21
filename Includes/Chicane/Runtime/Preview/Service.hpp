@@ -70,11 +70,20 @@ namespace Chicane
         void removeTempFiles();
 
     private:
+        // Stage
         Scene*                        m_stageScene;
+
+        // Asset
         FileSystem::Path              m_asset;
+
+        // Shape
         String                        m_shape;
         String                        m_shapeModel;
+
+        // Actor
         std::vector<Actor*>           m_actors;
+
+        // Temp
         std::vector<FileSystem::Path> m_tempFiles;
     };
 }

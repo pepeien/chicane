@@ -1,19 +1,18 @@
 #pragma once
 
 #include <atomic>
-#include <list>
 #include <memory>
-#include <mutex>
-#include <unordered_map>
 #include <vector>
 
 #include "Chicane/Box.hpp"
 #include "Chicane/Box/Asset.hpp"
 #include "Chicane/Box/Asset/Preview.hpp"
-#include "Chicane/Box/Asset/Preview/CacheEntry.hpp"
 #include "Chicane/Box/Asset/Preview/Service.hpp"
 #include "Chicane/Box/Asset/Preview/Upload.hpp"
 #include "Chicane/Box/Asset/Service.hpp"
+#include "Chicane/Box/Engine/Cache.hpp"
+#include "Chicane/Box/Engine/Events.hpp"
+#include "Chicane/Box/Engine/PreviewStore.hpp"
 #include "Chicane/Core/Mailbox.hpp"
 
 namespace Chicane
@@ -22,9 +21,6 @@ namespace Chicane
     {
         class CHICANE_BOX Engine
         {
-        public:
-            using AssetCache = std::unordered_map<FileSystem::Path, std::shared_ptr<const Asset>>;
-
         public:
             Engine();
             ~Engine()             = default;
@@ -36,7 +32,7 @@ namespace Chicane
             Engine& operator=(Engine&&)      = delete;
 
         public:
-            bool embedPreview(const FileSystem::Path& inFilePath);
+            // Status
             std::vector<const Asset*> getById(const String& inId) const;
             std::vector<const Asset*> getLoaded() const;
             template <typename T>
@@ -54,7 +50,13 @@ namespace Chicane
             }
             const Asset* findLoaded(const FileSystem::Path& inFilePath) const;
             const class Font* findFont(const String& inFamily, float inWeight) const;
-            void notify(const Asset* inAsset);
+            const AssetPreview* findPreview(const FileSystem::Path& inFilePath);
+
+            // Lifecycle
+            void pump();
+            void pumpPreview();
+
+            // Asset
             const Asset* decodeAsset(const FileSystem::Path& inFilePath);
             const Asset* load(const FileSystem::Path& inFilePath);
             template <typename T>
@@ -63,13 +65,16 @@ namespace Chicane
                 return static_cast<const T*>(load(inFilePath));
             }
             void request(const FileSystem::Path& inFilePath);
-            void pump();
-            const AssetPreview* findPreview(const FileSystem::Path& inFilePath);
+            void notify(const Asset* inAsset);
+
+            // Preview
+            bool embedPreview(const FileSystem::Path& inFilePath);
             const AssetPreview* loadPreview(const FileSystem::Path& inFilePath);
             void requestPreview(const FileSystem::Path& inFilePath);
-            void pumpPreview();
             void enqueuePreview(const String& inReference, const Image::Instance& inImage);
             void drainPreviews(std::vector<PreviewUpload>& outPending);
+
+            // Event
             AssetSubscription watch(
                 AssetSubscription::NextCallback     inNext,
                 AssetSubscription::ErrorCallback    inError    = nullptr,
@@ -82,11 +87,12 @@ namespace Chicane
             );
 
         private:
+            // Cache
             bool hasAsset(const FileSystem::Path& inSource) const;
             template <class T = Asset>
             const T* getAsset(const FileSystem::Path& inSource) const
             {
-                const std::shared_ptr<const AssetCache> cache = std::atomic_load(&m_cache);
+                const std::shared_ptr<const AssetCache> cache = std::atomic_load(&m_cache.assets);
                 const auto                              found = cache->find(inSource);
                 if (found == cache->end())
                 {
@@ -97,6 +103,8 @@ namespace Chicane
             }
             template <class T = Asset>
             const T* addAsset(const FileSystem::Path& inSource);
+
+            // Load
             const class Sound* loadSound(const FileSystem::Path& inFilePath);
             const class Font* loadFont(const FileSystem::Path& inFilePath);
             const class Model* loadModel(const FileSystem::Path& inFilePath);
@@ -107,21 +115,26 @@ namespace Chicane
             const class Mesh* loadMesh(const FileSystem::Path& inFilePath);
             const class Effect* loadEffect(const FileSystem::Path& inFilePath);
             const class Sky* loadSky(const FileSystem::Path& inFilePath);
+
+            // Preview
             void erasePreview(const FileSystem::Path& inFilePath);
             const AssetPreview* touchPreview(const FileSystem::Path& inFilePath);
             const AssetPreview* insertPreview(std::unique_ptr<AssetPreview> inPreview);
 
         private:
-            AssetObservable                                                             m_assetObservable;
-            PreviewObservable                                                           m_previewObservable;
-            std::recursive_mutex                                                        m_cacheWriter;
-            std::shared_ptr<const AssetCache>                                           m_cache;
-            std::unordered_map<FileSystem::Path, PreviewCacheEntry>                     m_previewCache;
-            std::list<FileSystem::Path>                                                 m_previewOrder;
-            std::unordered_map<FileSystem::Path, std::list<FileSystem::Path>::iterator> m_previewOrderIt;
-            AssetService                                                                m_assets;
-            PreviewService                                                              m_previews;
-            Mailbox<PreviewUpload>                                                      m_previewUploads;
+            // Event
+            EngineEvents           m_events;
+
+            // Cache
+            EngineCache            m_cache;
+
+            // Preview
+            EnginePreviewStore     m_previewStore;
+            PreviewService         m_previews;
+            Mailbox<PreviewUpload> m_previewUploads;
+
+            // Asset
+            AssetService           m_assets;
         };
     }
 }

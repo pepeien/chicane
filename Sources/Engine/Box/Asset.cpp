@@ -225,7 +225,7 @@ namespace Chicane
 
         void Asset::createXML(const FileSystem::Path& inFilepath)
         {
-            if (inFilepath.isEmpty() || !m_document.isEmpty())
+            if (inFilepath.isEmpty() || !m_file.document.isEmpty())
             {
                 return;
             }

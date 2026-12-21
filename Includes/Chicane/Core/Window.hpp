@@ -9,7 +9,12 @@
 #include "Chicane/Core/Math/Vec.hpp"
 #include "Chicane/Core/Window/Cursor.hpp"
 #include "Chicane/Core/Window/Event.hpp"
+#include "Chicane/Core/Window/Events.hpp"
+#include "Chicane/Core/Window/Hierarchy.hpp"
+#include "Chicane/Core/Window/Pointer.hpp"
+#include "Chicane/Core/Window/Restore.hpp"
 #include "Chicane/Core/Window/Settings.hpp"
+#include "Chicane/Core/Window/Status.hpp"
 #include "Chicane/Core/Window/Type.hpp"
 
 #include <array>
@@ -20,16 +25,9 @@
 
 namespace Chicane
 {
-    using WindowEventObservable   = EventObservable<const WindowEvent&>;
-    using WindowEventSubscription = EventSubscription<const WindowEvent&>;
-
-    using WindowSizeObservable   = EventObservable<const Vec<2, std::uint32_t>&>;
-    using WindowSizeSubscription = EventSubscription<const Vec<2, std::uint32_t>&>;
-
-    using WindowBackendObservable   = EventObservable<WindowBackend>;
+    using WindowEventSubscription   = EventSubscription<const WindowEvent&>;
+    using WindowSizeSubscription    = EventSubscription<const Vec<2, std::uint32_t>&>;
     using WindowBackendSubscription = EventSubscription<WindowBackend>;
-
-    using WindowCursors = std::array<void*, static_cast<std::size_t>(WindowCursor::Count)>;
 
     class Instance;
 
@@ -49,16 +47,17 @@ namespace Chicane
         ~Window();
 
     public:
+        // Status
         bool isOpen() const;
         bool hasInstance() const;
-
-        // Status
         bool isFocused() const;
         bool focusesOnClick() const;
         bool isTextInputActive() const;
         bool isResizable() const;
         bool isMinimized() const;
         bool isMaximized() const;
+
+        // Hierarchy
         std::unique_ptr<Window> spawn(const WindowSettings& inSettings);
         Window* parent() const;
         const std::vector<Window*>& children() const;
@@ -72,52 +71,47 @@ namespace Chicane
 
         // Settings
         void setTitle(const String& inTitle);
-
         void setIcon(const FileSystem::Path& inPath);
-
         const Vec<2, std::uint32_t>& getSize() const;
         void setSize(const Vec<2, std::uint32_t>& inValue);
         void setSize(int inWidth, int inHeight);
-
         const Vec<2, std::uint32_t>& getPosition() const;
         void setPosition(const Vec<2, std::uint32_t>& inValue);
         void setPosition(int inX, int inY);
         void centralize();
-
         std::uint32_t getDisplay() const;
         void setDisplay(std::uint32_t inIndex);
-
         WindowType getType() const;
         void setType(WindowType inType);
-
         WindowBackend getBackend() const;
 
+        // Instance
         void initInstance();
         void* getInstance() const; // SDL_Window*
         void destroyInstance();
 
+        // Focus
         void switchFocus();
         void raise();
         void focus();
         void blur();
         void setFocusesOnClick(bool bInValue);
 
+        // Input
         void startTextInput();
         void stopTextInput();
-
         WindowCursor getCursor() const;
         void setCursor(WindowCursor inValue);
-        void setMouseClip(const Bounds2D& inRect, bool bEnabled);
+        void setMouseClip(const Bounds2D& inRect, bool bInEnabled);
 
+        // State
         void enableResizing(); // Windowed and WindowedBorderless
         void disableResizing();
-
         void minimize();
         void maximize();
         void restore();
         void close();
         void hide();
-
         void setMoveHitTest(const std::function<bool(int, int)>& inHitTest);
 
         // Event
@@ -154,37 +148,42 @@ namespace Chicane
         void emmitError(const String& inMessage);
         void setRelativeMouse(bool bInShouldCapture);
         void applyRelativeMouse(bool bInShouldCapture);
-        void applyMouseClip(const Bounds2D& inRect, bool bEnabled);
+        void applyMouseClip(const Bounds2D& inRect, bool bInEnabled);
         void drainWorker();
         void registerInstance();
         void unregisterInstance();
         void handleEvent(const void* inEvent);
         void detachFromParent();
+        bool hasStatus(WindowStatus inFlag) const;
+        void setStatus(WindowStatus inFlag, bool bInIsEnabled);
 
     private:
-        bool                           m_bIsFocused;
-        bool                           m_bFocusesOnClick;
-        bool                           m_bMouseClipped;
-        bool                           m_bWantsClose;
-        bool                           m_bIsResizable;
-        bool                           m_bIsMinimized;
-        bool                           m_bIsFillMaximized;
-        Window*                        m_parent;
-        std::vector<Window*>           m_children;
+        // Status
+        WindowStatus                   m_status;
+
+        // Hierarchy
+        WindowHierarchy                m_hierarchy;
+
+        // Instance
         void*                          m_instance;
         std::uint32_t                  m_id;
+
+        // Settings
         WindowSettings                 m_settings;
-        Bounds2D                       m_mouseClip;
-        int                            m_restoreX;
-        int                            m_restoreY;
-        int                            m_restoreWidth;
-        int                            m_restoreHeight;
+
+        // Restore
+        WindowRestore                  m_restore;
+
+        // Pointer
+        WindowPointer                  m_pointer;
+
+        // Move
         std::function<bool(int, int)>  m_moveHitTest;
-        WindowCursor                   m_cursor;
-        WindowCursors                  m_cursors;
+
+        // Worker
         Mailbox<std::function<void()>> m_worker;
-        WindowEventObservable          m_eventObservable;
-        WindowSizeObservable           m_sizeObservable;
-        WindowBackendObservable        m_backendObservable;
+
+        // Event
+        WindowEvents                   m_events;
     };
 }

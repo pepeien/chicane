@@ -29,16 +29,10 @@ namespace Chicane
               bIsVisible(true),
               bHasTitle(false),
               title(String::sEmpty()),
+              m_flags(WindowFlags::Grabbable),
               m_handleId(String::sEmpty()),
-              m_bIsGrabbable(true),
-              m_bIsResizable(false),
-              m_bIsMoving(false),
-              m_bHasExtent(false),
-              m_move(Vec2::sZero()),
-              m_moveCursor(Vec2::sZero()),
-              m_extent(Vec2::sZero()),
-              m_resizeEdge(0),
-              m_resizeCursor(Vec2::sZero())
+              m_move(),
+              m_resize()
         {
             load("Assets/Engine/UI/Components/Window/Index.grid", "Assets/Engine/UI/Components/Window/Index.decal");
 
@@ -82,12 +76,20 @@ namespace Chicane
 
             watchAttribute(
                 IS_GRABBABLE_ATTRIBUTE_NAME,
-                [this](const String& inValue) { m_bIsGrabbable = Xml::parseBool(parseText(inValue).trim(), true); }
+                [this](const String& inValue)
+                {
+                    ((Xml::parseBool(parseText(inValue).trim(), true)) ? (m_flags |= WindowFlags::Grabbable)
+                                                                       : (m_flags &= ~WindowFlags::Grabbable));
+                }
             );
 
             watchAttribute(
                 IS_RESIZABLE_ATTRIBUTE_NAME,
-                [this](const String& inValue) { m_bIsResizable = Xml::parseBool(parseText(inValue).trim(), false); }
+                [this](const String& inValue)
+                {
+                    ((Xml::parseBool(parseText(inValue).trim(), false)) ? (m_flags |= WindowFlags::Resizable)
+                                                                        : (m_flags &= ~WindowFlags::Resizable));
+                }
             );
         }
 
@@ -116,14 +118,14 @@ namespace Chicane
         {
             if (inEvent.type == WindowEventType::MouseButtonUp)
             {
-                if (m_resizeEdge != 0)
+                if (m_resize.edge != 0)
                 {
                     endResize();
 
                     return true;
                 }
 
-                if (!m_bIsMoving)
+                if (!has(m_flags, WindowFlags::Moving))
                 {
                     return false;
                 }
@@ -179,14 +181,14 @@ namespace Chicane
 
                 const Input::MouseMotionEvent event = *static_cast<Input::MouseMotionEvent*>(inEvent.data);
 
-                if (m_resizeEdge != 0)
+                if (m_resize.edge != 0)
                 {
                     updateResize(event.location);
 
                     return true;
                 }
 
-                if (m_bIsMoving)
+                if (has(m_flags, WindowFlags::Moving))
                 {
                     updateMove(event.location);
 
@@ -237,14 +239,14 @@ namespace Chicane
 
         void Window::refreshSize()
         {
-            if (m_bHasExtent)
+            if (has(m_flags, WindowFlags::HasExtent))
             {
-                float width  = m_extent.x;
-                float height = m_extent.y;
+                float width  = m_resize.extent.x;
+                float height = m_resize.extent.y;
                 style.width.clamp(width);
                 style.height.clamp(height);
-                m_extent.x = width;
-                m_extent.y = height;
+                m_resize.extent.x = width;
+                m_resize.extent.y = height;
                 setSize(width, height);
                 setFlag(ComponentDirty::Insets);
 
@@ -257,7 +259,7 @@ namespace Chicane
         void Window::refreshPosition()
         {
             Container::refreshPosition();
-            addPosition(m_move);
+            addPosition(m_move.delta);
         }
 
         void Window::dismiss()
@@ -270,24 +272,46 @@ namespace Chicane
 
         bool Window::isGrabbable() const
         {
-            return m_bIsGrabbable;
+            return hasFlags(WindowFlags::Grabbable);
         }
 
         void Window::setGrabbable(bool bInIsGrabbable)
         {
-            m_bIsGrabbable = bInIsGrabbable;
+            setFlags(WindowFlags::Grabbable, bInIsGrabbable);
             setAttribute(IS_GRABBABLE_ATTRIBUTE_NAME, bInIsGrabbable ? "true" : "false");
         }
 
         bool Window::isResizable() const
         {
-            return m_bIsResizable;
+            return hasFlags(WindowFlags::Resizable);
         }
 
         void Window::setResizable(bool bInIsResizable)
         {
-            m_bIsResizable = bInIsResizable;
+            setFlags(WindowFlags::Resizable, bInIsResizable);
             setAttribute(IS_RESIZABLE_ATTRIBUTE_NAME, bInIsResizable ? "true" : "false");
+        }
+
+        WindowFlags Window::getFlags() const
+        {
+            return m_flags;
+        }
+
+        bool Window::hasFlags(WindowFlags inFlag) const
+        {
+            return has(m_flags, inFlag);
+        }
+
+        void Window::setFlags(WindowFlags inFlag, bool bInIsEnabled)
+        {
+            if (bInIsEnabled)
+            {
+                m_flags |= inFlag;
+
+                return;
+            }
+
+            m_flags &= ~inFlag;
         }
 
         bool Window::hasAssignedHandle() const
@@ -392,17 +416,17 @@ namespace Chicane
 
         void Window::beginMove(const Vec2& inLocation)
         {
-            m_bIsMoving  = true;
-            m_moveCursor = inLocation;
+            m_flags |= WindowFlags::Moving;
+            m_move.cursor = inLocation;
             setDragging(true, false);
         }
 
         void Window::updateMove(const Vec2& inLocation)
         {
-            const Vec2 delta(inLocation.x - m_moveCursor.x, inLocation.y - m_moveCursor.y);
-            m_move.x += delta.x;
-            m_move.y += delta.y;
-            m_moveCursor = inLocation;
+            const Vec2 delta(inLocation.x - m_move.cursor.x, inLocation.y - m_move.cursor.y);
+            m_move.delta.x += delta.x;
+            m_move.delta.y += delta.y;
+            m_move.cursor = inLocation;
             shift(delta);
         }
 
@@ -428,12 +452,12 @@ namespace Chicane
 
         void Window::endMove()
         {
-            if (!m_bIsMoving)
+            if (!has(m_flags, WindowFlags::Moving))
             {
                 return;
             }
 
-            m_bIsMoving = false;
+            m_flags &= ~WindowFlags::Moving;
             setDragging(false);
         }
 
@@ -481,33 +505,33 @@ namespace Chicane
 
         void Window::beginResize(std::uint8_t inEdge, const Vec2& inLocation)
         {
-            m_resizeEdge   = inEdge;
-            m_resizeCursor = inLocation;
-            m_extent       = getSize();
-            m_bHasExtent   = true;
+            m_resize.edge   = inEdge;
+            m_resize.cursor = inLocation;
+            m_resize.extent = getSize();
+            m_flags |= WindowFlags::HasExtent;
             setDragging(true, false);
             applyResizeCursor(inEdge);
         }
 
         void Window::updateResize(const Vec2& inLocation)
         {
-            const Vec2 delta = Vec2(inLocation.x - m_resizeCursor.x, inLocation.y - m_resizeCursor.y);
-            m_resizeCursor   = inLocation;
+            const Vec2 delta = Vec2(inLocation.x - m_resize.cursor.x, inLocation.y - m_resize.cursor.y);
+            m_resize.cursor  = inLocation;
 
-            float width  = m_size.x;
-            float height = m_size.y;
+            float width  = m_layout.size.x;
+            float height = m_layout.size.y;
 
-            const bool bLeft = static_cast<bool>(m_resizeEdge & WINDOW_RESIZE_LEFT);
+            const bool bLeft = static_cast<bool>(m_resize.edge & WINDOW_RESIZE_LEFT);
 
             if (bLeft)
             {
                 const float previous = width;
                 width -= delta.x;
                 style.width.clamp(width);
-                m_move.x += previous - width;
+                m_move.delta.x += previous - width;
             }
 
-            const bool bRight = !bLeft && (m_resizeEdge & WINDOW_RESIZE_RIGHT);
+            const bool bRight = !bLeft && (m_resize.edge & WINDOW_RESIZE_RIGHT);
 
             if (bRight)
             {
@@ -515,17 +539,17 @@ namespace Chicane
                 style.width.clamp(width);
             }
 
-            const bool bTop = static_cast<bool>(m_resizeEdge & WINDOW_RESIZE_TOP);
+            const bool bTop = static_cast<bool>(m_resize.edge & WINDOW_RESIZE_TOP);
 
             if (bTop)
             {
                 const float previous = height;
                 height -= delta.y;
                 style.height.clamp(height);
-                m_move.y += previous - height;
+                m_move.delta.y += previous - height;
             }
 
-            const bool bBottom = !bTop && (m_resizeEdge & WINDOW_RESIZE_BOTTOM);
+            const bool bBottom = !bTop && (m_resize.edge & WINDOW_RESIZE_BOTTOM);
 
             if (bBottom)
             {
@@ -538,12 +562,12 @@ namespace Chicane
 
         void Window::endResize()
         {
-            if (m_resizeEdge == 0)
+            if (m_resize.edge == 0)
             {
                 return;
             }
 
-            m_resizeEdge = 0;
+            m_resize.edge = 0;
             setDragging(false);
             clearCursor();
         }
@@ -555,9 +579,9 @@ namespace Chicane
             style.width.clamp(width);
             style.height.clamp(height);
 
-            m_extent.x   = width;
-            m_extent.y   = height;
-            m_bHasExtent = true;
+            m_resize.extent.x = width;
+            m_resize.extent.y = height;
+            m_flags |= WindowFlags::HasExtent;
 
             style.width.value.setRaw(String::sSprint("%.0fpx", width));
             style.width.value.set(width);

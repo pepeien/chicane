@@ -59,8 +59,13 @@ namespace Chicane
             void setBackend(Backend* inBackend);
 
         protected:
+            // Identity
             Id               m_id;
+
+            // Backend
             Backend*         m_backend;
+
+            // Viewport
             ViewportSettings m_viewport;
         };
     }

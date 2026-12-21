@@ -8,7 +8,11 @@
 #include "Chicane/Core/List/Push.hpp"
 
 #include "Chicane/Renderer.hpp"
+#include "Chicane/Renderer/Backend/Flags.hpp"
+#include "Chicane/Renderer/Backend/Layers.hpp"
 #include "Chicane/Renderer/Backend/Status.hpp"
+#include "Chicane/Renderer/Backend/Telemetry.hpp"
+#include "Chicane/Renderer/Backend/View.hpp"
 #include "Chicane/Renderer/Backend/ViewTargetSlot.hpp"
 #include "Chicane/Renderer/Feature.hpp"
 #include "Chicane/Renderer/Draw.hpp"
@@ -38,9 +42,6 @@ namespace Chicane
         class CHICANE_RENDERER Backend
         {
             friend Instance;
-
-        public:
-            using LayerList = std::vector<std::shared_ptr<Layer>>;
 
         protected:
             static bool isViewTargetLayer(const Layer* inLayer);
@@ -113,7 +114,7 @@ namespace Chicane
             template <typename Target = Layer, typename... Params>
             inline void addLayer(const ListPush<Layer*>& inSettings, Params... inParams)
             {
-                LayerList::iterator location =
+                BackendLayerList::iterator location =
                     inSettings.predicate
                         ? std::find_if(
                               m_layers.begin(),
@@ -211,18 +212,26 @@ namespace Chicane
             void setRenderer(const Instance* inValue);
 
         protected:
-            bool                                               m_bIsPreviewPass;
-            const Instance*                                    m_renderer;
-            LayerList                                          m_layers;
-            std::unique_ptr<RHI::Device>                       m_rhi;
-            std::size_t                                        m_VRAM;
-            float                                              m_gpuDelta;
-            RHI::Viewport                                      m_previewViewport;
-            std::array<BackendViewTargetSlot, VIEW_TARGET_MAX> m_viewSlots;
-            std::uint32_t                                      m_viewSlotCount;
-            RHI::Image                                         m_viewPlaceholder;
+            // Flags
+            BackendFlags                 m_flags;
+
+            // Renderer
+            const Instance*              m_renderer;
+
+            // Layer
+            BackendLayerList             m_layers;
+
+            // RHI
+            std::unique_ptr<RHI::Device> m_rhi;
+
+            // Telemetry
+            BackendTelemetry             m_telemetry;
+
+            // View
+            BackendView                  m_view;
 
         private:
+            // Status
             BackendStatus m_status;
         };
     }

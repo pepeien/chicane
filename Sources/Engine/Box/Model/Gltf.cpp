@@ -38,35 +38,43 @@ namespace Chicane
                     return false;
                 }
 
-                outPrimitive.bHasNormals = inDocument.findAttribute(inPrimitive, "NORMAL") >= 0 &&
-                                           inDocument.readFloats(
-                                               inDocument.findAttribute(inPrimitive, "NORMAL"),
-                                               outPrimitive.normals,
-                                               outPrimitive.normalComponents
-                                           ) &&
-                                           outPrimitive.normalComponents >= 3 &&
-                                           (outPrimitive.normals.size() /
-                                            static_cast<std::size_t>(outPrimitive.normalComponents)) >= vertexCount;
+                if (inDocument.findAttribute(inPrimitive, "NORMAL") >= 0 &&
+                    inDocument.readFloats(
+                        inDocument.findAttribute(inPrimitive, "NORMAL"),
+                        outPrimitive.normals,
+                        outPrimitive.normalComponents
+                    ) &&
+                    outPrimitive.normalComponents >= 3 &&
+                    (outPrimitive.normals.size() / static_cast<std::size_t>(outPrimitive.normalComponents)) >=
+                        vertexCount)
+                {
+                    outPrimitive.flags |= PrimitiveFlags::HasNormals;
+                }
 
-                outPrimitive.bHasUvs =
-                    inDocument.findAttribute(inPrimitive, "TEXCOORD_0") >= 0 &&
+                if (inDocument.findAttribute(inPrimitive, "TEXCOORD_0") >= 0 &&
                     inDocument.readFloats(
                         inDocument.findAttribute(inPrimitive, "TEXCOORD_0"),
                         outPrimitive.uvs,
                         outPrimitive.uvComponents
                     ) &&
                     outPrimitive.uvComponents >= 2 &&
-                    (outPrimitive.uvs.size() / static_cast<std::size_t>(outPrimitive.uvComponents)) >= vertexCount;
+                    (outPrimitive.uvs.size() / static_cast<std::size_t>(outPrimitive.uvComponents)) >= vertexCount)
+                {
+                    outPrimitive.flags |= PrimitiveFlags::HasUvs;
+                }
 
-                outPrimitive.bHasTangents = inDocument.findAttribute(inPrimitive, "TANGENT") >= 0 &&
-                                            inDocument.readFloats(
-                                                inDocument.findAttribute(inPrimitive, "TANGENT"),
-                                                outPrimitive.tangents,
-                                                outPrimitive.tangentComponents
-                                            ) &&
-                                            outPrimitive.tangentComponents >= 4 &&
-                                            (outPrimitive.tangents.size() /
-                                             static_cast<std::size_t>(outPrimitive.tangentComponents)) >= vertexCount;
+                if (inDocument.findAttribute(inPrimitive, "TANGENT") >= 0 &&
+                    inDocument.readFloats(
+                        inDocument.findAttribute(inPrimitive, "TANGENT"),
+                        outPrimitive.tangents,
+                        outPrimitive.tangentComponents
+                    ) &&
+                    outPrimitive.tangentComponents >= 4 &&
+                    (outPrimitive.tangents.size() / static_cast<std::size_t>(outPrimitive.tangentComponents)) >=
+                        vertexCount)
+                {
+                    outPrimitive.flags |= PrimitiveFlags::HasTangents;
+                }
 
                 std::vector<std::uint32_t> sourceIndices;
                 const bool                 bIndicesNonNegative = static_cast<bool>(inPrimitive.indices >= 0);
@@ -113,7 +121,7 @@ namespace Chicane
                     const std::size_t offset = index * static_cast<std::size_t>(inPrimitive.positionComponents);
 
                     Vec3 normal(0.0f, 0.0f, 1.0f);
-                    if (inPrimitive.bHasNormals)
+                    if (has(inPrimitive.flags, PrimitiveFlags::HasNormals))
                     {
                         const std::size_t normalOffset = index * static_cast<std::size_t>(inPrimitive.normalComponents);
                         normal                         = Vec3(
@@ -126,7 +134,7 @@ namespace Chicane
 
                     float u = 0.0f;
                     float v = 0.0f;
-                    if (inPrimitive.bHasUvs)
+                    if (has(inPrimitive.flags, PrimitiveFlags::HasUvs))
                     {
                         const std::size_t uvOffset = index * static_cast<std::size_t>(inPrimitive.uvComponents);
                         u                          = inPrimitive.uvs[uvOffset];
@@ -142,7 +150,7 @@ namespace Chicane
                     );
                     vertex.normal = convertVector(normal.x, normal.y, normal.z);
                     vertex.uv     = Vec2(u, v);
-                    if (inPrimitive.bHasTangents)
+                    if (has(inPrimitive.flags, PrimitiveFlags::HasTangents))
                     {
                         const std::size_t tangentOffset =
                             index * static_cast<std::size_t>(inPrimitive.tangentComponents);
@@ -297,7 +305,7 @@ namespace Chicane
                 return scene;
             }
 
-            ModelParsed::Map parse(const ModelRaw& inData)
+            ModelParsedMap parse(const ModelRaw& inData)
             {
                 return parseScene(inData).geometry;
             }

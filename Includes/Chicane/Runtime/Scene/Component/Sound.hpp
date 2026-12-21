@@ -5,6 +5,7 @@
 
 #include "Chicane/Runtime.hpp"
 #include "Chicane/Runtime/Scene/Component.hpp"
+#include "Chicane/Runtime/Scene/Component/Sound/Flags.hpp"
 
 #include "Chicane/Screech/Sound.hpp"
 
@@ -39,7 +40,10 @@ namespace Chicane
         FileSystem::Path sound;
 
     protected:
-        bool           m_bIsLoaded;
-        Screech::Sound m_instance;
+        // Flags
+        SoundComponentFlags m_flags;
+
+        // Sound
+        Screech::Sound      m_instance;
     };
 }

@@ -76,7 +76,7 @@ namespace Chicane
 
         void Engine::tick(float inDeltaTime)
         {
-            CH_TRACER_SCOPE_NAMED("Animation");
+            CH_TRACER_SCOPE_SLICE("Drift", "Engine", "Tick");
 
             for (auto& [target, queue] : m_bindings)
             {

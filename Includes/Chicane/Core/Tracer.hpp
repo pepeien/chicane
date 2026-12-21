@@ -10,6 +10,9 @@ namespace Chicane
     {
     public:
         static void sMarkFrame();
+        static void sSetApplication(const char* inApplication);
+        static void sSetApplication(const String& inApplication);
+        static const char* sGetApplication();
         static void sSetThreadName(const char* inName);
         static void sSetThreadName(const String& inName);
     };
@@ -38,9 +41,13 @@ namespace Chicane
             &CH_TRACER_CONCAT(_tracerLocation, __LINE__)                                                               \
         )
 
+    #define CH_TRACER_SCOPE_SLICE(inSystem, inMethod, inSlice)                                                         \
+        CH_TRACER_SCOPE_NAMED(inSystem "::" inMethod "::" inSlice)
+
 #else
 
     #define CH_TRACER_SCOPE()
     #define CH_TRACER_SCOPE_NAMED(inName)
+    #define CH_TRACER_SCOPE_SLICE(inSystem, inMethod, inSlice)
 
 #endif

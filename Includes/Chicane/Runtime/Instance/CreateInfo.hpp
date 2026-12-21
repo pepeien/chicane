@@ -4,6 +4,7 @@
 #include <vector>
 
 #include "Chicane/Core/FileSystem/Path.hpp"
+#include "Chicane/Core/String.hpp"
 #include "Chicane/Core/Window/Settings.hpp"
 
 #include "Chicane/Renderer/Settings.hpp"
@@ -15,6 +16,9 @@ namespace Chicane
     struct CHICANE_RUNTIME InstanceCreateInfo
     {
     public:
+        // Application
+        String                        id = String::sEmpty();
+
         // Window
         WindowSettings                window = {};
 

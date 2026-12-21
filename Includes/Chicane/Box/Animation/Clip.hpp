@@ -32,10 +32,13 @@ namespace Chicane
             void addTrack(const AnimationTrack& inValue);
 
         public:
+            // Properties
             String               name;
             Time                 duration;
             AnimationLoop        loop;
             int                  iterations;
+
+            // Track
             AnimationTrack::List tracks;
         };
     }

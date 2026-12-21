@@ -14,6 +14,7 @@
 
 #include "Chicane/Core/Color.hpp"
 #include "Chicane/Core/Math.hpp"
+#include "Chicane/Core/Tracer.hpp"
 #include "Chicane/Core/Math/Contour.hpp"
 #include "Chicane/Core/Math/Curve.hpp"
 #include "Chicane/Core/Math/Mat/Mat3.hpp"
@@ -1140,6 +1141,10 @@ namespace Chicane
                     {
                         primitive.glyph = key;
                     }
+                    else if (!primitive.isEmpty())
+                    {
+                        primitive.reference = key;
+                    }
 
                     return primitive;
                 }
@@ -1525,7 +1530,19 @@ namespace Chicane
                 return *hit;
             }
 
-            tess.request(key, [inContours, inPaint, inView]() { return buildStroke(inContours, inPaint, inView); });
+            tess.request(
+                key,
+                [inContours, inPaint, inView, key]()
+                {
+                    Primitive primitive = buildStroke(inContours, inPaint, inView);
+                    if (!primitive.isEmpty())
+                    {
+                        primitive.reference = key;
+                    }
+
+                    return primitive;
+                }
+            );
 
             return empty;
         }
@@ -1567,9 +1584,9 @@ namespace Chicane
               m_tessVersion(0),
               m_shapes({})
         {
-            while (!m_children.empty())
+            while (!m_hierarchy.children.empty())
             {
-                removeChild(m_children.front());
+                removeChild(m_hierarchy.children.front());
             }
         }
 
@@ -1635,6 +1652,25 @@ namespace Chicane
                 return;
             }
 
+            CH_TRACER_SCOPE_SLICE("UI", "Refresh", "Svg");
+
+            if (!m_shapes.empty() && !m_signature.isEmpty() && hasFlag(ComponentDirty::LaidOut) &&
+                m_layout.size.x == m_syncedSize.x && m_layout.size.y == m_syncedSize.y)
+            {
+                const Color::Rgba current   = style.foregroundColor.get();
+                const String      signature = String::sSprint(
+                    "%d,%d,%d,%d",
+                    static_cast<int>(current.r),
+                    static_cast<int>(current.g),
+                    static_cast<int>(current.b),
+                    static_cast<int>(current.a)
+                );
+                if (signature.equals(m_signature))
+                {
+                    return;
+                }
+            }
+
             if (!hasFlag(ComponentDirty::LaidOut) && !m_shapes.empty())
             {
                 rebuildShapes();
@@ -1645,6 +1681,7 @@ namespace Chicane
             applySizeAttributes();
 
             rebuildShapes();
+            m_syncedSize = m_layout.size;
         }
 
         void Svg::refreshPosition()
@@ -1673,7 +1710,7 @@ namespace Chicane
                 return;
             }
 
-            Vec2 size = m_size;
+            Vec2 size = m_layout.size;
 
             const bool bWidthAutoAndHeightAuto = static_cast<bool>(bIsWidthAuto && bIsHeightAuto);
 
@@ -1748,10 +1785,10 @@ namespace Chicane
             m_signature = signature;
 
             SvgViewBox view;
-            view.size.x = parseNumber(parseText(attribute(m_source, WIDTH_ATTRIBUTE_NAME)));
-            view.size.y = parseNumber(parseText(attribute(m_source, HEIGHT_ATTRIBUTE_NAME)));
+            view.size.x = parseNumber(parseText(attribute(m_file.source, WIDTH_ATTRIBUTE_NAME)));
+            view.size.y = parseNumber(parseText(attribute(m_file.source, HEIGHT_ATTRIBUTE_NAME)));
 
-            const String viewBoxValue = parseText(attribute(m_source, VIEWBOX_ATTRIBUTE_NAME)).trim();
+            const String viewBoxValue = parseText(attribute(m_file.source, VIEWBOX_ATTRIBUTE_NAME)).trim();
 
             if (!viewBoxValue.isEmpty())
             {
@@ -1770,13 +1807,13 @@ namespace Chicane
 
             m_viewBox   = view;
             m_intrinsic = Vec2(
-                parseNumber(parseText(attribute(m_source, WIDTH_ATTRIBUTE_NAME)), view.size.x),
-                parseNumber(parseText(attribute(m_source, HEIGHT_ATTRIBUTE_NAME)), view.size.y)
+                parseNumber(parseText(attribute(m_file.source, WIDTH_ATTRIBUTE_NAME)), view.size.x),
+                parseNumber(parseText(attribute(m_file.source, HEIGHT_ATTRIBUTE_NAME)), view.size.y)
             );
 
             const std::size_t shapeCount = m_shapes.size();
             std::size_t       index      = 0;
-            SvgPaint          root       = applyNode(m_source, SvgPaint(current), current);
+            SvgPaint          root       = applyNode(m_file.source, SvgPaint(current), current);
 
             std::function<void(const XmlNode&, const SvgPaint&)> walk;
             walk = [&](const XmlNode& inNode, const SvgPaint& inPaint)
@@ -1943,7 +1980,7 @@ namespace Chicane
                 }
             };
 
-            walk(m_source, root);
+            walk(m_file.source, root);
 
             if (m_shapes.size() != shapeCount)
             {
@@ -1981,9 +2018,9 @@ namespace Chicane
             while (m_shapes.size() <= inIndex)
             {
                 SvgShape* shape = new SvgShape();
-                shape->setRoot(m_root);
+                shape->setRoot(m_hierarchy.root);
                 shape->setParent(this);
-                shape->setStyleFile(m_styleFile);
+                shape->setStyleFile(m_styleState.file);
 
                 m_shapes.push_back(shape);
             }

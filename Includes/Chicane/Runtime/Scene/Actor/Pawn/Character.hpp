@@ -6,6 +6,7 @@
 
 #include "Chicane/Runtime.hpp"
 #include "Chicane/Runtime/Scene/Actor/Pawn.hpp"
+#include "Chicane/Runtime/Scene/Actor/Pawn/Character/Flags.hpp"
 
 namespace Chicane
 {
@@ -38,11 +39,14 @@ namespace Chicane
         void addYaw(float inValue);
 
     protected:
-        bool        m_bIsMoving;
-        float       m_moveScale;
-        float       m_forwardInput;
-        float       m_rightInput;
-        float       m_upInput;
-        Time::Point m_lastInputTime;
+        // Flags
+        CharacterFlags m_flags;
+
+        // Input
+        float          m_moveScale;
+        float          m_forwardInput;
+        float          m_rightInput;
+        float          m_upInput;
+        Time::Point    m_lastInputTime;
     };
 }

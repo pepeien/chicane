@@ -7,13 +7,14 @@
 
 #include "Chicane/Box.hpp"
 #include "Chicane/Box/Asset.hpp"
+#include "Chicane/Box/Texture/Flags.hpp"
+#include "Chicane/Box/Texture/Frames.hpp"
 
 #include "Chicane/Core/Image.hpp"
 #include "Chicane/Core/Image/Vendor.hpp"
 
 #include <cstdint>
 #include <memory>
-#include <vector>
 
 namespace Chicane
 {
@@ -54,40 +55,62 @@ namespace Chicane
             virtual ~Texture() = default;
 
         public:
+            // Status
             bool isEmpty() const;
             bool isAnimated() const;
             bool isNormal() const;
+            TextureFlags getFlags() const;
+
+            // Mips
             bool bakeMips();
+            std::shared_ptr<ImageMipChain> getMipChain(std::size_t inIndex = 0) const;
+
+            // Vendor
             ImageVendor getVendor() const;
             void setVendor(const String& inValue);
             void setVendor(ImageVendor inValue);
+
+            // Data
             Image::Reference getData() const;
             void setData(const FileSystem::Path& inFilepath);
             void setData(const Image::Raw& inData);
             void setNormal(bool bInIsNormal);
-            std::shared_ptr<ImageMipChain> getMipChain(std::size_t inIndex = 0) const;
+
+            // Frame
             std::size_t getFrameCount() const;
             int getDelay(std::size_t inIndex) const;
             Image::Reference getFrame(std::size_t inIndex) const;
             String getFrameId(std::size_t inIndex) const;
 
         private:
+            // Flags
+            bool hasFlags(TextureFlags inFlag) const;
+            void setFlags(TextureFlags inFlag, bool bInIsEnabled);
+
+            // Fetch
             bool fetchMipsFromXML();
             bool looksLikeNormal() const;
             void fetchVendorFromXML();
             void fetchDataFromXML();
+
+            // Rebuild
             void rebuildFrames();
             void rebuildMipChains();
             void bakePreview();
             void writeMipsToXML(const ImageMipChain& inChain);
 
         private:
-            bool                                        m_bIsNormal;
-            ImageVendor                                 m_vendor;
-            Image::Instance                             m_data;
-            std::vector<Image::Instance>                m_frames;
-            std::vector<int>                            m_delays;
-            std::vector<std::shared_ptr<ImageMipChain>> m_chains;
+            // Flags
+            TextureFlags    m_flags;
+
+            // Vendor
+            ImageVendor     m_vendor;
+
+            // Data
+            Image::Instance m_data;
+
+            // Frame
+            TextureFrames   m_frames;
         };
     }
 }

@@ -103,14 +103,14 @@ namespace Chicane
 
             if (bIsWidthAuto)
             {
-                setSize(m_size.y * aspect, m_size.y);
+                setSize(m_layout.size.y * aspect, m_layout.size.y);
 
                 return;
             }
 
             if (bIsHeightAuto)
             {
-                setSize(m_size.x, m_size.x / aspect);
+                setSize(m_layout.size.x, m_layout.size.x / aspect);
             }
         }
 

@@ -4,6 +4,7 @@
 #include "Chicane/Core/Reflection.hpp"
 
 #include "Chicane/Runtime.hpp"
+#include "Chicane/Runtime/Scene/Actor/Flags.hpp"
 #include "Chicane/Runtime/Scene/Object.hpp"
 
 namespace Chicane
@@ -30,6 +31,7 @@ namespace Chicane
         void collideWith(const Actor* inSubject);
 
     protected:
-        bool m_bCanCollide;
+        // Flags
+        ActorFlags m_flags;
     };
 }
