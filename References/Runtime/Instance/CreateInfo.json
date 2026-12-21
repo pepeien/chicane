@@ -29,6 +29,27 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "FileSystem::Path",
+                            "suffix": "",
+                            "path": "Core/FileSystem/Path",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "modules",
+                "description": "CHICANE_INSTANCECREATEINFO_MODULES_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "WindowSettings",
                     "suffix": "",
                     "path": "Core/Window/Settings",
@@ -49,27 +70,6 @@
                 },
                 "name": "renderer",
                 "description": "CHICANE_INSTANCECREATEINFO_RENDERER_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::vector",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "FileSystem::Path",
-                            "suffix": "",
-                            "path": "Core/FileSystem/Path",
-                            "templates": []
-                        }
-                    ]
-                },
-                "name": "modules",
-                "description": "CHICANE_INSTANCECREATEINFO_MODULES_DESCRIPTION"
             },
             {
                 "accessor": "public",
