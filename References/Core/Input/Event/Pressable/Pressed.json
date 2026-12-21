@@ -23,19 +23,6 @@
                 },
                 "name": "button",
                 "description": "CHICANE_INPUT_PRESSABLEPRESSED_BUTTON_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "Time::Point",
-                    "suffix": "",
-                    "path": "Core/Time",
-                    "templates": []
-                },
-                "name": "lastFire",
-                "description": "CHICANE_INPUT_PRESSABLEPRESSED_LASTFIRE_DESCRIPTION"
             }
         ],
         "description": "CHICANE_INPUT_PRESSABLEPRESSED_DESCRIPTION"

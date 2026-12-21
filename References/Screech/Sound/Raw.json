@@ -1,0 +1,37 @@
+{
+    "title": "Raw",
+    "filename": "Raw",
+    "path": "Screech/Sound/Raw",
+    "source": {
+        "header": "Includes/Chicane/Screech/Sound/Raw.hpp",
+        "namespace": "Chicane::Screech",
+        "types": [
+            {
+                "name": "SoundRaw",
+                "type": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "unsigned char",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        }
+                    ]
+                },
+                "description": "CHICANE_SCREECH_SOUNDRAW_DESCRIPTION"
+            }
+        ],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [],
+        "description": "CHICANE_SCREECH_DESCRIPTION"
+    },
+    "children": []
+}

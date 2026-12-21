@@ -1,0 +1,311 @@
+{
+    "title": "Flags",
+    "filename": "Flags",
+    "path": "Box/Model/Gltf/Primitive/Flags",
+    "source": {
+        "header": "Includes/Chicane/Box/Model/Gltf/Primitive/Flags.hpp",
+        "namespace": "Chicane::Box::ModelGltf::PrimitiveFlags",
+        "types": [],
+        "enums": [
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "None",
+                "description": "CHICANE_BOX_MODELGLTF_PRIMITIVEFLAGS_NONE_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "HasNormals",
+                "description": "CHICANE_BOX_MODELGLTF_PRIMITIVEFLAGS_HASNORMALS_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "HasUvs",
+                "description": "CHICANE_BOX_MODELGLTF_PRIMITIVEFLAGS_HASUVS_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "HasTangents",
+                "description": "CHICANE_BOX_MODELGLTF_PRIMITIVEFLAGS_HASTANGENTS_DESCRIPTION"
+            }
+        ],
+        "constructors": [],
+        "destructors": [],
+        "functions": [
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "toString",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Box::ModelGltf::PrimitiveFlags",
+                            "suffix": "",
+                            "path": "Box/Model/Gltf/Primitive/Flags",
+                            "templates": []
+                        },
+                        "name": "inValue"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_TOSTRING_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "PrimitiveFlags",
+                    "suffix": "",
+                    "path": "Box/Model/Gltf/Primitive/Flags",
+                    "templates": []
+                },
+                "name": "operator|",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "PrimitiveFlags",
+                            "suffix": "",
+                            "path": "Box/Model/Gltf/Primitive/Flags",
+                            "templates": []
+                        },
+                        "name": "inLeft"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "PrimitiveFlags",
+                            "suffix": "",
+                            "path": "Box/Model/Gltf/Primitive/Flags",
+                            "templates": []
+                        },
+                        "name": "inRight"
+                    }
+                ],
+                "modifiers": [
+                    "inline",
+                    "constexpr"
+                ],
+                "description": "CHICANE_BOX_MODELGLTF_OPERATOR|_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "PrimitiveFlags",
+                    "suffix": "",
+                    "path": "Box/Model/Gltf/Primitive/Flags",
+                    "templates": []
+                },
+                "name": "operator&",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "PrimitiveFlags",
+                            "suffix": "",
+                            "path": "Box/Model/Gltf/Primitive/Flags",
+                            "templates": []
+                        },
+                        "name": "inLeft"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "PrimitiveFlags",
+                            "suffix": "",
+                            "path": "Box/Model/Gltf/Primitive/Flags",
+                            "templates": []
+                        },
+                        "name": "inRight"
+                    }
+                ],
+                "modifiers": [
+                    "inline",
+                    "constexpr"
+                ],
+                "description": "CHICANE_BOX_MODELGLTF_OPERATOR&_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "PrimitiveFlags",
+                    "suffix": "&",
+                    "path": "Box/Model/Gltf/Primitive/Flags",
+                    "templates": []
+                },
+                "name": "operator|=",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "PrimitiveFlags",
+                            "suffix": "&",
+                            "path": "Box/Model/Gltf/Primitive/Flags",
+                            "templates": []
+                        },
+                        "name": "inLeft"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "PrimitiveFlags",
+                            "suffix": "",
+                            "path": "Box/Model/Gltf/Primitive/Flags",
+                            "templates": []
+                        },
+                        "name": "inRight"
+                    }
+                ],
+                "modifiers": [
+                    "inline"
+                ],
+                "description": "CHICANE_BOX_MODELGLTF_OPERATOR|=_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "PrimitiveFlags",
+                    "suffix": "&",
+                    "path": "Box/Model/Gltf/Primitive/Flags",
+                    "templates": []
+                },
+                "name": "operator&=",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "PrimitiveFlags",
+                            "suffix": "&",
+                            "path": "Box/Model/Gltf/Primitive/Flags",
+                            "templates": []
+                        },
+                        "name": "inLeft"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "PrimitiveFlags",
+                            "suffix": "",
+                            "path": "Box/Model/Gltf/Primitive/Flags",
+                            "templates": []
+                        },
+                        "name": "inRight"
+                    }
+                ],
+                "modifiers": [
+                    "inline"
+                ],
+                "description": "CHICANE_BOX_MODELGLTF_OPERATOR&=_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "PrimitiveFlags",
+                    "suffix": "",
+                    "path": "Box/Model/Gltf/Primitive/Flags",
+                    "templates": []
+                },
+                "name": "operator~",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "PrimitiveFlags",
+                            "suffix": "",
+                            "path": "Box/Model/Gltf/Primitive/Flags",
+                            "templates": []
+                        },
+                        "name": "inValue"
+                    }
+                ],
+                "modifiers": [
+                    "inline",
+                    "constexpr"
+                ],
+                "description": "CHICANE_BOX_MODELGLTF_OPERATOR~_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "has",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "PrimitiveFlags",
+                            "suffix": "",
+                            "path": "Box/Model/Gltf/Primitive/Flags",
+                            "templates": []
+                        },
+                        "name": "inFlags"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "PrimitiveFlags",
+                            "suffix": "",
+                            "path": "Box/Model/Gltf/Primitive/Flags",
+                            "templates": []
+                        },
+                        "name": "inFlag"
+                    }
+                ],
+                "modifiers": [
+                    "inline",
+                    "constexpr"
+                ],
+                "description": "CHICANE_BOX_MODELGLTF_HAS_DESCRIPTION"
+            }
+        ],
+        "members": [],
+        "description": "CHICANE_BOX_MODELGLTF_DESCRIPTION"
+    },
+    "children": []
+}

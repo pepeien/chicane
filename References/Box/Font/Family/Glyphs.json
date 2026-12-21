@@ -1,0 +1,70 @@
+{
+    "title": "Glyphs",
+    "filename": "Glyphs",
+    "path": "Box/Font/Family/Glyphs",
+    "source": {
+        "header": "Includes/Chicane/Box/Font/Family/Glyphs.hpp",
+        "namespace": "Chicane::Box",
+        "types": [
+            {
+                "name": "FontFamilyGlyphs",
+                "type": {
+                    "prefix": "",
+                    "name": "std::unordered_map",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "char32_t",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "FontGlyph",
+                            "suffix": "",
+                            "path": "Box/Font/Glyph",
+                            "templates": []
+                        }
+                    ]
+                },
+                "description": "CHICANE_BOX_FONTFAMILYGLYPHS_DESCRIPTION"
+            },
+            {
+                "name": "FontFamilyKernings",
+                "type": {
+                    "prefix": "",
+                    "name": "std::unordered_map",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "std::uint64_t",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "float",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        }
+                    ]
+                },
+                "description": "CHICANE_BOX_FONTFAMILYKERNINGS_DESCRIPTION"
+            }
+        ],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [],
+        "description": "CHICANE_BOX_DESCRIPTION"
+    },
+    "children": []
+}

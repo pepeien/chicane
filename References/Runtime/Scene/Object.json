@@ -844,9 +844,9 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "Screech::Manager",
+                    "name": "Screech::Engine",
                     "suffix": "*",
-                    "path": "Screech/Manager",
+                    "path": "Screech/Engine",
                     "templates": []
                 },
                 "name": "getScreech",
@@ -1448,39 +1448,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "ObjectFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Runtime/Scene/Object/Flags",
                     "templates": []
                 },
-                "name": "m_bHasLoaded",
-                "description": "CHICANE_OBJECT_M_BHASLOADED_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bCanTick",
-                "description": "CHICANE_OBJECT_M_BCANTICK_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bCanCollide",
-                "description": "CHICANE_OBJECT_M_BCANCOLLIDE_DESCRIPTION"
+                "name": "m_flags",
+                "description": "CHICANE_OBJECT_M_FLAGS_DESCRIPTION"
             },
             {
                 "accessor": "protected",

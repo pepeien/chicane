@@ -1,0 +1,300 @@
+{
+    "title": "Fill",
+    "filename": "Fill",
+    "path": "Drift/Player/Fill",
+    "source": {
+        "header": "Includes/Chicane/Drift/Player/Fill.hpp",
+        "namespace": "Chicane::Drift::PlayerFill",
+        "types": [],
+        "enums": [
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "None",
+                "description": "CHICANE_DRIFT_PLAYERFILL_NONE_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Backwards",
+                "description": "CHICANE_DRIFT_PLAYERFILL_BACKWARDS_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Forwards",
+                "description": "CHICANE_DRIFT_PLAYERFILL_FORWARDS_DESCRIPTION"
+            }
+        ],
+        "constructors": [],
+        "destructors": [],
+        "functions": [
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "toString",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Drift::PlayerFill",
+                            "suffix": "",
+                            "path": "Drift/Player/Fill",
+                            "templates": []
+                        },
+                        "name": "inValue"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_TOSTRING_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "PlayerFill",
+                    "suffix": "",
+                    "path": "Drift/Player/Fill",
+                    "templates": []
+                },
+                "name": "operator|",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "PlayerFill",
+                            "suffix": "",
+                            "path": "Drift/Player/Fill",
+                            "templates": []
+                        },
+                        "name": "inLeft"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "PlayerFill",
+                            "suffix": "",
+                            "path": "Drift/Player/Fill",
+                            "templates": []
+                        },
+                        "name": "inRight"
+                    }
+                ],
+                "modifiers": [
+                    "inline",
+                    "constexpr"
+                ],
+                "description": "CHICANE_DRIFT_OPERATOR|_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "PlayerFill",
+                    "suffix": "",
+                    "path": "Drift/Player/Fill",
+                    "templates": []
+                },
+                "name": "operator&",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "PlayerFill",
+                            "suffix": "",
+                            "path": "Drift/Player/Fill",
+                            "templates": []
+                        },
+                        "name": "inLeft"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "PlayerFill",
+                            "suffix": "",
+                            "path": "Drift/Player/Fill",
+                            "templates": []
+                        },
+                        "name": "inRight"
+                    }
+                ],
+                "modifiers": [
+                    "inline",
+                    "constexpr"
+                ],
+                "description": "CHICANE_DRIFT_OPERATOR&_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "PlayerFill",
+                    "suffix": "&",
+                    "path": "Drift/Player/Fill",
+                    "templates": []
+                },
+                "name": "operator|=",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "PlayerFill",
+                            "suffix": "&",
+                            "path": "Drift/Player/Fill",
+                            "templates": []
+                        },
+                        "name": "inLeft"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "PlayerFill",
+                            "suffix": "",
+                            "path": "Drift/Player/Fill",
+                            "templates": []
+                        },
+                        "name": "inRight"
+                    }
+                ],
+                "modifiers": [
+                    "inline"
+                ],
+                "description": "CHICANE_DRIFT_OPERATOR|=_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "PlayerFill",
+                    "suffix": "&",
+                    "path": "Drift/Player/Fill",
+                    "templates": []
+                },
+                "name": "operator&=",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "PlayerFill",
+                            "suffix": "&",
+                            "path": "Drift/Player/Fill",
+                            "templates": []
+                        },
+                        "name": "inLeft"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "PlayerFill",
+                            "suffix": "",
+                            "path": "Drift/Player/Fill",
+                            "templates": []
+                        },
+                        "name": "inRight"
+                    }
+                ],
+                "modifiers": [
+                    "inline"
+                ],
+                "description": "CHICANE_DRIFT_OPERATOR&=_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "PlayerFill",
+                    "suffix": "",
+                    "path": "Drift/Player/Fill",
+                    "templates": []
+                },
+                "name": "operator~",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "PlayerFill",
+                            "suffix": "",
+                            "path": "Drift/Player/Fill",
+                            "templates": []
+                        },
+                        "name": "inValue"
+                    }
+                ],
+                "modifiers": [
+                    "inline",
+                    "constexpr"
+                ],
+                "description": "CHICANE_DRIFT_OPERATOR~_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "has",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "PlayerFill",
+                            "suffix": "",
+                            "path": "Drift/Player/Fill",
+                            "templates": []
+                        },
+                        "name": "inFill"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "PlayerFill",
+                            "suffix": "",
+                            "path": "Drift/Player/Fill",
+                            "templates": []
+                        },
+                        "name": "inFlag"
+                    }
+                ],
+                "modifiers": [
+                    "inline",
+                    "constexpr"
+                ],
+                "description": "CHICANE_DRIFT_HAS_DESCRIPTION"
+            }
+        ],
+        "members": [],
+        "description": "CHICANE_DRIFT_DESCRIPTION"
+    },
+    "children": []
+}

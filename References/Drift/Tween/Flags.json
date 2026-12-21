@@ -1,0 +1,289 @@
+{
+    "title": "Flags",
+    "filename": "Flags",
+    "path": "Drift/Tween/Flags",
+    "source": {
+        "header": "Includes/Chicane/Drift/Tween/Flags.hpp",
+        "namespace": "Chicane::Drift::TweenFlags",
+        "types": [],
+        "enums": [
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "None",
+                "description": "CHICANE_DRIFT_TWEENFLAGS_NONE_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Finished",
+                "description": "CHICANE_DRIFT_TWEENFLAGS_FINISHED_DESCRIPTION"
+            }
+        ],
+        "constructors": [],
+        "destructors": [],
+        "functions": [
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "toString",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Drift::TweenFlags",
+                            "suffix": "",
+                            "path": "Drift/Tween/Flags",
+                            "templates": []
+                        },
+                        "name": "inValue"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_TOSTRING_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "TweenFlags",
+                    "suffix": "",
+                    "path": "Drift/Tween/Flags",
+                    "templates": []
+                },
+                "name": "operator|",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "TweenFlags",
+                            "suffix": "",
+                            "path": "Drift/Tween/Flags",
+                            "templates": []
+                        },
+                        "name": "inLeft"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "TweenFlags",
+                            "suffix": "",
+                            "path": "Drift/Tween/Flags",
+                            "templates": []
+                        },
+                        "name": "inRight"
+                    }
+                ],
+                "modifiers": [
+                    "inline",
+                    "constexpr"
+                ],
+                "description": "CHICANE_DRIFT_OPERATOR|_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "TweenFlags",
+                    "suffix": "",
+                    "path": "Drift/Tween/Flags",
+                    "templates": []
+                },
+                "name": "operator&",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "TweenFlags",
+                            "suffix": "",
+                            "path": "Drift/Tween/Flags",
+                            "templates": []
+                        },
+                        "name": "inLeft"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "TweenFlags",
+                            "suffix": "",
+                            "path": "Drift/Tween/Flags",
+                            "templates": []
+                        },
+                        "name": "inRight"
+                    }
+                ],
+                "modifiers": [
+                    "inline",
+                    "constexpr"
+                ],
+                "description": "CHICANE_DRIFT_OPERATOR&_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "TweenFlags",
+                    "suffix": "&",
+                    "path": "Drift/Tween/Flags",
+                    "templates": []
+                },
+                "name": "operator|=",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "TweenFlags",
+                            "suffix": "&",
+                            "path": "Drift/Tween/Flags",
+                            "templates": []
+                        },
+                        "name": "inLeft"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "TweenFlags",
+                            "suffix": "",
+                            "path": "Drift/Tween/Flags",
+                            "templates": []
+                        },
+                        "name": "inRight"
+                    }
+                ],
+                "modifiers": [
+                    "inline"
+                ],
+                "description": "CHICANE_DRIFT_OPERATOR|=_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "TweenFlags",
+                    "suffix": "&",
+                    "path": "Drift/Tween/Flags",
+                    "templates": []
+                },
+                "name": "operator&=",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "TweenFlags",
+                            "suffix": "&",
+                            "path": "Drift/Tween/Flags",
+                            "templates": []
+                        },
+                        "name": "inLeft"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "TweenFlags",
+                            "suffix": "",
+                            "path": "Drift/Tween/Flags",
+                            "templates": []
+                        },
+                        "name": "inRight"
+                    }
+                ],
+                "modifiers": [
+                    "inline"
+                ],
+                "description": "CHICANE_DRIFT_OPERATOR&=_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "TweenFlags",
+                    "suffix": "",
+                    "path": "Drift/Tween/Flags",
+                    "templates": []
+                },
+                "name": "operator~",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "TweenFlags",
+                            "suffix": "",
+                            "path": "Drift/Tween/Flags",
+                            "templates": []
+                        },
+                        "name": "inValue"
+                    }
+                ],
+                "modifiers": [
+                    "inline",
+                    "constexpr"
+                ],
+                "description": "CHICANE_DRIFT_OPERATOR~_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "has",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "TweenFlags",
+                            "suffix": "",
+                            "path": "Drift/Tween/Flags",
+                            "templates": []
+                        },
+                        "name": "inFlags"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "TweenFlags",
+                            "suffix": "",
+                            "path": "Drift/Tween/Flags",
+                            "templates": []
+                        },
+                        "name": "inFlag"
+                    }
+                ],
+                "modifiers": [
+                    "inline",
+                    "constexpr"
+                ],
+                "description": "CHICANE_DRIFT_HAS_DESCRIPTION"
+            }
+        ],
+        "members": [],
+        "description": "CHICANE_DRIFT_DESCRIPTION"
+    },
+    "children": []
+}

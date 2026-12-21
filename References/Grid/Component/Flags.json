@@ -1,0 +1,333 @@
+{
+    "title": "Flags",
+    "filename": "Flags",
+    "path": "Grid/Component/Flags",
+    "source": {
+        "header": "Includes/Chicane/Grid/Component/Flags.hpp",
+        "namespace": "Chicane::Grid::ComponentFlags",
+        "types": [],
+        "enums": [
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "None",
+                "description": "CHICANE_GRID_COMPONENTFLAGS_NONE_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "DescendantPaintDirty",
+                "description": "CHICANE_GRID_COMPONENTFLAGS_DESCENDANTPAINTDIRTY_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "CommandsDirty",
+                "description": "CHICANE_GRID_COMPONENTFLAGS_COMMANDSDIRTY_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "HasOwnStyle",
+                "description": "CHICANE_GRID_COMPONENTFLAGS_HASOWNSTYLE_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "DeferFlowPosition",
+                "description": "CHICANE_GRID_COMPONENTFLAGS_DEFERFLOWPOSITION_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "FlowDirty",
+                "description": "CHICANE_GRID_COMPONENTFLAGS_FLOWDIRTY_DESCRIPTION"
+            }
+        ],
+        "constructors": [],
+        "destructors": [],
+        "functions": [
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "toString",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Grid::ComponentFlags",
+                            "suffix": "",
+                            "path": "Grid/Component/Flags",
+                            "templates": []
+                        },
+                        "name": "inValue"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_TOSTRING_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "ComponentFlags",
+                    "suffix": "",
+                    "path": "Grid/Component/Flags",
+                    "templates": []
+                },
+                "name": "operator|",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "ComponentFlags",
+                            "suffix": "",
+                            "path": "Grid/Component/Flags",
+                            "templates": []
+                        },
+                        "name": "inLeft"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "ComponentFlags",
+                            "suffix": "",
+                            "path": "Grid/Component/Flags",
+                            "templates": []
+                        },
+                        "name": "inRight"
+                    }
+                ],
+                "modifiers": [
+                    "inline",
+                    "constexpr"
+                ],
+                "description": "CHICANE_GRID_OPERATOR|_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "ComponentFlags",
+                    "suffix": "",
+                    "path": "Grid/Component/Flags",
+                    "templates": []
+                },
+                "name": "operator&",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "ComponentFlags",
+                            "suffix": "",
+                            "path": "Grid/Component/Flags",
+                            "templates": []
+                        },
+                        "name": "inLeft"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "ComponentFlags",
+                            "suffix": "",
+                            "path": "Grid/Component/Flags",
+                            "templates": []
+                        },
+                        "name": "inRight"
+                    }
+                ],
+                "modifiers": [
+                    "inline",
+                    "constexpr"
+                ],
+                "description": "CHICANE_GRID_OPERATOR&_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "ComponentFlags",
+                    "suffix": "&",
+                    "path": "Grid/Component/Flags",
+                    "templates": []
+                },
+                "name": "operator|=",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "ComponentFlags",
+                            "suffix": "&",
+                            "path": "Grid/Component/Flags",
+                            "templates": []
+                        },
+                        "name": "inLeft"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "ComponentFlags",
+                            "suffix": "",
+                            "path": "Grid/Component/Flags",
+                            "templates": []
+                        },
+                        "name": "inRight"
+                    }
+                ],
+                "modifiers": [
+                    "inline"
+                ],
+                "description": "CHICANE_GRID_OPERATOR|=_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "ComponentFlags",
+                    "suffix": "&",
+                    "path": "Grid/Component/Flags",
+                    "templates": []
+                },
+                "name": "operator&=",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "ComponentFlags",
+                            "suffix": "&",
+                            "path": "Grid/Component/Flags",
+                            "templates": []
+                        },
+                        "name": "inLeft"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "ComponentFlags",
+                            "suffix": "",
+                            "path": "Grid/Component/Flags",
+                            "templates": []
+                        },
+                        "name": "inRight"
+                    }
+                ],
+                "modifiers": [
+                    "inline"
+                ],
+                "description": "CHICANE_GRID_OPERATOR&=_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "ComponentFlags",
+                    "suffix": "",
+                    "path": "Grid/Component/Flags",
+                    "templates": []
+                },
+                "name": "operator~",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "ComponentFlags",
+                            "suffix": "",
+                            "path": "Grid/Component/Flags",
+                            "templates": []
+                        },
+                        "name": "inValue"
+                    }
+                ],
+                "modifiers": [
+                    "inline",
+                    "constexpr"
+                ],
+                "description": "CHICANE_GRID_OPERATOR~_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "has",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "ComponentFlags",
+                            "suffix": "",
+                            "path": "Grid/Component/Flags",
+                            "templates": []
+                        },
+                        "name": "inFlags"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "ComponentFlags",
+                            "suffix": "",
+                            "path": "Grid/Component/Flags",
+                            "templates": []
+                        },
+                        "name": "inFlag"
+                    }
+                ],
+                "modifiers": [
+                    "inline",
+                    "constexpr"
+                ],
+                "description": "CHICANE_GRID_HAS_DESCRIPTION"
+            }
+        ],
+        "members": [],
+        "description": "CHICANE_GRID_DESCRIPTION"
+    },
+    "children": []
+}

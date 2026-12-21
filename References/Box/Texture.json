@@ -126,6 +126,23 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "TextureFlags",
+                    "suffix": "",
+                    "path": "Box/Texture/Flags",
+                    "templates": []
+                },
+                "name": "getFlags",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_BOX_TEXTURE_GETFLAGS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "bool",
                     "suffix": "",
                     "path": "",
@@ -135,6 +152,42 @@
                 "parameters": [],
                 "modifiers": [],
                 "description": "CHICANE_BOX_TEXTURE_BAKEMIPS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "std::shared_ptr",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "ImageMipChain",
+                            "suffix": "",
+                            "path": "Core/Image/Mip/Chain",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "getMipChain",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "std::size_t",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inIndex"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_BOX_TEXTURE_GETMIPCHAIN_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -305,42 +358,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "std::shared_ptr",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "ImageMipChain",
-                            "suffix": "",
-                            "path": "Core/Image/Mip/Chain",
-                            "templates": []
-                        }
-                    ]
-                },
-                "name": "getMipChain",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "std::size_t",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inIndex"
-                    }
-                ],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_BOX_TEXTURE_GETMIPCHAIN_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "std::size_t",
                     "suffix": "",
                     "path": "",
@@ -436,6 +453,70 @@
                     "const"
                 ],
                 "description": "CHICANE_BOX_TEXTURE_GETFRAMEID_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasFlags",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "TextureFlags",
+                            "suffix": "",
+                            "path": "Box/Texture/Flags",
+                            "templates": []
+                        },
+                        "name": "inFlag"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_BOX_TEXTURE_HASFLAGS_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "setFlags",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "TextureFlags",
+                            "suffix": "",
+                            "path": "Box/Texture/Flags",
+                            "templates": []
+                        },
+                        "name": "inFlag"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "bool",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "bInIsEnabled"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_BOX_TEXTURE_SETFLAGS_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -817,13 +898,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "TextureFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Box/Texture/Flags",
                     "templates": []
                 },
-                "name": "m_bIsNormal",
-                "description": "CHICANE_BOX_TEXTURE_M_BISNORMAL_DESCRIPTION"
+                "name": "m_flags",
+                "description": "CHICANE_BOX_TEXTURE_M_FLAGS_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -856,71 +937,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "std::vector",
+                    "name": "TextureFrames",
                     "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "Image::Instance",
-                            "suffix": "",
-                            "path": "Core/Image",
-                            "templates": []
-                        }
-                    ]
+                    "path": "Box/Texture/Frames",
+                    "templates": []
                 },
                 "name": "m_frames",
                 "description": "CHICANE_BOX_TEXTURE_M_FRAMES_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::vector",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "int",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        }
-                    ]
-                },
-                "name": "m_delays",
-                "description": "CHICANE_BOX_TEXTURE_M_DELAYS_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::vector",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "std::shared_ptr",
-                            "suffix": "",
-                            "path": "",
-                            "templates": [
-                                {
-                                    "prefix": "",
-                                    "name": "ImageMipChain",
-                                    "suffix": "",
-                                    "path": "",
-                                    "templates": []
-                                }
-                            ]
-                        }
-                    ]
-                },
-                "name": "m_chains",
-                "description": "CHICANE_BOX_TEXTURE_M_CHAINS_DESCRIPTION"
             }
         ],
         "description": "CHICANE_BOX_TEXTURE_DESCRIPTION"

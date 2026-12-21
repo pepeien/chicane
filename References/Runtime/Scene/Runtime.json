@@ -1,0 +1,175 @@
+{
+    "title": "Runtime",
+    "filename": "Runtime",
+    "path": "Runtime/Scene/Runtime",
+    "source": {
+        "header": "Includes/Chicane/Runtime/Scene/Runtime.hpp",
+        "namespace": "Chicane::SceneRuntime",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Instance",
+                    "suffix": "*",
+                    "path": "Runtime/Instance",
+                    "templates": []
+                },
+                "name": "instance",
+                "description": "CHICANE_SCENERUNTIME_INSTANCE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Script::Queue",
+                    "suffix": "",
+                    "path": "Core/Script/Queue",
+                    "templates": []
+                },
+                "name": "fromViews",
+                "description": "CHICANE_SCENERUNTIME_FROMVIEWS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::unique_ptr",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "Director",
+                            "suffix": "",
+                            "path": "Runtime/Scene/Director",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "director",
+                "description": "CHICANE_SCENERUNTIME_DIRECTOR_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "int",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "deferredLoads",
+                "description": "CHICANE_SCENERUNTIME_DEFERREDLOADS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "FileSystem::Path",
+                    "suffix": "",
+                    "path": "Core/FileSystem/Path",
+                    "templates": []
+                },
+                "name": "filepath",
+                "description": "CHICANE_SCENERUNTIME_FILEPATH_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::atomic",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "std::thread::id",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "owner",
+                "description": "CHICANE_SCENERUNTIME_OWNER_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Mailbox",
+                    "suffix": "",
+                    "path": "Core/Mailbox",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "std::function",
+                            "suffix": "",
+                            "path": "",
+                            "templates": [
+                                {
+                                    "prefix": "",
+                                    "name": "void()",
+                                    "suffix": "",
+                                    "path": "",
+                                    "templates": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "name": "mutations",
+                "description": "CHICANE_SCENERUNTIME_MUTATIONS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Script::Bus",
+                    "suffix": "",
+                    "path": "Core/Script/Bus",
+                    "templates": []
+                },
+                "name": "bus",
+                "description": "CHICANE_SCENERUNTIME_BUS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::unique_ptr",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "SceneScript",
+                            "suffix": "",
+                            "path": "Runtime/Scene/Script",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "script",
+                "description": "CHICANE_SCENERUNTIME_SCRIPT_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_SCENERUNTIME_DESCRIPTION"
+    },
+    "children": []
+}

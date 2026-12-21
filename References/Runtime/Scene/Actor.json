@@ -230,13 +230,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "ActorFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Runtime/Scene/Actor/Flags",
                     "templates": []
                 },
-                "name": "m_bCanCollide",
-                "description": "CHICANE_ACTOR_M_BCANCOLLIDE_DESCRIPTION"
+                "name": "m_flags",
+                "description": "CHICANE_ACTOR_M_FLAGS_DESCRIPTION"
             }
         ],
         "description": "CHICANE_ACTOR_DESCRIPTION"

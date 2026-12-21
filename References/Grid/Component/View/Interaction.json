@@ -1,0 +1,133 @@
+{
+    "title": "Interaction",
+    "filename": "Interaction",
+    "path": "Grid/Component/View/Interaction",
+    "source": {
+        "header": "Includes/Chicane/Grid/Component/View/Interaction.hpp",
+        "namespace": "Chicane::Grid::ViewInteraction",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Component",
+                    "suffix": "*",
+                    "path": "Grid/Component",
+                    "templates": []
+                },
+                "name": "hovered",
+                "description": "CHICANE_GRID_VIEWINTERACTION_HOVERED_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Component",
+                    "suffix": "*",
+                    "path": "Grid/Component",
+                    "templates": []
+                },
+                "name": "focused",
+                "description": "CHICANE_GRID_VIEWINTERACTION_FOCUSED_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Component",
+                    "suffix": "*",
+                    "path": "Grid/Component",
+                    "templates": []
+                },
+                "name": "dragging",
+                "description": "CHICANE_GRID_VIEWINTERACTION_DRAGGING_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::unique_ptr",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "ViewInputQueue",
+                            "suffix": "",
+                            "path": "Grid/Component/View/InputQueue",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "inputs",
+                "description": "CHICANE_GRID_VIEWINTERACTION_INPUTS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::atomic",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "WindowCursor",
+                            "suffix": "",
+                            "path": "Core/Window/Cursor",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "pointer",
+                "description": "CHICANE_GRID_VIEWINTERACTION_POINTER_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Vec2",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec2",
+                    "templates": []
+                },
+                "name": "cursor",
+                "description": "CHICANE_GRID_VIEWINTERACTION_CURSOR_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "const ",
+                            "name": "Component",
+                            "suffix": "*",
+                            "path": "Grid/Component",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "roundedAncestors",
+                "description": "CHICANE_GRID_VIEWINTERACTION_ROUNDEDANCESTORS_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_VIEWINTERACTION_DESCRIPTION"
+    },
+    "children": []
+}

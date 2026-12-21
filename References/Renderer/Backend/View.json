@@ -1,0 +1,85 @@
+{
+    "title": "View",
+    "filename": "View",
+    "path": "Renderer/Backend/View",
+    "source": {
+        "header": "Includes/Chicane/Renderer/Backend/View.hpp",
+        "namespace": "Chicane::Renderer::BackendView",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "RHI::Viewport",
+                    "suffix": "",
+                    "path": "Renderer/RHI/Viewport",
+                    "templates": []
+                },
+                "name": "previewViewport",
+                "description": "CHICANE_RENDERER_BACKENDVIEW_PREVIEWVIEWPORT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::array",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "BackendViewTargetSlot",
+                            "suffix": "",
+                            "path": "Renderer/Backend/ViewTargetSlot",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "VIEW_TARGET_MAX",
+                            "suffix": "",
+                            "path": "d8/d18/namespaceChicane_1_1Renderer_1a6881ace533aacd41c7141c3a2fe65d86",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "slots",
+                "description": "CHICANE_RENDERER_BACKENDVIEW_SLOTS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint32_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "slotCount",
+                "description": "CHICANE_RENDERER_BACKENDVIEW_SLOTCOUNT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "RHI::Image",
+                    "suffix": "",
+                    "path": "Renderer/RHI/Image",
+                    "templates": []
+                },
+                "name": "placeholder",
+                "description": "CHICANE_RENDERER_BACKENDVIEW_PLACEHOLDER_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_RENDERER_BACKENDVIEW_DESCRIPTION"
+    },
+    "children": []
+}

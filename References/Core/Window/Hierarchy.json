@@ -1,0 +1,52 @@
+{
+    "title": "Hierarchy",
+    "filename": "Hierarchy",
+    "path": "Core/Window/Hierarchy",
+    "source": {
+        "header": "Includes/Chicane/Core/Window/Hierarchy.hpp",
+        "namespace": "Chicane::WindowHierarchy",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Window",
+                    "suffix": "*",
+                    "path": "Core/Window",
+                    "templates": []
+                },
+                "name": "parent",
+                "description": "CHICANE_WINDOWHIERARCHY_PARENT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "Window",
+                            "suffix": "*",
+                            "path": "Core/Window",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "children",
+                "description": "CHICANE_WINDOWHIERARCHY_CHILDREN_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_WINDOWHIERARCHY_DESCRIPTION"
+    },
+    "children": []
+}

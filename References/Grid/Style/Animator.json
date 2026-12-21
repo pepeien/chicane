@@ -110,44 +110,6 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "readTween",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "StylePropertyId",
-                            "suffix": "",
-                            "path": "Grid/Style/Property/Id",
-                            "templates": []
-                        },
-                        "name": "inId"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "float",
-                            "suffix": "*",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "outValues"
-                    }
-                ],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_GRID_STYLEANIMATOR_READTWEEN_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
                 "name": "hasPlayer",
                 "parameters": [],
                 "modifiers": [
@@ -197,6 +159,59 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_GRID_STYLEANIMATOR_TICK_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "stop",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_GRID_STYLEANIMATOR_STOP_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "readTween",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "StylePropertyId",
+                            "suffix": "",
+                            "path": "Grid/Style/Property/Id",
+                            "templates": []
+                        },
+                        "name": "inId"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "float",
+                            "suffix": "*",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "outValues"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_GRID_STYLEANIMATOR_READTWEEN_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -443,21 +458,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "stop",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_GRID_STYLEANIMATOR_STOP_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
                     "name": "StylePropertyDirty",
                     "suffix": "",
                     "path": "Grid/Style/Property/Dirty",
@@ -508,13 +508,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "StyleAnimatorFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Grid/Style/Animator/Flags",
                     "templates": []
                 },
-                "name": "m_bHasPlayer",
-                "description": "CHICANE_GRID_STYLEANIMATOR_M_BHASPLAYER_DESCRIPTION"
+                "name": "m_flags",
+                "description": "CHICANE_GRID_STYLEANIMATOR_M_FLAGS_DESCRIPTION"
             },
             {
                 "accessor": "private",

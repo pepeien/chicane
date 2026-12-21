@@ -1,0 +1,17 @@
+{
+    "title": "Implementation",
+    "filename": "Implementation",
+    "path": "Screech/Sound/Implementation",
+    "source": {
+        "header": "Includes/Chicane/Screech/Sound/Implementation.hpp",
+        "namespace": "Chicane::Screech::Sound::Implementation",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [],
+        "description": null
+    },
+    "children": []
+}

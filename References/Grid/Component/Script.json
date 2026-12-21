@@ -464,13 +464,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "ComponentScriptFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Grid/Component/Script/Flags",
                     "templates": []
                 },
-                "name": "m_bIsClosing",
-                "description": "CHICANE_GRID_COMPONENTSCRIPT_M_BISCLOSING_DESCRIPTION"
+                "name": "m_flags",
+                "description": "CHICANE_GRID_COMPONENTSCRIPT_M_FLAGS_DESCRIPTION"
             },
             {
                 "accessor": "private",

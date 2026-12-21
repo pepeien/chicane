@@ -1,0 +1,80 @@
+{
+    "title": "Components",
+    "filename": "Components",
+    "path": "Runtime/Scene/Components",
+    "source": {
+        "header": "Includes/Chicane/Runtime/Scene/Components.hpp",
+        "namespace": "Chicane::SceneComponents",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::size_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "count",
+                "description": "CHICANE_SCENECOMPONENTS_COUNT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::unordered_map",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "std::type_index",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "std::vector",
+                            "suffix": "",
+                            "path": "",
+                            "templates": [
+                                {
+                                    "prefix": "",
+                                    "name": "Component",
+                                    "suffix": "*",
+                                    "path": "",
+                                    "templates": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "name": "items",
+                "description": "CHICANE_SCENECOMPONENTS_ITEMS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "SceneComponentsObservable",
+                    "suffix": "",
+                    "path": "Runtime/Scene/Events/Types",
+                    "templates": []
+                },
+                "name": "observable",
+                "description": "CHICANE_SCENECOMPONENTS_OBSERVABLE_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_SCENECOMPONENTS_DESCRIPTION"
+    },
+    "children": []
+}

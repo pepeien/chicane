@@ -176,26 +176,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "AnimatableFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Grid/Animatable/Flags",
                     "templates": []
                 },
-                "name": "m_bIsAnimationReady",
-                "description": "CHICANE_GRID_ANIMATABLE_M_BISANIMATIONREADY_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bIsReplayingAnimation",
-                "description": "CHICANE_GRID_ANIMATABLE_M_BISREPLAYINGANIMATION_DESCRIPTION"
+                "name": "m_animationFlags",
+                "description": "CHICANE_GRID_ANIMATABLE_M_ANIMATIONFLAGS_DESCRIPTION"
             },
             {
                 "accessor": "protected",

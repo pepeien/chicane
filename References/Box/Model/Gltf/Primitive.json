@@ -16,39 +16,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "PrimitiveFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Box/Model/Gltf/Primitive/Flags",
                     "templates": []
                 },
-                "name": "bHasNormals",
-                "description": "CHICANE_BOX_MODELGLTF_PRIMITIVE_BHASNORMALS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bHasUvs",
-                "description": "CHICANE_BOX_MODELGLTF_PRIMITIVE_BHASUVS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bHasTangents",
-                "description": "CHICANE_BOX_MODELGLTF_PRIMITIVE_BHASTANGENTS_DESCRIPTION"
+                "name": "flags",
+                "description": "CHICANE_BOX_MODELGLTF_PRIMITIVE_FLAGS_DESCRIPTION"
             },
             {
                 "accessor": "public",

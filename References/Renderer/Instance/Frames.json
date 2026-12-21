@@ -1,0 +1,73 @@
+{
+    "title": "Frames",
+    "filename": "Frames",
+    "path": "Renderer/Instance/Frames",
+    "source": {
+        "header": "Includes/Chicane/Renderer/Instance/Frames.hpp",
+        "namespace": "Chicane::Renderer::InstanceFrames",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "Frame",
+                            "suffix": "",
+                            "path": "Renderer/Frame",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "frames",
+                "description": "CHICANE_RENDERER_INSTANCEFRAMES_FRAMES_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint32_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "current",
+                "description": "CHICANE_RENDERER_INSTANCEFRAMES_CURRENT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "InstanceViewTarget",
+                            "suffix": "",
+                            "path": "Renderer/Instance/ViewTarget",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "viewTargets",
+                "description": "CHICANE_RENDERER_INSTANCEFRAMES_VIEWTARGETS_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_RENDERER_INSTANCEFRAMES_DESCRIPTION"
+    },
+    "children": []
+}

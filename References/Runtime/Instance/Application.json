@@ -1,0 +1,86 @@
+{
+    "title": "Application",
+    "filename": "Application",
+    "path": "Runtime/Instance/Application",
+    "source": {
+        "header": "Includes/Chicane/Runtime/Instance/Application.hpp",
+        "namespace": "Chicane::InstanceApplication",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Application",
+                    "suffix": "*",
+                    "path": "Runtime/Application",
+                    "templates": []
+                },
+                "name": "application",
+                "description": "CHICANE_INSTANCEAPPLICATION_APPLICATION_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "name",
+                "description": "CHICANE_INSTANCEAPPLICATION_NAME_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::function",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "void()",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "onFrame",
+                "description": "CHICANE_INSTANCEAPPLICATION_ONFRAME_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::function",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "void()",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "onClosed",
+                "description": "CHICANE_INSTANCEAPPLICATION_ONCLOSED_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_INSTANCEAPPLICATION_DESCRIPTION"
+    },
+    "children": []
+}

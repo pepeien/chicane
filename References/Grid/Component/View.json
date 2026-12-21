@@ -186,6 +186,77 @@
                     "path": "",
                     "templates": []
                 },
+                "name": "hasFlags",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "ViewFlags",
+                            "suffix": "",
+                            "path": "Grid/Component/View/Flags",
+                            "templates": []
+                        },
+                        "name": "inFlag"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_GRID_VIEW_HASFLAGS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "ViewFlags",
+                    "suffix": "",
+                    "path": "Grid/Component/View/Flags",
+                    "templates": []
+                },
+                "name": "getFlags",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_GRID_VIEW_GETFLAGS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "setAdvanceTicks",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "bool",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "bInAdvanceTicks"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_GRID_VIEW_SETADVANCETICKS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
                 "name": "callLuaGlobal",
                 "parameters": [
                     {
@@ -219,32 +290,6 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_GRID_VIEW_CALLLUAGLOBAL_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "setAdvanceTicks",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "bool",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "bAdvance"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_GRID_VIEW_SETADVANCETICKS_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -1201,6 +1246,42 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_GRID_VIEW_SYNCDRAGGING_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "setFlags",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "ViewFlags",
+                            "suffix": "",
+                            "path": "Grid/Component/View/Flags",
+                            "templates": []
+                        },
+                        "name": "inFlag"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "bool",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "bInIsEnabled"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_GRID_VIEW_SETFLAGS_DESCRIPTION"
             }
         ],
         "members": [
@@ -1241,227 +1322,52 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "ViewFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Grid/Component/View/Flags",
                     "templates": []
                 },
-                "name": "m_bAdvanceTicks",
-                "description": "CHICANE_GRID_VIEW_M_BADVANCETICKS_DESCRIPTION"
+                "name": "m_flags",
+                "description": "CHICANE_GRID_VIEW_M_FLAGS_DESCRIPTION"
             },
             {
                 "accessor": "protected",
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "String",
+                    "name": "ViewRouting",
                     "suffix": "",
-                    "path": "Core/String",
+                    "path": "Grid/Component/View/Routing",
                     "templates": []
                 },
-                "name": "m_path",
-                "description": "CHICANE_GRID_VIEW_M_PATH_DESCRIPTION"
+                "name": "m_routing",
+                "description": "CHICANE_GRID_VIEW_M_ROUTING_DESCRIPTION"
             },
             {
                 "accessor": "protected",
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "String",
+                    "name": "ViewInteraction",
                     "suffix": "",
-                    "path": "Core/String",
+                    "path": "Grid/Component/View/Interaction",
                     "templates": []
                 },
-                "name": "m_route",
-                "description": "CHICANE_GRID_VIEW_M_ROUTE_DESCRIPTION"
+                "name": "m_interaction",
+                "description": "CHICANE_GRID_VIEW_M_INTERACTION_DESCRIPTION"
             },
             {
                 "accessor": "protected",
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "std::vector",
+                    "name": "ViewScript",
                     "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "Route",
-                            "suffix": "",
-                            "path": "Grid/Route",
-                            "templates": []
-                        }
-                    ]
-                },
-                "name": "m_routes",
-                "description": "CHICANE_GRID_VIEW_M_ROUTES_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "Component",
-                    "suffix": "*",
-                    "path": "Grid/Component",
+                    "path": "Grid/Component/View/Script",
                     "templates": []
                 },
-                "name": "m_hovered",
-                "description": "CHICANE_GRID_VIEW_M_HOVERED_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "Component",
-                    "suffix": "*",
-                    "path": "Grid/Component",
-                    "templates": []
-                },
-                "name": "m_focused",
-                "description": "CHICANE_GRID_VIEW_M_FOCUSED_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "Component",
-                    "suffix": "*",
-                    "path": "Grid/Component",
-                    "templates": []
-                },
-                "name": "m_dragging",
-                "description": "CHICANE_GRID_VIEW_M_DRAGGING_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::unique_ptr",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "ViewInputQueue",
-                            "suffix": "",
-                            "path": "Grid/Component/View/InputQueue",
-                            "templates": []
-                        }
-                    ]
-                },
-                "name": "m_inputs",
-                "description": "CHICANE_GRID_VIEW_M_INPUTS_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::atomic",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "WindowCursor",
-                            "suffix": "",
-                            "path": "Core/Window/Cursor",
-                            "templates": []
-                        }
-                    ]
-                },
-                "name": "m_pointer",
-                "description": "CHICANE_GRID_VIEW_M_POINTER_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "Vec2",
-                    "suffix": "",
-                    "path": "Core/Math/Vec/Vec2",
-                    "templates": []
-                },
-                "name": "m_cursor",
-                "description": "CHICANE_GRID_VIEW_M_CURSOR_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::vector",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "const ",
-                            "name": "Component",
-                            "suffix": "*",
-                            "path": "Grid/Component",
-                            "templates": []
-                        }
-                    ]
-                },
-                "name": "m_roundedAncestors",
-                "description": "CHICANE_GRID_VIEW_M_ROUNDEDANCESTORS_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "Script::Bus",
-                    "suffix": "",
-                    "path": "Core/Script/Bus",
-                    "templates": []
-                },
-                "name": "m_bus",
-                "description": "CHICANE_GRID_VIEW_M_BUS_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "Script::Queue",
-                    "suffix": "",
-                    "path": "Core/Script/Queue",
-                    "templates": []
-                },
-                "name": "m_fromScene",
-                "description": "CHICANE_GRID_VIEW_M_FROMSCENE_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "Box::Engine",
-                    "suffix": "*",
-                    "path": "Box/Engine",
-                    "templates": []
-                },
-                "name": "m_box",
-                "description": "CHICANE_GRID_VIEW_M_BOX_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "Instance",
-                    "suffix": "*",
-                    "path": "Runtime/Instance",
-                    "templates": []
-                },
-                "name": "m_instance",
-                "description": "CHICANE_GRID_VIEW_M_INSTANCE_DESCRIPTION"
+                "name": "m_scriptState",
+                "description": "CHICANE_GRID_VIEW_M_SCRIPTSTATE_DESCRIPTION"
             }
         ],
         "description": "CHICANE_GRID_VIEW_DESCRIPTION"

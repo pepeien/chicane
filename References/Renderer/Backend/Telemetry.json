@@ -1,0 +1,44 @@
+{
+    "title": "Telemetry",
+    "filename": "Telemetry",
+    "path": "Renderer/Backend/Telemetry",
+    "source": {
+        "header": "Includes/Chicane/Renderer/Backend/Telemetry.hpp",
+        "namespace": "Chicane::Renderer::BackendTelemetry",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::size_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "vram",
+                "description": "CHICANE_RENDERER_BACKENDTELEMETRY_VRAM_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "gpuDelta",
+                "description": "CHICANE_RENDERER_BACKENDTELEMETRY_GPUDELTA_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_RENDERER_BACKENDTELEMETRY_DESCRIPTION"
+    },
+    "children": []
+}

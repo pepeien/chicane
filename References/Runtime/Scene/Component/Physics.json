@@ -902,26 +902,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "PhysicsFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Runtime/Scene/Component/Physics/Flags",
                     "templates": []
                 },
-                "name": "m_bIsSyncingBody",
-                "description": "CHICANE_CPHYSICS_M_BISSYNCINGBODY_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bIsPullingActor",
-                "description": "CHICANE_CPHYSICS_M_BISPULLINGACTOR_DESCRIPTION"
+                "name": "m_flags",
+                "description": "CHICANE_CPHYSICS_M_FLAGS_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -954,91 +941,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "Vec3",
+                    "name": "PhysicsSync",
                     "suffix": "",
-                    "path": "Core/Math/Vec/Vec3",
+                    "path": "Runtime/Scene/Component/Physics/Sync",
                     "templates": []
                 },
-                "name": "m_syncedScale",
-                "description": "CHICANE_CPHYSICS_M_SYNCEDSCALE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "Vec3",
-                    "suffix": "",
-                    "path": "Core/Math/Vec/Vec3",
-                    "templates": []
-                },
-                "name": "m_syncedLocalSize",
-                "description": "CHICANE_CPHYSICS_M_SYNCEDLOCALSIZE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "Vec3",
-                    "suffix": "",
-                    "path": "Core/Math/Vec/Vec3",
-                    "templates": []
-                },
-                "name": "m_syncedRelativeTranslation",
-                "description": "CHICANE_CPHYSICS_M_SYNCEDRELATIVETRANSLATION_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "Vec3",
-                    "suffix": "",
-                    "path": "Core/Math/Vec/Vec3",
-                    "templates": []
-                },
-                "name": "m_syncedRelativeRotation",
-                "description": "CHICANE_CPHYSICS_M_SYNCEDRELATIVEROTATION_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "Vec3",
-                    "suffix": "",
-                    "path": "Core/Math/Vec/Vec3",
-                    "templates": []
-                },
-                "name": "m_syncedParentTranslation",
-                "description": "CHICANE_CPHYSICS_M_SYNCEDPARENTTRANSLATION_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "Vec3",
-                    "suffix": "",
-                    "path": "Core/Math/Vec/Vec3",
-                    "templates": []
-                },
-                "name": "m_syncedParentRotation",
-                "description": "CHICANE_CPHYSICS_M_SYNCEDPARENTROTATION_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "Vec3",
-                    "suffix": "",
-                    "path": "Core/Math/Vec/Vec3",
-                    "templates": []
-                },
-                "name": "m_actorToBody",
-                "description": "CHICANE_CPHYSICS_M_ACTORTOBODY_DESCRIPTION"
+                "name": "m_sync",
+                "description": "CHICANE_CPHYSICS_M_SYNC_DESCRIPTION"
             }
         ],
         "description": "CHICANE_CPHYSICS_DESCRIPTION"

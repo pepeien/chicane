@@ -1,0 +1,57 @@
+{
+    "title": "Resize",
+    "filename": "Resize",
+    "path": "Grid/Component/Window/Resize",
+    "source": {
+        "header": "Includes/Chicane/Grid/Component/Window/Resize.hpp",
+        "namespace": "Chicane::Grid::WindowResize",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "edge",
+                "description": "CHICANE_GRID_WINDOWRESIZE_EDGE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Vec2",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec2",
+                    "templates": []
+                },
+                "name": "cursor",
+                "description": "CHICANE_GRID_WINDOWRESIZE_CURSOR_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Vec2",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec2",
+                    "templates": []
+                },
+                "name": "extent",
+                "description": "CHICANE_GRID_WINDOWRESIZE_EXTENT_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_WINDOWRESIZE_DESCRIPTION"
+    },
+    "children": []
+}

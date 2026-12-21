@@ -1,0 +1,44 @@
+{
+    "title": "Textures",
+    "filename": "Textures",
+    "path": "Box/Material/Textures",
+    "source": {
+        "header": "Includes/Chicane/Box/Material/Textures.hpp",
+        "namespace": "Chicane::Box",
+        "types": [
+            {
+                "name": "MaterialTextureMaps",
+                "type": {
+                    "prefix": "",
+                    "name": "std::map",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "TextureMaterial",
+                            "suffix": "",
+                            "path": "Core/Texture/Material",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "AssetReference",
+                            "suffix": "",
+                            "path": "Box/Asset/Reference",
+                            "templates": []
+                        }
+                    ]
+                },
+                "description": "CHICANE_BOX_MATERIALTEXTUREMAPS_DESCRIPTION"
+            }
+        ],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [],
+        "description": "CHICANE_BOX_DESCRIPTION"
+    },
+    "children": []
+}

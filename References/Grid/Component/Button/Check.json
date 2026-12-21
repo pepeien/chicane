@@ -386,13 +386,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "InputFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Grid/Component/Input/Flags",
                     "templates": []
                 },
-                "name": "m_bIsEdited",
-                "description": "CHICANE_GRID_BUTTONCHECK_M_BISEDITED_DESCRIPTION"
+                "name": "m_flags",
+                "description": "CHICANE_GRID_BUTTONCHECK_M_FLAGS_DESCRIPTION"
             }
         ],
         "description": "CHICANE_GRID_BUTTONCHECK_DESCRIPTION"

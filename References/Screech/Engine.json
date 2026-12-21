@@ -1,10 +1,10 @@
 {
-    "title": "Manager",
-    "filename": "Manager",
-    "path": "Screech/Manager",
+    "title": "Engine",
+    "filename": "Engine",
+    "path": "Screech/Engine",
     "source": {
-        "header": "Includes/Chicane/Screech/Manager.hpp",
-        "namespace": "Chicane::Screech::Manager",
+        "header": "Includes/Chicane/Screech/Engine.hpp",
+        "namespace": "Chicane::Screech::Engine",
         "types": [],
         "enums": [],
         "constructors": [
@@ -18,16 +18,14 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "Manager",
+                "name": "Engine",
                 "parameters": [],
                 "modifiers": [],
-                "description": "CHICANE_SCREECH_MANAGER_MANAGER_DESCRIPTION"
-            }
-        ],
-        "destructors": [
+                "description": "CHICANE_SCREECH_ENGINE_ENGINE_DESCRIPTION"
+            },
             {
                 "accessor": "public",
-                "type": "virtual",
+                "type": "standard",
                 "return": {
                     "prefix": "",
                     "name": "",
@@ -35,10 +33,42 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "~Manager",
+                "name": "Engine",
                 "parameters": [],
                 "modifiers": [],
-                "description": "CHICANE_SCREECH_MANAGER_~MANAGER_DESCRIPTION"
+                "description": "CHICANE_SCREECH_ENGINE_ENGINE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Engine",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_SCREECH_ENGINE_ENGINE_DESCRIPTION"
+            }
+        ],
+        "destructors": [
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "~Engine",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_SCREECH_ENGINE_~ENGINE_DESCRIPTION"
             }
         ],
         "functions": [
@@ -55,7 +85,37 @@
                 "name": "Sound",
                 "parameters": [],
                 "modifiers": [],
-                "description": "CHICANE_SCREECH_MANAGER_SOUND_DESCRIPTION"
+                "description": "CHICANE_SCREECH_ENGINE_SOUND_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Engine",
+                    "suffix": "&",
+                    "path": "Screech/Engine",
+                    "templates": []
+                },
+                "name": "operator=",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_SCREECH_ENGINE_OPERATOR=_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Engine",
+                    "suffix": "&",
+                    "path": "Screech/Engine",
+                    "templates": []
+                },
+                "name": "operator=",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_SCREECH_ENGINE_OPERATOR=_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -70,7 +130,7 @@
                 "name": "getContext",
                 "parameters": [],
                 "modifiers": [],
-                "description": "CHICANE_SCREECH_MANAGER_GETCONTEXT_DESCRIPTION"
+                "description": "CHICANE_SCREECH_ENGINE_GETCONTEXT_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -82,10 +142,10 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "getEngine",
+                "name": "getBackend",
                 "parameters": [],
                 "modifiers": [],
-                "description": "CHICANE_SCREECH_MANAGER_GETENGINE_DESCRIPTION"
+                "description": "CHICANE_SCREECH_ENGINE_GETBACKEND_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -110,7 +170,7 @@
                 "modifiers": [
                     "const"
                 ],
-                "description": "CHICANE_SCREECH_MANAGER_GETDEVICES_DESCRIPTION"
+                "description": "CHICANE_SCREECH_ENGINE_GETDEVICES_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -125,7 +185,7 @@
                 "name": "resume",
                 "parameters": [],
                 "modifiers": [],
-                "description": "CHICANE_SCREECH_MANAGER_RESUME_DESCRIPTION"
+                "description": "CHICANE_SCREECH_ENGINE_RESUME_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -140,7 +200,7 @@
                 "name": "pause",
                 "parameters": [],
                 "modifiers": [],
-                "description": "CHICANE_SCREECH_MANAGER_PAUSE_DESCRIPTION"
+                "description": "CHICANE_SCREECH_ENGINE_PAUSE_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -155,7 +215,7 @@
                 "name": "stop",
                 "parameters": [],
                 "modifiers": [],
-                "description": "CHICANE_SCREECH_MANAGER_STOP_DESCRIPTION"
+                "description": "CHICANE_SCREECH_ENGINE_STOP_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -170,7 +230,7 @@
                 "name": "initContext",
                 "parameters": [],
                 "modifiers": [],
-                "description": "CHICANE_SCREECH_MANAGER_INITCONTEXT_DESCRIPTION"
+                "description": "CHICANE_SCREECH_ENGINE_INITCONTEXT_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -185,7 +245,7 @@
                 "name": "destroyContext",
                 "parameters": [],
                 "modifiers": [],
-                "description": "CHICANE_SCREECH_MANAGER_DESTROYCONTEXT_DESCRIPTION"
+                "description": "CHICANE_SCREECH_ENGINE_DESTROYCONTEXT_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -197,10 +257,10 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "initEngine",
+                "name": "initBackend",
                 "parameters": [],
                 "modifiers": [],
-                "description": "CHICANE_SCREECH_MANAGER_INITENGINE_DESCRIPTION"
+                "description": "CHICANE_SCREECH_ENGINE_INITBACKEND_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -212,10 +272,10 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "destroyEngine",
+                "name": "destroyBackend",
                 "parameters": [],
                 "modifiers": [],
-                "description": "CHICANE_SCREECH_MANAGER_DESTROYENGINE_DESCRIPTION"
+                "description": "CHICANE_SCREECH_ENGINE_DESTROYBACKEND_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -241,7 +301,7 @@
                     }
                 ],
                 "modifiers": [],
-                "description": "CHICANE_SCREECH_MANAGER_TRACK_DESCRIPTION"
+                "description": "CHICANE_SCREECH_ENGINE_TRACK_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -267,7 +327,7 @@
                     }
                 ],
                 "modifiers": [],
-                "description": "CHICANE_SCREECH_MANAGER_UNTRACK_DESCRIPTION"
+                "description": "CHICANE_SCREECH_ENGINE_UNTRACK_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -282,7 +342,7 @@
                 "name": "releaseSounds",
                 "parameters": [],
                 "modifiers": [],
-                "description": "CHICANE_SCREECH_MANAGER_RELEASESOUNDS_DESCRIPTION"
+                "description": "CHICANE_SCREECH_ENGINE_RELEASESOUNDS_DESCRIPTION"
             }
         ],
         "members": [
@@ -291,26 +351,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "EngineFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Screech/Engine/Flags",
                     "templates": []
                 },
-                "name": "m_bWasContextInitialized",
-                "description": "CHICANE_SCREECH_MANAGER_M_BWASCONTEXTINITIALIZED_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bWasEngineInitialized",
-                "description": "CHICANE_SCREECH_MANAGER_M_BWASENGINEINITIALIZED_DESCRIPTION"
+                "name": "m_flags",
+                "description": "CHICANE_SCREECH_ENGINE_M_FLAGS_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -323,7 +370,7 @@
                     "templates": []
                 },
                 "name": "m_context",
-                "description": "CHICANE_SCREECH_MANAGER_M_CONTEXT_DESCRIPTION"
+                "description": "CHICANE_SCREECH_ENGINE_M_CONTEXT_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -335,8 +382,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "m_engine",
-                "description": "CHICANE_SCREECH_MANAGER_M_ENGINE_DESCRIPTION"
+                "name": "m_backend",
+                "description": "CHICANE_SCREECH_ENGINE_M_BACKEND_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -349,7 +396,7 @@
                     "templates": []
                 },
                 "name": "m_soundsMutex",
-                "description": "CHICANE_SCREECH_MANAGER_M_SOUNDSMUTEX_DESCRIPTION"
+                "description": "CHICANE_SCREECH_ENGINE_M_SOUNDSMUTEX_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -370,10 +417,10 @@
                     ]
                 },
                 "name": "m_sounds",
-                "description": "CHICANE_SCREECH_MANAGER_M_SOUNDS_DESCRIPTION"
+                "description": "CHICANE_SCREECH_ENGINE_M_SOUNDS_DESCRIPTION"
             }
         ],
-        "description": "CHICANE_SCREECH_MANAGER_DESCRIPTION"
+        "description": "CHICANE_SCREECH_ENGINE_DESCRIPTION"
     },
     "children": []
 }

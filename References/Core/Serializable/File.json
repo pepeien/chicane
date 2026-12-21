@@ -1,0 +1,57 @@
+{
+    "title": "File",
+    "filename": "File",
+    "path": "Core/Serializable/File",
+    "source": {
+        "header": "Includes/Chicane/Core/Serializable/File.hpp",
+        "namespace": "Chicane::SerializableFile",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "FileSystem::Path",
+                    "suffix": "",
+                    "path": "Core/FileSystem/Path",
+                    "templates": []
+                },
+                "name": "filepath",
+                "description": "CHICANE_SERIALIZABLEFILE_FILEPATH_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "XmlDocument",
+                    "suffix": "",
+                    "path": "Core/Xml/Document",
+                    "templates": []
+                },
+                "name": "document",
+                "description": "CHICANE_SERIALIZABLEFILE_DOCUMENT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "XmlNode",
+                    "suffix": "",
+                    "path": "Core/Xml/Node",
+                    "templates": []
+                },
+                "name": "source",
+                "description": "CHICANE_SERIALIZABLEFILE_SOURCE_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_SERIALIZABLEFILE_DESCRIPTION"
+    },
+    "children": []
+}

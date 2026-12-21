@@ -1,0 +1,70 @@
+{
+    "title": "Restore",
+    "filename": "Restore",
+    "path": "Core/Window/Restore",
+    "source": {
+        "header": "Includes/Chicane/Core/Window/Restore.hpp",
+        "namespace": "Chicane::WindowRestore",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "int",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "x",
+                "description": "CHICANE_WINDOWRESTORE_X_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "int",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "y",
+                "description": "CHICANE_WINDOWRESTORE_Y_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "int",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "width",
+                "description": "CHICANE_WINDOWRESTORE_WIDTH_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "int",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "height",
+                "description": "CHICANE_WINDOWRESTORE_HEIGHT_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_WINDOWRESTORE_DESCRIPTION"
+    },
+    "children": []
+}

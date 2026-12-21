@@ -1,0 +1,44 @@
+{
+    "title": "Events",
+    "filename": "Events",
+    "path": "Box/Engine/Events",
+    "source": {
+        "header": "Includes/Chicane/Box/Engine/Events.hpp",
+        "namespace": "Chicane::Box::EngineEvents",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "AssetObservable",
+                    "suffix": "",
+                    "path": "Box",
+                    "templates": []
+                },
+                "name": "asset",
+                "description": "CHICANE_BOX_ENGINEEVENTS_ASSET_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "PreviewObservable",
+                    "suffix": "",
+                    "path": "Box",
+                    "templates": []
+                },
+                "name": "preview",
+                "description": "CHICANE_BOX_ENGINEEVENTS_PREVIEW_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_BOX_ENGINEEVENTS_DESCRIPTION"
+    },
+    "children": []
+}

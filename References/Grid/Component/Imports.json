@@ -1,0 +1,44 @@
+{
+    "title": "Imports",
+    "filename": "Imports",
+    "path": "Grid/Component/Imports",
+    "source": {
+        "header": "Includes/Chicane/Grid/Component/Imports.hpp",
+        "namespace": "Chicane::Grid::ComponentImports",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "ComponentImportMap",
+                    "suffix": "",
+                    "path": "Grid/Component/Types",
+                    "templates": []
+                },
+                "name": "types",
+                "description": "CHICANE_GRID_COMPONENTIMPORTS_TYPES_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Component",
+                    "suffix": "*",
+                    "path": "Grid/Component",
+                    "templates": []
+                },
+                "name": "owner",
+                "description": "CHICANE_GRID_COMPONENTIMPORTS_OWNER_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_COMPONENTIMPORTS_DESCRIPTION"
+    },
+    "children": []
+}

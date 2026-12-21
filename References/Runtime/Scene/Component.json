@@ -130,13 +130,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "SceneComponentFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Runtime/Scene/Component/Flags",
                     "templates": []
                 },
-                "name": "m_bIsActive",
-                "description": "CHICANE_COMPONENT_M_BISACTIVE_DESCRIPTION"
+                "name": "m_flags",
+                "description": "CHICANE_COMPONENT_M_FLAGS_DESCRIPTION"
             }
         ],
         "description": "CHICANE_COMPONENT_DESCRIPTION"

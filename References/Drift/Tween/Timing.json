@@ -1,0 +1,70 @@
+{
+    "title": "Timing",
+    "filename": "Timing",
+    "path": "Drift/Tween/Timing",
+    "source": {
+        "header": "Includes/Chicane/Drift/Tween/Timing.hpp",
+        "namespace": "Chicane::Drift::TweenTiming",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "elapsed",
+                "description": "CHICANE_DRIFT_TWEENTIMING_ELAPSED_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "duration",
+                "description": "CHICANE_DRIFT_TWEENTIMING_DURATION_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "delay",
+                "description": "CHICANE_DRIFT_TWEENTIMING_DELAY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "speed",
+                "description": "CHICANE_DRIFT_TWEENTIMING_SPEED_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_DRIFT_TWEENTIMING_DESCRIPTION"
+    },
+    "children": []
+}

@@ -16,26 +16,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "StyleSiblingFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Grid/Style/Ruleset/Sibling/Flags",
                     "templates": []
                 },
-                "name": "bIsOfType",
-                "description": "CHICANE_GRID_STYLESIBLINGSELECTOR_BISOFTYPE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsFromEnd",
-                "description": "CHICANE_GRID_STYLESIBLINGSELECTOR_BISFROMEND_DESCRIPTION"
+                "name": "flags",
+                "description": "CHICANE_GRID_STYLESIBLINGSELECTOR_FLAGS_DESCRIPTION"
             },
             {
                 "accessor": "public",

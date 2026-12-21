@@ -16,13 +16,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "DockDragFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Grid/Component/Dock/Drag/Flags",
                     "templates": []
                 },
-                "name": "bIsActive",
-                "description": "CHICANE_GRID_DOCKDRAG_BISACTIVE_DESCRIPTION"
+                "name": "flags",
+                "description": "CHICANE_GRID_DOCKDRAG_FLAGS_DESCRIPTION"
             },
             {
                 "accessor": "public",

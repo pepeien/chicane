@@ -1,0 +1,89 @@
+{
+    "title": "Animated",
+    "filename": "Animated",
+    "path": "Grid/Style/Animated",
+    "source": {
+        "header": "Includes/Chicane/Grid/Style/Animated.hpp",
+        "namespace": "Chicane::Grid",
+        "types": [
+            {
+                "name": "StyleAnimatedValues",
+                "type": {
+                    "prefix": "",
+                    "name": "std::array",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "float",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "StylePropertyTable::VALUE_COUNT",
+                            "suffix": "",
+                            "path": "d5/d02/structChicane_1_1Grid_1_1StylePropertyTable_1a29cf4576b1a2a4c03cebaebdf7bb9d3c",
+                            "templates": []
+                        }
+                    ]
+                },
+                "description": "CHICANE_GRID_STYLEANIMATEDVALUES_DESCRIPTION"
+            },
+            {
+                "name": "StyleAnimatedMask",
+                "type": {
+                    "prefix": "",
+                    "name": "std::bitset",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "StylePropertyTable::COUNT",
+                            "suffix": "",
+                            "path": "d5/d02/structChicane_1_1Grid_1_1StylePropertyTable_1a1c2341ee057915eb747bce1fea3b05a9",
+                            "templates": []
+                        }
+                    ]
+                },
+                "description": "CHICANE_GRID_STYLEANIMATEDMASK_DESCRIPTION"
+            },
+            {
+                "name": "StyleTransitionLookup",
+                "type": {
+                    "prefix": "",
+                    "name": "std::array",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "const ",
+                            "name": "StyleTransition",
+                            "suffix": "*",
+                            "path": "Grid/Style/Transition",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "StylePropertyTable::COUNT",
+                            "suffix": "",
+                            "path": "d5/d02/structChicane_1_1Grid_1_1StylePropertyTable_1a1c2341ee057915eb747bce1fea3b05a9",
+                            "templates": []
+                        }
+                    ]
+                },
+                "description": "CHICANE_GRID_STYLETRANSITIONLOOKUP_DESCRIPTION"
+            }
+        ],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [],
+        "description": "CHICANE_GRID_DESCRIPTION"
+    },
+    "children": []
+}

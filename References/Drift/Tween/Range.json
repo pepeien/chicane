@@ -1,0 +1,60 @@
+{
+    "title": "Range",
+    "filename": "Range",
+    "path": "Drift/Tween/Range",
+    "source": {
+        "header": "Includes/Chicane/Drift/Tween/Range.hpp",
+        "namespace": "Chicane::Drift::TweenRange",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "float",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "from",
+                "description": "CHICANE_DRIFT_TWEENRANGE_FROM_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "float",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "to",
+                "description": "CHICANE_DRIFT_TWEENRANGE_TO_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_DRIFT_TWEENRANGE_DESCRIPTION"
+    },
+    "children": []
+}

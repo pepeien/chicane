@@ -201,6 +201,23 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "WindowFlags",
+                    "suffix": "",
+                    "path": "Grid/Component/Window/Flags",
+                    "templates": []
+                },
+                "name": "getFlags",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_GRID_WINDOW_GETFLAGS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "void",
                     "suffix": "",
                     "path": "",
@@ -309,6 +326,70 @@
                 "parameters": [],
                 "modifiers": [],
                 "description": "CHICANE_GRID_WINDOW_REFRESHPOSITION_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasFlags",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "WindowFlags",
+                            "suffix": "",
+                            "path": "Grid/Component/Window/Flags",
+                            "templates": []
+                        },
+                        "name": "inFlag"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_GRID_WINDOW_HASFLAGS_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "setFlags",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "WindowFlags",
+                            "suffix": "",
+                            "path": "Grid/Component/Window/Flags",
+                            "templates": []
+                        },
+                        "name": "inFlag"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "bool",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "bInIsEnabled"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_GRID_WINDOW_SETFLAGS_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -860,52 +941,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "WindowFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Grid/Component/Window/Flags",
                     "templates": []
                 },
-                "name": "m_bIsGrabbable",
-                "description": "CHICANE_GRID_WINDOW_M_BISGRABBABLE_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bIsResizable",
-                "description": "CHICANE_GRID_WINDOW_M_BISRESIZABLE_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bIsMoving",
-                "description": "CHICANE_GRID_WINDOW_M_BISMOVING_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bHasExtent",
-                "description": "CHICANE_GRID_WINDOW_M_BHASEXTENT_DESCRIPTION"
+                "name": "m_flags",
+                "description": "CHICANE_GRID_WINDOW_M_FLAGS_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -925,9 +967,9 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "Vec2",
+                    "name": "WindowMove",
                     "suffix": "",
-                    "path": "Core/Math/Vec/Vec2",
+                    "path": "Grid/Component/Window/Move",
                     "templates": []
                 },
                 "name": "m_move",
@@ -938,52 +980,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "Vec2",
+                    "name": "WindowResize",
                     "suffix": "",
-                    "path": "Core/Math/Vec/Vec2",
+                    "path": "Grid/Component/Window/Resize",
                     "templates": []
                 },
-                "name": "m_moveCursor",
-                "description": "CHICANE_GRID_WINDOW_M_MOVECURSOR_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "Vec2",
-                    "suffix": "",
-                    "path": "Core/Math/Vec/Vec2",
-                    "templates": []
-                },
-                "name": "m_extent",
-                "description": "CHICANE_GRID_WINDOW_M_EXTENT_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::uint8_t",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_resizeEdge",
-                "description": "CHICANE_GRID_WINDOW_M_RESIZEEDGE_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "Vec2",
-                    "suffix": "",
-                    "path": "Core/Math/Vec/Vec2",
-                    "templates": []
-                },
-                "name": "m_resizeCursor",
-                "description": "CHICANE_GRID_WINDOW_M_RESIZECURSOR_DESCRIPTION"
+                "name": "m_resize",
+                "description": "CHICANE_GRID_WINDOW_M_RESIZE_DESCRIPTION"
             }
         ],
         "description": "CHICANE_GRID_WINDOW_DESCRIPTION"

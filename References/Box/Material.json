@@ -5,34 +5,7 @@
     "source": {
         "header": "Includes/Chicane/Box/Material.hpp",
         "namespace": "Chicane::Box::Material",
-        "types": [
-            {
-                "name": "TextureMaps",
-                "type": {
-                    "prefix": "",
-                    "name": "std::map",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "TextureMaterial",
-                            "suffix": "",
-                            "path": "Core/Texture/Material",
-                            "templates": []
-                        },
-                        {
-                            "prefix": "",
-                            "name": "AssetReference",
-                            "suffix": "",
-                            "path": "Box/Asset/Reference",
-                            "templates": []
-                        }
-                    ]
-                },
-                "description": "CHICANE_BOX_MATERIAL_TEXTUREMAPS_DESCRIPTION"
-            }
-        ],
+        "types": [],
         "enums": [],
         "constructors": [
             {
@@ -147,9 +120,9 @@
                 "type": "standard",
                 "return": {
                     "prefix": "const ",
-                    "name": "TextureMaps",
+                    "name": "MaterialTextureMaps",
                     "suffix": "&",
-                    "path": "Box/Material",
+                    "path": "Box/Material/Textures",
                     "templates": []
                 },
                 "name": "getTextures",
@@ -448,9 +421,9 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "TextureMaps",
+                    "name": "MaterialTextureMaps",
                     "suffix": "",
-                    "path": "Box/Material",
+                    "path": "Box/Material/Textures",
                     "templates": []
                 },
                 "name": "m_textures",

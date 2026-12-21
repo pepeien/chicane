@@ -32,65 +32,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "StyleAnimationFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Grid/Style/Animation/Flags",
                     "templates": []
                 },
-                "name": "bIsReverse",
-                "description": "CHICANE_GRID_STYLEANIMATION_BISREVERSE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsAlternate",
-                "description": "CHICANE_GRID_STYLEANIMATION_BISALTERNATE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsPaused",
-                "description": "CHICANE_GRID_STYLEANIMATION_BISPAUSED_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bShouldFillForwards",
-                "description": "CHICANE_GRID_STYLEANIMATION_BSHOULDFILLFORWARDS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bShouldFillBackwards",
-                "description": "CHICANE_GRID_STYLEANIMATION_BSHOULDFILLBACKWARDS_DESCRIPTION"
+                "name": "flags",
+                "description": "CHICANE_GRID_STYLEANIMATION_FLAGS_DESCRIPTION"
             },
             {
                 "accessor": "public",

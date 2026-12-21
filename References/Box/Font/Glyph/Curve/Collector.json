@@ -314,13 +314,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "FontGlyphCurveCollectorFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Box/Font/Glyph/Curve/Collector/Flags",
                     "templates": []
                 },
-                "name": "bIsOpen",
-                "description": "CHICANE_BOX_FONTGLYPHCURVECOLLECTOR_BISOPEN_DESCRIPTION"
+                "name": "flags",
+                "description": "CHICANE_BOX_FONTGLYPHCURVECOLLECTOR_FLAGS_DESCRIPTION"
             },
             {
                 "accessor": "public",

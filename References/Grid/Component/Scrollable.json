@@ -934,39 +934,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "ScrollableFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Grid/Component/Scrollable/Flags",
                     "templates": []
                 },
-                "name": "m_bHasVirtualContent",
-                "description": "CHICANE_GRID_SCROLLABLE_M_BHASVIRTUALCONTENT_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bShouldReserveHorizontalBar",
-                "description": "CHICANE_GRID_SCROLLABLE_M_BSHOULDRESERVEHORIZONTALBAR_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bShouldReserveVerticalBar",
-                "description": "CHICANE_GRID_SCROLLABLE_M_BSHOULDRESERVEVERTICALBAR_DESCRIPTION"
+                "name": "m_flags",
+                "description": "CHICANE_GRID_SCROLLABLE_M_FLAGS_DESCRIPTION"
             },
             {
                 "accessor": "protected",

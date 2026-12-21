@@ -5,35 +5,7 @@
     "source": {
         "header": "Includes/Chicane/Renderer/Backend.hpp",
         "namespace": "Chicane::Renderer::Backend",
-        "types": [
-            {
-                "name": "LayerList",
-                "type": {
-                    "prefix": "",
-                    "name": "std::vector",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "std::shared_ptr",
-                            "suffix": "",
-                            "path": "",
-                            "templates": [
-                                {
-                                    "prefix": "",
-                                    "name": "Layer",
-                                    "suffix": "",
-                                    "path": "",
-                                    "templates": []
-                                }
-                            ]
-                        }
-                    ]
-                },
-                "description": "CHICANE_RENDERER_BACKEND_LAYERLIST_DESCRIPTION"
-            }
-        ],
+        "types": [],
         "enums": [],
         "constructors": [
             {
@@ -1452,13 +1424,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "BackendFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Renderer/Backend/Flags",
                     "templates": []
                 },
-                "name": "m_bIsPreviewPass",
-                "description": "CHICANE_RENDERER_BACKEND_M_BISPREVIEWPASS_DESCRIPTION"
+                "name": "m_flags",
+                "description": "CHICANE_RENDERER_BACKEND_M_FLAGS_DESCRIPTION"
             },
             {
                 "accessor": "protected",
@@ -1478,9 +1450,9 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "LayerList",
+                    "name": "BackendLayerList",
                     "suffix": "",
-                    "path": "Renderer/Backend",
+                    "path": "Renderer/Backend/Layers",
                     "templates": []
                 },
                 "name": "m_layers",
@@ -1512,93 +1484,26 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "std::size_t",
+                    "name": "BackendTelemetry",
                     "suffix": "",
-                    "path": "",
+                    "path": "Renderer/Backend/Telemetry",
                     "templates": []
                 },
-                "name": "m_VRAM",
-                "description": "CHICANE_RENDERER_BACKEND_M_VRAM_DESCRIPTION"
+                "name": "m_telemetry",
+                "description": "CHICANE_RENDERER_BACKEND_M_TELEMETRY_DESCRIPTION"
             },
             {
                 "accessor": "protected",
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "float",
+                    "name": "BackendView",
                     "suffix": "",
-                    "path": "",
+                    "path": "Renderer/Backend/View",
                     "templates": []
                 },
-                "name": "m_gpuDelta",
-                "description": "CHICANE_RENDERER_BACKEND_M_GPUDELTA_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "RHI::Viewport",
-                    "suffix": "",
-                    "path": "Renderer/RHI/Viewport",
-                    "templates": []
-                },
-                "name": "m_previewViewport",
-                "description": "CHICANE_RENDERER_BACKEND_M_PREVIEWVIEWPORT_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::array",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "BackendViewTargetSlot",
-                            "suffix": "",
-                            "path": "Renderer/Backend/ViewTargetSlot",
-                            "templates": []
-                        },
-                        {
-                            "prefix": "",
-                            "name": "VIEW_TARGET_MAX",
-                            "suffix": "",
-                            "path": "d8/d18/namespaceChicane_1_1Renderer_1a6881ace533aacd41c7141c3a2fe65d86",
-                            "templates": []
-                        }
-                    ]
-                },
-                "name": "m_viewSlots",
-                "description": "CHICANE_RENDERER_BACKEND_M_VIEWSLOTS_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::uint32_t",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_viewSlotCount",
-                "description": "CHICANE_RENDERER_BACKEND_M_VIEWSLOTCOUNT_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "RHI::Image",
-                    "suffix": "",
-                    "path": "Renderer/RHI/Image",
-                    "templates": []
-                },
-                "name": "m_viewPlaceholder",
-                "description": "CHICANE_RENDERER_BACKEND_M_VIEWPLACEHOLDER_DESCRIPTION"
+                "name": "m_view",
+                "description": "CHICANE_RENDERER_BACKEND_M_VIEW_DESCRIPTION"
             }
         ],
         "description": "CHICANE_RENDERER_BACKEND_DESCRIPTION"

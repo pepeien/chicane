@@ -1,0 +1,70 @@
+{
+    "title": "Script",
+    "filename": "Script",
+    "path": "Grid/Component/View/Script",
+    "source": {
+        "header": "Includes/Chicane/Grid/Component/View/Script.hpp",
+        "namespace": "Chicane::Grid::ViewScript",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Script::Bus",
+                    "suffix": "",
+                    "path": "Core/Script/Bus",
+                    "templates": []
+                },
+                "name": "bus",
+                "description": "CHICANE_GRID_VIEWSCRIPT_BUS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Script::Queue",
+                    "suffix": "",
+                    "path": "Core/Script/Queue",
+                    "templates": []
+                },
+                "name": "fromScene",
+                "description": "CHICANE_GRID_VIEWSCRIPT_FROMSCENE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Box::Engine",
+                    "suffix": "*",
+                    "path": "Box/Engine",
+                    "templates": []
+                },
+                "name": "box",
+                "description": "CHICANE_GRID_VIEWSCRIPT_BOX_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Instance",
+                    "suffix": "*",
+                    "path": "Runtime/Instance",
+                    "templates": []
+                },
+                "name": "instance",
+                "description": "CHICANE_GRID_VIEWSCRIPT_INSTANCE_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_VIEWSCRIPT_DESCRIPTION"
+    },
+    "children": []
+}

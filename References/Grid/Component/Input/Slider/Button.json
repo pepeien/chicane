@@ -568,26 +568,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "InputSliderFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Grid/Component/Input/Slider/Flags",
                     "templates": []
                 },
-                "name": "m_bIsSliding",
-                "description": "CHICANE_GRID_INPUTBUTTONSLIDER_M_BISSLIDING_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bIsEdited",
-                "description": "CHICANE_GRID_INPUTBUTTONSLIDER_M_BISEDITED_DESCRIPTION"
+                "name": "m_flags",
+                "description": "CHICANE_GRID_INPUTBUTTONSLIDER_M_FLAGS_DESCRIPTION"
             }
         ],
         "description": "CHICANE_GRID_INPUTBUTTONSLIDER_DESCRIPTION"

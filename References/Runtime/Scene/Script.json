@@ -439,13 +439,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "SceneScriptFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Runtime/Scene/Script/Flags",
                     "templates": []
                 },
-                "name": "m_bIsClosing",
-                "description": "CHICANE_SCENESCRIPT_M_BISCLOSING_DESCRIPTION"
+                "name": "m_flags",
+                "description": "CHICANE_SCENESCRIPT_M_FLAGS_DESCRIPTION"
             },
             {
                 "accessor": "private",

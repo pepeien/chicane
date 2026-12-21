@@ -1,0 +1,56 @@
+{
+    "title": "Events",
+    "filename": "Events",
+    "path": "Runtime/Controller/Events",
+    "source": {
+        "header": "Includes/Chicane/Runtime/Controller/Events.hpp",
+        "namespace": "Chicane",
+        "types": [
+            {
+                "name": "ControllerPawnObservable",
+                "type": {
+                    "prefix": "",
+                    "name": "EventObservable",
+                    "suffix": "",
+                    "path": "Core/Event/Observable",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "APawn",
+                            "suffix": "*",
+                            "path": "Runtime/Scene/Actor/Pawn",
+                            "templates": []
+                        }
+                    ]
+                },
+                "description": "CHICANE_CONTROLLERPAWNOBSERVABLE_DESCRIPTION"
+            },
+            {
+                "name": "ControllerPawnSubscription",
+                "type": {
+                    "prefix": "",
+                    "name": "EventSubscription",
+                    "suffix": "",
+                    "path": "Core/Event/Subscription",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "APawn",
+                            "suffix": "*",
+                            "path": "Runtime/Scene/Actor/Pawn",
+                            "templates": []
+                        }
+                    ]
+                },
+                "description": "CHICANE_CONTROLLERPAWNSUBSCRIPTION_DESCRIPTION"
+            }
+        ],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [],
+        "description": "CHICANE_DESCRIPTION"
+    },
+    "children": []
+}

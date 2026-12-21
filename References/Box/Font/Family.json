@@ -5,60 +5,7 @@
     "source": {
         "header": "Includes/Chicane/Box/Font/Family.hpp",
         "namespace": "Chicane::Box::FontFamily",
-        "types": [
-            {
-                "name": "Glyphs",
-                "type": {
-                    "prefix": "",
-                    "name": "std::unordered_map",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "char32_t",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        {
-                            "prefix": "",
-                            "name": "FontGlyph",
-                            "suffix": "",
-                            "path": "Box/Font/Glyph",
-                            "templates": []
-                        }
-                    ]
-                },
-                "description": "CHICANE_BOX_FONTFAMILY_GLYPHS_DESCRIPTION"
-            },
-            {
-                "name": "Kernings",
-                "type": {
-                    "prefix": "",
-                    "name": "std::unordered_map",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "std::uint64_t",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        {
-                            "prefix": "",
-                            "name": "float",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        }
-                    ]
-                },
-                "description": "CHICANE_BOX_FONTFAMILY_KERNINGS_DESCRIPTION"
-            }
-        ],
+        "types": [],
         "enums": [],
         "constructors": [
             {
@@ -583,9 +530,9 @@
                 "type": "standard",
                 "return": {
                     "prefix": "const ",
-                    "name": "Glyphs",
+                    "name": "FontFamilyGlyphs",
                     "suffix": "&",
-                    "path": "Box/Font/Family",
+                    "path": "Box/Font/Family/Glyphs",
                     "templates": []
                 },
                 "name": "getGlyphs",
@@ -666,9 +613,9 @@
                     {
                         "type": {
                             "prefix": "const ",
-                            "name": "Glyphs",
+                            "name": "FontFamilyGlyphs",
                             "suffix": "&",
-                            "path": "Box/Font/Family",
+                            "path": "Box/Font/Family/Glyphs",
                             "templates": []
                         },
                         "name": "inValue"
@@ -736,9 +683,9 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "Glyphs",
+                    "name": "FontFamilyGlyphs",
                     "suffix": "",
-                    "path": "Box/Font/Family",
+                    "path": "Box/Font/Family/Glyphs",
                     "templates": []
                 },
                 "name": "m_glyphs",
@@ -814,9 +761,9 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "Kernings",
+                    "name": "FontFamilyKernings",
                     "suffix": "",
-                    "path": "Box/Font/Family",
+                    "path": "Box/Font/Family/Glyphs",
                     "templates": []
                 },
                 "name": "m_kernings",

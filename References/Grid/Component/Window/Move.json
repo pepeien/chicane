@@ -1,0 +1,44 @@
+{
+    "title": "Move",
+    "filename": "Move",
+    "path": "Grid/Component/Window/Move",
+    "source": {
+        "header": "Includes/Chicane/Grid/Component/Window/Move.hpp",
+        "namespace": "Chicane::Grid::WindowMove",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Vec2",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec2",
+                    "templates": []
+                },
+                "name": "delta",
+                "description": "CHICANE_GRID_WINDOWMOVE_DELTA_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Vec2",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec2",
+                    "templates": []
+                },
+                "name": "cursor",
+                "description": "CHICANE_GRID_WINDOWMOVE_CURSOR_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_WINDOWMOVE_DESCRIPTION"
+    },
+    "children": []
+}

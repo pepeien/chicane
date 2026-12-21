@@ -1,0 +1,74 @@
+{
+    "title": "Ids",
+    "filename": "Ids",
+    "path": "Runtime/Scene/Ids",
+    "source": {
+        "header": "Includes/Chicane/Runtime/Scene/Ids.hpp",
+        "namespace": "Chicane::SceneIds",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::unordered_map",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "String",
+                            "suffix": "",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "Object",
+                            "suffix": "*",
+                            "path": "Runtime/Scene/Object",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "objects",
+                "description": "CHICANE_SCENEIDS_OBJECTS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::unordered_map",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "String",
+                            "suffix": "",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "std::uint32_t",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "serial",
+                "description": "CHICANE_SCENEIDS_SERIAL_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_SCENEIDS_DESCRIPTION"
+    },
+    "children": []
+}

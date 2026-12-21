@@ -1,0 +1,103 @@
+{
+    "title": "PreviewStore",
+    "filename": "PreviewStore",
+    "path": "Box/Engine/PreviewStore",
+    "source": {
+        "header": "Includes/Chicane/Box/Engine/PreviewStore.hpp",
+        "namespace": "Chicane::Box::EnginePreviewStore",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::unordered_map",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "FileSystem::Path",
+                            "suffix": "",
+                            "path": "Core/FileSystem/Path",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "PreviewCacheEntry",
+                            "suffix": "",
+                            "path": "Box/Asset/Preview/CacheEntry",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "entries",
+                "description": "CHICANE_BOX_ENGINEPREVIEWSTORE_ENTRIES_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::list",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "FileSystem::Path",
+                            "suffix": "",
+                            "path": "Core/FileSystem/Path",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "order",
+                "description": "CHICANE_BOX_ENGINEPREVIEWSTORE_ORDER_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::unordered_map",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "FileSystem::Path",
+                            "suffix": "",
+                            "path": "Core/FileSystem/Path",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "std::list",
+                            "suffix": "",
+                            "path": "",
+                            "templates": [
+                                {
+                                    "prefix": "",
+                                    "name": "FileSystem::Path",
+                                    "suffix": "",
+                                    "path": "",
+                                    "templates": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "name": "orderIt",
+                "description": "CHICANE_BOX_ENGINEPREVIEWSTORE_ORDERIT_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_BOX_ENGINEPREVIEWSTORE_DESCRIPTION"
+    },
+    "children": []
+}

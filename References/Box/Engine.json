@@ -5,42 +5,7 @@
     "source": {
         "header": "Includes/Chicane/Box/Engine.hpp",
         "namespace": "Chicane::Box::Engine",
-        "types": [
-            {
-                "name": "AssetCache",
-                "type": {
-                    "prefix": "",
-                    "name": "std::unordered_map",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "FileSystem::Path",
-                            "suffix": "",
-                            "path": "Core/FileSystem/Path",
-                            "templates": []
-                        },
-                        {
-                            "prefix": "",
-                            "name": "std::shared_ptr",
-                            "suffix": "",
-                            "path": "",
-                            "templates": [
-                                {
-                                    "prefix": "const ",
-                                    "name": "Asset",
-                                    "suffix": "",
-                                    "path": "",
-                                    "templates": []
-                                }
-                            ]
-                        }
-                    ]
-                },
-                "description": "CHICANE_BOX_ENGINE_ASSETCACHE_DESCRIPTION"
-            }
-        ],
+        "types": [],
         "enums": [],
         "constructors": [
             {
@@ -136,32 +101,6 @@
                 "parameters": [],
                 "modifiers": [],
                 "description": "CHICANE_BOX_ENGINE_OPERATOR=_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "embedPreview",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "FileSystem::Path",
-                            "suffix": "&",
-                            "path": "Core/FileSystem/Path",
-                            "templates": []
-                        },
-                        "name": "inFilePath"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_BOX_ENGINE_EMBEDPREVIEW_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -323,27 +262,57 @@
                 "accessor": "public",
                 "type": "standard",
                 "return": {
+                    "prefix": "const ",
+                    "name": "AssetPreview",
+                    "suffix": "*",
+                    "path": "Box/Asset/Preview",
+                    "templates": []
+                },
+                "name": "findPreview",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "FileSystem::Path",
+                            "suffix": "&",
+                            "path": "Core/FileSystem/Path",
+                            "templates": []
+                        },
+                        "name": "inFilePath"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_BOX_ENGINE_FINDPREVIEW_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
                     "prefix": "",
                     "name": "void",
                     "suffix": "",
                     "path": "",
                     "templates": []
                 },
-                "name": "notify",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "Asset",
-                            "suffix": "*",
-                            "path": "Box/Asset",
-                            "templates": []
-                        },
-                        "name": "inAsset"
-                    }
-                ],
+                "name": "pump",
+                "parameters": [],
                 "modifiers": [],
-                "description": "CHICANE_BOX_ENGINE_NOTIFY_DESCRIPTION"
+                "description": "CHICANE_BOX_ENGINE_PUMP_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "pumpPreview",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_BOX_ENGINE_PUMPPREVIEW_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -461,22 +430,33 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "pump",
-                "parameters": [],
+                "name": "notify",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Asset",
+                            "suffix": "*",
+                            "path": "Box/Asset",
+                            "templates": []
+                        },
+                        "name": "inAsset"
+                    }
+                ],
                 "modifiers": [],
-                "description": "CHICANE_BOX_ENGINE_PUMP_DESCRIPTION"
+                "description": "CHICANE_BOX_ENGINE_NOTIFY_DESCRIPTION"
             },
             {
                 "accessor": "public",
                 "type": "standard",
                 "return": {
-                    "prefix": "const ",
-                    "name": "AssetPreview",
-                    "suffix": "*",
-                    "path": "Box/Asset/Preview",
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
                     "templates": []
                 },
-                "name": "findPreview",
+                "name": "embedPreview",
                 "parameters": [
                     {
                         "type": {
@@ -490,7 +470,7 @@
                     }
                 ],
                 "modifiers": [],
-                "description": "CHICANE_BOX_ENGINE_FINDPREVIEW_DESCRIPTION"
+                "description": "CHICANE_BOX_ENGINE_EMBEDPREVIEW_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -543,21 +523,6 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_BOX_ENGINE_REQUESTPREVIEW_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "pumpPreview",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_BOX_ENGINE_PUMPPREVIEW_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -1157,57 +1122,23 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "AssetObservable",
+                    "name": "EngineEvents",
                     "suffix": "",
-                    "path": "Box",
+                    "path": "Box/Engine/Events",
                     "templates": []
                 },
-                "name": "m_assetObservable",
-                "description": "CHICANE_BOX_ENGINE_M_ASSETOBSERVABLE_DESCRIPTION"
+                "name": "m_events",
+                "description": "CHICANE_BOX_ENGINE_M_EVENTS_DESCRIPTION"
             },
             {
                 "accessor": "private",
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "PreviewObservable",
+                    "name": "EngineCache",
                     "suffix": "",
-                    "path": "Box",
+                    "path": "Box/Engine/Cache",
                     "templates": []
-                },
-                "name": "m_previewObservable",
-                "description": "CHICANE_BOX_ENGINE_M_PREVIEWOBSERVABLE_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::recursive_mutex",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_cacheWriter",
-                "description": "CHICANE_BOX_ENGINE_M_CACHEWRITER_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::shared_ptr",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "const ",
-                            "name": "AssetCache",
-                            "suffix": "",
-                            "path": "Box/Engine",
-                            "templates": []
-                        }
-                    ]
                 },
                 "name": "m_cache",
                 "description": "CHICANE_BOX_ENGINE_M_CACHE_DESCRIPTION"
@@ -1217,98 +1148,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "std::unordered_map",
+                    "name": "EnginePreviewStore",
                     "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "FileSystem::Path",
-                            "suffix": "",
-                            "path": "Core/FileSystem/Path",
-                            "templates": []
-                        },
-                        {
-                            "prefix": "",
-                            "name": "PreviewCacheEntry",
-                            "suffix": "",
-                            "path": "Box/Asset/Preview/CacheEntry",
-                            "templates": []
-                        }
-                    ]
-                },
-                "name": "m_previewCache",
-                "description": "CHICANE_BOX_ENGINE_M_PREVIEWCACHE_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::list",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "FileSystem::Path",
-                            "suffix": "",
-                            "path": "Core/FileSystem/Path",
-                            "templates": []
-                        }
-                    ]
-                },
-                "name": "m_previewOrder",
-                "description": "CHICANE_BOX_ENGINE_M_PREVIEWORDER_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::unordered_map",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "FileSystem::Path",
-                            "suffix": "",
-                            "path": "Core/FileSystem/Path",
-                            "templates": []
-                        },
-                        {
-                            "prefix": "",
-                            "name": "std::list",
-                            "suffix": "",
-                            "path": "",
-                            "templates": [
-                                {
-                                    "prefix": "",
-                                    "name": "FileSystem::Path",
-                                    "suffix": "",
-                                    "path": "",
-                                    "templates": []
-                                }
-                            ]
-                        }
-                    ]
-                },
-                "name": "m_previewOrderIt",
-                "description": "CHICANE_BOX_ENGINE_M_PREVIEWORDERIT_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "AssetService",
-                    "suffix": "",
-                    "path": "Box/Asset/Service",
+                    "path": "Box/Engine/PreviewStore",
                     "templates": []
                 },
-                "name": "m_assets",
-                "description": "CHICANE_BOX_ENGINE_M_ASSETS_DESCRIPTION"
+                "name": "m_previewStore",
+                "description": "CHICANE_BOX_ENGINE_M_PREVIEWSTORE_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -1343,6 +1189,19 @@
                 },
                 "name": "m_previewUploads",
                 "description": "CHICANE_BOX_ENGINE_M_PREVIEWUPLOADS_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "AssetService",
+                    "suffix": "",
+                    "path": "Box/Asset/Service",
+                    "templates": []
+                },
+                "name": "m_assets",
+                "description": "CHICANE_BOX_ENGINE_M_ASSETS_DESCRIPTION"
             }
         ],
         "description": "CHICANE_BOX_ENGINE_DESCRIPTION"

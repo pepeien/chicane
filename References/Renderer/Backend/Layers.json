@@ -1,0 +1,45 @@
+{
+    "title": "Layers",
+    "filename": "Layers",
+    "path": "Renderer/Backend/Layers",
+    "source": {
+        "header": "Includes/Chicane/Renderer/Backend/Layers.hpp",
+        "namespace": "Chicane::Renderer",
+        "types": [
+            {
+                "name": "BackendLayerList",
+                "type": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "std::shared_ptr",
+                            "suffix": "",
+                            "path": "",
+                            "templates": [
+                                {
+                                    "prefix": "",
+                                    "name": "Layer",
+                                    "suffix": "",
+                                    "path": "",
+                                    "templates": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "description": "CHICANE_RENDERER_BACKENDLAYERLIST_DESCRIPTION"
+            }
+        ],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [],
+        "description": "CHICANE_RENDERER_DESCRIPTION"
+    },
+    "children": []
+}

@@ -1,0 +1,65 @@
+{
+    "title": "Routing",
+    "filename": "Routing",
+    "path": "Grid/Component/View/Routing",
+    "source": {
+        "header": "Includes/Chicane/Grid/Component/View/Routing.hpp",
+        "namespace": "Chicane::Grid::ViewRouting",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "path",
+                "description": "CHICANE_GRID_VIEWROUTING_PATH_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "route",
+                "description": "CHICANE_GRID_VIEWROUTING_ROUTE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "Route",
+                            "suffix": "",
+                            "path": "Grid/Route",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "routes",
+                "description": "CHICANE_GRID_VIEWROUTING_ROUTES_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_VIEWROUTING_DESCRIPTION"
+    },
+    "children": []
+}

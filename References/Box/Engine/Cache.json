@@ -1,0 +1,87 @@
+{
+    "title": "Cache",
+    "filename": "Cache",
+    "path": "Box/Engine/Cache",
+    "source": {
+        "header": "Includes/Chicane/Box/Engine/Cache.hpp",
+        "namespace": "Chicane::Box::EngineCache",
+        "types": [
+            {
+                "name": "AssetCache",
+                "type": {
+                    "prefix": "",
+                    "name": "std::unordered_map",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "FileSystem::Path",
+                            "suffix": "",
+                            "path": "Core/FileSystem/Path",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "std::shared_ptr",
+                            "suffix": "",
+                            "path": "",
+                            "templates": [
+                                {
+                                    "prefix": "const ",
+                                    "name": "Asset",
+                                    "suffix": "",
+                                    "path": "",
+                                    "templates": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "description": "CHICANE_BOX_ASSETCACHE_DESCRIPTION"
+            }
+        ],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::recursive_mutex",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "writer",
+                "description": "CHICANE_BOX_ENGINECACHE_WRITER_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::shared_ptr",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "const ",
+                            "name": "AssetCache",
+                            "suffix": "",
+                            "path": "Box/Engine/Cache",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "assets",
+                "description": "CHICANE_BOX_ENGINECACHE_ASSETS_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_BOX_DESCRIPTION"
+    },
+    "children": []
+}

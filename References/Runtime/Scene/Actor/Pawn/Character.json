@@ -276,13 +276,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "CharacterFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Runtime/Scene/Actor/Pawn/Character/Flags",
                     "templates": []
                 },
-                "name": "m_bIsMoving",
-                "description": "CHICANE_ACHARACTER_M_BISMOVING_DESCRIPTION"
+                "name": "m_flags",
+                "description": "CHICANE_ACHARACTER_M_FLAGS_DESCRIPTION"
             },
             {
                 "accessor": "protected",

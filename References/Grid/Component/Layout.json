@@ -1,0 +1,109 @@
+{
+    "title": "Layout",
+    "filename": "Layout",
+    "path": "Grid/Component/Layout",
+    "source": {
+        "header": "Includes/Chicane/Grid/Component/Layout.hpp",
+        "namespace": "Chicane::Grid::ComponentLayout",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Vec2",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec2",
+                    "templates": []
+                },
+                "name": "size",
+                "description": "CHICANE_GRID_COMPONENTLAYOUT_SIZE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Vec2",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec2",
+                    "templates": []
+                },
+                "name": "scale",
+                "description": "CHICANE_GRID_COMPONENTLAYOUT_SCALE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Vec2",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec2",
+                    "templates": []
+                },
+                "name": "offset",
+                "description": "CHICANE_GRID_COMPONENTLAYOUT_OFFSET_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Vec2",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec2",
+                    "templates": []
+                },
+                "name": "cursor",
+                "description": "CHICANE_GRID_COMPONENTLAYOUT_CURSOR_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "scratch",
+                "description": "CHICANE_GRID_COMPONENTLAYOUT_SCRATCH_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Vec2",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec2",
+                    "templates": []
+                },
+                "name": "parentSize",
+                "description": "CHICANE_GRID_COMPONENTLAYOUT_PARENTSIZE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "parentFontSize",
+                "description": "CHICANE_GRID_COMPONENTLAYOUT_PARENTFONTSIZE_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_COMPONENTLAYOUT_DESCRIPTION"
+    },
+    "children": []
+}

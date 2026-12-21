@@ -1,0 +1,107 @@
+{
+    "title": "Hierarchy",
+    "filename": "Hierarchy",
+    "path": "Grid/Component/Hierarchy",
+    "source": {
+        "header": "Includes/Chicane/Grid/Component/Hierarchy.hpp",
+        "namespace": "Chicane::Grid::ComponentHierarchy",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Component",
+                    "suffix": "*",
+                    "path": "Grid/Component",
+                    "templates": []
+                },
+                "name": "root",
+                "description": "CHICANE_GRID_COMPONENTHIERARCHY_ROOT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Component",
+                    "suffix": "*",
+                    "path": "Grid/Component",
+                    "templates": []
+                },
+                "name": "parent",
+                "description": "CHICANE_GRID_COMPONENTHIERARCHY_PARENT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "Component",
+                            "suffix": "*",
+                            "path": "Grid/Component",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "children",
+                "description": "CHICANE_GRID_COMPONENTHIERARCHY_CHILDREN_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "Component",
+                            "suffix": "*",
+                            "path": "Grid/Component",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "peripherals",
+                "description": "CHICANE_GRID_COMPONENTHIERARCHY_PERIPHERALS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "Component",
+                            "suffix": "*",
+                            "path": "Grid/Component",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "paintChildren",
+                "description": "CHICANE_GRID_COMPONENTHIERARCHY_PAINTCHILDREN_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_COMPONENTHIERARCHY_DESCRIPTION"
+    },
+    "children": []
+}

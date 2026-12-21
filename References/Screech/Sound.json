@@ -5,27 +5,7 @@
     "source": {
         "header": "Includes/Chicane/Screech/Sound.hpp",
         "namespace": "Chicane::Screech::Sound",
-        "types": [
-            {
-                "name": "Raw",
-                "type": {
-                    "prefix": "",
-                    "name": "std::vector",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "unsigned char",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        }
-                    ]
-                },
-                "description": "CHICANE_SCREECH_SOUND_RAW_DESCRIPTION"
-            }
-        ],
+        "types": [],
         "enums": [],
         "constructors": [
             {
@@ -237,9 +217,9 @@
                     {
                         "type": {
                             "prefix": "const ",
-                            "name": "Raw",
+                            "name": "SoundRaw",
                             "suffix": "&",
-                            "path": "Screech/Sound",
+                            "path": "Screech/Sound/Raw",
                             "templates": []
                         },
                         "name": "inValue"
@@ -247,12 +227,12 @@
                     {
                         "type": {
                             "prefix": "",
-                            "name": "Manager",
+                            "name": "Engine",
                             "suffix": "&",
-                            "path": "Screech/Manager",
+                            "path": "Screech/Engine",
                             "templates": []
                         },
-                        "name": "inManager"
+                        "name": "inEngine"
                     }
                 ],
                 "modifiers": [],
@@ -327,13 +307,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "Manager",
+                    "name": "Engine",
                     "suffix": "*",
-                    "path": "Screech/Manager",
+                    "path": "Screech/Engine",
                     "templates": []
                 },
-                "name": "m_manager",
-                "description": "CHICANE_SCREECH_SOUND_M_MANAGER_DESCRIPTION"
+                "name": "m_engine",
+                "description": "CHICANE_SCREECH_SOUND_M_ENGINE_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -346,7 +326,7 @@
                     "templates": [
                         {
                             "prefix": "",
-                            "name": "Implementation",
+                            "name": "SoundImplementation",
                             "suffix": "",
                             "path": "",
                             "templates": []

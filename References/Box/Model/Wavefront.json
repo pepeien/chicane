@@ -15,9 +15,9 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "ModelParsed::Map",
+                    "name": "ModelParsedMap",
                     "suffix": "",
-                    "path": "Box/Model/Parsed",
+                    "path": "Box/Model/Parsed/Map",
                     "templates": []
                 },
                 "name": "parse",

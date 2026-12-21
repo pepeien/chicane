@@ -129,23 +129,6 @@
                 "type": "standard",
                 "return": {
                     "prefix": "const ",
-                    "name": "SkeletonBoneEntry::List",
-                    "suffix": "&",
-                    "path": "Box/Skeleton/Bone/Entry",
-                    "templates": []
-                },
-                "name": "getEntries",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_BOX_SKELETON_GETENTRIES_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "const ",
                     "name": "SkeletonBone",
                     "suffix": "*",
                     "path": "Box/Skeleton/Bone",
@@ -196,6 +179,23 @@
                     "const"
                 ],
                 "description": "CHICANE_BOX_SKELETON_FINDINDEX_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "SkeletonBoneEntry::List",
+                    "suffix": "&",
+                    "path": "Box/Skeleton/Bone/Entry",
+                    "templates": []
+                },
+                "name": "getEntries",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_BOX_SKELETON_GETENTRIES_DESCRIPTION"
             },
             {
                 "accessor": "private",

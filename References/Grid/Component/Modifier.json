@@ -1,0 +1,57 @@
+{
+    "title": "Modifier",
+    "filename": "Modifier",
+    "path": "Grid/Component/Modifier",
+    "source": {
+        "header": "Includes/Chicane/Grid/Component/Modifier.hpp",
+        "namespace": "Chicane::Grid::ComponentModifier",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "ComponentDirectives",
+                    "suffix": "",
+                    "path": "Grid/Component/Types",
+                    "templates": []
+                },
+                "name": "directives",
+                "description": "CHICANE_GRID_COMPONENTMODIFIER_DIRECTIVES_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "resolvedIf",
+                "description": "CHICANE_GRID_COMPONENTMODIFIER_RESOLVEDIF_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "resolvedFor",
+                "description": "CHICANE_GRID_COMPONENTMODIFIER_RESOLVEDFOR_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_COMPONENTMODIFIER_DESCRIPTION"
+    },
+    "children": []
+}

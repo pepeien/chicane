@@ -1,0 +1,65 @@
+{
+    "title": "Window",
+    "filename": "Window",
+    "path": "Runtime/Instance/Window",
+    "source": {
+        "header": "Includes/Chicane/Runtime/Instance/Window.hpp",
+        "namespace": "Chicane::InstanceWindow",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::unique_ptr",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "Window",
+                            "suffix": "",
+                            "path": "Core/Window",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "window",
+                "description": "CHICANE_INSTANCEWINDOW_WINDOW_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Window",
+                    "suffix": "*",
+                    "path": "Core/Window",
+                    "templates": []
+                },
+                "name": "spawnParent",
+                "description": "CHICANE_INSTANCEWINDOW_SPAWNPARENT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "WindowSizeSubscription",
+                    "suffix": "",
+                    "path": "Core/Window",
+                    "templates": []
+                },
+                "name": "sizeSubscription",
+                "description": "CHICANE_INSTANCEWINDOW_SIZESUBSCRIPTION_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_INSTANCEWINDOW_DESCRIPTION"
+    },
+    "children": []
+}

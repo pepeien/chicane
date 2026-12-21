@@ -1,0 +1,90 @@
+{
+    "title": "Attributes",
+    "filename": "Attributes",
+    "path": "Core/Serializable/Attributes",
+    "source": {
+        "header": "Includes/Chicane/Core/Serializable/Attributes.hpp",
+        "namespace": "Chicane::SerializableAttributes",
+        "types": [
+            {
+                "name": "Map",
+                "type": {
+                    "prefix": "",
+                    "name": "XmlNode::Attributes",
+                    "suffix": "",
+                    "path": "Core/Xml/Node",
+                    "templates": []
+                },
+                "description": "CHICANE_SERIALIZABLEATTRIBUTES_MAP_DESCRIPTION"
+            },
+            {
+                "name": "Watchers",
+                "type": {
+                    "prefix": "",
+                    "name": "std::unordered_map",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "String",
+                            "suffix": "",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "EventObservable",
+                            "suffix": "",
+                            "path": "Core/Event/Observable",
+                            "templates": [
+                                {
+                                    "prefix": "",
+                                    "name": "String",
+                                    "suffix": "",
+                                    "path": "",
+                                    "templates": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "description": "CHICANE_SERIALIZABLEATTRIBUTES_WATCHERS_DESCRIPTION"
+            }
+        ],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Map",
+                    "suffix": "",
+                    "path": "Core/Serializable/Attributes",
+                    "templates": []
+                },
+                "name": "values",
+                "description": "CHICANE_SERIALIZABLEATTRIBUTES_VALUES_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Watchers",
+                    "suffix": "",
+                    "path": "Core/Serializable/Attributes",
+                    "templates": []
+                },
+                "name": "watchers",
+                "description": "CHICANE_SERIALIZABLEATTRIBUTES_WATCHERS_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_SERIALIZABLEATTRIBUTES_DESCRIPTION"
+    },
+    "children": []
+}

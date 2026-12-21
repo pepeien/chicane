@@ -5,42 +5,7 @@
     "source": {
         "header": "Includes/Chicane/Runtime/Scene/Director.hpp",
         "namespace": "Chicane::Director",
-        "types": [
-            {
-                "name": "ControllerMap",
-                "type": {
-                    "prefix": "",
-                    "name": "std::map",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "String",
-                            "suffix": "",
-                            "path": "Core/String",
-                            "templates": []
-                        },
-                        {
-                            "prefix": "",
-                            "name": "std::unique_ptr",
-                            "suffix": "",
-                            "path": "",
-                            "templates": [
-                                {
-                                    "prefix": "",
-                                    "name": "Controller",
-                                    "suffix": "",
-                                    "path": "",
-                                    "templates": []
-                                }
-                            ]
-                        }
-                    ]
-                },
-                "description": "CHICANE_DIRECTOR_CONTROLLERMAP_DESCRIPTION"
-            }
-        ],
+        "types": [],
         "enums": [],
         "constructors": [
             {
@@ -642,9 +607,9 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "ControllerMap",
+                    "name": "DirectorControllerMap",
                     "suffix": "",
-                    "path": "Runtime/Scene/Director",
+                    "path": "Runtime/Scene/Director/Controllers",
                     "templates": []
                 },
                 "name": "detachControllers",
@@ -678,9 +643,9 @@
                     {
                         "type": {
                             "prefix": "",
-                            "name": "ControllerMap",
+                            "name": "DirectorControllerMap",
                             "suffix": "",
-                            "path": "Runtime/Scene/Director",
+                            "path": "Runtime/Scene/Director/Controllers",
                             "templates": []
                         },
                         "name": "inControllers"
@@ -732,9 +697,9 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "ControllerMap",
+                    "name": "DirectorControllerMap",
                     "suffix": "",
-                    "path": "Runtime/Scene/Director",
+                    "path": "Runtime/Scene/Director/Controllers",
                     "templates": []
                 },
                 "name": "m_controllers",

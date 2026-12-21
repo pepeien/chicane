@@ -1,0 +1,44 @@
+{
+    "title": "Map",
+    "filename": "Map",
+    "path": "Box/Model/Parsed/Map",
+    "source": {
+        "header": "Includes/Chicane/Box/Model/Parsed/Map.hpp",
+        "namespace": "Chicane::Box",
+        "types": [
+            {
+                "name": "ModelParsedMap",
+                "type": {
+                    "prefix": "",
+                    "name": "std::unordered_map",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "String",
+                            "suffix": "",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "ModelParsed",
+                            "suffix": "",
+                            "path": "Box/Model/Parsed",
+                            "templates": []
+                        }
+                    ]
+                },
+                "description": "CHICANE_BOX_MODELPARSEDMAP_DESCRIPTION"
+            }
+        ],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [],
+        "description": "CHICANE_BOX_DESCRIPTION"
+    },
+    "children": []
+}

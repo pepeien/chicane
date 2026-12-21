@@ -1,0 +1,101 @@
+{
+    "title": "Systems",
+    "filename": "Systems",
+    "path": "Runtime/Instance/Systems",
+    "source": {
+        "header": "Includes/Chicane/Runtime/Instance/Systems.hpp",
+        "namespace": "Chicane::InstanceSystems",
+        "types": [],
+        "enums": [],
+        "constructors": [
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "InstanceSystems",
+                "parameters": [],
+                "modifiers": [
+                    "inline"
+                ],
+                "description": "CHICANE_INSTANCESYSTEMS_INSTANCESYSTEMS_DESCRIPTION"
+            }
+        ],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Box::Engine",
+                    "suffix": "",
+                    "path": "Box/Engine",
+                    "templates": []
+                },
+                "name": "box",
+                "description": "CHICANE_INSTANCESYSTEMS_BOX_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Drift::Engine",
+                    "suffix": "",
+                    "path": "Drift/Engine",
+                    "templates": []
+                },
+                "name": "drift",
+                "description": "CHICANE_INSTANCESYSTEMS_DRIFT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Smoke::Engine",
+                    "suffix": "",
+                    "path": "Smoke/Engine",
+                    "templates": []
+                },
+                "name": "smoke",
+                "description": "CHICANE_INSTANCESYSTEMS_SMOKE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Kerb::Engine",
+                    "suffix": "",
+                    "path": "Kerb/Engine",
+                    "templates": []
+                },
+                "name": "kerb",
+                "description": "CHICANE_INSTANCESYSTEMS_KERB_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Screech::Engine",
+                    "suffix": "",
+                    "path": "Screech/Engine",
+                    "templates": []
+                },
+                "name": "screech",
+                "description": "CHICANE_INSTANCESYSTEMS_SCREECH_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_INSTANCESYSTEMS_DESCRIPTION"
+    },
+    "children": []
+}

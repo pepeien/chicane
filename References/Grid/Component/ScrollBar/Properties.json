@@ -71,26 +71,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "ScrollBarFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Grid/Component/ScrollBar/Flags",
                     "templates": []
                 },
-                "name": "bIsVisible",
-                "description": "CHICANE_GRID_SCROLLBARPROPERTIES_BISVISIBLE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsDragging",
-                "description": "CHICANE_GRID_SCROLLBARPROPERTIES_BISDRAGGING_DESCRIPTION"
+                "name": "flags",
+                "description": "CHICANE_GRID_SCROLLBARPROPERTIES_FLAGS_DESCRIPTION"
             },
             {
                 "accessor": "public",

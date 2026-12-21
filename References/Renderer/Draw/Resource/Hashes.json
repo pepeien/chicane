@@ -1,0 +1,44 @@
+{
+    "title": "Hashes",
+    "filename": "Hashes",
+    "path": "Renderer/Draw/Resource/Hashes",
+    "source": {
+        "header": "Includes/Chicane/Renderer/Draw/Resource/Hashes.hpp",
+        "namespace": "Chicane::Renderer",
+        "types": [
+            {
+                "name": "DrawResourceHashTable",
+                "type": {
+                    "prefix": "",
+                    "name": "std::unordered_map",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "Hash::Value",
+                            "suffix": "",
+                            "path": "Core/Hash",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "Draw::Id",
+                            "suffix": "",
+                            "path": "Renderer/Draw",
+                            "templates": []
+                        }
+                    ]
+                },
+                "description": "CHICANE_RENDERER_DRAWRESOURCEHASHTABLE_DESCRIPTION"
+            }
+        ],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [],
+        "description": "CHICANE_RENDERER_DESCRIPTION"
+    },
+    "children": []
+}

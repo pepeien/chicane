@@ -7,25 +7,6 @@
         "namespace": "Chicane::Window",
         "types": [
             {
-                "name": "WindowEventObservable",
-                "type": {
-                    "prefix": "",
-                    "name": "EventObservable",
-                    "suffix": "",
-                    "path": "Core/Event/Observable",
-                    "templates": [
-                        {
-                            "prefix": "const ",
-                            "name": "WindowEvent",
-                            "suffix": "&",
-                            "path": "Core/Window/Event",
-                            "templates": []
-                        }
-                    ]
-                },
-                "description": "CHICANE_WINDOWEVENTOBSERVABLE_DESCRIPTION"
-            },
-            {
                 "name": "WindowEventSubscription",
                 "type": {
                     "prefix": "",
@@ -43,40 +24,6 @@
                     ]
                 },
                 "description": "CHICANE_WINDOWEVENTSUBSCRIPTION_DESCRIPTION"
-            },
-            {
-                "name": "WindowSizeObservable",
-                "type": {
-                    "prefix": "",
-                    "name": "EventObservable",
-                    "suffix": "",
-                    "path": "Core/Event/Observable",
-                    "templates": [
-                        {
-                            "prefix": "const ",
-                            "name": "Vec",
-                            "suffix": "&",
-                            "path": "Core/Math/Vec",
-                            "templates": [
-                                {
-                                    "prefix": "",
-                                    "name": "2",
-                                    "suffix": "",
-                                    "path": "",
-                                    "templates": []
-                                },
-                                {
-                                    "prefix": "",
-                                    "name": "std::uint32_t",
-                                    "suffix": "",
-                                    "path": "",
-                                    "templates": []
-                                }
-                            ]
-                        }
-                    ]
-                },
-                "description": "CHICANE_WINDOWSIZEOBSERVABLE_DESCRIPTION"
             },
             {
                 "name": "WindowSizeSubscription",
@@ -113,25 +60,6 @@
                 "description": "CHICANE_WINDOWSIZESUBSCRIPTION_DESCRIPTION"
             },
             {
-                "name": "WindowBackendObservable",
-                "type": {
-                    "prefix": "",
-                    "name": "EventObservable",
-                    "suffix": "",
-                    "path": "Core/Event/Observable",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "WindowBackend",
-                            "suffix": "",
-                            "path": "Core/Window/Backend",
-                            "templates": []
-                        }
-                    ]
-                },
-                "description": "CHICANE_WINDOWBACKENDOBSERVABLE_DESCRIPTION"
-            },
-            {
                 "name": "WindowBackendSubscription",
                 "type": {
                     "prefix": "",
@@ -149,40 +77,6 @@
                     ]
                 },
                 "description": "CHICANE_WINDOWBACKENDSUBSCRIPTION_DESCRIPTION"
-            },
-            {
-                "name": "WindowCursors",
-                "type": {
-                    "prefix": "",
-                    "name": "std::array",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "void",
-                            "suffix": "*",
-                            "path": "",
-                            "templates": []
-                        },
-                        {
-                            "prefix": "",
-                            "name": "static_cast",
-                            "suffix": "",
-                            "path": "",
-                            "templates": [
-                                {
-                                    "prefix": "",
-                                    "name": "std::size_t",
-                                    "suffix": "",
-                                    "path": "",
-                                    "templates": []
-                                }
-                            ]
-                        }
-                    ]
-                },
-                "description": "CHICANE_WINDOWCURSORS_DESCRIPTION"
             }
         ],
         "enums": [],
@@ -1275,7 +1169,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "bEnabled"
+                        "name": "bInEnabled"
                     }
                 ],
                 "modifiers": [],
@@ -1802,7 +1696,7 @@
                             "path": "",
                             "templates": []
                         },
-                        "name": "bEnabled"
+                        "name": "bInEnabled"
                     }
                 ],
                 "modifiers": [],
@@ -1893,6 +1787,70 @@
                 "parameters": [],
                 "modifiers": [],
                 "description": "CHICANE_WINDOW_DETACHFROMPARENT_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasStatus",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "WindowStatus",
+                            "suffix": "",
+                            "path": "Core/Window/Status",
+                            "templates": []
+                        },
+                        "name": "inFlag"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_WINDOW_HASSTATUS_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "setStatus",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "WindowStatus",
+                            "suffix": "",
+                            "path": "Core/Window/Status",
+                            "templates": []
+                        },
+                        "name": "inFlag"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "bool",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "bInIsEnabled"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_WINDOW_SETSTATUS_DESCRIPTION"
             }
         ],
         "members": [
@@ -1901,125 +1859,26 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "WindowStatus",
                     "suffix": "",
-                    "path": "",
+                    "path": "Core/Window/Status",
                     "templates": []
                 },
-                "name": "m_bIsFocused",
-                "description": "CHICANE_WINDOW_M_BISFOCUSED_DESCRIPTION"
+                "name": "m_status",
+                "description": "CHICANE_WINDOW_M_STATUS_DESCRIPTION"
             },
             {
                 "accessor": "private",
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "WindowHierarchy",
                     "suffix": "",
-                    "path": "",
+                    "path": "Core/Window/Hierarchy",
                     "templates": []
                 },
-                "name": "m_bFocusesOnClick",
-                "description": "CHICANE_WINDOW_M_BFOCUSESONCLICK_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bMouseClipped",
-                "description": "CHICANE_WINDOW_M_BMOUSECLIPPED_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bWantsClose",
-                "description": "CHICANE_WINDOW_M_BWANTSCLOSE_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bIsResizable",
-                "description": "CHICANE_WINDOW_M_BISRESIZABLE_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bIsMinimized",
-                "description": "CHICANE_WINDOW_M_BISMINIMIZED_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bIsFillMaximized",
-                "description": "CHICANE_WINDOW_M_BISFILLMAXIMIZED_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "Window",
-                    "suffix": "*",
-                    "path": "Core/Window",
-                    "templates": []
-                },
-                "name": "m_parent",
-                "description": "CHICANE_WINDOW_M_PARENT_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::vector",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "Window",
-                            "suffix": "*",
-                            "path": "Core/Window",
-                            "templates": []
-                        }
-                    ]
-                },
-                "name": "m_children",
-                "description": "CHICANE_WINDOW_M_CHILDREN_DESCRIPTION"
+                "name": "m_hierarchy",
+                "description": "CHICANE_WINDOW_M_HIERARCHY_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -2065,65 +1924,26 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "Bounds2D",
+                    "name": "WindowRestore",
                     "suffix": "",
-                    "path": "Core/Math/Bounds/2D",
+                    "path": "Core/Window/Restore",
                     "templates": []
                 },
-                "name": "m_mouseClip",
-                "description": "CHICANE_WINDOW_M_MOUSECLIP_DESCRIPTION"
+                "name": "m_restore",
+                "description": "CHICANE_WINDOW_M_RESTORE_DESCRIPTION"
             },
             {
                 "accessor": "private",
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "int",
+                    "name": "WindowPointer",
                     "suffix": "",
-                    "path": "",
+                    "path": "Core/Window/Pointer",
                     "templates": []
                 },
-                "name": "m_restoreX",
-                "description": "CHICANE_WINDOW_M_RESTOREX_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "int",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_restoreY",
-                "description": "CHICANE_WINDOW_M_RESTOREY_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "int",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_restoreWidth",
-                "description": "CHICANE_WINDOW_M_RESTOREWIDTH_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "int",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_restoreHeight",
-                "description": "CHICANE_WINDOW_M_RESTOREHEIGHT_DESCRIPTION"
+                "name": "m_pointer",
+                "description": "CHICANE_WINDOW_M_POINTER_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -2152,32 +1972,6 @@
                 },
                 "name": "m_moveHitTest",
                 "description": "CHICANE_WINDOW_M_MOVEHITTEST_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "WindowCursor",
-                    "suffix": "",
-                    "path": "Core/Window/Cursor",
-                    "templates": []
-                },
-                "name": "m_cursor",
-                "description": "CHICANE_WINDOW_M_CURSOR_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "WindowCursors",
-                    "suffix": "",
-                    "path": "Core/Window",
-                    "templates": []
-                },
-                "name": "m_cursors",
-                "description": "CHICANE_WINDOW_M_CURSORS_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -2213,39 +2007,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "WindowEventObservable",
+                    "name": "WindowEvents",
                     "suffix": "",
-                    "path": "Core/Window",
+                    "path": "Core/Window/Events",
                     "templates": []
                 },
-                "name": "m_eventObservable",
-                "description": "CHICANE_WINDOW_M_EVENTOBSERVABLE_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "WindowSizeObservable",
-                    "suffix": "",
-                    "path": "Core/Window",
-                    "templates": []
-                },
-                "name": "m_sizeObservable",
-                "description": "CHICANE_WINDOW_M_SIZEOBSERVABLE_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "WindowBackendObservable",
-                    "suffix": "",
-                    "path": "Core/Window",
-                    "templates": []
-                },
-                "name": "m_backendObservable",
-                "description": "CHICANE_WINDOW_M_BACKENDOBSERVABLE_DESCRIPTION"
+                "name": "m_events",
+                "description": "CHICANE_WINDOW_M_EVENTS_DESCRIPTION"
             }
         ],
         "description": "CHICANE_DESCRIPTION"

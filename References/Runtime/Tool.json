@@ -302,13 +302,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "ToolFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Runtime/Tool/Flags",
                     "templates": []
                 },
-                "name": "m_bIsGuest",
-                "description": "CHICANE_TOOL_M_BISGUEST_DESCRIPTION"
+                "name": "m_flags",
+                "description": "CHICANE_TOOL_M_FLAGS_DESCRIPTION"
             },
             {
                 "accessor": "private",

@@ -135,6 +135,21 @@
                     "path": "",
                     "templates": []
                 },
+                "name": "stop",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_DRIFT_ANIMATOR_STOP_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
                 "name": "tween",
                 "parameters": [
                     {
@@ -424,21 +439,6 @@
                 "parameters": [],
                 "modifiers": [],
                 "description": "CHICANE_DRIFT_ANIMATOR_STOPPLAYERS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "stop",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_DRIFT_ANIMATOR_STOP_DESCRIPTION"
             }
         ],
         "members": [

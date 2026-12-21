@@ -1,0 +1,65 @@
+{
+    "title": "StyleState",
+    "filename": "StyleState",
+    "path": "Grid/Component/StyleState",
+    "source": {
+        "header": "Includes/Chicane/Grid/Component/StyleState.hpp",
+        "namespace": "Chicane::Grid::ComponentStyleState",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "StyleFile::Variables",
+                    "suffix": "",
+                    "path": "Grid/Style/File",
+                    "templates": []
+                },
+                "name": "variables",
+                "description": "CHICANE_GRID_COMPONENTSTYLESTATE_VARIABLES_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "StyleFile",
+                    "suffix": "*",
+                    "path": "Grid/Style/File",
+                    "templates": []
+                },
+                "name": "file",
+                "description": "CHICANE_GRID_COMPONENTSTYLESTATE_FILE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::unique_ptr",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "StyleFile",
+                            "suffix": "",
+                            "path": "Grid/Style/File",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "styles",
+                "description": "CHICANE_GRID_COMPONENTSTYLESTATE_STYLES_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_COMPONENTSTYLESTATE_DESCRIPTION"
+    },
+    "children": []
+}

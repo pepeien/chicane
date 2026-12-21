@@ -16,13 +16,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "DockRegionFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Grid/Component/Dock/Region/Flags",
                     "templates": []
                 },
-                "name": "bCanResize",
-                "description": "CHICANE_GRID_DOCKREGION_BCANRESIZE_DESCRIPTION"
+                "name": "flags",
+                "description": "CHICANE_GRID_DOCKREGION_FLAGS_DESCRIPTION"
             },
             {
                 "accessor": "public",

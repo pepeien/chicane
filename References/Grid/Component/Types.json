@@ -1,0 +1,115 @@
+{
+    "title": "Types",
+    "filename": "Types",
+    "path": "Grid/Component/Types",
+    "source": {
+        "header": "Includes/Chicane/Grid/Component/Types.hpp",
+        "namespace": "Chicane::Grid",
+        "types": [
+            {
+                "name": "ComponentDirective",
+                "type": {
+                    "prefix": "",
+                    "name": "std::function",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "void(const String &)",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        }
+                    ]
+                },
+                "description": "CHICANE_GRID_COMPONENTDIRECTIVE_DESCRIPTION"
+            },
+            {
+                "name": "ComponentDirectives",
+                "type": {
+                    "prefix": "",
+                    "name": "std::unordered_map",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "String",
+                            "suffix": "",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "ComponentDirective",
+                            "suffix": "",
+                            "path": "Grid/Component/Types",
+                            "templates": []
+                        }
+                    ]
+                },
+                "description": "CHICANE_GRID_COMPONENTDIRECTIVES_DESCRIPTION"
+            },
+            {
+                "name": "ComponentVariables",
+                "type": {
+                    "prefix": "",
+                    "name": "std::unordered_map",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "String",
+                            "suffix": "",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "ReflectionFieldAccessor",
+                            "suffix": "",
+                            "path": "Core/Reflection/Type/Field/Acessor",
+                            "templates": []
+                        }
+                    ]
+                },
+                "description": "CHICANE_GRID_COMPONENTVARIABLES_DESCRIPTION"
+            },
+            {
+                "name": "ComponentImportMap",
+                "type": {
+                    "prefix": "",
+                    "name": "std::unordered_map",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "String",
+                            "suffix": "",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "const ",
+                            "name": "ReflectionTypeInfo",
+                            "suffix": "*",
+                            "path": "Core/Reflection/Type/Info",
+                            "templates": []
+                        }
+                    ]
+                },
+                "description": "CHICANE_GRID_COMPONENTIMPORTMAP_DESCRIPTION"
+            }
+        ],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [],
+        "description": "CHICANE_GRID_DESCRIPTION"
+    },
+    "children": []
+}

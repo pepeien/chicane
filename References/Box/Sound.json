@@ -5,27 +5,7 @@
     "source": {
         "header": "Includes/Chicane/Box/Sound.hpp",
         "namespace": "Chicane::Box::Sound",
-        "types": [
-            {
-                "name": "Raw",
-                "type": {
-                    "prefix": "",
-                    "name": "std::vector",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "unsigned char",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        }
-                    ]
-                },
-                "description": "CHICANE_BOX_SOUND_RAW_DESCRIPTION"
-            }
-        ],
+        "types": [],
         "enums": [],
         "constructors": [
             {
@@ -78,9 +58,9 @@
                 "type": "standard",
                 "return": {
                     "prefix": "const ",
-                    "name": "Raw",
+                    "name": "SoundRaw",
                     "suffix": "&",
-                    "path": "Box/Sound",
+                    "path": "Box/Sound/Raw",
                     "templates": []
                 },
                 "name": "getData",
@@ -131,9 +111,9 @@
                     {
                         "type": {
                             "prefix": "const ",
-                            "name": "Raw",
+                            "name": "SoundRaw",
                             "suffix": "&",
-                            "path": "Box/Sound",
+                            "path": "Box/Sound/Raw",
                             "templates": []
                         },
                         "name": "inData"
@@ -211,9 +191,9 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "Raw",
+                    "name": "SoundRaw",
                     "suffix": "",
-                    "path": "Box/Sound",
+                    "path": "Box/Sound/Raw",
                     "templates": []
                 },
                 "name": "m_data",

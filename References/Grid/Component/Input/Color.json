@@ -1102,26 +1102,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "InputColorFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Grid/Component/Input/Color/Flags",
                     "templates": []
                 },
-                "name": "m_bIsPickingWheel",
-                "description": "CHICANE_GRID_INPUTCOLOR_M_BISPICKINGWHEEL_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bIsPickingValue",
-                "description": "CHICANE_GRID_INPUTCOLOR_M_BISPICKINGVALUE_DESCRIPTION"
+                "name": "m_flags",
+                "description": "CHICANE_GRID_INPUTCOLOR_M_FLAGS_DESCRIPTION"
             }
         ],
         "description": "CHICANE_GRID_INPUTCOLOR_DESCRIPTION"

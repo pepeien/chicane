@@ -5,27 +5,7 @@
     "source": {
         "header": "Includes/Chicane/Screech/Device.hpp",
         "namespace": "Chicane::Screech::Device",
-        "types": [
-            {
-                "name": "Formats",
-                "type": {
-                    "prefix": "",
-                    "name": "std::vector",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "DeviceFormat",
-                            "suffix": "",
-                            "path": "Screech/Device/Format",
-                            "templates": []
-                        }
-                    ]
-                },
-                "description": "CHICANE_SCREECH_DEVICE_FORMATS_DESCRIPTION"
-            }
-        ],
+        "types": [],
         "enums": [],
         "constructors": [
             {
@@ -106,13 +86,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "DeviceFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Screech/Device/Flags",
                     "templates": []
                 },
-                "name": "m_bIsSystemDefault",
-                "description": "CHICANE_SCREECH_DEVICE_M_BISSYSTEMDEFAULT_DESCRIPTION"
+                "name": "m_flags",
+                "description": "CHICANE_SCREECH_DEVICE_M_FLAGS_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -171,9 +151,9 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "Formats",
+                    "name": "DeviceFormats",
                     "suffix": "",
-                    "path": "Screech/Device",
+                    "path": "Screech/Device/Formats",
                     "templates": []
                 },
                 "name": "m_formats",

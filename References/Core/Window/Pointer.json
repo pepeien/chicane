@@ -1,0 +1,105 @@
+{
+    "title": "Pointer",
+    "filename": "Pointer",
+    "path": "Core/Window/Pointer",
+    "source": {
+        "header": "Includes/Chicane/Core/Window/Pointer.hpp",
+        "namespace": "Chicane::WindowPointer",
+        "types": [
+            {
+                "name": "WindowCursors",
+                "type": {
+                    "prefix": "",
+                    "name": "std::array",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "void",
+                            "suffix": "*",
+                            "path": "",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "static_cast",
+                            "suffix": "",
+                            "path": "",
+                            "templates": [
+                                {
+                                    "prefix": "",
+                                    "name": "std::size_t",
+                                    "suffix": "",
+                                    "path": "",
+                                    "templates": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "description": "CHICANE_WINDOWCURSORS_DESCRIPTION"
+            }
+        ],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "WindowCursor",
+                    "suffix": "",
+                    "path": "Core/Window/Cursor",
+                    "templates": []
+                },
+                "name": "cursor",
+                "description": "CHICANE_WINDOWPOINTER_CURSOR_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "WindowCursors",
+                    "suffix": "",
+                    "path": "Core/Window/Pointer",
+                    "templates": []
+                },
+                "name": "cursors",
+                "description": "CHICANE_WINDOWPOINTER_CURSORS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Bounds2D",
+                    "suffix": "",
+                    "path": "Core/Math/Bounds/2D",
+                    "templates": []
+                },
+                "name": "clip",
+                "description": "CHICANE_WINDOWPOINTER_CLIP_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bMouseClipped",
+                "description": "CHICANE_WINDOWPOINTER_BMOUSECLIPPED_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_DESCRIPTION"
+    },
+    "children": []
+}

@@ -5,116 +5,7 @@
     "source": {
         "header": "Includes/Chicane/Runtime/Scene.hpp",
         "namespace": "Chicane::Scene",
-        "types": [
-            {
-                "name": "ActorsObservable",
-                "type": {
-                    "prefix": "",
-                    "name": "EventObservable",
-                    "suffix": "",
-                    "path": "Core/Event/Observable",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "std::vector",
-                            "suffix": "",
-                            "path": "",
-                            "templates": [
-                                {
-                                    "prefix": "",
-                                    "name": "Actor",
-                                    "suffix": "*",
-                                    "path": "",
-                                    "templates": []
-                                }
-                            ]
-                        }
-                    ]
-                },
-                "description": "CHICANE_SCENE_ACTORSOBSERVABLE_DESCRIPTION"
-            },
-            {
-                "name": "ActorsSubscription",
-                "type": {
-                    "prefix": "",
-                    "name": "EventSubscription",
-                    "suffix": "",
-                    "path": "Core/Event/Subscription",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "std::vector",
-                            "suffix": "",
-                            "path": "",
-                            "templates": [
-                                {
-                                    "prefix": "",
-                                    "name": "Actor",
-                                    "suffix": "*",
-                                    "path": "",
-                                    "templates": []
-                                }
-                            ]
-                        }
-                    ]
-                },
-                "description": "CHICANE_SCENE_ACTORSSUBSCRIPTION_DESCRIPTION"
-            },
-            {
-                "name": "ComponentsObservable",
-                "type": {
-                    "prefix": "",
-                    "name": "EventObservable",
-                    "suffix": "",
-                    "path": "Core/Event/Observable",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "std::vector",
-                            "suffix": "",
-                            "path": "",
-                            "templates": [
-                                {
-                                    "prefix": "",
-                                    "name": "Component",
-                                    "suffix": "*",
-                                    "path": "",
-                                    "templates": []
-                                }
-                            ]
-                        }
-                    ]
-                },
-                "description": "CHICANE_SCENE_COMPONENTSOBSERVABLE_DESCRIPTION"
-            },
-            {
-                "name": "ComponentsSubscription",
-                "type": {
-                    "prefix": "",
-                    "name": "EventSubscription",
-                    "suffix": "",
-                    "path": "Core/Event/Subscription",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "std::vector",
-                            "suffix": "",
-                            "path": "",
-                            "templates": [
-                                {
-                                    "prefix": "",
-                                    "name": "Component",
-                                    "suffix": "*",
-                                    "path": "",
-                                    "templates": []
-                                }
-                            ]
-                        }
-                    ]
-                },
-                "description": "CHICANE_SCENE_COMPONENTSSUBSCRIPTION_DESCRIPTION"
-            }
-        ],
+        "types": [],
         "enums": [],
         "constructors": [
             {
@@ -1946,9 +1837,9 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "ActorsSubscription",
+                    "name": "SceneActorsSubscription",
                     "suffix": "",
-                    "path": "Runtime/Scene",
+                    "path": "Runtime/Scene/Events/Types",
                     "templates": []
                 },
                 "name": "watchActors",
@@ -1956,7 +1847,7 @@
                     {
                         "type": {
                             "prefix": "",
-                            "name": "ActorsSubscription::NextCallback",
+                            "name": "SceneActorsSubscription::NextCallback",
                             "suffix": "",
                             "path": "Core/Event/Subscription",
                             "templates": []
@@ -1966,7 +1857,7 @@
                     {
                         "type": {
                             "prefix": "",
-                            "name": "ActorsSubscription::ErrorCallback",
+                            "name": "SceneActorsSubscription::ErrorCallback",
                             "suffix": "",
                             "path": "Core/Event/Subscription",
                             "templates": []
@@ -1976,7 +1867,7 @@
                     {
                         "type": {
                             "prefix": "",
-                            "name": "ActorsSubscription::CompleteCallback",
+                            "name": "SceneActorsSubscription::CompleteCallback",
                             "suffix": "",
                             "path": "Core/Event/Subscription",
                             "templates": []
@@ -2180,9 +2071,9 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "ComponentsSubscription",
+                    "name": "SceneComponentsSubscription",
                     "suffix": "",
-                    "path": "Runtime/Scene",
+                    "path": "Runtime/Scene/Events/Types",
                     "templates": []
                 },
                 "name": "watchComponents",
@@ -2190,7 +2081,7 @@
                     {
                         "type": {
                             "prefix": "",
-                            "name": "ComponentsSubscription::NextCallback",
+                            "name": "SceneComponentsSubscription::NextCallback",
                             "suffix": "",
                             "path": "Core/Event/Subscription",
                             "templates": []
@@ -2200,7 +2091,7 @@
                     {
                         "type": {
                             "prefix": "",
-                            "name": "ComponentsSubscription::ErrorCallback",
+                            "name": "SceneComponentsSubscription::ErrorCallback",
                             "suffix": "",
                             "path": "Core/Event/Subscription",
                             "templates": []
@@ -2210,7 +2101,7 @@
                     {
                         "type": {
                             "prefix": "",
-                            "name": "ComponentsSubscription::CompleteCallback",
+                            "name": "SceneComponentsSubscription::CompleteCallback",
                             "suffix": "",
                             "path": "Core/Event/Subscription",
                             "templates": []
@@ -3266,119 +3157,36 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "SceneFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Runtime/Scene/Flags",
                     "templates": []
                 },
-                "name": "m_bIsLoaded",
-                "description": "CHICANE_SCENE_M_BISLOADED_DESCRIPTION"
+                "name": "m_flags",
+                "description": "CHICANE_SCENE_M_FLAGS_DESCRIPTION"
             },
             {
                 "accessor": "private",
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "Instance",
-                    "suffix": "*",
-                    "path": "Runtime/Instance",
+                    "name": "SceneRuntime",
+                    "suffix": "",
+                    "path": "Runtime/Scene/Runtime",
                     "templates": []
                 },
-                "name": "m_instance",
-                "description": "CHICANE_SCENE_M_INSTANCE_DESCRIPTION"
+                "name": "m_runtime",
+                "description": "CHICANE_SCENE_M_RUNTIME_DESCRIPTION"
             },
             {
                 "accessor": "private",
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "Script::Queue",
+                    "name": "SceneActors",
                     "suffix": "",
-                    "path": "Core/Script/Queue",
+                    "path": "Runtime/Scene/Actors",
                     "templates": []
-                },
-                "name": "m_fromViews",
-                "description": "CHICANE_SCENE_M_FROMVIEWS_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::unique_ptr",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "Director",
-                            "suffix": "",
-                            "path": "Runtime/Scene/Director",
-                            "templates": []
-                        }
-                    ]
-                },
-                "name": "m_director",
-                "description": "CHICANE_SCENE_M_DIRECTOR_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "int",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_deferredLoads",
-                "description": "CHICANE_SCENE_M_DEFERREDLOADS_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::size_t",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_actorCount",
-                "description": "CHICANE_SCENE_M_ACTORCOUNT_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::unordered_map",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "std::type_index",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        {
-                            "prefix": "",
-                            "name": "std::vector",
-                            "suffix": "",
-                            "path": "",
-                            "templates": [
-                                {
-                                    "prefix": "",
-                                    "name": "Actor",
-                                    "suffix": "*",
-                                    "path": "",
-                                    "templates": []
-                                }
-                            ]
-                        }
-                    ]
                 },
                 "name": "m_actors",
                 "description": "CHICANE_SCENE_M_ACTORS_DESCRIPTION"
@@ -3388,59 +3196,10 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "ActorsObservable",
+                    "name": "SceneComponents",
                     "suffix": "",
-                    "path": "Runtime/Scene",
+                    "path": "Runtime/Scene/Components",
                     "templates": []
-                },
-                "name": "m_actorsObservable",
-                "description": "CHICANE_SCENE_M_ACTORSOBSERVABLE_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::size_t",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_componentCount",
-                "description": "CHICANE_SCENE_M_COMPONENTCOUNT_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::unordered_map",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "std::type_index",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        {
-                            "prefix": "",
-                            "name": "std::vector",
-                            "suffix": "",
-                            "path": "",
-                            "templates": [
-                                {
-                                    "prefix": "",
-                                    "name": "Component",
-                                    "suffix": "*",
-                                    "path": "",
-                                    "templates": []
-                                }
-                            ]
-                        }
-                    ]
                 },
                 "name": "m_components",
                 "description": "CHICANE_SCENE_M_COMPONENTS_DESCRIPTION"
@@ -3450,149 +3209,23 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "ComponentsObservable",
+                    "name": "SceneSpatial",
                     "suffix": "",
-                    "path": "Runtime/Scene",
+                    "path": "Runtime/Scene/Spatial",
                     "templates": []
                 },
-                "name": "m_componentsObservable",
-                "description": "CHICANE_SCENE_M_COMPONENTSOBSERVABLE_DESCRIPTION"
+                "name": "m_spatial",
+                "description": "CHICANE_SCENE_M_SPATIAL_DESCRIPTION"
             },
             {
                 "accessor": "private",
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "FileSystem::Path",
+                    "name": "SceneIds",
                     "suffix": "",
-                    "path": "Core/FileSystem/Path",
+                    "path": "Runtime/Scene/Ids",
                     "templates": []
-                },
-                "name": "m_filepath",
-                "description": "CHICANE_SCENE_M_FILEPATH_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "float",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_cellSize",
-                "description": "CHICANE_SCENE_M_CELLSIZE_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::unordered_map",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "std::uint64_t",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        {
-                            "prefix": "",
-                            "name": "SceneSpatialCell",
-                            "suffix": "",
-                            "path": "Runtime/Scene/SpatialCell",
-                            "templates": []
-                        }
-                    ]
-                },
-                "name": "m_cells",
-                "description": "CHICANE_SCENE_M_CELLS_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::unordered_map",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "Object",
-                            "suffix": "*",
-                            "path": "Runtime/Scene/Object",
-                            "templates": []
-                        },
-                        {
-                            "prefix": "",
-                            "name": "std::vector",
-                            "suffix": "",
-                            "path": "",
-                            "templates": [
-                                {
-                                    "prefix": "",
-                                    "name": "std::uint64_t",
-                                    "suffix": "",
-                                    "path": "",
-                                    "templates": []
-                                }
-                            ]
-                        }
-                    ]
-                },
-                "name": "m_objectCells",
-                "description": "CHICANE_SCENE_M_OBJECTCELLS_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::vector",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "std::uint64_t",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        }
-                    ]
-                },
-                "name": "m_cellKeys",
-                "description": "CHICANE_SCENE_M_CELLKEYS_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::unordered_map",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "String",
-                            "suffix": "",
-                            "path": "Core/String",
-                            "templates": []
-                        },
-                        {
-                            "prefix": "",
-                            "name": "Object",
-                            "suffix": "*",
-                            "path": "Runtime/Scene/Object",
-                            "templates": []
-                        }
-                    ]
                 },
                 "name": "m_ids",
                 "description": "CHICANE_SCENE_M_IDS_DESCRIPTION"
@@ -3602,261 +3235,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "std::unordered_map",
+                    "name": "SceneEvents",
                     "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "String",
-                            "suffix": "",
-                            "path": "Core/String",
-                            "templates": []
-                        },
-                        {
-                            "prefix": "",
-                            "name": "std::uint32_t",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        }
-                    ]
-                },
-                "name": "m_idSerial",
-                "description": "CHICANE_SCENE_M_IDSERIAL_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::atomic",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "std::thread::id",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        }
-                    ]
-                },
-                "name": "m_owner",
-                "description": "CHICANE_SCENE_M_OWNER_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "Mailbox",
-                    "suffix": "",
-                    "path": "Core/Mailbox",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "std::function",
-                            "suffix": "",
-                            "path": "",
-                            "templates": [
-                                {
-                                    "prefix": "",
-                                    "name": "void()",
-                                    "suffix": "",
-                                    "path": "",
-                                    "templates": []
-                                }
-                            ]
-                        }
-                    ]
-                },
-                "name": "m_mutations",
-                "description": "CHICANE_SCENE_M_MUTATIONS_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "Script::Bus",
-                    "suffix": "",
-                    "path": "Core/Script/Bus",
+                    "path": "Runtime/Scene/Events",
                     "templates": []
                 },
-                "name": "m_bus",
-                "description": "CHICANE_SCENE_M_BUS_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::unique_ptr",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "SceneScript",
-                            "suffix": "",
-                            "path": "Runtime/Scene/Script",
-                            "templates": []
-                        }
-                    ]
-                },
-                "name": "m_sceneScript",
-                "description": "CHICANE_SCENE_M_SCENESCRIPT_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::uint64_t",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_localNext",
-                "description": "CHICANE_SCENE_M_LOCALNEXT_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::unordered_map",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "std::uint64_t",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        {
-                            "prefix": "",
-                            "name": "SceneEventToken",
-                            "suffix": "",
-                            "path": "Runtime/Scene/Event/Token",
-                            "templates": []
-                        }
-                    ]
-                },
-                "name": "m_localTokens",
-                "description": "CHICANE_SCENE_M_LOCALTOKENS_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::unordered_map",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "Object",
-                            "suffix": "*",
-                            "path": "Runtime/Scene/Object",
-                            "templates": []
-                        },
-                        {
-                            "prefix": "",
-                            "name": "std::unordered_map",
-                            "suffix": "",
-                            "path": "",
-                            "templates": [
-                                {
-                                    "prefix": "",
-                                    "name": "String",
-                                    "suffix": "",
-                                    "path": "",
-                                    "templates": []
-                                },
-                                {
-                                    "prefix": "",
-                                    "name": "std::vector",
-                                    "suffix": "",
-                                    "path": "",
-                                    "templates": [
-                                        {
-                                            "prefix": "",
-                                            "name": "SceneEventSlot",
-                                            "suffix": "",
-                                            "path": "",
-                                            "templates": []
-                                        }
-                                    ]
-                                }
-                            ]
-                        }
-                    ]
-                },
-                "name": "m_local",
-                "description": "CHICANE_SCENE_M_LOCAL_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::unordered_map",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "String",
-                            "suffix": "",
-                            "path": "Core/String",
-                            "templates": []
-                        },
-                        {
-                            "prefix": "",
-                            "name": "std::vector",
-                            "suffix": "",
-                            "path": "",
-                            "templates": [
-                                {
-                                    "prefix": "",
-                                    "name": "Object",
-                                    "suffix": "*",
-                                    "path": "",
-                                    "templates": []
-                                }
-                            ]
-                        }
-                    ]
-                },
-                "name": "m_localNames",
-                "description": "CHICANE_SCENE_M_LOCALNAMES_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::shared_ptr",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "SceneEventSink",
-                            "suffix": "",
-                            "path": "Runtime/Scene/Event/Sink",
-                            "templates": []
-                        }
-                    ]
-                },
-                "name": "m_localSink",
-                "description": "CHICANE_SCENE_M_LOCALSINK_DESCRIPTION"
+                "name": "m_events",
+                "description": "CHICANE_SCENE_M_EVENTS_DESCRIPTION"
             }
         ],
         "description": "CHICANE_SCENE_DESCRIPTION"

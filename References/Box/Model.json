@@ -228,9 +228,9 @@
                 "type": "standard",
                 "return": {
                     "prefix": "const ",
-                    "name": "ModelParsed::Map",
+                    "name": "ModelParsedMap",
                     "suffix": "&",
-                    "path": "Box/Model/Parsed",
+                    "path": "Box/Model/Parsed/Map",
                     "templates": []
                 },
                 "name": "getData",
@@ -307,9 +307,9 @@
                     {
                         "type": {
                             "prefix": "const ",
-                            "name": "ModelParsed::Map",
+                            "name": "ModelParsedMap",
                             "suffix": "&",
-                            "path": "Box/Model/Parsed",
+                            "path": "Box/Model/Parsed/Map",
                             "templates": []
                         },
                         "name": "inData"
@@ -424,9 +424,9 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "ModelParsed::Map",
+                    "name": "ModelParsedMap",
                     "suffix": "",
-                    "path": "Box/Model/Parsed",
+                    "path": "Box/Model/Parsed/Map",
                     "templates": []
                 },
                 "name": "parseData",
@@ -452,9 +452,9 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "ModelParsed::Map",
+                    "name": "ModelParsedMap",
                     "suffix": "",
-                    "path": "Box/Model/Parsed",
+                    "path": "Box/Model/Parsed/Map",
                     "templates": []
                 },
                 "name": "normalizeData",
@@ -462,9 +462,9 @@
                     {
                         "type": {
                             "prefix": "const ",
-                            "name": "ModelParsed::Map",
+                            "name": "ModelParsedMap",
                             "suffix": "&",
-                            "path": "Box/Model/Parsed",
+                            "path": "Box/Model/Parsed/Map",
                             "templates": []
                         },
                         "name": "inValue"
@@ -607,9 +607,9 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "ModelParsed::Map",
+                    "name": "ModelParsedMap",
                     "suffix": "",
-                    "path": "Box/Model/Parsed",
+                    "path": "Box/Model/Parsed/Map",
                     "templates": []
                 },
                 "name": "m_data",

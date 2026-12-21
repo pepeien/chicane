@@ -684,26 +684,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "InputTextFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Grid/Component/Input/Text/Flags",
                     "templates": []
                 },
-                "name": "m_bIsEdited",
-                "description": "CHICANE_GRID_INPUTTEXT_M_BISEDITED_DESCRIPTION"
-            },
-            {
-                "accessor": "private",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "m_bIsSelecting",
-                "description": "CHICANE_GRID_INPUTTEXT_M_BISSELECTING_DESCRIPTION"
+                "name": "m_flags",
+                "description": "CHICANE_GRID_INPUTTEXT_M_FLAGS_DESCRIPTION"
             },
             {
                 "accessor": "private",

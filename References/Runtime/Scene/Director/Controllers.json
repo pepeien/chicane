@@ -1,0 +1,52 @@
+{
+    "title": "Controllers",
+    "filename": "Controllers",
+    "path": "Runtime/Scene/Director/Controllers",
+    "source": {
+        "header": "Includes/Chicane/Runtime/Scene/Director/Controllers.hpp",
+        "namespace": "Chicane",
+        "types": [
+            {
+                "name": "DirectorControllerMap",
+                "type": {
+                    "prefix": "",
+                    "name": "std::map",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "String",
+                            "suffix": "",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "std::unique_ptr",
+                            "suffix": "",
+                            "path": "",
+                            "templates": [
+                                {
+                                    "prefix": "",
+                                    "name": "Controller",
+                                    "suffix": "",
+                                    "path": "",
+                                    "templates": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "description": "CHICANE_DIRECTORCONTROLLERMAP_DESCRIPTION"
+            }
+        ],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [],
+        "description": "CHICANE_DESCRIPTION"
+    },
+    "children": []
+}

@@ -185,13 +185,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "SoundComponentFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Runtime/Scene/Component/Sound/Flags",
                     "templates": []
                 },
-                "name": "m_bIsLoaded",
-                "description": "CHICANE_CSOUND_M_BISLOADED_DESCRIPTION"
+                "name": "m_flags",
+                "description": "CHICANE_CSOUND_M_FLAGS_DESCRIPTION"
             },
             {
                 "accessor": "protected",

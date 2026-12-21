@@ -1,0 +1,31 @@
+{
+    "title": "Runtime",
+    "filename": "Runtime",
+    "path": "Grid/Component/Runtime",
+    "source": {
+        "header": "Includes/Chicane/Grid/Component/Runtime.hpp",
+        "namespace": "Chicane::Grid::ComponentRuntime",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "ComponentVariables",
+                    "suffix": "",
+                    "path": "Grid/Component/Types",
+                    "templates": []
+                },
+                "name": "variables",
+                "description": "CHICANE_GRID_COMPONENTRUNTIME_VARIABLES_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_COMPONENTRUNTIME_DESCRIPTION"
+    },
+    "children": []
+}

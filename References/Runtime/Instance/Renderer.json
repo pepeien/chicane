@@ -1,0 +1,102 @@
+{
+    "title": "Renderer",
+    "filename": "Renderer",
+    "path": "Runtime/Instance/Renderer",
+    "source": {
+        "header": "Includes/Chicane/Runtime/Instance/Renderer.hpp",
+        "namespace": "Chicane::InstanceRenderer",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::unique_ptr",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "Renderer::Instance",
+                            "suffix": "",
+                            "path": "Renderer/Instance",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "instance",
+                "description": "CHICANE_INSTANCERENDERER_INSTANCE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::atomic",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "std::uint16_t",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "featureFlags",
+                "description": "CHICANE_INSTANCERENDERER_FEATUREFLAGS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::atomic",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "std::uint32_t",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "width",
+                "description": "CHICANE_INSTANCERENDERER_WIDTH_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::atomic",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "std::uint32_t",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "height",
+                "description": "CHICANE_INSTANCERENDERER_HEIGHT_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_INSTANCERENDERER_DESCRIPTION"
+    },
+    "children": []
+}

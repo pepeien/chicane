@@ -1,0 +1,130 @@
+{
+    "title": "Events",
+    "filename": "Events",
+    "path": "Core/Window/Events",
+    "source": {
+        "header": "Includes/Chicane/Core/Window/Events.hpp",
+        "namespace": "Chicane::WindowEvents",
+        "types": [
+            {
+                "name": "WindowEventObservable",
+                "type": {
+                    "prefix": "",
+                    "name": "EventObservable",
+                    "suffix": "",
+                    "path": "Core/Event/Observable",
+                    "templates": [
+                        {
+                            "prefix": "const ",
+                            "name": "WindowEvent",
+                            "suffix": "&",
+                            "path": "Core/Window/Event",
+                            "templates": []
+                        }
+                    ]
+                },
+                "description": "CHICANE_WINDOWEVENTOBSERVABLE_DESCRIPTION"
+            },
+            {
+                "name": "WindowSizeObservable",
+                "type": {
+                    "prefix": "",
+                    "name": "EventObservable",
+                    "suffix": "",
+                    "path": "Core/Event/Observable",
+                    "templates": [
+                        {
+                            "prefix": "const ",
+                            "name": "Vec",
+                            "suffix": "&",
+                            "path": "Core/Math/Vec",
+                            "templates": [
+                                {
+                                    "prefix": "",
+                                    "name": "2",
+                                    "suffix": "",
+                                    "path": "",
+                                    "templates": []
+                                },
+                                {
+                                    "prefix": "",
+                                    "name": "std::uint32_t",
+                                    "suffix": "",
+                                    "path": "",
+                                    "templates": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "description": "CHICANE_WINDOWSIZEOBSERVABLE_DESCRIPTION"
+            },
+            {
+                "name": "WindowBackendObservable",
+                "type": {
+                    "prefix": "",
+                    "name": "EventObservable",
+                    "suffix": "",
+                    "path": "Core/Event/Observable",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "WindowBackend",
+                            "suffix": "",
+                            "path": "Core/Window/Backend",
+                            "templates": []
+                        }
+                    ]
+                },
+                "description": "CHICANE_WINDOWBACKENDOBSERVABLE_DESCRIPTION"
+            }
+        ],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "WindowEventObservable",
+                    "suffix": "",
+                    "path": "Core/Window/Events",
+                    "templates": []
+                },
+                "name": "event",
+                "description": "CHICANE_WINDOWEVENTS_EVENT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "WindowSizeObservable",
+                    "suffix": "",
+                    "path": "Core/Window/Events",
+                    "templates": []
+                },
+                "name": "size",
+                "description": "CHICANE_WINDOWEVENTS_SIZE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "WindowBackendObservable",
+                    "suffix": "",
+                    "path": "Core/Window/Events",
+                    "templates": []
+                },
+                "name": "backend",
+                "description": "CHICANE_WINDOWEVENTS_BACKEND_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_DESCRIPTION"
+    },
+    "children": []
+}

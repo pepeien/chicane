@@ -1,0 +1,159 @@
+{
+    "title": "Draw",
+    "filename": "Draw",
+    "path": "Renderer/Instance/Draw",
+    "source": {
+        "header": "Includes/Chicane/Renderer/Instance/Draw.hpp",
+        "namespace": "Chicane::Renderer::InstanceDraw",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "DrawPolyResource::Map",
+                    "suffix": "",
+                    "path": "Renderer/Draw/Poly/Resource",
+                    "templates": []
+                },
+                "name": "polyResources",
+                "description": "CHICANE_RENDERER_INSTANCEDRAW_POLYRESOURCES_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "DrawTextureResource",
+                    "suffix": "",
+                    "path": "Renderer/Draw/Texture/Resource",
+                    "templates": []
+                },
+                "name": "textureResources",
+                "description": "CHICANE_RENDERER_INSTANCEDRAW_TEXTURERESOURCES_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "DrawSkyResource",
+                    "suffix": "",
+                    "path": "Renderer/Draw/Sky/Resource",
+                    "templates": []
+                },
+                "name": "skyResource",
+                "description": "CHICANE_RENDERER_INSTANCEDRAW_SKYRESOURCE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "TextureStreamer",
+                    "suffix": "",
+                    "path": "Renderer/Texture/Streamer",
+                    "templates": []
+                },
+                "name": "textureStreamer",
+                "description": "CHICANE_RENDERER_INSTANCEDRAW_TEXTURESTREAMER_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Mailbox",
+                    "suffix": "",
+                    "path": "Core/Mailbox",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "DrawPolyData",
+                            "suffix": "",
+                            "path": "Renderer/Draw/Poly/Data",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "pendingPolys",
+                "description": "CHICANE_RENDERER_INSTANCEDRAW_PENDINGPOLYS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Mailbox",
+                    "suffix": "",
+                    "path": "Core/Mailbox",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "DrawTextureData",
+                            "suffix": "",
+                            "path": "Renderer/Draw/Texture/Data",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "pendingTextures",
+                "description": "CHICANE_RENDERER_INSTANCEDRAW_PENDINGTEXTURES_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Mailbox",
+                    "suffix": "",
+                    "path": "Core/Mailbox",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "DrawGlyphData",
+                            "suffix": "",
+                            "path": "Renderer/Draw/Glyph/Data",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "pendingGlyphs",
+                "description": "CHICANE_RENDERER_INSTANCEDRAW_PENDINGGLYPHS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Draw::Reference",
+                    "suffix": "",
+                    "path": "Renderer/Draw",
+                    "templates": []
+                },
+                "name": "fallbackPoly",
+                "description": "CHICANE_RENDERER_INSTANCEDRAW_FALLBACKPOLY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Draw::Reference",
+                    "suffix": "",
+                    "path": "Renderer/Draw",
+                    "templates": []
+                },
+                "name": "fallbackTexture",
+                "description": "CHICANE_RENDERER_INSTANCEDRAW_FALLBACKTEXTURE_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_RENDERER_INSTANCEDRAW_DESCRIPTION"
+    },
+    "children": []
+}

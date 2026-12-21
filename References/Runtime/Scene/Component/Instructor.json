@@ -1056,13 +1056,13 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "InstructorFlags",
                     "suffix": "",
-                    "path": "",
+                    "path": "Runtime/Scene/Component/Instructor/Flags",
                     "templates": []
                 },
-                "name": "m_bIsPathDirty",
-                "description": "CHICANE_CINSTRUCTOR_M_BISPATHDIRTY_DESCRIPTION"
+                "name": "m_flags",
+                "description": "CHICANE_CINSTRUCTOR_M_FLAGS_DESCRIPTION"
             },
             {
                 "accessor": "private",

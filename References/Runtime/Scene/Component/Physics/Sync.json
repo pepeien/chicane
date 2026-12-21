@@ -1,0 +1,109 @@
+{
+    "title": "Sync",
+    "filename": "Sync",
+    "path": "Runtime/Scene/Component/Physics/Sync",
+    "source": {
+        "header": "Includes/Chicane/Runtime/Scene/Component/Physics/Sync.hpp",
+        "namespace": "Chicane::PhysicsSync",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Vec3",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec3",
+                    "templates": []
+                },
+                "name": "scale",
+                "description": "CHICANE_PHYSICSSYNC_SCALE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Vec3",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec3",
+                    "templates": []
+                },
+                "name": "localSize",
+                "description": "CHICANE_PHYSICSSYNC_LOCALSIZE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Vec3",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec3",
+                    "templates": []
+                },
+                "name": "relativeTranslation",
+                "description": "CHICANE_PHYSICSSYNC_RELATIVETRANSLATION_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Vec3",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec3",
+                    "templates": []
+                },
+                "name": "relativeRotation",
+                "description": "CHICANE_PHYSICSSYNC_RELATIVEROTATION_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Vec3",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec3",
+                    "templates": []
+                },
+                "name": "parentTranslation",
+                "description": "CHICANE_PHYSICSSYNC_PARENTTRANSLATION_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Vec3",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec3",
+                    "templates": []
+                },
+                "name": "parentRotation",
+                "description": "CHICANE_PHYSICSSYNC_PARENTROTATION_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Vec3",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec3",
+                    "templates": []
+                },
+                "name": "actorToBody",
+                "description": "CHICANE_PHYSICSSYNC_ACTORTOBODY_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_PHYSICSSYNC_DESCRIPTION"
+    },
+    "children": []
+}

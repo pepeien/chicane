@@ -1,0 +1,57 @@
+{
+    "title": "Properties",
+    "filename": "Properties",
+    "path": "Grid/Component/Properties",
+    "source": {
+        "header": "Includes/Chicane/Grid/Component/Properties.hpp",
+        "namespace": "Chicane::Grid::ComponentProperties",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "tag",
+                "description": "CHICANE_GRID_COMPONENTPROPERTIES_TAG_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "id",
+                "description": "CHICANE_GRID_COMPONENTPROPERTIES_ID_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Changeable::ChangesSubscription",
+                    "suffix": "",
+                    "path": "Core/Changeable",
+                    "templates": []
+                },
+                "name": "classListSubscription",
+                "description": "CHICANE_GRID_COMPONENTPROPERTIES_CLASSLISTSUBSCRIPTION_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_COMPONENTPROPERTIES_DESCRIPTION"
+    },
+    "children": []
+}

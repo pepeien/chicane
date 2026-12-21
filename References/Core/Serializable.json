@@ -10,9 +10,9 @@
                 "name": "AttributeMap",
                 "type": {
                     "prefix": "",
-                    "name": "XmlNode::Attributes",
+                    "name": "SerializableAttributes::Map",
                     "suffix": "",
-                    "path": "Core/Xml/Node",
+                    "path": "Core/Serializable/Attributes",
                     "templates": []
                 },
                 "description": "CHICANE_SERIALIZABLE_ATTRIBUTEMAP_DESCRIPTION"
@@ -78,25 +78,10 @@
                 "name": "Watchers",
                 "type": {
                     "prefix": "",
-                    "name": "std::unordered_map",
+                    "name": "SerializableAttributes::Watchers",
                     "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "String",
-                            "suffix": "",
-                            "path": "Core/String",
-                            "templates": []
-                        },
-                        {
-                            "prefix": "",
-                            "name": "AttributeObservable",
-                            "suffix": "",
-                            "path": "Core/Serializable",
-                            "templates": []
-                        }
-                    ]
+                    "path": "Core/Serializable/Attributes",
+                    "templates": []
                 },
                 "description": "CHICANE_SERIALIZABLE_WATCHERS_DESCRIPTION"
             }
@@ -239,44 +224,6 @@
                     "const"
                 ],
                 "description": "CHICANE_SERIALIZABLE_HASATTRIBUTE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "getBool",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "String",
-                            "suffix": "&",
-                            "path": "Core/String",
-                            "templates": []
-                        },
-                        "name": "inName"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "bool",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "bInFallback"
-                    }
-                ],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_SERIALIZABLE_GETBOOL_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -610,6 +557,44 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_SERIALIZABLE_REMOVEATTRIBUTE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "getBool",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "String",
+                            "suffix": "&",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        "name": "inName"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "bool",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "bInFallback"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_SERIALIZABLE_GETBOOL_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -972,65 +957,26 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "FileSystem::Path",
+                    "name": "SerializableFile",
                     "suffix": "",
-                    "path": "Core/FileSystem/Path",
+                    "path": "Core/Serializable/File",
                     "templates": []
                 },
-                "name": "m_filepath",
-                "description": "CHICANE_SERIALIZABLE_M_FILEPATH_DESCRIPTION"
+                "name": "m_file",
+                "description": "CHICANE_SERIALIZABLE_M_FILE_DESCRIPTION"
             },
             {
                 "accessor": "protected",
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "XmlDocument",
+                    "name": "SerializableAttributes",
                     "suffix": "",
-                    "path": "Core/Xml/Document",
-                    "templates": []
-                },
-                "name": "m_document",
-                "description": "CHICANE_SERIALIZABLE_M_DOCUMENT_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "XmlNode",
-                    "suffix": "",
-                    "path": "Core/Xml/Node",
-                    "templates": []
-                },
-                "name": "m_source",
-                "description": "CHICANE_SERIALIZABLE_M_SOURCE_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "AttributeMap",
-                    "suffix": "",
-                    "path": "Core/Serializable",
+                    "path": "Core/Serializable/Attributes",
                     "templates": []
                 },
                 "name": "m_attributes",
                 "description": "CHICANE_SERIALIZABLE_M_ATTRIBUTES_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "Watchers",
-                    "suffix": "",
-                    "path": "Core/Serializable",
-                    "templates": []
-                },
-                "name": "m_watchers",
-                "description": "CHICANE_SERIALIZABLE_M_WATCHERS_DESCRIPTION"
             }
         ],
         "description": "CHICANE_SERIALIZABLE_DESCRIPTION"

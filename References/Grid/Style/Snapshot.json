@@ -1,0 +1,70 @@
+{
+    "title": "Snapshot",
+    "filename": "Snapshot",
+    "path": "Grid/Style/Snapshot",
+    "source": {
+        "header": "Includes/Chicane/Grid/Style/Snapshot.hpp",
+        "namespace": "Chicane::Grid::StyleSnapshot",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "const ",
+                    "name": "Component",
+                    "suffix": "*",
+                    "path": "Grid/Component",
+                    "templates": []
+                },
+                "name": "parent",
+                "description": "CHICANE_GRID_STYLESNAPSHOT_PARENT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "StyleAnimatedValues",
+                    "suffix": "",
+                    "path": "Grid/Style/Animated",
+                    "templates": []
+                },
+                "name": "values",
+                "description": "CHICANE_GRID_STYLESNAPSHOT_VALUES_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "StyleAnimatedMask",
+                    "suffix": "",
+                    "path": "Grid/Style/Animated",
+                    "templates": []
+                },
+                "name": "mask",
+                "description": "CHICANE_GRID_STYLESNAPSHOT_MASK_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "StyleTransitionLookup",
+                    "suffix": "",
+                    "path": "Grid/Style/Animated",
+                    "templates": []
+                },
+                "name": "transitions",
+                "description": "CHICANE_GRID_STYLESNAPSHOT_TRANSITIONS_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_STYLESNAPSHOT_DESCRIPTION"
+    },
+    "children": []
+}

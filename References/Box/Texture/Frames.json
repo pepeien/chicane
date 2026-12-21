@@ -1,0 +1,89 @@
+{
+    "title": "Frames",
+    "filename": "Frames",
+    "path": "Box/Texture/Frames",
+    "source": {
+        "header": "Includes/Chicane/Box/Texture/Frames.hpp",
+        "namespace": "Chicane::Box::TextureFrames",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "Image::Instance",
+                            "suffix": "",
+                            "path": "Core/Image",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "images",
+                "description": "CHICANE_BOX_TEXTUREFRAMES_IMAGES_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "int",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "delays",
+                "description": "CHICANE_BOX_TEXTUREFRAMES_DELAYS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "std::shared_ptr",
+                            "suffix": "",
+                            "path": "",
+                            "templates": [
+                                {
+                                    "prefix": "",
+                                    "name": "ImageMipChain",
+                                    "suffix": "",
+                                    "path": "",
+                                    "templates": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "name": "chains",
+                "description": "CHICANE_BOX_TEXTUREFRAMES_CHAINS_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_BOX_TEXTUREFRAMES_DESCRIPTION"
+    },
+    "children": []
+}

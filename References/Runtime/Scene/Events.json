@@ -1,0 +1,167 @@
+{
+    "title": "Events",
+    "filename": "Events",
+    "path": "Runtime/Scene/Events",
+    "source": {
+        "header": "Includes/Chicane/Runtime/Scene/Events.hpp",
+        "namespace": "Chicane::SceneEvents",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint64_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "next",
+                "description": "CHICANE_SCENEEVENTS_NEXT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::unordered_map",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "std::uint64_t",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "SceneEventToken",
+                            "suffix": "",
+                            "path": "Runtime/Scene/Event/Token",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "tokens",
+                "description": "CHICANE_SCENEEVENTS_TOKENS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::unordered_map",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "Object",
+                            "suffix": "*",
+                            "path": "Runtime/Scene/Object",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "std::unordered_map",
+                            "suffix": "",
+                            "path": "",
+                            "templates": [
+                                {
+                                    "prefix": "",
+                                    "name": "String",
+                                    "suffix": "",
+                                    "path": "",
+                                    "templates": []
+                                },
+                                {
+                                    "prefix": "",
+                                    "name": "std::vector",
+                                    "suffix": "",
+                                    "path": "",
+                                    "templates": [
+                                        {
+                                            "prefix": "",
+                                            "name": "SceneEventSlot",
+                                            "suffix": "",
+                                            "path": "",
+                                            "templates": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "name": "listeners",
+                "description": "CHICANE_SCENEEVENTS_LISTENERS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::unordered_map",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "String",
+                            "suffix": "",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "std::vector",
+                            "suffix": "",
+                            "path": "",
+                            "templates": [
+                                {
+                                    "prefix": "",
+                                    "name": "Object",
+                                    "suffix": "*",
+                                    "path": "",
+                                    "templates": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "name": "names",
+                "description": "CHICANE_SCENEEVENTS_NAMES_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::shared_ptr",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "SceneEventSink",
+                            "suffix": "",
+                            "path": "Runtime/Scene/Event/Sink",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "sink",
+                "description": "CHICANE_SCENEEVENTS_SINK_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_SCENEEVENTS_DESCRIPTION"
+    },
+    "children": []
+}

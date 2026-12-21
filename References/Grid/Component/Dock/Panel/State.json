@@ -1,0 +1,148 @@
+{
+    "title": "State",
+    "filename": "State",
+    "path": "Grid/Component/Dock/Panel/State",
+    "source": {
+        "header": "Includes/Chicane/Grid/Component/Dock/Panel/State.hpp",
+        "namespace": "Chicane::Grid::DockPanelState",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "DockPanelFlags",
+                    "suffix": "",
+                    "path": "Grid/Component/Dock/Panel/Flags",
+                    "templates": []
+                },
+                "name": "flags",
+                "description": "CHICANE_GRID_DOCKPANELSTATE_FLAGS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "DockSide",
+                    "suffix": "",
+                    "path": "Grid/Component/Dock/Side",
+                    "templates": []
+                },
+                "name": "side",
+                "description": "CHICANE_GRID_DOCKPANELSTATE_SIDE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "size",
+                "description": "CHICANE_GRID_DOCKPANELSTATE_SIZE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "minSize",
+                "description": "CHICANE_GRID_DOCKPANELSTATE_MINSIZE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "maxSize",
+                "description": "CHICANE_GRID_DOCKPANELSTATE_MAXSIZE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "extent",
+                "description": "CHICANE_GRID_DOCKPANELSTATE_EXTENT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "handleId",
+                "description": "CHICANE_GRID_DOCKPANELSTATE_HANDLEID_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "DockHandle",
+                    "suffix": "*",
+                    "path": "Grid/Component/Dock/Handle",
+                    "templates": []
+                },
+                "name": "handle",
+                "description": "CHICANE_GRID_DOCKPANELSTATE_HANDLE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Vec2",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec2",
+                    "templates": []
+                },
+                "name": "floatPosition",
+                "description": "CHICANE_GRID_DOCKPANELSTATE_FLOATPOSITION_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Vec2",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec2",
+                    "templates": []
+                },
+                "name": "floatSize",
+                "description": "CHICANE_GRID_DOCKPANELSTATE_FLOATSIZE_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_DOCKPANELSTATE_DESCRIPTION"
+    },
+    "children": []
+}

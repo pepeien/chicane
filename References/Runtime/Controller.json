@@ -5,46 +5,7 @@
     "source": {
         "header": "Includes/Chicane/Runtime/Controller.hpp",
         "namespace": "Chicane::Controller",
-        "types": [
-            {
-                "name": "PawnObservable",
-                "type": {
-                    "prefix": "",
-                    "name": "EventObservable",
-                    "suffix": "",
-                    "path": "Core/Event/Observable",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "APawn",
-                            "suffix": "*",
-                            "path": "Runtime/Scene/Actor/Pawn",
-                            "templates": []
-                        }
-                    ]
-                },
-                "description": "CHICANE_CONTROLLER_PAWNOBSERVABLE_DESCRIPTION"
-            },
-            {
-                "name": "PawnSubscription",
-                "type": {
-                    "prefix": "",
-                    "name": "EventSubscription",
-                    "suffix": "",
-                    "path": "Core/Event/Subscription",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "APawn",
-                            "suffix": "*",
-                            "path": "Runtime/Scene/Actor/Pawn",
-                            "templates": []
-                        }
-                    ]
-                },
-                "description": "CHICANE_CONTROLLER_PAWNSUBSCRIPTION_DESCRIPTION"
-            }
-        ],
+        "types": [],
         "enums": [],
         "constructors": [
             {
@@ -246,9 +207,9 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "PawnSubscription",
+                    "name": "ControllerPawnSubscription",
                     "suffix": "",
-                    "path": "Runtime/Controller",
+                    "path": "Runtime/Controller/Events",
                     "templates": []
                 },
                 "name": "watchAttachment",
@@ -256,7 +217,7 @@
                     {
                         "type": {
                             "prefix": "",
-                            "name": "PawnSubscription::NextCallback",
+                            "name": "ControllerPawnSubscription::NextCallback",
                             "suffix": "",
                             "path": "Core/Event/Subscription",
                             "templates": []
@@ -266,7 +227,7 @@
                     {
                         "type": {
                             "prefix": "",
-                            "name": "PawnSubscription::ErrorCallback",
+                            "name": "ControllerPawnSubscription::ErrorCallback",
                             "suffix": "",
                             "path": "Core/Event/Subscription",
                             "templates": []
@@ -276,7 +237,7 @@
                     {
                         "type": {
                             "prefix": "",
-                            "name": "PawnSubscription::CompleteCallback",
+                            "name": "ControllerPawnSubscription::CompleteCallback",
                             "suffix": "",
                             "path": "Core/Event/Subscription",
                             "templates": []
@@ -1052,9 +1013,9 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "PawnObservable",
+                    "name": "ControllerPawnObservable",
                     "suffix": "",
-                    "path": "Runtime/Controller",
+                    "path": "Runtime/Controller/Events",
                     "templates": []
                 },
                 "name": "m_pawnObservable",

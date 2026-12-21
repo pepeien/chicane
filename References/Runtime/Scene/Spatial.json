@@ -1,0 +1,116 @@
+{
+    "title": "Spatial",
+    "filename": "Spatial",
+    "path": "Runtime/Scene/Spatial",
+    "source": {
+        "header": "Includes/Chicane/Runtime/Scene/Spatial.hpp",
+        "namespace": "Chicane::SceneSpatial",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "cellSize",
+                "description": "CHICANE_SCENESPATIAL_CELLSIZE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::unordered_map",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "std::uint64_t",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "SceneSpatialCell",
+                            "suffix": "",
+                            "path": "Runtime/Scene/SpatialCell",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "cells",
+                "description": "CHICANE_SCENESPATIAL_CELLS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::unordered_map",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "Object",
+                            "suffix": "*",
+                            "path": "Runtime/Scene/Object",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "std::vector",
+                            "suffix": "",
+                            "path": "",
+                            "templates": [
+                                {
+                                    "prefix": "",
+                                    "name": "std::uint64_t",
+                                    "suffix": "",
+                                    "path": "",
+                                    "templates": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "name": "objectCells",
+                "description": "CHICANE_SCENESPATIAL_OBJECTCELLS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "std::uint64_t",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "cellKeys",
+                "description": "CHICANE_SCENESPATIAL_CELLKEYS_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_SCENESPATIAL_DESCRIPTION"
+    },
+    "children": []
+}
