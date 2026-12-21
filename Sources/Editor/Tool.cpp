@@ -47,17 +47,22 @@ namespace Editor
         }
 
         Chicane::InstanceCreateInfo info;
+
+        // Instance
+        info.id              = "Editor";
+    
+        // Window
         info.window.title    = "Chicane Editor";
         info.window.type     = Chicane::WindowType::WindowedBorderless;
         info.window.size     = {1480, 860};
         info.window.position = {72, 72};
-        info.id              = "Editor";
 
         if (Chicane::Window* window = inInstance.getWindow())
         {
             info.window.backend = window->getBackend();
         }
 
+        // Setup
         info.onSetup = [this]()
         {
             if (Chicane::Instance* starting = Chicane::Instance::sStarting())

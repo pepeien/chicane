@@ -16,13 +16,15 @@ Application::Application(int inArgCount, char* inArgValues[])
 {
     Chicane::InstanceCreateInfo createInfo;
 
+    // Instance
+    createInfo.id             = "Sample";
+    createInfo.modules        = getArgPaths("module");
+
     // Window
     createInfo.window.title   = "Chicane Sample";
     createInfo.window.display = 0;
     createInfo.window.type    = Chicane::WindowType::Windowed;
-    createInfo.window.backend = Chicane::WindowBackend::Vulkan;
-    createInfo.modules        = getArgPaths("module");
-    createInfo.id             = "Sample";
+    createInfo.window.backend = Chicane::WindowBackend::OpenGL;
 
     // Setup
     createInfo.onSetup = []() { Game::boot(); };

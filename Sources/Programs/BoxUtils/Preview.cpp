@@ -28,6 +28,11 @@ bool bakePreviewsWithRuntime(const std::vector<Chicane::FileSystem::Path>& inAss
     Chicane::Application          application;
 
     Chicane::InstanceCreateInfo createInfo;
+
+    // Isntance
+    createInfo.id               = "BoxUtils";
+
+    // Window
     createInfo.window.title     = "Chicane BoxUtils";
     createInfo.window.size      = Chicane::Vec<2, std::uint32_t>(PREVIEW_SIZE, PREVIEW_SIZE);
     createInfo.window.display   = 0;
@@ -38,8 +43,11 @@ bool bakePreviewsWithRuntime(const std::vector<Chicane::FileSystem::Path>& inAss
 #elif CHICANE_OPENGL
     createInfo.window.backend = Chicane::WindowBackend::OpenGL;
 #endif
+
+    // Renderer
     createInfo.renderer.resolution = createInfo.window.size;
 
+    // Setup
     createInfo.onSetup = [scene]()
     {
         Chicane::Instance& instance = Chicane::Application::sInstance().getHost();

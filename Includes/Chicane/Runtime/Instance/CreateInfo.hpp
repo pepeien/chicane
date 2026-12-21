@@ -19,14 +19,14 @@ namespace Chicane
         // Application
         String                        id = String::sEmpty();
 
+        // Modules
+        std::vector<FileSystem::Path> modules = {};
+
         // Window
         WindowSettings                window = {};
 
         // Renderer
         Renderer::Settings            renderer = {};
-
-        // Modules
-        std::vector<FileSystem::Path> modules = {};
 
         // Callbacks
         std::function<void()>         onSetup = nullptr;
