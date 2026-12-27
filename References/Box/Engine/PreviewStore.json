@@ -7,9 +7,56 @@
         "namespace": "Chicane::Box::EnginePreviewStore",
         "types": [],
         "enums": [],
-        "constructors": [],
+        "constructors": [
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "EnginePreviewStore",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_BOX_ENGINEPREVIEWSTORE_ENGINEPREVIEWSTORE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "EnginePreviewStore",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_BOX_ENGINEPREVIEWSTORE_ENGINEPREVIEWSTORE_DESCRIPTION"
+            }
+        ],
         "destructors": [],
-        "functions": [],
+        "functions": [
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "EnginePreviewStore",
+                    "suffix": "&",
+                    "path": "Box/Engine/PreviewStore",
+                    "templates": []
+                },
+                "name": "operator=",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_BOX_ENGINEPREVIEWSTORE_OPERATOR=_DESCRIPTION"
+            }
+        ],
         "members": [
             {
                 "accessor": "public",
