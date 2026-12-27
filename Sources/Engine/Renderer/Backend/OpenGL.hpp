@@ -83,6 +83,7 @@ namespace Chicane
         private:
             void buildContext();
             void destroyContext();
+            bool bindContext(bool bInSkipMinimized = false) const;
             void buildGlad();
             void enableFeatures();
             void updateResourcesBudget();
@@ -133,6 +134,7 @@ namespace Chicane
             std::vector<OpenGLFrame> frames;
 
         private:
+            void*                                                   m_context;
             std::uint32_t                                           m_currentFrameIndex;
             std::vector<OpenGLTextureSlot>                          m_textures;
             std::array<OpenGLTextureSizeClass, TEXTURE_CLASS_COUNT> m_classes;

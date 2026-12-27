@@ -11,6 +11,7 @@
 #include <SDL3/SDL_opengl.h>
 
 #include "Chicane/Core/Image.hpp"
+#include "Chicane/Core/Log.hpp"
 #include "Chicane/Core/Tracer.hpp"
 #include "Chicane/Core/Math/Mat/Mat4.hpp"
 #include "Chicane/Core/View.hpp"
@@ -31,11 +32,10 @@ namespace Chicane
 {
     namespace Renderer
     {
-        static SDL_GLContext g_context;
-
         OpenGLBackend::OpenGLBackend()
             : Backend(),
               frames({}),
+              m_context(nullptr),
               m_currentFrameIndex(0U),
               m_textures({}),
               m_classes({}),
@@ -155,16 +155,18 @@ namespace Chicane
 
             Backend::onShutdown();
 
-            // Layers
-            destroyLayers();
-            destroyViewTargets();
-            m_bloomPass.destroy();
-            destroyRhiResources();
-            destroyFrames();
+            if (bindContext())
+            {
+                destroyLayers();
+                destroyViewTargets();
+                m_bloomPass.destroy();
+                destroyRhiResources();
+                destroyFrames();
+                destroyGpuQueries();
+                destroyTextureData();
+                destroyTarget();
+            }
 
-            destroyGpuQueries();
-            destroyTextureData();
-            destroyTarget();
             m_rhi.reset();
             destroyContext();
         }
@@ -204,6 +206,11 @@ namespace Chicane
 
         void OpenGLBackend::onBeginRender()
         {
+            if (!bindContext(true))
+            {
+                return;
+            }
+
             resolveGpuQuery(m_gpuQueryWrite);
             beginGpuQuery();
 
@@ -229,6 +236,11 @@ namespace Chicane
 
         void OpenGLBackend::onRender(const Frame& inFrame)
         {
+            if (!bindContext(true))
+            {
+                return;
+            }
+
             CH_TRACER_SCOPE_SLICE("Renderer", "OpenGL", "Present");
 
             m_currentFrameIndex = (m_currentFrameIndex + 1) % frames.size();
@@ -260,13 +272,20 @@ namespace Chicane
         {
             CH_TRACER_SCOPE_SLICE("Renderer", "OpenGL", "Swap");
 
+            if (!bindContext(true))
+            {
+                return;
+            }
+
             endGpuQuery();
 
-            SDL_Window* window = static_cast<SDL_Window*>(getRenderer()->getWindow()->getInstance());
+            glBindFramebuffer(GL_FRAMEBUFFER, 0);
+            glDrawBuffer(GL_BACK);
 
+            SDL_Window* window = static_cast<SDL_Window*>(getRenderer()->getWindow()->getInstance());
             if (!SDL_GL_SwapWindow(window))
             {
-                throw std::runtime_error(std::string("Failed to swawp window frame buffer [") + SDL_GetError() + "]");
+                Log::warning("Failed to swap window frame buffer [%s]", SDL_GetError());
             }
         }
 
@@ -463,14 +482,25 @@ namespace Chicane
         {
             SDL_Window* window = static_cast<SDL_Window*>(getRenderer()->getWindow()->getInstance());
 
-            g_context = SDL_GL_CreateContext(window);
+            const bool bShare = static_cast<bool>(SDL_GL_GetCurrentContext() != nullptr);
+            if (bShare)
+            {
+                SDL_GL_SetAttribute(SDL_GL_SHARE_WITH_CURRENT_CONTEXT, 1);
+            }
 
-            if (!g_context)
+            m_context = SDL_GL_CreateContext(window);
+
+            if (bShare)
+            {
+                SDL_GL_SetAttribute(SDL_GL_SHARE_WITH_CURRENT_CONTEXT, 0);
+            }
+
+            if (!m_context)
             {
                 throw std::runtime_error(std::string("Failed to instantiate context [") + SDL_GetError() + "]");
             }
 
-            if (!SDL_GL_MakeCurrent(window, g_context))
+            if (!SDL_GL_MakeCurrent(window, static_cast<SDL_GLContext>(m_context)))
             {
                 throw std::runtime_error(std::string("Failed to initialize context [") + SDL_GetError() + "]");
             }
@@ -483,17 +513,37 @@ namespace Chicane
 
         void OpenGLBackend::destroyContext()
         {
-            SDL_Window* window = static_cast<SDL_Window*>(getRenderer()->getWindow()->getInstance());
-
-            if (!SDL_GL_MakeCurrent(window, nullptr))
+            if (!m_context)
             {
-                throw std::runtime_error(std::string("Failed to unref context [") + SDL_GetError() + "]");
+                return;
             }
 
-            if (!SDL_GL_DestroyContext(g_context))
+            SDL_GL_DestroyContext(static_cast<SDL_GLContext>(m_context));
+            m_context = nullptr;
+        }
+
+        bool OpenGLBackend::bindContext(bool bInSkipMinimized) const
+        {
+            if (!m_context || !getRenderer())
             {
-                throw std::runtime_error(std::string("Failed to destroy context [") + SDL_GetError() + "]");
+                return false;
             }
+
+            const Window* window = getRenderer()->getWindow();
+            if (!window || !window->hasInstance())
+            {
+                return false;
+            }
+
+            if (bInSkipMinimized && window->isMinimized())
+            {
+                return false;
+            }
+
+            return SDL_GL_MakeCurrent(
+                static_cast<SDL_Window*>(window->getInstance()),
+                static_cast<SDL_GLContext>(m_context)
+            );
         }
 
         void OpenGLBackend::buildGlad()

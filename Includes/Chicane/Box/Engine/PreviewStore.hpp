@@ -15,6 +15,11 @@ namespace Chicane
         struct CHICANE_BOX EnginePreviewStore
         {
         public:
+            EnginePreviewStore()                                     = default;
+            EnginePreviewStore(const EnginePreviewStore&)            = delete;
+            EnginePreviewStore& operator=(const EnginePreviewStore&) = delete;
+
+        public:
             std::unordered_map<FileSystem::Path, PreviewCacheEntry>                     entries;
             std::list<FileSystem::Path>                                                 order;
             std::unordered_map<FileSystem::Path, std::list<FileSystem::Path>::iterator> orderIt;

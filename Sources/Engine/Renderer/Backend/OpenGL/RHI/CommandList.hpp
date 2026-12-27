@@ -52,9 +52,10 @@ namespace Chicane
 
         private:
             OpenGLRHIDevice*       m_device;
-            OpenGLRHIPipelineData* m_pipeline    = nullptr;
-            std::uint32_t          m_indexBuffer = 0;
-            RHI::PrimitiveTopology m_topology    = RHI::PrimitiveTopology::TriangleList;
+            OpenGLRHIPipelineData* m_pipeline     = nullptr;
+            std::uint32_t          m_vertexBuffer = 0;
+            std::uint32_t          m_indexBuffer  = 0;
+            RHI::PrimitiveTopology m_topology     = RHI::PrimitiveTopology::TriangleList;
         };
     }
 }

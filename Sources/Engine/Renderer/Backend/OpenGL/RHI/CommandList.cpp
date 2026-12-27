@@ -309,6 +309,25 @@ namespace Chicane
             glUseProgram(m_pipeline->program);
             glBindVertexArray(m_pipeline->vao);
             applyPipelineState(m_pipeline->createInfo);
+
+            const bool bHasVertexBuffer =
+                static_cast<bool>(m_vertexBuffer && m_pipeline->createInfo.vertexStride > 0);
+
+            if (bHasVertexBuffer)
+            {
+                glVertexArrayVertexBuffer(
+                    m_pipeline->vao,
+                    0,
+                    m_vertexBuffer,
+                    0,
+                    static_cast<GLsizei>(m_pipeline->createInfo.vertexStride)
+                );
+            }
+
+            if (m_indexBuffer)
+            {
+                glVertexArrayElementBuffer(m_pipeline->vao, m_indexBuffer);
+            }
         }
 
         void OpenGLRHICommandList::bindGroup(std::uint32_t, RHI::BindGroup inGroup)
@@ -319,6 +338,7 @@ namespace Chicane
         void OpenGLRHICommandList::bindVertexBuffer(RHI::Buffer inBuffer)
         {
             Renderer::OpenGLRHIBufferData* buffer = static_cast<OpenGLRHIBufferData*>(inBuffer.handle);
+            m_vertexBuffer                        = buffer->id;
             glVertexArrayVertexBuffer(
                 m_pipeline->vao,
                 0,

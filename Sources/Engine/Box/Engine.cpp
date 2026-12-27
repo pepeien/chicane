@@ -134,9 +134,9 @@ namespace Chicane
             }
 
             PreviewCacheEntry entry;
-            entry.writeTime             = previewWriteTime(key);
-            entry.preview               = std::move(inPreview);
-            m_previewStore.entries[key] = std::move(entry);
+            entry.writeTime = previewWriteTime(key);
+            entry.preview   = std::move(inPreview);
+            m_previewStore.entries.insert_or_assign(key, std::move(entry));
             m_previewStore.order.push_back(key);
             m_previewStore.orderIt[key] = std::prev(m_previewStore.order.end());
 

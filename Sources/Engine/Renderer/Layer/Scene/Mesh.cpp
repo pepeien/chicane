@@ -134,11 +134,14 @@ namespace Chicane
 
             if (inFrame.hasFeature(RendererFeature::Fill))
             {
-                rhi->commands->bindPipeline(m_pipeline);
-                rhi->commands->bindGroup(0, m_groups[rhi->frameIndex]);
-                rhi->commands->bindGroup(1, rhi->textureTable);
-                rhi->commands->bindVertexBuffer(parent->modelVertexBuffer);
-                rhi->commands->bindIndexBuffer(parent->modelIndexBuffer);
+                auto bindMeshPipeline = [&](RHI::Pipeline inPipeline)
+                {
+                    rhi->commands->bindPipeline(inPipeline);
+                    rhi->commands->bindGroup(0, m_groups[rhi->frameIndex]);
+                    rhi->commands->bindGroup(1, rhi->textureTable);
+                    rhi->commands->bindVertexBuffer(parent->modelVertexBuffer);
+                    rhi->commands->bindIndexBuffer(parent->modelIndexBuffer);
+                };
 
                 auto drawMeshes = [&](const DrawPoly::List& inDraws)
                 {
@@ -154,6 +157,8 @@ namespace Chicane
                     }
                 };
 
+                bindMeshPipeline(m_pipeline);
+
                 RHI::MeshPush push;
                 push.transparentPass = 0;
                 rhi->commands->pushConstants(&push, sizeof(push));
@@ -164,12 +169,14 @@ namespace Chicane
 
                 if (inFrame.hasIgnoreDepthDraws())
                 {
-                    rhi->commands->bindPipeline(m_ignoreDepthPipeline);
+                    bindMeshPipeline(m_ignoreDepthPipeline);
                     push.transparentPass = 0;
                     rhi->commands->pushConstants(&push, sizeof(push));
+
                     drawMeshes(inFrame.getIgnoreDepthDraws());
                     push.transparentPass = 1;
                     rhi->commands->pushConstants(&push, sizeof(push));
+
                     drawMeshes(inFrame.getIgnoreDepthDraws());
                 }
             }
