@@ -25,10 +25,10 @@ namespace Chicane
         struct Computed
         {
         public:
-            Display       display               = Display::Block;
-            FlexDirection flexDirection         = FlexDirection::Column;
-            Position      position              = Position::Relative;
-            Overflow      overflow              = Overflow::Visible;
+            Display       display       = Display::Block;
+            FlexDirection flexDirection = FlexDirection::Column;
+            Position      position      = Position::Relative;
+            Overflow      overflow      = Overflow::Visible;
 
             Length        width;
             Length        height;
@@ -37,43 +37,43 @@ namespace Chicane
             Length        bottom;
             Length        left;
 
-            float         flexGrow              = 0.0f;
+            float         flexGrow = 0.0f;
             Length        gapX;
             Length        gapY;
 
             Edges         padding;
             Edges         margin;
 
-            Color::Rgba   color                 = Color::Rgba(255, 255, 255, 255);
-            Color::Rgba   background            = Color::Rgba(0, 0, 0, 0);
+            Color::Rgba   color      = Color::Rgba(255, 255, 255, 255);
+            Color::Rgba   background = Color::Rgba(0, 0, 0, 0);
 
-            float         borderTop             = 0.0f;
-            float         borderRight           = 0.0f;
-            float         borderBottom          = 0.0f;
-            float         borderLeft            = 0.0f;
-            Color::Rgba   borderColorTop        = Color::Rgba(0, 0, 0, 0);
-            Color::Rgba   borderColorRight      = Color::Rgba(0, 0, 0, 0);
-            Color::Rgba   borderColorBottom     = Color::Rgba(0, 0, 0, 0);
-            Color::Rgba   borderColorLeft       = Color::Rgba(0, 0, 0, 0);
+            float         borderTop         = 0.0f;
+            float         borderRight       = 0.0f;
+            float         borderBottom      = 0.0f;
+            float         borderLeft        = 0.0f;
+            Color::Rgba   borderColorTop    = Color::Rgba(0, 0, 0, 0);
+            Color::Rgba   borderColorRight  = Color::Rgba(0, 0, 0, 0);
+            Color::Rgba   borderColorBottom = Color::Rgba(0, 0, 0, 0);
+            Color::Rgba   borderColorLeft   = Color::Rgba(0, 0, 0, 0);
 
-            float         fontSize              = Size::ROOT_FONT_SIZE;
+            float         fontSize = Size::ROOT_FONT_SIZE;
             String        fontFamily;
 
-            int           zIndex                = 0;
-            float         backdropBlur          = 0.0f;
-            float         opacity               = 1.0f;
+            int           zIndex       = 0;
+            float         backdropBlur = 0.0f;
+            float         opacity      = 1.0f;
 
             String        animationName;
-            float         animationDuration     = 0.0f;
-            float         animationDelay        = 0.0f;
-            int           animationIterations   = 1;
-            bool          bAnimationForwards    = false;
+            float         animationDuration   = 0.0f;
+            float         animationDelay      = 0.0f;
+            int           animationIterations = 1;
+            bool          bAnimationForwards  = false;
 
             String        transitionProperty;
-            float         transitionDuration    = 0.0f;
+            float         transitionDuration = 0.0f;
 
-            WindowCursor  cursor                = WindowCursor::Default;
-            bool          bEscape               = false;
+            WindowCursor  cursor  = WindowCursor::Default;
+            bool          bEscape = false;
         };
 
         inline bool operator==(const Computed& inLeft, const Computed& inRight)
@@ -90,10 +90,10 @@ namespace Chicane
                    inLeft.borderColorTop == inRight.borderColorTop &&
                    inLeft.borderColorRight == inRight.borderColorRight &&
                    inLeft.borderColorBottom == inRight.borderColorBottom &&
-                   inLeft.borderColorLeft == inRight.borderColorLeft &&
-                   inLeft.fontSize == inRight.fontSize && inLeft.fontFamily == inRight.fontFamily &&
-                   inLeft.zIndex == inRight.zIndex && inLeft.backdropBlur == inRight.backdropBlur &&
-                   inLeft.opacity == inRight.opacity && inLeft.animationName == inRight.animationName &&
+                   inLeft.borderColorLeft == inRight.borderColorLeft && inLeft.fontSize == inRight.fontSize &&
+                   inLeft.fontFamily == inRight.fontFamily && inLeft.zIndex == inRight.zIndex &&
+                   inLeft.backdropBlur == inRight.backdropBlur && inLeft.opacity == inRight.opacity &&
+                   inLeft.animationName == inRight.animationName &&
                    inLeft.animationDuration == inRight.animationDuration &&
                    inLeft.bAnimationForwards == inRight.bAnimationForwards &&
                    inLeft.transitionProperty == inRight.transitionProperty &&

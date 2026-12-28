@@ -9,14 +9,12 @@ namespace Chicane
         Node::Node()
             : m_document(nullptr),
               m_id(InvalidNode)
-        {
-        }
+        {}
 
         Node::Node(Document* inDocument, NodeId inId)
             : m_document(inDocument),
               m_id(inId)
-        {
-        }
+        {}
 
         bool Node::valid() const
         {

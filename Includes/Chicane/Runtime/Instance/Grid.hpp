@@ -41,7 +41,7 @@ namespace Chicane
         std::shared_ptr<const std::map<String, InstanceViewTargetBinding>> viewTargets;
         EventObservable<std::shared_ptr<Grid::View>>                       observable;
         std::unordered_map<std::uint32_t, std::pair<std::uint32_t, Renderer::DrawPoly2DCommandFill::List>> fillCache;
-        Vec2                                                               fillViewSize;
-        Grid::View*                                                        fillView = nullptr;
+        Vec2                                                                                               fillViewSize;
+        Grid::View* fillView = nullptr;
     };
 }

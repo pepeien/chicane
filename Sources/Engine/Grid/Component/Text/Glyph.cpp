@@ -88,11 +88,11 @@ namespace Chicane
 
         void TextGlyph::configure(
             const Chicane::Box::FontGlyph* inGlyph,
-            float                 inFontSize,
-            float                 inLetterSpacing,
-            const Color::Rgba&    inColor,
-            const Vec2&           inRelative,
-            float                 inAscender
+            float                          inFontSize,
+            float                          inLetterSpacing,
+            const Color::Rgba&             inColor,
+            const Vec2&                    inRelative,
+            float                          inAscender
         )
         {
             m_glyph = inGlyph;

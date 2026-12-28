@@ -326,9 +326,7 @@ namespace Chicane
             std::atomic<std::size_t>&                 ioWriteIndex,
             std::atomic<std::size_t>&                 ioReadIndex
         );
-        void appendGridFills(
-            Renderer::DrawPoly2DCommand& outCommand, const Vec2& inViewSize, Grid::View* inView
-        );
+        void appendGridFills(Renderer::DrawPoly2DCommand& outCommand, const Vec2& inViewSize, Grid::View* inView);
 
     private:
         // Status

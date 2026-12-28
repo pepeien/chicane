@@ -25,7 +25,7 @@ namespace Chicane
             recycled.clear();
             style.clear();
             motion.clear();
-            hovered         = InvalidNode;
+            hovered = InvalidNode;
             box.clear();
             clip.clear();
             quadIndex.clear();
@@ -61,21 +61,21 @@ namespace Chicane
             {
                 const NodeId id = m_free.back();
                 m_free.pop_back();
-                recycled[id]     = 0;
-                parent[id]       = InvalidNode;
-                firstChild[id]   = InvalidNode;
-                lastChild[id]    = InvalidNode;
-                nextSibling[id]  = InvalidNode;
-                prevSibling[id]  = InvalidNode;
-                dirty[id]        = 0;
-                visible[id]      = 1;
-                style[id]        = Computed();
-                motion[id]       = Motion();
-                box[id]          = Box();
-                clip[id]         = Box();
-                quadIndex[id]    = NoSlot;
-                glyphIndex[id]   = NoSlot;
-                generation[id]  += 1;
+                recycled[id]    = 0;
+                parent[id]      = InvalidNode;
+                firstChild[id]  = InvalidNode;
+                lastChild[id]   = InvalidNode;
+                nextSibling[id] = InvalidNode;
+                prevSibling[id] = InvalidNode;
+                dirty[id]       = 0;
+                visible[id]     = 1;
+                style[id]       = Computed();
+                motion[id]      = Motion();
+                box[id]         = Box();
+                clip[id]        = Box();
+                quadIndex[id]   = NoSlot;
+                glyphIndex[id]  = NoSlot;
+                generation[id] += 1;
 
                 return id;
             }
@@ -123,16 +123,16 @@ namespace Chicane
         void Frame::recycle(NodeId inId)
         {
             retireDisplay(inId);
-            firstChild[inId]  = InvalidNode;
-            lastChild[inId]   = InvalidNode;
-            dirty[inId]       = 0;
-            visible[inId]     = 1;
-            style[inId]       = Computed();
-            motion[inId]      = Motion();
-            box[inId]         = Box();
-            clip[inId]        = Box();
+            firstChild[inId] = InvalidNode;
+            lastChild[inId]  = InvalidNode;
+            dirty[inId]      = 0;
+            visible[inId]    = 1;
+            style[inId]      = Computed();
+            motion[inId]     = Motion();
+            box[inId]        = Box();
+            clip[inId]       = Box();
             generation[inId] += 1;
-            recycled[inId]    = 1;
+            recycled[inId] = 1;
             m_free.push_back(inId);
         }
 
@@ -163,10 +163,7 @@ namespace Chicane
                 std::remove_if(
                     display.items.begin(),
                     display.items.end(),
-                    [inId](const DrawItem& inItem)
-                    {
-                        return inItem.node == inId;
-                    }
+                    [inId](const DrawItem& inItem) { return inItem.node == inId; }
                 ),
                 display.items.end()
             );

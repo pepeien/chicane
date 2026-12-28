@@ -60,8 +60,7 @@ namespace Chicane
             }
 
             return !getAttribute(ON_CLICK_ATTRIBUTE_NAME).isEmpty() ||
-                   !getAttribute(ON_INPUT_ATTRIBUTE_NAME).isEmpty() ||
-                   !getAttribute(ON_DRAG_ATTRIBUTE_NAME).isEmpty();
+                   !getAttribute(ON_INPUT_ATTRIBUTE_NAME).isEmpty() || !getAttribute(ON_DRAG_ATTRIBUTE_NAME).isEmpty();
         }
 
         bool Component::onEvent(const WindowEvent&)

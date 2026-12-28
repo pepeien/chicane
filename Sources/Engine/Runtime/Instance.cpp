@@ -2310,8 +2310,7 @@ namespace Chicane
     }
 
     void Instance::importViewAssets(const std::shared_ptr<Grid::View>&)
-    {
-    }
+    {}
 
     template <typename T>
     static void visitLogical(Grid::Component* inNode, T&& inVisit)
@@ -2413,8 +2412,7 @@ namespace Chicane
     }
 
     void Instance::collectViewportSizes(
-        const std::shared_ptr<Grid::View>&                         inView,
-        std::map<String, std::pair<std::uint32_t, std::uint32_t>>& outSizes
+        const std::shared_ptr<Grid::View>& inView, std::map<String, std::pair<std::uint32_t, std::uint32_t>>& outSizes
     ) const
     {
         if (!inView)
@@ -2440,7 +2438,7 @@ namespace Chicane
                         target = Grid::Viewport::DEFAULT_TARGET;
                     }
 
-                    const Vec2 size = viewport->getSize();
+                    const Vec2 size  = viewport->getSize();
                     outSizes[target] = {
                         static_cast<std::uint32_t>(std::max(0.0f, std::round(size.x))),
                         static_cast<std::uint32_t>(std::max(0.0f, std::round(size.y)))
@@ -2460,8 +2458,8 @@ namespace Chicane
                 continue;
             }
 
-            const Grid::Box& box = frame.box[id];
-            String target = document.attr(id, "target");
+            const Grid::Box& box    = frame.box[id];
+            String           target = document.attr(id, "target");
             if (target.isEmpty())
             {
                 target = "Screen";

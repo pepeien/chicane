@@ -21,8 +21,8 @@ namespace Chicane
 
         inline bool operator==(const Quad& inLeft, const Quad& inRight)
         {
-            return inLeft.min == inRight.min && inLeft.max == inRight.max &&
-                   inLeft.color == inRight.color && inLeft.backdropBlur == inRight.backdropBlur;
+            return inLeft.min == inRight.min && inLeft.max == inRight.max && inLeft.color == inRight.color &&
+                   inLeft.backdropBlur == inRight.backdropBlur;
         }
     }
 }

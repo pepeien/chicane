@@ -20,14 +20,14 @@ namespace Chicane
     struct CHICANE_CORE ReflectionTypeInfo
     {
     public:
-        using TypeIdex       = std::optional<std::type_index>;
-        using Names          = ReflectionProperty::Names;
-        using Fields         = std::vector<ReflectionFieldInfo>;
-        using Methods        = std::vector<ReflectionTypeMethodInfo>;
-        using Constructor    = std::function<void*(std::vector<std::any>)>;
-        using Constructors   = std::vector<Constructor>;
-        using Stringifier    = std::function<String(const void*)>;
-        using AnyStringifier = std::function<String(const std::any&)>;
+        using TypeIdex         = std::optional<std::type_index>;
+        using Names            = ReflectionProperty::Names;
+        using Fields           = std::vector<ReflectionFieldInfo>;
+        using Methods          = std::vector<ReflectionTypeMethodInfo>;
+        using Constructor      = std::function<void*(std::vector<std::any>)>;
+        using Constructors     = std::vector<Constructor>;
+        using Stringifier      = std::function<String(const void*)>;
+        using AnyStringifier   = std::function<String(const std::any&)>;
         using AnyUnpacker      = std::function<const void*(const std::any&)>;
         using AnyPacker        = std::function<std::any(const void*)>;
         using Copier           = std::function<void(void*, const void*)>;
@@ -71,9 +71,7 @@ namespace Chicane
         {
             if constexpr (std::is_copy_constructible_v<T>)
             {
-                return [](void* inDest, const void* inSrc) {
-                    new (inDest) T(*static_cast<const T*>(inSrc));
-                };
+                return [](void* inDest, const void* inSrc) { new (inDest) T(*static_cast<const T*>(inSrc)); };
             }
             else
             {
@@ -85,9 +83,8 @@ namespace Chicane
         {
             if constexpr (std::is_copy_assignable_v<T>)
             {
-                return [](void* inDest, const void* inSrc) {
-                    *static_cast<T*>(inDest) = *static_cast<const T*>(inSrc);
-                };
+                return [](void* inDest, const void* inSrc)
+                { *static_cast<T*>(inDest) = *static_cast<const T*>(inSrc); };
             }
             else
             {

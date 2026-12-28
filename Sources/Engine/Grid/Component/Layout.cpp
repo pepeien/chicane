@@ -962,16 +962,16 @@ namespace Chicane
                 replayAnimations();
             }
 
-            const bool bWasAnimating = !m_animator.isIdle();
-            const bool bShouldTickAnimation =
-                bWasAnimating || bStyleRefreshed || !has(m_animationFlags, AnimatableFlags::AnimationReady) ||
-                has(m_animationFlags, AnimatableFlags::ReplayingAnimation);
+            const bool bWasAnimating        = !m_animator.isIdle();
+            const bool bShouldTickAnimation = bWasAnimating || bStyleRefreshed ||
+                                              !has(m_animationFlags, AnimatableFlags::AnimationReady) ||
+                                              has(m_animationFlags, AnimatableFlags::ReplayingAnimation);
 
             if (bShouldTickAnimation)
             {
                 tickAnimation(style, m_animationDelta);
 
-                const StylePropertyDirty dirty      = m_animator.getDirty();
+                const StylePropertyDirty dirty       = m_animator.getDirty();
                 const bool               bHasSubtree = has(dirty, StylePropertyDirty::Subtree);
 
                 if (bHasSubtree)

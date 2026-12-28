@@ -1070,7 +1070,7 @@ namespace Editor
     void HomeView::applyGizmo(const Chicane::String& inKind)
     {
         std::shared_ptr<Chicane::Scene> world = Tool::sInstance().getActiveWorld();
-        Scene* scene = dynamic_cast<Scene*>(world.get());
+        Scene*                          scene = dynamic_cast<Scene*>(world.get());
         if (!scene)
         {
             return;
@@ -1116,8 +1116,7 @@ namespace Editor
     }
 
     void HomeView::onSpawn(Chicane::String)
-    {
-    }
+    {}
 
     void HomeView::onViewportHover()
     {
@@ -1163,8 +1162,7 @@ namespace Editor
     }
 
     void HomeView::onAttributeCommit(Chicane::String, Chicane::String)
-    {
-    }
+    {}
 
     void HomeView::initMenus()
     {
@@ -1178,15 +1176,15 @@ namespace Editor
         level.children.push_back(create);
 
         HeaderMenuItem open = {};
-        open.label            = "Open";
-        open.shortcut         = "Ctrl+O";
-        open.action           = "onTrackOpen()";
+        open.label          = "Open";
+        open.shortcut       = "Ctrl+O";
+        open.action         = "onTrackOpen()";
         level.children.push_back(open);
 
         HeaderMenuItem save = {};
-        save.label            = "Save";
-        save.shortcut         = "Ctrl+S";
-        save.action           = "onTrackSave()";
+        save.label          = "Save";
+        save.shortcut       = "Ctrl+S";
+        save.action         = "onTrackSave()";
         level.children.push_back(save);
 
         HeaderMenuItem saveAs = {};
@@ -1195,7 +1193,7 @@ namespace Editor
         level.children.push_back(saveAs);
 
         HeaderMenuItem file = {};
-        file.label            = "File";
+        file.label          = "File";
         file.children.push_back(level);
         menus.push_back(file);
 

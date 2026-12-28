@@ -102,7 +102,7 @@ namespace Chicane
 
             static void pushColorValue(lua_State* inState, const Color::Rgba& inValue)
             {
-                std::array<char, 10> hex {};
+                std::array<char, 10> hex{};
                 std::snprintf(
                     hex.data(),
                     hex.size(),

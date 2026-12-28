@@ -35,11 +35,11 @@ namespace Chicane
             bool isLive() const;
             void configure(
                 const Chicane::Box::FontGlyph* inGlyph,
-                float                 inFontSize,
-                float                 inLetterSpacing,
-                const Color::Rgba&    inColor,
-                const Vec2&           inRelative,
-                float                 inAscender
+                float                          inFontSize,
+                float                          inLetterSpacing,
+                const Color::Rgba&             inColor,
+                const Vec2&                    inRelative,
+                float                          inAscender
             );
             void clear();
             float getAdvance() const;
@@ -49,9 +49,9 @@ namespace Chicane
 
         private:
             const Chicane::Box::FontGlyph* m_glyph;
-            float                 m_advance;
-            float                 m_dilation;
-            Vec2                  m_relative;
+            float                          m_advance;
+            float                          m_dilation;
+            Vec2                           m_relative;
         };
     }
 }

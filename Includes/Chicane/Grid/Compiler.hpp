@@ -16,11 +16,7 @@ namespace Chicane
     {
         CHICANE_GRID Template compileTemplate(const XmlNode& inNode);
         CHICANE_GRID NodeId instantiate(
-            Document&      outDocument,
-            Frame&         outFrame,
-            const Template& inTemplate,
-            NodeId         inParent,
-            bool           bInstance
+            Document& outDocument, Frame& outFrame, const Template& inTemplate, NodeId inParent, bool bInstance
         );
         CHICANE_GRID NodeId compile(Document& outDocument, Frame& outFrame, const XmlNode& inRoot);
         CHICANE_GRID void graftIcon(Document& outDocument, Frame& outFrame, NodeId inId);

@@ -308,8 +308,8 @@ namespace Chicane
                 return;
             }
 
-            const char* message = lua_tostring(m_state, -1);
-            const String body   = message ? message : "unknown error";
+            const char*  message = lua_tostring(m_state, -1);
+            const String body    = message ? message : "unknown error";
             if (inPrefix && inPrefix[0] != '\0')
             {
                 Log::error(String(inPrefix) + ": " + body);

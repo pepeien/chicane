@@ -16,14 +16,14 @@ namespace Chicane
     public:
         static constexpr std::uint32_t DEFAULT_DISPLAY = ~0u;
 
-        bool                  bIsHidden = false;
-        bool                  bIsChild  = false;
-        Vec<2, std::uint32_t> size      = Vec<2, std::uint32_t>(0);
-        Vec<2, std::uint32_t> position  = Vec<2, std::uint32_t>(0);
-        String                title     = "";
-        FileSystem::Path      icon      = "";
-        std::uint32_t         display   = DEFAULT_DISPLAY;
-        WindowType            type      = WindowType::Windowed;
-        WindowBackend         backend   = WindowBackend::Undefined;
+        bool                           bIsHidden = false;
+        bool                           bIsChild  = false;
+        Vec<2, std::uint32_t>          size      = Vec<2, std::uint32_t>(0);
+        Vec<2, std::uint32_t>          position  = Vec<2, std::uint32_t>(0);
+        String                         title     = "";
+        FileSystem::Path               icon      = "";
+        std::uint32_t                  display   = DEFAULT_DISPLAY;
+        WindowType                     type      = WindowType::Windowed;
+        WindowBackend                  backend   = WindowBackend::Undefined;
     };
 }

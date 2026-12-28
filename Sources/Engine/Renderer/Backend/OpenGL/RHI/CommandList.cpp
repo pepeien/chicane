@@ -310,8 +310,7 @@ namespace Chicane
             glBindVertexArray(m_pipeline->vao);
             applyPipelineState(m_pipeline->createInfo);
 
-            const bool bHasVertexBuffer =
-                static_cast<bool>(m_vertexBuffer && m_pipeline->createInfo.vertexStride > 0);
+            const bool bHasVertexBuffer = static_cast<bool>(m_vertexBuffer && m_pipeline->createInfo.vertexStride > 0);
 
             if (bHasVertexBuffer)
             {

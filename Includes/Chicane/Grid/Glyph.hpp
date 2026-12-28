@@ -11,7 +11,7 @@ namespace Chicane
         struct Glyph
         {
         public:
-            char32_t code    = 0;
+            char32_t code = 0;
 
             float    advance = 0.0f;
         };

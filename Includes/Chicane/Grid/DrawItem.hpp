@@ -13,13 +13,13 @@ namespace Chicane
         struct DrawItem
         {
         public:
-            std::uint32_t id         = 0;
-            DrawKind      kind       = DrawKind::Quad;
+            std::uint32_t id   = 0;
+            DrawKind      kind = DrawKind::Quad;
 
             NodeId        node       = InvalidNode;
             std::uint32_t generation = 0;
 
-            std::uint32_t payload    = 0;
+            std::uint32_t payload = 0;
         };
     }
 }

@@ -10,10 +10,10 @@ namespace Chicane
 
         namespace DirtyBit
         {
-            constexpr Dirty Bind       = 1 << 0;
-            constexpr Dirty Style      = 1 << 1;
-            constexpr Dirty Layout     = 1 << 2;
-            constexpr Dirty Paint      = 1 << 3;
+            constexpr Dirty Bind   = 1 << 0;
+            constexpr Dirty Style  = 1 << 1;
+            constexpr Dirty Layout = 1 << 2;
+            constexpr Dirty Paint  = 1 << 3;
 
             constexpr Dirty BindDesc   = 1 << 4;
             constexpr Dirty StyleDesc  = 1 << 5;

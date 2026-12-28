@@ -15,10 +15,7 @@ namespace Chicane
     namespace Grid
     {
         CHICANE_GRID void layout(
-            Document&                       outDocument,
-            Frame&                          outFrame,
-            NodeId                          inRoot,
-            const Chicane::Box::FontFamily* inFont
+            Document& outDocument, Frame& outFrame, NodeId inRoot, const Chicane::Box::FontFamily* inFont
         );
     }
 }

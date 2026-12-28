@@ -19,8 +19,6 @@ namespace Chicane
         );
         bool pushLiveAny(lua_State* inState, const std::any& inValue);
         bool pushLiveHandle(lua_State* inState, void* inHandle);
-        bool readLive(
-            lua_State* inState, int inIndex, const String& inTypeName, std::any& outValue, int& outConsumed
-        );
+        bool readLive(lua_State* inState, int inIndex, const String& inTypeName, std::any& outValue, int& outConsumed);
     }
 }

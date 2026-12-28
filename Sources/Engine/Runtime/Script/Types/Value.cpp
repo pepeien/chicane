@@ -284,9 +284,7 @@ namespace Chicane
             return true;
         }
 
-        bool readLive(
-            lua_State* inState, int inIndex, const String& inTypeName, std::any& outValue, int& outConsumed
-        )
+        bool readLive(lua_State* inState, int inIndex, const String& inTypeName, std::any& outValue, int& outConsumed)
         {
             const String name = stripQualifiers(inTypeName);
 

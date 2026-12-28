@@ -50,7 +50,7 @@ namespace Chicane
 
                 const String expr = String(source.substr(open + 2, close - (open + 2))).trim();
                 result += inDocument.lookup(inId, expr, inFrame).toStandard();
-                cursor  = close + 2;
+                cursor = close + 2;
             }
 
             return String(result);
@@ -63,9 +63,7 @@ namespace Chicane
                 return nullptr;
             }
 
-            return ReflectionTypeRegistry::sInstance().find(
-                *static_cast<const std::type_info*>(inDocument.hostType)
-            );
+            return ReflectionTypeRegistry::sInstance().find(*static_cast<const std::type_info*>(inDocument.hostType));
         }
 
         static ReflectionFieldAccessor hostCollection(const Document& inDocument, const String& inKey)
@@ -114,10 +112,10 @@ namespace Chicane
             std::size_t                    inIndex
         )
         {
-            const ReflectionFieldAccessor element = inCollection.getElement(inOwner, inIndex);
-            bool          bChanged = false;
-            String&       local    = outDocument.locals[inId][inVariable];
-            const String  next     = element.toString(inOwner);
+            const ReflectionFieldAccessor element  = inCollection.getElement(inOwner, inIndex);
+            bool                          bChanged = false;
+            String&                       local    = outDocument.locals[inId][inVariable];
+            const String                  next     = element.toString(inOwner);
             if (!(local == next))
             {
                 local    = next;
@@ -129,9 +127,7 @@ namespace Chicane
                 return bChanged;
             }
 
-            const ReflectionTypeInfo* type = ReflectionTypeRegistry::sInstance().find(
-                element.typeIndex.value()
-            );
+            const ReflectionTypeInfo* type = ReflectionTypeRegistry::sInstance().find(element.typeIndex.value());
             if (!type)
             {
                 return bChanged;
@@ -166,18 +162,16 @@ namespace Chicane
                 return;
             }
 
-            Repeat&      repeat     = found->second;
-            const String collection = resolve(outDocument, outFrame, inId, repeat.collection);
-            const String key        = collection.isEmpty() ? repeat.collection : collection;
-            const std::vector<String>* list = outDocument.list(key);
-            const HostList hostList = list ? HostList() : findCollection(outDocument, key);
-            const Log::List logs = (!list && !hostList.accessor.isValid() && key.equals("logs"))
-                                       ? Log::getLogs()
-                                       : Log::List();
-            const std::size_t count = list ? list->size()
-                                           : (hostList.accessor.isValid()
-                                                  ? hostList.accessor.getSize(hostList.instance)
-                                                  : logs.size());
+            Repeat&                    repeat     = found->second;
+            const String               collection = resolve(outDocument, outFrame, inId, repeat.collection);
+            const String               key        = collection.isEmpty() ? repeat.collection : collection;
+            const std::vector<String>* list       = outDocument.list(key);
+            const HostList             hostList   = list ? HostList() : findCollection(outDocument, key);
+            const Log::List logs =
+                (!list && !hostList.accessor.isValid() && key.equals("logs")) ? Log::getLogs() : Log::List();
+            const std::size_t count =
+                list ? list->size()
+                     : (hostList.accessor.isValid() ? hostList.accessor.getSize(hostList.instance) : logs.size());
 
             bool bStructural = false;
             while (repeat.instances.size() > count)
@@ -190,13 +184,7 @@ namespace Chicane
 
             while (repeat.instances.size() < count)
             {
-                const NodeId instance = instantiate(
-                    outDocument,
-                    outFrame,
-                    repeat.proto,
-                    inId,
-                    true
-                );
+                const NodeId instance = instantiate(outDocument, outFrame, repeat.proto, inId, true);
                 repeat.instances.push_back(instance);
                 bStructural = true;
             }
@@ -254,10 +242,7 @@ namespace Chicane
 
                 if (bChanged)
                 {
-                    outFrame.mark(
-                        instance,
-                        DirtyBit::Bind | DirtyBit::Style | DirtyBit::Layout | DirtyBit::Paint
-                    );
+                    outFrame.mark(instance, DirtyBit::Bind | DirtyBit::Style | DirtyBit::Layout | DirtyBit::Paint);
                 }
             }
         }
@@ -311,8 +296,7 @@ namespace Chicane
                 return false;
             }
 
-            const ReflectionTypeInfo* nested =
-                ReflectionTypeRegistry::sInstance().find(object.typeIndex.value());
+            const ReflectionTypeInfo* nested = ReflectionTypeRegistry::sInstance().find(object.typeIndex.value());
             if (!nested || nested->fields.empty())
             {
                 return false;
@@ -425,8 +409,7 @@ namespace Chicane
                     continue;
                 }
 
-                bool bVis = !outDocument.dirIf[id].isEmpty() ||
-                            !outDocument.attr(id, outDocument.isOpenKey).isEmpty();
+                bool bVis = !outDocument.dirIf[id].isEmpty() || !outDocument.attr(id, outDocument.isOpenKey).isEmpty();
                 for (const Watch& watch : outDocument.watches[id])
                 {
                     applyWatch(outDocument, outFrame, id, watch);

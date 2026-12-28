@@ -84,7 +84,7 @@ namespace Chicane
 
         static SimpleSelector parseSimple(const String& inPart)
         {
-            SimpleSelector selector;
+            SimpleSelector    selector;
             const std::string part = inPart.trim().toStandard();
             if (part.empty())
             {
@@ -94,8 +94,7 @@ namespace Chicane
             std::size_t index = 0;
             if (part[0] != '.' && part[0] != '#' && !isPseudoClass(part, 0))
             {
-                while (index < part.size() && part[index] != '.' && part[index] != '#' &&
-                       !isPseudoClass(part, index))
+                while (index < part.size() && part[index] != '.' && part[index] != '#' && !isPseudoClass(part, index))
                 {
                     ++index;
                 }
@@ -132,7 +131,7 @@ namespace Chicane
 
         static Selector parseSelector(const String& inSelector)
         {
-            Selector selector;
+            Selector                  selector;
             const std::vector<String> parts = inSelector.trim().split(" ");
             for (const String& part : parts)
             {
@@ -147,9 +146,7 @@ namespace Chicane
             return selector;
         }
 
-        static String substituteVars(
-            const String& inValue, const std::unordered_map<String, String>& inVariables
-        )
+        static String substituteVars(const String& inValue, const std::unordered_map<String, String>& inVariables)
         {
             const std::string& source = inValue.toStandard();
             std::string        result;
@@ -165,9 +162,8 @@ namespace Chicane
                 }
 
                 std::size_t end = index + 1;
-                while (end < source.size() &&
-                       (std::isalnum(static_cast<unsigned char>(source[end])) || source[end] == '_' ||
-                        source[end] == '-'))
+                while (end < source.size() && (std::isalnum(static_cast<unsigned char>(source[end])) ||
+                                               source[end] == '_' || source[end] == '-'))
                 {
                     ++end;
                 }
@@ -189,10 +185,10 @@ namespace Chicane
         }
 
         static void parseProperties(
-            const String&                                inBody,
-            std::unordered_map<String, String>&          outProperties,
-            const std::unordered_map<String, String>&    inVariables,
-            std::unordered_map<String, String>*          outVariables = nullptr
+            const String&                             inBody,
+            std::unordered_map<String, String>&       outProperties,
+            const std::unordered_map<String, String>& inVariables,
+            std::unordered_map<String, String>*       outVariables = nullptr
         )
         {
             const std::vector<String> statements = inBody.split(";");
@@ -279,13 +275,13 @@ namespace Chicane
         }
 
         static void parseRulesets(
-            const std::string&                     source,
-            std::size_t                            inStart,
-            std::size_t                            inEnd,
-            const String&                          inParent,
-            Program&                               outProgram,
-            std::uint32_t&                         outOrder,
-            std::unordered_map<String, String>     inVariables
+            const std::string&                 source,
+            std::size_t                        inStart,
+            std::size_t                        inEnd,
+            const String&                      inParent,
+            Program&                           outProgram,
+            std::uint32_t&                     outOrder,
+            std::unordered_map<String, String> inVariables
         )
         {
             std::size_t index = inStart;
@@ -331,15 +327,7 @@ namespace Chicane
                                 Program           inner;
                                 std::uint32_t     innerOrder = 0;
                                 const std::size_t bodyEnd    = index > bodyStart ? index - 1 : bodyStart;
-                                parseRulesets(
-                                    source,
-                                    bodyStart,
-                                    bodyEnd,
-                                    String(),
-                                    inner,
-                                    innerOrder,
-                                    inVariables
-                                );
+                                parseRulesets(source, bodyStart, bodyEnd, String(), inner, innerOrder, inVariables);
                                 for (const Rule& rule : inner.rules)
                                 {
                                     if (rule.selectors.empty() || rule.selectors[0].parts.empty())
@@ -360,8 +348,8 @@ namespace Chicane
                                     }
                                     else if (token.endsWith("%"))
                                     {
-                                        frame.offset = Xml::parseFloat(token.substr(0, token.size() - 1), 0.0f) /
-                                                       100.0f;
+                                        frame.offset =
+                                            Xml::parseFloat(token.substr(0, token.size() - 1), 0.0f) / 100.0f;
                                     }
                                     else
                                     {
@@ -376,9 +364,7 @@ namespace Chicane
                                     frames.begin(),
                                     frames.end(),
                                     [](const Keyframe& inLeft, const Keyframe& inRight)
-                                    {
-                                        return inLeft.offset < inRight.offset;
-                                    }
+                                    { return inLeft.offset < inRight.offset; }
                                 );
                             }
                         }
@@ -399,7 +385,7 @@ namespace Chicane
                 const std::size_t statement = source.find(';', index);
                 if (statement != std::string::npos && statement < open)
                 {
-                    const String decl = String(source.substr(index, statement - index)).trim();
+                    const String      decl  = String(source.substr(index, statement - index)).trim();
                     const std::size_t colon = decl.find(":");
                     if (colon != String::npos)
                     {
@@ -430,8 +416,8 @@ namespace Chicane
                     ++close;
                 }
 
-                const String header = String(source.substr(index, open - index));
-                const String body   = String(source.substr(open + 1, (close - 1) - (open + 1)));
+                const String              header    = String(source.substr(index, open - index));
+                const String              body      = String(source.substr(open + 1, (close - 1) - (open + 1)));
                 const std::vector<String> selectors = header.split(",");
                 for (const String& selector : selectors)
                 {
@@ -464,12 +450,10 @@ namespace Chicane
 
         Program Program::parse(const String& inSource)
         {
-            Program program;
+            Program           program;
             const std::string source = stripComments(inSource).toStandard();
             std::uint32_t     order  = 0;
-            parseRulesets(
-                source, 0, source.size(), String(), program, order, std::unordered_map<String, String>()
-            );
+            parseRulesets(source, 0, source.size(), String(), program, order, std::unordered_map<String, String>());
             program.rebuildIndex();
 
             return program;
@@ -502,7 +486,7 @@ namespace Chicane
                         continue;
                     }
 
-                    const SimpleSelector& last  = selector.parts.back();
+                    const SimpleSelector& last   = selector.parts.back();
                     bool                  bKeyed = false;
                     if (!last.tag.isEmpty() && !last.tag.equals("*"))
                     {
@@ -548,11 +532,7 @@ namespace Chicane
         }
 
         float resolveLength(
-            const Length& inLength,
-            float         inParent,
-            bool          bParentDefinite,
-            float         inFontSize,
-            const Vec2&   inViewport
+            const Length& inLength, float inParent, bool bParentDefinite, float inFontSize, const Vec2& inViewport
         )
         {
             if (inLength.isAuto())
@@ -560,9 +540,8 @@ namespace Chicane
                 return -1.0f;
             }
 
-            if (inLength.bCached && inLength.bCachedDefinite == bParentDefinite &&
-                inLength.parent == inParent && inLength.font == inFontSize &&
-                inLength.viewport == inViewport)
+            if (inLength.bCached && inLength.bCachedDefinite == bParentDefinite && inLength.parent == inParent &&
+                inLength.font == inFontSize && inLength.viewport == inViewport)
             {
                 return inLength.px;
             }
@@ -583,7 +562,7 @@ namespace Chicane
             size.setRootFontSize(Size::ROOT_FONT_SIZE);
             size.setRoot(inViewport);
             size.setParent(Vec2(inParent, inParent));
-            const float px = size.parse(inLength.source, SizeDirection::Horizontal);
+            const float px           = size.parse(inLength.source, SizeDirection::Horizontal);
             inLength.px              = px;
             inLength.parent          = inParent;
             inLength.font            = inFontSize;
@@ -687,9 +666,7 @@ namespace Chicane
             return inDocument.lookup(inId, path, inFrame);
         }
 
-        static String expandRefs(
-            const String& inValue, const Document& inDocument, const Frame& inFrame, NodeId inId
-        )
+        static String expandRefs(const String& inValue, const Document& inDocument, const Frame& inFrame, NodeId inId)
         {
             std::string result = inValue.toStandard();
             while (true)
@@ -720,9 +697,8 @@ namespace Chicane
                     ++close;
                 }
 
-                const std::string path = result.substr(at + 4, (close > at + 5 ? (close - 1) - (at + 4) : 0));
-                const String      resolved =
-                    resolveRefPath(inDocument, inFrame, inId, String(path).trim());
+                const std::string path     = result.substr(at + 4, (close > at + 5 ? (close - 1) - (at + 4) : 0));
+                const String      resolved = resolveRefPath(inDocument, inFrame, inId, String(path).trim());
                 result.replace(at, close - at, resolved.toStandard());
             }
 
@@ -832,15 +808,17 @@ namespace Chicane
             return true;
         }
 
-        static bool matchSelector(const Document& inDocument, const Frame& inFrame, NodeId inId, const Selector& inSelector)
+        static bool matchSelector(
+            const Document& inDocument, const Frame& inFrame, NodeId inId, const Selector& inSelector
+        )
         {
             if (inSelector.parts.empty())
             {
                 return false;
             }
 
-            NodeId      current = inId;
-            const int   last    = static_cast<int>(inSelector.parts.size()) - 1;
+            NodeId    current = inId;
+            const int last    = static_cast<int>(inSelector.parts.size()) - 1;
             if (!matchSimple(inDocument, inFrame, current, inSelector.parts[static_cast<std::size_t>(last)]))
             {
                 return false;
@@ -851,9 +829,7 @@ namespace Chicane
             {
                 bool bFound = false;
                 if (inId < inDocument.grafted.size() && inDocument.grafted[inId] != 0 &&
-                    matchSimple(
-                        inDocument, inFrame, inId, inSelector.parts[static_cast<std::size_t>(index)]
-                    ))
+                    matchSimple(inDocument, inFrame, inId, inSelector.parts[static_cast<std::size_t>(index)]))
                 {
                     bFound  = true;
                     current = inFrame.parent[inId];
@@ -861,9 +837,7 @@ namespace Chicane
 
                 while (!bFound && current != InvalidNode)
                 {
-                    if (matchSimple(
-                            inDocument, inFrame, current, inSelector.parts[static_cast<std::size_t>(index)]
-                        ))
+                    if (matchSimple(inDocument, inFrame, current, inSelector.parts[static_cast<std::size_t>(index)]))
                     {
                         bFound  = true;
                         current = inFrame.parent[current];
@@ -885,10 +859,10 @@ namespace Chicane
         static std::vector<Length> parseLengthList(const String& inValue)
         {
             std::vector<Length> values;
-            const std::string source = inValue.trim().toStandard();
+            const std::string   source = inValue.trim().toStandard();
             std::string         token;
             int                 depth = 0;
-            auto flush = [&]()
+            auto                flush = [&]()
             {
                 if (token.empty())
                 {
@@ -962,11 +936,7 @@ namespace Chicane
         }
 
         static void applyProperty(
-            Computed&     outStyle,
-            const String& inName,
-            const String& inValue,
-            float         inParentFont,
-            const Vec2&   inViewport
+            Computed& outStyle, const String& inName, const String& inValue, float inParentFont, const Vec2& inViewport
         )
         {
             const String value = inValue.trim().toLower();
@@ -1361,8 +1331,15 @@ namespace Chicane
                         continue;
                     }
 
-                    if (part.equals("normal", "reverse", "alternate", "alternate-reverse", "paused",
-                                    "running", "backwards"))
+                    if (part.equals(
+                            "normal",
+                            "reverse",
+                            "alternate",
+                            "alternate-reverse",
+                            "paused",
+                            "running",
+                            "backwards"
+                        ))
                     {
                         continue;
                     }
@@ -1382,8 +1359,7 @@ namespace Chicane
             {
                 outStyle.animationDuration = value.endsWith("ms")
                                                  ? Xml::parseFloat(value.substr(0, value.size() - 2), 0.0f)
-                                                 : Xml::parseFloat(value.substr(0, value.size() - 1), 0.0f) *
-                                                       1000.0f;
+                                                 : Xml::parseFloat(value.substr(0, value.size() - 1), 0.0f) * 1000.0f;
                 return;
             }
 
@@ -1423,16 +1399,11 @@ namespace Chicane
             }
         }
 
-        static Computed compute(
-            Document&     inDocument,
-            Frame&        inFrame,
-            NodeId        inId,
-            const Program& inProgram
-        )
+        static Computed compute(Document& inDocument, Frame& inFrame, NodeId inId, const Program& inProgram)
         {
-            Computed computed;
-            float    parentFont = computed.fontSize;
-            const NodeId owner = inFrame.parent[inId];
+            Computed     computed;
+            float        parentFont = computed.fontSize;
+            const NodeId owner      = inFrame.parent[inId];
             if (owner != InvalidNode)
             {
                 computed.color      = inFrame.style[owner].color;
@@ -1455,7 +1426,7 @@ namespace Chicane
 
             auto collectCandidates = [&](NodeId inNode, std::vector<std::uint32_t>& outIds)
             {
-                outIds = inProgram.universal;
+                outIds              = inProgram.universal;
                 const auto tagFound = inProgram.byTag.find(inDocument.tag[inNode]);
                 if (tagFound != inProgram.byTag.end())
                 {
@@ -1580,13 +1551,11 @@ namespace Chicane
                 const Computed next     = compute(outDocument, outFrame, inId, inProgram);
                 if (!(next == previous))
                 {
-                    Motion& motion = outFrame.motion[inId];
-                    const String   trans  = next.transitionProperty.toLower();
-                    const bool     bTrans = next.transitionDuration > 0.0f;
-                    const auto     covers = [&](const char* inName)
-                    {
-                        return bTrans && (trans.isEmpty() || trans.equals("all") || trans.contains(inName));
-                    };
+                    Motion&      motion = outFrame.motion[inId];
+                    const String trans  = next.transitionProperty.toLower();
+                    const bool   bTrans = next.transitionDuration > 0.0f;
+                    const auto   covers = [&](const char* inName)
+                    { return bTrans && (trans.isEmpty() || trans.equals("all") || trans.contains(inName)); };
                     if (covers("opacity") && next.opacity != previous.opacity)
                     {
                         motion.fromOpacity   = previous.opacity;
@@ -1596,9 +1565,9 @@ namespace Chicane
                     }
                     if (covers("background") && !(next.background == previous.background))
                     {
-                        motion.fromBg     = previous.background;
-                        motion.toBg       = next.background;
-                        motion.bTransBg   = true;
+                        motion.fromBg       = previous.background;
+                        motion.toBg         = next.background;
+                        motion.bTransBg     = true;
                         motion.transElapsed = 0.0f;
                     }
                     if (covers("color") && !(next.color == previous.color) && !trans.contains("background"))
@@ -1616,31 +1585,17 @@ namespace Chicane
 
                     outFrame.style[inId] = next;
                     outFrame.mark(inId, DirtyBit::Layout | DirtyBit::Paint);
-                    const bool bInherit = next.color != previous.color ||
-                                          next.fontSize != previous.fontSize ||
+                    const bool bInherit = next.color != previous.color || next.fontSize != previous.fontSize ||
                                           !(next.fontFamily == previous.fontFamily) ||
-                                          next.display != previous.display ||
-                                          next.zIndex != previous.zIndex;
+                                          next.display != previous.display || next.zIndex != previous.zIndex;
                     if (bInherit)
                     {
-                        outFrame.eachChild(
-                            inId,
-                            [&](NodeId child)
-                            {
-                                outFrame.mark(child, DirtyBit::Style);
-                            }
-                        );
+                        outFrame.eachChild(inId, [&](NodeId child) { outFrame.mark(child, DirtyBit::Style); });
                     }
                 }
             }
 
-            outFrame.eachChild(
-                inId,
-                [&](NodeId child)
-                {
-                    walkStyle(outDocument, outFrame, child, inProgram);
-                }
-            );
+            outFrame.eachChild(inId, [&](NodeId child) { walkStyle(outDocument, outFrame, child, inProgram); });
 
             outFrame.clear(inId, DirtyBit::Style | DirtyBit::StyleDesc);
         }
@@ -1715,7 +1670,7 @@ namespace Chicane
                 return previous->properties.at(inName);
             }
 
-            const float span = next->offset - previous->offset;
+            const float span  = next->offset - previous->offset;
             const float local = span <= 0.0f ? 1.0f : (inT - previous->offset) / span;
             if (inName.equals("opacity"))
             {
@@ -1739,7 +1694,7 @@ namespace Chicane
                 return false;
             }
 
-            const float ms = inDelta;
+            const float ms    = inDelta;
             bool        bBusy = false;
             for (NodeId id = 1; id < outFrame.size(); ++id)
             {
@@ -1748,9 +1703,9 @@ namespace Chicane
                     continue;
                 }
 
-                Computed&      style  = outFrame.style[id];
-                Motion& motion = outFrame.motion[id];
-                bool           bPaint = false;
+                Computed& style  = outFrame.style[id];
+                Motion&   motion = outFrame.motion[id];
+                bool      bPaint = false;
 
                 if (!style.animationName.isEmpty() && style.animationDuration > 0.0f)
                 {
@@ -1767,8 +1722,8 @@ namespace Chicane
                         }
                         else
                         {
-                            const float total = style.animationDuration *
-                                                static_cast<float>(std::max(1, style.animationIterations));
+                            const float total =
+                                style.animationDuration * static_cast<float>(std::max(1, style.animationIterations));
                             if (play >= total)
                             {
                                 t = style.bAnimationForwards ? 1.0f : 1.0f;
@@ -1790,8 +1745,7 @@ namespace Chicane
                         const String opacity = keyframeValue(found->second, t, "opacity");
                         if (!opacity.isEmpty())
                         {
-                            const float next =
-                                std::max(0.0f, std::min(1.0f, Xml::parseFloat(opacity, style.opacity)));
+                            const float next = std::max(0.0f, std::min(1.0f, Xml::parseFloat(opacity, style.opacity)));
                             if (next != style.opacity)
                             {
                                 style.opacity = next;
@@ -1812,13 +1766,11 @@ namespace Chicane
                     }
                 }
 
-                if (style.transitionDuration > 0.0f &&
-                    (motion.bTransOpacity || motion.bTransBg || motion.bTransColor))
+                if (style.transitionDuration > 0.0f && (motion.bTransOpacity || motion.bTransBg || motion.bTransColor))
                 {
                     motion.transElapsed += ms;
-                    const float t = easeInOut(
-                        std::max(0.0f, std::min(1.0f, motion.transElapsed / style.transitionDuration))
-                    );
+                    const float t =
+                        easeInOut(std::max(0.0f, std::min(1.0f, motion.transElapsed / style.transitionDuration)));
                     if (motion.bTransOpacity)
                     {
                         style.opacity = motion.fromOpacity + (motion.toOpacity - motion.fromOpacity) * t;

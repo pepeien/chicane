@@ -17,9 +17,9 @@ namespace Chicane
     {
         namespace Types
         {
-            using LivePushAny = bool (*)(lua_State* inState, const std::any& inValue);
+            using LivePushAny    = bool (*)(lua_State* inState, const std::any& inValue);
             using LivePushHandle = bool (*)(lua_State* inState, void* inHandle);
-            using LiveRead = bool (*)(
+            using LiveRead       = bool (*)(
                 lua_State* inState, int inIndex, const String& inTypeName, std::any& outValue, int& outConsumed
             );
 
@@ -31,9 +31,7 @@ namespace Chicane
                 lua_State* inState, int inIndex, const String& inTypeName, std::any& outValue, int& outConsumed
             );
 
-            CHICANE_CORE void pushCopy(
-                lua_State* inState, const void* inData, const ReflectionTypeInfo* inType
-            );
+            CHICANE_CORE void pushCopy(lua_State* inState, const void* inData, const ReflectionTypeInfo* inType);
             CHICANE_CORE bool isCopy(lua_State* inState, int inIndex, const ReflectionTypeInfo* inType);
             CHICANE_CORE bool readCopy(
                 lua_State* inState, int inIndex, const ReflectionTypeInfo* inType, void* outData
@@ -52,9 +50,7 @@ namespace Chicane
             CHICANE_CORE bool readValue(
                 lua_State* inState, int inIndex, const String& inTypeName, std::any& outValue, int& outConsumed
             );
-            inline bool readValue(
-                lua_State* inState, int inIndex, const String& inTypeName, std::any& outValue
-            )
+            inline bool readValue(lua_State* inState, int inIndex, const String& inTypeName, std::any& outValue)
             {
                 int consumed = 1;
 
@@ -76,7 +72,7 @@ namespace Chicane
             template <typename T>
             T checkValueCopy(lua_State* inState, int inIndex)
             {
-                T value {};
+                T value{};
                 if (!readCopy(inState, inIndex, ReflectionTypeRegistry::sInstance().find(typeid(T)), &value))
                 {
                     return T();

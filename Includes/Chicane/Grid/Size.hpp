@@ -45,10 +45,7 @@ namespace Chicane
             static constexpr inline const char    CALCULATION_OPERATOR_MUL = '*';
             static constexpr inline const char    CALCULATION_OPERATOR_DIV = '/';
             static inline const std::vector<char> CALCULATION_OPERATORS    = {
-                CALCULATION_OPERATOR_SUM,
-                CALCULATION_OPERATOR_SUB,
-                CALCULATION_OPERATOR_MUL,
-                CALCULATION_OPERATOR_DIV
+                CALCULATION_OPERATOR_SUM, CALCULATION_OPERATOR_SUB, CALCULATION_OPERATOR_MUL, CALCULATION_OPERATOR_DIV
             };
 
         public:
@@ -85,15 +82,15 @@ namespace Chicane
             float parseNumber(const String& inValue) const;
 
         private:
-            bool       m_bIsAbsolute  = false;
+            bool       m_bIsAbsolute = false;
 
             float      m_fontSize     = 0.0f;
             float      m_rootFontSize = ROOT_FONT_SIZE;
 
-            Vec2       m_root         = Vec2::sZero();
-            Vec2       m_parent       = Vec2::sZero();
+            Vec2       m_root   = Vec2::sZero();
+            Vec2       m_parent = Vec2::sZero();
 
-            TextParser m_textParser   = nullptr;
+            TextParser m_textParser = nullptr;
         };
     }
 }

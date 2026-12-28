@@ -100,12 +100,12 @@ namespace Chicane
 
             std::vector<FileSystem::Path>                                  extraDecals;
 
-            AttrKey                                                        idKey        = 0;
-            AttrKey                                                        classKey     = 0;
-            AttrKey                                                        styleKey     = 0;
-            AttrKey                                                        isOpenKey    = 0;
-            AttrKey                                                        onClickKey   = 0;
-            AttrKey                                                        targetKey    = 0;
+            AttrKey                                                        idKey      = 0;
+            AttrKey                                                        classKey   = 0;
+            AttrKey                                                        styleKey   = 0;
+            AttrKey                                                        isOpenKey  = 0;
+            AttrKey                                                        onClickKey = 0;
+            AttrKey                                                        targetKey  = 0;
 
         private:
             void resetNode(NodeId inId);

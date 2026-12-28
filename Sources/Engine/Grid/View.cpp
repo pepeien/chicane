@@ -99,15 +99,12 @@ namespace Chicane
 
         void View::load(const FileSystem::Path& inGrid, const FileSystem::Path& inDecal)
         {
-            XmlDocument xml          = Xml::load(inGrid);
+            XmlDocument            xml      = Xml::load(inGrid);
             const FileSystem::Path flagPath = inGrid.withExtension(".flag");
-            const String           flag     = FileSystem::exists(flagPath) ? FileSystem::readString(flagPath)
-                                                                           : String();
+            const String           flag = FileSystem::exists(flagPath) ? FileSystem::readString(flagPath) : String();
 
             reset();
-            m_program             = Program::parse(
-                FileSystem::exists(inDecal) ? FileSystem::readString(inDecal) : String()
-            );
+            m_program = Program::parse(FileSystem::exists(inDecal) ? FileSystem::readString(inDecal) : String());
             m_document.flagSource = flag;
             compileRoot(xml.getFirstChild());
 
@@ -132,23 +129,18 @@ namespace Chicane
 
         void View::import(const FileSystem::Path& inGrid, const FileSystem::Path& inDecal)
         {
-            XmlDocument xml          = Xml::load(inGrid);
+            XmlDocument            xml      = Xml::load(inGrid);
             const FileSystem::Path flagPath = inGrid.withExtension(".flag");
-            const String           flag     = FileSystem::exists(flagPath) ? FileSystem::readString(flagPath)
-                                                                           : String();
+            const String           flag = FileSystem::exists(flagPath) ? FileSystem::readString(flagPath) : String();
 
             reset();
-            m_program             = Program::parse(
-                FileSystem::exists(inDecal) ? FileSystem::readString(inDecal) : String()
-            );
+            m_program = Program::parse(FileSystem::exists(inDecal) ? FileSystem::readString(inDecal) : String());
             m_document.flagSource = flag;
             build(xml.getFirstChild(), inDecal);
             rebuildRoutes();
         }
 
-        void View::include(
-            const String& inTag, const FileSystem::Path& inGrid, const FileSystem::Path& inDecal
-        )
+        void View::include(const String& inTag, const FileSystem::Path& inGrid, const FileSystem::Path& inDecal)
         {
             Document::registerInclude(inTag, inGrid, inDecal);
         }
@@ -368,8 +360,7 @@ namespace Chicane
         }
 
         void View::onTick(float)
-        {
-        }
+        {}
 
         void View::pumpEvents()
         {
@@ -378,8 +369,8 @@ namespace Chicane
                 return;
             }
 
-            ViewInputQueue& queue = *m_ui.inputs;
-            std::size_t     read  = queue.read.load(std::memory_order_relaxed);
+            ViewInputQueue&   queue = *m_ui.inputs;
+            std::size_t       read  = queue.read.load(std::memory_order_relaxed);
             const std::size_t write = queue.write.load(std::memory_order_acquire);
 
             std::size_t lastMotion = static_cast<std::size_t>(-1);
@@ -468,9 +459,8 @@ namespace Chicane
                 return;
             }
 
-            const ReflectionTypeInfo* type = ReflectionTypeRegistry::sInstance().find(
-                *static_cast<const std::type_info*>(m_document.hostType)
-            );
+            const ReflectionTypeInfo* type =
+                ReflectionTypeRegistry::sInstance().find(*static_cast<const std::type_info*>(m_document.hostType));
             if (!type)
             {
                 return;
@@ -530,9 +520,8 @@ namespace Chicane
                         return;
                     }
 
-                    if (hit == InvalidNode ||
-                        (childHit < m_frame.style.size() && hit < m_frame.style.size() &&
-                         m_frame.style[childHit].zIndex >= m_frame.style[hit].zIndex))
+                    if (hit == InvalidNode || (childHit < m_frame.style.size() && hit < m_frame.style.size() &&
+                                               m_frame.style[childHit].zIndex >= m_frame.style[hit].zIndex))
                     {
                         hit = childHit;
                     }
@@ -611,7 +600,7 @@ namespace Chicane
 
             if (hasChildren())
             {
-                Component* best = nullptr;
+                Component*              best = nullptr;
                 std::vector<Component*> stack;
                 stack.push_back(const_cast<View*>(this));
 
@@ -721,10 +710,10 @@ namespace Chicane
 
             if (inEvent.type == WindowEventType::MouseMotion)
             {
-                const auto& event = *static_cast<const Input::MouseMotionEvent*>(inEvent.data);
-                m_pointer               = event.location;
-                const NodeId previous   = m_hovered;
-                m_hovered               = hitTest(m_root, m_pointer);
+                const auto& event     = *static_cast<const Input::MouseMotionEvent*>(inEvent.data);
+                m_pointer             = event.location;
+                const NodeId previous = m_hovered;
+                m_hovered             = hitTest(m_root, m_pointer);
                 if (previous != m_hovered)
                 {
                     auto markChain = [&](NodeId inId)
@@ -734,6 +723,7 @@ namespace Chicane
                             m_frame.mark(id, DirtyBit::Style);
                         }
                     };
+
                     markChain(previous);
                     markChain(m_hovered);
                 }
@@ -772,8 +762,7 @@ namespace Chicane
         }
 
         void View::enqueueFromScene(const Script::Event&)
-        {
-        }
+        {}
 
         void View::setAdvanceTicks(bool bInAdvanceTicks)
         {
@@ -826,12 +815,15 @@ namespace Chicane
         void View::navigate(const String& inPath)
         {
             m_route = inPath;
+
             rebuildRoutes();
+
             if (hasChildren())
             {
                 markStyleDirtySubtree();
                 markLayoutDirtySubtree();
             }
+
             if (m_root != InvalidNode)
             {
                 m_frame.mark(m_root, DirtyBit::All);
@@ -905,9 +897,7 @@ namespace Chicane
                 }
 
                 const std::size_t extraStart = m_document.extraDecals.size();
-                instantiate(
-                    m_document, m_frame, compileTemplate(xml.getFirstChild()), id, false
-                );
+                instantiate(m_document, m_frame, compileTemplate(xml.getFirstChild()), id, false);
 
                 mergeDecal(route->file.withExtension(".decal"));
                 for (std::size_t extra = extraStart; extra < m_document.extraDecals.size(); ++extra)
@@ -960,23 +950,34 @@ namespace Chicane
                 {
                 case WindowEventType::MouseMotion:
                     stored.motion = *static_cast<const Input::MouseMotionEvent*>(inEvent.data);
-                    m_pointer     = stored.motion.location;
+
+                    m_pointer = stored.motion.location;
+
                     break;
+
                 case WindowEventType::MouseButtonDown:
                 case WindowEventType::MouseButtonUp:
                     stored.button = *static_cast<const Input::MouseButtonEvent*>(inEvent.data);
-                    m_pointer     = stored.button.location;
+
+                    m_pointer = stored.button.location;
+
                     break;
                 case WindowEventType::MouseWheel:
                     stored.wheel = *static_cast<const Input::MouseWheelEvent*>(inEvent.data);
+
                     break;
+
                 case WindowEventType::KeyDown:
                 case WindowEventType::KeyUp:
                     stored.keyboard = *static_cast<const Input::KeyboardEvent*>(inEvent.data);
+
                     break;
+
                 case WindowEventType::TextInput:
                     stored.text = *static_cast<const Input::TextEvent*>(inEvent.data);
+
                     break;
+
                 default:
                     break;
                 }
@@ -991,6 +992,7 @@ namespace Chicane
                 if (last.type == WindowEventType::MouseMotion)
                 {
                     last = stored;
+
                     return;
                 }
             }
@@ -1008,29 +1010,43 @@ namespace Chicane
         {
             WindowEvent event;
             event.type = inEvent.type;
+
             switch (inEvent.type)
             {
             case WindowEventType::MouseMotion:
                 event.data = const_cast<Input::MouseMotionEvent*>(&inEvent.motion);
-                m_pointer  = inEvent.motion.location;
+
+                m_pointer = inEvent.motion.location;
+
                 break;
+
             case WindowEventType::MouseButtonDown:
             case WindowEventType::MouseButtonUp:
                 event.data = const_cast<Input::MouseButtonEvent*>(&inEvent.button);
-                m_pointer  = inEvent.button.location;
+
+                m_pointer = inEvent.button.location;
+
                 break;
+
             case WindowEventType::MouseWheel:
                 event.data = const_cast<Input::MouseWheelEvent*>(&inEvent.wheel);
+
                 break;
+
             case WindowEventType::KeyDown:
             case WindowEventType::KeyUp:
                 event.data = const_cast<Input::KeyboardEvent*>(&inEvent.keyboard);
+
                 break;
+
             case WindowEventType::TextInput:
                 event.data = const_cast<Input::TextEvent*>(&inEvent.text);
+
                 break;
+
             default:
                 event.data = nullptr;
+
                 break;
             }
 
@@ -1045,6 +1061,7 @@ namespace Chicane
                     }
 
                     m_ui.hovered = hit;
+
                     if (m_ui.hovered)
                     {
                         m_ui.hovered->setHovered(true);
@@ -1057,8 +1074,8 @@ namespace Chicane
 
             if (inEvent.type == WindowEventType::MouseButtonDown)
             {
-                Component* hit      = Container::getHitAt(m_pointer);
-                const bool bIsLeft  = inEvent.button.button == Input::MouseButton::Left;
+                Component* hit     = Container::getHitAt(m_pointer);
+                const bool bIsLeft = inEvent.button.button == Input::MouseButton::Left;
 
                 if (bIsLeft)
                 {
@@ -1102,13 +1119,16 @@ namespace Chicane
                     !(Container::getSize() == m_frame.viewport))
                 {
                     Container::setSize(m_frame.viewport);
+
                     markLayoutDirty();
                 }
 
                 Container::tick(m_bAdvanceTicks ? m_tickDelta : 0.0f);
 
                 ComponentPaintContext context;
+
                 paint(context);
+
                 if (Container::consumeCommandsDirty())
                 {
                     m_bDisplayDirty = true;
@@ -1146,8 +1166,10 @@ namespace Chicane
                         m_frame.mark(id, DirtyBit::Style);
                     }
                 };
+
                 markChain(m_frame.hovered);
                 markChain(m_hovered);
+
                 m_frame.hovered = m_hovered;
             }
 
@@ -1155,8 +1177,8 @@ namespace Chicane
             restyle(m_document, m_frame, m_program, m_root);
             animate(m_frame, m_program, m_root, m_tickDelta);
             layout(m_document, m_frame, m_root, family);
-            if ((m_frame.dirty[m_root] & (DirtyBit::Paint | DirtyBit::PaintDesc)) != 0 ||
-                m_frame.bDisplayMutated)
+
+            if ((m_frame.dirty[m_root] & (DirtyBit::Paint | DirtyBit::PaintDesc)) != 0 || m_frame.bDisplayMutated)
             {
                 if (Grid::paint(m_document, m_frame, m_root))
                 {

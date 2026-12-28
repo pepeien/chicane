@@ -179,8 +179,8 @@ namespace Chicane
             {
                 setFlag(ComponentDirty::Paint, false);
 
-                m_draw.position = getTranslation() - inContext.scroll;
-                m_draw.opacity  = inContext.opacity * style.opacity.get();
+                m_draw.position   = getTranslation() - inContext.scroll;
+                m_draw.opacity    = inContext.opacity * style.opacity.get();
                 const float layer = style.isPosition(StylePosition::Absolute) ? 1.0f : 0.0f;
                 m_draw.depth      = isRoot() ? 0.0f : inContext.depth + style.zIndex.get() + layer + 0.1f;
 
@@ -374,8 +374,7 @@ namespace Chicane
 
             auto consider = [&](Component* candidate)
             {
-                if (!candidate || !candidate->isHitTarget() || !candidate->isDisplayable() ||
-                    candidate->isCulled())
+                if (!candidate || !candidate->isHitTarget() || !candidate->isDisplayable() || candidate->isCulled())
                 {
                     return;
                 }
@@ -410,8 +409,7 @@ namespace Chicane
                 for (auto it = children.rbegin(); it != children.rend(); it++)
                 {
                     Component* child = *it;
-                    if (!child || !child->isHitTarget() || !child->isDisplayable() ||
-                        !visited.insert(child).second)
+                    if (!child || !child->isHitTarget() || !child->isDisplayable() || !visited.insert(child).second)
                     {
                         continue;
                     }

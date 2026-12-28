@@ -131,9 +131,8 @@ namespace Chicane
         static Color::Rgba withOpacity(const Color::Rgba& inColor, float inOpacity)
         {
             Color::Rgba color = inColor;
-            color.a           = static_cast<std::uint8_t>(
-                std::max(0.0f, std::min(255.0f, static_cast<float>(inColor.a) * inOpacity))
-            );
+            color.a =
+                static_cast<std::uint8_t>(std::max(0.0f, std::min(255.0f, static_cast<float>(inColor.a) * inOpacity)));
             return color;
         }
 
@@ -155,21 +154,19 @@ namespace Chicane
                 return bQuad || bGlyph;
             }
 
-            const float     opacity = inOpacity * style.opacity;
-            bool            bChanged = false;
-            const Box&      box      = outFrame.box[inId];
-            const String&   tag       = inDocument.tag[inId];
-            const bool      bViewport = tag.equals("Viewport");
-            const bool      bIcon     = tag.equals("Icon", "Svg") || tag.endsWith("Logo");
-            const bool      bBorder =
-                style.borderTop > 0.0f || style.borderRight > 0.0f || style.borderBottom > 0.0f ||
-                style.borderLeft > 0.0f;
-            const Color::Rgba fill   = bViewport ? Color::Rgba(255, 255, 255, 255)
-                                     : (bIcon && !Color::isVisible(style.background)
-                                            ? withOpacity(style.color, opacity)
-                                            : withOpacity(style.background, opacity));
-            if (opacity > 0.0f &&
-                (bViewport || bBorder || Color::isVisible(fill) || style.backdropBlur > 0.0f))
+            const float   opacity   = inOpacity * style.opacity;
+            bool          bChanged  = false;
+            const Box&    box       = outFrame.box[inId];
+            const String& tag       = inDocument.tag[inId];
+            const bool    bViewport = tag.equals("Viewport");
+            const bool    bIcon     = tag.equals("Icon", "Svg") || tag.endsWith("Logo");
+            const bool    bBorder   = style.borderTop > 0.0f || style.borderRight > 0.0f || style.borderBottom > 0.0f ||
+                                 style.borderLeft > 0.0f;
+            const Color::Rgba fill =
+                bViewport ? Color::Rgba(255, 255, 255, 255)
+                          : (bIcon && !Color::isVisible(style.background) ? withOpacity(style.color, opacity)
+                                                                          : withOpacity(style.background, opacity));
+            if (opacity > 0.0f && (bViewport || bBorder || Color::isVisible(fill) || style.backdropBlur > 0.0f))
             {
                 Quad quad;
                 quad.min          = Vec2(box.x, box.y);
@@ -227,21 +224,13 @@ namespace Chicane
 
             bool bChanged = hideQuad(outFrame, inId);
             bChanged      = hideGlyph(outFrame, inId) || bChanged;
-            outFrame.eachChild(
-                inId,
-                [&](NodeId child)
-                {
-                    bChanged = hideTree(outFrame, child) || bChanged;
-                }
-            );
+            outFrame.eachChild(inId, [&](NodeId child) { bChanged = hideTree(outFrame, child) || bChanged; });
             outFrame.clear(inId, DirtyBit::Paint | DirtyBit::PaintDesc);
 
             return bChanged;
         }
 
-        static bool walkPaint(
-            Document& inDocument, Frame& outFrame, NodeId inId, float inOpacity, bool bForce = false
-        )
+        static bool walkPaint(Document& inDocument, Frame& outFrame, NodeId inId, float inOpacity, bool bForce = false)
         {
             if (!outFrame.alive(inId))
             {
@@ -259,7 +248,7 @@ namespace Chicane
                 return hideTree(outFrame, inId);
             }
 
-            const float opacity = inOpacity * outFrame.style[inId].opacity;
+            const float opacity  = inOpacity * outFrame.style[inId].opacity;
             bool        bChanged = false;
             const bool  bSelf    = bForce || (flags & DirtyBit::Paint) != 0;
             if (bSelf)
@@ -271,10 +260,7 @@ namespace Chicane
             {
                 outFrame.eachChild(
                     inId,
-                    [&](NodeId child)
-                    {
-                        bChanged = walkPaint(inDocument, outFrame, child, opacity, bSelf) || bChanged;
-                    }
+                    [&](NodeId child) { bChanged = walkPaint(inDocument, outFrame, child, opacity, bSelf) || bChanged; }
                 );
             }
 
@@ -289,13 +275,12 @@ namespace Chicane
                 return false;
             }
 
-            if ((outFrame.dirty[inRoot] & (DirtyBit::Paint | DirtyBit::PaintDesc)) == 0 &&
-                !outFrame.bDisplayMutated)
+            if ((outFrame.dirty[inRoot] & (DirtyBit::Paint | DirtyBit::PaintDesc)) == 0 && !outFrame.bDisplayMutated)
             {
                 return false;
             }
 
-            bool bChanged = outFrame.bDisplayMutated;
+            bool bChanged            = outFrame.bDisplayMutated;
             outFrame.bDisplayMutated = false;
             if ((outFrame.dirty[inRoot] & (DirtyBit::Paint | DirtyBit::PaintDesc)) != 0)
             {
@@ -308,9 +293,7 @@ namespace Chicane
                     outFrame.display.items.begin(),
                     outFrame.display.items.end(),
                     [&](const DrawItem& inLeft, const DrawItem& inRight)
-                    {
-                        return outFrame.style[inLeft.node].zIndex < outFrame.style[inRight.node].zIndex;
-                    }
+                    { return outFrame.style[inLeft.node].zIndex < outFrame.style[inRight.node].zIndex; }
                 );
             }
 

@@ -135,7 +135,7 @@ namespace Chicane
             dirIf[inId]     = String();
             glyphs[inId]    = GlyphRun();
             watches[inId].clear();
-            grafted[inId]   = 0;
+            grafted[inId] = 0;
             repeats.erase(inId);
             locals.erase(inId);
         }
@@ -164,20 +164,14 @@ namespace Chicane
                 return;
             }
 
-            std::vector<NodeId> pending = { inId };
+            std::vector<NodeId> pending = {inId};
             std::vector<NodeId> order;
             while (!pending.empty())
             {
                 const NodeId current = pending.back();
                 pending.pop_back();
                 order.push_back(current);
-                outFrame.eachChild(
-                    current,
-                    [&](NodeId child)
-                    {
-                        pending.push_back(child);
-                    }
-                );
+                outFrame.eachChild(current, [&](NodeId child) { pending.push_back(child); });
             }
 
             for (NodeId node : order)
@@ -251,9 +245,8 @@ namespace Chicane
 
             if (hostInstance && hostType)
             {
-                const ReflectionTypeInfo* type = ReflectionTypeRegistry::sInstance().find(
-                    *static_cast<const std::type_info*>(hostType)
-                );
+                const ReflectionTypeInfo* type =
+                    ReflectionTypeRegistry::sInstance().find(*static_cast<const std::type_info*>(hostType));
                 if (type)
                 {
                     const ReflectionFieldAccessor accessor = type->resolve(inKey);
@@ -404,7 +397,7 @@ namespace Chicane
                     return;
                 }
 
-                ioList.push_back(Attr { inKey, inValue });
+                ioList.push_back(Attr{inKey, inValue});
             };
 
             write(boundAttrs[inId]);
@@ -435,8 +428,8 @@ namespace Chicane
             for (const auto& pair : inAttrs)
             {
                 const AttrKey key = intern(pair.first);
-                rawAttrs[inId].push_back(Attr { key, pair.second });
-                boundAttrs[inId].push_back(Attr { key, pair.second });
+                rawAttrs[inId].push_back(Attr{key, pair.second});
+                boundAttrs[inId].push_back(Attr{key, pair.second});
                 if (key == classKey)
                 {
                     className[inId] = pair.second;
@@ -460,7 +453,7 @@ namespace Chicane
                 watchNodes.push_back(inId);
             }
 
-            watches[inId].push_back(Watch { inSlot, inKey, inSource });
+            watches[inId].push_back(Watch{inSlot, inKey, inSource});
         }
 
         bool Document::hasClass(NodeId inId, const String& inClass) const
@@ -495,7 +488,7 @@ namespace Chicane
                 return;
             }
 
-            String next;
+            String                    next;
             const std::vector<String> parts = className[inId].split(" ");
             for (const String& part : parts)
             {

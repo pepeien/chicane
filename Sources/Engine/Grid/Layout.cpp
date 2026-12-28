@@ -30,10 +30,7 @@ namespace Chicane
         }
 
         static void measureGlyphs(
-            GlyphRun&                       outRun,
-            const String&                   inText,
-            float                           inFontSize,
-            const Chicane::Box::FontFamily* inFont
+            GlyphRun& outRun, const String& inText, float inFontSize, const Chicane::Box::FontFamily* inFont
         )
         {
             outRun.text     = inText;
@@ -82,10 +79,7 @@ namespace Chicane
         }
 
         static void collectVisual(
-            const Document&      inDocument,
-            const Frame&         inFrame,
-            NodeId               inId,
-            std::vector<NodeId>& outNodes
+            const Document& inDocument, const Frame& inFrame, NodeId inId, std::vector<NodeId>& outNodes
         )
         {
             inFrame.eachChild(
@@ -128,20 +122,14 @@ namespace Chicane
             }
 
             outFrame.mark(inId, DirtyBit::Paint);
-            outFrame.eachChild(
-                inId,
-                [&](NodeId child)
-                {
-                    shiftTree(outFrame, child, inX, inY);
-                }
-            );
+            outFrame.eachChild(inId, [&](NodeId child) { shiftTree(outFrame, child, inX, inY); });
         }
 
         static Box paddingBox(const Frame& inFrame, NodeId inId)
         {
             if (inId == InvalidNode || !inFrame.alive(inId))
             {
-                return Box { 0.0f, 0.0f, inFrame.viewport.x, inFrame.viewport.y };
+                return Box{0.0f, 0.0f, inFrame.viewport.x, inFrame.viewport.y};
             }
 
             const Box&      box      = inFrame.box[inId];
@@ -152,7 +140,7 @@ namespace Chicane
             const float     padT     = resolved(style.padding.top, box.h, true, fontSize, true, inFrame.viewport);
             const float     padB     = resolved(style.padding.bottom, box.h, true, fontSize, true, inFrame.viewport);
 
-            return Box {
+            return Box{
                 box.x + padL,
                 box.y + padT,
                 (std::max)(0.0f, box.w - padL - padR),
@@ -174,10 +162,7 @@ namespace Chicane
         );
 
         static void applyAutoStartMargins(
-            Frame&                     outFrame,
-            const std::vector<NodeId>& inChildren,
-            bool                       bColumn,
-            float                      inRoom
+            Frame& outFrame, const std::vector<NodeId>& inChildren, bool bColumn, float inRoom
         )
         {
             if (inRoom <= 0.0f)
@@ -188,10 +173,8 @@ namespace Chicane
             int autoCount = 0;
             for (NodeId child : inChildren)
             {
-                const Length& start = bColumn ? outFrame.style[child].margin.top
-                                              : outFrame.style[child].margin.left;
-                const Length& end   = bColumn ? outFrame.style[child].margin.bottom
-                                              : outFrame.style[child].margin.right;
+                const Length& start = bColumn ? outFrame.style[child].margin.top : outFrame.style[child].margin.left;
+                const Length& end = bColumn ? outFrame.style[child].margin.bottom : outFrame.style[child].margin.right;
                 if (start.isAuto())
                 {
                     ++autoCount;
@@ -211,10 +194,8 @@ namespace Chicane
             float       injected = 0.0f;
             for (NodeId child : inChildren)
             {
-                const Length& start = bColumn ? outFrame.style[child].margin.top
-                                              : outFrame.style[child].margin.left;
-                const Length& end   = bColumn ? outFrame.style[child].margin.bottom
-                                              : outFrame.style[child].margin.right;
+                const Length& start = bColumn ? outFrame.style[child].margin.top : outFrame.style[child].margin.left;
+                const Length& end = bColumn ? outFrame.style[child].margin.bottom : outFrame.style[child].margin.right;
                 if (start.isAuto())
                 {
                     injected += share;
@@ -359,41 +340,39 @@ namespace Chicane
             const Computed& style    = outFrame.style[inId];
             const float     fontSize = style.fontSize;
             const Vec2&     viewport = outFrame.viewport;
-            const float     insetL   = style.left.isAuto()
-                                           ? -1.0f
-                                           : resolved(style.left, inInner.w, true, fontSize, true, viewport);
-            const float     insetR   = style.right.isAuto()
-                                           ? -1.0f
-                                           : resolved(style.right, inInner.w, true, fontSize, true, viewport);
-            const float     insetT   = style.top.isAuto()
-                                           ? -1.0f
-                                           : resolved(style.top, inInner.h, true, fontSize, true, viewport);
-            const float     insetB   = style.bottom.isAuto()
-                                           ? -1.0f
-                                           : resolved(style.bottom, inInner.h, true, fontSize, true, viewport);
-            const float     mL = style.margin.left.isAuto()
-                                     ? 0.0f
-                                     : resolved(style.margin.left, inInner.w, true, fontSize, true, viewport, false);
-            const float     mR = style.margin.right.isAuto()
-                                     ? 0.0f
-                                     : resolved(style.margin.right, inInner.w, true, fontSize, true, viewport, false);
-            const float     mT = style.margin.top.isAuto()
-                                     ? 0.0f
-                                     : resolved(style.margin.top, inInner.h, true, fontSize, true, viewport, false);
-            const float     mB = style.margin.bottom.isAuto()
-                                     ? 0.0f
-                                     : resolved(style.margin.bottom, inInner.h, true, fontSize, true, viewport, false);
+            const float     insetL =
+                style.left.isAuto() ? -1.0f : resolved(style.left, inInner.w, true, fontSize, true, viewport);
+            const float insetR =
+                style.right.isAuto() ? -1.0f : resolved(style.right, inInner.w, true, fontSize, true, viewport);
+            const float insetT =
+                style.top.isAuto() ? -1.0f : resolved(style.top, inInner.h, true, fontSize, true, viewport);
+            const float insetB =
+                style.bottom.isAuto() ? -1.0f : resolved(style.bottom, inInner.h, true, fontSize, true, viewport);
+            const float mL = style.margin.left.isAuto()
+                                 ? 0.0f
+                                 : resolved(style.margin.left, inInner.w, true, fontSize, true, viewport, false);
+            const float mR = style.margin.right.isAuto()
+                                 ? 0.0f
+                                 : resolved(style.margin.right, inInner.w, true, fontSize, true, viewport, false);
+            const float mT = style.margin.top.isAuto()
+                                 ? 0.0f
+                                 : resolved(style.margin.top, inInner.h, true, fontSize, true, viewport, false);
+            const float mB = style.margin.bottom.isAuto()
+                                 ? 0.0f
+                                 : resolved(style.margin.bottom, inInner.h, true, fontSize, true, viewport, false);
 
             const bool  bFillW = insetL >= 0.0f && insetR >= 0.0f && style.width.isAuto();
             const bool  bFillH = insetT >= 0.0f && insetB >= 0.0f && style.height.isAuto();
             const float x      = inInner.x + (insetL >= 0.0f ? insetL : 0.0f);
             const float y      = inInner.y + (insetT >= 0.0f ? insetT : 0.0f);
-            const float passW  = bFillW ? (std::max)(0.0f, inInner.w - (insetL >= 0.0f ? insetL : 0.0f) -
-                                                              (insetR >= 0.0f ? insetR : 0.0f))
-                                        : inInner.w;
-            const float passH  = bFillH ? (std::max)(0.0f, inInner.h - (insetT >= 0.0f ? insetT : 0.0f) -
-                                                              (insetB >= 0.0f ? insetB : 0.0f))
-                                        : inInner.h;
+            const float passW =
+                bFillW
+                    ? (std::max)(0.0f, inInner.w - (insetL >= 0.0f ? insetL : 0.0f) - (insetR >= 0.0f ? insetR : 0.0f))
+                    : inInner.w;
+            const float passH =
+                bFillH
+                    ? (std::max)(0.0f, inInner.h - (insetT >= 0.0f ? insetT : 0.0f) - (insetB >= 0.0f ? insetB : 0.0f))
+                    : inInner.h;
 
             layoutNode(
                 outDocument,
@@ -409,12 +388,12 @@ namespace Chicane
             );
 
             const Box&  box       = outFrame.box[inId];
-            const float leftoverW = (std::max)(0.0f, inInner.w - mL - mR - box.w -
-                                                         (insetL >= 0.0f ? insetL : 0.0f) -
-                                                         (insetR >= 0.0f ? insetR : 0.0f));
-            const float leftoverH = (std::max)(0.0f, inInner.h - mT - mB - box.h -
-                                                         (insetT >= 0.0f ? insetT : 0.0f) -
-                                                         (insetB >= 0.0f ? insetB : 0.0f));
+            const float leftoverW = (std::max)(0.0f,
+                                               inInner.w - mL - mR - box.w - (insetL >= 0.0f ? insetL : 0.0f) -
+                                                   (insetR >= 0.0f ? insetR : 0.0f));
+            const float leftoverH = (std::max)(0.0f,
+                                               inInner.h - mT - mB - box.h - (insetT >= 0.0f ? insetT : 0.0f) -
+                                                   (insetB >= 0.0f ? insetB : 0.0f));
             float       dx        = 0.0f;
             float       dy        = 0.0f;
             if (insetL < 0.0f && insetR >= 0.0f)
@@ -482,25 +461,24 @@ namespace Chicane
 
             if (outFrame.visible[inId] == 0 || style.display == Display::None)
             {
-                writeBox(Box { inX, inY, 0.0f, 0.0f });
+                writeBox(Box{inX, inY, 0.0f, 0.0f});
                 return;
             }
 
             if (outDocument.kind[inId] == Kind::Pool || style.display == Display::Contents)
             {
-                writeBox(Box { inX, inY, 0.0f, 0.0f });
+                writeBox(Box{inX, inY, 0.0f, 0.0f});
                 return;
             }
 
             const Vec2& viewport = outFrame.viewport;
-            float width = resolveLength(style.width, inAvailW, bWidthDefinite, fontSize, viewport);
-            float height = resolveLength(style.height, inAvailH, bHeightDefinite, fontSize, viewport);
-            bool  bHasW  = width >= 0.0f;
-            bool  bHasH  = height >= 0.0f;
+            float       width    = resolveLength(style.width, inAvailW, bWidthDefinite, fontSize, viewport);
+            float       height   = resolveLength(style.height, inAvailH, bHeightDefinite, fontSize, viewport);
+            bool        bHasW    = width >= 0.0f;
+            bool        bHasH    = height >= 0.0f;
 
-            const NodeId parent      = outFrame.parent[inId];
-            const bool   bParentRow  = parent != InvalidNode &&
-                                     outFrame.style[parent].flexDirection == FlexDirection::Row;
+            const NodeId parent   = outFrame.parent[inId];
+            const bool bParentRow = parent != InvalidNode && outFrame.style[parent].flexDirection == FlexDirection::Row;
             if (style.flexGrow > 0.0f && parent != InvalidNode)
             {
                 if (bParentRow)
@@ -514,10 +492,9 @@ namespace Chicane
                     bHasH  = false;
                 }
             }
-            const bool   bAutoMarginX =
-                style.margin.left.isAuto() && style.margin.right.isAuto();
-            if (!bHasW && bWidthDefinite && outDocument.kind[inId] != Kind::Text &&
-                style.width.isAuto() && !bParentRow && !bAutoMarginX)
+            const bool bAutoMarginX = style.margin.left.isAuto() && style.margin.right.isAuto();
+            if (!bHasW && bWidthDefinite && outDocument.kind[inId] != Kind::Text && style.width.isAuto() &&
+                !bParentRow && !bAutoMarginX)
             {
                 width = (std::max)(0.0f, inAvailW);
                 bHasW = true;
@@ -531,8 +508,7 @@ namespace Chicane
                 bHasH  = true;
             }
 
-            if (!bHasW && bWidthDefinite && style.width.isAuto() &&
-                outDocument.tag[inId].equals("Viewport"))
+            if (!bHasW && bWidthDefinite && style.width.isAuto() && outDocument.tag[inId].equals("Viewport"))
             {
                 width = (std::max)(0.0f, inAvailW);
                 bHasW = true;
@@ -585,18 +561,18 @@ namespace Chicane
                     height = outDocument.glyphs[inId].height + padY;
                 }
 
-                writeBox(Box { inX, inY, width, height });
+                writeBox(Box{inX, inY, width, height});
                 return;
             }
 
             const bool  bColumn    = style.flexDirection != FlexDirection::Row;
             const bool  bInnerWDef = bHasW || bWidthDefinite;
             const bool  bInnerHDef = bHasH || bHeightDefinite;
-            const float innerW     = bHasW ? (std::max)(0.0f, width - padX)
-                                           : (bInnerWDef ? (std::max)(0.0f, inAvailW - padX) : 0.0f);
-            const float innerH     = bHasH ? (std::max)(0.0f, height - padY)
-                                           : (bInnerHDef ? (std::max)(0.0f, inAvailH - padY) : 0.0f);
-            const float gapMain    = resolved(
+            const float innerW =
+                bHasW ? (std::max)(0.0f, width - padX) : (bInnerWDef ? (std::max)(0.0f, inAvailW - padX) : 0.0f);
+            const float innerH =
+                bHasH ? (std::max)(0.0f, height - padY) : (bInnerHDef ? (std::max)(0.0f, inAvailH - padY) : 0.0f);
+            const float gapMain = resolved(
                 bColumn ? style.gapY : style.gapX,
                 bColumn ? innerH : innerW,
                 bColumn ? bInnerHDef : bInnerWDef,
@@ -613,54 +589,48 @@ namespace Chicane
             {
                 const NodeId    child      = flow[index];
                 const Computed& childStyle = outFrame.style[child];
-                const float     mL = childStyle.margin.left.isAuto()
-                                         ? 0.0f
-                                         : resolved(
-                                               childStyle.margin.left,
-                                               innerW,
-                                               bInnerWDef,
-                                               childStyle.fontSize,
-                                               true,
-                                               viewport,
-                                               false
-                                           );
-                const float     mR = childStyle.margin.right.isAuto()
-                                         ? 0.0f
-                                         : resolved(
-                                               childStyle.margin.right,
-                                               innerW,
-                                               bInnerWDef,
-                                               childStyle.fontSize,
-                                               true,
-                                               viewport,
-                                               false
-                                           );
-                const float     mT = childStyle.margin.top.isAuto()
-                                         ? 0.0f
-                                         : resolved(
-                                               childStyle.margin.top,
-                                               innerH,
-                                               bInnerHDef,
-                                               childStyle.fontSize,
-                                               true,
-                                               viewport,
-                                               false
-                                           );
-                const float     mB = childStyle.margin.bottom.isAuto()
-                                         ? 0.0f
-                                         : resolved(
-                                               childStyle.margin.bottom,
-                                               innerH,
-                                               bInnerHDef,
-                                               childStyle.fontSize,
-                                               true,
-                                               viewport,
-                                               false
-                                           );
-                const float remainingW = bColumn ? innerW - mL - mR
-                                                 : (inX + padL + innerW) - (cursorX + mL + mR);
-                const float remainingH = bColumn ? innerH - mT - mB
-                                                 : innerH - mT - mB;
+                const float     mL         = childStyle.margin.left.isAuto() ? 0.0f
+                                                                             : resolved(
+                                                                       childStyle.margin.left,
+                                                                       innerW,
+                                                                       bInnerWDef,
+                                                                       childStyle.fontSize,
+                                                                       true,
+                                                                       viewport,
+                                                                       false
+                                                                   );
+                const float     mR         = childStyle.margin.right.isAuto() ? 0.0f
+                                                                              : resolved(
+                                                                        childStyle.margin.right,
+                                                                        innerW,
+                                                                        bInnerWDef,
+                                                                        childStyle.fontSize,
+                                                                        true,
+                                                                        viewport,
+                                                                        false
+                                                                    );
+                const float     mT         = childStyle.margin.top.isAuto() ? 0.0f
+                                                                            : resolved(
+                                                                      childStyle.margin.top,
+                                                                      innerH,
+                                                                      bInnerHDef,
+                                                                      childStyle.fontSize,
+                                                                      true,
+                                                                      viewport,
+                                                                      false
+                                                                  );
+                const float     mB         = childStyle.margin.bottom.isAuto() ? 0.0f
+                                                                               : resolved(
+                                                                         childStyle.margin.bottom,
+                                                                         innerH,
+                                                                         bInnerHDef,
+                                                                         childStyle.fontSize,
+                                                                         true,
+                                                                         viewport,
+                                                                         false
+                                                                     );
+                const float     remainingW = bColumn ? innerW - mL - mR : (inX + padL + innerW) - (cursorX + mL + mR);
+                const float     remainingH = bColumn ? innerH - mT - mB : innerH - mT - mB;
 
                 layoutNode(
                     outDocument,
@@ -705,7 +675,7 @@ namespace Chicane
                 height = bColumn ? (cursorY - (inY + padT) + padY) : maxCross + padY;
             }
 
-            writeBox(Box { inX, inY, (std::max)(0.0f, width), (std::max)(0.0f, height) });
+            writeBox(Box{inX, inY, (std::max)(0.0f, width), (std::max)(0.0f, height)});
 
             const float packed = bColumn ? (cursorY - (inY + padT)) : (cursorX - (inX + padL));
             float       room   = (std::max)(0.0f, (bColumn ? height - padY : width - padX) - packed);
@@ -722,12 +692,7 @@ namespace Chicane
             room = (std::max)(0.0f, (bColumn ? height - padY : width - padX) - packedAfter);
             applyAutoStartMargins(outFrame, flow, bColumn, room);
 
-            const Box inner {
-                inX + padL,
-                inY + padT,
-                (std::max)(0.0f, width - padX),
-                (std::max)(0.0f, height - padY)
-            };
+            const Box inner{inX + padL, inY + padT, (std::max)(0.0f, width - padX), (std::max)(0.0f, height - padY)};
             applyAutoCrossMargins(outFrame, flow, bColumn, inner);
 
             for (NodeId child : abs)
@@ -743,13 +708,7 @@ namespace Chicane
                 return;
             }
 
-            outFrame.eachChild(
-                inId,
-                [&](NodeId child)
-                {
-                    clearLayout(outFrame, child);
-                }
-            );
+            outFrame.eachChild(inId, [&](NodeId child) { clearLayout(outFrame, child); });
             outFrame.clear(inId, DirtyBit::Layout | DirtyBit::LayoutDesc);
         }
 
@@ -787,10 +746,7 @@ namespace Chicane
         }
 
         static void patchAbsolute(
-            Document&                       outDocument,
-            Frame&                          outFrame,
-            NodeId                          inId,
-            const Chicane::Box::FontFamily* inFont
+            Document& outDocument, Frame& outFrame, NodeId inId, const Chicane::Box::FontFamily* inFont
         )
         {
             if (!outFrame.alive(inId))
@@ -806,26 +762,16 @@ namespace Chicane
 
             if (flags & DirtyBit::Layout)
             {
-                layoutOutOfFlow(
-                    outDocument, outFrame, inId, paddingBox(outFrame, outFrame.parent[inId]), inFont
-                );
+                layoutOutOfFlow(outDocument, outFrame, inId, paddingBox(outFrame, outFrame.parent[inId]), inFont);
                 clearLayout(outFrame, inId);
                 return;
             }
 
-            outFrame.eachChild(
-                inId,
-                [&](NodeId child)
-                {
-                    patchAbsolute(outDocument, outFrame, child, inFont);
-                }
-            );
+            outFrame.eachChild(inId, [&](NodeId child) { patchAbsolute(outDocument, outFrame, child, inFont); });
             outFrame.clear(inId, DirtyBit::Layout | DirtyBit::LayoutDesc);
         }
 
-        static std::uint32_t countInFlow(
-            const Document& inDocument, const Frame& inFrame, NodeId inId
-        )
+        static std::uint32_t countInFlow(const Document& inDocument, const Frame& inFrame, NodeId inId)
         {
             std::uint32_t count = 0;
             inFrame.eachChild(
@@ -843,8 +789,7 @@ namespace Chicane
                         return;
                     }
 
-                    if (inDocument.kind[child] == Kind::Pool ||
-                        inFrame.style[child].display == Display::Contents)
+                    if (inDocument.kind[child] == Kind::Pool || inFrame.style[child].display == Display::Contents)
                     {
                         count += countInFlow(inDocument, inFrame, child);
                         return;
@@ -857,9 +802,7 @@ namespace Chicane
             return count;
         }
 
-        void layout(
-            Document& outDocument, Frame& outFrame, NodeId inRoot, const Chicane::Box::FontFamily* inFont
-        )
+        void layout(Document& outDocument, Frame& outFrame, NodeId inRoot, const Chicane::Box::FontFamily* inFont)
         {
             if (inRoot == InvalidNode || !outFrame.alive(inRoot))
             {
@@ -898,8 +841,7 @@ namespace Chicane
                     inRoot,
                     [&](NodeId child)
                     {
-                        if (!outFrame.alive(child) || isOutOfFlow(outFrame, child) ||
-                            outFrame.visible[child] == 0)
+                        if (!outFrame.alive(child) || isOutOfFlow(outFrame, child) || outFrame.visible[child] == 0)
                         {
                             return;
                         }
@@ -909,8 +851,7 @@ namespace Chicane
                             return;
                         }
 
-                        if ((outFrame.dirty[child] & DirtyBit::Layout) == 0 &&
-                            !hasInFlowLayout(outFrame, child, true))
+                        if ((outFrame.dirty[child] & DirtyBit::Layout) == 0 && !hasInFlowLayout(outFrame, child, true))
                         {
                             return;
                         }

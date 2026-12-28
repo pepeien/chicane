@@ -188,9 +188,7 @@ namespace Chicane
                 return true;
             }
 
-            static double readNumeric(
-                const ReflectionFieldAccessor& inAccessor, const void* inInstance
-            )
+            static double readNumeric(const ReflectionFieldAccessor& inAccessor, const void* inInstance)
             {
                 if (inAccessor.isType<float>())
                 {
@@ -210,9 +208,7 @@ namespace Chicane
                 return 0.0;
             }
 
-            static void writeNumeric(
-                const ReflectionFieldAccessor& inAccessor, void* inInstance, double inValue
-            )
+            static void writeNumeric(const ReflectionFieldAccessor& inAccessor, void* inInstance, double inValue)
             {
                 if (inAccessor.isType<float>())
                 {
@@ -470,9 +466,7 @@ namespace Chicane
                 return invokeMethod(inState, method, nullptr, 1);
             }
 
-            static int pushMethod(
-                lua_State* inState, int inInstanceIndex, const ReflectionTypeMethodInfo* inMethod
-            )
+            static int pushMethod(lua_State* inState, int inInstanceIndex, const ReflectionTypeMethodInfo* inMethod)
             {
                 lua_pushvalue(inState, inInstanceIndex);
                 lua_pushlightuserdata(inState, const_cast<ReflectionTypeMethodInfo*>(inMethod));
@@ -667,9 +661,7 @@ namespace Chicane
                     {
                         try
                         {
-                            void* heap = constructor(
-                                count == 0 ? ReflectionTypeMethodInfo::Params {} : params
-                            );
+                            void* heap = constructor(count == 0 ? ReflectionTypeMethodInfo::Params{} : params);
                             if (!heap)
                             {
                                 continue;
@@ -686,8 +678,7 @@ namespace Chicane
                             return 1;
                         }
                         catch (const std::exception&)
-                        {
-                        }
+                        {}
                     }
                 }
 
@@ -787,9 +778,7 @@ namespace Chicane
                 return box && box->type == inType;
             }
 
-            bool readCopy(
-                lua_State* inState, int inIndex, const ReflectionTypeInfo* inType, void* outData
-            )
+            bool readCopy(lua_State* inState, int inIndex, const ReflectionTypeInfo* inType, void* outData)
             {
                 ValueBox* box = testBox(inState, inIndex, metatableOf(inType));
                 if (!box || !box->type || !outData || !inType)
@@ -809,9 +798,7 @@ namespace Chicane
                 return true;
             }
 
-            bool packCopy(
-                lua_State* inState, int inIndex, const ReflectionTypeInfo* inType, std::any& outValue
-            )
+            bool packCopy(lua_State* inState, int inIndex, const ReflectionTypeInfo* inType, std::any& outValue)
             {
                 ValueBox* box = testBox(inState, inIndex, metatableOf(inType));
                 if (!box || !box->type || !inType || !inType->anyPacker)

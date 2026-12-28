@@ -20,10 +20,10 @@ namespace Chicane
         public:
             String        source;
 
-            mutable float px              = 0.0f;
-            mutable float parent          = 0.0f;
-            mutable float font            = 0.0f;
-            mutable Vec2  viewport        = Vec2::sZero();
+            mutable float px       = 0.0f;
+            mutable float parent   = 0.0f;
+            mutable float font     = 0.0f;
+            mutable Vec2  viewport = Vec2::sZero();
 
             mutable bool  bCached         = false;
             mutable bool  bCachedDefinite = false;

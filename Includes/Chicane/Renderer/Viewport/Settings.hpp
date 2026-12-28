@@ -39,8 +39,8 @@ namespace Chicane
             }
 
         public:
-            String width   = "100%";
-            String height  = "100%";
+            String width  = "100%";
+            String height = "100%";
 
             String offsetX = "0px";
             String offsetY = "0px";

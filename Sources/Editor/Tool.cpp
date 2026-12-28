@@ -58,8 +58,8 @@ namespace Editor
         Chicane::InstanceCreateInfo info;
 
         // Instance
-        info.id              = "Editor";
-    
+        info.id = "Editor";
+
         // Window
         info.window.title    = "Chicane Editor";
         info.window.type     = Chicane::WindowType::WindowedBorderless;

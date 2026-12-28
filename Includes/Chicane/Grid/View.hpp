@@ -46,9 +46,7 @@ namespace Chicane
             void load(const FileSystem::Path& inGrid, const FileSystem::Path& inDecal);
             void loadSource(const String& inGridXml, const String& inDecal);
             void import(const FileSystem::Path& inGrid, const FileSystem::Path& inDecal);
-            void include(
-                const String& inTag, const FileSystem::Path& inGrid, const FileSystem::Path& inDecal
-            );
+            void include(const String& inTag, const FileSystem::Path& inGrid, const FileSystem::Path& inDecal);
             void includeSource(const String& inTag, const String& inGridXml);
 
             void setSize(Vec2 inSize);

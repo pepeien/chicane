@@ -70,8 +70,7 @@ namespace Chicane
         }
 
         static void mergeAttrs(
-            std::unordered_map<String, String>&       ioUsage,
-            const std::unordered_map<String, String>& inInclude
+            std::unordered_map<String, String>& ioUsage, const std::unordered_map<String, String>& inInclude
         )
         {
             for (const auto& pair : inInclude)
@@ -108,8 +107,7 @@ namespace Chicane
                     xml = Xml::load(ioInclude.grid);
                 }
                 catch (const std::exception&)
-                {
-                }
+                {}
             }
 
             ioInclude.compiled  = compileTemplate(xml.getFirstChild());
@@ -131,7 +129,7 @@ namespace Chicane
                 return;
             }
 
-            XmlDocument xml;
+            XmlDocument  xml;
             const String markup = String("<") + inTag + "/>";
             if (!xml.loadBuffer(markup.toChar(), markup.size()))
             {
@@ -272,7 +270,7 @@ namespace Chicane
         {
             struct Band
             {
-                NodeId id   = InvalidNode;
+                NodeId id = InvalidNode;
                 String side;
                 String size;
             };
@@ -345,40 +343,36 @@ namespace Chicane
                 {
                     write(
                         dock.id,
-                        "position:absolute;left:0;width:" + dock.size + ";top:" + topInset +
-                            ";bottom:" + bottomInset
+                        "position:absolute;left:0;width:" + dock.size + ";top:" + topInset + ";bottom:" + bottomInset
                     );
                 }
                 else if (dock.side.equals("right"))
                 {
                     write(
                         dock.id,
-                        "position:absolute;right:0;width:" + dock.size + ";top:" + topInset +
-                            ";bottom:" + bottomInset
+                        "position:absolute;right:0;width:" + dock.size + ";top:" + topInset + ";bottom:" + bottomInset
                     );
                 }
                 else if (dock.side.equals("top"))
                 {
                     write(
                         dock.id,
-                        "position:absolute;top:0;height:" + dock.size + ";left:" + leftInset +
-                            ";right:" + rightInset
+                        "position:absolute;top:0;height:" + dock.size + ";left:" + leftInset + ";right:" + rightInset
                     );
                 }
                 else if (dock.side.equals("bottom"))
                 {
                     write(
                         dock.id,
-                        "position:absolute;bottom:0;height:" + dock.size + ";left:" + leftInset +
-                            ";right:" + rightInset
+                        "position:absolute;bottom:0;height:" + dock.size + ";left:" + leftInset + ";right:" + rightInset
                     );
                 }
                 else
                 {
                     write(
                         dock.id,
-                        "position:absolute;left:" + leftInset + ";right:" + rightInset +
-                            ";top:" + topInset + ";bottom:" + bottomInset
+                        "position:absolute;left:" + leftInset + ";right:" + rightInset + ";top:" + topInset +
+                            ";bottom:" + bottomInset
                     );
                 }
             }
@@ -409,8 +403,8 @@ namespace Chicane
                 result.attributes.erase(forFound);
             }
 
-            bool bHasElement = false;
-            const std::vector<XmlNode> children = inNode.getChildren();
+            bool                       bHasElement = false;
+            const std::vector<XmlNode> children    = inNode.getChildren();
             for (const XmlNode& child : children)
             {
                 if (!child.isElement())
@@ -431,16 +425,12 @@ namespace Chicane
         }
 
         NodeId instantiate(
-            Document&       outDocument,
-            Frame&          outFrame,
-            const Template& inTemplate,
-            NodeId          inParent,
-            bool            bInstance
+            Document& outDocument, Frame& outFrame, const Template& inTemplate, NodeId inParent, bool bInstance
         )
         {
             if (!inTemplate.dirForCollection.isEmpty() && !bInstance)
             {
-                const NodeId pool = outDocument.create(outFrame, "#repeat");
+                const NodeId pool       = outDocument.create(outFrame, "#repeat");
                 outDocument.kind[pool]  = Kind::Pool;
                 outDocument.dirIf[pool] = inTemplate.dirIf;
 
@@ -490,7 +480,7 @@ namespace Chicane
 
                     bGraft = true;
 
-                    Template visual = compiled;
+                    Template              visual  = compiled;
                     std::vector<Template> payload = inTemplate.children;
                     if (!compiled.tag.equals(inTemplate.tag))
                     {
@@ -499,9 +489,7 @@ namespace Chicane
                             pushDecal(outDocument, inner->decal);
                             visual  = compiledInclude(*inner);
                             payload = compiled.children;
-                            payload.insert(
-                                payload.end(), inTemplate.children.begin(), inTemplate.children.end()
-                            );
+                            payload.insert(payload.end(), inTemplate.children.begin(), inTemplate.children.end());
                         }
                     }
 
@@ -590,7 +578,7 @@ namespace Chicane
                 return;
             }
 
-            auto& locals = outDocument.locals[inId];
+            auto& locals        = outDocument.locals[inId];
             locals["title"]     = title;
             locals["bHasTitle"] = title.isEmpty() ? String("false") : String("true");
             if (isOpen.isEmpty())
@@ -609,16 +597,14 @@ namespace Chicane
             }
             else
             {
-                const String value = isOpen.toLower();
-                locals["bIsVisible"] =
-                    value.equals("false", "0", "none", "null") ? String("false") : String("true");
+                const String value   = isOpen.toLower();
+                locals["bIsVisible"] = value.equals("false", "0", "none", "null") ? String("false") : String("true");
             }
         }
 
         void graftIcon(Document& outDocument, Frame& outFrame, NodeId inId)
         {
-            if (inId == InvalidNode || inId >= outDocument.tag.size() ||
-                !outDocument.tag[inId].equals("Icon"))
+            if (inId == InvalidNode || inId >= outDocument.tag.size() || !outDocument.tag[inId].equals("Icon"))
             {
                 return;
             }
@@ -630,8 +616,8 @@ namespace Chicane
                 return;
             }
 
-            String& slot = outDocument.locals[inId]["__icon"];
-            const String key = source + "/" + name;
+            String&      slot = outDocument.locals[inId]["__icon"];
+            const String key  = source + "/" + name;
             if (slot.equals(key))
             {
                 return;
@@ -646,7 +632,7 @@ namespace Chicane
             }
 
             const FileSystem::Path path = FileSystem::Path(source) / (name + ".grid");
-            XmlDocument xml;
+            XmlDocument            xml;
             try
             {
                 xml = Xml::load(path);

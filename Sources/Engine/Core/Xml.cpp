@@ -94,9 +94,9 @@ namespace Chicane
                 return inFallback;
             }
 
-            const std::string& text = value.toStandard();
-            char*              end  = nullptr;
-            errno                   = 0;
+            const std::string& text    = value.toStandard();
+            char*              end     = nullptr;
+            errno                      = 0;
             const unsigned long parsed = std::strtoul(text.c_str(), &end, 10);
             if (end == text.c_str() || errno == ERANGE)
             {

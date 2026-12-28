@@ -15,10 +15,10 @@ namespace Chicane
         struct CHICANE_GRID ViewScript
         {
         public:
-            Script::Bus   bus;
-            Script::Queue fromScene;
-            Chicane::Box::Engine*  box      = nullptr;
-            Instance*     instance = nullptr;
+            Script::Bus           bus;
+            Script::Queue         fromScene;
+            Chicane::Box::Engine* box      = nullptr;
+            Instance*             instance = nullptr;
         };
     }
 }

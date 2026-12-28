@@ -30,7 +30,7 @@ bool bakePreviewsWithRuntime(const std::vector<Chicane::FileSystem::Path>& inAss
     Chicane::InstanceCreateInfo createInfo;
 
     // Isntance
-    createInfo.id               = "BoxUtils";
+    createInfo.id = "BoxUtils";
 
     // Window
     createInfo.window.title     = "Chicane BoxUtils";

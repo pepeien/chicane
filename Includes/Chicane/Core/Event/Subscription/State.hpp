@@ -12,9 +12,9 @@ namespace Chicane
     struct EventSubscriptionState
     {
     public:
-        std::atomic<bool>                  bIsCompleted {false};
-        std::function<void(T)>             next         = nullptr;
-        std::function<void(const String&)> error        = nullptr;
-        std::function<void()>              complete     = nullptr;
+        std::atomic<bool>                  bIsCompleted{false};
+        std::function<void(T)>             next     = nullptr;
+        std::function<void(const String&)> error    = nullptr;
+        std::function<void()>              complete = nullptr;
     };
 }

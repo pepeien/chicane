@@ -18,8 +18,7 @@ namespace Chicane
 
         inline bool operator==(const Box& inLeft, const Box& inRight)
         {
-            return inLeft.x == inRight.x && inLeft.y == inRight.y && inLeft.w == inRight.w &&
-                   inLeft.h == inRight.h;
+            return inLeft.x == inRight.x && inLeft.y == inRight.y && inLeft.w == inRight.w && inLeft.h == inRight.h;
         }
     }
 }

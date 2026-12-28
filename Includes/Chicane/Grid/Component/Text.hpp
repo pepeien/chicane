@@ -59,12 +59,12 @@ namespace Chicane
             TextGlyph* acquireGlyph(std::size_t inIndex);
 
         private:
-            String                  m_text;
-            String                  m_parsedText;
-            String                  m_layoutSignature;
+            String                    m_text;
+            String                    m_parsedText;
+            String                    m_layoutSignature;
             const Chicane::Box::Font* m_font;
-            Vec2                    m_contentSize;
-            std::vector<TextGlyph*> m_glyphs;
+            Vec2                      m_contentSize;
+            std::vector<TextGlyph*>   m_glyphs;
         };
     }
 }

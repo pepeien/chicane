@@ -95,10 +95,10 @@ namespace Chicane
 
         if (Script::Types::isValueCopy<Vec3>(inState, 1) && Script::Types::isValueCopy<Vec3>(inState, 2))
         {
-            outRequest =
-                SceneTraceRequest::sLine(
-                    Script::Types::checkValueCopy<Vec3>(inState, 1), Script::Types::checkValueCopy<Vec3>(inState, 2)
-                );
+            outRequest = SceneTraceRequest::sLine(
+                Script::Types::checkValueCopy<Vec3>(inState, 1),
+                Script::Types::checkValueCopy<Vec3>(inState, 2)
+            );
             outIgnoredIndex = 3;
 
             return true;
@@ -120,9 +120,7 @@ namespace Chicane
             viewport.set(rectangle.y, rectangle.x, rectangle.w, rectangle.z);
 
             if (!host || !host->scene() ||
-                !host->scene()->trace(
-                    outRequest, Script::Types::checkValueCopy<Vec2>(inState, 1), viewport, view
-                ))
+                !host->scene()->trace(outRequest, Script::Types::checkValueCopy<Vec2>(inState, 1), viewport, view))
             {
                 return false;
             }

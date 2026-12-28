@@ -1110,9 +1110,9 @@ namespace Chicane
 
         const bool bSameEnabled = static_cast<bool>(m_pointer.bMouseClipped == bInEnabled);
         const bool bSameRect    = std::lround(m_pointer.clip.left) == std::lround(inRect.left) &&
-                                  std::lround(m_pointer.clip.top) == std::lround(inRect.top) &&
-                                  std::lround(m_pointer.clip.right) == std::lround(inRect.right) &&
-                                  std::lround(m_pointer.clip.bottom) == std::lround(inRect.bottom);
+                               std::lround(m_pointer.clip.top) == std::lround(inRect.top) &&
+                               std::lround(m_pointer.clip.right) == std::lround(inRect.right) &&
+                               std::lround(m_pointer.clip.bottom) == std::lround(inRect.bottom);
 
         if (bSameEnabled && bSameRect)
         {

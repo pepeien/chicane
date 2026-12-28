@@ -13,8 +13,8 @@ namespace Chicane
         struct Watch
         {
         public:
-            WatchSlot slot   = WatchSlot::Text;
-            AttrKey   key    = 0;
+            WatchSlot slot = WatchSlot::Text;
+            AttrKey   key  = 0;
 
             String    source;
         };

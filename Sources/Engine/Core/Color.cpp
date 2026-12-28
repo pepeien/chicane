@@ -210,8 +210,8 @@ namespace Chicane
                     return parsed;
                 };
 
-                const float alpha = values.size() < 4 ? 1.0f : unit(values.back(), 1.0f);
-                Rgba result       = Rgba(
+                const float alpha  = values.size() < 4 ? 1.0f : unit(values.back(), 1.0f);
+                Rgba        result = Rgba(
                     static_cast<std::uint8_t>(channel(values.at(0), 0)),
                     static_cast<std::uint8_t>(channel(values.at(1), 0)),
                     static_cast<std::uint8_t>(channel(values.at(2), 0)),
