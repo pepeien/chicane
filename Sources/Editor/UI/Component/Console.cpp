@@ -14,6 +14,7 @@
 #include <Chicane/Grid/Component/Input/Text.hpp>
 #include <Chicane/Grid/Component/View.hpp>
 
+#include "Editor/Tool.hpp"
 #include "Editor/UI/Component/Console/Command.hpp"
 #include "Editor/UI/Component/Dock/Header.hpp"
 
@@ -167,7 +168,7 @@ namespace Editor
         add("clear", Chicane::String::sEmpty(), false);
         add("source", Chicane::String::sEmpty(), true);
 
-        Chicane::Grid::View* view = dynamic_cast<Chicane::Grid::View*>(getRoot());
+        Chicane::Grid::View* view = Tool::sInstance().getView().get();
         if (!view)
         {
             return;
@@ -309,7 +310,7 @@ namespace Editor
 
     void Console::executeMethod(const ConsoleCommand& inCommand, const Chicane::String& inArgument)
     {
-        Chicane::Grid::View* view = dynamic_cast<Chicane::Grid::View*>(getRoot());
+        Chicane::Grid::View* view = Tool::sInstance().getView().get();
         if (!view)
         {
             return;

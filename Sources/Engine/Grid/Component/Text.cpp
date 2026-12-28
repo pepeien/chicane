@@ -6,7 +6,7 @@
 #include "Chicane/Box/Engine.hpp"
 #include "Chicane/Core/Math/Vertex.hpp"
 #include "Chicane/Core/Tracer.hpp"
-#include "Chicane/Core/Size.hpp"
+#include "Chicane/Grid/Size.hpp"
 #include "Chicane/Grid/Component/Text/Glyph.hpp"
 
 namespace Chicane
@@ -179,6 +179,11 @@ namespace Chicane
         void Text::refresh()
         {
             Component::refresh();
+        }
+
+        bool Text::isHitTarget() const
+        {
+            return false;
         }
 
         void Text::refreshPeripherals()

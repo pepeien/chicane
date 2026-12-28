@@ -8,12 +8,15 @@
 #include <Chicane/Core/Event/Subscription.hpp>
 #include <Chicane/Core/Reflection.hpp>
 #include <Chicane/Core/String.hpp>
-#include <Chicane/Grid/Component/View.hpp>
+#include <Chicane/Grid/View.hpp>
 #include <Chicane/Runtime/Controller.hpp>
+#include <Chicane/Runtime/Instance/Telemetry.hpp>
 #include <Chicane/Runtime/Scene.hpp>
 #include <Chicane/Runtime/Scene/Actor.hpp>
 #include <Chicane/Runtime/Scene/Object.hpp>
 
+#include "Editor/UI/Component/Attributes/CoordinateSpace.hpp"
+#include "Editor/UI/Component/Header/Menu/Item.hpp"
 #include "Editor/UI/Component/Outliner/Node.hpp"
 
 namespace Editor
@@ -83,6 +86,51 @@ namespace Editor
         CH_FUNCTION()
         void onExplorerAssetDrop(Chicane::String inPath);
 
+        CH_FUNCTION()
+        void onMinimize();
+
+        CH_FUNCTION()
+        void onMaximize();
+
+        CH_FUNCTION()
+        void onClose();
+
+        CH_FUNCTION()
+        void onViewPreviewClose();
+
+        CH_FUNCTION()
+        void onGizmoTranslate();
+
+        CH_FUNCTION()
+        void onGizmoRotate();
+
+        CH_FUNCTION()
+        void onGizmoScale();
+
+        CH_FUNCTION()
+        void onSpawn(Chicane::String inTypeName);
+
+        CH_FUNCTION()
+        void onViewportHover();
+
+        CH_FUNCTION()
+        void onViewportClick();
+
+        CH_FUNCTION()
+        void onViewportFocus();
+
+        CH_FUNCTION()
+        void onViewportBlur();
+
+        CH_FUNCTION()
+        void onExplorerFolder(Chicane::String inPath);
+
+        CH_FUNCTION()
+        void onExplorerAsset(Chicane::String inName);
+
+        CH_FUNCTION()
+        void onAttributeCommit(Chicane::String inName, Chicane::String inValue);
+
     private:
         bool hasSelectedItem() const;
         void watchOutliner();
@@ -99,6 +147,9 @@ namespace Editor
         void syncOutlinerSelection();
         void commitOutlinerEdit(bool bInShouldRebuild = true);
         void setWorkspace(const Chicane::String& inValue);
+        void applyGizmo(const Chicane::String& inKind);
+        void initMenus();
+        void syncMenuChecks();
 
     public:
         CH_FIELD()
@@ -130,6 +181,33 @@ namespace Editor
 
         CH_FIELD()
         Chicane::String selectedAssetName;
+
+        CH_FIELD()
+        Chicane::String maximizeState;
+
+        CH_FIELD()
+        HeaderMenuItem::List menus;
+
+        CH_FIELD()
+        bool bIsViewPreviewOpen;
+
+        CH_FIELD()
+        Chicane::String orientation;
+
+        CH_FIELD()
+        Chicane::String translateState;
+
+        CH_FIELD()
+        Chicane::String rotateState;
+
+        CH_FIELD()
+        Chicane::String scaleState;
+
+        CH_FIELD()
+        CoordinateSpace coordinateSpace;
+
+        CH_FIELD()
+        const Chicane::InstanceTelemetry* telemetry;
 
     private:
         std::atomic<bool>                    m_bIsOutlinerDirty;

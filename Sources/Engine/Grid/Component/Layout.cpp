@@ -13,7 +13,7 @@
 #include "Chicane/Core/Tracer.hpp"
 #include "Chicane/Core/Reflection/Type/Registry.hpp"
 #include "Chicane/Core/Script/Handle.hpp"
-#include "Chicane/Core/Size.hpp"
+#include "Chicane/Grid/Size.hpp"
 #include "Chicane/Core/Time.hpp"
 
 #include "Chicane/Drift/Clip.hpp"
@@ -912,6 +912,12 @@ namespace Chicane
                 {
                     markLayoutDirty();
                 }
+
+                if (!has(m_animationFlags, AnimatableFlags::AnimationReady))
+                {
+                    style.snapshot();
+                    m_animationFlags |= AnimatableFlags::AnimationReady;
+                }
             }
 
             if (!bStyleRefreshed)
@@ -951,10 +957,54 @@ namespace Chicane
             refreshDirectives();
             refreshId();
 
+            if (displayBefore == StyleDisplay::None && !style.isDisplay(StyleDisplay::None))
+            {
+                replayAnimations();
+            }
+
+            const bool bWasAnimating = !m_animator.isIdle();
+            const bool bShouldTickAnimation =
+                bWasAnimating || bStyleRefreshed || !has(m_animationFlags, AnimatableFlags::AnimationReady) ||
+                has(m_animationFlags, AnimatableFlags::ReplayingAnimation);
+
+            if (bShouldTickAnimation)
+            {
+                tickAnimation(style, m_animationDelta);
+
+                const StylePropertyDirty dirty      = m_animator.getDirty();
+                const bool               bHasSubtree = has(dirty, StylePropertyDirty::Subtree);
+
+                if (bHasSubtree)
+                {
+                    markPaintDirtySubtree();
+                }
+
+                if (!bHasSubtree && has(dirty, StylePropertyDirty::Paint))
+                {
+                    markPaintDirty();
+                }
+
+                if (has(dirty, StylePropertyDirty::Text))
+                {
+                    setFlag(ComponentDirty::Text);
+                }
+
+                if (bWasAnimating && m_animator.isIdle())
+                {
+                    markPaintDirty();
+                }
+            }
+
             if (hasFlag(ComponentDirty::LaidOut) && m_animator.isIdle() && !hasFlag(ComponentDirty::Style) &&
                 !hasFlag(ComponentDirty::Layout) && !hasFlag(ComponentDirty::Text) &&
                 !hasState(ComponentFlags::FlowDirty) && !hasState(ComponentFlags::DeferFlowPosition))
             {
+                if (!has(m_animationFlags, AnimatableFlags::AnimationReady))
+                {
+                    style.snapshot();
+                    m_animationFlags |= AnimatableFlags::AnimationReady;
+                }
+
                 if (style.isDisplay(StyleDisplay::None))
                 {
                     return;
@@ -966,42 +1016,9 @@ namespace Chicane
                 return;
             }
 
-            if (displayBefore == StyleDisplay::None && !style.isDisplay(StyleDisplay::None))
-            {
-                replayAnimations();
-            }
-
-            const bool bIsAnimating  = !m_animator.isIdle();
             const bool bIsAbsolute   = style.isPosition(StylePosition::Absolute);
             const bool bIsFlowLocked = hasParent() && !isRoot() && !bParentLaidOut && !bIsAbsolute;
             const bool bHadTween     = hasLayoutTween(m_animator);
-
-            if (bIsAnimating || bStyleRefreshed || !has(m_animationFlags, AnimatableFlags::AnimationReady) ||
-                has(m_animationFlags, AnimatableFlags::ReplayingAnimation))
-            {
-                tickAnimation(style, m_animationDelta);
-
-                const StylePropertyDirty dirty = m_animator.getDirty();
-
-                const bool bHasSubtree = static_cast<bool>(has(dirty, StylePropertyDirty::Subtree));
-
-                if (bHasSubtree)
-                {
-                    markPaintDirtySubtree();
-                }
-
-                const bool bHasPaint = !bHasSubtree && (has(dirty, StylePropertyDirty::Paint));
-
-                if (bHasPaint)
-                {
-                    markPaintDirty();
-                }
-
-                if (has(dirty, StylePropertyDirty::Text))
-                {
-                    setFlag(ComponentDirty::Text);
-                }
-            }
 
             if (style.isDisplay(StyleDisplay::None))
             {

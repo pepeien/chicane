@@ -11,7 +11,9 @@ namespace Chicane
         Viewport::Viewport(const XmlNode& inNode)
             : Container(inNode),
               target(String::sEmpty())
-        {}
+        {
+            importStyleFile("Assets/Engine/UI/Components/Viewport/Index.decal");
+        }
 
         void Viewport::onRefresh()
         {

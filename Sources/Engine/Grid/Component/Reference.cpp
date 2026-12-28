@@ -13,7 +13,7 @@
 #include "Chicane/Core/Math/Mat/Mat3.hpp"
 #include "Chicane/Core/Reflection/Type/Registry.hpp"
 #include "Chicane/Core/Script/Handle.hpp"
-#include "Chicane/Core/Size.hpp"
+#include "Chicane/Grid/Size.hpp"
 #include "Chicane/Core/Time.hpp"
 
 #include "Chicane/Drift/Clip.hpp"

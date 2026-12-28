@@ -4,7 +4,7 @@
 #include <cmath>
 #include <functional>
 
-#include "Chicane/Core/Size/Direction.hpp"
+#include "Chicane/Grid/Size/Direction.hpp"
 #include "Chicane/Core/String.hpp"
 
 #include "Chicane/Grid.hpp"

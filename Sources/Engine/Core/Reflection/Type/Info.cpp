@@ -15,7 +15,12 @@ namespace Chicane
         const Fields&       inFields,
         Stringifier         inStringifier,
         AnyStringifier      inAnyStringifier,
-        AnyUnpacker         inAnyUnpacker
+        AnyUnpacker         inAnyUnpacker,
+        AnyPacker           inAnyPacker,
+        Copier              inCopier,
+        Assigner            inAssigner,
+        Destroyer           inDestroyer,
+        DefaultConstruct    inDefaultConstruct
     )
         : property(std::move(inProperty)),
           size(inSize),
@@ -25,7 +30,12 @@ namespace Chicane
           fields(std::move(inFields)),
           stringifier(inStringifier),
           anyStringifier(inAnyStringifier),
-          anyUnpacker(std::move(inAnyUnpacker))
+          anyUnpacker(std::move(inAnyUnpacker)),
+          anyPacker(std::move(inAnyPacker)),
+          copier(std::move(inCopier)),
+          assigner(std::move(inAssigner)),
+          destroyer(std::move(inDestroyer)),
+          defaultConstruct(std::move(inDefaultConstruct))
     {}
 
     ReflectionTypeInfo::ReflectionTypeInfo()
@@ -37,7 +47,12 @@ namespace Chicane
           fields({}),
           stringifier(nullptr),
           anyStringifier(nullptr),
-          anyUnpacker(nullptr)
+          anyUnpacker(nullptr),
+          anyPacker(nullptr),
+          copier(nullptr),
+          assigner(nullptr),
+          destroyer(nullptr),
+          defaultConstruct(nullptr)
     {}
 
     bool ReflectionTypeInfo::containsName(const String& inValue) const
@@ -175,6 +190,11 @@ namespace Chicane
     const void* ReflectionTypeInfo::unpack(const std::any& inValue) const
     {
         return anyUnpacker ? anyUnpacker(inValue) : nullptr;
+    }
+
+    std::any ReflectionTypeInfo::pack(const void* inData) const
+    {
+        return anyPacker ? anyPacker(inData) : std::any();
     }
 
     String ReflectionTypeInfo::stringify(const std::any& inValue) const

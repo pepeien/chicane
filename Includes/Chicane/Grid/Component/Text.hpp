@@ -27,6 +27,7 @@ namespace Chicane
 
         public:
             void refresh() override;
+            bool isHitTarget() const override;
             Vec2 getTransformPivot() const override;
 
         protected:
@@ -61,7 +62,7 @@ namespace Chicane
             String                  m_text;
             String                  m_parsedText;
             String                  m_layoutSignature;
-            const Box::Font*        m_font;
+            const Chicane::Box::Font* m_font;
             Vec2                    m_contentSize;
             std::vector<TextGlyph*> m_glyphs;
         };

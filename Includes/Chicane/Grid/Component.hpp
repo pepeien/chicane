@@ -76,6 +76,7 @@ namespace Chicane
             static constexpr inline const char* ON_BLUR_ATTRIBUTE_NAME        = "onBlur";
             static constexpr inline const char* ON_DRAG_ATTRIBUTE_NAME        = "onDrag";
             static constexpr inline const char* ON_DRAG_END_ATTRIBUTE_NAME    = "onDragEnd";
+            static constexpr inline const char* ON_INPUT_ATTRIBUTE_NAME       = "onInput";
             static constexpr inline const char* FOCUSABLE_ATTRIBUTE_NAME      = "focusable";
             static constexpr inline const char* STYLE_ATTRIBUTE_NAME          = "style";
 
@@ -96,6 +97,8 @@ namespace Chicane
             // Status
             virtual bool isDrawable() const;
             virtual bool isFocusable() const;
+            virtual bool isHitTarget() const;
+            virtual bool isInteractive() const;
 
             // Event
             virtual bool onEvent(const WindowEvent& inEvent);
@@ -178,6 +181,7 @@ namespace Chicane
             bool containsNode(const Component* inNode) const;
             bool broadcastEvent(const WindowEvent& inEvent);
             bool bubbleEvent(const WindowEvent& inEvent, const Vec2& inLocation);
+            bool bubbleEvent(const WindowEvent& inEvent, Component* inTarget);
 
             // Draw
             bool hasPrimitive() const;
@@ -251,7 +255,7 @@ namespace Chicane
             // Hierarchy
             Component* getRoot() const;
             void setRoot(Component* inComponent);
-            Box::Engine* getBox() const;
+            Chicane::Box::Engine* getBox() const;
             Component* getParent() const;
             void setParent(Component* inComponent);
             const Component* getContainingBlock() const;
@@ -259,6 +263,7 @@ namespace Chicane
             const std::vector<Component*>& getChildren() const;
 
             const std::vector<Component*>& getPaintChildren() const;
+            void visitPaintChildren(const std::function<void(Component*)>& inVisit) const;
             std::vector<Component*> getChildrenFlat() const;
             void appendChildrenFlat(std::vector<Component*>& outChildren) const;
             void addChildren(const XmlNode& inNode);

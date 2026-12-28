@@ -1,5 +1,6 @@
 #include "Chicane/Grid/Animatable.reflected.hpp"
 
+#include <array>
 #include <cmath>
 
 #include "Chicane/Drift/Direction.hpp"
@@ -71,13 +72,13 @@ namespace Chicane
             const StyleAnimatedValues& visual     = outStyle.getSnapshotValues();
             const StyleAnimatedMask&   visualMask = outStyle.getSnapshotMask();
 
-            float target[MAX_PROPERTY_ARITY] = {};
+            std::array<float, MAX_PROPERTY_ARITY> target = {};
 
             for (std::size_t i = 0; i < StylePropertyTable::COUNT; i++)
             {
                 const StylePropertyId id = static_cast<StylePropertyId>(i);
 
-                if (!outStyle.readAnimated(id, target))
+                if (!outStyle.readAnimated(id, target.data()))
                 {
                     m_animator.stopTween(id);
 
@@ -94,9 +95,10 @@ namespace Chicane
                 }
 
                 const std::uint8_t arity = StylePropertyTable::sGet(id).arity;
-                const float* from = visualMask.test(i) ? (visual.data() + StylePropertyTable::sOffset(id)) : target;
+                const float*       from =
+                    visualMask.test(i) ? (visual.data() + StylePropertyTable::sOffset(id)) : target.data();
 
-                if (areNear(from, target, arity))
+                if (areNear(from, target.data(), arity))
                 {
                     continue;
                 }
@@ -112,7 +114,7 @@ namespace Chicane
                     continue;
                 }
 
-                m_animator.tween(id, from, target, transition->duration, transition->delay, transition->easing);
+                m_animator.tween(id, from, target.data(), transition->duration, transition->delay, transition->easing);
             }
 
             const String animationName = outStyle.animation.name.trim();
@@ -183,13 +185,13 @@ namespace Chicane
 
             m_animator.tick(inDeltaTime);
 
-            float sampled[MAX_PROPERTY_ARITY] = {};
+            std::array<float, MAX_PROPERTY_ARITY> sampled = {};
 
             for (const StyleAnimatorTween& entry : m_animator.getTweens())
             {
-                if (m_animator.readTween(entry.id, sampled))
+                if (m_animator.readTween(entry.id, sampled.data()))
                 {
-                    outStyle.writeAnimated(entry.id, sampled);
+                    outStyle.writeAnimated(entry.id, sampled.data());
                 }
             }
 
@@ -216,6 +218,8 @@ namespace Chicane
                     }
                 }
             }
+
+            m_animator.pruneFinished();
 
             outStyle.snapshot();
             rememberResolved();

@@ -80,7 +80,13 @@ namespace Editor
             return false;
         }
 
-        return dynamic_cast<ViewerScene*>(Tool::sInstance().getActiveWorld().get()) == nullptr;
+        Tool* editor = Tool::sFind();
+        if (!editor)
+        {
+            return false;
+        }
+
+        return dynamic_cast<ViewerScene*>(editor->getActiveWorld().get()) == nullptr;
     }
 
     void LGrid::onRender(const Chicane::Renderer::Frame& inFrame, void* inData)

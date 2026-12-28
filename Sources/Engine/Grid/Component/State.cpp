@@ -12,7 +12,7 @@
 #include "Chicane/Core/Math/Mat/Mat3.hpp"
 #include "Chicane/Core/Reflection/Type/Registry.hpp"
 #include "Chicane/Core/Script/Handle.hpp"
-#include "Chicane/Core/Size.hpp"
+#include "Chicane/Grid/Size.hpp"
 #include "Chicane/Core/Time.hpp"
 
 #include "Chicane/Drift/Clip.hpp"
@@ -42,9 +42,26 @@ namespace Chicane
             return isDisplayable() && isVisible() && isSolid() && hasPrimitive() && !isCulled();
         }
 
+        bool Component::isHitTarget() const
+        {
+            return true;
+        }
+
         bool Component::isFocusable() const
         {
             return getAttribute(FOCUSABLE_ATTRIBUTE_NAME).equals("true", "1");
+        }
+
+        bool Component::isInteractive() const
+        {
+            if (isFocusable())
+            {
+                return true;
+            }
+
+            return !getAttribute(ON_CLICK_ATTRIBUTE_NAME).isEmpty() ||
+                   !getAttribute(ON_INPUT_ATTRIBUTE_NAME).isEmpty() ||
+                   !getAttribute(ON_DRAG_ATTRIBUTE_NAME).isEmpty();
         }
 
         bool Component::onEvent(const WindowEvent&)
@@ -180,50 +197,71 @@ namespace Chicane
         void Component::hover()
         {
             onHover();
-
-            getMethod(getAttribute(ON_HOVER_ATTRIBUTE_NAME)).invoke();
+            const String& handler = getAttribute(ON_HOVER_ATTRIBUTE_NAME);
+            if (!handler.isEmpty())
+            {
+                getMethod(handler).invoke();
+            }
         }
 
         void Component::leave()
         {
             onLeave();
-
-            getMethod(getAttribute(ON_LEAVE_ATTRIBUTE_NAME)).invoke();
+            const String& handler = getAttribute(ON_LEAVE_ATTRIBUTE_NAME);
+            if (!handler.isEmpty())
+            {
+                getMethod(handler).invoke();
+            }
         }
 
         void Component::click()
         {
             onClick();
-
-            getMethod(getAttribute(ON_CLICK_ATTRIBUTE_NAME)).invoke();
+            const String& handler = getAttribute(ON_CLICK_ATTRIBUTE_NAME);
+            if (!handler.isEmpty())
+            {
+                getMethod(handler).invoke();
+            }
         }
 
         void Component::focus()
         {
             onFocus();
-
-            getMethod(getAttribute(ON_FOCUS_ATTRIBUTE_NAME)).invoke();
+            const String& handler = getAttribute(ON_FOCUS_ATTRIBUTE_NAME);
+            if (!handler.isEmpty())
+            {
+                getMethod(handler).invoke();
+            }
         }
 
         void Component::blur()
         {
             onBlur();
-
-            getMethod(getAttribute(ON_BLUR_ATTRIBUTE_NAME)).invoke();
+            const String& handler = getAttribute(ON_BLUR_ATTRIBUTE_NAME);
+            if (!handler.isEmpty())
+            {
+                getMethod(handler).invoke();
+            }
         }
 
         void Component::drag()
         {
             onDrag();
-
-            getMethod(getAttribute(ON_DRAG_ATTRIBUTE_NAME)).invoke();
+            const String& handler = getAttribute(ON_DRAG_ATTRIBUTE_NAME);
+            if (!handler.isEmpty())
+            {
+                getMethod(handler).invoke();
+            }
         }
 
         void Component::endDrag()
         {
             onDragEnd();
-
-            getMethod(getAttribute(ON_DRAG_END_ATTRIBUTE_NAME)).invoke();
+            const String& handler = getAttribute(ON_DRAG_END_ATTRIBUTE_NAME);
+            if (!handler.isEmpty())
+            {
+                getMethod(handler).invoke();
+            }
         }
 
         void Component::setHovered(bool bInIsHovered, bool bInShouldInvalidateSubtree)

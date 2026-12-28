@@ -5,8 +5,7 @@
 #include <Chicane/Core/List/Push.hpp>
 #include <Chicane/Runtime/Application.hpp>
 #include <Chicane/Core/Log.hpp>
-#include <Chicane/Grid/Component.hpp>
-#include <Chicane/Grid/Component/Viewport.hpp>
+#include <Chicane/Grid/View.hpp>
 #include <Chicane/Renderer.hpp>
 #include <Chicane/Runtime/Instance/CreateInfo.hpp>
 #include <Chicane/Runtime/Instance/Transport.hpp>
@@ -24,10 +23,20 @@
 
 namespace Editor
 {
+    Tool* Tool::sFind()
+    {
+        Chicane::Application* application = Chicane::Application::sFind();
+        if (!application)
+        {
+            return nullptr;
+        }
+
+        return dynamic_cast<Tool*>(application->getHost().getTool(ID));
+    }
+
     Tool& Tool::sInstance()
     {
-        Chicane::Tool* tool   = Chicane::Application::sInstance().getHost().getTool(ID);
-        Tool*          editor = dynamic_cast<Tool*>(tool);
+        Tool* editor = sFind();
         if (!editor)
         {
             Chicane::Log::error("Editor is not running");
@@ -77,7 +86,15 @@ namespace Editor
     void Tool::onDetach(Chicane::Instance& inInstance)
     {
         m_sceneSubscription.complete();
-        shutdownLayers();
+
+        if (inInstance.isRunning())
+        {
+            shutdownLayers();
+        }
+        else
+        {
+            m_bLayersAdded = false;
+        }
 
         if (m_homeScene)
         {
@@ -165,25 +182,21 @@ namespace Editor
 
     Chicane::Bounds2D Tool::getViewportRect() const
     {
-        if (std::shared_ptr<Chicane::Grid::View> view = getView())
+        if (hasInstance())
         {
-            Chicane::Grid::Component* hovered = view->getHovered();
-            for (Chicane::Grid::Component* node = hovered; node != nullptr; node = node->getParent())
+            const Chicane::Bounds2D screen = getInstance().getScreenViewportRect();
+            if (!screen.isEmpty())
             {
-                if (node->getTag().equals(Chicane::Grid::Viewport::TAG_ID) &&
-                    !node->getAttribute(Chicane::Grid::Component::ON_HOVER_ATTRIBUTE_NAME).isEmpty())
-                {
-                    return node->getDrawBounds();
-                }
-
-                if (node->isRoot())
-                {
-                    break;
-                }
+                return screen;
             }
         }
 
-        return hasInstance() ? getInstance().getScreenViewportRect() : Chicane::Bounds2D();
+        if (std::shared_ptr<Chicane::Grid::View> view = getView())
+        {
+            return view->boundsOf("Viewport");
+        }
+
+        return {};
     }
 
     Chicane::CView* Tool::getViewportView() const

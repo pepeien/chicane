@@ -29,6 +29,75 @@ namespace Chicane
     static int                                        g_userCount  = 0;
     static bool                                       g_bWantsQuit = false;
 
+    static std::uint32_t resolveDisplayIndex(std::uint32_t inIndex)
+    {
+        return inIndex == WindowSettings::DEFAULT_DISPLAY ? 0 : inIndex;
+    }
+
+    static SDL_DisplayID displayIdAt(std::uint32_t inIndex)
+    {
+        int            displayCount = 0;
+        SDL_DisplayID* displays     = SDL_GetDisplays(&displayCount);
+        if (!displays || displayCount <= 0)
+        {
+            return 0;
+        }
+
+        const int           index = std::min(static_cast<int>(resolveDisplayIndex(inIndex)), displayCount - 1);
+        const SDL_DisplayID id    = displays[index];
+        SDL_free(displays);
+
+        return id;
+    }
+
+    static std::uint32_t indexOfDisplay(SDL_DisplayID inId)
+    {
+        int            displayCount = 0;
+        SDL_DisplayID* displays     = SDL_GetDisplays(&displayCount);
+        if (!displays || displayCount <= 0)
+        {
+            return 0;
+        }
+
+        std::uint32_t index = 0;
+        for (int i = 0; i < displayCount; ++i)
+        {
+            if (displays[i] == inId)
+            {
+                index = static_cast<std::uint32_t>(i);
+                break;
+            }
+        }
+
+        SDL_free(displays);
+
+        return index;
+    }
+
+    static void displayPlacement(std::uint32_t inIndex, const Vec<2, std::uint32_t>& inPosition, int& outX, int& outY)
+    {
+        const SDL_DisplayID display = displayIdAt(inIndex);
+        if (inPosition.x == 0 && inPosition.y == 0)
+        {
+            outX = SDL_WINDOWPOS_CENTERED_DISPLAY(display);
+            outY = SDL_WINDOWPOS_CENTERED_DISPLAY(display);
+
+            return;
+        }
+
+        SDL_Rect bounds = {};
+        if (!SDL_GetDisplayBounds(display, &bounds))
+        {
+            outX = static_cast<int>(inPosition.x);
+            outY = static_cast<int>(inPosition.y);
+
+            return;
+        }
+
+        outX = bounds.x + static_cast<int>(inPosition.x);
+        outY = bounds.y + static_cast<int>(inPosition.y);
+    }
+
     Window* Window::sFind(std::uint32_t inId)
     {
         const std::unordered_map<std::uint32_t, Window*>::iterator found = g_windows.find(inId);
@@ -238,13 +307,22 @@ namespace Chicane
         m_settings.title     = inSettings.title;
         m_settings.size      = inSettings.size;
         m_settings.position  = inSettings.position;
+        m_settings.display   = resolveDisplayIndex(inSettings.display);
 
         setBackend(inSettings.backend);
         setTitle(inSettings.title);
         setIcon(inSettings.icon);
         setSize(inSettings.size);
-        setDisplay(inSettings.display);
+        setDisplay(m_settings.display);
         setType(inSettings.type);
+
+        if (inSettings.position.x != 0 || inSettings.position.y != 0)
+        {
+            int x = 0;
+            int y = 0;
+            displayPlacement(m_settings.display, inSettings.position, x, y);
+            setPosition(x, y);
+        }
 
         if (bShouldMaximize && inSettings.type != WindowType::Fullscreen)
         {
@@ -280,6 +358,11 @@ namespace Chicane
         if (settings.backend == WindowBackend::Undefined)
         {
             settings.backend = getBackend();
+        }
+
+        if (settings.display == WindowSettings::DEFAULT_DISPLAY)
+        {
+            settings.display = getDisplay();
         }
 
         std::unique_ptr<Window> child = std::make_unique<Window>();
@@ -635,20 +718,24 @@ namespace Chicane
 
     std::uint32_t Window::getDisplay() const
     {
-        return m_settings.display;
+        if (hasInstance())
+        {
+            const SDL_DisplayID current = SDL_GetDisplayForWindow(static_cast<SDL_Window*>(m_instance));
+            if (current != 0)
+            {
+                return indexOfDisplay(current);
+            }
+        }
+
+        return resolveDisplayIndex(m_settings.display);
     }
 
     void Window::setDisplay(std::uint32_t inIndex)
     {
-        int            displayCount = 0;
-        SDL_DisplayID* displays     = SDL_GetDisplays(&displayCount);
-
-        int display = displays[std::min(static_cast<int>(inIndex), displayCount - 1)];
+        const std::uint32_t index   = resolveDisplayIndex(inIndex);
+        const SDL_DisplayID display = displayIdAt(index);
 
         const SDL_DisplayMode* displaySettings = SDL_GetCurrentDisplayMode(display);
-
-        SDL_free(displays);
-
         if (!displaySettings)
         {
             emmitError("Error while setting the window display");
@@ -667,7 +754,7 @@ namespace Chicane
 
         setPosition(SDL_WINDOWPOS_CENTERED_DISPLAY(display), SDL_WINDOWPOS_CENTERED_DISPLAY(display));
 
-        m_settings.display = display;
+        m_settings.display = index;
     }
 
     WindowType Window::getType() const
@@ -826,7 +913,13 @@ namespace Chicane
                 SDL_PROP_WINDOW_CREATE_HEIGHT_NUMBER,
                 m_settings.size.y > 0 ? static_cast<Sint64>(m_settings.size.y) : 720
             );
+            int x = 0;
+            int y = 0;
+            displayPlacement(m_settings.display, m_settings.position, x, y);
+
             SDL_SetNumberProperty(properties, SDL_PROP_WINDOW_CREATE_FLAGS_NUMBER, static_cast<Sint64>(flag));
+            SDL_SetNumberProperty(properties, SDL_PROP_WINDOW_CREATE_X_NUMBER, static_cast<Sint64>(x));
+            SDL_SetNumberProperty(properties, SDL_PROP_WINDOW_CREATE_Y_NUMBER, static_cast<Sint64>(y));
             SDL_SetPointerProperty(properties, SDL_PROP_WINDOW_CREATE_PARENT_POINTER, m_hierarchy.parent->m_instance);
             m_instance = SDL_CreateWindowWithProperties(properties);
             SDL_DestroyProperties(properties);
@@ -1017,9 +1110,9 @@ namespace Chicane
 
         const bool bSameEnabled = static_cast<bool>(m_pointer.bMouseClipped == bInEnabled);
         const bool bSameRect    = std::lround(m_pointer.clip.left) == std::lround(inRect.left) &&
-                               std::lround(m_pointer.clip.top) == std::lround(inRect.top) &&
-                               std::lround(m_pointer.clip.right) == std::lround(inRect.right) &&
-                               std::lround(m_pointer.clip.bottom) == std::lround(inRect.bottom);
+                                  std::lround(m_pointer.clip.top) == std::lround(inRect.top) &&
+                                  std::lround(m_pointer.clip.right) == std::lround(inRect.right) &&
+                                  std::lround(m_pointer.clip.bottom) == std::lround(inRect.bottom);
 
         if (bSameEnabled && bSameRect)
         {
@@ -1416,6 +1509,7 @@ namespace Chicane
         }
 
         m_settings.bIsHidden = true;
+
         SDL_HideWindow(static_cast<SDL_Window*>(m_instance));
     }
 

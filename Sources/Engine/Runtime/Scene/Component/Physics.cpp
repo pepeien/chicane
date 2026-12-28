@@ -611,7 +611,8 @@ namespace Chicane
         const bool bParentTranslated = m_parent && changed(m_parent->getTranslation(), m_sync.parentTranslation);
         const bool bParentRotated =
             m_parent && changed(m_parent->getAbsoluteRotation().getAngles(), m_sync.parentRotation);
-        const bool bParentMoved  = bParentTranslated || bParentRotated;
+        const bool bLockRotation = body.motion == Kerb::MotionType::Dynamic && body.shape == Kerb::BodyShape::Capsule;
+        const bool bParentMoved  = bParentTranslated || (bParentRotated && !bLockRotation);
         const bool bAuthoredMove = bParentMoved && !has(m_flags, PhysicsFlags::PullingActor);
         const bool bPushBody     = body.motion != Kerb::MotionType::Dynamic || bRelativeMoved || bAuthoredMove;
 
@@ -686,7 +687,13 @@ namespace Chicane
             return;
         }
 
-        getKerb()->setBodyTransform(m_body, makeBodyTransform(colliderCenter()));
+        Transform transform = makeBodyTransform(colliderCenter());
+        if (body.motion == Kerb::MotionType::Dynamic && body.shape == Kerb::BodyShape::Capsule)
+        {
+            transform.setRotation(getKerb()->getBodyTransform(m_body).getRotation());
+        }
+
+        getKerb()->setBodyTransform(m_body, transform);
     }
 
     Transform CPhysics::makeBodyTransform(const Vec3& inLocation) const

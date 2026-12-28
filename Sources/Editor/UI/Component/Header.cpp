@@ -25,10 +25,10 @@ namespace Editor
           assetsTabState(Chicane::String::sEmpty()),
           m_moveWindow(nullptr)
     {
+        load("Assets/Editor/UI/Components/Header/Index.grid", "Assets/Editor/UI/Components/Header/Index.decal");
+
         import <Logo>();
         import <HeaderMenu>();
-
-        load("Assets/Editor/UI/Components/Header/Index.grid", "Assets/Editor/UI/Components/Header/Index.decal");
 
         setAttribute(Chicane::Grid::Component::FOCUSABLE_ATTRIBUTE_NAME, "true");
 

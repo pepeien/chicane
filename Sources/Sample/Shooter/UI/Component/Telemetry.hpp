@@ -13,7 +13,7 @@ public:
     Telemetry(const Chicane::XmlNode& inNode);
 
 protected:
-    void refresh() override;
+    void onTick(float inDeltaTime) override;
 
 public:
     CH_FIELD()

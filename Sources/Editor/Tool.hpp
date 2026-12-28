@@ -24,6 +24,7 @@ namespace Editor
         static constexpr inline const char* ID = "Editor";
 
     public:
+        static Tool* sFind();
         static Tool& sInstance();
 
     public:

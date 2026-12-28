@@ -11,7 +11,9 @@ namespace Chicane
         RouterView::RouterView(const XmlNode& inNode)
             : Container(inNode),
               m_mounted(String::sEmpty())
-        {}
+        {
+            importStyleFile("Assets/Engine/UI/Components/RouterView/Index.decal");
+        }
 
         void RouterView::tick(float inDeltaTime)
         {
@@ -41,7 +43,7 @@ namespace Chicane
 
         void RouterView::syncRoute()
         {
-            View* view = dynamic_cast<View*>(getRoot());
+            View* view = asView(getRoot());
             if (!view)
             {
                 return;
@@ -136,8 +138,7 @@ namespace Chicane
                 return;
             }
 
-            View*      view = dynamic_cast<View*>(getRoot());
-            Scope      scope(view ? static_cast<Component*>(view) : static_cast<Component*>(this));
+            Scope      scope(this);
             Component* created = sCreate(inRoute.file);
             if (!created)
             {

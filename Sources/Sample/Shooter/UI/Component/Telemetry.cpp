@@ -1,5 +1,6 @@
 #include "Sample/Shooter/UI/Component/Telemetry.reflected.hpp"
 
+#include <Chicane/Grid/Component/Container.hpp>
 #include <Chicane/Grid/Component/View.hpp>
 #include <Chicane/Runtime/Instance.hpp>
 
@@ -13,25 +14,16 @@ Telemetry::Telemetry(const Chicane::XmlNode& inNode)
     );
 }
 
-void Telemetry::refresh()
+void Telemetry::onTick(float inDeltaTime)
 {
-    Chicane::Instance* instance = nullptr;
-    for (Chicane::Grid::Component* node = this; node; node = node->getParent())
-    {
-        if (Chicane::Grid::View* view = dynamic_cast<Chicane::Grid::View*>(node))
-        {
-            instance = view->getInstance();
+    Chicane::Grid::Container::onTick(inDeltaTime);
 
-            break;
+    telemetry = nullptr;
+    if (Chicane::Grid::View* view = Chicane::Grid::asView(this))
+    {
+        if (Chicane::Instance* instance = view->getInstance())
+        {
+            telemetry = &instance->getTelemetry();
         }
     }
-
-    if (!instance)
-    {
-        return;
-    }
-
-    telemetry = &instance->getTelemetry();
-
-    Chicane::Grid::Container::refresh();
 }

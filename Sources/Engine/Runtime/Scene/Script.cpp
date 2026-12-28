@@ -93,18 +93,20 @@ namespace Chicane
             return true;
         }
 
-        if (Script::Types::isVec3(inState, 1) && Script::Types::isVec3(inState, 2))
+        if (Script::Types::isValueCopy<Vec3>(inState, 1) && Script::Types::isValueCopy<Vec3>(inState, 2))
         {
             outRequest =
-                SceneTraceRequest::sLine(Script::Types::checkVec3(inState, 1), Script::Types::checkVec3(inState, 2));
+                SceneTraceRequest::sLine(
+                    Script::Types::checkValueCopy<Vec3>(inState, 1), Script::Types::checkValueCopy<Vec3>(inState, 2)
+                );
             outIgnoredIndex = 3;
 
             return true;
         }
 
-        if (Script::Types::isVec2(inState, 1))
+        if (Script::Types::isValueCopy<Vec2>(inState, 1))
         {
-            if (!Script::Types::isVec4(inState, 2))
+            if (!Script::Types::isValueCopy<Vec4>(inState, 2))
             {
                 luaL_error(inState, "trace from a Vec2 expects a Vec4 viewport (left, top, right, bottom)");
 
@@ -113,12 +115,14 @@ namespace Chicane
 
             SceneScript* host      = hostFrom(inState);
             CView*       view      = dynamic_cast<CView*>(Types::checkComponent(inState, 3));
-            const Vec4   rectangle = Script::Types::checkVec4(inState, 2);
+            const Vec4   rectangle = Script::Types::checkValueCopy<Vec4>(inState, 2);
             Bounds2D     viewport;
             viewport.set(rectangle.y, rectangle.x, rectangle.w, rectangle.z);
 
             if (!host || !host->scene() ||
-                !host->scene()->trace(outRequest, Script::Types::checkVec2(inState, 1), viewport, view))
+                !host->scene()->trace(
+                    outRequest, Script::Types::checkValueCopy<Vec2>(inState, 1), viewport, view
+                ))
             {
                 return false;
             }

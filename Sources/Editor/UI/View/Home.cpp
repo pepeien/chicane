@@ -40,6 +40,7 @@
 #include <Chicane/Runtime/Scene/Component/View.hpp>
 #include <Chicane/Runtime/Track.hpp>
 
+#include "Editor/Component/Gizmo.hpp"
 #include "Editor/Scene.hpp"
 #include "Editor/Tool.hpp"
 #include "Editor/Viewer/Scene.hpp"
@@ -195,27 +196,9 @@ namespace Editor
         return OUTLINER_ICON_ACTOR;
     }
 
-    static Page::Viewport* findViewportPage(Chicane::Grid::Component* inComponent)
+    static Page::Viewport* findViewportPage(HomeView* inHome)
     {
-        if (!inComponent)
-        {
-            return nullptr;
-        }
-
-        if (Page::Viewport* page = dynamic_cast<Page::Viewport*>(inComponent))
-        {
-            return page;
-        }
-
-        for (Chicane::Grid::Component* child : inComponent->getChildren())
-        {
-            if (Page::Viewport* page = findViewportPage(child))
-            {
-                return page;
-            }
-        }
-
-        return nullptr;
+        return inHome ? Page::findViewport(inHome) : nullptr;
     }
 
     static void syncViewportPreview(HomeView* inHome, Chicane::Object* inItem)
@@ -256,6 +239,15 @@ namespace Editor
           assetsTabState(STATE_IDLE),
           selectedFolderPath(Chicane::String::sEmpty()),
           selectedAssetName(Chicane::String::sEmpty()),
+          maximizeState("restored"),
+          menus({}),
+          bIsViewPreviewOpen(false),
+          orientation("horizontal"),
+          translateState(STATE_ACTIVE),
+          rotateState(STATE_IDLE),
+          scaleState(STATE_IDLE),
+          coordinateSpace(CoordinateSpace::Absolute),
+          telemetry(nullptr),
           m_activeWorkspace(WORKSPACE_VIEWPORT),
           m_expandedOutlinerItems({}),
           m_editingOutlinerItem(nullptr),
@@ -274,20 +266,14 @@ namespace Editor
           m_bIsListening(nullptr),
           m_pawnSubscription({})
     {
-        import <AssetManager>();
-        import <Attributes>();
-        import <Console>();
-        import <Explorer>();
-        import <Header>();
-        import <Outliner>();
-        import <Telemetry>();
-        import <Toolbar>();
-
         addRoute({WORKSPACE_VIEWPORT, "Assets/Editor/UI/Pages/Viewport/Index.grid"});
         addRoute({WORKSPACE_ASSETS, "Assets/Editor/UI/Pages/AssetManager/Index.grid"});
         navigate(WORKSPACE_VIEWPORT);
 
-        load("Assets/Editor/UI/Views/Home/Index.grid", "Assets/Editor/UI/Views/Home/Index.decal");
+        import("Assets/Editor/UI/Views/Home/Index.grid", "Assets/Editor/UI/Views/Home/Index.decal");
+
+        initMenus();
+        bindHost(this);
 
         bindController();
     }
@@ -309,6 +295,17 @@ namespace Editor
             flushPendingRebuilds();
         }
 
+        if (Chicane::Window* window = Tool::sInstance().getWindow())
+        {
+            maximizeState = window->isMaximized() ? "maximized" : "restored";
+        }
+
+        if (Chicane::Instance* instance = getInstance())
+        {
+            telemetry = &instance->getTelemetry();
+        }
+
+        syncMenuChecks();
         Chicane::Grid::View::tick(inDeltaTime);
     }
 
@@ -987,13 +984,7 @@ namespace Editor
             return;
         }
 
-        for (Chicane::Grid::Component* child : getChildrenFlat())
-        {
-            if (Outliner* outliner = dynamic_cast<Outliner*>(child))
-            {
-                outliner->syncRowSelection();
-            }
-        }
+        (void)0;
     }
 
     void HomeView::commitOutlinerEdit(bool bInShouldRebuild)
@@ -1044,6 +1035,202 @@ namespace Editor
         if (m_bIsOutlinerDirty.exchange(false, std::memory_order_acq_rel))
         {
             rebuildOutliner();
+        }
+    }
+
+    void HomeView::onMinimize()
+    {
+        if (Chicane::Window* window = Tool::sInstance().getWindow())
+        {
+            window->minimize();
+        }
+    }
+
+    void HomeView::onMaximize()
+    {
+        if (Chicane::Window* window = Tool::sInstance().getWindow())
+        {
+            window->maximize();
+        }
+    }
+
+    void HomeView::onClose()
+    {
+        if (Chicane::Window* window = Tool::sInstance().getWindow())
+        {
+            window->close();
+        }
+    }
+
+    void HomeView::onViewPreviewClose()
+    {
+        bIsViewPreviewOpen = false;
+    }
+
+    void HomeView::applyGizmo(const Chicane::String& inKind)
+    {
+        std::shared_ptr<Chicane::Scene> world = Tool::sInstance().getActiveWorld();
+        Scene* scene = dynamic_cast<Scene*>(world.get());
+        if (!scene)
+        {
+            return;
+        }
+
+        const bool bIsTranslate = inKind.equals("translate");
+        const bool bIsRotate    = !bIsTranslate && inKind.equals("rotate");
+        const bool bIsScale     = !bIsTranslate && !bIsRotate && inKind.equals("scale");
+
+        if (bIsTranslate)
+        {
+            scene->setGizmoType(GizmoType::Translation);
+        }
+
+        if (bIsRotate)
+        {
+            scene->setGizmoType(GizmoType::Rotation);
+        }
+
+        if (bIsScale)
+        {
+            scene->setGizmoType(GizmoType::Scale);
+        }
+
+        translateState = bIsTranslate ? STATE_ACTIVE : STATE_IDLE;
+        rotateState    = bIsRotate ? STATE_ACTIVE : STATE_IDLE;
+        scaleState     = bIsScale ? STATE_ACTIVE : STATE_IDLE;
+    }
+
+    void HomeView::onGizmoTranslate()
+    {
+        applyGizmo("translate");
+    }
+
+    void HomeView::onGizmoRotate()
+    {
+        applyGizmo("rotate");
+    }
+
+    void HomeView::onGizmoScale()
+    {
+        applyGizmo("scale");
+    }
+
+    void HomeView::onSpawn(Chicane::String)
+    {
+    }
+
+    void HomeView::onViewportHover()
+    {
+        if (Page::Viewport* page = findViewportPage(this))
+        {
+            page->onViewportHover();
+        }
+    }
+
+    void HomeView::onViewportClick()
+    {
+        if (Page::Viewport* page = findViewportPage(this))
+        {
+            page->onViewportClick();
+        }
+    }
+
+    void HomeView::onViewportFocus()
+    {
+        if (Page::Viewport* page = findViewportPage(this))
+        {
+            page->onViewportFocus();
+        }
+    }
+
+    void HomeView::onViewportBlur()
+    {
+        if (Page::Viewport* page = findViewportPage(this))
+        {
+            page->onViewportBlur();
+        }
+    }
+
+    void HomeView::onExplorerFolder(Chicane::String inPath)
+    {
+        selectedFolderPath = inPath;
+        selectedAssetName  = Chicane::String::sEmpty();
+    }
+
+    void HomeView::onExplorerAsset(Chicane::String inName)
+    {
+        selectedAssetName = inName;
+    }
+
+    void HomeView::onAttributeCommit(Chicane::String, Chicane::String)
+    {
+    }
+
+    void HomeView::initMenus()
+    {
+        HeaderMenuItem level = {};
+        level.label          = "Level";
+
+        HeaderMenuItem create = {};
+        create.label          = "New";
+        create.shortcut       = "Ctrl+N";
+        create.action         = "onTrackNew()";
+        level.children.push_back(create);
+
+        HeaderMenuItem open = {};
+        open.label            = "Open";
+        open.shortcut         = "Ctrl+O";
+        open.action           = "onTrackOpen()";
+        level.children.push_back(open);
+
+        HeaderMenuItem save = {};
+        save.label            = "Save";
+        save.shortcut         = "Ctrl+S";
+        save.action           = "onTrackSave()";
+        level.children.push_back(save);
+
+        HeaderMenuItem saveAs = {};
+        saveAs.label          = "Save As";
+        saveAs.action         = "onTrackSaveAs()";
+        level.children.push_back(saveAs);
+
+        HeaderMenuItem file = {};
+        file.label            = "File";
+        file.children.push_back(level);
+        menus.push_back(file);
+
+        HeaderMenuItem themes = {};
+        themes.label          = "Themes";
+        for (const Chicane::String& name : {"light", "dark"})
+        {
+            HeaderMenuItem submenu = {};
+            submenu.label          = name.toUpper().substr(0, 1) + name.substr(1);
+            submenu.action         = "onThemeSwitch(\"" + name + "\")";
+            themes.children.push_back(submenu);
+        }
+
+        HeaderMenuItem settings = {};
+        settings.label          = "Settings";
+        settings.children.push_back(themes);
+        menus.push_back(settings);
+    }
+
+    void HomeView::syncMenuChecks()
+    {
+        for (HeaderMenuItem& root : menus)
+        {
+            for (HeaderMenuItem& group : root.children)
+            {
+                if (!group.label.equals("Themes"))
+                {
+                    continue;
+                }
+
+                for (HeaderMenuItem& item : group.children)
+                {
+                    item.bIsChecked = theme.equals(item.label.toLower());
+                }
+            }
         }
     }
 

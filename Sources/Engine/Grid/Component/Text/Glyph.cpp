@@ -23,6 +23,11 @@ namespace Chicane
             return isVisible() && isSolid() && hasPrimitive();
         }
 
+        bool TextGlyph::isHitTarget() const
+        {
+            return false;
+        }
+
         void TextGlyph::refreshPrimitive()
         {
             if (m_glyph == nullptr || m_glyph->curves.empty())
@@ -82,7 +87,7 @@ namespace Chicane
         }
 
         void TextGlyph::configure(
-            const Box::FontGlyph* inGlyph,
+            const Chicane::Box::FontGlyph* inGlyph,
             float                 inFontSize,
             float                 inLetterSpacing,
             const Color::Rgba&    inColor,

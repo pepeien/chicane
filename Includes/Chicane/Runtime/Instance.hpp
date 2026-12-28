@@ -20,7 +20,7 @@
 #include "Chicane/Core/Math/Vec/Vec4.hpp"
 #include "Chicane/Core/Window.hpp"
 
-#include "Chicane/Grid/Component/View.hpp"
+#include "Chicane/Grid/View.hpp"
 
 #include "Chicane/Renderer/Draw/Poly/2D/Command.hpp"
 #include "Chicane/Renderer/Draw/Poly/3D/Command.hpp"
@@ -63,6 +63,7 @@ namespace Chicane
         // Lifecycle
         static void sRegister(Instance* inInstance);
         static void sUnregister(Instance* inInstance);
+        static void sClose(Instance* inInstance);
         static void sFrameAll();
         static void sStopOthers(Instance* inKeep);
 
@@ -79,6 +80,7 @@ namespace Chicane
     public:
         // Status
         bool hasTools() const;
+        bool isRunning() const;
         bool isOpen() const;
         bool isState(InstanceSystem inSystem, InstanceState inState) const;
         bool hasWindow() const;
@@ -321,9 +323,11 @@ namespace Chicane
         void buildUICommands(
             std::shared_ptr<Grid::View>               inView,
             std::vector<Renderer::DrawPoly2DCommand>& ioBuffers,
-            std::vector<Grid::Component*>&            ioDrawables,
             std::atomic<std::size_t>&                 ioWriteIndex,
             std::atomic<std::size_t>&                 ioReadIndex
+        );
+        void appendGridFills(
+            Renderer::DrawPoly2DCommand& outCommand, const Vec2& inViewSize, Grid::View* inView
         );
 
     private:

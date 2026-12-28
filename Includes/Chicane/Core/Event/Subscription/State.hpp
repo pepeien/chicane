@@ -1,5 +1,6 @@
 #pragma once
 
+#include <atomic>
 #include <functional>
 
 #include "Chicane/Core.hpp"
@@ -11,7 +12,7 @@ namespace Chicane
     struct EventSubscriptionState
     {
     public:
-        bool                               bIsCompleted = false;
+        std::atomic<bool>                  bIsCompleted {false};
         std::function<void(T)>             next         = nullptr;
         std::function<void(const String&)> error        = nullptr;
         std::function<void()>              complete     = nullptr;

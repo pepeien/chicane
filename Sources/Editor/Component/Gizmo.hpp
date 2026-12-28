@@ -57,6 +57,7 @@ namespace Editor
         bool isHandleHovered() const;
         bool isHandle(const Chicane::Object* inObject) const;
         bool hitsHandle(const Chicane::SceneTraceRequest& inTrace) const;
+        bool tryPress(const Chicane::SceneTraceRequest& inTrace);
         GizmoType getType() const;
         void setType(GizmoType inType);
         Chicane::Object* getTarget() const;

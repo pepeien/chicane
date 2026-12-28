@@ -3,6 +3,7 @@
 #include <any>
 #include <cstddef>
 #include <functional>
+#include <new>
 #include <optional>
 #include <type_traits>
 #include <vector>
@@ -27,7 +28,12 @@ namespace Chicane
         using Constructors   = std::vector<Constructor>;
         using Stringifier    = std::function<String(const void*)>;
         using AnyStringifier = std::function<String(const std::any&)>;
-        using AnyUnpacker    = std::function<const void*(const std::any&)>;
+        using AnyUnpacker      = std::function<const void*(const std::any&)>;
+        using AnyPacker        = std::function<std::any(const void*)>;
+        using Copier           = std::function<void(void*, const void*)>;
+        using Assigner         = std::function<void(void*, const void*)>;
+        using Destroyer        = std::function<void(void*)>;
+        using DefaultConstruct = std::function<void(void*)>;
 
     public:
         static constexpr inline const char OBJECT_SEPARATOR = '.';
@@ -47,6 +53,63 @@ namespace Chicane
         static AnyUnpacker sMakeAnyUnpacker()
         {
             return [](const std::any& inValue) -> const void* { return std::any_cast<T>(&inValue); };
+        }
+        template <typename T>
+        static AnyPacker sMakeAnyPacker()
+        {
+            if constexpr (std::is_copy_constructible_v<T>)
+            {
+                return [](const void* inData) -> std::any { return *static_cast<const T*>(inData); };
+            }
+            else
+            {
+                return {};
+            }
+        }
+        template <typename T>
+        static Copier sMakeCopier()
+        {
+            if constexpr (std::is_copy_constructible_v<T>)
+            {
+                return [](void* inDest, const void* inSrc) {
+                    new (inDest) T(*static_cast<const T*>(inSrc));
+                };
+            }
+            else
+            {
+                return {};
+            }
+        }
+        template <typename T>
+        static Assigner sMakeAssigner()
+        {
+            if constexpr (std::is_copy_assignable_v<T>)
+            {
+                return [](void* inDest, const void* inSrc) {
+                    *static_cast<T*>(inDest) = *static_cast<const T*>(inSrc);
+                };
+            }
+            else
+            {
+                return {};
+            }
+        }
+        template <typename T>
+        static Destroyer sMakeDestroyer()
+        {
+            return [](void* inData) { static_cast<T*>(inData)->~T(); };
+        }
+        template <typename T>
+        static DefaultConstruct sMakeDefaultConstruct()
+        {
+            if constexpr (std::is_default_constructible_v<T>)
+            {
+                return [](void* inDest) { new (inDest) T(); };
+            }
+            else
+            {
+                return {};
+            }
         }
 
     private:
@@ -97,7 +160,12 @@ namespace Chicane
             const Fields&       inFields,
             Stringifier         inStringifier,
             AnyStringifier      inAnyStringifier,
-            AnyUnpacker         inAnyUnpacker = {}
+            AnyUnpacker         inAnyUnpacker      = {},
+            AnyPacker           inAnyPacker        = {},
+            Copier              inCopier           = {},
+            Assigner            inAssigner         = {},
+            Destroyer           inDestroyer        = {},
+            DefaultConstruct    inDefaultConstruct = {}
         );
         ReflectionTypeInfo();
 
@@ -112,6 +180,7 @@ namespace Chicane
         const ReflectionTypeMethodInfo* findMethod(const String& inName) const;
         ReflectionFieldAccessor resolve(const String& inAccessor) const;
         const void* unpack(const std::any& inValue) const;
+        std::any pack(const void* inData) const;
         String stringify(const std::any& inValue) const;
         template <typename T>
         T* create(std::vector<std::any> inArgs = {}) const
@@ -143,6 +212,30 @@ namespace Chicane
 
             throw std::runtime_error("No matching reflected constructor for type [" + getName() + "]");
         }
+        template <typename T>
+        T* tryCreate(std::vector<std::any> inArgs = {}) const
+        {
+            for (const Constructor constructor : constructors)
+            {
+                try
+                {
+                    if (void* instance = constructor(inArgs))
+                    {
+                        return static_cast<T*>(instance);
+                    }
+                }
+                catch (const std::bad_any_cast&)
+                {
+                    continue;
+                }
+                catch (const std::exception&)
+                {
+                    continue;
+                }
+            }
+
+            return nullptr;
+        }
 
     public:
         ReflectionProperty property;
@@ -154,5 +247,10 @@ namespace Chicane
         Stringifier        stringifier;
         AnyStringifier     anyStringifier;
         AnyUnpacker        anyUnpacker;
+        AnyPacker          anyPacker;
+        Copier             copier;
+        Assigner           assigner;
+        Destroyer          destroyer;
+        DefaultConstruct   defaultConstruct;
     };
 }

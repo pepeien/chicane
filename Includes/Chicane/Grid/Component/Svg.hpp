@@ -87,6 +87,7 @@ namespace Chicane
 
         public:
             void refresh() override;
+            bool isHitTarget() const override;
 
         protected:
             void onRefresh() override;

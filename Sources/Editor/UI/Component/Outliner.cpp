@@ -8,6 +8,7 @@
 #include <Chicane/Grid/Component/Input/Text.hpp>
 #include <Chicane/Grid/Component/View.hpp>
 
+#include "Editor/Tool.hpp"
 #include "Editor/UI/Component/Dock/Header.hpp"
 #include "Editor/UI/Prop.hpp"
 
@@ -256,7 +257,7 @@ namespace Editor
             return;
         }
 
-        Chicane::Grid::View* view = dynamic_cast<Chicane::Grid::View*>(getRoot());
+        Chicane::Grid::View* view = Tool::sInstance().getView().get();
         if (!view)
         {
             return;

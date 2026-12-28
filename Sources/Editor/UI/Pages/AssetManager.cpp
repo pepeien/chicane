@@ -1,5 +1,6 @@
 #include "Editor/UI/Pages/AssetManager.reflected.hpp"
 
+#include "Editor/Tool.hpp"
 #include "Editor/UI/View/Home.hpp"
 
 namespace Editor
@@ -15,7 +16,7 @@ namespace Editor
 
         HomeView* AssetManager::home() const
         {
-            return dynamic_cast<HomeView*>(getRoot());
+            return dynamic_cast<HomeView*>(Tool::sInstance().getView().get());
         }
 
         void AssetManager::onExplorerFolder(Chicane::String inPath)

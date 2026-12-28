@@ -178,20 +178,6 @@ namespace Chicane
                 return 1;
             }
 
-            if (const SceneTraceRequest* value = std::any_cast<SceneTraceRequest>(&inValue))
-            {
-                pushValueCopy(inState, *value);
-
-                return 1;
-            }
-
-            if (const SceneTraceResponse* value = std::any_cast<SceneTraceResponse>(&inValue))
-            {
-                pushValueCopy(inState, *value);
-
-                return 1;
-            }
-
             return Script::Types::pushValue(inState, inValue);
         }
 
@@ -256,31 +242,98 @@ namespace Chicane
                 return true;
             }
 
-            if (tail.equals("Vec2"))
+            return Script::Types::readValue(inState, inIndex, inTypeName, outValue, outConsumed);
+        }
+
+        bool pushLiveAny(lua_State* inState, const std::any& inValue)
+        {
+            Object* object = nullptr;
+            if (!asObject(inValue, object))
             {
-                outConsumed = Script::Types::isVec2(inState, inIndex) ? 1 : 2;
-                outValue    = checkVec2Arg(inState, inIndex);
+                return false;
+            }
+
+            if (!object)
+            {
+                lua_pushnil(inState);
 
                 return true;
             }
 
-            if (tail.equals("Vec3"))
+            pushObject(inState, object);
+
+            return true;
+        }
+
+        bool pushLiveHandle(lua_State* inState, void* inHandle)
+        {
+            if (!inHandle)
             {
-                outConsumed = Script::Types::isVec3(inState, inIndex) ? 1 : 3;
-                outValue    = checkVec3Arg(inState, inIndex);
+                lua_pushnil(inState);
 
                 return true;
             }
 
-            if (tail.equals("Vec4"))
+            if (!Script::Handle::contains(inHandle))
             {
-                outConsumed = Script::Types::isVec4(inState, inIndex) ? 1 : 4;
-                outValue    = checkVec4Arg(inState, inIndex);
+                return false;
+            }
+
+            pushObject(inState, static_cast<Object*>(inHandle));
+
+            return true;
+        }
+
+        bool readLive(
+            lua_State* inState, int inIndex, const String& inTypeName, std::any& outValue, int& outConsumed
+        )
+        {
+            const String name = stripQualifiers(inTypeName);
+
+            outConsumed = 1;
+
+            if (!name.endsWith("*"))
+            {
+                const String tail = typeTail(name);
+                if (!isObjectTypeName(tail) && !isObjectTypeName(name))
+                {
+                    return false;
+                }
+            }
+
+            const String pointee = name.endsWith("*") ? stripQualifiers(name.substr(0, name.size() - 1)) : name;
+            if (!isObjectTypeName(pointee))
+            {
+                return false;
+            }
+
+            if (lua_isnoneornil(inState, inIndex))
+            {
+                outValue = static_cast<void*>(nullptr);
 
                 return true;
             }
 
-            return Script::Types::readValue(inState, inIndex, inTypeName, outValue);
+            Object*      object = checkObject(inState, inIndex);
+            const String tail   = typeTail(pointee);
+
+            if (tail.equals("Actor"))
+            {
+                outValue = static_cast<void*>(dynamic_cast<Actor*>(object));
+
+                return true;
+            }
+
+            if (tail.equals("Component"))
+            {
+                outValue = static_cast<void*>(dynamic_cast<Component*>(object));
+
+                return true;
+            }
+
+            outValue = static_cast<void*>(object);
+
+            return true;
         }
     }
 }

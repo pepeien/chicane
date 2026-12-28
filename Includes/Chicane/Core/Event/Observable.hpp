@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <functional>
+#include <mutex>
 #include <vector>
 
 #include "Chicane/Core.hpp"
@@ -23,11 +24,51 @@ namespace Chicane
         inline EventObservable()
             : m_subscriptions({})
         {}
-        inline ~EventObservable() { m_subscriptions.clear(); }
+        inline EventObservable(const EventObservable& inOther)
+        {
+            std::lock_guard<std::mutex> lock(inOther.m_mutex);
+            m_subscriptions = inOther.m_subscriptions;
+        }
+        inline EventObservable(EventObservable&& inOther) noexcept
+        {
+            std::lock_guard<std::mutex> lock(inOther.m_mutex);
+            m_subscriptions = std::move(inOther.m_subscriptions);
+        }
+        inline ~EventObservable()
+        {
+            std::lock_guard<std::mutex> lock(m_mutex);
+            m_subscriptions.clear();
+        }
+
+        inline EventObservable& operator=(const EventObservable& inOther)
+        {
+            if (this == &inOther)
+            {
+                return *this;
+            }
+
+            std::scoped_lock lock(m_mutex, inOther.m_mutex);
+            m_subscriptions = inOther.m_subscriptions;
+
+            return *this;
+        }
+        inline EventObservable& operator=(EventObservable&& inOther) noexcept
+        {
+            if (this == &inOther)
+            {
+                return *this;
+            }
+
+            std::scoped_lock lock(m_mutex, inOther.m_mutex);
+            m_subscriptions = std::move(inOther.m_subscriptions);
+
+            return *this;
+        }
 
     public:
         inline bool isEmpty() const
         {
+            std::lock_guard<std::mutex> lock(m_mutex);
             for (const EventSubscription<T>& subscription : m_subscriptions)
             {
                 if (!subscription.isCompleted())
@@ -42,6 +83,7 @@ namespace Chicane
             EmptyCallback inNext, ErrorCallback inError = nullptr, CompleteCallback inComplete = nullptr
         )
         {
+            std::lock_guard<std::mutex> lock(m_mutex);
             m_subscriptions.push_back(EventSubscription<T>(inNext, inError, inComplete));
 
             return m_subscriptions.back();
@@ -50,6 +92,7 @@ namespace Chicane
             NextCallback inNext, ErrorCallback inError = nullptr, CompleteCallback inComplete = nullptr
         )
         {
+            std::lock_guard<std::mutex> lock(m_mutex);
             m_subscriptions.push_back(EventSubscription<T>(inNext, inError, inComplete));
 
             return m_subscriptions.back();
@@ -57,36 +100,28 @@ namespace Chicane
         inline void next() { next(nullptr); }
         inline void next(const T& inData)
         {
-            if (m_subscriptions.empty())
+            const std::vector<EventSubscription<T>> live = snapshot();
+            for (EventSubscription<T> subscription : live)
             {
-                return;
-            }
-
-            for (EventSubscription<T>& subscription : m_subscriptions)
-            {
-                if (!subscription.isCompleted())
-                {
-                    subscription.next(inData);
-                }
+                subscription.next(inData);
             }
 
             compact();
         }
         inline void error(const String& inMessage)
         {
-            for (EventSubscription<T>& subscription : m_subscriptions)
+            const std::vector<EventSubscription<T>> live = snapshot();
+            for (EventSubscription<T> subscription : live)
             {
-                if (!subscription.isCompleted())
-                {
-                    subscription.error(inMessage);
-                }
+                subscription.error(inMessage);
             }
 
             compact();
         }
         inline void complete()
         {
-            for (EventSubscription<T>& subscription : m_subscriptions)
+            const std::vector<EventSubscription<T>> live = snapshot();
+            for (EventSubscription<T> subscription : live)
             {
                 subscription.complete();
             }
@@ -95,8 +130,15 @@ namespace Chicane
         }
 
     private:
+        inline std::vector<EventSubscription<T>> snapshot() const
+        {
+            std::lock_guard<std::mutex> lock(m_mutex);
+
+            return m_subscriptions;
+        }
         inline void compact()
         {
+            std::lock_guard<std::mutex> lock(m_mutex);
             m_subscriptions.erase(
                 std::remove_if(
                     m_subscriptions.begin(),
@@ -108,6 +150,7 @@ namespace Chicane
         }
 
     private:
+        mutable std::mutex                m_mutex;
         std::vector<EventSubscription<T>> m_subscriptions;
     };
 }

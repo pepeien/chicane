@@ -5,7 +5,7 @@
 #include "Chicane/Core/Event/Observable.hpp"
 #include "Chicane/Core/Event/Subscription.hpp"
 
-#include "Chicane/Grid/Component/View.hpp"
+#include "Chicane/Grid/View.hpp"
 
 #include "Chicane/Runtime.hpp"
 #include "Chicane/Runtime/Instance/ViewTargetBinding.hpp"

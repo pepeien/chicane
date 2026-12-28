@@ -176,15 +176,7 @@ namespace Chicane
                 return nullptr;
             }
 
-            Object* instance = nullptr;
-            try
-            {
-                instance = type->create<Object>({});
-            }
-            catch (const std::exception&)
-            {
-                return nullptr;
-            }
+            Object* instance = type->tryCreate<Object>({});
 
             if (!instance)
             {

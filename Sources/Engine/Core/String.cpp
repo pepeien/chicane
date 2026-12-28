@@ -28,7 +28,7 @@ namespace Chicane
 
     bool String::isEmpty() const
     {
-        return trim().toStandard().empty();
+        return m_value.find_first_not_of(" \n\r\t") == std::string::npos;
     }
 
     bool String::isNaN() const
@@ -57,52 +57,34 @@ namespace Chicane
 
     bool String::startsWith(const String& inValue) const
     {
-        if (isEmpty() || inValue.isEmpty())
+        const std::size_t prefix = inValue.size();
+        if (prefix == 0 || prefix > m_value.size())
         {
             return false;
         }
 
-        if (inValue.size() > size())
-        {
-            return false;
-        }
-
-        return std::strcmp(m_value.substr(0, inValue.size()).c_str(), inValue.toChar()) == 0;
+        return m_value.compare(0, prefix, inValue.toStandard()) == 0;
     }
 
     bool String::startsWith(char inValue) const
     {
-        if (isEmpty())
-        {
-            return false;
-        }
-
-        return m_value.at(0) == inValue;
+        return !m_value.empty() && m_value.front() == inValue;
     }
 
     bool String::endsWith(const String& inValue) const
     {
-        if (isEmpty() || inValue.isEmpty())
+        const std::size_t suffix = inValue.size();
+        if (suffix == 0 || suffix > m_value.size())
         {
             return false;
         }
 
-        if (inValue.size() > size())
-        {
-            return false;
-        }
-
-        return std::strcmp(m_value.substr(size() - inValue.size()).c_str(), inValue.toChar()) == 0;
+        return m_value.compare(m_value.size() - suffix, suffix, inValue.toStandard()) == 0;
     }
 
     bool String::endsWith(char inValue) const
     {
-        if (isEmpty())
-        {
-            return false;
-        }
-
-        return m_value.at(size() - 1) == inValue;
+        return !m_value.empty() && m_value.back() == inValue;
     }
 
     String String::toUpper() const
@@ -208,11 +190,19 @@ namespace Chicane
 
     String String::trim() const
     {
-        std::string result = m_value;
-        result.erase(0, result.find_first_not_of(" \n\r\t"));
-        result.erase(result.find_last_not_of(" \n\r\t") + 1);
+        const std::size_t start = m_value.find_first_not_of(" \n\r\t");
+        if (start == std::string::npos)
+        {
+            return "";
+        }
 
-        return result;
+        const std::size_t end = m_value.find_last_not_of(" \n\r\t");
+        if (start == 0 && end + 1 == m_value.size())
+        {
+            return *this;
+        }
+
+        return substr(start, end - start + 1);
     }
 
     std::size_t String::size() const

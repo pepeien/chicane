@@ -6,7 +6,6 @@ namespace Chicane
         : view(nullptr),
           thread({}),
           commandBuffers({}),
-          drawables({}),
           writeIndex(0),
           readIndex(1),
           screenX(0),

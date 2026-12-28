@@ -17,6 +17,16 @@ namespace Editor
         m_navigation.frame(inPosition, inPivot);
     }
 
+    bool Character::isNavigating() const
+    {
+        return m_navigation.isActive();
+    }
+
+    bool Character::blocksViewportPick() const
+    {
+        return m_navigation.blocksPick();
+    }
+
     void Character::onLoad()
     {
         Chicane::ACharacter::onLoad();

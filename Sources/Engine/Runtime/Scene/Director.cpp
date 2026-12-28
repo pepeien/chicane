@@ -4,7 +4,7 @@
 
 #include "Chicane/Core/Reflection/Type/Registry.hpp"
 
-#include "Chicane/Grid/Component/View.hpp"
+#include "Chicane/Grid/View.hpp"
 #include "Chicane/Runtime/Controller.hpp"
 #include "Chicane/Runtime/Instance.hpp"
 #include "Chicane/Runtime/Instance/Transport.hpp"

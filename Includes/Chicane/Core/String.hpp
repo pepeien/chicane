@@ -32,24 +32,24 @@ namespace Chicane
         template <typename... T>
         static inline String sSprint(const String& inValue, T... inParams)
         {
-            const int bufferSize = static_cast<int>(inValue.size()) * 50;
-
-            char*     buffer = new char[bufferSize];
-
-            int       size = std::snprintf(buffer, bufferSize, inValue.toChar(), inParams...);
-
-            if (size < 0 || size > bufferSize)
+            std::vector<char> buffer(std::max<std::size_t>(inValue.size() * 4, 64) + 1);
+            int               size = std::snprintf(buffer.data(), buffer.size(), inValue.toChar(), inParams...);
+            if (size < 0)
             {
-                delete[] buffer;
-
                 throw std::runtime_error("Error while trying to sprint " + inValue.toStandard());
             }
 
-            std::string result = std::string(buffer);
+            if (static_cast<std::size_t>(size) >= buffer.size())
+            {
+                buffer.resize(static_cast<std::size_t>(size) + 1);
+                size = std::snprintf(buffer.data(), buffer.size(), inValue.toChar(), inParams...);
+                if (size < 0)
+                {
+                    throw std::runtime_error("Error while trying to sprint " + inValue.toStandard());
+                }
+            }
 
-            delete[] buffer;
-
-            return result;
+            return std::string(buffer.data());
         }
 
     public:

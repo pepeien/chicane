@@ -7,7 +7,7 @@
 #include "Chicane/Core/String.hpp"
 
 #include "Chicane/Box/Engine.hpp"
-#include "Chicane/Grid/Component/View.hpp"
+#include "Chicane/Grid/View.hpp"
 #include "Chicane/Runtime.hpp"
 #include "Chicane/Runtime/Controller.hpp"
 #include "Chicane/Runtime/Scene/Director/Controllers.hpp"

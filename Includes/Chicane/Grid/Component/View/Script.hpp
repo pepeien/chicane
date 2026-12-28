@@ -17,7 +17,7 @@ namespace Chicane
         public:
             Script::Bus   bus;
             Script::Queue fromScene;
-            Box::Engine*  box      = nullptr;
+            Chicane::Box::Engine*  box      = nullptr;
             Instance*     instance = nullptr;
         };
     }

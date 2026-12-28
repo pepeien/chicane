@@ -7,7 +7,7 @@
 #include <cstring>
 
 #include "Chicane/Core/Math.hpp"
-#include "Chicane/Core/Size.hpp"
+#include "Chicane/Grid/Size.hpp"
 
 #include "Chicane/Grid/Style.hpp"
 #include "Chicane/Grid/Style/Transition.hpp"

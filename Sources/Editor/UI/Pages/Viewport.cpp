@@ -92,7 +92,7 @@ namespace Editor
 
         HomeView* Viewport::home() const
         {
-            return dynamic_cast<HomeView*>(getRoot());
+            return dynamic_cast<HomeView*>(Tool::sInstance().getView().get());
         }
 
         Chicane::Object* Viewport::subject() const
@@ -409,11 +409,6 @@ namespace Editor
             {
                 if (overlay)
                 {
-                    if (Chicane::Grid::View* session = dynamic_cast<Chicane::Grid::View*>(overlay))
-                    {
-                        Tool::sInstance().getInstance().removeScriptView(session);
-                    }
-
                     screen->removeChild(overlay);
                 }
 
@@ -436,39 +431,20 @@ namespace Editor
             }
 
             session->setInstance(&instance);
+            session->setSize(screen->getSize());
             instance.addScriptView(session.get());
-            session->setId("session");
-            session->style.set(
-                Chicane::Grid::Style::POSITION_ATTRIBUTE_NAME,
-                Chicane::Grid::Style::POSITION_TYPE_ABSOLUTE
-            );
-            session->style.set(Chicane::Grid::Style::WIDTH_ATTRIBUTE_NAME, "100%");
-            session->style.set(Chicane::Grid::Style::HEIGHT_ATTRIBUTE_NAME, "100%");
-
-            for (Chicane::Grid::Component* child : session->getChildren())
-            {
-                if (!child)
-                {
-                    continue;
-                }
-
-                child->style.set(Chicane::Grid::Style::WIDTH_ATTRIBUTE_NAME, "100%");
-                child->style.set(Chicane::Grid::Style::HEIGHT_ATTRIBUTE_NAME, "100%");
-            }
-
-            Chicane::Grid::View* mounted = session.get();
-            screen->addChild(session.release());
-            if (mounted)
-            {
-                mounted->setSize(screen->getSize());
-                mounted->markLayoutDirtySubtree();
-            }
+            session.release();
             director->onSessionPresented();
         }
 
         void Viewport::onTick(float)
         {
             CH_TRACER_SCOPE_SLICE("Editor", "Viewport", "Tick");
+
+            if (!m_bIsListening)
+            {
+                bindCursor();
+            }
 
             syncSessionView();
 
@@ -563,6 +539,17 @@ namespace Editor
                 return;
             }
 
+            if (Chicane::Controller* controller = Tool::sInstance().getController())
+            {
+                if (const Character* pawn = controller->getPawn<Character>())
+                {
+                    if (pawn->blocksViewportPick())
+                    {
+                        return;
+                    }
+                }
+            }
+
             Chicane::Window* window = Tool::sInstance().getWindow();
             if (!window || window->isFocused() || window->isTextInputActive())
             {
@@ -617,7 +604,7 @@ namespace Editor
             {
                 if (Gizmo* gizmo = editor->getGizmo())
                 {
-                    if (gizmo->isDragging() || gizmo->hitsHandle(trace))
+                    if (gizmo->isDragging() || gizmo->tryPress(trace))
                     {
                         return;
                     }

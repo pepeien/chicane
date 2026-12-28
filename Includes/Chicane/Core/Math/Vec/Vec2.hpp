@@ -60,24 +60,38 @@ namespace Chicane
         };
 
     public:
+        CH_FUNCTION(Alias = (Zero))
         inline static constexpr Vec2 sZero() { return Vec2(0.0f); }
+
+        CH_FUNCTION(Alias = (One))
         inline static constexpr Vec2 sOne() { return Vec2(1.0f); }
+
+        CH_FUNCTION(Alias = (Right))
         inline static constexpr Vec2 sRight() { return Vec2(1.0f, 0.0f); }
+
+        CH_FUNCTION(Alias = (Up))
         inline static constexpr Vec2 sUp() { return Vec2(0.0f, 1.0f); }
 
     public:
+        CH_CONSTRUCTOR()
         inline constexpr Vec2()
             : x(0.0f),
               y(0.0f)
         {}
+
+        CH_CONSTRUCTOR()
         inline constexpr Vec2(float inValue)
             : x(inValue),
               y(inValue)
         {}
+
+        CH_CONSTRUCTOR()
         inline constexpr Vec2(float inX, float inY)
             : x(inX),
               y(inY)
         {}
+
+    public:
         template <typename T, glm::qualifier Q>
         inline constexpr Vec2(const glm::vec<2, T, Q>& inValue)
             : x(static_cast<float>(inValue.x)),
@@ -88,6 +102,7 @@ namespace Chicane
         // Conversion
         inline operator String() const { return toString(); }
         inline operator glm::vec2() const { return {x, y}; }
+
         // Addition
         inline Vec2& operator+=(Vec2 inValue)
         {
@@ -96,6 +111,7 @@ namespace Chicane
 
             return *this;
         }
+
         template <typename T>
         inline Vec2& operator+=(T inScalar)
         {
@@ -104,6 +120,7 @@ namespace Chicane
 
             return *this;
         }
+
         // Substraction
         inline Vec2& operator-=(Vec2 inValue)
         {
@@ -112,6 +129,7 @@ namespace Chicane
 
             return *this;
         }
+
         template <typename T>
         inline Vec2& operator-=(T inScalar)
         {
@@ -120,6 +138,7 @@ namespace Chicane
 
             return *this;
         }
+
         // Multiplication
         inline Vec2& operator*=(Vec2 inValue)
         {
@@ -128,6 +147,7 @@ namespace Chicane
 
             return *this;
         }
+
         template <typename T>
         inline Vec2& operator*=(T inScalar)
         {
@@ -138,6 +158,7 @@ namespace Chicane
         }
 
     public:
+        CH_FUNCTION()
         String toString() const;
     };
 }

@@ -41,6 +41,7 @@ namespace Chicane
 
             // Lifecycle
             void tick(float inDeltaTime);
+            void pruneFinished();
             void stop();
 
             // Tween

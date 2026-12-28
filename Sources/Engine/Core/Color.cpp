@@ -1,5 +1,8 @@
 #include "Chicane/Core/Color.hpp"
 
+#include <cerrno>
+#include <cstdlib>
+
 #include "Chicane/Core/String.hpp"
 
 namespace Chicane
@@ -180,11 +183,39 @@ namespace Chicane
                     }
                 }
 
-                Rgba result = Rgba(
-                    std::stoi(values.at(0).toStandard()),
-                    std::stoi(values.at(1).toStandard()),
-                    std::stoi(values.at(2).toStandard()),
-                    255U * (values.size() < 4 ? 1.0f : std::stof(values.at(3).toStandard()))
+                auto channel = [](const String& inToken, long inFallback) -> long
+                {
+                    const std::string text = inToken.trim().toStandard();
+                    char*             end  = nullptr;
+                    errno                  = 0;
+                    const long parsed      = std::strtol(text.c_str(), &end, 10);
+                    if (end == text.c_str() || errno == ERANGE)
+                    {
+                        return inFallback;
+                    }
+
+                    return parsed;
+                };
+                auto unit = [](const String& inToken, float inFallback) -> float
+                {
+                    const std::string text = inToken.trim().toStandard();
+                    char*             end  = nullptr;
+                    errno                  = 0;
+                    const float parsed     = std::strtof(text.c_str(), &end);
+                    if (end == text.c_str() || errno == ERANGE)
+                    {
+                        return inFallback;
+                    }
+
+                    return parsed;
+                };
+
+                const float alpha = values.size() < 4 ? 1.0f : unit(values.back(), 1.0f);
+                Rgba result       = Rgba(
+                    static_cast<std::uint8_t>(channel(values.at(0), 0)),
+                    static_cast<std::uint8_t>(channel(values.at(1), 0)),
+                    static_cast<std::uint8_t>(channel(values.at(2), 0)),
+                    static_cast<std::uint8_t>(255.0f * alpha)
                 );
 
                 g_colors.insert(std::make_pair(color, result));

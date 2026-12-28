@@ -45,6 +45,14 @@ namespace Chicane
                 entry.tween.tick(inDeltaTime);
             }
 
+            if (has(m_flags, StyleAnimatorFlags::HasPlayer))
+            {
+                m_player.tick(inDeltaTime);
+            }
+        }
+
+        void StyleAnimator::pruneFinished()
+        {
             for (std::size_t i = m_tweens.size(); i > 0; i--)
             {
                 const std::size_t index = i - 1;
@@ -57,14 +65,9 @@ namespace Chicane
                 stopTween(m_tweens.at(index).id);
             }
 
-            if (has(m_flags, StyleAnimatorFlags::HasPlayer))
+            if (has(m_flags, StyleAnimatorFlags::HasPlayer) && m_player.isFinished() && !m_player.fillsForwards())
             {
-                m_player.tick(inDeltaTime);
-
-                if (m_player.isFinished() && !m_player.fillsForwards())
-                {
-                    stopPlayer();
-                }
+                stopPlayer();
             }
         }
 

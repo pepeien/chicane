@@ -16,21 +16,32 @@ namespace Chicane
     static std::mutex                g_applicationsMutex;
     static std::vector<Application*> g_applications;
 
-    Application& Application::sInstance()
+    Application* Application::sFind()
     {
         if (t_current)
         {
-            return *t_current;
+            return t_current;
         }
 
         std::lock_guard<std::mutex> lock(g_applicationsMutex);
         if (!g_applications.empty())
         {
-            return *g_applications.front();
+            return g_applications.front();
         }
 
-        Log::error("No Application is running");
-        std::abort();
+        return nullptr;
+    }
+
+    Application& Application::sInstance()
+    {
+        Application* application = sFind();
+        if (!application)
+        {
+            Log::error("No Application is running");
+            std::abort();
+        }
+
+        return *application;
     }
 
     void Application::sBind(Application* inApplication)

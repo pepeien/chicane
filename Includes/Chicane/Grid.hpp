@@ -24,7 +24,10 @@ namespace Chicane
         // Ref Value
         static constexpr inline const char* REFERENCE_VALUE_OPENING = "{{";
         static constexpr inline const char* REFERENCE_VALUE_CLOSING = "}}";
+        static constexpr inline const char* REFERENCE_OPENING       = REFERENCE_VALUE_OPENING;
+        static constexpr inline const char* REFERENCE_CLOSING       = REFERENCE_VALUE_CLOSING;
 
+        // Method
         static constexpr inline const char  METHOD_PARAMS_OPENING   = '(';
         static constexpr inline const char  METHOD_PARAMS_SEPARATOR = ',';
         static constexpr inline const char  METHOD_PARAMS_CLOSING   = ')';
@@ -32,6 +35,13 @@ namespace Chicane
         // Value attributes
         static constexpr inline const char* ID_ATTRIBUTE_NAME    = "id";
         static constexpr inline const char* CLASS_ATTRIBUTE_NAME = "class";
+        static constexpr inline const char* ID_ATTRIBUTE         = ID_ATTRIBUTE_NAME;
+        static constexpr inline const char* CLASS_ATTRIBUTE      = CLASS_ATTRIBUTE_NAME;
+        static constexpr inline const char* STYLE_ATTRIBUTE      = "style";
+
+        // Directives
+        static constexpr inline const char* IF_DIRECTIVE  = "dir:if";
+        static constexpr inline const char* FOR_DIRECTIVE = "dir:for";
 
         // Lifecycle attributes
         static constexpr inline const char* ON_TICK_ATTRIBUTE = "onTick";

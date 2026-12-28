@@ -25,6 +25,7 @@ namespace Chicane
 
         public:
             bool isDrawable() const override;
+            bool isHitTarget() const override;
 
         protected:
             void refreshPrimitive() override;
@@ -33,7 +34,7 @@ namespace Chicane
         public:
             bool isLive() const;
             void configure(
-                const Box::FontGlyph* inGlyph,
+                const Chicane::Box::FontGlyph* inGlyph,
                 float                 inFontSize,
                 float                 inLetterSpacing,
                 const Color::Rgba&    inColor,
@@ -47,7 +48,7 @@ namespace Chicane
             void syncPosition();
 
         private:
-            const Box::FontGlyph* m_glyph;
+            const Chicane::Box::FontGlyph* m_glyph;
             float                 m_advance;
             float                 m_dilation;
             Vec2                  m_relative;

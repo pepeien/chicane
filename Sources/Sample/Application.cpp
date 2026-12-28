@@ -22,7 +22,7 @@ Application::Application(int inArgCount, char* inArgValues[])
 
     // Window
     createInfo.window.title   = "Chicane Sample";
-    createInfo.window.display = 0;
+    createInfo.window.display = 1;
     createInfo.window.type    = Chicane::WindowType::Windowed;
     createInfo.window.backend = Chicane::WindowBackend::Vulkan;
 
@@ -31,10 +31,10 @@ Application::Application(int inArgCount, char* inArgValues[])
 
     // Tools
 #if defined(CHICANE_EDITOR)
-    if (hasArg("editor"))
-    {
-        getHost().addTool<Editor::Tool>(Editor::Tool::ID);
-    }
+    //if (hasArg("editor"))
+    //{
+    getHost().addTool<Editor::Tool>(Editor::Tool::ID);
+    //}
 #endif
 
     getHost().run(createInfo);

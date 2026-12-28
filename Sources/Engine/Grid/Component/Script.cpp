@@ -10,7 +10,6 @@
 #include "Chicane/Core/Script/Types.hpp"
 
 #include "Chicane/Grid/Component/View.hpp"
-#include "Chicane/Grid/Script/Types.hpp"
 
 extern "C" {
 #include "lauxlib.h"
@@ -88,7 +87,7 @@ namespace Chicane
                 return 1;
             }
 
-            Types::pushComponent(inState, host->view());
+            lua_pushnil(inState);
 
             return 1;
         }
@@ -106,10 +105,9 @@ namespace Chicane
             const ReflectionTypeInfo*       type   = ReflectionTypeRegistry::sInstance().find(typeid(*bound));
             const ReflectionTypeMethodInfo* method = type ? type->findMethod(name) : nullptr;
 
-            if (!method && host->view() && host->view() != bound)
+            if (!method && host->view())
             {
-                bound  = host->view();
-                type   = ReflectionTypeRegistry::sInstance().find(typeid(*bound));
+                type   = ReflectionTypeRegistry::sInstance().find(typeid(*host->view()));
                 method = type ? type->findMethod(name) : nullptr;
             }
 
@@ -197,39 +195,14 @@ namespace Chicane
 
         static int instanceSend(lua_State* inState)
         {
-            ComponentScript* host = hostFrom(inState);
-            if (!host || !host->view())
-            {
-                return 0;
-            }
-
-            if (lua_gettop(inState) >= 3)
-            {
-                host->view()->sendTo(
-                    luaL_checkstring(inState, 1),
-                    luaL_checkstring(inState, 2),
-                    luaL_optstring(inState, 3, "")
-                );
-
-                return 0;
-            }
-
-            host->view()->send(luaL_checkstring(inState, 1), luaL_optstring(inState, 2, ""));
+            (void)inState;
 
             return 0;
         }
 
         static int instanceSendTo(lua_State* inState)
         {
-            ComponentScript* host = hostFrom(inState);
-            if (host && host->view())
-            {
-                host->view()->sendTo(
-                    luaL_checkstring(inState, 1),
-                    luaL_checkstring(inState, 2),
-                    luaL_optstring(inState, 3, "")
-                );
-            }
+            (void)inState;
 
             return 0;
         }
@@ -323,12 +296,12 @@ namespace Chicane
                 return nullptr;
             }
 
-            if (View* view = dynamic_cast<View*>(m_host))
+            if (View* view = asView(m_host))
             {
                 return view;
             }
 
-            return dynamic_cast<View*>(m_host->getRoot());
+            return asView(m_host->getRoot());
         }
 
         Script::Context& ComponentScript::context()
@@ -356,34 +329,16 @@ namespace Chicane
                 return 0;
             }
 
-            const std::uint64_t token = view->subscribe(
-                inId,
-                inName,
-                [this, inRef](const String& inData)
-                {
-                    if (!isBound())
-                    {
-                        return;
-                    }
+            (void)view;
+            (void)inId;
+            (void)inName;
+            m_context.unref(inRef);
 
-                    lua_State* state = m_context.state();
-                    lua_pushstring(state, inData.toChar());
-                    m_context.callRef(inRef, 1);
-                }
-            );
-
-            m_subscriptions.push_back({token, inRef});
-
-            return token;
+            return 0;
         }
 
         void ComponentScript::unsubscribe(std::uint64_t inToken)
         {
-            if (View* view = this->view())
-            {
-                view->unsubscribe(inToken);
-            }
-
             for (auto it = m_subscriptions.begin(); it != m_subscriptions.end(); ++it)
             {
                 if (it->token != inToken)
@@ -402,11 +357,6 @@ namespace Chicane
         {
             for (const ComponentScriptSubscription& subscription : m_subscriptions)
             {
-                if (View* view = this->view())
-                {
-                    view->unsubscribe(subscription.token);
-                }
-
                 m_context.unref(subscription.ref);
             }
 
@@ -427,52 +377,7 @@ namespace Chicane
 
         void ComponentScript::pushFind(lua_State* inState, const char* inSelector)
         {
-            View* view = this->view();
-            if (!view || !inSelector)
-            {
-                lua_pushnil(inState);
-
-                return;
-            }
-
-            const String            selector = inSelector;
-            std::vector<Component*> tree;
-            tree.push_back(view);
-            view->appendChildrenFlat(tree);
-
-            for (Component* component : tree)
-            {
-                if (!component)
-                {
-                    continue;
-                }
-
-                if (selector.startsWith("#"))
-                {
-                    if (component->getId().equals(selector.substr(1)))
-                    {
-                        Types::pushComponent(inState, component);
-
-                        return;
-                    }
-
-                    continue;
-                }
-
-                String className = selector;
-                if (className.startsWith("."))
-                {
-                    className = className.substr(1);
-                }
-
-                if (component->classList.contains(className))
-                {
-                    Types::pushComponent(inState, component);
-
-                    return;
-                }
-            }
-
+            (void)inSelector;
             lua_pushnil(inState);
         }
 

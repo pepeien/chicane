@@ -129,17 +129,14 @@ namespace Chicane
         {
             Vec<2, std::uint32_t>  resolution = m_renderer->getResolution();
             const ViewportSettings viewport   = inLayer->m_viewport;
-
-            Size size;
-            size.setIsAsobute(true);
-            size.setRoot(resolution);
-            size.setParent(resolution);
+            const float            rootW      = static_cast<float>(resolution.x);
+            const float            rootH      = static_cast<float>(resolution.y);
 
             Viewport result;
-            result.size.x     = size.parse(viewport.width, SizeDirection::Horizontal);
-            result.size.y     = size.parse(viewport.height, SizeDirection::Vertical);
-            result.position.x = size.parse(viewport.offsetX, SizeDirection::Horizontal);
-            result.position.y = size.parse(viewport.offsetY, SizeDirection::Vertical);
+            result.size.x     = ViewportSettings::parse(viewport.width, rootW);
+            result.size.y     = ViewportSettings::parse(viewport.height, rootH);
+            result.position.x = ViewportSettings::parse(viewport.offsetX, rootW);
+            result.position.y = ViewportSettings::parse(viewport.offsetY, rootH);
 
             return result;
         }

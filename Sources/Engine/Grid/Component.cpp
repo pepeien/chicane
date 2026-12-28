@@ -12,7 +12,7 @@
 #include "Chicane/Core/Math/Mat/Mat3.hpp"
 #include "Chicane/Core/Reflection/Type/Registry.hpp"
 #include "Chicane/Core/Script/Handle.hpp"
-#include "Chicane/Core/Size.hpp"
+#include "Chicane/Grid/Size.hpp"
 #include "Chicane/Core/Time.hpp"
 
 #include "Chicane/Drift/Clip.hpp"
@@ -27,6 +27,7 @@
 #include "Chicane/Grid/Component/StyleMatch.hpp"
 #include "Chicane/Grid/Component/View.hpp"
 #include "Chicane/Grid/Component/Script.hpp"
+#include "Chicane/Grid/Document.hpp"
 
 namespace Chicane
 {
@@ -274,11 +275,6 @@ namespace Chicane
         {
             Script::Handle::remove(this);
 
-            if (View* view = dynamic_cast<View*>(m_hierarchy.root))
-            {
-                view->clearInteraction(this);
-            }
-
             for (Component* child : m_hierarchy.children)
             {
                 delete child;
@@ -314,6 +310,8 @@ namespace Chicane
 
         void Component::load(const FileSystem::Path& inTemplate, const FileSystem::Path& inStyle)
         {
+            Document::registerInclude(getTag(), inTemplate, inStyle);
+
             if (!inStyle.isEmpty())
             {
                 importStyleFile(inStyle);

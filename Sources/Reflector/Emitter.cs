@@ -272,7 +272,12 @@ namespace Reflector
             sb.AppendLine("\t\t},");
             sb.AppendLine($"\t\tChicane::ReflectionTypeInfo::sMakeStringifier<{t.Name}>(),");
             sb.AppendLine($"\t\tChicane::ReflectionTypeInfo::sMakeAnyStringifier<{t.Name}>(),");
-            sb.AppendLine($"\t\tChicane::ReflectionTypeInfo::sMakeAnyUnpacker<{t.Name}>()");
+            sb.AppendLine($"\t\tChicane::ReflectionTypeInfo::sMakeAnyUnpacker<{t.Name}>(),");
+            sb.AppendLine($"\t\tChicane::ReflectionTypeInfo::sMakeAnyPacker<{t.Name}>(),");
+            sb.AppendLine($"\t\tChicane::ReflectionTypeInfo::sMakeCopier<{t.Name}>(),");
+            sb.AppendLine($"\t\tChicane::ReflectionTypeInfo::sMakeAssigner<{t.Name}>(),");
+            sb.AppendLine($"\t\tChicane::ReflectionTypeInfo::sMakeDestroyer<{t.Name}>(),");
+            sb.AppendLine($"\t\tChicane::ReflectionTypeInfo::sMakeDefaultConstruct<{t.Name}>()");
             sb.AppendLine("\t)");
             sb.AppendLine(");");
             sb.AppendLine();

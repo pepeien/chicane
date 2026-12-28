@@ -49,7 +49,13 @@ namespace Editor
             return;
         }
 
-        Chicane::Renderer::Instance* renderer = Tool::sInstance().getInstance().getRenderer();
+        Tool* editor = Tool::sFind();
+        if (!editor)
+        {
+            return;
+        }
+
+        Chicane::Renderer::Instance* renderer = editor->getInstance().getRenderer();
         if (!renderer)
         {
             return;
@@ -141,7 +147,13 @@ namespace Editor
             return false;
         }
 
-        Chicane::Scene* world = Tool::sInstance().getActiveWorld().get();
+        Tool* editor = Tool::sFind();
+        if (!editor)
+        {
+            return false;
+        }
+
+        Chicane::Scene* world = editor->getActiveWorld().get();
         if (dynamic_cast<ViewerScene*>(world))
         {
             return false;
@@ -160,7 +172,13 @@ namespace Editor
 
     void LIcon::onRender(const Chicane::Renderer::Frame& inFrame, void* inData)
     {
-        Chicane::Scene* scene = Tool::sInstance().getActiveWorld().get();
+        Tool* editor = Tool::sFind();
+        if (!editor)
+        {
+            return;
+        }
+
+        Chicane::Scene* scene = editor->getActiveWorld().get();
         if (!scene)
         {
             return;
@@ -259,7 +277,13 @@ namespace Editor
 
     void LIcon::loadTextures()
     {
-        Chicane::Box::Engine& box = Tool::sInstance().getInstance().getBox();
+        Tool* editor = Tool::sFind();
+        if (!editor)
+        {
+            return;
+        }
+
+        Chicane::Box::Engine& box = editor->getInstance().getBox();
         uploadTexture(box.load<Chicane::Box::Texture>(PATH_LIGHT_POINT));
         uploadTexture(box.load<Chicane::Box::Texture>(PATH_LIGHT_SPOT));
         uploadTexture(box.load<Chicane::Box::Texture>(PATH_LIGHT_DIRECTIONAL));
@@ -270,7 +294,13 @@ namespace Editor
 
     Chicane::Renderer::Draw::Id LIcon::findIcon(const Chicane::String& inReference) const
     {
-        Chicane::Renderer::Instance* renderer = Tool::sInstance().getInstance().getRenderer();
+        Tool* editor = Tool::sFind();
+        if (!editor)
+        {
+            return Chicane::Renderer::Draw::InvalidId;
+        }
+
+        Chicane::Renderer::Instance* renderer = editor->getInstance().getRenderer();
         if (!renderer)
         {
             return Chicane::Renderer::Draw::InvalidId;
@@ -296,10 +326,16 @@ namespace Editor
 
     float LIcon::iconSize(const Chicane::Object* inComponent) const
     {
-        Chicane::Scene* scene = Tool::sInstance().getViewerScene().get();
+        Tool* editor = Tool::sFind();
+        if (!editor)
+        {
+            return ICON_SIZE_MIN;
+        }
+
+        Chicane::Scene* scene = editor->getViewerScene().get();
         if (!scene)
         {
-            scene = Tool::sInstance().getActiveWorld().get();
+            scene = editor->getActiveWorld().get();
         }
         if (!scene || !inComponent)
         {

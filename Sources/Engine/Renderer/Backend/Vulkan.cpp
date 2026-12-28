@@ -504,16 +504,14 @@ namespace Chicane
             Vec<2, std::uint32_t>        resolution = {active.extent.width, active.extent.height};
             const ViewportSettings&      viewport   = inLayer->getViewport();
 
-            Size size;
-            size.setIsAsobute(true);
-            size.setRoot(resolution);
-            size.setParent(resolution);
+            const float rootW = static_cast<float>(resolution.x);
+            const float rootH = static_cast<float>(resolution.y);
 
             vk::Viewport result;
-            result.x        = size.parse(viewport.offsetX, SizeDirection::Horizontal);
-            result.y        = size.parse(viewport.offsetY, SizeDirection::Vertical);
-            result.width    = size.parse(viewport.width, SizeDirection::Horizontal);
-            result.height   = size.parse(viewport.height, SizeDirection::Vertical);
+            result.x        = ViewportSettings::parse(viewport.offsetX, rootW);
+            result.y        = ViewportSettings::parse(viewport.offsetY, rootH);
+            result.width    = ViewportSettings::parse(viewport.width, rootW);
+            result.height   = ViewportSettings::parse(viewport.height, rootH);
             result.minDepth = 0.0f;
             result.maxDepth = 1.0f;
 

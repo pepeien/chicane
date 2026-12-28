@@ -308,17 +308,15 @@ namespace Chicane
                 return;
             }
 
-            const char* message                  = lua_tostring(m_state, -1);
-            const bool  bHasPrefixAndPrefixValue = static_cast<bool>(inPrefix && inPrefix[0] != '\0');
-
-            if (bHasPrefixAndPrefixValue)
+            const char* message = lua_tostring(m_state, -1);
+            const String body   = message ? message : "unknown error";
+            if (inPrefix && inPrefix[0] != '\0')
             {
-                Log::error("%s: %s", inPrefix, message ? message : "unknown error");
+                Log::error(String(inPrefix) + ": " + body);
             }
-
-            if (!bHasPrefixAndPrefixValue)
+            else
             {
-                Log::error("%s", message ? message : "unknown Lua error");
+                Log::error(body);
             }
 
             lua_pop(m_state, 1);

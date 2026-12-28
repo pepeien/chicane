@@ -1,5 +1,8 @@
 #include "Chicane/Core/Xml.hpp"
 
+#include <cerrno>
+#include <cstdlib>
+
 #include "Chicane/Core/Color.hpp"
 
 namespace Chicane
@@ -60,14 +63,16 @@ namespace Chicane
                 return inFallback;
             }
 
-            try
-            {
-                return std::stof(value.toStandard());
-            }
-            catch (const std::exception&)
+            const std::string& text = value.toStandard();
+            char*              end  = nullptr;
+            errno                   = 0;
+            const float parsed      = std::strtof(text.c_str(), &end);
+            if (end == text.c_str() || errno == ERANGE)
             {
                 return inFallback;
             }
+
+            return parsed;
         }
 
         bool parseBool(const String& inValue, bool bInFallback)
@@ -89,14 +94,16 @@ namespace Chicane
                 return inFallback;
             }
 
-            try
-            {
-                return static_cast<std::uint32_t>(std::stoul(value.toStandard()));
-            }
-            catch (const std::exception&)
+            const std::string& text = value.toStandard();
+            char*              end  = nullptr;
+            errno                   = 0;
+            const unsigned long parsed = std::strtoul(text.c_str(), &end, 10);
+            if (end == text.c_str() || errno == ERANGE)
             {
                 return inFallback;
             }
+
+            return static_cast<std::uint32_t>(parsed);
         }
 
         int parseInt(const String& inValue, int inFallback)
@@ -107,14 +114,16 @@ namespace Chicane
                 return inFallback;
             }
 
-            try
-            {
-                return std::stoi(value.toStandard());
-            }
-            catch (const std::exception&)
+            const std::string& text = value.toStandard();
+            char*              end  = nullptr;
+            errno                   = 0;
+            const long parsed       = std::strtol(text.c_str(), &end, 10);
+            if (end == text.c_str() || errno == ERANGE)
             {
                 return inFallback;
             }
+
+            return static_cast<int>(parsed);
         }
 
         Vec3 parseVec3(const String& inValue, const Vec3& inFallback)

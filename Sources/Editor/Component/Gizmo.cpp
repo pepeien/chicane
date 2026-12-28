@@ -13,9 +13,7 @@
 #include <Chicane/Core/Math/Rotator.hpp>
 #include <Chicane/Core/Math/Transform.hpp>
 #include <Chicane/Core/Window.hpp>
-#include <Chicane/Grid/Component.hpp>
-#include <Chicane/Grid/Component/View.hpp>
-#include <Chicane/Grid/Component/Viewport.hpp>
+#include <Chicane/Grid/View.hpp>
 #include <Chicane/Runtime/Controller.hpp>
 #include <Chicane/Runtime/Instance.hpp>
 #include <Chicane/Runtime/Scene.hpp>
@@ -25,7 +23,6 @@
 
 #include "Editor/Tool.hpp"
 #include "Editor/UI/Component/Attributes/CoordinateSpace.hpp"
-#include "Editor/UI/Pages/Viewport.hpp"
 #include "Editor/UI/View/Home.hpp"
 
 namespace Editor
@@ -270,6 +267,11 @@ namespace Editor
 
     void Gizmo::onTick(float inDeltaTime)
     {
+        if (!m_bIsListening)
+        {
+            bindController();
+        }
+
         syncTransform();
     }
 
@@ -331,43 +333,26 @@ namespace Editor
 
     bool Gizmo::isViewportHovered() const
     {
+        const Chicane::Bounds2D rect = Tool::sInstance().getViewportRect();
+        if (!rect.isEmpty() && rect.contains(m_cursor))
+        {
+            return true;
+        }
+
         std::shared_ptr<Chicane::Grid::View> view = Tool::sInstance().getView();
         if (!view)
         {
             return true;
         }
 
-        Chicane::Grid::Component* hovered = view->getHovered();
-
-        if (!hovered)
-        {
-            return false;
-        }
-
-        for (Chicane::Grid::Component* node = hovered; node != nullptr; node = node->getParent())
-        {
-            if (node->getTag().equals(Chicane::Grid::Viewport::TAG_ID))
-            {
-                return !node->getAttribute(Chicane::Grid::Component::ON_HOVER_ATTRIBUTE_NAME).isEmpty();
-            }
-
-            if (node->isRoot())
-            {
-                break;
-            }
-        }
-
-        return false;
+        return view->isTagHovered("Viewport");
     }
 
     bool Gizmo::isRelativeSpace() const
     {
         if (std::shared_ptr<HomeView> home = std::dynamic_pointer_cast<HomeView>(Tool::sInstance().getView()))
         {
-            if (Page::Viewport* page = Page::findViewport(home.get()))
-            {
-                return page->getCoordinateSpace() == CoordinateSpace::Relative;
-            }
+            return home->coordinateSpace == CoordinateSpace::Relative;
         }
 
         return false;
@@ -471,15 +456,37 @@ namespace Editor
         window->setCursor(Chicane::WindowCursor::Default);
     }
 
-    void Gizmo::onPress()
+    bool Gizmo::tryPress(const Chicane::SceneTraceRequest& inTrace)
     {
         if (m_bIsDragging || !m_target)
         {
-            return;
+            return false;
         }
 
         Chicane::Window* window = Tool::sInstance().getWindow();
-        if (!window || window->isFocused() || window->isTextInputActive() || !isViewportHovered())
+        if (!window || window->isFocused() || window->isTextInputActive())
+        {
+            return false;
+        }
+
+        if (!hitsHandle(inTrace))
+        {
+            return false;
+        }
+
+        beginDrag(inTrace);
+
+        return m_bIsDragging;
+    }
+
+    void Gizmo::onPress()
+    {
+        if (Chicane::Controller* controller = Tool::sInstance().getController())
+        {
+            m_cursor = controller->getPointer();
+        }
+
+        if (m_bIsDragging || !m_target || !isViewportHovered())
         {
             return;
         }
@@ -490,7 +497,7 @@ namespace Editor
             return;
         }
 
-        beginDrag(trace);
+        tryPress(trace);
     }
 
     void Gizmo::onRelease()
@@ -1051,7 +1058,13 @@ namespace Editor
             return false;
         }
 
-        return scene->trace(outTrace, inLocation, Tool::sInstance().getViewportRect(), activeCamera());
+        const Chicane::CView* camera = Tool::sInstance().getViewportView();
+        if (!camera)
+        {
+            camera = activeCamera();
+        }
+
+        return scene->trace(outTrace, inLocation, Tool::sInstance().getViewportRect(), camera);
     }
 
     void Gizmo::beginDrag(const Chicane::SceneTraceRequest& inTrace)

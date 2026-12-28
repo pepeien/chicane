@@ -1,6 +1,8 @@
 #include "Chicane/Runtime/Script/Types.hpp"
 
-#include "Types/ReflectedValue.hpp"
+#include "Chicane/Core/Script/Types.hpp"
+
+#include "Types/Value.hpp"
 
 namespace Chicane
 {
@@ -8,7 +10,8 @@ namespace Chicane
     {
         void bind(lua_State* inState)
         {
-            bindReflectedStatics(inState);
+            Script::Types::setLive(&pushLiveAny, &pushLiveHandle, &readLive);
+            Script::Types::bind(inState);
         }
     }
 }

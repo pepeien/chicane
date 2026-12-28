@@ -6,7 +6,7 @@
 #include "Chicane/Core/Input/Mouse/Button.hpp"
 #include "Chicane/Core/Input/Mouse/Button/Event.hpp"
 #include "Chicane/Core/Input/Mouse/Motion/Event.hpp"
-#include "Chicane/Core/Size.hpp"
+#include "Chicane/Grid/Size.hpp"
 #include "Chicane/Core/Window/Cursor.hpp"
 #include "Chicane/Core/Window/Event/Type.hpp"
 #include "Chicane/Core/Xml.hpp"

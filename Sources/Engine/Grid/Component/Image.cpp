@@ -7,7 +7,7 @@
 #include "Chicane/Box/Asset/Preview.hpp"
 #include "Chicane/Box/Engine.hpp"
 #include "Chicane/Box/Texture.hpp"
-#include "Chicane/Core/Size.hpp"
+#include "Chicane/Grid/Size.hpp"
 
 namespace Chicane
 {
@@ -138,7 +138,7 @@ namespace Chicane
                 return;
             }
 
-            Box::Engine* box = getBox();
+            Chicane::Box::Engine* box = getBox();
             if (!box)
             {
                 return;
@@ -228,6 +228,7 @@ namespace Chicane
         {
             if (m_previewImage)
             {
+                style.background.image.set(m_previewId);
                 style.background.image.setRaw(m_previewId);
 
                 return;
@@ -235,12 +236,15 @@ namespace Chicane
 
             if (!m_texture)
             {
+                style.background.image.set(String::sEmpty());
                 style.background.image.setRaw("");
 
                 return;
             }
 
-            style.background.image.setRaw(m_texture->getFrameId(m_frame));
+            const String frame = m_texture->getFrameId(m_frame);
+            style.background.image.set(frame);
+            style.background.image.setRaw(frame);
         }
 
         void Image::advanceFrame(float inDeltaTime)

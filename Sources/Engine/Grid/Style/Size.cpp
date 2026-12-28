@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-#include "Chicane/Core/Size.hpp"
+#include "Chicane/Grid/Size.hpp"
 
 #include "Chicane/Grid/Style.hpp"
 

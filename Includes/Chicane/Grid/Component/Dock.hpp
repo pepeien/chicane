@@ -6,7 +6,7 @@
 #include "Chicane/Core/Math/Bounds/2D.hpp"
 #include "Chicane/Core/Math/Vec/Vec2.hpp"
 #include "Chicane/Core/Reflection.hpp"
-#include "Chicane/Core/Size/Direction.hpp"
+#include "Chicane/Grid/Size/Direction.hpp"
 #include "Chicane/Core/Window/Event.hpp"
 #include "Chicane/Core/Xml.hpp"
 

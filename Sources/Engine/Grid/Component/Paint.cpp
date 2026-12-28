@@ -11,7 +11,7 @@
 #include "Chicane/Core/Math.hpp"
 #include "Chicane/Core/Math/Mat/Mat3.hpp"
 #include "Chicane/Core/Reflection/Type/Registry.hpp"
-#include "Chicane/Core/Size.hpp"
+#include "Chicane/Grid/Size.hpp"
 #include "Chicane/Core/Time.hpp"
 
 #include "Chicane/Drift/Clip.hpp"
@@ -33,7 +33,12 @@ namespace Chicane
     {
         bool Component::escapesOverflow() const
         {
-            return style.escape.get();
+            if (style.escape.get())
+            {
+                return true;
+            }
+
+            return style.isPosition(StylePosition::Absolute) && style.zIndex.get() > 0.0f;
         }
 
         void Component::setEscapesOverflow(bool bInShouldEscapeOverflow)
@@ -81,24 +86,14 @@ namespace Chicane
 
         void Component::markPaintDirty()
         {
-            if (hasFlag(ComponentDirty::Paint))
-            {
-                return;
-            }
-
             setFlag(ComponentDirty::Paint);
             publishPaintDirty();
         }
 
         void Component::markPaintDirtySubtree()
         {
-            const bool bWasDirty = hasFlag(ComponentDirty::Paint);
             setFlag(ComponentDirty::Paint);
-
-            if (!bWasDirty)
-            {
-                publishPaintDirty();
-            }
+            publishPaintDirty();
 
             if (!m_hierarchy.paintChildren.empty())
             {
@@ -186,7 +181,8 @@ namespace Chicane
 
                 m_draw.position = getTranslation() - inContext.scroll;
                 m_draw.opacity  = inContext.opacity * style.opacity.get();
-                m_draw.depth    = isRoot() ? 0.0f : inContext.depth + style.zIndex.get() + 0.1f;
+                const float layer = style.isPosition(StylePosition::Absolute) ? 1.0f : 0.0f;
+                m_draw.depth      = isRoot() ? 0.0f : inContext.depth + style.zIndex.get() + layer + 0.1f;
 
                 const float blur  = style.filter.blur.get();
                 m_draw.filterBlur = blur > 0.0f
@@ -218,11 +214,6 @@ namespace Chicane
                 paintRadius(roundedAncestors);
                 paintRoundClips(roundedAncestors);
                 setCulled(isCulledByAncestor());
-            }
-
-            if (!bDescend)
-            {
-                return;
             }
 
             const bool bEscapes = escapesOverflow();
@@ -257,21 +248,24 @@ namespace Chicane
 
             const Scrollable* scroller = dynamic_cast<const Scrollable*>(this);
 
-            for (Component* child : m_hierarchy.paintChildren)
-            {
-                if (!child || child == this)
+            visitPaintChildren(
+                [&](Component* child)
                 {
-                    continue;
-                }
+                    if (!child || child == this)
+                    {
+                        return;
+                    }
 
-                if (!child->hasFlag(ComponentDirty::Paint) && !child->hasState(ComponentFlags::DescendantPaintDirty))
-                {
-                    continue;
-                }
+                    if (!child->hasFlag(ComponentDirty::Paint) &&
+                        !child->hasState(ComponentFlags::DescendantPaintDirty))
+                    {
+                        return;
+                    }
 
-                const bool bIsPinned = scroller && scroller->isScrollPinned(child);
-                child->paint(bIsPinned ? pinned : context);
-            }
+                    const bool bIsPinned = scroller && scroller->isScrollPinned(child);
+                    child->paint(bIsPinned ? pinned : context);
+                }
+            );
         }
 
         void Component::paintRadius(const std::vector<const Component*>& inRoundedAncestors)
@@ -380,7 +374,8 @@ namespace Chicane
 
             auto consider = [&](Component* candidate)
             {
-                if (!candidate || !candidate->isDisplayable() || candidate->isCulled())
+                if (!candidate || !candidate->isHitTarget() || !candidate->isDisplayable() ||
+                    candidate->isCulled())
                 {
                     return;
                 }
@@ -411,11 +406,12 @@ namespace Chicane
                     continue;
                 }
 
-                const std::vector<Component*> children = node->m_hierarchy.paintChildren;
+                const std::vector<Component*>& children = node->m_hierarchy.paintChildren;
                 for (auto it = children.rbegin(); it != children.rend(); it++)
                 {
                     Component* child = *it;
-                    if (!child || !child->isDisplayable() || !visited.insert(child).second)
+                    if (!child || !child->isHitTarget() || !child->isDisplayable() ||
+                        !visited.insert(child).second)
                     {
                         continue;
                     }
@@ -429,7 +425,18 @@ namespace Chicane
                 }
             }
 
-            return hit;
+            Component* node = hit;
+            while (node && !node->isInteractive())
+            {
+                if (node->isRoot() || !node->getParent() || node->getParent() == node)
+                {
+                    return hit;
+                }
+
+                node = node->getParent();
+            }
+
+            return node ? node : hit;
         }
 
         bool Component::containsPoint(const Vec2& inLocation) const
@@ -660,6 +667,30 @@ namespace Chicane
             draw.bottom += pad;
 
             return !draw.overlaps(clip);
+        }
+
+        void Component::visitPaintChildren(const std::function<void(Component*)>& inVisit) const
+        {
+            const std::vector<Component*>& children = m_hierarchy.paintChildren;
+            for (Component* child : children)
+            {
+                if (!child || child->getStyle().isPosition(StylePosition::Absolute))
+                {
+                    continue;
+                }
+
+                inVisit(child);
+            }
+
+            for (Component* child : children)
+            {
+                if (!child || !child->getStyle().isPosition(StylePosition::Absolute))
+                {
+                    continue;
+                }
+
+                inVisit(child);
+            }
         }
 
         void Component::rebuildPaintChildren()

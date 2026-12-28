@@ -267,20 +267,9 @@ namespace Chicane
                 return true;
             }
 
-            const Component* root = getRoot();
-            const View*      view = dynamic_cast<const View*>(root ? root : this);
-            if (!view)
+            if (!asView(getRoot() ? getRoot() : this))
             {
                 return false;
-            }
-
-            for (Component* node = view->getHovered(); node != nullptr;
-                 node            = node->isRoot() ? nullptr : node->getParent())
-            {
-                if (node == inAnchor)
-                {
-                    return true;
-                }
             }
 
             return false;

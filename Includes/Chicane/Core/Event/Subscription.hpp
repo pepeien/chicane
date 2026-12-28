@@ -34,48 +34,54 @@ namespace Chicane
         {}
 
     public:
-        inline bool isCompleted() const { return !m_state || m_state->bIsCompleted; }
+        inline bool isCompleted() const
+        {
+            const std::shared_ptr<EventSubscriptionState<T>> state = m_state;
+
+            return !state || state->bIsCompleted.load(std::memory_order_acquire);
+        }
         inline EventSubscription<T> next() { return next(nullptr); }
         inline EventSubscription<T> next(const T& inData)
         {
-            if (isCompleted())
+            const std::shared_ptr<EventSubscriptionState<T>> state = m_state;
+            if (!state || state->bIsCompleted.load(std::memory_order_acquire))
             {
                 return *this;
             }
 
-            if (m_state->next)
+            if (state->next)
             {
-                m_state->next(inData);
+                state->next(inData);
             }
 
             return *this;
         }
         inline EventSubscription<T> error(const String& inMessage)
         {
-            if (isCompleted())
+            const std::shared_ptr<EventSubscriptionState<T>> state = m_state;
+            if (!state || state->bIsCompleted.load(std::memory_order_acquire))
             {
                 return *this;
             }
 
-            if (m_state->error)
+            if (state->error)
             {
-                m_state->error(inMessage);
+                state->error(inMessage);
             }
 
             return *this;
         }
         inline EventSubscription<T> complete()
         {
-            if (isCompleted())
+            const std::shared_ptr<EventSubscriptionState<T>> state = m_state;
+            if (!state || state->bIsCompleted.exchange(true, std::memory_order_acq_rel))
             {
                 return *this;
             }
 
-            m_state->bIsCompleted = true;
-
-            if (m_state->complete)
+            if (state->complete)
             {
-                m_state->complete();
+                state->complete();
             }
 
             return *this;

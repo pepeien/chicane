@@ -11,10 +11,14 @@ namespace Chicane
     struct CHICANE_CORE Rotator
     {
     public:
+        CH_CONSTRUCTOR()
         Rotator(float inAngle);
+        CH_CONSTRUCTOR()
         Rotator(float inPitch, float inRoll, float inYaw);
+        CH_CONSTRUCTOR()
         Rotator(const Vec3& inAngles);
         Rotator(const QuatFloat& inOrientation);
+        CH_CONSTRUCTOR()
         Rotator();
 
     public:

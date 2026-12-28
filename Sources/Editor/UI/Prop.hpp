@@ -118,14 +118,14 @@ namespace Editor
                 return nullptr;
             }
 
-            if (Chicane::Grid::View* view = dynamic_cast<Chicane::Grid::View*>(inComponent->getRoot()))
+            if (Chicane::Grid::View* view = Chicane::Grid::asView(inComponent->getRoot()))
             {
                 return view;
             }
 
             for (Chicane::Grid::Component* node = inComponent; node != nullptr; node = node->getParent())
             {
-                if (Chicane::Grid::View* view = dynamic_cast<Chicane::Grid::View*>(node))
+                if (Chicane::Grid::View* view = Chicane::Grid::asView(node))
                 {
                     return view;
                 }

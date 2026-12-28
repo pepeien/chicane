@@ -1,6 +1,5 @@
 #pragma once
 
-#include "Chicane/Core/Size.hpp"
 #include "Chicane/Core/String.hpp"
 
 #include "Chicane/Renderer.hpp"

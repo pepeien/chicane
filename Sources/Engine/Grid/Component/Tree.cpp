@@ -12,7 +12,7 @@
 #include "Chicane/Core/Math/Mat/Mat3.hpp"
 #include "Chicane/Core/Reflection/Type/Registry.hpp"
 #include "Chicane/Core/Script/Handle.hpp"
-#include "Chicane/Core/Size.hpp"
+#include "Chicane/Grid/Size.hpp"
 #include "Chicane/Core/Time.hpp"
 
 #include "Chicane/Drift/Clip.hpp"
@@ -69,7 +69,7 @@ namespace Chicane
 
         void Component::setRoot(Component* inComponent)
         {
-            if (inComponent == this)
+            if (m_hierarchy.root == inComponent)
             {
                 return;
             }
@@ -78,13 +78,13 @@ namespace Chicane
 
             for (Component* child : m_hierarchy.children)
             {
-                child->setRoot(m_hierarchy.root);
+                child->setRoot(inComponent);
             }
         }
 
-        Box::Engine* Component::getBox() const
+        Chicane::Box::Engine* Component::getBox() const
         {
-            View* view = dynamic_cast<View*>(getRoot());
+            View* view = asView(this);
             if (!view)
             {
                 return nullptr;
@@ -323,9 +323,9 @@ namespace Chicane
             return false;
         }
 
-        bool Component::bubbleEvent(const WindowEvent& inEvent, const Vec2& inLocation)
+        bool Component::bubbleEvent(const WindowEvent& inEvent, Component* inTarget)
         {
-            Component* node = getHitAt(inLocation);
+            Component* node = inTarget;
             while (node && node != this)
             {
                 if (node->onEvent(inEvent))
@@ -342,6 +342,11 @@ namespace Chicane
             }
 
             return false;
+        }
+
+        bool Component::bubbleEvent(const WindowEvent& inEvent, const Vec2& inLocation)
+        {
+            return bubbleEvent(inEvent, getHitAt(inLocation));
         }
 
         void Component::addChildren(const XmlNode& inNode)

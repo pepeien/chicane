@@ -19,6 +19,8 @@ namespace Editor
 
     public:
         void frame(const Chicane::Vec3& inPosition, const Chicane::Vec3& inPivot);
+        bool isNavigating() const;
+        bool blocksViewportPick() const;
 
     private:
         Navigation        m_navigation;

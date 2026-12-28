@@ -19,8 +19,8 @@
 #include "Chicane/Core/Math/Curve.hpp"
 #include "Chicane/Core/Math/Mat/Mat3.hpp"
 #include "Chicane/Core/Math/Vertex.hpp"
-#include "Chicane/Core/Size.hpp"
-#include "Chicane/Core/Size/Direction.hpp"
+#include "Chicane/Grid/Size.hpp"
+#include "Chicane/Grid/Size/Direction.hpp"
 
 #include "Chicane/Grid/Component/Svg/Paint.hpp"
 #include "Chicane/Grid/Component/Svg/Scanner.hpp"
@@ -1636,6 +1636,11 @@ namespace Chicane
             m_syncedScale    = scale;
 
             syncShapes();
+        }
+
+        bool Svg::isHitTarget() const
+        {
+            return false;
         }
 
         void Svg::refreshPeripherals()

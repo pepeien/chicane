@@ -12,6 +12,7 @@ namespace Chicane
     class CHICANE_RUNTIME Application
     {
     public:
+        static Application* sFind();
         static Application& sInstance();
         static void sBind(Application* inApplication);
         static Application* sBound();

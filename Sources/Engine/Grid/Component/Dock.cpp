@@ -8,7 +8,7 @@
 #include "Chicane/Core/Color.hpp"
 #include "Chicane/Core/Input/Mouse/Button/Event.hpp"
 #include "Chicane/Core/Input/Mouse/Motion/Event.hpp"
-#include "Chicane/Core/Size.hpp"
+#include "Chicane/Grid/Size.hpp"
 #include "Chicane/Core/Window/Cursor.hpp"
 
 #include "Chicane/Grid/Component/Button.hpp"

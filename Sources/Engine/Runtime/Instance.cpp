@@ -50,12 +50,13 @@
 #include "Chicane/Smoke/Engine.hpp"
 #include "Chicane/Smoke/Particle.hpp"
 
+#include "Chicane/Grid/Component.hpp"
 #include "Chicane/Grid/Component/Viewport.hpp"
-#include "Chicane/Grid/Style/File.hpp"
-#include "Chicane/Grid/Style/Import.hpp"
+#include "Chicane/Grid/View.hpp"
 
 #include "Chicane/Core/Script/Channel.hpp"
 
+#include "Chicane/Renderer.hpp"
 #include "Chicane/Renderer/Debug.hpp"
 #include "Chicane/Renderer/Draw/Glyph/Data.hpp"
 #include "Chicane/Renderer/Draw/Particle.hpp"
@@ -308,6 +309,35 @@ namespace Chicane
     static std::mutex             g_instancesMutex;
     static std::vector<Instance*> g_instances;
 
+    static bool sContains(Instance* inInstance)
+    {
+        if (!inInstance)
+        {
+            return false;
+        }
+
+        std::lock_guard<std::mutex> lock(g_instancesMutex);
+
+        return std::find(g_instances.begin(), g_instances.end(), inInstance) != g_instances.end();
+    }
+
+    void Instance::sClose(Instance* inInstance)
+    {
+        if (!sContains(inInstance))
+        {
+            return;
+        }
+
+        std::function<void()> onClosed     = std::move(inInstance->m_application.onClosed);
+        inInstance->m_application.onClosed = nullptr;
+        inInstance->stop();
+
+        if (onClosed)
+        {
+            onClosed();
+        }
+    }
+
     void Instance::bindOwner()
     {
         if (m_application.application)
@@ -378,26 +408,22 @@ namespace Chicane
 
         for (Instance* instance : instances)
         {
-            if (!instance)
+            if (!sContains(instance) || !instance->isOpen())
             {
-                continue;
-            }
-
-            if (!instance->isOpen())
-            {
-                std::function<void()> onClosed   = std::move(instance->m_application.onClosed);
-                instance->m_application.onClosed = nullptr;
-                instance->stop();
-
-                if (onClosed)
-                {
-                    onClosed();
-                }
-
                 continue;
             }
 
             instance->frame();
+        }
+
+        for (auto it = instances.rbegin(); it != instances.rend(); ++it)
+        {
+            if (!sContains(*it) || (*it)->isOpen())
+            {
+                continue;
+            }
+
+            sClose(*it);
         }
     }
 
@@ -415,16 +441,9 @@ namespace Chicane
             }
         }
 
-        for (Instance* instance : others)
+        for (auto it = others.rbegin(); it != others.rend(); ++it)
         {
-            std::function<void()> onClosed   = std::move(instance->m_application.onClosed);
-            instance->m_application.onClosed = nullptr;
-            instance->stop();
-
-            if (onClosed)
-            {
-                onClosed();
-            }
+            sClose(*it);
         }
     }
 
@@ -548,12 +567,18 @@ namespace Chicane
 
     std::unique_ptr<Instance> Instance::spawn(const InstanceCreateInfo& inCreateInfo)
     {
+        InstanceCreateInfo createInfo = inCreateInfo;
+        if (createInfo.window.display == WindowSettings::DEFAULT_DISPLAY && m_window.window)
+        {
+            createInfo.window.display = m_window.window->getDisplay();
+        }
+
         std::unique_ptr<Instance> child = std::make_unique<Instance>(*m_application.application);
-        if (inCreateInfo.window.bIsChild)
+        if (createInfo.window.bIsChild)
         {
             child->m_window.spawnParent = m_window.window.get();
         }
-        child->start(inCreateInfo);
+        child->start(createInfo);
 
         return child;
     }
@@ -621,14 +646,26 @@ namespace Chicane
         return found->second.get();
     }
 
+    bool Instance::isRunning() const
+    {
+        return m_bIsRunning.load(std::memory_order_acquire);
+    }
+
     void Instance::detachTools()
     {
-        for (auto tool = m_tools.rbegin(); tool != m_tools.rend(); ++tool)
+        std::vector<Tool*> tools;
+        tools.reserve(m_tools.size());
+        for (auto it = m_tools.rbegin(); it != m_tools.rend(); ++it)
         {
-            if (tool->second)
+            if (it->second)
             {
-                tool->second->detach(*this);
+                tools.push_back(it->second.get());
             }
+        }
+
+        for (Tool* tool : tools)
+        {
+            tool->detach(*this);
         }
 
         m_tools.clear();
@@ -656,13 +693,13 @@ namespace Chicane
             m_grid.scriptViews.clear();
         }
         Script::Channel::setScenePush(this, nullptr);
+        shutdownBox();
         m_grid.view.reset();
         m_grid.observable.complete();
         detachTools();
         dropScene();
         m_scene.observable.complete();
 
-        shutdownBox();
         shutdownEngines();
         shutdownRenderer();
         m_renderer.instance.reset();
@@ -1244,11 +1281,6 @@ namespace Chicane
             }
 
             m_window.spawnParent = nullptr;
-        }
-
-        if (inSettings.position.x != 0 || inSettings.position.y != 0)
-        {
-            m_window.window->setPosition(inSettings.position);
         }
 
         m_window.window->watchEvent(
@@ -2254,7 +2286,7 @@ namespace Chicane
                         CH_TRACER_SCOPE_SLICE("UI", "Loop", "Screen");
                         snapshotScreenViewport(view);
                     }
-                    buildUICommands(view, m_grid.commandBuffers, m_grid.drawables, m_grid.writeIndex, m_grid.readIndex);
+                    buildUICommands(view, m_grid.commandBuffers, m_grid.writeIndex, m_grid.readIndex);
                 }
 
                 {
@@ -2277,60 +2309,22 @@ namespace Chicane
         }
     }
 
-    template <typename Visitor>
-    static bool visitPaint(Grid::Component* inNode, const Visitor& inVisit)
+    void Instance::importViewAssets(const std::shared_ptr<Grid::View>&)
     {
-        if (!inNode)
-        {
-            return false;
-        }
-
-        for (Grid::Component* child : inNode->getPaintChildren())
-        {
-            if (!child)
-            {
-                continue;
-            }
-
-            if (inVisit(child) || visitPaint(child, inVisit))
-            {
-                return true;
-            }
-        }
-
-        return false;
     }
 
-    void Instance::importViewAssets(const std::shared_ptr<Grid::View>& inView)
+    template <typename T>
+    static void visitLogical(Grid::Component* inNode, T&& inVisit)
     {
-        if (!inView)
+        if (!inNode)
         {
             return;
         }
 
-        for (const Grid::StyleImport& import : inView->getStyleFile().getImports())
+        inVisit(inNode);
+        for (Grid::Component* child : inNode->getChildren())
         {
-            if (import.location.type == Grid::StyleLocationType::URL)
-            {
-                continue;
-            }
-
-            switch (import.type)
-            {
-            case Grid::StyleImportType::Style:
-                inView->importStyleFile(FileSystem::Path(import.location.value));
-
-                break;
-
-            case Grid::StyleImportType::Font:
-            case Grid::StyleImportType::Texture:
-                m_systems.box.load(FileSystem::Path(import.location.value));
-
-                break;
-
-            default:
-                break;
-            };
+            visitLogical(child, inVisit);
         }
     }
 
@@ -2339,72 +2333,77 @@ namespace Chicane
         Vec<2, std::uint32_t> size     = {0, 0};
         Vec<2, std::uint32_t> position = {0, 0};
 
-        Grid::Component* viewport = nullptr;
-        if (inView)
+        if (inView && inView->hasChildren())
         {
-            if (Grid::Viewport* viewViewport = dynamic_cast<Grid::Viewport*>(inView.get()))
-            {
-                if (viewViewport->isDisplayable())
+            visitLogical(
+                inView.get(),
+                [&](Grid::Component* node)
                 {
-                    viewport = viewViewport;
-                }
-            }
-
-            if (!viewport)
-            {
-                float            bestArea   = -1.0f;
-                float            screenArea = -1.0f;
-                Grid::Component* screen     = nullptr;
-                visitPaint(
-                    inView.get(),
-                    [&](Grid::Component* child)
+                    Grid::Viewport* viewport = dynamic_cast<Grid::Viewport*>(node);
+                    if (!viewport || size.x > 0)
                     {
-                        Grid::Viewport* candidate = dynamic_cast<Grid::Viewport*>(child);
-                        if (!candidate || !candidate->isDisplayable())
-                        {
-                            return false;
-                        }
-
-                        const Bounds2D bounds = candidate->getDrawBounds();
-                        const float    area =
-                            std::max(0.0f, bounds.right - bounds.left) * std::max(0.0f, bounds.bottom - bounds.top);
-                        const bool bScreen =
-                            candidate->target.isEmpty() || candidate->target.equals(Renderer::SCREEN_TARGET_ID);
-                        if (bScreen && area > screenArea)
-                        {
-                            screenArea = area;
-                            screen     = candidate;
-                        }
-
-                        if (area > bestArea)
-                        {
-                            bestArea = area;
-                            viewport = candidate;
-                        }
-
-                        return false;
+                        return;
                     }
-                );
 
-                if (screen)
+                    const String target = viewport->target.trim();
+                    if (!target.isEmpty() && !target.equals(Grid::Viewport::DEFAULT_TARGET))
+                    {
+                        return;
+                    }
+
+                    const Vec2 sizePx     = viewport->getSize();
+                    const Vec2 positionPx = viewport->getDrawPosition();
+                    if (sizePx.x < 1.0f || sizePx.y < 1.0f)
+                    {
+                        return;
+                    }
+
+                    position = {
+                        static_cast<std::uint32_t>(std::max(0.0f, std::round(positionPx.x))),
+                        static_cast<std::uint32_t>(std::max(0.0f, std::round(positionPx.y)))
+                    };
+                    size = {
+                        static_cast<std::uint32_t>(std::max(1.0f, std::round(sizePx.x))),
+                        static_cast<std::uint32_t>(std::max(1.0f, std::round(sizePx.y)))
+                    };
+                }
+            );
+        }
+        else if (inView)
+        {
+            const Grid::Document& document = inView->document();
+            const Grid::Frame&    frame    = inView->frame();
+            Grid::NodeId          screen   = Grid::InvalidNode;
+            for (Grid::NodeId id = 1; id < frame.size(); ++id)
+            {
+                if (!frame.alive(id) || !document.tag[id].equals("Viewport"))
                 {
-                    viewport = screen;
+                    continue;
+                }
+
+                String target = document.attr(id, "target").trim();
+                if (target.isEmpty() || target.equals("Screen"))
+                {
+                    screen = id;
+                    break;
                 }
             }
-        }
 
-        if (viewport)
-        {
-            const Bounds2D bounds = viewport->getDrawBounds();
-
-            size = {
-                static_cast<std::uint32_t>(std::max(0.0f, std::round(bounds.right - bounds.left))),
-                static_cast<std::uint32_t>(std::max(0.0f, std::round(bounds.bottom - bounds.top)))
-            };
-            position = {
-                static_cast<std::uint32_t>(std::max(0.0f, std::round(bounds.left))),
-                static_cast<std::uint32_t>(std::max(0.0f, std::round(bounds.top)))
-            };
+            if (screen != Grid::InvalidNode && screen < frame.box.size())
+            {
+                const Grid::Box& box = frame.box[screen];
+                if (box.w >= 1.0f && box.h >= 1.0f)
+                {
+                    position = {
+                        static_cast<std::uint32_t>(std::max(0.0f, std::round(box.x))),
+                        static_cast<std::uint32_t>(std::max(0.0f, std::round(box.y)))
+                    };
+                    size = {
+                        static_cast<std::uint32_t>(std::max(1.0f, std::round(box.w))),
+                        static_cast<std::uint32_t>(std::max(1.0f, std::round(box.h)))
+                    };
+                }
+            }
         }
 
         m_grid.screenX.store(position.x, std::memory_order_relaxed);
@@ -2414,7 +2413,8 @@ namespace Chicane
     }
 
     void Instance::collectViewportSizes(
-        const std::shared_ptr<Grid::View>& inView, std::map<String, std::pair<std::uint32_t, std::uint32_t>>& outSizes
+        const std::shared_ptr<Grid::View>&                         inView,
+        std::map<String, std::pair<std::uint32_t, std::uint32_t>>& outSizes
     ) const
     {
         if (!inView)
@@ -2422,38 +2422,82 @@ namespace Chicane
             return;
         }
 
-        visitPaint(
-            inView.get(),
-            [&](Grid::Component* child)
+        if (inView->hasChildren())
+        {
+            visitLogical(
+                inView.get(),
+                [&](Grid::Component* node)
+                {
+                    Grid::Viewport* viewport = dynamic_cast<Grid::Viewport*>(node);
+                    if (!viewport)
+                    {
+                        return;
+                    }
+
+                    String target = viewport->target.trim();
+                    if (target.isEmpty())
+                    {
+                        target = Grid::Viewport::DEFAULT_TARGET;
+                    }
+
+                    const Vec2 size = viewport->getSize();
+                    outSizes[target] = {
+                        static_cast<std::uint32_t>(std::max(0.0f, std::round(size.x))),
+                        static_cast<std::uint32_t>(std::max(0.0f, std::round(size.y)))
+                    };
+                }
+            );
+
+            return;
+        }
+
+        const Grid::Document& document = inView->document();
+        const Grid::Frame&    frame    = inView->frame();
+        for (Grid::NodeId id = 1; id < frame.size(); ++id)
+        {
+            if (!frame.alive(id) || !document.tag[id].equals("Viewport"))
             {
-                Grid::Viewport* viewport = dynamic_cast<Grid::Viewport*>(child);
-                if (!viewport || !viewport->isDisplayable())
-                {
-                    return false;
-                }
-
-                const String& target = viewport->target;
-                if (target.isEmpty() || target.equals(Renderer::SCREEN_TARGET_ID))
-                {
-                    return false;
-                }
-
-                const Bounds2D                                bounds = viewport->getDrawBounds();
-                const std::pair<std::uint32_t, std::uint32_t> size   = {
-                    static_cast<std::uint32_t>(std::max(0.0f, std::round(bounds.right - bounds.left))),
-                    static_cast<std::uint32_t>(std::max(0.0f, std::round(bounds.bottom - bounds.top)))
-                };
-                const auto found = outSizes.find(target);
-                if (found == outSizes.end() ||
-                    static_cast<std::uint64_t>(size.first) * size.second >
-                        static_cast<std::uint64_t>(found->second.first) * found->second.second)
-                {
-                    outSizes[target] = size;
-                }
-
-                return false;
+                continue;
             }
-        );
+
+            const Grid::Box& box = frame.box[id];
+            String target = document.attr(id, "target");
+            if (target.isEmpty())
+            {
+                target = "Screen";
+            }
+
+            outSizes[target] = {
+                static_cast<std::uint32_t>(std::max(0.0f, std::round(box.w))),
+                static_cast<std::uint32_t>(std::max(0.0f, std::round(box.h)))
+            };
+        }
+    }
+
+    void Instance::buildUICommands(
+        std::shared_ptr<Grid::View>               inView,
+        std::vector<Renderer::DrawPoly2DCommand>& ioBuffers,
+        std::atomic<std::size_t>&                 ioWriteIndex,
+        std::atomic<std::size_t>&                 ioReadIndex
+    )
+    {
+        if (!inView || !inView->consumeDisplayDirty() || ioBuffers.empty())
+        {
+            return;
+        }
+
+        CH_TRACER_SCOPE_SLICE("UI", "Commands", "Build");
+
+        const std::size_t index = ioWriteIndex.load(std::memory_order_relaxed);
+
+        Renderer::DrawPoly2DCommand& command = ioBuffers.at(index);
+        command.clear();
+
+        const Vec2 viewSize = inView->getSize();
+        appendGridFills(command, viewSize, inView.get());
+
+        ioReadIndex.store(index, std::memory_order_release);
+        ioWriteIndex.store(1 - index, std::memory_order_relaxed);
     }
 
     void Instance::snapshotViewTargets()
@@ -2484,328 +2528,5 @@ namespace Chicane
         }
 
         std::atomic_store(&m_grid.viewTargets, std::make_shared<const InstanceViewTargetMap>(std::move(next)));
-    }
-
-    void Instance::buildUICommands(
-        std::shared_ptr<Grid::View>               inView,
-        std::vector<Renderer::DrawPoly2DCommand>& ioBuffers,
-        std::vector<Grid::Component*>&            ioDrawables,
-        std::atomic<std::size_t>&                 ioWriteIndex,
-        std::atomic<std::size_t>&                 ioReadIndex
-    )
-    {
-        if (!inView || !inView->consumeCommandsDirty() || ioBuffers.empty())
-        {
-            return;
-        }
-
-        CH_TRACER_SCOPE_SLICE("UI", "Commands", "Build");
-
-        const std::size_t index = ioWriteIndex.load(std::memory_order_relaxed);
-
-        Renderer::DrawPoly2DCommand& command = ioBuffers.at(index);
-        command.clear();
-
-        const Vec2& viewSize = inView->getSize();
-
-        {
-            CH_TRACER_SCOPE_SLICE("UI", "Commands", "Collect");
-            inView->collectDrawables(ioDrawables);
-        }
-
-        {
-            CH_TRACER_SCOPE_SLICE("UI", "Commands", "Fills");
-            for (Grid::Component* component : ioDrawables)
-            {
-                const Bounds2D& clip = component->getOverflowClip();
-                Bounds2D        draw = component->getDrawBounds();
-                const float     blur = component->getFilterBlur();
-
-                if (blur > 0.0f)
-                {
-                    const float halo = blur * 3.0f;
-
-                    draw.left -= halo;
-                    draw.top -= halo;
-                    draw.right += halo;
-                    draw.bottom += halo;
-                }
-
-                if (clip.isEmpty() || !draw.overlaps(clip))
-                {
-                    continue;
-                }
-
-                const Grid::Primitive& primitive    = component->getPrimitive();
-                const Grid::Style&     style        = component->getStyle();
-                const Vec2             size         = component->getSize();
-                const Mat3             paint        = component->getPaintMatrix();
-                const Vec2             visualCenter = component->getVisualCenter();
-                const Vec3             mapped       = paint * Vec3(visualCenter.x, visualCenter.y, 1.0f);
-
-                Renderer::DrawPoly2DCommandFill subcommand;
-                subcommand.polygon         = primitive.reference;
-                subcommand.vertices        = primitive.getSharedVertices();
-                subcommand.indices         = primitive.getSharedIndices();
-                subcommand.instance.view   = viewSize;
-                subcommand.instance.scale  = component->getScale();
-                subcommand.instance.size   = size;
-                subcommand.instance.offset = Vec2::sZero();
-                subcommand.instance
-                    .position = {mapped.x - (size.x * 0.5f), mapped.y - (size.y * 0.5f), component->getDepth()};
-                subcommand.instance.transformX = {paint[0][0], paint[0][1]};
-                subcommand.instance.transformY = {paint[1][0], paint[1][1]};
-                subcommand.instance.clip       = {clip.left, clip.top, clip.right, clip.bottom};
-                component->getPaintRadius(subcommand.instance.radiusX, subcommand.instance.radiusY);
-                component->getOverflowRoundClips(
-                    subcommand.instance.innerClip,
-                    subcommand.instance.innerClipRadiusX,
-                    subcommand.instance.innerClipRadiusY,
-                    subcommand.instance.outerClip,
-                    subcommand.instance.outerClipRadiusX,
-                    subcommand.instance.outerClipRadiusY
-                );
-                const String backgroundImage = style.background.image.getRaw();
-                const bool   bImageGradient  = Grid::StyleGradient::sIsDeclaration(backgroundImage);
-                const bool   bColorGradient  = Grid::StyleGradient::sIsDeclaration(style.background.color.getRaw());
-
-                subcommand.bHasTexture = !backgroundImage.isEmpty() && !bImageGradient;
-                subcommand.texture     = subcommand.bHasTexture ? backgroundImage : Renderer::Draw::InvalidReference;
-
-                subcommand.glyph        = primitive.glyph;
-                subcommand.glyphOutline = primitive.getSharedOutline();
-                subcommand.glyphMin     = primitive.outlineMin;
-                subcommand.glyphMax     = primitive.outlineMax;
-
-                subcommand.instance.dilation     = primitive.dilation;
-                subcommand.instance.filterBlur   = blur;
-                subcommand.instance.backdropBlur = style.backdrop.blur.get();
-                subcommand.instance.color        = style.background.color.get();
-
-                const float opacity = component->getOpacity();
-
-                auto applyGradient = [](Renderer::DrawPoly2DCommandFill& outFill, const Grid::StyleGradient& inGradient)
-                {
-                    if (!inGradient.isActive())
-                    {
-                        return;
-                    }
-
-                    const std::uint32_t count = static_cast<std::uint32_t>(
-                        std::min(inGradient.stops.size(), static_cast<std::size_t>(Grid::StyleGradient::MAX_STOPS))
-                    );
-
-                    outFill.instance.gradientType      = static_cast<std::int32_t>(inGradient.type);
-                    outFill.instance.gradientStopCount = static_cast<std::int32_t>(count);
-                    outFill.instance.gradientAxis      = inGradient.axis;
-
-                    float offsets[Grid::StyleGradient::MAX_STOPS] = {};
-                    for (std::uint32_t i = 0; i < count; i++)
-                    {
-                        outFill.instance.gradientStops[i] = inGradient.stops.at(i).color;
-                        offsets[i]                        = inGradient.stops.at(i).offset;
-                    }
-
-                    outFill.instance.gradientOffsets0 = Vec4(offsets[0], offsets[1], offsets[2], offsets[3]);
-                    outFill.instance.gradientOffsets1 = Vec4(offsets[4], offsets[5], offsets[6], offsets[7]);
-
-                    if (count > 0)
-                    {
-                        outFill.instance.color = outFill.instance.gradientStops[0];
-                    }
-                };
-
-                auto applyOpacity = [opacity](Renderer::DrawPoly2DCommandFill& outFill)
-                {
-                    outFill.instance.color.a = (outFill.bHasTexture ? 255.0f : outFill.instance.color.a) * opacity;
-
-                    if (outFill.instance.gradientStopCount > 0)
-                    {
-                        for (std::int32_t i = 0; i < outFill.instance.gradientStopCount; i++)
-                        {
-                            outFill.instance.gradientStops[i].a *= opacity;
-                        }
-                    }
-                };
-
-                auto stripOverlay = [](Renderer::DrawPoly2DCommandFill& outFill)
-                {
-                    outFill.bHasTexture                = false;
-                    outFill.texture                    = Renderer::Draw::InvalidReference;
-                    outFill.instance.backdropBlur      = 0.0f;
-                    outFill.instance.borderWidth       = Vec4::sZero();
-                    outFill.instance.borderColorTop    = Vec4::sZero();
-                    outFill.instance.borderColorRight  = Vec4::sZero();
-                    outFill.instance.borderColorBottom = Vec4::sZero();
-                    outFill.instance.borderColorLeft   = Vec4::sZero();
-                };
-
-                subcommand.instance.borderWidth = style.border.paintedWidths();
-
-                auto borderColor = [&](const auto& inProperty) -> Vec4
-                {
-                    Vec4 result = inProperty.getRaw().isEmpty() ? style.foregroundColor.get() : inProperty.get();
-                    result.a *= component->getOpacity();
-
-                    return result;
-                };
-
-                subcommand.instance.borderColorTop    = borderColor(style.border.colorTop);
-                subcommand.instance.borderColorRight  = borderColor(style.border.colorRight);
-                subcommand.instance.borderColorBottom = borderColor(style.border.colorBottom);
-                subcommand.instance.borderColorLeft   = borderColor(style.border.colorLeft);
-
-                const Grid::StyleGradient::List&        gradients = style.background.gradients;
-                std::vector<const Grid::StyleGradient*> layers;
-                layers.reserve(gradients.size());
-                for (const Grid::StyleGradient& layer : gradients)
-                {
-                    if (layer.isActive())
-                    {
-                        layers.push_back(&layer);
-                    }
-                }
-
-                const bool bShouldPaintSolid = !bColorGradient && style.background.color.get().a > 0.0f;
-
-                const bool bIsLayersEmpty = static_cast<bool>(layers.empty());
-
-                if (bIsLayersEmpty)
-                {
-                    applyOpacity(subcommand);
-                    command.fills.emplace_back(std::move(subcommand));
-                }
-
-                if (!bIsLayersEmpty)
-                {
-                    if (bShouldPaintSolid)
-                    {
-                        Renderer::DrawPoly2DCommandFill fill = subcommand;
-                        fill.bHasTexture                     = false;
-                        fill.texture                         = Renderer::Draw::InvalidReference;
-                        fill.instance.gradientType           = 0;
-                        fill.instance.gradientStopCount      = 0;
-                        stripOverlay(fill);
-                        applyOpacity(fill);
-                        command.fills.emplace_back(std::move(fill));
-                    }
-
-                    for (int i = static_cast<int>(layers.size()) - 1; i >= 0; i--)
-                    {
-                        Renderer::DrawPoly2DCommandFill fill = subcommand;
-                        fill.bHasTexture                     = false;
-                        fill.texture                         = Renderer::Draw::InvalidReference;
-                        applyGradient(fill, *layers.at(static_cast<std::size_t>(i)));
-
-                        if (i > 0)
-                        {
-                            stripOverlay(fill);
-                        }
-
-                        applyOpacity(fill);
-                        command.fills.emplace_back(std::move(fill));
-                    }
-                }
-            }
-        }
-
-        {
-            CH_TRACER_SCOPE_SLICE("UI", "Commands", "Sort");
-            std::stable_sort(
-                command.fills.begin(),
-                command.fills.end(),
-                [](const Renderer::DrawPoly2DCommandFill& inLeft, const Renderer::DrawPoly2DCommandFill& inRight)
-                { return inLeft.instance.position.z < inRight.instance.position.z; }
-            );
-        }
-
-        auto fillBatchKey = [](const Renderer::DrawPoly2DCommandFill& inFill) -> std::uint64_t
-        {
-            const String& key = !inFill.polygon.isEmpty() ? inFill.polygon : inFill.glyph;
-            if (key.isEmpty())
-            {
-                return 0;
-            }
-
-            return static_cast<std::uint64_t>(std::hash<String>{}(key));
-        };
-
-        auto fillBoundsOverlap = [](const Renderer::DrawPoly2DCommandFill& inLeft,
-                                    const Renderer::DrawPoly2DCommandFill& inRight) -> bool
-        {
-            const float leftA   = inLeft.instance.position.x;
-            const float topA    = inLeft.instance.position.y;
-            const float rightA  = leftA + std::max(inLeft.instance.size.x, inLeft.instance.scale.x);
-            const float bottomA = topA + std::max(inLeft.instance.size.y, inLeft.instance.scale.y);
-            const float leftB   = inRight.instance.position.x;
-            const float topB    = inRight.instance.position.y;
-            const float rightB  = leftB + std::max(inRight.instance.size.x, inRight.instance.scale.x);
-            const float bottomB = topB + std::max(inRight.instance.size.y, inRight.instance.scale.y);
-
-            return leftA < rightB && rightA > leftB && topA < bottomB && bottomA > topB;
-        };
-
-        {
-            CH_TRACER_SCOPE_SLICE("UI", "Commands", "Batch");
-
-            Renderer::DrawPoly2DCommandFill::List rebuilt;
-            rebuilt.reserve(command.fills.size());
-
-            std::unordered_map<std::uint64_t, std::size_t> lastIndex;
-            lastIndex.reserve(command.fills.size());
-
-            for (Renderer::DrawPoly2DCommandFill& fill : command.fills)
-            {
-                const bool          bHasKey = !fill.polygon.isEmpty() || !fill.glyph.isEmpty();
-                const std::uint64_t key     = bHasKey ? fillBatchKey(fill) : 0;
-                if (!bHasKey)
-                {
-                    rebuilt.emplace_back(std::move(fill));
-                    continue;
-                }
-
-                const auto found = lastIndex.find(key);
-                if (found == lastIndex.end() || found->second + 1 == rebuilt.size())
-                {
-                    lastIndex[key] = rebuilt.size();
-                    rebuilt.emplace_back(std::move(fill));
-                    continue;
-                }
-
-                const std::size_t last     = found->second;
-                bool              bBlocked = false;
-                for (std::size_t k = last + 1; k < rebuilt.size(); k++)
-                {
-                    if (fillBoundsOverlap(fill, rebuilt.at(k)))
-                    {
-                        bBlocked = true;
-                        break;
-                    }
-                }
-
-                if (bBlocked)
-                {
-                    lastIndex[key] = rebuilt.size();
-                    rebuilt.emplace_back(std::move(fill));
-                    continue;
-                }
-
-                rebuilt.insert(rebuilt.begin() + static_cast<std::ptrdiff_t>(last + 1), std::move(fill));
-                lastIndex[key] = last + 1;
-
-                for (auto& [otherKey, index] : lastIndex)
-                {
-                    if (index > last && otherKey != key)
-                    {
-                        index++;
-                    }
-                }
-            }
-
-            command.fills.swap(rebuilt);
-        }
-
-        ioReadIndex.store(index, std::memory_order_release);
-        ioWriteIndex.store(1 - index, std::memory_order_relaxed);
     }
 }

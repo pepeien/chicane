@@ -6,8 +6,7 @@
 
 #include <Chicane/Box/Asset/Preview.hpp>
 #include <Chicane/Core/Math.hpp>
-#include <Chicane/Grid/Component.hpp>
-#include <Chicane/Grid/Component/Viewport.hpp>
+#include <Chicane/Grid/View.hpp>
 #include <Chicane/Runtime/Instance.hpp>
 
 #include "Editor/Scene.hpp"
@@ -271,6 +270,17 @@ namespace Editor
         m_modifiers              = static_cast<Chicane::Input::KeyboardButtonModifier>(next);
     }
 
+    bool Navigation::isActive() const
+    {
+        return m_type != NavigationType::None;
+    }
+
+    bool Navigation::blocksPick() const
+    {
+        return isActive() || has(Chicane::Input::KeyboardButtonModifier::Alt) ||
+               has(Chicane::Input::MouseButton::Middle);
+    }
+
     void Navigation::apply()
     {
         if (!m_character || !m_camera)
@@ -452,36 +462,6 @@ namespace Editor
             return true;
         }
 
-        std::unordered_set<const Chicane::Grid::Component*> visited;
-        visited.insert(view.get());
-
-        std::vector<Chicane::Grid::Component*> stack;
-        stack.push_back(view.get());
-
-        while (!stack.empty())
-        {
-            Chicane::Grid::Component* node = stack.back();
-            stack.pop_back();
-
-            if (!node)
-            {
-                continue;
-            }
-
-            if (node->getTag().equals(Chicane::Grid::Viewport::TAG_ID) && node->isHovered())
-            {
-                return !node->getAttribute(Chicane::Grid::Component::ON_HOVER_ATTRIBUTE_NAME).isEmpty();
-            }
-
-            for (Chicane::Grid::Component* child : node->getChildren())
-            {
-                if (child && visited.insert(child).second)
-                {
-                    stack.push_back(child);
-                }
-            }
-        }
-
-        return false;
+        return view->isTagHovered("Viewport");
     }
 }

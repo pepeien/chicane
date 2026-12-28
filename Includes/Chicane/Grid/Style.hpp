@@ -8,7 +8,7 @@
 #include "Chicane/Core/Color.hpp"
 #include "Chicane/Core/Math/Vec/Vec2.hpp"
 #include "Chicane/Core/Reflection.hpp"
-#include "Chicane/Core/Size.hpp"
+#include "Chicane/Grid/Size.hpp"
 #include "Chicane/Core/String.hpp"
 #include "Chicane/Core/Window/Cursor.hpp"
 #include "Chicane/Core/Xml.hpp"
@@ -416,6 +416,13 @@ namespace Chicane
             Style();
 
         public:
+            CH_FUNCTION()
+            void setInline(const String& inValue);
+
+            CH_FUNCTION()
+            void set(const String& inKey, const String& inValue);
+
+        public:
             bool isDisplay(StyleDisplay inValue) const;
             bool isPosition(StylePosition inValue) const;
             bool isPositioned() const;
@@ -423,30 +430,32 @@ namespace Chicane
             bool isFillPercent(const String& inRaw) const;
             bool readAnimated(StylePropertyId inId, float* outValues) const;
             bool hasParent() const;
-            CH_FUNCTION()
-            void setInline(const String& inValue);
-            CH_FUNCTION()
-            void set(const String& inKey, const String& inValue);
+
             void resolveFillPercent(const Vec2& inRemaining);
             void clampSize(float& outWidth, float& outHeight) const;
+
             float insetLeft() const;
             float insetRight() const;
             float insetTop() const;
             float insetBottom() const;
             float insetHorizontal() const;
             float insetVertical() const;
+
             void setProperties(const StyleRuleset::Properties& inProperties);
             void copyValuesFrom(const Style& inStyle);
             void resetValues();
+
             void snapshot();
             void restore();
             void writeAnimated(StylePropertyId inId, const float* inValues);
             const StyleAnimatedValues& getSnapshotValues() const;
             const StyleAnimatedMask& getSnapshotMask() const;
             const StyleTransition* findTransition(StylePropertyId inId) const;
+
             StyleTransform getTransform() const;
             Vec2 getTransformOrigin() const;
             Vec2 getTransformOrigin(const Vec2& inBox) const;
+
             void setParent(const Component* inComponent);
             void refresh();
 
@@ -455,6 +464,7 @@ namespace Chicane
             void applyProperties(const StyleRuleset::Properties& inProperties);
             void refreshTransitionLookup();
             float preservedFillPercent(float inParsed, float inLaidOut) const;
+
             void refreshDisplay();
             void refreshFlex();
             void refreshZIndex();
@@ -476,8 +486,10 @@ namespace Chicane
             void refreshLetterSpacing();
             void refreshWordBreak();
             void refreshCursor();
+
             void parseTransitions(const StyleRuleset::Properties& inProperties);
             void parseAnimation(const StyleRuleset::Properties& inProperties);
+
             StyleOverflow parseOverflow(const String& inValue) const;
             StyleBorderType parseBorderType(const String& inValue) const;
             WindowCursor parseCursor(const String& inValue) const;
