@@ -43,9 +43,12 @@ namespace Chicane
             View& operator=(const View&) = delete;
 
         public:
+            void load();
             void load(const FileSystem::Path& inGrid, const FileSystem::Path& inDecal);
+            void spawn() override;
             void loadSource(const String& inGridXml, const String& inDecal);
             void import(const FileSystem::Path& inGrid, const FileSystem::Path& inDecal);
+            void importUi();
             void include(const String& inTag, const FileSystem::Path& inGrid, const FileSystem::Path& inDecal);
             void includeSource(const String& inTag, const String& inGridXml);
 

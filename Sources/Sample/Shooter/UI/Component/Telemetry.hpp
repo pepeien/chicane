@@ -5,7 +5,11 @@
 #include <Chicane/Grid/Component/Container.hpp>
 #include <Chicane/Runtime/Instance/Telemetry.hpp>
 
-CH_TYPE(Type = (Manual), Alias = (Sample::Telemetry))
+CH_GRID_TYPE(
+    Template = "Assets/Sample/Shooter/UI/Components/Telemetry/Index.grid",
+    Style    = "Assets/Sample/Shooter/UI/Components/Telemetry/Index.decal",
+    Alias    = (Sample::Telemetry)
+)
 class Telemetry : public Chicane::Grid::Container
 {
 public:

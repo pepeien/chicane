@@ -13,7 +13,11 @@ namespace Chicane
 {
     namespace Grid
     {
-        CH_TYPE(Type = (Manual), Alias = (Input::ButtonSlider))
+        CH_GRID_TYPE(
+            Template = "Assets/Engine/UI/Components/Input/Slider/Button/Index.grid",
+            Style    = "Assets/Engine/UI/Components/Input/Slider/Button/Index.decal",
+            Alias    = (Input::ButtonSlider)
+        )
         class CHICANE_GRID InputButtonSlider : public Container
         {
         public:

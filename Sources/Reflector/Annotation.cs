@@ -8,6 +8,8 @@ namespace Reflector
         Enum,
         [StringValue("CH_TYPE")]
         Type,
+        [StringValue("CH_GRID_TYPE")]
+        GridType,
         [StringValue("CH_CONSTRUCTOR")]
         Constructor,
         [StringValue("CH_FUNCTION")]

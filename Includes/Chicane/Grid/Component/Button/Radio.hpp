@@ -12,7 +12,11 @@ namespace Chicane
 {
     namespace Grid
     {
-        CH_TYPE(Type = (Manual), Alias = (Button::Radio))
+        CH_GRID_TYPE(
+            Template = "Assets/Engine/UI/Components/Button/Radio/Index.grid",
+            Style    = "Assets/Engine/UI/Components/Button/Radio/Index.decal",
+            Alias    = (Button::Radio)
+        )
         class CHICANE_GRID ButtonRadio : public Container
         {
         public:

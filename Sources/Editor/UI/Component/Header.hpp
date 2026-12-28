@@ -13,10 +13,16 @@
 
 #include "Editor/UI/Component/Header/Menu.hpp"
 #include "Editor/UI/Component/Header/MoveHitSnapshot.hpp"
+#include "Editor/UI/Component/Logo.hpp"
 
 namespace Editor
 {
-    CH_TYPE(Type = (Manual), Alias = (Editor::Header))
+    CH_GRID_TYPE(
+        Template = "Assets/Editor/UI/Components/Header/Index.grid",
+        Style    = "Assets/Editor/UI/Components/Header/Index.decal",
+        Alias    = (Editor::Header),
+        Imports  = [ Editor::Logo, Editor::HeaderMenu ]
+    )
     class Header : public Chicane::Grid::Container
     {
     public:

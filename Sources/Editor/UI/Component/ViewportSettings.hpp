@@ -12,7 +12,11 @@
 
 namespace Editor
 {
-    CH_TYPE(Type = (Manual), Alias = (Editor::ViewportSettings))
+    CH_GRID_TYPE(
+        Template = "Assets/Editor/UI/Components/ViewportSettings/Index.grid",
+        Style    = "Assets/Editor/UI/Components/ViewportSettings/Index.decal",
+        Alias    = (Editor::ViewportSettings)
+    )
     class ViewportSettings : public Chicane::Grid::Container
     {
     public:

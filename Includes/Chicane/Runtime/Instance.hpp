@@ -224,6 +224,8 @@ namespace Chicane
             std::shared_ptr<Grid::View> view = std::make_shared<T>(&m_systems.box, std::forward<Params>(inParams)...);
             view->setBox(&m_systems.box);
             view->setInstance(this);
+            view->spawn();
+
             addScriptView(view.get());
 
             std::atomic_store_explicit(&m_grid.view, view, std::memory_order_release);

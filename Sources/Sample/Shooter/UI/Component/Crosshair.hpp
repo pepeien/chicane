@@ -6,7 +6,11 @@
 
 #include "Sample/Shooter/UI/Component/Crosshair/Setting.hpp"
 
-CH_TYPE(Type = (Manual), Alias = (Sample::Crosshair))
+CH_GRID_TYPE(
+    Template = "Assets/Sample/Shooter/UI/Components/Crosshair/Index.grid",
+    Style    = "Assets/Sample/Shooter/UI/Components/Crosshair/Index.decal",
+    Alias    = (Sample::Crosshair)
+)
 class Crosshair : public Chicane::Grid::Container
 {
 public:

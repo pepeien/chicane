@@ -14,14 +14,7 @@ namespace Editor
           shortcut(Chicane::String::sEmpty()),
           checkState("idle"),
           m_bHasSubmenuList(false)
-    {
-        import <HeaderMenu>();
-
-        load(
-            "Assets/Editor/UI/Components/Header/Menu/Index.grid",
-            "Assets/Editor/UI/Components/Header/Menu/Index.decal"
-        );
-    }
+    {}
 
     void HeaderMenu::refresh()
     {

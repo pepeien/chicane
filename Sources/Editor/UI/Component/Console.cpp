@@ -63,11 +63,7 @@ namespace Editor
           m_commands({}),
           m_commandIndex({}),
           m_highlighted(0)
-    {
-        import <DockHeader>();
-
-        load("Assets/Editor/UI/Components/Console/Index.grid", "Assets/Editor/UI/Components/Console/Index.decal");
-    }
+    {}
 
     bool Console::onEvent(const Chicane::WindowEvent& inEvent)
     {

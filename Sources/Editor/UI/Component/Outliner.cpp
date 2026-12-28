@@ -18,11 +18,7 @@ namespace Editor
         : Chicane::Grid::Container(inNode),
           m_bShouldFocusRename(false),
           m_bIsRenameFocused(false)
-    {
-        import <DockHeader>();
-
-        load("Assets/Editor/UI/Components/Outliner/Index.grid", "Assets/Editor/UI/Components/Outliner/Index.decal");
-    }
+    {}
 
     bool Outliner::onEvent(const Chicane::WindowEvent& inEvent)
     {

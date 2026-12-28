@@ -17,7 +17,11 @@ namespace Chicane
     namespace Grid
     {
 
-        CH_TYPE(Type = (Manual), Alias = (Input::Select))
+        CH_GRID_TYPE(
+            Template = "Assets/Engine/UI/Components/Input/Select/Index.grid",
+            Style    = "Assets/Engine/UI/Components/Input/Select/Index.decal",
+            Alias    = (Input::Select)
+        )
         class CHICANE_GRID InputSelect : public Container
         {
         public:

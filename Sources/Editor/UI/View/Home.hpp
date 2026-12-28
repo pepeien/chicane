@@ -18,10 +18,17 @@
 #include "Editor/UI/Component/Attributes/CoordinateSpace.hpp"
 #include "Editor/UI/Component/Header/Menu/Item.hpp"
 #include "Editor/UI/Component/Outliner/Node.hpp"
+#include "Editor/UI/Component/Header.hpp"
+#include "Editor/UI/Component/Console.hpp"
 
 namespace Editor
 {
-    CH_TYPE(Type = (Manual), Alias = (Editor::HomeView))
+    CH_GRID_TYPE(
+        Template = "Assets/Editor/UI/Views/Home/Index.grid",
+        Style    = "Assets/Editor/UI/Views/Home/Index.decal",
+        Alias    = (Editor::HomeView),
+        Imports  = [ Editor::Header, Editor::Console ]
+    )
     class HomeView : public Chicane::Grid::View
     {
     public:

@@ -7,6 +7,7 @@
 #include <stdexcept>
 #include <vector>
 #include <type_traits>
+#include <typeindex>
 #include <typeinfo>
 #include <unordered_map>
 
@@ -84,6 +85,7 @@ namespace Chicane
             static bool sIsContentSlot(const XmlNode& inNode);
             static Component* sCreate(const XmlNode& inNode);
             static Component* sCreate(const FileSystem::Path& inTemplate);
+            virtual void spawn();
 
         public:
             CH_CONSTRUCTOR()
@@ -122,6 +124,7 @@ namespace Chicane
             // Lifecycle hooks
             virtual void onTick(float inDeltaTime) { return; }
             virtual void onRefresh() { return; }
+            virtual void onLoad() { return; }
             virtual void onAdoption(Component* inChild) { return; }
             virtual void onAdopted(Component* inParent) { return; }
 
@@ -358,30 +361,12 @@ namespace Chicane
             {
                 static_assert(std::is_base_of<Component, T>::value, "import requires a Grid::Component subclass");
 
-                const ReflectionTypeInfo* type = ReflectionTypeRegistry::sInstance().find(typeid(T));
-                if (!type)
-                {
-                    throw std::runtime_error("Grid component is not reflected");
-                }
-
-                const String prefix = "Chicane::Grid::";
-
-                for (const String& name : type->getNames())
-                {
-                    String selector = name;
-                    if (selector.startsWith(prefix))
-                    {
-                        selector = selector.substr(prefix.size());
-                    }
-
-                    if (!selector.isEmpty())
-                    {
-                        m_imports.types.insert_or_assign(selector, type);
-                    }
-                }
+                import(typeid(T));
             }
+            void import(std::type_index inType);
 
             // Lifecycle
+            void load();
             void load(const FileSystem::Path& inTemplate, const FileSystem::Path& inStyle = {});
             Component* cloneTemplate() const;
 

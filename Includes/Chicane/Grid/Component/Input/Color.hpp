@@ -17,7 +17,11 @@ namespace Chicane
 {
     namespace Grid
     {
-        CH_TYPE(Type = (Manual), Alias = (Input::Color))
+        CH_GRID_TYPE(
+            Template = "Assets/Engine/UI/Components/Input/Color/Index.grid",
+            Style    = "Assets/Engine/UI/Components/Input/Color/Index.decal",
+            Alias    = (Input::Color)
+        )
         class CHICANE_GRID InputColor : public Container
         {
         public:

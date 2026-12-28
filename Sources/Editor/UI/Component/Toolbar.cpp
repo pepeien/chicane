@@ -93,11 +93,6 @@ namespace Editor
           stopState("active"),
           menus({})
     {
-        import <ViewportSettings>();
-        import <HeaderMenu>();
-
-        load("Assets/Editor/UI/Components/Toolbar/Index.grid", "Assets/Editor/UI/Components/Toolbar/Index.decal");
-
         setAttribute(Chicane::Grid::Component::FOCUSABLE_ATTRIBUTE_NAME, "true");
 
         initAddMenu();

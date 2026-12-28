@@ -10,7 +10,11 @@ namespace Chicane
 {
     namespace Grid
     {
-        CH_TYPE(Type = (Manual), Alias = (Progress::Spinner))
+        CH_GRID_TYPE(
+            Template = "Assets/Engine/UI/Components/Progress/Spinner/Index.grid",
+            Style    = "Assets/Engine/UI/Components/Progress/Spinner/Index.decal",
+            Alias    = (Progress::Spinner)
+        )
         class CHICANE_GRID ProgressSpinner : public Container
         {
         public:

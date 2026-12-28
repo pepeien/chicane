@@ -35,12 +35,7 @@ namespace Editor
           m_grab(Chicane::Vec2::sZero()),
           m_ghostSize(Chicane::Vec2::sZero()),
           m_bIsGhost(false)
-    {
-        load(
-            "Assets/Editor/UI/Components/Explorer/Item/Index.grid",
-            "Assets/Editor/UI/Components/Explorer/Item/Index.decal"
-        );
-    }
+    {}
 
     bool ExplorerItem::onEvent(const Chicane::WindowEvent& inEvent)
     {

@@ -34,8 +34,6 @@ namespace Chicane
               m_move(),
               m_resize()
         {
-            load("Assets/Engine/UI/Components/Window/Index.grid", "Assets/Engine/UI/Components/Window/Index.decal");
-
             watchAttribute(
                 IS_OPEN_ATTRIBUTE_NAME,
                 [this](const String& inValue)

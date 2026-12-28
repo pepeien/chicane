@@ -28,11 +28,6 @@ namespace Chicane
               percentage(0.0f),
               m_flags(InputSliderFlags::None)
         {
-            load(
-                "Assets/Engine/UI/Components/Input/Slider/Index.grid",
-                "Assets/Engine/UI/Components/Input/Slider/Index.decal"
-            );
-
             setAttribute(FOCUSABLE_ATTRIBUTE_NAME, "true");
         }
 

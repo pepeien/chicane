@@ -260,6 +260,91 @@ namespace Reflector
             return aliases;
         }
 
+        public static List<string> NamedAliases(IEnumerable<MacroArg> args)
+        {
+            var aliases = new List<string>();
+
+            foreach (MacroArg arg in args)
+            {
+                if (arg.IsNamed && Matches(arg.Name, AliasKeys))
+                {
+                    Add(aliases, arg.Value);
+                }
+            }
+
+            return aliases;
+        }
+
+        public static string Template(IEnumerable<MacroArg> args)
+        {
+            return NamedOrPositional(args, ["Template"], 0);
+        }
+
+        public static string Style(IEnumerable<MacroArg> args)
+        {
+            return NamedOrPositional(args, ["Style"], 1);
+        }
+
+        public static List<string> Imports(IEnumerable<MacroArg> args)
+        {
+            var imports = new List<string>();
+
+            foreach (MacroArg arg in args)
+            {
+                if (!arg.IsNamed || !arg.Name.Equals("Imports", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                foreach (string item in Split(UnwrapList(arg.Value)))
+                {
+                    Add(imports, item.Trim().Trim('"').Trim('[', ']'));
+                }
+            }
+
+            return imports;
+        }
+
+        static string NamedOrPositional(IEnumerable<MacroArg> args, string[] keys, int positionalIndex)
+        {
+            foreach (MacroArg arg in args)
+            {
+                if (arg.IsNamed && Matches(arg.Name, keys))
+                {
+                    return arg.Value;
+                }
+            }
+
+            int index = 0;
+            foreach (MacroArg arg in args)
+            {
+                if (arg.IsNamed)
+                {
+                    continue;
+                }
+
+                if (index == positionalIndex)
+                {
+                    return arg.Value;
+                }
+
+                index++;
+            }
+
+            return "";
+        }
+
+        static string UnwrapList(string value)
+        {
+            string result = Unwrap(value);
+            if (result.Length >= 2 && result[0] == '[' && result[^1] == ']')
+            {
+                result = result[1..^1].Trim();
+            }
+
+            return result;
+        }
+
         static string GetPayload(string annotationValue)
         {
             if (string.IsNullOrWhiteSpace(annotationValue))

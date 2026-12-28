@@ -16,12 +16,7 @@ namespace Editor
           bHasPreview(false),
           bIsEmpty(true),
           bHasValue(false)
-    {
-        load(
-            "Assets/Editor/UI/Components/Asset/Selector/Index.grid",
-            "Assets/Editor/UI/Components/Asset/Selector/Index.decal"
-        );
-    }
+    {}
 
     void AssetSelector::onTick(float inDeltaTime)
     {

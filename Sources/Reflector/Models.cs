@@ -46,7 +46,11 @@ namespace Reflector
         List<FieldModel> Fields,
         List<string> Bases,
         List<FunctionModel> OwnFunctions,
-        List<FieldModel> OwnFields
+        List<FieldModel> OwnFields,
+        string Template = "",
+        string Style = "",
+        List<string>? Imports = null,
+        string GridTag = ""
     )
     {
         public bool Resolved { get; set; } = false;
@@ -55,5 +59,8 @@ namespace Reflector
         public List<string> Names => Property.Names;
         public string Group => Property.Group;
         public string Description => Property.Description;
+        public bool HasGrid => !string.IsNullOrWhiteSpace(Template);
+        public List<string> GridImports => Imports ?? [];
+        public string XmlTag => string.IsNullOrWhiteSpace(GridTag) ? Name : GridTag;
     }
 }

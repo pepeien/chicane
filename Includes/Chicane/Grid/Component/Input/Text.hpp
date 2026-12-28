@@ -12,7 +12,11 @@ namespace Chicane
 {
     namespace Grid
     {
-        CH_TYPE(Type = (Manual), Alias = (Input::Text))
+        CH_GRID_TYPE(
+            Template = "Assets/Engine/UI/Components/Input/Text/Index.grid",
+            Style    = "Assets/Engine/UI/Components/Input/Text/Index.decal",
+            Alias    = (Input::Text)
+        )
         class CHICANE_GRID InputText : public Text
         {
         public:
@@ -32,6 +36,7 @@ namespace Chicane
 
         protected:
             void onRefresh() override;
+            void onLoad() override;
             void onFocus() override;
             void onBlur() override;
             void refreshSize() override;

@@ -5,7 +5,11 @@
 
 namespace Editor
 {
-    CH_TYPE(Type = (Manual), Alias = (Editor::Logo))
+    CH_GRID_TYPE(
+        Template = "Assets/Editor/UI/Components/Logo/Index.grid",
+        Style    = "Assets/Editor/UI/Components/Logo/Index.decal",
+        Alias    = (Editor::Logo)
+    )
     class Logo : public Chicane::Grid::Component
     {
     public:

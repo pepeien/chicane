@@ -8,7 +8,11 @@
 
 namespace Editor
 {
-    CH_TYPE(Type = (Manual), Alias = (Editor::AssetSelector))
+    CH_GRID_TYPE(
+        Template = "Assets/Editor/UI/Components/Asset/Selector/Index.grid",
+        Style    = "Assets/Editor/UI/Components/Asset/Selector/Index.decal",
+        Alias    = (Editor::AssetSelector)
+    )
     class AssetSelector : public Chicane::Grid::Container
     {
     public:

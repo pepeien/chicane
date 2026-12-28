@@ -72,11 +72,6 @@ namespace Editor
         boneColor                      = overlay.boneColor;
         tracerColor                    = overlay.tracerColor;
 
-        load(
-            "Assets/Editor/UI/Components/ViewportSettings/Index.grid",
-            "Assets/Editor/UI/Components/ViewportSettings/Index.decal"
-        );
-
         Prop::bind(this, IS_OPEN_ATTRIBUTE, bIsVisible);
         refreshFieldText();
         refreshAxisState();

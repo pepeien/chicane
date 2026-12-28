@@ -238,11 +238,14 @@ class Program
 
         List<Reflector.TypeModel> flatTypes = [.. allTypes.Values.SelectMany(t => t)];
 
+        Dictionary<string, string> importTypes = new(StringComparer.Ordinal);
+
         foreach (Reflector.TypeModel type in flatTypes)
         {
             foreach (string name in type.Names)
             {
                 reflectedTypeNames.Add(name);
+                importTypes[name] = type.Name;
             }
         }
 
@@ -266,7 +269,7 @@ class Program
 
                 Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);
 
-                File.WriteAllText(outputPath, Reflector.Emitter.Emit(file, types, enums, reflectedTypeNames, baseDir));
+                File.WriteAllText(outputPath, Reflector.Emitter.Emit(file, types, enums, reflectedTypeNames, baseDir, importTypes));
             }
         );
 

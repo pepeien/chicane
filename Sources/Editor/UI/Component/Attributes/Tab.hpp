@@ -6,7 +6,11 @@
 
 namespace Editor
 {
-    CH_TYPE(Type = (Manual), Alias = (Editor::AttributesTab))
+    CH_GRID_TYPE(
+        Template = "Assets/Editor/UI/Components/Attributes/Tab/Index.grid",
+        Style    = "Assets/Editor/UI/Components/Attributes/Tab/Index.decal",
+        Alias    = (Editor::AttributesTab)
+    )
     class AttributesTab : public Chicane::Grid::Component
     {
     public:

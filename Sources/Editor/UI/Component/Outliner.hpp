@@ -7,10 +7,16 @@
 #include <Chicane/Runtime/Scene/Object.hpp>
 
 #include "Editor/UI/Component/Outliner/Node.hpp"
+#include "Editor/UI/Component/Dock/Header.hpp"
 
 namespace Editor
 {
-    CH_TYPE(Type = (Manual), Alias = (Editor::Outliner))
+    CH_GRID_TYPE(
+        Template = "Assets/Editor/UI/Components/Outliner/Index.grid",
+        Style    = "Assets/Editor/UI/Components/Outliner/Index.decal",
+        Alias    = (Editor::Outliner),
+        Imports  = [Editor::DockHeader]
+    )
     class Outliner : public Chicane::Grid::Container
     {
     public:

@@ -36,11 +36,6 @@ namespace Chicane
               m_grabOffset(0.0f),
               m_flags(InputFlags::None)
         {
-            load(
-                "Assets/Engine/UI/Components/Input/Slider/Range/Index.grid",
-                "Assets/Engine/UI/Components/Input/Slider/Range/Index.decal"
-            );
-
             setAttribute(FOCUSABLE_ATTRIBUTE_NAME, "true");
         }
 

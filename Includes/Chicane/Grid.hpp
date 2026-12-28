@@ -17,6 +17,12 @@
     #define CHICANE_GRID
 #endif
 
+#ifdef __clang__
+    #define CH_GRID_TYPE(...) __attribute__((annotate("CH_GRID_TYPE:" #__VA_ARGS__)))
+#else
+    #define CH_GRID_TYPE(...)
+#endif
+
 namespace Chicane
 {
     namespace Grid

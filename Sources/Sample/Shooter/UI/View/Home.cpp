@@ -9,19 +9,10 @@ HomeView::HomeView(Chicane::Box::Engine* inBox)
       telemetry(nullptr),
       score("Score 0 / 0"),
       bVictory(false)
-{
-    include(
-        "Sample::Telemetry",
-        "Assets/Sample/Shooter/UI/Components/Telemetry/Index.grid",
-        "Assets/Sample/Shooter/UI/Components/Telemetry/Index.decal"
-    );
-    include(
-        "Sample::Crosshair",
-        "Assets/Sample/Shooter/UI/Components/Crosshair/Index.grid",
-        "Assets/Sample/Shooter/UI/Components/Crosshair/Index.decal"
-    );
+{}
 
-    load("Assets/Sample/Shooter/UI/Views/Home/Index.grid", "Assets/Sample/Shooter/UI/Views/Home/Index.decal");
+void HomeView::onLoad()
+{
     bindHost(this);
 }
 

@@ -16,6 +16,7 @@
 #include "Chicane/Core/Reflection/Type/Registry.hpp"
 #include "Chicane/Core/Window/Event/Type.hpp"
 
+#include "Chicane/Grid/AutoRegister.hpp"
 #include "Chicane/Grid/Bind.hpp"
 #include "Chicane/Grid/Compiler.hpp"
 #include "Chicane/Grid/Component.hpp"
@@ -116,6 +117,32 @@ namespace Chicane
             rebuildRoutes();
         }
 
+        void View::spawn()
+        {
+            if (AutoRegister::find(typeid(*this)) && m_root == InvalidNode && getChildren().empty())
+            {
+                load();
+            }
+
+            onLoad();
+        }
+
+        void View::load()
+        {
+            const AutoRegisterType* info = AutoRegister::find(typeid(*this));
+            if (!info)
+            {
+                throw std::runtime_error("Grid view is missing CH_GRID_TYPE");
+            }
+
+            load(info->templ, info->style);
+
+            for (const std::type_index& imported : info->imports)
+            {
+                Component::import(imported);
+            }
+        }
+
         void View::loadSource(const String& inGridXml, const String& inDecal)
         {
             XmlDocument xml;
@@ -138,6 +165,22 @@ namespace Chicane
             m_document.flagSource = flag;
             build(xml.getFirstChild(), inDecal);
             rebuildRoutes();
+        }
+
+        void View::importUi()
+        {
+            const AutoRegisterType* info = AutoRegister::find(typeid(*this));
+            if (!info)
+            {
+                throw std::runtime_error("Grid view is missing CH_GRID_TYPE");
+            }
+
+            import(info->templ, info->style);
+
+            for (const std::type_index& imported : info->imports)
+            {
+                Component::import(imported);
+            }
         }
 
         void View::include(const String& inTag, const FileSystem::Path& inGrid, const FileSystem::Path& inDecal)

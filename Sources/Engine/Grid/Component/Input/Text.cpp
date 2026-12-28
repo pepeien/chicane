@@ -106,12 +106,12 @@ namespace Chicane
               m_caret(0),
               m_anchor(0)
         {
-            load(
-                "Assets/Engine/UI/Components/Input/Text/Index.grid",
-                "Assets/Engine/UI/Components/Input/Text/Index.decal"
-            );
-            hoistChrome();
             setAttribute(FOCUSABLE_ATTRIBUTE_NAME, "true");
+        }
+
+        void InputText::onLoad()
+        {
+            hoistChrome();
         }
 
         bool InputText::onEvent(const WindowEvent& inEvent)

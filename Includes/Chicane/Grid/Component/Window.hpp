@@ -15,7 +15,11 @@ namespace Chicane
 {
     namespace Grid
     {
-        CH_TYPE(Manual)
+        CH_GRID_TYPE(
+            Template = "Assets/Engine/UI/Components/Window/Index.grid",
+            Style    = "Assets/Engine/UI/Components/Window/Index.decal",
+            Alias    = (Window)
+        )
         class CHICANE_GRID Window : public Container
         {
         public:

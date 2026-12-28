@@ -12,10 +12,16 @@
 #include <Chicane/Grid/Component/Container.hpp>
 
 #include "Editor/UI/Component/Console/Command.hpp"
+#include "Editor/UI/Component/Dock/Header.hpp"
 
 namespace Editor
 {
-    CH_TYPE(Type = (Manual), Alias = (Editor::Console))
+    CH_GRID_TYPE(
+        Template = "Assets/Editor/UI/Components/Console/Index.grid",
+        Style    = "Assets/Editor/UI/Components/Console/Index.decal",
+        Alias    = (Editor::Console),
+        Imports  = [Editor::DockHeader]
+    )
     class Console : public Chicane::Grid::Container
     {
     private:

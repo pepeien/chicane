@@ -167,7 +167,7 @@ namespace Chicane
             const String               key        = collection.isEmpty() ? repeat.collection : collection;
             const std::vector<String>* list       = outDocument.list(key);
             const HostList             hostList   = list ? HostList() : findCollection(outDocument, key);
-            const Log::List logs =
+            const Log::List            logs =
                 (!list && !hostList.accessor.isValid() && key.equals("logs")) ? Log::getLogs() : Log::List();
             const std::size_t count =
                 list ? list->size()

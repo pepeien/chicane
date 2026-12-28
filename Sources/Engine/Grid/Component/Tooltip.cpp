@@ -35,8 +35,6 @@ namespace Chicane
 
             panelState = bHasContent ? "panel" : "hint";
 
-            load("Assets/Engine/UI/Components/Tooltip/Index.grid", "Assets/Engine/UI/Components/Tooltip/Index.decal");
-
             watchAttribute(
                 ANCHOR_ID_ATTRIBUTE_NAME,
                 [this](const String& inValue) { anchorId = parseText(inValue).trim(); }

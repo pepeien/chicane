@@ -12,7 +12,11 @@ namespace Chicane
 {
     namespace Grid
     {
-        CH_TYPE(Type = (Manual), Alias = (Input::Slider))
+        CH_GRID_TYPE(
+            Template = "Assets/Engine/UI/Components/Input/Slider/Index.grid",
+            Style    = "Assets/Engine/UI/Components/Input/Slider/Index.decal",
+            Alias    = (Input::Slider)
+        )
         class CHICANE_GRID InputSlider : public Container
         {
         public:

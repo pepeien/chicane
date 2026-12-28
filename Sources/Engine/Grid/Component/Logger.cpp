@@ -7,9 +7,7 @@ namespace Chicane
         Logger::Logger(const XmlNode& inNode)
             : Container(inNode),
               logs({})
-        {
-            load("Assets/Engine/UI/Components/Logger/Index.grid", "Assets/Engine/UI/Components/Logger/Index.decal");
-        }
+        {}
 
         void Logger::onTick(float inDeltaTime)
         {

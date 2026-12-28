@@ -31,11 +31,6 @@ namespace Chicane
               valueText(String::sEmpty()),
               m_flags(InputSliderFlags::None)
         {
-            load(
-                "Assets/Engine/UI/Components/Input/Slider/Button/Index.grid",
-                "Assets/Engine/UI/Components/Input/Slider/Button/Index.decal"
-            );
-
             setAttribute(FOCUSABLE_ATTRIBUTE_NAME, "true");
         }
 

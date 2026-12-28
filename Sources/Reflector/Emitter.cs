@@ -9,7 +9,8 @@ namespace Reflector
             List<TypeModel> types,
             List<EnumModel> enums,
             IReadOnlySet<string> reflectedTypeNames,
-            string? baseDir = null
+            string? baseDir = null,
+            IReadOnlyDictionary<string, string>? importTypes = null
         )
         {
             var sb = new StringBuilder();
@@ -18,6 +19,10 @@ namespace Reflector
             sb.AppendLine();
             sb.AppendLine("#include \"Chicane/Core/Reflection/Enum/AutoRegister.hpp\"");
             sb.AppendLine("#include \"Chicane/Core/Reflection/Type/AutoRegister.hpp\"");
+            if (types.Any(t => t.HasGrid))
+            {
+                sb.AppendLine("#include \"Chicane/Grid/AutoRegister.hpp\"");
+            }
             sb.AppendLine();
 
             var includePath = baseDir != null
@@ -34,7 +39,7 @@ namespace Reflector
 
             foreach (var t in types)
             {
-                EmitType(sb, t, reflectedTypeNames);
+                EmitType(sb, t, reflectedTypeNames, importTypes);
             }
 
             return sb.ToString();
@@ -136,7 +141,12 @@ namespace Reflector
             );
         }
 
-        static void EmitType(StringBuilder sb, TypeModel t, IReadOnlySet<string> reflectedTypeNames)
+        static void EmitType(
+            StringBuilder sb,
+            TypeModel t,
+            IReadOnlySet<string> reflectedTypeNames,
+            IReadOnlyDictionary<string, string>? importTypes
+        )
         {
             var safeId = SafeIdentifier(t.Name);
 
@@ -281,6 +291,29 @@ namespace Reflector
             sb.AppendLine("\t)");
             sb.AppendLine(");");
             sb.AppendLine();
+
+            if (t.HasGrid)
+            {
+                sb.AppendLine($"inline Chicane::Grid::AutoRegister _ui_{safeId}(");
+                sb.AppendLine($"\tstd::type_index(typeid({t.Name})),");
+                sb.AppendLine($"\t\"{EmitString(t.XmlTag)}\",");
+                sb.AppendLine($"\t\"{EmitString(t.Template)}\",");
+                sb.AppendLine($"\t\"{EmitString(t.Style)}\",");
+                sb.AppendLine("\t{");
+                foreach (string imported in t.GridImports)
+                {
+                    string resolved = imported;
+                    if (importTypes != null && importTypes.TryGetValue(imported, out string? mapped) && !string.IsNullOrEmpty(mapped))
+                    {
+                        resolved = mapped;
+                    }
+
+                    sb.AppendLine($"\t\tstd::type_index(typeid({resolved})),");
+                }
+                sb.AppendLine("\t}");
+                sb.AppendLine(");");
+                sb.AppendLine();
+            }
 
             sb.AppendLine("#if defined(__GNUC__) || defined(__clang__)");
             sb.AppendLine("#   pragma GCC diagnostic pop");

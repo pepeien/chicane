@@ -8,10 +8,16 @@
 #include <Chicane/Core/String.hpp>
 #include <Chicane/Core/Xml.hpp>
 #include <Chicane/Grid/Component/Container.hpp>
+#include "Editor/UI/Component/Dock/Header.hpp"
 
 namespace Editor
 {
-    CH_TYPE(Type = (Manual), Alias = (Editor::AssetManager))
+    CH_GRID_TYPE(
+        Template = "Assets/Editor/UI/Components/Asset/Manager/Index.grid",
+        Style    = "Assets/Editor/UI/Components/Asset/Manager/Index.decal",
+        Alias    = (Editor::AssetManager),
+        Imports  = [Editor::DockHeader]
+    )
     class AssetManager : public Chicane::Grid::Container
     {
     public:

@@ -7,7 +7,11 @@
 
 namespace Editor
 {
-    CH_TYPE(Type = (Manual), Alias = (Editor::Telemetry))
+    CH_GRID_TYPE(
+        Template = "Assets/Editor/UI/Components/Telemetry/Index.grid",
+        Style    = "Assets/Editor/UI/Components/Telemetry/Index.decal",
+        Alias    = (Editor::Telemetry)
+    )
     class Telemetry : public Chicane::Grid::Container
     {
     public:

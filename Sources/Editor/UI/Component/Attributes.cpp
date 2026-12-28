@@ -13,14 +13,7 @@ namespace Editor
 {
     Attributes::Attributes(const Chicane::XmlNode& inNode)
         : Chicane::Grid::Container(inNode)
-    {
-        import <AttributesTab>();
-        import <AssetSelector>();
-        import <DockHeader>();
-        import <Vec3>();
-
-        load("Assets/Editor/UI/Components/Attributes/Index.grid", "Assets/Editor/UI/Components/Attributes/Index.decal");
-    }
+    {}
 
     void Attributes::onAttributeCommit(Chicane::String inName, Chicane::String inValue)
     {

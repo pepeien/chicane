@@ -7,10 +7,17 @@
 #include <Chicane/Grid/Component/Container.hpp>
 
 #include "Editor/UI/Component/Header/Menu/Item.hpp"
+#include "Editor/UI/Component/ViewportSettings.hpp"
+#include "Editor/UI/Component/Header/Menu.hpp"
 
 namespace Editor
 {
-    CH_TYPE(Type = (Manual), Alias = (Editor::Toolbar))
+    CH_GRID_TYPE(
+        Template = "Assets/Editor/UI/Components/Toolbar/Index.grid",
+        Style    = "Assets/Editor/UI/Components/Toolbar/Index.decal",
+        Alias    = (Editor::Toolbar),
+        Imports  = [ Editor::ViewportSettings, Editor::HeaderMenu ]
+    )
     class Toolbar : public Chicane::Grid::Container
     {
     public:

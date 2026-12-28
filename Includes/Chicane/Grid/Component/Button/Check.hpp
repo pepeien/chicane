@@ -12,7 +12,11 @@ namespace Chicane
 {
     namespace Grid
     {
-        CH_TYPE(Type = (Manual), Alias = (Button::Check))
+        CH_GRID_TYPE(
+            Template = "Assets/Engine/UI/Components/Button/Check/Index.grid",
+            Style    = "Assets/Engine/UI/Components/Button/Check/Index.decal",
+            Alias    = (Button::Check)
+        )
         class CHICANE_GRID ButtonCheck : public Container
         {
         public:

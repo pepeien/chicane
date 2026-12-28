@@ -270,7 +270,7 @@ namespace Editor
         addRoute({WORKSPACE_ASSETS, "Assets/Editor/UI/Pages/AssetManager/Index.grid"});
         navigate(WORKSPACE_VIEWPORT);
 
-        import("Assets/Editor/UI/Views/Home/Index.grid", "Assets/Editor/UI/Views/Home/Index.decal");
+        importUi();
 
         initMenus();
         bindHost(this);

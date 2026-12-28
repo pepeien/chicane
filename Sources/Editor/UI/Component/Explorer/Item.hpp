@@ -16,7 +16,11 @@ namespace Editor
 {
     class Explorer;
 
-    CH_TYPE(Type = (Manual), Alias = (Editor::ExplorerItem))
+    CH_GRID_TYPE(
+        Template = "Assets/Editor/UI/Components/Explorer/Item/Index.grid",
+        Style    = "Assets/Editor/UI/Components/Explorer/Item/Index.decal",
+        Alias    = (Editor::ExplorerItem)
+    )
     class ExplorerItem : public Chicane::Grid::Button
     {
     public:

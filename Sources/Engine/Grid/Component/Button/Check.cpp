@@ -13,11 +13,6 @@ namespace Chicane
               checkState(STATE_IDLE),
               m_flags(InputFlags::None)
         {
-            load(
-                "Assets/Engine/UI/Components/Button/Check/Index.grid",
-                "Assets/Engine/UI/Components/Button/Check/Index.decal"
-            );
-
             setAttribute(FOCUSABLE_ATTRIBUTE_NAME, "true");
         }
 

@@ -10,7 +10,11 @@ namespace Chicane
 {
     namespace Grid
     {
-        CH_TYPE(Manual)
+        CH_GRID_TYPE(
+            Template = "Assets/Engine/UI/Components/Logger/Index.grid",
+            Style    = "Assets/Engine/UI/Components/Logger/Index.decal",
+            Alias    = (Logger)
+        )
         class CHICANE_GRID Logger : public Container
         {
         public:

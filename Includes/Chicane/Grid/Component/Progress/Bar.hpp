@@ -10,7 +10,11 @@ namespace Chicane
 {
     namespace Grid
     {
-        CH_TYPE(Type = (Manual), Alias = (Progress::Bar))
+        CH_GRID_TYPE(
+            Template = "Assets/Engine/UI/Components/Progress/Bar/Index.grid",
+            Style    = "Assets/Engine/UI/Components/Progress/Bar/Index.decal",
+            Alias    = (Progress::Bar)
+        )
         class CHICANE_GRID ProgressBar : public Container
         {
         public:

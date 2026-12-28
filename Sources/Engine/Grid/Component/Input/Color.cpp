@@ -281,10 +281,6 @@ namespace Chicane
               presets({"#FFFFFF", "#000000", "#808080", "#FF0000", "#0000FF"}),
               m_flags(InputColorFlags::None)
         {
-            load(
-                "Assets/Engine/UI/Components/Input/Color/Index.grid",
-                "Assets/Engine/UI/Components/Input/Color/Index.decal"
-            );
             refreshWheel();
         }
 

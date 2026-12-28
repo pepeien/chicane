@@ -16,10 +16,16 @@
 #include "Editor/UI/Component/Explorer/Filter.hpp"
 #include "Editor/UI/Component/Explorer/Item.hpp"
 #include "Editor/UI/Component/Explorer/TreeEntry.hpp"
+#include "Editor/UI/Component/Dock/Header.hpp"
 
 namespace Editor
 {
-    CH_TYPE(Type = (Manual), Alias = (Editor::Explorer))
+    CH_GRID_TYPE(
+        Template = "Assets/Editor/UI/Components/Explorer/Index.grid",
+        Style    = "Assets/Editor/UI/Components/Explorer/Index.decal",
+        Alias    = (Editor::Explorer),
+        Imports  = [ Editor::DockHeader, Editor::ExplorerItem ]
+    )
     class Explorer : public Chicane::Grid::Container
     {
     public:
@@ -44,6 +50,7 @@ namespace Editor
 
     protected:
         void onTick(float inDeltaTime) override;
+        void onLoad() override;
 
     public:
         CH_FUNCTION()

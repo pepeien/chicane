@@ -89,13 +89,6 @@ namespace Editor
           m_viewerAsset(Chicane::String::sEmpty()),
           m_bIsEditingSource(false)
     {
-        import <DockHeader>();
-
-        load(
-            "Assets/Editor/UI/Components/Asset/Manager/Index.grid",
-            "Assets/Editor/UI/Components/Asset/Manager/Index.decal"
-        );
-
         Prop::bind(this, SELECTED_FOLDER_ATTRIBUTE, selectedFolderPath);
         Prop::bind(this, SELECTED_ASSET_ATTRIBUTE, selectedAssetName);
     }

@@ -27,6 +27,7 @@
 #include "Chicane/Grid/Component/StyleMatch.hpp"
 #include "Chicane/Grid/Component/View.hpp"
 #include "Chicane/Grid/Component/Script.hpp"
+#include "Chicane/Grid/AutoRegister.hpp"
 #include "Chicane/Grid/Document.hpp"
 
 namespace Chicane
@@ -72,6 +73,7 @@ namespace Chicane
             if (instance)
             {
                 instance->m_imports.owner = Scope::sCurrent();
+                instance->spawn();
             }
 
             return instance;
@@ -306,6 +308,62 @@ namespace Chicane
 
             markStyleDirty();
             markLayoutDirty();
+        }
+
+        void Component::import(std::type_index inType)
+        {
+            const ReflectionTypeInfo* type = ReflectionTypeRegistry::sInstance().find(inType);
+            if (!type)
+            {
+                throw std::runtime_error("Grid component is not reflected");
+            }
+
+            const String prefix = "Chicane::Grid::";
+
+            for (const String& name : type->getNames())
+            {
+                String selector = name;
+                if (selector.startsWith(prefix))
+                {
+                    selector = selector.substr(prefix.size());
+                }
+
+                if (!selector.isEmpty())
+                {
+                    m_imports.types.insert_or_assign(selector, type);
+                }
+            }
+        }
+
+        void Component::spawn()
+        {
+            if (AutoRegister::find(typeid(*this)) || AutoRegister::find(getTag()))
+            {
+                load();
+            }
+
+            onLoad();
+        }
+
+        void Component::load()
+        {
+            const AutoRegisterType* info = AutoRegister::find(getTag());
+            if (!info)
+            {
+                info = AutoRegister::find(typeid(*this));
+            }
+
+            if (!info)
+            {
+                throw std::runtime_error("Grid type is missing CH_GRID_TYPE [" + getTag() + "]");
+            }
+
+            load(info->templ, info->style);
+
+            for (const std::type_index& imported : info->imports)
+            {
+                import(imported);
+            }
         }
 
         void Component::load(const FileSystem::Path& inTemplate, const FileSystem::Path& inStyle)

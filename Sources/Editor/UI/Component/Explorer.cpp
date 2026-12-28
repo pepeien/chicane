@@ -100,11 +100,11 @@ namespace Editor
           m_bIsDragArmed(false),
           m_bIsDragGhostVisible(false)
     {
-        import <DockHeader>();
-        import <ExplorerItem>();
+        Prop::bind(this, ORIENTATION_ATTRIBUTE, orientation);
+    }
 
-        load("Assets/Editor/UI/Components/Explorer/Index.grid", "Assets/Editor/UI/Components/Explorer/Index.decal");
-
+    void Explorer::onLoad()
+    {
         Chicane::XmlNode tile = m_tileDocument.appendChild(ExplorerItem::TAG_ID);
         tile.setAttribute("class", "--{{ layout }}");
         tile.setAttribute("onClick", "{{ onActivateItem(itemName) }}");
@@ -118,8 +118,6 @@ namespace Editor
         rebuildTree();
         refreshGrid();
         refreshToggleStates();
-
-        Prop::bind(this, ORIENTATION_ATTRIBUTE, orientation);
     }
 
     bool Explorer::onEvent(const Chicane::WindowEvent& inEvent)
@@ -388,7 +386,12 @@ namespace Editor
             return;
         }
 
-        m_dragGhost = new ExplorerItem(m_tileDocument.getFirstChild());
+        m_dragGhost = dynamic_cast<ExplorerItem*>(Chicane::Grid::Component::sCreate(m_tileDocument.getFirstChild()));
+        if (!m_dragGhost)
+        {
+            return;
+        }
+
         m_dragGhost->hideGhost();
         addChild(m_dragGhost);
     }
@@ -856,8 +859,9 @@ namespace Editor
     ExplorerItem* Explorer::createTile()
     {
         Chicane::Grid::Component* content = findGridContent();
-        ExplorerItem*             tile    = new ExplorerItem(m_tileDocument.getFirstChild());
-        if (content)
+        ExplorerItem*             tile =
+            dynamic_cast<ExplorerItem*>(Chicane::Grid::Component::sCreate(m_tileDocument.getFirstChild()));
+        if (content && tile)
         {
             content->addChild(tile);
         }

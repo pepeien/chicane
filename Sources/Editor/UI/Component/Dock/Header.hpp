@@ -6,7 +6,11 @@
 
 namespace Editor
 {
-    CH_TYPE(Type = (Manual), Alias = (Editor::DockHeader))
+    CH_GRID_TYPE(
+        Template = "Assets/Editor/UI/Components/Dock/Header/Index.grid",
+        Style    = "Assets/Editor/UI/Components/Dock/Header/Index.decal",
+        Alias    = (Editor::DockHeader)
+    )
     class DockHeader : public Chicane::Grid::Container
     {
     public:

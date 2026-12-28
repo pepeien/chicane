@@ -11,7 +11,11 @@ namespace Chicane
 {
     namespace Grid
     {
-        CH_TYPE(Type = (Manual), Alias = (Window::Header))
+        CH_GRID_TYPE(
+            Template = "Assets/Engine/UI/Components/Window/Header/Index.grid",
+            Style    = "Assets/Engine/UI/Components/Window/Header/Index.decal",
+            Alias    = (Window::Header)
+        )
         class CHICANE_GRID WindowHeader : public Container
         {
         public:

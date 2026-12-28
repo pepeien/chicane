@@ -11,7 +11,12 @@
 
 namespace Editor
 {
-    CH_TYPE(Type = (Manual), Alias = (Editor::HeaderMenu))
+    CH_GRID_TYPE(
+        Template = "Assets/Editor/UI/Components/Header/Menu/Index.grid",
+        Style    = "Assets/Editor/UI/Components/Header/Menu/Index.decal",
+        Alias    = (Editor::HeaderMenu),
+        Imports  = [Editor::HeaderMenu]
+    )
     class HeaderMenu : public Chicane::Grid::Container
     {
     public:

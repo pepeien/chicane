@@ -168,6 +168,7 @@ namespace Reflector
                 "-fdelayed-template-parsing",
                 "-fparse-all-comments",
                 "-DCH_TYPE(...)=__attribute__((annotate(\"CH_TYPE:\" #__VA_ARGS__)))",
+                "-DCH_GRID_TYPE(...)=__attribute__((annotate(\"CH_GRID_TYPE:\" #__VA_ARGS__)))",
                 "-DCH_CLASS(...)=__attribute__((annotate(\"CH_TYPE:\" #__VA_ARGS__)))",
                 "-DCH_ENUM(...)=__attribute__((annotate(\"CH_ENUM:\" #__VA_ARGS__)))",
                 "-DCH_FIELD(...)=__attribute__((annotate(\"CH_FIELD:\" #__VA_ARGS__)))",
@@ -252,7 +253,7 @@ namespace Reflector
             {
                 var text = clang.getTokenSpelling(tu, token).CString;
 
-                if (text == "(")
+                if (text is "(" or "[" or "{" or "<")
                 {
                     if (depth > 0)
                     {
@@ -268,7 +269,7 @@ namespace Reflector
                     continue;
                 }
 
-                if (text == ")")
+                if (text is ")" or "]" or "}" or ">")
                 {
                     depth--;
                     if (depth == 0)
@@ -479,7 +480,11 @@ namespace Reflector
                     case CXCursorKind.CXCursor_MacroExpansion:
                         var spelling = cursor.Spelling.CString;
 
-                        if (spelling.StartsWith(Enum.GetStringValue(Annotation.Type)))
+                        if (spelling.StartsWith(Enum.GetStringValue(Annotation.GridType)))
+                        {
+                            RememberMacro(macros, cursor, Annotation.GridType);
+                        }
+                        else if (spelling.StartsWith(Enum.GetStringValue(Annotation.Type)))
                         {
                             RememberMacro(macros, cursor, Annotation.Type);
                         }
@@ -510,9 +515,25 @@ namespace Reflector
                             typeParams = macroParams;
                         }
 
+                        string gridAnnotation = FindAnnotation(cursor, Annotation.GridType);
+                        List<string>? gridParams = !string.IsNullOrWhiteSpace(gridAnnotation)
+                            ? AnnotationArgs(gridAnnotation)
+                            : null;
+
+                        List<string>? gridMacroParams = ConsumePreceding(macros, Annotation.GridType, cursor);
+                        if (gridParams == null)
+                        {
+                            gridParams = gridMacroParams;
+                        }
+
+                        if (gridParams != null)
+                        {
+                            typeParams = MergeGridTypeParams(typeParams, gridParams);
+                        }
+
                         if (typeParams != null)
                         {
-                            types.Add(ParseType(cursor, typeParams));
+                            types.Add(ParseType(cursor, typeParams, gridParams));
                         }
 
                         break;
@@ -572,7 +593,43 @@ namespace Reflector
             return new((string.IsNullOrWhiteSpace(ns) ? "" : $"{ns}::") + cursor.Spelling.CString, enumerators);
         }
 
-        static unsafe TypeModel ParseType(CXCursor cursor, List<string> args)
+        static List<string> MergeGridTypeParams(List<string>? typeParams, List<string> gridParams)
+        {
+            var merged = typeParams != null ? new List<string>(typeParams) : ["Manual"];
+            var parsedType = MacroArgs.Parse(merged);
+            var parsedGrid = MacroArgs.Parse(gridParams);
+            var typeAliases = MacroArgs.NamedAliases(parsedType);
+            if (typeParams != null)
+            {
+                foreach (string alias in MacroArgs.Aliases(parsedType))
+                {
+                    if (!typeAliases.Contains(alias))
+                    {
+                        typeAliases.Add(alias);
+                    }
+                }
+            }
+
+            foreach (string alias in MacroArgs.NamedAliases(parsedGrid))
+            {
+                if (typeAliases.Count > 0 && !typeAliases.Contains(alias))
+                {
+                    throw new InvalidOperationException(
+                        $"CH_TYPE and CH_GRID_TYPE aliases must match [{string.Join(", ", typeAliases)}] vs [{alias}]"
+                    );
+                }
+
+                if (!typeAliases.Contains(alias))
+                {
+                    merged.Add($"Alias = ({alias})");
+                    typeAliases.Add(alias);
+                }
+            }
+
+            return merged;
+        }
+
+        static unsafe TypeModel ParseType(CXCursor cursor, List<string> args, List<string>? gridArgs = null)
         {
             var name = cursor.Spelling.CString;
 
@@ -677,6 +734,29 @@ namespace Reflector
                 default
             );
 
+            string templatePath = "";
+            string stylePath = "";
+            List<string> imports = [];
+            string gridTag = name;
+            if (gridArgs != null)
+            {
+                var parsedGrid = MacroArgs.Parse(gridArgs);
+                templatePath = MacroArgs.Template(parsedGrid);
+                stylePath = MacroArgs.Style(parsedGrid);
+                imports = MacroArgs.Imports(parsedGrid);
+
+                List<string> gridAliases = MacroArgs.NamedAliases(parsedGrid);
+                if (gridAliases.Count == 0)
+                {
+                    gridAliases = MacroArgs.Aliases(parsed);
+                }
+
+                if (gridAliases.Count > 0)
+                {
+                    gridTag = gridAliases[0];
+                }
+            }
+
             return new(
                 kind,
                 new PropertyModel(names, typeGroup, typeDescription, typeIsTransient),
@@ -685,7 +765,11 @@ namespace Reflector
                 fields,
                 bases,
                 ownMethods,
-                ownFields
+                ownFields,
+                templatePath,
+                stylePath,
+                imports,
+                gridTag
             );
         }
 

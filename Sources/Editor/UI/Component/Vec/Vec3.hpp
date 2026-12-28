@@ -7,7 +7,11 @@
 
 namespace Editor
 {
-    CH_TYPE(Type = (Manual), Alias = (Editor::Vec3))
+    CH_GRID_TYPE(
+        Template = "Assets/Editor/UI/Components/Vec/Vec3/Index.grid",
+        Style    = "Assets/Editor/UI/Components/Vec/Vec3/Index.decal",
+        Alias    = (Editor::Vec3)
+    )
     class Vec3 : public Chicane::Grid::Container
     {
     public:

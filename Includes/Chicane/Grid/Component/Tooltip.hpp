@@ -12,7 +12,11 @@ namespace Chicane
 {
     namespace Grid
     {
-        CH_TYPE(Manual)
+        CH_GRID_TYPE(
+            Template = "Assets/Engine/UI/Components/Tooltip/Index.grid",
+            Style    = "Assets/Engine/UI/Components/Tooltip/Index.decal",
+            Alias    = (Tooltip)
+        )
         class CHICANE_GRID Tooltip : public Container
         {
         public:
