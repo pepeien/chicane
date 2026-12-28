@@ -1,0 +1,83 @@
+{
+    "title": "Include",
+    "filename": "Include",
+    "path": "Grid/Include",
+    "source": {
+        "header": "Includes/Chicane/Grid/Include.hpp",
+        "namespace": "Chicane::Grid::Include",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "FileSystem::Path",
+                    "suffix": "",
+                    "path": "Core/FileSystem/Path",
+                    "templates": []
+                },
+                "name": "grid",
+                "description": "CHICANE_GRID_INCLUDE_GRID_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "FileSystem::Path",
+                    "suffix": "",
+                    "path": "Core/FileSystem/Path",
+                    "templates": []
+                },
+                "name": "decal",
+                "description": "CHICANE_GRID_INCLUDE_DECAL_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "gridXml",
+                "description": "CHICANE_GRID_INCLUDE_GRIDXML_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Template",
+                    "suffix": "",
+                    "path": "Grid/Template",
+                    "templates": []
+                },
+                "name": "compiled",
+                "description": "CHICANE_GRID_INCLUDE_COMPILED_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bCompiled",
+                "description": "CHICANE_GRID_INCLUDE_BCOMPILED_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_INCLUDE_DESCRIPTION"
+    },
+    "children": []
+}

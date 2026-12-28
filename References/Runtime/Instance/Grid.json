@@ -40,7 +40,7 @@
                             "prefix": "",
                             "name": "Grid::View",
                             "suffix": "",
-                            "path": "Grid/Component/View",
+                            "path": "Grid/View",
                             "templates": []
                         }
                     ]
@@ -74,7 +74,7 @@
                             "prefix": "",
                             "name": "Grid::View",
                             "suffix": "*",
-                            "path": "Grid/Component/View",
+                            "path": "Grid/View",
                             "templates": []
                         }
                     ]
@@ -115,27 +115,6 @@
                 },
                 "name": "commandBuffers",
                 "description": "CHICANE_INSTANCEGRID_COMMANDBUFFERS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "std::vector",
-                    "suffix": "",
-                    "path": "",
-                    "templates": [
-                        {
-                            "prefix": "",
-                            "name": "Grid::Component",
-                            "suffix": "*",
-                            "path": "Grid/Component",
-                            "templates": []
-                        }
-                    ]
-                },
-                "name": "drawables",
-                "description": "CHICANE_INSTANCEGRID_DRAWABLES_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -327,6 +306,75 @@
                 },
                 "name": "observable",
                 "description": "CHICANE_INSTANCEGRID_OBSERVABLE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::unordered_map",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "std::uint32_t",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "std::pair",
+                            "suffix": "",
+                            "path": "",
+                            "templates": [
+                                {
+                                    "prefix": "",
+                                    "name": "std::uint32_t",
+                                    "suffix": "",
+                                    "path": "",
+                                    "templates": []
+                                },
+                                {
+                                    "prefix": "",
+                                    "name": "Renderer::DrawPoly2DCommandFill::List",
+                                    "suffix": "",
+                                    "path": "",
+                                    "templates": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "name": "fillCache",
+                "description": "CHICANE_INSTANCEGRID_FILLCACHE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Vec2",
+                    "suffix": "",
+                    "path": "Core/Math/Vec/Vec2",
+                    "templates": []
+                },
+                "name": "fillViewSize",
+                "description": "CHICANE_INSTANCEGRID_FILLVIEWSIZE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Grid::View",
+                    "suffix": "*",
+                    "path": "Grid/View",
+                    "templates": []
+                },
+                "name": "fillView",
+                "description": "CHICANE_INSTANCEGRID_FILLVIEW_DESCRIPTION"
             }
         ],
         "description": "CHICANE_INSTANCEGRID_DESCRIPTION"

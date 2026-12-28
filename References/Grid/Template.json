@@ -1,0 +1,132 @@
+{
+    "title": "Template",
+    "filename": "Template",
+    "path": "Grid/Template",
+    "source": {
+        "header": "Includes/Chicane/Grid/Template.hpp",
+        "namespace": "Chicane::Grid::Template",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "tag",
+                "description": "CHICANE_GRID_TEMPLATE_TAG_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::unordered_map",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "String",
+                            "suffix": "",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "String",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "attributes",
+                "description": "CHICANE_GRID_TEMPLATE_ATTRIBUTES_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "text",
+                "description": "CHICANE_GRID_TEMPLATE_TEXT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "dirIf",
+                "description": "CHICANE_GRID_TEMPLATE_DIRIF_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "dirForVariable",
+                "description": "CHICANE_GRID_TEMPLATE_DIRFORVARIABLE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "dirForCollection",
+                "description": "CHICANE_GRID_TEMPLATE_DIRFORCOLLECTION_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "Template",
+                            "suffix": "",
+                            "path": "Grid/Template",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "children",
+                "description": "CHICANE_GRID_TEMPLATE_CHILDREN_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_TEMPLATE_DESCRIPTION"
+    },
+    "children": []
+}

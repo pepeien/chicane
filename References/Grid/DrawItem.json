@@ -1,0 +1,83 @@
+{
+    "title": "DrawItem",
+    "filename": "DrawItem",
+    "path": "Grid/DrawItem",
+    "source": {
+        "header": "Includes/Chicane/Grid/DrawItem.hpp",
+        "namespace": "Chicane::Grid::DrawItem",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint32_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "id",
+                "description": "CHICANE_GRID_DRAWITEM_ID_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "DrawKind",
+                    "suffix": "",
+                    "path": "Grid/DrawKind",
+                    "templates": []
+                },
+                "name": "kind",
+                "description": "CHICANE_GRID_DRAWITEM_KIND_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "NodeId",
+                    "suffix": "",
+                    "path": "Grid/NodeId",
+                    "templates": []
+                },
+                "name": "node",
+                "description": "CHICANE_GRID_DRAWITEM_NODE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint32_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "generation",
+                "description": "CHICANE_GRID_DRAWITEM_GENERATION_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint32_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "payload",
+                "description": "CHICANE_GRID_DRAWITEM_PAYLOAD_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_DRAWITEM_DESCRIPTION"
+    },
+    "children": []
+}

@@ -1,0 +1,676 @@
+{
+    "title": "Computed",
+    "filename": "Computed",
+    "path": "Grid/Style/Computed",
+    "source": {
+        "header": "Includes/Chicane/Grid/Style/Computed.hpp",
+        "namespace": "Chicane::Grid::Computed",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "operator==",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Computed",
+                            "suffix": "&",
+                            "path": "Grid/Style/Computed",
+                            "templates": []
+                        },
+                        "name": "inLeft"
+                    },
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Computed",
+                            "suffix": "&",
+                            "path": "Grid/Style/Computed",
+                            "templates": []
+                        },
+                        "name": "inRight"
+                    }
+                ],
+                "modifiers": [
+                    "inline"
+                ],
+                "description": "CHICANE_GRID_OPERATOR==_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "restyle",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Document",
+                            "suffix": "&",
+                            "path": "Grid/Document",
+                            "templates": []
+                        },
+                        "name": "outDocument"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Frame",
+                            "suffix": "&",
+                            "path": "Grid/Frame",
+                            "templates": []
+                        },
+                        "name": "outFrame"
+                    },
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Program",
+                            "suffix": "&",
+                            "path": "Grid/Program",
+                            "templates": []
+                        },
+                        "name": "inProgram"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "NodeId",
+                            "suffix": "",
+                            "path": "Grid/NodeId",
+                            "templates": []
+                        },
+                        "name": "inRoot"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_GRID_RESTYLE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "animate",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Frame",
+                            "suffix": "&",
+                            "path": "Grid/Frame",
+                            "templates": []
+                        },
+                        "name": "outFrame"
+                    },
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Program",
+                            "suffix": "&",
+                            "path": "Grid/Program",
+                            "templates": []
+                        },
+                        "name": "inProgram"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "NodeId",
+                            "suffix": "",
+                            "path": "Grid/NodeId",
+                            "templates": []
+                        },
+                        "name": "inRoot"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "float",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inDelta"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_GRID_ANIMATE_DESCRIPTION"
+            }
+        ],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Display",
+                    "suffix": "",
+                    "path": "Grid/DisplayType",
+                    "templates": []
+                },
+                "name": "display",
+                "description": "CHICANE_GRID_COMPUTED_DISPLAY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "FlexDirection",
+                    "suffix": "",
+                    "path": "Grid/FlexDirection",
+                    "templates": []
+                },
+                "name": "flexDirection",
+                "description": "CHICANE_GRID_COMPUTED_FLEXDIRECTION_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Position",
+                    "suffix": "",
+                    "path": "Grid/Position",
+                    "templates": []
+                },
+                "name": "position",
+                "description": "CHICANE_GRID_COMPUTED_POSITION_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Overflow",
+                    "suffix": "",
+                    "path": "Grid/Overflow",
+                    "templates": []
+                },
+                "name": "overflow",
+                "description": "CHICANE_GRID_COMPUTED_OVERFLOW_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Length",
+                    "suffix": "",
+                    "path": "Grid/Length",
+                    "templates": []
+                },
+                "name": "width",
+                "description": "CHICANE_GRID_COMPUTED_WIDTH_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Length",
+                    "suffix": "",
+                    "path": "Grid/Length",
+                    "templates": []
+                },
+                "name": "height",
+                "description": "CHICANE_GRID_COMPUTED_HEIGHT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Length",
+                    "suffix": "",
+                    "path": "Grid/Length",
+                    "templates": []
+                },
+                "name": "top",
+                "description": "CHICANE_GRID_COMPUTED_TOP_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Length",
+                    "suffix": "",
+                    "path": "Grid/Length",
+                    "templates": []
+                },
+                "name": "right",
+                "description": "CHICANE_GRID_COMPUTED_RIGHT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Length",
+                    "suffix": "",
+                    "path": "Grid/Length",
+                    "templates": []
+                },
+                "name": "bottom",
+                "description": "CHICANE_GRID_COMPUTED_BOTTOM_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Length",
+                    "suffix": "",
+                    "path": "Grid/Length",
+                    "templates": []
+                },
+                "name": "left",
+                "description": "CHICANE_GRID_COMPUTED_LEFT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "flexGrow",
+                "description": "CHICANE_GRID_COMPUTED_FLEXGROW_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Length",
+                    "suffix": "",
+                    "path": "Grid/Length",
+                    "templates": []
+                },
+                "name": "gapX",
+                "description": "CHICANE_GRID_COMPUTED_GAPX_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Length",
+                    "suffix": "",
+                    "path": "Grid/Length",
+                    "templates": []
+                },
+                "name": "gapY",
+                "description": "CHICANE_GRID_COMPUTED_GAPY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Edges",
+                    "suffix": "",
+                    "path": "Grid/Edges",
+                    "templates": []
+                },
+                "name": "padding",
+                "description": "CHICANE_GRID_COMPUTED_PADDING_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Edges",
+                    "suffix": "",
+                    "path": "Grid/Edges",
+                    "templates": []
+                },
+                "name": "margin",
+                "description": "CHICANE_GRID_COMPUTED_MARGIN_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Color::Rgba",
+                    "suffix": "",
+                    "path": "Core/Color",
+                    "templates": []
+                },
+                "name": "color",
+                "description": "CHICANE_GRID_COMPUTED_COLOR_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Color::Rgba",
+                    "suffix": "",
+                    "path": "Core/Color",
+                    "templates": []
+                },
+                "name": "background",
+                "description": "CHICANE_GRID_COMPUTED_BACKGROUND_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "borderTop",
+                "description": "CHICANE_GRID_COMPUTED_BORDERTOP_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "borderRight",
+                "description": "CHICANE_GRID_COMPUTED_BORDERRIGHT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "borderBottom",
+                "description": "CHICANE_GRID_COMPUTED_BORDERBOTTOM_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "borderLeft",
+                "description": "CHICANE_GRID_COMPUTED_BORDERLEFT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Color::Rgba",
+                    "suffix": "",
+                    "path": "Core/Color",
+                    "templates": []
+                },
+                "name": "borderColorTop",
+                "description": "CHICANE_GRID_COMPUTED_BORDERCOLORTOP_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Color::Rgba",
+                    "suffix": "",
+                    "path": "Core/Color",
+                    "templates": []
+                },
+                "name": "borderColorRight",
+                "description": "CHICANE_GRID_COMPUTED_BORDERCOLORRIGHT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Color::Rgba",
+                    "suffix": "",
+                    "path": "Core/Color",
+                    "templates": []
+                },
+                "name": "borderColorBottom",
+                "description": "CHICANE_GRID_COMPUTED_BORDERCOLORBOTTOM_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Color::Rgba",
+                    "suffix": "",
+                    "path": "Core/Color",
+                    "templates": []
+                },
+                "name": "borderColorLeft",
+                "description": "CHICANE_GRID_COMPUTED_BORDERCOLORLEFT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "fontSize",
+                "description": "CHICANE_GRID_COMPUTED_FONTSIZE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "fontFamily",
+                "description": "CHICANE_GRID_COMPUTED_FONTFAMILY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "int",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "zIndex",
+                "description": "CHICANE_GRID_COMPUTED_ZINDEX_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "backdropBlur",
+                "description": "CHICANE_GRID_COMPUTED_BACKDROPBLUR_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "opacity",
+                "description": "CHICANE_GRID_COMPUTED_OPACITY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "animationName",
+                "description": "CHICANE_GRID_COMPUTED_ANIMATIONNAME_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "animationDuration",
+                "description": "CHICANE_GRID_COMPUTED_ANIMATIONDURATION_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "animationDelay",
+                "description": "CHICANE_GRID_COMPUTED_ANIMATIONDELAY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "int",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "animationIterations",
+                "description": "CHICANE_GRID_COMPUTED_ANIMATIONITERATIONS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bAnimationForwards",
+                "description": "CHICANE_GRID_COMPUTED_BANIMATIONFORWARDS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "transitionProperty",
+                "description": "CHICANE_GRID_COMPUTED_TRANSITIONPROPERTY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "transitionDuration",
+                "description": "CHICANE_GRID_COMPUTED_TRANSITIONDURATION_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "WindowCursor",
+                    "suffix": "",
+                    "path": "Core/Window/Cursor",
+                    "templates": []
+                },
+                "name": "cursor",
+                "description": "CHICANE_GRID_COMPUTED_CURSOR_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bEscape",
+                "description": "CHICANE_GRID_COMPUTED_BESCAPE_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_DESCRIPTION"
+    },
+    "children": []
+}

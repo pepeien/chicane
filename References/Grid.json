@@ -52,6 +52,38 @@
                 "type": {
                     "prefix": "const ",
                     "name": "char",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "REFERENCE_OPENING",
+                "description": "CHICANE_GRID_REFERENCE_OPENING_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "REFERENCE_CLOSING",
+                "description": "CHICANE_GRID_REFERENCE_CLOSING_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
                     "suffix": "",
                     "path": "",
                     "templates": []
@@ -122,6 +154,86 @@
                 },
                 "name": "CLASS_ATTRIBUTE_NAME",
                 "description": "CHICANE_GRID_CLASS_ATTRIBUTE_NAME_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "ID_ATTRIBUTE",
+                "description": "CHICANE_GRID_ID_ATTRIBUTE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "CLASS_ATTRIBUTE",
+                "description": "CHICANE_GRID_CLASS_ATTRIBUTE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "STYLE_ATTRIBUTE",
+                "description": "CHICANE_GRID_STYLE_ATTRIBUTE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "IF_DIRECTIVE",
+                "description": "CHICANE_GRID_IF_DIRECTIVE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "FOR_DIRECTIVE",
+                "description": "CHICANE_GRID_FOR_DIRECTIVE_DESCRIPTION"
             },
             {
                 "accessor": "public",

@@ -1,0 +1,73 @@
+{
+    "title": "WatchSlot",
+    "filename": "WatchSlot",
+    "path": "Grid/WatchSlot",
+    "source": {
+        "header": "Includes/Chicane/Grid/WatchSlot.hpp",
+        "namespace": "Chicane::Grid::WatchSlot",
+        "types": [],
+        "enums": [
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Text",
+                "description": "CHICANE_GRID_WATCHSLOT_TEXT_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Attr",
+                "description": "CHICANE_GRID_WATCHSLOT_ATTR_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Class",
+                "description": "CHICANE_GRID_WATCHSLOT_CLASS_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "If",
+                "description": "CHICANE_GRID_WATCHSLOT_IF_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "For",
+                "description": "CHICANE_GRID_WATCHSLOT_FOR_DESCRIPTION"
+            }
+        ],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [],
+        "description": "CHICANE_GRID_WATCHSLOT_DESCRIPTION"
+    },
+    "children": []
+}

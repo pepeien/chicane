@@ -1,0 +1,45 @@
+{
+    "title": "NodeId",
+    "filename": "NodeId",
+    "path": "Grid/NodeId",
+    "source": {
+        "header": "Includes/Chicane/Grid/NodeId.hpp",
+        "namespace": "Chicane::Grid",
+        "types": [
+            {
+                "name": "NodeId",
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint32_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "description": "CHICANE_GRID_NODEID_DESCRIPTION"
+            }
+        ],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "",
+                    "name": "NodeId",
+                    "suffix": "",
+                    "path": "Grid/NodeId",
+                    "templates": []
+                },
+                "name": "InvalidNode",
+                "description": "CHICANE_GRID_INVALIDNODE_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_DESCRIPTION"
+    },
+    "children": []
+}

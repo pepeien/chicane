@@ -1,0 +1,29 @@
+{
+    "title": "AttrKey",
+    "filename": "AttrKey",
+    "path": "Grid/AttrKey",
+    "source": {
+        "header": "Includes/Chicane/Grid/AttrKey.hpp",
+        "namespace": "Chicane::Grid",
+        "types": [
+            {
+                "name": "AttrKey",
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint16_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "description": "CHICANE_GRID_ATTRKEY_DESCRIPTION"
+            }
+        ],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [],
+        "description": "CHICANE_GRID_DESCRIPTION"
+    },
+    "children": []
+}

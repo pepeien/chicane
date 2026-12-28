@@ -101,6 +101,62 @@
                     "inline"
                 ],
                 "description": "CHICANE_EVENTOBSERVABLE_EVENTOBSERVABLE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "EventObservable",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "EventObservable",
+                            "suffix": "&",
+                            "path": "Core/Event/Observable",
+                            "templates": []
+                        },
+                        "name": "inOther"
+                    }
+                ],
+                "modifiers": [
+                    "inline"
+                ],
+                "description": "CHICANE_EVENTOBSERVABLE_EVENTOBSERVABLE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "EventObservable",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "EventObservable",
+                            "suffix": "&&",
+                            "path": "Core/Event/Observable",
+                            "templates": []
+                        },
+                        "name": "inOther"
+                    }
+                ],
+                "modifiers": [
+                    "inline"
+                ],
+                "description": "CHICANE_EVENTOBSERVABLE_EVENTOBSERVABLE_DESCRIPTION"
             }
         ],
         "destructors": [
@@ -123,6 +179,62 @@
             }
         ],
         "functions": [
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "EventObservable",
+                    "suffix": "&",
+                    "path": "Core/Event/Observable",
+                    "templates": []
+                },
+                "name": "operator=",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "EventObservable",
+                            "suffix": "&",
+                            "path": "Core/Event/Observable",
+                            "templates": []
+                        },
+                        "name": "inOther"
+                    }
+                ],
+                "modifiers": [
+                    "inline"
+                ],
+                "description": "CHICANE_EVENTOBSERVABLE_OPERATOR=_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "EventObservable",
+                    "suffix": "&",
+                    "path": "Core/Event/Observable",
+                    "templates": []
+                },
+                "name": "operator=",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "EventObservable",
+                            "suffix": "&&",
+                            "path": "Core/Event/Observable",
+                            "templates": []
+                        },
+                        "name": "inOther"
+                    }
+                ],
+                "modifiers": [
+                    "inline"
+                ],
+                "description": "CHICANE_EVENTOBSERVABLE_OPERATOR=_DESCRIPTION"
+            },
             {
                 "accessor": "public",
                 "type": "standard",
@@ -348,6 +460,40 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "EventSubscription",
+                            "suffix": "",
+                            "path": "Core/Event/Subscription",
+                            "templates": [
+                                {
+                                    "prefix": "",
+                                    "name": "T",
+                                    "suffix": "",
+                                    "path": "",
+                                    "templates": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "name": "snapshot",
+                "parameters": [],
+                "modifiers": [
+                    "inline",
+                    "const"
+                ],
+                "description": "CHICANE_EVENTOBSERVABLE_SNAPSHOT_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "void",
                     "suffix": "",
                     "path": "",
@@ -362,6 +508,19 @@
             }
         ],
         "members": [
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::mutex",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_mutex",
+                "description": "CHICANE_EVENTOBSERVABLE_M_MUTEX_DESCRIPTION"
+            },
             {
                 "accessor": "private",
                 "modifiers": [],

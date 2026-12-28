@@ -1,0 +1,59 @@
+{
+    "title": "Keyframe",
+    "filename": "Keyframe",
+    "path": "Grid/Keyframe",
+    "source": {
+        "header": "Includes/Chicane/Grid/Keyframe.hpp",
+        "namespace": "Chicane::Grid::Keyframe",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "offset",
+                "description": "CHICANE_GRID_KEYFRAME_OFFSET_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::unordered_map",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "String",
+                            "suffix": "",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "String",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "properties",
+                "description": "CHICANE_GRID_KEYFRAME_PROPERTIES_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_KEYFRAME_DESCRIPTION"
+    },
+    "children": []
+}

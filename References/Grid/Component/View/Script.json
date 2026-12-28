@@ -42,7 +42,7 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "Box::Engine",
+                    "name": "Chicane::Box::Engine",
                     "suffix": "*",
                     "path": "Box/Engine",
                     "templates": []

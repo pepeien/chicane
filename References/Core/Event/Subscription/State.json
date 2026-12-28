@@ -16,10 +16,18 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
-                    "name": "bool",
+                    "name": "std::atomic",
                     "suffix": "",
                     "path": "",
-                    "templates": []
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "bool",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        }
+                    ]
                 },
                 "name": "bIsCompleted",
                 "description": "CHICANE_EVENTSUBSCRIPTIONSTATE_BISCOMPLETED_DESCRIPTION"

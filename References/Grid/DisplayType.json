@@ -1,0 +1,62 @@
+{
+    "title": "Display",
+    "filename": "DisplayType",
+    "path": "Grid/DisplayType",
+    "source": {
+        "header": "Includes/Chicane/Grid/DisplayType.hpp",
+        "namespace": "Chicane::Grid::Display",
+        "types": [],
+        "enums": [
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Block",
+                "description": "CHICANE_GRID_DISPLAY_BLOCK_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Flex",
+                "description": "CHICANE_GRID_DISPLAY_FLEX_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "None",
+                "description": "CHICANE_GRID_DISPLAY_NONE_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Contents",
+                "description": "CHICANE_GRID_DISPLAY_CONTENTS_DESCRIPTION"
+            }
+        ],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [],
+        "description": "CHICANE_GRID_DISPLAY_DESCRIPTION"
+    },
+    "children": []
+}

@@ -1,0 +1,108 @@
+{
+    "title": "Rule",
+    "filename": "Rule",
+    "path": "Grid/Rule",
+    "source": {
+        "header": "Includes/Chicane/Grid/Rule.hpp",
+        "namespace": "Chicane::Grid::Rule",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "Selector",
+                            "suffix": "",
+                            "path": "Grid/Selector",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "selectors",
+                "description": "CHICANE_GRID_RULE_SELECTORS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::unordered_map",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "String",
+                            "suffix": "",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "String",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "properties",
+                "description": "CHICANE_GRID_RULE_PROPERTIES_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::unordered_map",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "String",
+                            "suffix": "",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "",
+                            "name": "String",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "variables",
+                "description": "CHICANE_GRID_RULE_VARIABLES_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint32_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "order",
+                "description": "CHICANE_GRID_RULE_ORDER_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_RULE_DESCRIPTION"
+    },
+    "children": []
+}

@@ -1,0 +1,109 @@
+{
+    "title": "Edges",
+    "filename": "Edges",
+    "path": "Grid/Edges",
+    "source": {
+        "header": "Includes/Chicane/Grid/Edges.hpp",
+        "namespace": "Chicane::Grid::Edges",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "operator==",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Edges",
+                            "suffix": "&",
+                            "path": "Grid/Edges",
+                            "templates": []
+                        },
+                        "name": "inLeft"
+                    },
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Edges",
+                            "suffix": "&",
+                            "path": "Grid/Edges",
+                            "templates": []
+                        },
+                        "name": "inRight"
+                    }
+                ],
+                "modifiers": [
+                    "inline"
+                ],
+                "description": "CHICANE_GRID_OPERATOR==_DESCRIPTION"
+            }
+        ],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Length",
+                    "suffix": "",
+                    "path": "Grid/Length",
+                    "templates": []
+                },
+                "name": "top",
+                "description": "CHICANE_GRID_EDGES_TOP_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Length",
+                    "suffix": "",
+                    "path": "Grid/Length",
+                    "templates": []
+                },
+                "name": "right",
+                "description": "CHICANE_GRID_EDGES_RIGHT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Length",
+                    "suffix": "",
+                    "path": "Grid/Length",
+                    "templates": []
+                },
+                "name": "bottom",
+                "description": "CHICANE_GRID_EDGES_BOTTOM_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Length",
+                    "suffix": "",
+                    "path": "Grid/Length",
+                    "templates": []
+                },
+                "name": "left",
+                "description": "CHICANE_GRID_EDGES_LEFT_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_DESCRIPTION"
+    },
+    "children": []
+}

@@ -45,6 +45,23 @@
             },
             {
                 "accessor": "public",
+                "type": "override",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "isHitTarget",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_GRID_TEXTGLYPH_ISHITTARGET_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
                 "type": "standard",
                 "return": {
                     "prefix": "",
@@ -75,7 +92,7 @@
                     {
                         "type": {
                             "prefix": "const ",
-                            "name": "Box::FontGlyph",
+                            "name": "Chicane::Box::FontGlyph",
                             "suffix": "*",
                             "path": "Box/Font/Glyph",
                             "templates": []
@@ -311,7 +328,7 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "const ",
-                    "name": "Box::FontGlyph",
+                    "name": "Chicane::Box::FontGlyph",
                     "suffix": "*",
                     "path": "Box/Font/Glyph",
                     "templates": []

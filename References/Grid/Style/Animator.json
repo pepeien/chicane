@@ -170,6 +170,21 @@
                     "path": "",
                     "templates": []
                 },
+                "name": "pruneFinished",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_GRID_STYLEANIMATOR_PRUNEFINISHED_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
                 "name": "stop",
                 "parameters": [],
                 "modifiers": [],

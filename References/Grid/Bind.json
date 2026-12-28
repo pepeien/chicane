@@ -1,0 +1,120 @@
+{
+    "title": "Bind",
+    "filename": "Bind",
+    "path": "Grid/Bind",
+    "source": {
+        "header": "Includes/Chicane/Grid/Bind.hpp",
+        "namespace": "Chicane::Grid",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "resolve",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Document",
+                            "suffix": "&",
+                            "path": "Grid/Document",
+                            "templates": []
+                        },
+                        "name": "inDocument"
+                    },
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Frame",
+                            "suffix": "&",
+                            "path": "Grid/Frame",
+                            "templates": []
+                        },
+                        "name": "inFrame"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "NodeId",
+                            "suffix": "",
+                            "path": "Grid/NodeId",
+                            "templates": []
+                        },
+                        "name": "inId"
+                    },
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "String",
+                            "suffix": "&",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        "name": "inSource"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_GRID_RESOLVE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bind",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Document",
+                            "suffix": "&",
+                            "path": "Grid/Document",
+                            "templates": []
+                        },
+                        "name": "outDocument"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Frame",
+                            "suffix": "&",
+                            "path": "Grid/Frame",
+                            "templates": []
+                        },
+                        "name": "outFrame"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "NodeId",
+                            "suffix": "",
+                            "path": "Grid/NodeId",
+                            "templates": []
+                        },
+                        "name": "inRoot"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_GRID_BIND_DESCRIPTION"
+            }
+        ],
+        "members": [],
+        "description": "CHICANE_GRID_DESCRIPTION"
+    },
+    "children": []
+}

@@ -1,0 +1,39 @@
+{
+    "title": "Selector",
+    "filename": "Selector",
+    "path": "Grid/Selector",
+    "source": {
+        "header": "Includes/Chicane/Grid/Selector.hpp",
+        "namespace": "Chicane::Grid::Selector",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "SimpleSelector",
+                            "suffix": "",
+                            "path": "Grid/SimpleSelector",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "parts",
+                "description": "CHICANE_GRID_SELECTOR_PARTS_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_SELECTOR_DESCRIPTION"
+    },
+    "children": []
+}

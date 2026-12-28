@@ -1,0 +1,57 @@
+{
+    "title": "Watch",
+    "filename": "Watch",
+    "path": "Grid/Watch",
+    "source": {
+        "header": "Includes/Chicane/Grid/Watch.hpp",
+        "namespace": "Chicane::Grid::Watch",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "WatchSlot",
+                    "suffix": "",
+                    "path": "Grid/WatchSlot",
+                    "templates": []
+                },
+                "name": "slot",
+                "description": "CHICANE_GRID_WATCH_SLOT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "AttrKey",
+                    "suffix": "",
+                    "path": "Grid/AttrKey",
+                    "templates": []
+                },
+                "name": "key",
+                "description": "CHICANE_GRID_WATCH_KEY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "source",
+                "description": "CHICANE_GRID_WATCH_SOURCE_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_WATCH_DESCRIPTION"
+    },
+    "children": []
+}

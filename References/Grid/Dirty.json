@@ -1,0 +1,195 @@
+{
+    "title": "Dirty",
+    "filename": "Dirty",
+    "path": "Grid/Dirty",
+    "source": {
+        "header": "Includes/Chicane/Grid/Dirty.hpp",
+        "namespace": "Chicane::Grid",
+        "types": [
+            {
+                "name": "Dirty",
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "description": "CHICANE_GRID_DIRTY_DESCRIPTION"
+            }
+        ],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "",
+                    "name": "Dirty",
+                    "suffix": "",
+                    "path": "Grid/Dirty",
+                    "templates": []
+                },
+                "name": "Bind",
+                "description": "CHICANE_GRID_DIRTYBIT_BIND_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "",
+                    "name": "Dirty",
+                    "suffix": "",
+                    "path": "Grid/Dirty",
+                    "templates": []
+                },
+                "name": "Style",
+                "description": "CHICANE_GRID_DIRTYBIT_STYLE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "",
+                    "name": "Dirty",
+                    "suffix": "",
+                    "path": "Grid/Dirty",
+                    "templates": []
+                },
+                "name": "Layout",
+                "description": "CHICANE_GRID_DIRTYBIT_LAYOUT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "",
+                    "name": "Dirty",
+                    "suffix": "",
+                    "path": "Grid/Dirty",
+                    "templates": []
+                },
+                "name": "Paint",
+                "description": "CHICANE_GRID_DIRTYBIT_PAINT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "",
+                    "name": "Dirty",
+                    "suffix": "",
+                    "path": "Grid/Dirty",
+                    "templates": []
+                },
+                "name": "BindDesc",
+                "description": "CHICANE_GRID_DIRTYBIT_BINDDESC_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "",
+                    "name": "Dirty",
+                    "suffix": "",
+                    "path": "Grid/Dirty",
+                    "templates": []
+                },
+                "name": "StyleDesc",
+                "description": "CHICANE_GRID_DIRTYBIT_STYLEDESC_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "",
+                    "name": "Dirty",
+                    "suffix": "",
+                    "path": "Grid/Dirty",
+                    "templates": []
+                },
+                "name": "LayoutDesc",
+                "description": "CHICANE_GRID_DIRTYBIT_LAYOUTDESC_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "",
+                    "name": "Dirty",
+                    "suffix": "",
+                    "path": "Grid/Dirty",
+                    "templates": []
+                },
+                "name": "PaintDesc",
+                "description": "CHICANE_GRID_DIRTYBIT_PAINTDESC_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "",
+                    "name": "Dirty",
+                    "suffix": "",
+                    "path": "Grid/Dirty",
+                    "templates": []
+                },
+                "name": "Self",
+                "description": "CHICANE_GRID_DIRTYBIT_SELF_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "",
+                    "name": "Dirty",
+                    "suffix": "",
+                    "path": "Grid/Dirty",
+                    "templates": []
+                },
+                "name": "Desc",
+                "description": "CHICANE_GRID_DIRTYBIT_DESC_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "",
+                    "name": "Dirty",
+                    "suffix": "",
+                    "path": "Grid/Dirty",
+                    "templates": []
+                },
+                "name": "All",
+                "description": "CHICANE_GRID_DIRTYBIT_ALL_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_DIRTYBIT_DESCRIPTION"
+    },
+    "children": []
+}

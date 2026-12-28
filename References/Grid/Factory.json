@@ -1,0 +1,29 @@
+{
+    "title": "Factory",
+    "filename": "Factory",
+    "path": "Grid/Factory",
+    "source": {
+        "header": "Includes/Chicane/Grid/Factory.hpp",
+        "namespace": "Chicane::Grid",
+        "types": [
+            {
+                "name": "Factory",
+                "type": {
+                    "prefix": "",
+                    "name": "void(*)(Document &, NodeId)",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "description": "CHICANE_GRID_FACTORY_DESCRIPTION"
+            }
+        ],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [],
+        "description": "CHICANE_GRID_DESCRIPTION"
+    },
+    "children": []
+}

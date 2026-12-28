@@ -5,7 +5,41 @@
     "source": {
         "header": "Includes/Chicane/Core/Script/Types.hpp",
         "namespace": "Chicane::Script::Types",
-        "types": [],
+        "types": [
+            {
+                "name": "LivePushAny",
+                "type": {
+                    "prefix": "",
+                    "name": "bool(*)(lua_State *inState, const std::any &inValue)",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "description": "CHICANE_SCRIPT_TYPES_LIVEPUSHANY_DESCRIPTION"
+            },
+            {
+                "name": "LivePushHandle",
+                "type": {
+                    "prefix": "",
+                    "name": "bool(*)(lua_State *inState, void *inHandle)",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "description": "CHICANE_SCRIPT_TYPES_LIVEPUSHHANDLE_DESCRIPTION"
+            },
+            {
+                "name": "LiveRead",
+                "type": {
+                    "prefix": "",
+                    "name": "bool(*)( lua_State *inState, int inIndex, const String &inTypeName, std::any &outValue, int &outConsumed)",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "description": "CHICANE_SCRIPT_TYPES_LIVEREAD_DESCRIPTION"
+            }
+        ],
         "enums": [],
         "constructors": [],
         "destructors": [],
@@ -46,33 +80,53 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "bindVec2",
+                "name": "setLive",
                 "parameters": [
                     {
                         "type": {
                             "prefix": "",
-                            "name": "lua_State",
-                            "suffix": "*",
-                            "path": "",
+                            "name": "LivePushAny",
+                            "suffix": "",
+                            "path": "Core/Script/Types",
                             "templates": []
                         },
-                        "name": "inState"
+                        "name": "inPushAny"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "LivePushHandle",
+                            "suffix": "",
+                            "path": "Core/Script/Types",
+                            "templates": []
+                        },
+                        "name": "inPushHandle"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "LiveRead",
+                            "suffix": "",
+                            "path": "Core/Script/Types",
+                            "templates": []
+                        },
+                        "name": "inRead"
                     }
                 ],
                 "modifiers": [],
-                "description": "CHICANE_SCRIPT_TYPES_BINDVEC2_DESCRIPTION"
+                "description": "CHICANE_SCRIPT_TYPES_SETLIVE_DESCRIPTION"
             },
             {
                 "accessor": "public",
                 "type": "standard",
                 "return": {
                     "prefix": "",
-                    "name": "void",
+                    "name": "bool",
                     "suffix": "",
                     "path": "",
                     "templates": []
                 },
-                "name": "pushVec2",
+                "name": "tryPushLive",
                 "parameters": [
                     {
                         "type": {
@@ -87,16 +141,16 @@
                     {
                         "type": {
                             "prefix": "const ",
-                            "name": "Vec2",
+                            "name": "std::any",
                             "suffix": "&",
-                            "path": "Core/Math/Vec/Vec2",
+                            "path": "",
                             "templates": []
                         },
                         "name": "inValue"
                     }
                 ],
                 "modifiers": [],
-                "description": "CHICANE_SCRIPT_TYPES_PUSHVEC2_DESCRIPTION"
+                "description": "CHICANE_SCRIPT_TYPES_TRYPUSHLIVE_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -108,7 +162,43 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "isVec2",
+                "name": "tryPushHandle",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "lua_State",
+                            "suffix": "*",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inState"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "void",
+                            "suffix": "*",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inHandle"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_SCRIPT_TYPES_TRYPUSHHANDLE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "tryReadLive",
                 "parameters": [
                     {
                         "type": {
@@ -129,46 +219,40 @@
                             "templates": []
                         },
                         "name": "inIndex"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_SCRIPT_TYPES_ISVEC2_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "Vec2",
-                    "suffix": "",
-                    "path": "Core/Math/Vec/Vec2",
-                    "templates": []
-                },
-                "name": "checkVec2",
-                "parameters": [
+                    },
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "String",
+                            "suffix": "&",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        "name": "inTypeName"
+                    },
                     {
                         "type": {
                             "prefix": "",
-                            "name": "lua_State",
-                            "suffix": "*",
+                            "name": "std::any",
+                            "suffix": "&",
                             "path": "",
                             "templates": []
                         },
-                        "name": "inState"
+                        "name": "outValue"
                     },
                     {
                         "type": {
                             "prefix": "",
                             "name": "int",
-                            "suffix": "",
+                            "suffix": "&",
                             "path": "",
                             "templates": []
                         },
-                        "name": "inIndex"
+                        "name": "outConsumed"
                     }
                 ],
                 "modifiers": [],
-                "description": "CHICANE_SCRIPT_TYPES_CHECKVEC2_DESCRIPTION"
+                "description": "CHICANE_SCRIPT_TYPES_TRYREADLIVE_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -180,33 +264,7 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "bindVec3",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "lua_State",
-                            "suffix": "*",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inState"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_SCRIPT_TYPES_BINDVEC3_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "pushVec3",
+                "name": "pushCopy",
                 "parameters": [
                     {
                         "type": {
@@ -221,150 +279,26 @@
                     {
                         "type": {
                             "prefix": "const ",
-                            "name": "Vec3",
-                            "suffix": "&",
-                            "path": "Core/Math/Vec/Vec3",
-                            "templates": []
-                        },
-                        "name": "inValue"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_SCRIPT_TYPES_PUSHVEC3_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "isVec3",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "lua_State",
+                            "name": "void",
                             "suffix": "*",
                             "path": "",
                             "templates": []
                         },
-                        "name": "inState"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "int",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inIndex"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_SCRIPT_TYPES_ISVEC3_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "Vec3",
-                    "suffix": "",
-                    "path": "Core/Math/Vec/Vec3",
-                    "templates": []
-                },
-                "name": "checkVec3",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "lua_State",
-                            "suffix": "*",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inState"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "int",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inIndex"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_SCRIPT_TYPES_CHECKVEC3_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bindVec4",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "lua_State",
-                            "suffix": "*",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inState"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_SCRIPT_TYPES_BINDVEC4_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "pushVec4",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "lua_State",
-                            "suffix": "*",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inState"
+                        "name": "inData"
                     },
                     {
                         "type": {
                             "prefix": "const ",
-                            "name": "Vec4",
-                            "suffix": "&",
-                            "path": "Core/Math/Vec/Vec4",
+                            "name": "ReflectionTypeInfo",
+                            "suffix": "*",
+                            "path": "Core/Reflection/Type/Info",
                             "templates": []
                         },
-                        "name": "inValue"
+                        "name": "inType"
                     }
                 ],
                 "modifiers": [],
-                "description": "CHICANE_SCRIPT_TYPES_PUSHVEC4_DESCRIPTION"
+                "description": "CHICANE_SCRIPT_TYPES_PUSHCOPY_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -376,7 +310,7 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "isVec4",
+                "name": "isCopy",
                 "parameters": [
                     {
                         "type": {
@@ -397,108 +331,20 @@
                             "templates": []
                         },
                         "name": "inIndex"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_SCRIPT_TYPES_ISVEC4_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "Vec4",
-                    "suffix": "",
-                    "path": "Core/Math/Vec/Vec4",
-                    "templates": []
-                },
-                "name": "checkVec4",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "lua_State",
-                            "suffix": "*",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inState"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "int",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inIndex"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_SCRIPT_TYPES_CHECKVEC4_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bindColor",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "lua_State",
-                            "suffix": "*",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inState"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_SCRIPT_TYPES_BINDCOLOR_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "pushColor",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "lua_State",
-                            "suffix": "*",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inState"
                     },
                     {
                         "type": {
                             "prefix": "const ",
-                            "name": "Color::Rgba",
-                            "suffix": "&",
-                            "path": "Core/Color",
+                            "name": "ReflectionTypeInfo",
+                            "suffix": "*",
+                            "path": "Core/Reflection/Type/Info",
                             "templates": []
                         },
-                        "name": "inValue"
+                        "name": "inType"
                     }
                 ],
                 "modifiers": [],
-                "description": "CHICANE_SCRIPT_TYPES_PUSHCOLOR_DESCRIPTION"
+                "description": "CHICANE_SCRIPT_TYPES_ISCOPY_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -510,7 +356,7 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "isColor",
+                "name": "readCopy",
                 "parameters": [
                     {
                         "type": {
@@ -531,108 +377,30 @@
                             "templates": []
                         },
                         "name": "inIndex"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_SCRIPT_TYPES_ISCOLOR_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "Color::Rgba",
-                    "suffix": "",
-                    "path": "Core/Color",
-                    "templates": []
-                },
-                "name": "checkColor",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "lua_State",
-                            "suffix": "*",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inState"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "int",
-                            "suffix": "",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inIndex"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_SCRIPT_TYPES_CHECKCOLOR_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bindRotator",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "lua_State",
-                            "suffix": "*",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inState"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_SCRIPT_TYPES_BINDROTATOR_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "pushRotator",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "lua_State",
-                            "suffix": "*",
-                            "path": "",
-                            "templates": []
-                        },
-                        "name": "inState"
                     },
                     {
                         "type": {
                             "prefix": "const ",
-                            "name": "Rotator",
-                            "suffix": "&",
-                            "path": "Core/Math/Rotator",
+                            "name": "ReflectionTypeInfo",
+                            "suffix": "*",
+                            "path": "Core/Reflection/Type/Info",
                             "templates": []
                         },
-                        "name": "inValue"
+                        "name": "inType"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "void",
+                            "suffix": "*",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "outData"
                     }
                 ],
                 "modifiers": [],
-                "description": "CHICANE_SCRIPT_TYPES_PUSHROTATOR_DESCRIPTION"
+                "description": "CHICANE_SCRIPT_TYPES_READCOPY_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -644,7 +412,7 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "isRotator",
+                "name": "packCopy",
                 "parameters": [
                     {
                         "type": {
@@ -665,46 +433,30 @@
                             "templates": []
                         },
                         "name": "inIndex"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_SCRIPT_TYPES_ISROTATOR_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "Rotator",
-                    "suffix": "",
-                    "path": "Core/Math/Rotator",
-                    "templates": []
-                },
-                "name": "checkRotator",
-                "parameters": [
+                    },
                     {
                         "type": {
-                            "prefix": "",
-                            "name": "lua_State",
+                            "prefix": "const ",
+                            "name": "ReflectionTypeInfo",
                             "suffix": "*",
-                            "path": "",
+                            "path": "Core/Reflection/Type/Info",
                             "templates": []
                         },
-                        "name": "inState"
+                        "name": "inType"
                     },
                     {
                         "type": {
                             "prefix": "",
-                            "name": "int",
-                            "suffix": "",
+                            "name": "std::any",
+                            "suffix": "&",
                             "path": "",
                             "templates": []
                         },
-                        "name": "inIndex"
+                        "name": "outValue"
                     }
                 ],
                 "modifiers": [],
-                "description": "CHICANE_SCRIPT_TYPES_CHECKROTATOR_DESCRIPTION"
+                "description": "CHICANE_SCRIPT_TYPES_PACKCOPY_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -895,10 +647,186 @@
                             "templates": []
                         },
                         "name": "outValue"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "int",
+                            "suffix": "&",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "outConsumed"
                     }
                 ],
                 "modifiers": [],
                 "description": "CHICANE_SCRIPT_TYPES_READVALUE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "readValue",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "lua_State",
+                            "suffix": "*",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inState"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "int",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inIndex"
+                    },
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "String",
+                            "suffix": "&",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        "name": "inTypeName"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "std::any",
+                            "suffix": "&",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "outValue"
+                    }
+                ],
+                "modifiers": [
+                    "inline"
+                ],
+                "description": "CHICANE_SCRIPT_TYPES_READVALUE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "pushValueCopy",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "lua_State",
+                            "suffix": "*",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inState"
+                    },
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "T",
+                            "suffix": "&",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inValue"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_SCRIPT_TYPES_PUSHVALUECOPY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "isValueCopy",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "lua_State",
+                            "suffix": "*",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inState"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "int",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inIndex"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_SCRIPT_TYPES_ISVALUECOPY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "T",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "checkValueCopy",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "lua_State",
+                            "suffix": "*",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inState"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "int",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inIndex"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_SCRIPT_TYPES_CHECKVALUECOPY_DESCRIPTION"
             }
         ],
         "members": [],

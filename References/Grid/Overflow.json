@@ -1,0 +1,40 @@
+{
+    "title": "Overflow",
+    "filename": "Overflow",
+    "path": "Grid/Overflow",
+    "source": {
+        "header": "Includes/Chicane/Grid/Overflow.hpp",
+        "namespace": "Chicane::Grid::Overflow",
+        "types": [],
+        "enums": [
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Visible",
+                "description": "CHICANE_GRID_OVERFLOW_VISIBLE_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Hidden",
+                "description": "CHICANE_GRID_OVERFLOW_HIDDEN_DESCRIPTION"
+            }
+        ],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [],
+        "description": "CHICANE_GRID_OVERFLOW_DESCRIPTION"
+    },
+    "children": []
+}

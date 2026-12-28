@@ -3335,41 +3335,6 @@
                 ]
             },
             {
-                "title": "Size",
-                "filename": "Size",
-                "path": "Core/Size",
-                "source": {
-                    "header": "Includes/Chicane/Core/Size.hpp",
-                    "namespace": "Chicane::Size",
-                    "types": [],
-                    "enums": [],
-                    "constructors": [],
-                    "destructors": [],
-                    "functions": [],
-                    "members": [],
-                    "description": null
-                },
-                "children": [
-                    {
-                        "title": "Direction",
-                        "filename": "Direction",
-                        "path": "Core/Size/Direction",
-                        "source": {
-                            "header": "Includes/Chicane/Core/Size/Direction.hpp",
-                            "namespace": "Chicane::SizeDirection",
-                            "types": [],
-                            "enums": [],
-                            "constructors": [],
-                            "destructors": [],
-                            "functions": [],
-                            "members": [],
-                            "description": null
-                        },
-                        "children": []
-                    }
-                ]
-            },
-            {
                 "title": "String",
                 "filename": "String",
                 "path": "Core/String",
@@ -4423,6 +4388,91 @@
                         "children": []
                     }
                 ]
+            },
+            {
+                "title": "Attr",
+                "filename": "Attr",
+                "path": "Grid/Attr",
+                "source": {
+                    "header": "Includes/Chicane/Grid/Attr.hpp",
+                    "namespace": "Chicane::Grid::Attr",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "AttrKey",
+                "filename": "AttrKey",
+                "path": "Grid/AttrKey",
+                "source": {
+                    "header": "Includes/Chicane/Grid/AttrKey.hpp",
+                    "namespace": "Chicane::Grid",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "Bind",
+                "filename": "Bind",
+                "path": "Grid/Bind",
+                "source": {
+                    "header": "Includes/Chicane/Grid/Bind.hpp",
+                    "namespace": "Chicane::Grid",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "Box",
+                "filename": "Box",
+                "path": "Grid/Box",
+                "source": {
+                    "header": "Includes/Chicane/Grid/Box.hpp",
+                    "namespace": "Chicane::Grid::Box",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "Compiler",
+                "filename": "Compiler",
+                "path": "Grid/Compiler",
+                "source": {
+                    "header": "Includes/Chicane/Grid/Compiler.hpp",
+                    "namespace": "Chicane::Grid",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
             },
             {
                 "title": "Component",
@@ -5826,7 +5876,7 @@
                         "path": "Grid/Component/View",
                         "source": {
                             "header": "Includes/Chicane/Grid/Component/View.hpp",
-                            "namespace": "Chicane::Grid::View",
+                            "namespace": "Chicane::Grid",
                             "types": [],
                             "enums": [],
                             "constructors": [],
@@ -6047,12 +6097,471 @@
                 ]
             },
             {
+                "title": "Dirty",
+                "filename": "Dirty",
+                "path": "Grid/Dirty",
+                "source": {
+                    "header": "Includes/Chicane/Grid/Dirty.hpp",
+                    "namespace": "Chicane::Grid",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "Display",
+                "filename": "Display",
+                "path": "Grid/Display",
+                "source": {
+                    "header": "Includes/Chicane/Grid/Display.hpp",
+                    "namespace": "Chicane::Grid::DisplayList",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "Display",
+                "filename": "DisplayType",
+                "path": "Grid/DisplayType",
+                "source": {
+                    "header": "Includes/Chicane/Grid/DisplayType.hpp",
+                    "namespace": "Chicane::Grid::Display",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "Document",
+                "filename": "Document",
+                "path": "Grid/Document",
+                "source": {
+                    "header": "Includes/Chicane/Grid/Document.hpp",
+                    "namespace": "Chicane::Grid::Document",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "DrawItem",
+                "filename": "DrawItem",
+                "path": "Grid/DrawItem",
+                "source": {
+                    "header": "Includes/Chicane/Grid/DrawItem.hpp",
+                    "namespace": "Chicane::Grid::DrawItem",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "DrawKind",
+                "filename": "DrawKind",
+                "path": "Grid/DrawKind",
+                "source": {
+                    "header": "Includes/Chicane/Grid/DrawKind.hpp",
+                    "namespace": "Chicane::Grid::DrawKind",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "Edges",
+                "filename": "Edges",
+                "path": "Grid/Edges",
+                "source": {
+                    "header": "Includes/Chicane/Grid/Edges.hpp",
+                    "namespace": "Chicane::Grid::Edges",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "Factory",
+                "filename": "Factory",
+                "path": "Grid/Factory",
+                "source": {
+                    "header": "Includes/Chicane/Grid/Factory.hpp",
+                    "namespace": "Chicane::Grid",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "FlexDirection",
+                "filename": "FlexDirection",
+                "path": "Grid/FlexDirection",
+                "source": {
+                    "header": "Includes/Chicane/Grid/FlexDirection.hpp",
+                    "namespace": "Chicane::Grid::FlexDirection",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "Frame",
+                "filename": "Frame",
+                "path": "Grid/Frame",
+                "source": {
+                    "header": "Includes/Chicane/Grid/Frame.hpp",
+                    "namespace": "Chicane::Grid::Frame",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "Glyph",
+                "filename": "Glyph",
+                "path": "Grid/Glyph",
+                "source": {
+                    "header": "Includes/Chicane/Grid/Glyph.hpp",
+                    "namespace": "Chicane::Grid::Glyph",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "GlyphDraw",
+                "filename": "GlyphDraw",
+                "path": "Grid/GlyphDraw",
+                "source": {
+                    "header": "Includes/Chicane/Grid/GlyphDraw.hpp",
+                    "namespace": "Chicane::Grid::GlyphDraw",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "GlyphRun",
+                "filename": "GlyphRun",
+                "path": "Grid/GlyphRun",
+                "source": {
+                    "header": "Includes/Chicane/Grid/GlyphRun.hpp",
+                    "namespace": "Chicane::Grid::GlyphRun",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "Include",
+                "filename": "Include",
+                "path": "Grid/Include",
+                "source": {
+                    "header": "Includes/Chicane/Grid/Include.hpp",
+                    "namespace": "Chicane::Grid::Include",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "Keyframe",
+                "filename": "Keyframe",
+                "path": "Grid/Keyframe",
+                "source": {
+                    "header": "Includes/Chicane/Grid/Keyframe.hpp",
+                    "namespace": "Chicane::Grid::Keyframe",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "Kind",
+                "filename": "Kind",
+                "path": "Grid/Kind",
+                "source": {
+                    "header": "Includes/Chicane/Grid/Kind.hpp",
+                    "namespace": "Chicane::Grid::Kind",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "Layout",
+                "filename": "Layout",
+                "path": "Grid/Layout",
+                "source": {
+                    "header": "Includes/Chicane/Grid/Layout.hpp",
+                    "namespace": "Chicane::Grid",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "Length",
+                "filename": "Length",
+                "path": "Grid/Length",
+                "source": {
+                    "header": "Includes/Chicane/Grid/Length.hpp",
+                    "namespace": "Chicane::Grid::Length",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "Motion",
+                "filename": "Motion",
+                "path": "Grid/Motion",
+                "source": {
+                    "header": "Includes/Chicane/Grid/Motion.hpp",
+                    "namespace": "Chicane::Grid::Motion",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "Node",
+                "filename": "Node",
+                "path": "Grid/Node",
+                "source": {
+                    "header": "Includes/Chicane/Grid/Node.hpp",
+                    "namespace": "Chicane::Grid::Node",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "NodeId",
+                "filename": "NodeId",
+                "path": "Grid/NodeId",
+                "source": {
+                    "header": "Includes/Chicane/Grid/NodeId.hpp",
+                    "namespace": "Chicane::Grid",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "Overflow",
+                "filename": "Overflow",
+                "path": "Grid/Overflow",
+                "source": {
+                    "header": "Includes/Chicane/Grid/Overflow.hpp",
+                    "namespace": "Chicane::Grid::Overflow",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "Paint",
+                "filename": "Paint",
+                "path": "Grid/Paint",
+                "source": {
+                    "header": "Includes/Chicane/Grid/Paint.hpp",
+                    "namespace": "Chicane::Grid",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "Position",
+                "filename": "Position",
+                "path": "Grid/Position",
+                "source": {
+                    "header": "Includes/Chicane/Grid/Position.hpp",
+                    "namespace": "Chicane::Grid::Position",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
                 "title": "Primitive",
                 "filename": "Primitive",
                 "path": "Grid/Primitive",
                 "source": {
                     "header": "Includes/Chicane/Grid/Primitive.hpp",
                     "namespace": "Chicane::Grid::Primitive",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "Program",
+                "filename": "Program",
+                "path": "Grid/Program",
+                "source": {
+                    "header": "Includes/Chicane/Grid/Program.hpp",
+                    "namespace": "Chicane::Grid::Program",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "Quad",
+                "filename": "Quad",
+                "path": "Grid/Quad",
+                "source": {
+                    "header": "Includes/Chicane/Grid/Quad.hpp",
+                    "namespace": "Chicane::Grid::Quad",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "Repeat",
+                "filename": "Repeat",
+                "path": "Grid/Repeat",
+                "source": {
+                    "header": "Includes/Chicane/Grid/Repeat.hpp",
+                    "namespace": "Chicane::Grid::Repeat",
                     "types": [],
                     "enums": [],
                     "constructors": [],
@@ -6081,12 +6590,63 @@
                 "children": []
             },
             {
-                "title": "Script",
-                "filename": "Script",
-                "path": "Grid/Script",
+                "title": "Rule",
+                "filename": "Rule",
+                "path": "Grid/Rule",
                 "source": {
-                    "header": null,
-                    "namespace": null,
+                    "header": "Includes/Chicane/Grid/Rule.hpp",
+                    "namespace": "Chicane::Grid::Rule",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "Selector",
+                "filename": "Selector",
+                "path": "Grid/Selector",
+                "source": {
+                    "header": "Includes/Chicane/Grid/Selector.hpp",
+                    "namespace": "Chicane::Grid::Selector",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "SimpleSelector",
+                "filename": "SimpleSelector",
+                "path": "Grid/SimpleSelector",
+                "source": {
+                    "header": "Includes/Chicane/Grid/SimpleSelector.hpp",
+                    "namespace": "Chicane::Grid::SimpleSelector",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "Size",
+                "filename": "Size",
+                "path": "Grid/Size",
+                "source": {
+                    "header": "Includes/Chicane/Grid/Size.hpp",
+                    "namespace": "Chicane::Grid::Size",
                     "types": [],
                     "enums": [],
                     "constructors": [],
@@ -6097,12 +6657,12 @@
                 },
                 "children": [
                     {
-                        "title": "Types",
-                        "filename": "Types",
-                        "path": "Grid/Script/Types",
+                        "title": "SizeDirection",
+                        "filename": "Direction",
+                        "path": "Grid/Size/Direction",
                         "source": {
-                            "header": "Includes/Chicane/Grid/Script/Types.hpp",
-                            "namespace": "Chicane::Grid::Types",
+                            "header": "Includes/Chicane/Grid/Size/Direction.hpp",
+                            "namespace": "Chicane::Grid::SizeDirection",
                             "types": [],
                             "enums": [],
                             "constructors": [],
@@ -6111,25 +6671,7 @@
                             "members": [],
                             "description": null
                         },
-                        "children": [
-                            {
-                                "title": "ComponentBox",
-                                "filename": "ComponentBox",
-                                "path": "Grid/Script/Types/ComponentBox",
-                                "source": {
-                                    "header": "Includes/Chicane/Grid/Script/Types/ComponentBox.hpp",
-                                    "namespace": "Chicane::Grid::Types::ComponentBox",
-                                    "types": [],
-                                    "enums": [],
-                                    "constructors": [],
-                                    "destructors": [],
-                                    "functions": [],
-                                    "members": [],
-                                    "description": null
-                                },
-                                "children": []
-                            }
-                        ]
+                        "children": []
                     }
                 ]
             },
@@ -6391,6 +6933,23 @@
                                 "children": []
                             }
                         ]
+                    },
+                    {
+                        "title": "Computed",
+                        "filename": "Computed",
+                        "path": "Grid/Style/Computed",
+                        "source": {
+                            "header": "Includes/Chicane/Grid/Style/Computed.hpp",
+                            "namespace": "Chicane::Grid::Computed",
+                            "types": [],
+                            "enums": [],
+                            "constructors": [],
+                            "destructors": [],
+                            "functions": [],
+                            "members": [],
+                            "description": null
+                        },
+                        "children": []
                     },
                     {
                         "title": "Corners",
@@ -6979,6 +7538,74 @@
                         "children": []
                     }
                 ]
+            },
+            {
+                "title": "Template",
+                "filename": "Template",
+                "path": "Grid/Template",
+                "source": {
+                    "header": "Includes/Chicane/Grid/Template.hpp",
+                    "namespace": "Chicane::Grid::Template",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "View",
+                "filename": "View",
+                "path": "Grid/View",
+                "source": {
+                    "header": "Includes/Chicane/Grid/View.hpp",
+                    "namespace": "Chicane::Grid::View",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "Watch",
+                "filename": "Watch",
+                "path": "Grid/Watch",
+                "source": {
+                    "header": "Includes/Chicane/Grid/Watch.hpp",
+                    "namespace": "Chicane::Grid::Watch",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
+            },
+            {
+                "title": "WatchSlot",
+                "filename": "WatchSlot",
+                "path": "Grid/WatchSlot",
+                "source": {
+                    "header": "Includes/Chicane/Grid/WatchSlot.hpp",
+                    "namespace": "Chicane::Grid::WatchSlot",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": []
             }
         ]
     },

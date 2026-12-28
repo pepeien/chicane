@@ -386,7 +386,7 @@
                     "prefix": "",
                     "name": "View",
                     "suffix": "*",
-                    "path": "Grid/Component/View",
+                    "path": "Grid/View",
                     "templates": []
                 },
                 "name": "view",

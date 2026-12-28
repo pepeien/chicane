@@ -176,6 +176,115 @@
                     ]
                 },
                 "description": "CHICANE_REFLECTIONTYPEINFO_ANYUNPACKER_DESCRIPTION"
+            },
+            {
+                "name": "AnyPacker",
+                "type": {
+                    "prefix": "",
+                    "name": "std::function",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "std::any(const void *)",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        }
+                    ]
+                },
+                "description": "CHICANE_REFLECTIONTYPEINFO_ANYPACKER_DESCRIPTION"
+            },
+            {
+                "name": "Copier",
+                "type": {
+                    "prefix": "",
+                    "name": "std::function",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "void(void",
+                            "suffix": "*",
+                            "path": "",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "const ",
+                            "name": "void *)",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        }
+                    ]
+                },
+                "description": "CHICANE_REFLECTIONTYPEINFO_COPIER_DESCRIPTION"
+            },
+            {
+                "name": "Assigner",
+                "type": {
+                    "prefix": "",
+                    "name": "std::function",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "void(void",
+                            "suffix": "*",
+                            "path": "",
+                            "templates": []
+                        },
+                        {
+                            "prefix": "const ",
+                            "name": "void *)",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        }
+                    ]
+                },
+                "description": "CHICANE_REFLECTIONTYPEINFO_ASSIGNER_DESCRIPTION"
+            },
+            {
+                "name": "Destroyer",
+                "type": {
+                    "prefix": "",
+                    "name": "std::function",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "void(void *)",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        }
+                    ]
+                },
+                "description": "CHICANE_REFLECTIONTYPEINFO_DESTROYER_DESCRIPTION"
+            },
+            {
+                "name": "DefaultConstruct",
+                "type": {
+                    "prefix": "",
+                    "name": "std::function",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "void(void *)",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        }
+                    ]
+                },
+                "description": "CHICANE_REFLECTIONTYPEINFO_DEFAULTCONSTRUCT_DESCRIPTION"
             }
         ],
         "enums": [],
@@ -281,6 +390,56 @@
                             "templates": []
                         },
                         "name": "inAnyUnpacker"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "AnyPacker",
+                            "suffix": "",
+                            "path": "Core/Reflection/Type/Info",
+                            "templates": []
+                        },
+                        "name": "inAnyPacker"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Copier",
+                            "suffix": "",
+                            "path": "Core/Reflection/Type/Info",
+                            "templates": []
+                        },
+                        "name": "inCopier"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Assigner",
+                            "suffix": "",
+                            "path": "Core/Reflection/Type/Info",
+                            "templates": []
+                        },
+                        "name": "inAssigner"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Destroyer",
+                            "suffix": "",
+                            "path": "Core/Reflection/Type/Info",
+                            "templates": []
+                        },
+                        "name": "inDestroyer"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "DefaultConstruct",
+                            "suffix": "",
+                            "path": "Core/Reflection/Type/Info",
+                            "templates": []
+                        },
+                        "name": "inDefaultConstruct"
                     }
                 ],
                 "modifiers": [],
@@ -357,6 +516,96 @@
                     "inline"
                 ],
                 "description": "CHICANE_REFLECTIONTYPEINFO_SMAKEANYUNPACKER_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "AnyPacker",
+                    "suffix": "",
+                    "path": "Core/Reflection/Type/Info",
+                    "templates": []
+                },
+                "name": "sMakeAnyPacker",
+                "parameters": [],
+                "modifiers": [
+                    "static",
+                    "inline"
+                ],
+                "description": "CHICANE_REFLECTIONTYPEINFO_SMAKEANYPACKER_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Copier",
+                    "suffix": "",
+                    "path": "Core/Reflection/Type/Info",
+                    "templates": []
+                },
+                "name": "sMakeCopier",
+                "parameters": [],
+                "modifiers": [
+                    "static",
+                    "inline"
+                ],
+                "description": "CHICANE_REFLECTIONTYPEINFO_SMAKECOPIER_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Assigner",
+                    "suffix": "",
+                    "path": "Core/Reflection/Type/Info",
+                    "templates": []
+                },
+                "name": "sMakeAssigner",
+                "parameters": [],
+                "modifiers": [
+                    "static",
+                    "inline"
+                ],
+                "description": "CHICANE_REFLECTIONTYPEINFO_SMAKEASSIGNER_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Destroyer",
+                    "suffix": "",
+                    "path": "Core/Reflection/Type/Info",
+                    "templates": []
+                },
+                "name": "sMakeDestroyer",
+                "parameters": [],
+                "modifiers": [
+                    "static",
+                    "inline"
+                ],
+                "description": "CHICANE_REFLECTIONTYPEINFO_SMAKEDESTROYER_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "DefaultConstruct",
+                    "suffix": "",
+                    "path": "Core/Reflection/Type/Info",
+                    "templates": []
+                },
+                "name": "sMakeDefaultConstruct",
+                "parameters": [],
+                "modifiers": [
+                    "static",
+                    "inline"
+                ],
+                "description": "CHICANE_REFLECTIONTYPEINFO_SMAKEDEFAULTCONSTRUCT_DESCRIPTION"
             },
             {
                 "accessor": "private",
@@ -718,6 +967,34 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "std::any",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "pack",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "void",
+                            "suffix": "*",
+                            "path": "",
+                            "templates": []
+                        },
+                        "name": "inData"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_REFLECTIONTYPEINFO_PACK_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "String",
                     "suffix": "",
                     "path": "Core/String",
@@ -777,6 +1054,43 @@
                     "const"
                 ],
                 "description": "CHICANE_REFLECTIONTYPEINFO_CREATE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "T",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "tryCreate",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "std::vector",
+                            "suffix": "",
+                            "path": "",
+                            "templates": [
+                                {
+                                    "prefix": "",
+                                    "name": "std::any",
+                                    "suffix": "",
+                                    "path": "",
+                                    "templates": []
+                                }
+                            ]
+                        },
+                        "name": "inArgs"
+                    }
+                ],
+                "modifiers": [
+                    "inline",
+                    "const"
+                ],
+                "description": "CHICANE_REFLECTIONTYPEINFO_TRYCREATE_DESCRIPTION"
             }
         ],
         "members": [
@@ -912,6 +1226,71 @@
                 },
                 "name": "anyUnpacker",
                 "description": "CHICANE_REFLECTIONTYPEINFO_ANYUNPACKER_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "AnyPacker",
+                    "suffix": "",
+                    "path": "Core/Reflection/Type/Info",
+                    "templates": []
+                },
+                "name": "anyPacker",
+                "description": "CHICANE_REFLECTIONTYPEINFO_ANYPACKER_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Copier",
+                    "suffix": "",
+                    "path": "Core/Reflection/Type/Info",
+                    "templates": []
+                },
+                "name": "copier",
+                "description": "CHICANE_REFLECTIONTYPEINFO_COPIER_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Assigner",
+                    "suffix": "",
+                    "path": "Core/Reflection/Type/Info",
+                    "templates": []
+                },
+                "name": "assigner",
+                "description": "CHICANE_REFLECTIONTYPEINFO_ASSIGNER_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Destroyer",
+                    "suffix": "",
+                    "path": "Core/Reflection/Type/Info",
+                    "templates": []
+                },
+                "name": "destroyer",
+                "description": "CHICANE_REFLECTIONTYPEINFO_DESTROYER_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "DefaultConstruct",
+                    "suffix": "",
+                    "path": "Core/Reflection/Type/Info",
+                    "templates": []
+                },
+                "name": "defaultConstruct",
+                "description": "CHICANE_REFLECTIONTYPEINFO_DEFAULTCONSTRUCT_DESCRIPTION"
             }
         ],
         "description": "CHICANE_REFLECTIONTYPEINFO_DESCRIPTION"

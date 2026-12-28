@@ -1,0 +1,44 @@
+{
+    "title": "Glyph",
+    "filename": "Glyph",
+    "path": "Grid/Glyph",
+    "source": {
+        "header": "Includes/Chicane/Grid/Glyph.hpp",
+        "namespace": "Chicane::Grid::Glyph",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "char32_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "code",
+                "description": "CHICANE_GRID_GLYPH_CODE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "advance",
+                "description": "CHICANE_GRID_GLYPH_ADVANCE_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_GLYPH_DESCRIPTION"
+    },
+    "children": []
+}

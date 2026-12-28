@@ -1,0 +1,44 @@
+{
+    "title": "Attr",
+    "filename": "Attr",
+    "path": "Grid/Attr",
+    "source": {
+        "header": "Includes/Chicane/Grid/Attr.hpp",
+        "namespace": "Chicane::Grid::Attr",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "AttrKey",
+                    "suffix": "",
+                    "path": "Grid/AttrKey",
+                    "templates": []
+                },
+                "name": "key",
+                "description": "CHICANE_GRID_ATTR_KEY_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "value",
+                "description": "CHICANE_GRID_ATTR_VALUE_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_ATTR_DESCRIPTION"
+    },
+    "children": []
+}

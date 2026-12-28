@@ -1,0 +1,64 @@
+{
+    "title": "Paint",
+    "filename": "Paint",
+    "path": "Grid/Paint",
+    "source": {
+        "header": "Includes/Chicane/Grid/Paint.hpp",
+        "namespace": "Chicane::Grid",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "paint",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Document",
+                            "suffix": "&",
+                            "path": "Grid/Document",
+                            "templates": []
+                        },
+                        "name": "outDocument"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Frame",
+                            "suffix": "&",
+                            "path": "Grid/Frame",
+                            "templates": []
+                        },
+                        "name": "outFrame"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "NodeId",
+                            "suffix": "",
+                            "path": "Grid/NodeId",
+                            "templates": []
+                        },
+                        "name": "inRoot"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_GRID_PAINT_DESCRIPTION"
+            }
+        ],
+        "members": [],
+        "description": "CHICANE_GRID_DESCRIPTION"
+    },
+    "children": []
+}

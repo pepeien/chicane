@@ -1045,7 +1045,7 @@
                             "prefix": "",
                             "name": "SizeDirection",
                             "suffix": "",
-                            "path": "Core/Size/Direction",
+                            "path": "Grid/Size/Direction",
                             "templates": []
                         },
                         "name": "inDirection"
@@ -1103,7 +1103,7 @@
                             "prefix": "",
                             "name": "SizeDirection",
                             "suffix": "",
-                            "path": "Core/Size/Direction",
+                            "path": "Grid/Size/Direction",
                             "templates": []
                         },
                         "name": "inDirection"
@@ -1131,7 +1131,7 @@
                     "prefix": "",
                     "name": "SizeDirection",
                     "suffix": "",
-                    "path": "Core/Size/Direction",
+                    "path": "Grid/Size/Direction",
                     "templates": []
                 },
                 "name": "axisOf",

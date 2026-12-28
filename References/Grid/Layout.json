@@ -1,0 +1,74 @@
+{
+    "title": "Layout",
+    "filename": "Layout",
+    "path": "Grid/Layout",
+    "source": {
+        "header": "Includes/Chicane/Grid/Layout.hpp",
+        "namespace": "Chicane::Grid",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "layout",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Document",
+                            "suffix": "&",
+                            "path": "Grid/Document",
+                            "templates": []
+                        },
+                        "name": "outDocument"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Frame",
+                            "suffix": "&",
+                            "path": "Grid/Frame",
+                            "templates": []
+                        },
+                        "name": "outFrame"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "NodeId",
+                            "suffix": "",
+                            "path": "Grid/NodeId",
+                            "templates": []
+                        },
+                        "name": "inRoot"
+                    },
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Chicane::Box::FontFamily",
+                            "suffix": "*",
+                            "path": "Box/Font/Family",
+                            "templates": []
+                        },
+                        "name": "inFont"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_GRID_LAYOUT_DESCRIPTION"
+            }
+        ],
+        "members": [],
+        "description": "CHICANE_GRID_DESCRIPTION"
+    },
+    "children": []
+}

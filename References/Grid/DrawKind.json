@@ -1,0 +1,51 @@
+{
+    "title": "DrawKind",
+    "filename": "DrawKind",
+    "path": "Grid/DrawKind",
+    "source": {
+        "header": "Includes/Chicane/Grid/DrawKind.hpp",
+        "namespace": "Chicane::Grid::DrawKind",
+        "types": [],
+        "enums": [
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Quad",
+                "description": "CHICANE_GRID_DRAWKIND_QUAD_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "GlyphRun",
+                "description": "CHICANE_GRID_DRAWKIND_GLYPHRUN_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Mesh",
+                "description": "CHICANE_GRID_DRAWKIND_MESH_DESCRIPTION"
+            }
+        ],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [],
+        "description": "CHICANE_GRID_DRAWKIND_DESCRIPTION"
+    },
+    "children": []
+}

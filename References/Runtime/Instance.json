@@ -181,6 +181,34 @@
                     "path": "",
                     "templates": []
                 },
+                "name": "sClose",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Instance",
+                            "suffix": "*",
+                            "path": "Runtime/Instance",
+                            "templates": []
+                        },
+                        "name": "inInstance"
+                    }
+                ],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_INSTANCE_SCLOSE_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
                 "name": "sFrameAll",
                 "parameters": [],
                 "modifiers": [
@@ -262,6 +290,23 @@
                     "const"
                 ],
                 "description": "CHICANE_INSTANCE_HASTOOLS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "isRunning",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_INSTANCE_ISRUNNING_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -1073,7 +1118,7 @@
                             "prefix": "",
                             "name": "Grid::View",
                             "suffix": "*",
-                            "path": "Grid/Component/View",
+                            "path": "Grid/View",
                             "templates": []
                         },
                         "name": "inView"
@@ -1099,7 +1144,7 @@
                             "prefix": "",
                             "name": "Grid::View",
                             "suffix": "*",
-                            "path": "Grid/Component/View",
+                            "path": "Grid/View",
                             "templates": []
                         },
                         "name": "inView"
@@ -2191,7 +2236,7 @@
                                     "prefix": "",
                                     "name": "Grid::View",
                                     "suffix": "",
-                                    "path": "Grid/Component/View",
+                                    "path": "Grid/View",
                                     "templates": []
                                 }
                             ]
@@ -2225,7 +2270,7 @@
                                     "prefix": "",
                                     "name": "Grid::View",
                                     "suffix": "",
-                                    "path": "Grid/Component/View",
+                                    "path": "Grid/View",
                                     "templates": []
                                 }
                             ]
@@ -2330,7 +2375,7 @@
                                     "prefix": "",
                                     "name": "Grid::View",
                                     "suffix": "",
-                                    "path": "Grid/Component/View",
+                                    "path": "Grid/View",
                                     "templates": []
                                 }
                             ]
@@ -2406,7 +2451,7 @@
                                     "prefix": "",
                                     "name": "Grid::View",
                                     "suffix": "",
-                                    "path": "Grid/Component/View",
+                                    "path": "Grid/View",
                                     "templates": []
                                 }
                             ]
@@ -2430,24 +2475,6 @@
                             ]
                         },
                         "name": "ioBuffers"
-                    },
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "std::vector",
-                            "suffix": "&",
-                            "path": "",
-                            "templates": [
-                                {
-                                    "prefix": "",
-                                    "name": "Grid::Component",
-                                    "suffix": "*",
-                                    "path": "Grid/Component",
-                                    "templates": []
-                                }
-                            ]
-                        },
-                        "name": "ioDrawables"
                     },
                     {
                         "type": {
@@ -2488,6 +2515,52 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_INSTANCE_BUILDUICOMMANDS_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "appendGridFills",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Renderer::DrawPoly2DCommand",
+                            "suffix": "&",
+                            "path": "Renderer/Draw/Poly/2D/Command",
+                            "templates": []
+                        },
+                        "name": "outCommand"
+                    },
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Vec2",
+                            "suffix": "&",
+                            "path": "Core/Math/Vec/Vec2",
+                            "templates": []
+                        },
+                        "name": "inViewSize"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Grid::View",
+                            "suffix": "*",
+                            "path": "Grid/View",
+                            "templates": []
+                        },
+                        "name": "inView"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_INSTANCE_APPENDGRIDFILLS_DESCRIPTION"
             }
         ],
         "members": [

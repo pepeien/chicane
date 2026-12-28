@@ -1,0 +1,78 @@
+{
+    "title": "Repeat",
+    "filename": "Repeat",
+    "path": "Grid/Repeat",
+    "source": {
+        "header": "Includes/Chicane/Grid/Repeat.hpp",
+        "namespace": "Chicane::Grid::Repeat",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Template",
+                    "suffix": "",
+                    "path": "Grid/Template",
+                    "templates": []
+                },
+                "name": "proto",
+                "description": "CHICANE_GRID_REPEAT_PROTO_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "variable",
+                "description": "CHICANE_GRID_REPEAT_VARIABLE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "collection",
+                "description": "CHICANE_GRID_REPEAT_COLLECTION_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "NodeId",
+                            "suffix": "",
+                            "path": "Grid/NodeId",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "instances",
+                "description": "CHICANE_GRID_REPEAT_INSTANCES_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_REPEAT_DESCRIPTION"
+    },
+    "children": []
+}

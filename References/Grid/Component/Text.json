@@ -73,6 +73,23 @@
                 "type": "override",
                 "return": {
                     "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "isHitTarget",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_GRID_TEXT_ISHITTARGET_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "override",
+                "return": {
+                    "prefix": "",
                     "name": "Vec2",
                     "suffix": "",
                     "path": "Core/Math/Vec/Vec2",
@@ -527,7 +544,7 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "const ",
-                    "name": "Box::Font",
+                    "name": "Chicane::Box::Font",
                     "suffix": "*",
                     "path": "Box/Font",
                     "templates": []

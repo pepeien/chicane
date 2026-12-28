@@ -1,0 +1,40 @@
+{
+    "title": "FlexDirection",
+    "filename": "FlexDirection",
+    "path": "Grid/FlexDirection",
+    "source": {
+        "header": "Includes/Chicane/Grid/FlexDirection.hpp",
+        "namespace": "Chicane::Grid::FlexDirection",
+        "types": [],
+        "enums": [
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Column",
+                "description": "CHICANE_GRID_FLEXDIRECTION_COLUMN_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint8_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Row",
+                "description": "CHICANE_GRID_FLEXDIRECTION_ROW_DESCRIPTION"
+            }
+        ],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [],
+        "description": "CHICANE_GRID_FLEXDIRECTION_DESCRIPTION"
+    },
+    "children": []
+}

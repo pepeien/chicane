@@ -114,6 +114,23 @@
                 "return": {
                     "prefix": "",
                     "name": "Application",
+                    "suffix": "*",
+                    "path": "Runtime/Application",
+                    "templates": []
+                },
+                "name": "sFind",
+                "parameters": [],
+                "modifiers": [
+                    "static"
+                ],
+                "description": "CHICANE_APPLICATION_SFIND_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "Application",
                     "suffix": "&",
                     "path": "Runtime/Application",
                     "templates": []

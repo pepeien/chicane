@@ -1,0 +1,78 @@
+{
+    "title": "SimpleSelector",
+    "filename": "SimpleSelector",
+    "path": "Grid/SimpleSelector",
+    "source": {
+        "header": "Includes/Chicane/Grid/SimpleSelector.hpp",
+        "namespace": "Chicane::Grid::SimpleSelector",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "tag",
+                "description": "CHICANE_GRID_SIMPLESELECTOR_TAG_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "id",
+                "description": "CHICANE_GRID_SIMPLESELECTOR_ID_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "String",
+                            "suffix": "",
+                            "path": "Core/String",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "classes",
+                "description": "CHICANE_GRID_SIMPLESELECTOR_CLASSES_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bHover",
+                "description": "CHICANE_GRID_SIMPLESELECTOR_BHOVER_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_SIMPLESELECTOR_DESCRIPTION"
+    },
+    "children": []
+}

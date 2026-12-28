@@ -1,10 +1,10 @@
 {
-    "title": "Direction",
+    "title": "SizeDirection",
     "filename": "Direction",
-    "path": "Core/Size/Direction",
+    "path": "Grid/Size/Direction",
     "source": {
-        "header": "Includes/Chicane/Core/Size/Direction.hpp",
-        "namespace": "Chicane::SizeDirection",
+        "header": "Includes/Chicane/Grid/Size/Direction.hpp",
+        "namespace": "Chicane::Grid::SizeDirection",
         "types": [],
         "enums": [
             {
@@ -16,7 +16,7 @@
                     "templates": []
                 },
                 "name": "Vertical",
-                "description": "CHICANE_SIZEDIRECTION_VERTICAL_DESCRIPTION"
+                "description": "CHICANE_GRID_SIZEDIRECTION_VERTICAL_DESCRIPTION"
             },
             {
                 "type": {
@@ -27,7 +27,7 @@
                     "templates": []
                 },
                 "name": "Horizontal",
-                "description": "CHICANE_SIZEDIRECTION_HORIZONTAL_DESCRIPTION"
+                "description": "CHICANE_GRID_SIZEDIRECTION_HORIZONTAL_DESCRIPTION"
             }
         ],
         "constructors": [],
@@ -48,9 +48,9 @@
                     {
                         "type": {
                             "prefix": "",
-                            "name": "SizeDirection",
+                            "name": "Grid::SizeDirection",
                             "suffix": "",
-                            "path": "Core/Size/Direction",
+                            "path": "Grid/Size/Direction",
                             "templates": []
                         },
                         "name": "inValue"
@@ -61,7 +61,7 @@
             }
         ],
         "members": [],
-        "description": "CHICANE_DESCRIPTION"
+        "description": "CHICANE_GRID_SIZEDIRECTION_DESCRIPTION"
     },
     "children": []
 }

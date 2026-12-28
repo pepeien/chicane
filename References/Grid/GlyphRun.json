@@ -1,0 +1,104 @@
+{
+    "title": "GlyphRun",
+    "filename": "GlyphRun",
+    "path": "Grid/GlyphRun",
+    "source": {
+        "header": "Includes/Chicane/Grid/GlyphRun.hpp",
+        "namespace": "Chicane::Grid::GlyphRun",
+        "types": [],
+        "enums": [],
+        "constructors": [],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "width",
+                "description": "CHICANE_GRID_GLYPHRUN_WIDTH_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "height",
+                "description": "CHICANE_GRID_GLYPHRUN_HEIGHT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "float",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "fontSize",
+                "description": "CHICANE_GRID_GLYPHRUN_FONTSIZE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "font",
+                "description": "CHICANE_GRID_GLYPHRUN_FONT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "text",
+                "description": "CHICANE_GRID_GLYPHRUN_TEXT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "Glyph",
+                            "suffix": "",
+                            "path": "Grid/Glyph",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "glyphs",
+                "description": "CHICANE_GRID_GLYPHRUN_GLYPHS_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_GLYPHRUN_DESCRIPTION"
+    },
+    "children": []
+}
