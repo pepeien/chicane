@@ -4,87 +4,14 @@
     "path": "Grid/Component/Progress/Spinner",
     "source": {
         "header": "Includes/Chicane/Grid/Component/Progress/Spinner.hpp",
-        "namespace": "Chicane::Grid::ProgressSpinner",
+        "namespace": "Chicane::Grid::Component::Progress::Spinner",
         "types": [],
         "enums": [],
-        "constructors": [
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "ProgressSpinner",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "XmlNode",
-                            "suffix": "&",
-                            "path": "Core/Xml/Node",
-                            "templates": []
-                        },
-                        "name": "inNode"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_GRID_PROGRESSSPINNER_PROGRESSSPINNER_DESCRIPTION"
-            }
-        ],
+        "constructors": [],
         "destructors": [],
         "functions": [],
-        "members": [
-            {
-                "accessor": "public",
-                "modifiers": [
-                    "static",
-                    "constexpr"
-                ],
-                "type": {
-                    "prefix": "const ",
-                    "name": "char",
-                    "suffix": "*",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "TAG_ID",
-                "description": "CHICANE_GRID_PROGRESSSPINNER_TAG_ID_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [
-                    "static",
-                    "constexpr"
-                ],
-                "type": {
-                    "prefix": "const ",
-                    "name": "char",
-                    "suffix": "*",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "IS_SPINNING_ATTRIBUTE_NAME",
-                "description": "CHICANE_GRID_PROGRESSSPINNER_IS_SPINNING_ATTRIBUTE_NAME_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [],
-                "type": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "bIsSpinning",
-                "description": "CHICANE_GRID_PROGRESSSPINNER_BISSPINNING_DESCRIPTION"
-            }
-        ],
-        "description": "CHICANE_GRID_PROGRESSSPINNER_DESCRIPTION"
+        "members": [],
+        "description": null
     },
     "children": []
 }

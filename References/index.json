@@ -4424,6 +4424,41 @@
                 "children": []
             },
             {
+                "title": "AutoRegister",
+                "filename": "AutoRegister",
+                "path": "Grid/AutoRegister",
+                "source": {
+                    "header": "Includes/Chicane/Grid/AutoRegister.hpp",
+                    "namespace": "Chicane::Grid::AutoRegister",
+                    "types": [],
+                    "enums": [],
+                    "constructors": [],
+                    "destructors": [],
+                    "functions": [],
+                    "members": [],
+                    "description": null
+                },
+                "children": [
+                    {
+                        "title": "Type",
+                        "filename": "Type",
+                        "path": "Grid/AutoRegister/Type",
+                        "source": {
+                            "header": "Includes/Chicane/Grid/AutoRegister/Type.hpp",
+                            "namespace": "Chicane::Grid::AutoRegisterType",
+                            "types": [],
+                            "enums": [],
+                            "constructors": [],
+                            "destructors": [],
+                            "functions": [],
+                            "members": [],
+                            "description": null
+                        },
+                        "children": []
+                    }
+                ]
+            },
+            {
                 "title": "Bind",
                 "filename": "Bind",
                 "path": "Grid/Bind",
@@ -4512,7 +4547,7 @@
                                 "path": "Grid/Component/Button/Check",
                                 "source": {
                                     "header": "Includes/Chicane/Grid/Component/Button/Check.hpp",
-                                    "namespace": "Chicane::Grid::ButtonCheck",
+                                    "namespace": "Chicane::Grid::Component::Button::Check",
                                     "types": [],
                                     "enums": [],
                                     "constructors": [],
@@ -4529,7 +4564,7 @@
                                 "path": "Grid/Component/Button/Radio",
                                 "source": {
                                     "header": "Includes/Chicane/Grid/Component/Button/Radio.hpp",
-                                    "namespace": "Chicane::Grid::ButtonRadio",
+                                    "namespace": "Chicane::Grid::Component::Button::Radio",
                                     "types": [],
                                     "enums": [],
                                     "constructors": [],
@@ -4959,7 +4994,7 @@
                                 "path": "Grid/Component/Input/Color",
                                 "source": {
                                     "header": "Includes/Chicane/Grid/Component/Input/Color.hpp",
-                                    "namespace": "Chicane::Grid::InputColor",
+                                    "namespace": "Chicane::Grid::Component::Input::Color",
                                     "types": [],
                                     "enums": [],
                                     "constructors": [],
@@ -5011,7 +5046,7 @@
                                 "path": "Grid/Component/Input/Select",
                                 "source": {
                                     "header": "Includes/Chicane/Grid/Component/Input/Select.hpp",
-                                    "namespace": "Chicane::Grid::InputSelect",
+                                    "namespace": "Chicane::Grid::Component::Input::Select",
                                     "types": [],
                                     "enums": [],
                                     "constructors": [],
@@ -5046,7 +5081,7 @@
                                 "path": "Grid/Component/Input/Slider",
                                 "source": {
                                     "header": "Includes/Chicane/Grid/Component/Input/Slider.hpp",
-                                    "namespace": "Chicane::Grid::InputSlider",
+                                    "namespace": "Chicane::Grid::Component::Input::Slider",
                                     "types": [],
                                     "enums": [],
                                     "constructors": [],
@@ -5062,7 +5097,7 @@
                                         "path": "Grid/Component/Input/Slider/Button",
                                         "source": {
                                             "header": "Includes/Chicane/Grid/Component/Input/Slider/Button.hpp",
-                                            "namespace": "Chicane::Grid::InputButtonSlider",
+                                            "namespace": "Chicane::Grid::Component::Input::Slider::Button",
                                             "types": [],
                                             "enums": [],
                                             "constructors": [],
@@ -5113,7 +5148,7 @@
                                         "path": "Grid/Component/Input/Slider/Range",
                                         "source": {
                                             "header": "Includes/Chicane/Grid/Component/Input/Slider/Range.hpp",
-                                            "namespace": "Chicane::Grid::InputRangeSlider",
+                                            "namespace": "Chicane::Grid::Component::Input::Slider::Range",
                                             "types": [],
                                             "enums": [],
                                             "constructors": [],
@@ -5150,7 +5185,7 @@
                                 "path": "Grid/Component/Input/Text",
                                 "source": {
                                     "header": "Includes/Chicane/Grid/Component/Input/Text.hpp",
-                                    "namespace": "Chicane::Grid::InputText",
+                                    "namespace": "Chicane::Grid::Component::Input::Text",
                                     "types": [],
                                     "enums": [],
                                     "constructors": [],
@@ -5238,7 +5273,7 @@
                         "path": "Grid/Component/Logger",
                         "source": {
                             "header": "Includes/Chicane/Grid/Component/Logger.hpp",
-                            "namespace": "Chicane::Grid::Logger",
+                            "namespace": "Chicane::Grid::Component::Logger",
                             "types": [],
                             "enums": [],
                             "constructors": [],
@@ -5322,7 +5357,7 @@
                                 "path": "Grid/Component/Progress/Bar",
                                 "source": {
                                     "header": "Includes/Chicane/Grid/Component/Progress/Bar.hpp",
-                                    "namespace": "Chicane::Grid::ProgressBar",
+                                    "namespace": "Chicane::Grid::Component::Progress::Bar",
                                     "types": [],
                                     "enums": [],
                                     "constructors": [],
@@ -5339,7 +5374,7 @@
                                 "path": "Grid/Component/Progress/Spinner",
                                 "source": {
                                     "header": "Includes/Chicane/Grid/Component/Progress/Spinner.hpp",
-                                    "namespace": "Chicane::Grid::ProgressSpinner",
+                                    "namespace": "Chicane::Grid::Component::Progress::Spinner",
                                     "types": [],
                                     "enums": [],
                                     "constructors": [],
@@ -5842,7 +5877,7 @@
                         "path": "Grid/Component/Tooltip",
                         "source": {
                             "header": "Includes/Chicane/Grid/Component/Tooltip.hpp",
-                            "namespace": "Chicane::Grid::Tooltip",
+                            "namespace": "Chicane::Grid::Component::Tooltip",
                             "types": [],
                             "enums": [],
                             "constructors": [],
@@ -6014,7 +6049,7 @@
                         "path": "Grid/Component/Window",
                         "source": {
                             "header": "Includes/Chicane/Grid/Component/Window.hpp",
-                            "namespace": "Chicane::Grid::Window",
+                            "namespace": "Chicane::Grid::Component::Window",
                             "types": [],
                             "enums": [],
                             "constructors": [],
@@ -6047,7 +6082,7 @@
                                 "path": "Grid/Component/Window/Header",
                                 "source": {
                                     "header": "Includes/Chicane/Grid/Component/Window/Header.hpp",
-                                    "namespace": "Chicane::Grid::WindowHeader",
+                                    "namespace": "Chicane::Grid::Component::Window::Header",
                                     "types": [],
                                     "enums": [],
                                     "constructors": [],

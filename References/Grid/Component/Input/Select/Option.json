@@ -147,7 +147,7 @@
                     "prefix": "",
                     "name": "InputSelect",
                     "suffix": "*",
-                    "path": "Grid/Component/Input/Select",
+                    "path": "",
                     "templates": []
                 },
                 "name": "findInputSelect",

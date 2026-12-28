@@ -1,0 +1,109 @@
+{
+    "title": "Type",
+    "filename": "Type",
+    "path": "Grid/AutoRegister/Type",
+    "source": {
+        "header": "Includes/Chicane/Grid/AutoRegister/Type.hpp",
+        "namespace": "Chicane::Grid::AutoRegisterType",
+        "types": [],
+        "enums": [],
+        "constructors": [
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "AutoRegisterType",
+                "parameters": [],
+                "modifiers": [
+                    "inline"
+                ],
+                "description": "CHICANE_GRID_AUTOREGISTERTYPE_AUTOREGISTERTYPE_DESCRIPTION"
+            }
+        ],
+        "destructors": [],
+        "functions": [],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::type_index",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "type",
+                "description": "CHICANE_GRID_AUTOREGISTERTYPE_TYPE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "tag",
+                "description": "CHICANE_GRID_AUTOREGISTERTYPE_TAG_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "FileSystem::Path",
+                    "suffix": "",
+                    "path": "Core/FileSystem/Path",
+                    "templates": []
+                },
+                "name": "templ",
+                "description": "CHICANE_GRID_AUTOREGISTERTYPE_TEMPL_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "FileSystem::Path",
+                    "suffix": "",
+                    "path": "Core/FileSystem/Path",
+                    "templates": []
+                },
+                "name": "style",
+                "description": "CHICANE_GRID_AUTOREGISTERTYPE_STYLE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "std::type_index",
+                            "suffix": "",
+                            "path": "",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "imports",
+                "description": "CHICANE_GRID_AUTOREGISTERTYPE_IMPORTS_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_AUTOREGISTERTYPE_DESCRIPTION"
+    },
+    "children": []
+}

@@ -109,6 +109,21 @@
                     "templates": []
                 },
                 "name": "load",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_GRID_VIEW_LOAD_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "load",
                 "parameters": [
                     {
                         "type": {
@@ -133,6 +148,21 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_GRID_VIEW_LOAD_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "override",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "spawn",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_GRID_VIEW_SPAWN_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -205,6 +235,21 @@
                 ],
                 "modifiers": [],
                 "description": "CHICANE_GRID_VIEW_IMPORT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "importUi",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_GRID_VIEW_IMPORTUI_DESCRIPTION"
             },
             {
                 "accessor": "public",
