@@ -32,11 +32,13 @@ namespace Chicane
             float                advance   = 0.0f;
             float                ascender  = 0.0f;
             float                descender = 0.0f;
-            Vec2                 bearing   = Vec2::sZero();
+
+            Vec2                 bearing = Vec2::sZero();
 
             // Mesh
             Vertex::List         vertices = {};
-            Vertex::Indices      indices  = {};
+
+            Vertex::Indices      indices = {};
 
             // Curve
             FontGlyphCurve::List curves    = {};

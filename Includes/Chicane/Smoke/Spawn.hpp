@@ -76,28 +76,40 @@ namespace Chicane
         public:
             CH_FIELD()
             String shape;
+
             CH_FIELD()
             String anchor;
+
             CH_FIELD()
             float rate;
+
             CH_FIELD()
             std::uint32_t burst;
+
             CH_FIELD()
             Range lifetime;
+
             CH_FIELD()
             Range speed;
+
             CH_FIELD()
             Range size;
+
             CH_FIELD()
             Range sizeEnd;
+
             CH_FIELD()
             Range spread;
+
             CH_FIELD()
             Range radius;
+
             CH_FIELD()
             Vec4 color;
+
             CH_FIELD()
             Vec4 colorEnd;
+
             CH_FIELD()
             float additive;
         };

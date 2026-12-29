@@ -59,16 +59,22 @@ namespace Chicane
         public:
             CH_FIELD()
             bool bHasTitle;
+
             CH_FIELD()
             bool bHasContent;
+
             CH_FIELD()
             bool bIsVisible;
+
             CH_FIELD()
             String anchorId;
+
             CH_FIELD()
             String title;
+
             CH_FIELD()
             String panelState;
+
             CH_FIELD()
             float contentDelay;
         };

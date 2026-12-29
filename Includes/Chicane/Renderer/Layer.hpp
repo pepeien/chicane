@@ -33,11 +33,13 @@ namespace Chicane
         public:
             // Render
             virtual bool onBeginRender(const Frame& inFrame) { return true; }
+
             // Lifecycle
             virtual void onInit() { return; }
             virtual void onShutdown() { return; }
             virtual void onRestart() { return; }
             virtual void onDestruction() { return; }
+
             // Event
             virtual void onLoad(DrawPolyType inType, const DrawPolyResource& inResource) { return; }
             virtual void onLoad(const DrawTextureResource& inResources) { return; }
@@ -50,11 +52,13 @@ namespace Chicane
             const String& getId() const;
             const ViewportSettings& getViewport() const;
             void setViewport(const ViewportSettings& inValue);
+
             template <typename T = Backend>
             inline T* getBackend() const
             {
                 return static_cast<T*>(m_backend);
             }
+
             void setBackend(Backend* inBackend);
 
         protected:

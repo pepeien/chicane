@@ -13,6 +13,7 @@ namespace Chicane
             {
                 parse(inData, inBaseDirectory, inLabel);
             }
+
             Document(const FileSystem::Path& inPath)
             {
                 if (!FileSystem::exists(inPath))
@@ -71,6 +72,7 @@ namespace Chicane
 
                 return true;
             }
+
             bool readIndices(std::int32_t inAccessor, std::vector<std::uint32_t>& outIndices) const
             {
                 const tg3_model& model = get();
@@ -97,7 +99,9 @@ namespace Chicane
 
                 return true;
             }
+
             const tg3_model& get() const { return *m_model.get(); }
+
             String nodeName(std::int32_t inIndex) const
             {
                 const tg3_model& model = get();
@@ -114,6 +118,7 @@ namespace Chicane
 
                 return String::sSprint("Node_%d", inIndex);
             }
+
             std::vector<std::int32_t> parents() const
             {
                 const tg3_model&          model = get();
@@ -136,6 +141,7 @@ namespace Chicane
 
                 return result;
             }
+
             const uint8_t* accessorBytes(std::int32_t inAccessor, std::int32_t& outStride) const
             {
                 const tg3_model& model = get();
@@ -177,6 +183,7 @@ namespace Chicane
 
                 return buffer.data.data + offset;
             }
+
             float readComponent(const uint8_t* inBytes, std::int32_t inType, std::int32_t inNormalized) const
             {
                 switch (inType)
@@ -231,6 +238,7 @@ namespace Chicane
                     return 0.0f;
                 }
             }
+
             std::int32_t findAttribute(const tg3_primitive& inPrimitive, const char* inName) const
             {
                 for (std::uint32_t i = 0; i < inPrimitive.attributes_count; i++)

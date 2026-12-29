@@ -15,7 +15,8 @@ namespace Editor
     {
     public:
         // Properties
-        static constexpr inline const char* LABEL_ATTRIBUTE_NAME     = "label";
+        static constexpr inline const char* LABEL_ATTRIBUTE_NAME = "label";
+
         // Values
         static constexpr inline const char* PIN_STATE_UNPINNED_VALUE = "unpinned";
         static constexpr inline const char* PIN_STATE_PINNED_VALUE   = "pinned";
@@ -30,8 +31,10 @@ namespace Editor
     public:
         CH_FUNCTION()
         bool isPinned() const;
+
         CH_FUNCTION()
         void onPin();
+
         CH_FUNCTION()
         void onClose();
 
@@ -41,6 +44,7 @@ namespace Editor
     public:
         CH_FIELD()
         Chicane::String label;
+
         CH_FIELD()
         Chicane::String pinState;
     };

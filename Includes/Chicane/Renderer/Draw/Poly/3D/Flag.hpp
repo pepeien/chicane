@@ -16,7 +16,9 @@ namespace Chicane
             Shadow      = 1 << 1,
             Foreground  = 1 << 2,
             Outlined    = 1 << 3,
-            IgnoreDepth = 1 << 4
+            IgnoreDepth = 1 << 4,
+            Translucent = 1 << 5,
+            Mixed       = 1 << 6
         };
 
         inline constexpr DrawPoly3DFlag operator|(DrawPoly3DFlag inLeft, DrawPoly3DFlag inRight)
@@ -36,14 +38,12 @@ namespace Chicane
         inline DrawPoly3DFlag& operator|=(DrawPoly3DFlag& inLeft, DrawPoly3DFlag inRight)
         {
             inLeft = inLeft | inRight;
-
             return inLeft;
         }
 
         inline DrawPoly3DFlag& operator&=(DrawPoly3DFlag& inLeft, DrawPoly3DFlag inRight)
         {
             inLeft = inLeft & inRight;
-
             return inLeft;
         }
 

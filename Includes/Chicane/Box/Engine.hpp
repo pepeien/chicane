@@ -35,6 +35,7 @@ namespace Chicane
             // Status
             std::vector<const Asset*> getById(const String& inId) const;
             std::vector<const Asset*> getLoaded() const;
+
             template <typename T>
             inline const T* getById(const String& inId) const
             {
@@ -48,6 +49,7 @@ namespace Chicane
 
                 return nullptr;
             }
+
             const Asset* findLoaded(const FileSystem::Path& inFilePath) const;
             const class Font* findFont(const String& inFamily, float inWeight) const;
             const AssetPreview* findPreview(const FileSystem::Path& inFilePath);
@@ -59,11 +61,13 @@ namespace Chicane
             // Asset
             const Asset* decodeAsset(const FileSystem::Path& inFilePath);
             const Asset* load(const FileSystem::Path& inFilePath);
+
             template <typename T>
             inline const T* load(const FileSystem::Path& inFilePath)
             {
                 return static_cast<const T*>(load(inFilePath));
             }
+
             void request(const FileSystem::Path& inFilePath);
             void notify(const Asset* inAsset);
 
@@ -101,6 +105,7 @@ namespace Chicane
 
                 return dynamic_cast<const T*>(found->second.get());
             }
+
             template <class T = Asset>
             const T* addAsset(const FileSystem::Path& inSource);
 

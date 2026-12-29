@@ -80,8 +80,10 @@ namespace Chicane
                 std::uint32_t    inFbo = 0
             );
             RHI::Buffer wrapBuffer(std::uint32_t inId, std::size_t inSize, RHI::BufferUsage inUsage);
+
             RHI::CommandList* commandList();
             OpenGLBackend* backend() const { return m_backend; }
+
             std::uint32_t compileProgram(const String& inVertex, const String& inFragment) const;
 
         private:

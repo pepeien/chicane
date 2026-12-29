@@ -26,30 +26,26 @@ namespace Chicane
         struct CHICANE_RENDERER Frame
         {
         public:
+            // Draw
             bool hasDraws(DrawPolyType inType, DrawPolyMode inMode) const;
             bool hasShadowDraws() const;
-            bool hasShadowCasterLights() const;
             bool hasSceneDraws() const;
+            bool hasOpaqueSceneDraws() const;
+            bool hasTransparentSceneDraws() const;
             bool hasIgnoreDepthDraws() const;
+            bool hasOpaqueIgnoreDepthDraws() const;
+            bool hasTransparentIgnoreDepthDraws() const;
             bool hasForegroundDraws() const;
             bool hasOutlineDraws() const;
-            bool hasParticles() const;
-            bool hasImmediateVertices() const;
-            bool hasImmediateIndices() const;
             bool isForegroundDraw(const DrawPoly& inDraw) const;
-            bool hasFeature(RendererFeature inFeature) const;
-            void reset();
-            void setup(const DrawPolyResource::Map& inResources);
-            void setup(const DrawSkyResource& inResource);
-            const View& getCamera() const;
-            void useCamera(const View& inData);
-            const Light::List& getLights() const;
-            void addLight(const Light::List& inData);
-            void addLight(const Light& inData);
             DrawPoly::List getDraws(DrawPolyType inType, DrawPolyMode inMode) const;
             DrawPoly::List getShadowDraws() const;
             DrawPoly::List getSceneDraws() const;
+            DrawPoly::List getOpaqueSceneDraws() const;
+            DrawPoly::List getTransparentSceneDraws() const;
             DrawPoly::List getIgnoreDepthDraws() const;
+            DrawPoly::List getOpaqueIgnoreDepthDraws() const;
+            DrawPoly::List getTransparentIgnoreDepthDraws() const;
             DrawPoly::List getForegroundDraws() const;
             DrawPoly::List getDepthlessForegroundDraws() const;
             DrawPoly::List getOutlineDraws() const;
@@ -57,25 +53,55 @@ namespace Chicane
             void draw(Draw::Id inId, const DrawPoly2DInstance& inInstance);
             const DrawPoly3DInstance::List& getInstances3D() const;
             void draw(Draw::Id inId, const DrawPoly3DInstance& inInstance);
-            const DrawSkyInstance& getSkyInstance() const;
+
+            // Light
+            bool hasShadowCasterLights() const;
+            const Light::List& getLights() const;
+            void addLight(const Light::List& inData);
+            void addLight(const Light& inData);
+
+            // Particle
+            bool hasParticles() const;
             const DrawParticle::List& getParticles() const;
             void drawParticle(const DrawParticle& inData);
             void drawParticles(const DrawParticle::List& inData);
+
+            // Immediate
+            bool hasImmediateVertices() const;
+            bool hasImmediateIndices() const;
             const Vertex::List& getImmediateVertices() const;
             const Vertex::Indices& getImmediateIndices() const;
+
+            // Feature
+            bool hasFeature(RendererFeature inFeature) const;
             void setFeature(RendererFeature inValue);
             RendererFeature getFeature() const;
 
+            // Lifecycle
+            void reset();
+            void setup(const DrawPolyResource::Map& inResources);
+            void setup(const DrawSkyResource& inResource);
+
+            // View
+            const View& getCamera() const;
+            void useCamera(const View& inData);
+
+            // Sky
+            const DrawSkyInstance& getSkyInstance() const;
+
         protected:
+            // Draw
             bool anyInstance3D(bool (*inPredicate)(const DrawPoly3DInstance&)) const;
-            void resetCamera();
-            void resetLights();
             void refresh2DDraws();
-            void reset2DDraws();
             void refresh3DDraws();
-            void reset3DDraws();
             void rebuildInstances3D();
             DrawPoly::List splitDraws(bool (*inPredicate)(const DrawPoly3DInstance&)) const;
+
+            // Lifecycle
+            void resetCamera();
+            void resetLights();
+            void reset2DDraws();
+            void reset3DDraws();
 
         protected:
             // View

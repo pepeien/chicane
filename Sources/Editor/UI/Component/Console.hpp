@@ -41,6 +41,7 @@ namespace Editor
     public:
         CH_FUNCTION()
         void onCommandInput();
+
         CH_FUNCTION()
         void onPickSuggestion(Chicane::String inValue);
 
@@ -62,8 +63,10 @@ namespace Editor
     public:
         CH_FIELD()
         bool bHasSuggestions;
+
         CH_FIELD()
         Chicane::String command;
+
         CH_FIELD()
         std::vector<Chicane::String> suggestions;
 

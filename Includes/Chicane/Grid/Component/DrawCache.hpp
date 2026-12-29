@@ -15,9 +15,11 @@ namespace Chicane
         {
         public:
             Vec2     position = Vec2::sZero();
-            Mat3     matrix   = Mat3(1.0f);
-            Bounds2D bounds   = {};
-            Bounds2D clip     = Bounds2D::sUnconstrained();
+
+            Mat3     matrix = Mat3(1.0f);
+            Bounds2D bounds = {};
+
+            Bounds2D clip = Bounds2D::sUnconstrained();
 
             float    opacity    = 1.0f;
             float    filterBlur = 0.0f;

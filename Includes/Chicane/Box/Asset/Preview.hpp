@@ -99,17 +99,20 @@ namespace Chicane
             static std::unique_ptr<AssetPreview> sCreate(
                 const FileSystem::Path& inAsset, AssetType inType, const Image& inImage
             );
+
             static std::unique_ptr<AssetPreview> sCreateFromGeometry(
                 const FileSystem::Path&                  inAsset,
                 const std::vector<PreviewGeometryBatch>& inBatches,
                 const std::vector<Image::Instance>&      inFaces = {}
             );
+
             static std::unique_ptr<AssetPreview> sCreateFromGeometry(
                 const FileSystem::Path&             inAsset,
                 const Vertex::List&                 inVertices,
                 const Vertex::Indices&              inIndices,
                 const Image::Instance&              inTexture = {},
-                const std::vector<Image::Instance>& inFaces   = {}
+
+                const std::vector<Image::Instance>& inFaces = {}
             );
             static std::unique_ptr<AssetPreview> sCreateFromFont(
                 const FileSystem::Path& inAsset, const FontFamily& inFamily, const String& inLabel

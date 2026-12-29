@@ -53,12 +53,14 @@ namespace Chicane
         // Intensity
         CH_FIELD()
         float intensity = 1.0f;
+
         CH_FIELD()
         float range = 50.0f;
 
         // Angle
         CH_FIELD()
         float innerAngle = 25.0f;
+
         CH_FIELD()
         float outerAngle = 40.0f;
     };

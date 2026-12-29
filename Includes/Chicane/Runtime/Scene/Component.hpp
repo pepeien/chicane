@@ -25,8 +25,10 @@ namespace Chicane
     public:
         CH_FUNCTION()
         bool isActive() const;
+
         CH_FUNCTION()
         void activate();
+
         CH_FUNCTION()
         void deactivate();
 

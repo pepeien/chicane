@@ -50,7 +50,9 @@ namespace Chicane
             const std::vector<String>* list(const String& inKey) const;
             void set(const String& inKey, const String& inValue);
             void setList(const String& inKey, const std::vector<String>& inValues);
+
             void bindHost(const void* inInstance, const std::type_info& inType);
+
             template <typename T>
             void bindHost(const T* inInstance)
             {

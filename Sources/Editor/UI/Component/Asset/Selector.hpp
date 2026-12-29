@@ -30,6 +30,7 @@ namespace Editor
     public:
         CH_FUNCTION()
         void onBrowse();
+
         CH_FUNCTION()
         void onClear();
 
@@ -45,14 +46,19 @@ namespace Editor
     public:
         CH_FIELD()
         bool bHasPreview;
+
         CH_FIELD()
         bool bIsEmpty;
+
         CH_FIELD()
         bool bHasValue;
+
         CH_FIELD()
         Chicane::String value;
+
         CH_FIELD()
         Chicane::String kind;
+
         CH_FIELD()
         Chicane::String label;
     };

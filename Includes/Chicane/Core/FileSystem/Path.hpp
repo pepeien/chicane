@@ -29,10 +29,12 @@ namespace Chicane
             // Comparison
             inline bool operator==(const Path& inOther) const { return m_path == inOther.m_path; }
             inline bool operator!=(const Path& inOther) const { return m_path != inOther.m_path; }
+
             // Conversion
             inline operator std::filesystem::path() const { return m_path; }
             inline operator String() const { return toString(); }
             inline operator std::string() const { return m_path.generic_string(); }
+
             // Concatenation
             inline Path operator/(const Path& inOther) const { return Path(m_path / inOther.m_path); }
             inline Path operator/(const String& inOther) const { return Path(m_path / inOther.toStandard()); }
@@ -61,9 +63,11 @@ namespace Chicane
             inline bool isRelative() const { return m_path.is_relative(); }
             inline bool hasExtension() const { return m_path.has_extension(); }
             inline bool hasFilename() const { return m_path.has_filename(); }
+
             // Iterations
             inline std::filesystem::path::iterator begin() const { return m_path.begin(); }
             inline std::filesystem::path::iterator end() const { return m_path.end(); }
+
             // Components
             inline Path filename() const { return Path(m_path.filename()); }
             inline Path stem() const { return Path(m_path.stem()); }
@@ -72,10 +76,12 @@ namespace Chicane
             inline Path absolute() const { return Path(std::filesystem::absolute(m_path)); }
             inline Path canonical() const { return Path(std::filesystem::canonical(m_path)); }
             inline Path lexicallyNormal() const { return Path(m_path.lexically_normal()); }
+
             // Conversion
             inline String toString() const { return String(m_path.generic_string()); }
             inline const std::filesystem::path::value_type* toChar() const { return m_path.c_str(); }
             inline const std::filesystem::path& toStandard() const { return m_path; }
+
             // Mutation
             inline Path& replaceExtension(const String& inExt)
             {

@@ -61,10 +61,13 @@ namespace Chicane
         public:
             CH_FIELD()
             bool bIsChecked;
+
             CH_FIELD()
             String group;
+
             CH_FIELD()
             String value;
+
             CH_FIELD()
             String checkState;
 

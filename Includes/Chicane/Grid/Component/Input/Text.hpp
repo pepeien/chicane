@@ -67,12 +67,16 @@ namespace Chicane
         public:
             CH_FIELD()
             String value;
+
             CH_FIELD()
             Vec2 caret;
+
             CH_FIELD()
             Vec2 selection;
+
             CH_FIELD()
             float selectionWidth;
+
             CH_FIELD()
             String caretColor;
 

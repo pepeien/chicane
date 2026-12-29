@@ -8,6 +8,7 @@
 
 #include "Chicane/Renderer.hpp"
 #include "Chicane/Renderer/Draw.hpp"
+#include "Chicane/Renderer/Draw/Texture/Flags.hpp"
 
 namespace Chicane
 {
@@ -22,9 +23,9 @@ namespace Chicane
             static const DrawTexture& sEmpty()
             {
                 static const DrawTexture result;
-
                 return result;
             }
+
             std::uint32_t getMipCount() const
             {
                 if (mips)
@@ -34,6 +35,7 @@ namespace Chicane
 
                 return 1;
             }
+
             std::uint32_t getStreamTailMinMip() const
             {
                 if (!bIsStreamable)
@@ -48,6 +50,7 @@ namespace Chicane
 
                 return Image::sStreamTailMinMip(width, height, TEXTURE_STREAM_TAIL);
             }
+
             Image::Instance getSampleImage() const
             {
                 if (mips)
@@ -60,6 +63,7 @@ namespace Chicane
 
                 return image;
             }
+
             Image::Instance getResidentImage() const
             {
                 if (mips)
@@ -72,13 +76,15 @@ namespace Chicane
 
                 return image;
             }
+
             std::size_t getResidentBytes() const
             {
                 const std::uint32_t mipWidth  = Image::sMipDimension(width, residentMinMip);
                 const std::uint32_t mipHeight = Image::sMipDimension(height, residentMinMip);
-
                 return Image::sMipChainBytes(mipWidth, mipHeight);
             }
+
+            bool has(DrawTextureFlags inFlag) const { return Renderer::has(flags, inFlag); }
 
         public:
             bool                           bIsStreamable = true;
@@ -88,6 +94,7 @@ namespace Chicane
             std::uint32_t                  height         = 0;
             std::uint32_t                  residentMinMip = 0;
             std::uint32_t                  desiredMinMip  = 0;
+            DrawTextureFlags               flags = DrawTextureFlags::OpaqueAlpha | DrawTextureFlags::OpaqueMask;
         };
     }
 }

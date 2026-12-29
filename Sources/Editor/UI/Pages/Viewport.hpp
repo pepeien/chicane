@@ -38,32 +38,46 @@ namespace Editor
         public:
             CH_FUNCTION()
             void onViewportHover();
+
             CH_FUNCTION()
             void onViewportClick();
+
             CH_FUNCTION()
             void onViewportFocus();
+
             CH_FUNCTION()
             void onViewportBlur();
+
             CH_FUNCTION()
             void onGizmoTranslate();
+
             CH_FUNCTION()
             void onGizmoRotate();
+
             CH_FUNCTION()
             void onGizmoScale();
+
             CH_FUNCTION()
             void onSpawnActor();
+
             CH_FUNCTION()
             void onSpawnMesh();
+
             CH_FUNCTION()
             void onSpawn(Chicane::String inTypeName);
+
             CH_FUNCTION()
             void onExplorerFolder(Chicane::String inPath);
+
             CH_FUNCTION()
             void onExplorerAsset(Chicane::String inName);
+
             CH_FUNCTION()
             void onViewPreviewClose();
+
             CH_FUNCTION()
             void onAttributeCommit(Chicane::String inName, Chicane::String inValue);
+
             void clipCursor();
             void syncViewPreview(Chicane::Object* inItem);
             CoordinateSpace getCoordinateSpace() const;
@@ -91,16 +105,22 @@ namespace Editor
         public:
             CH_FIELD()
             bool bIsViewPreviewOpen;
+
             CH_FIELD()
             bool bIsItemSelected;
+
             CH_FIELD()
             Chicane::String translateState;
+
             CH_FIELD()
             Chicane::String rotateState;
+
             CH_FIELD()
             Chicane::String scaleState;
+
             CH_FIELD()
             AttributeField::List attributeFields;
+
             CH_FIELD()
             AttributeGroup::List attributeGroups;
 

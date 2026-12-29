@@ -38,8 +38,10 @@ namespace Chicane
         public:
             CH_FUNCTION()
             const String& getText() const;
+
             CH_FUNCTION()
             void setText(const String& inValue);
+
             const Vec2& getContentSize() const;
             std::size_t getGlyphCount() const;
             float getInsertionX(std::size_t inIndex) const;

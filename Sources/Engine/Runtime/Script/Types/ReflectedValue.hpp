@@ -37,6 +37,7 @@ namespace Chicane
         Object* liveObject(lua_State* inState, int inIndex);
 
         int reflectedIndex(lua_State* inState);
+
         int reflectedNewIndex(lua_State* inState);
 
         template <typename T>

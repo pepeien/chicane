@@ -47,18 +47,24 @@ namespace Chicane
     public:
         bool isDrawable() const;
         bool isVisibleTo(const Object* inView) const;
+
         CH_FUNCTION()
         bool hasMesh() const;
+
         bool hasSkeleton() const;
         bool hasAnimation(const String& inId) const;
+
         CH_FUNCTION()
         bool isPlayingAnimation() const;
+
         bool canCastShadows() const;
         bool isLit() const;
         bool isForeground() const;
         bool isOutlined() const;
+
         CH_FUNCTION()
         void setMesh(const FileSystem::Path& inFilePath);
+
         const Box::Mesh* getMesh() const;
         const Box::Skeleton* getSkeleton() const;
         void appendDebugWireframe(
@@ -72,22 +78,30 @@ namespace Chicane
         void addAnimation(const FileSystem::Path& inFilePath);
         void removeAnimation(const String& inId);
         void clearAnimations();
+
         CH_FUNCTION()
         void playAnimation(const String& inId);
+
         CH_FUNCTION()
         void queueAnimation(const String& inId);
+
         CH_FUNCTION()
         void stopAnimation();
+
         CH_FUNCTION()
         const String& getPlayingAnimation() const;
+
         Mat4 getGroupMatrix(const Box::MeshGroup& inGroup) const;
         void appendDrawMeshes(Renderer::DrawPoly3DCommandMesh::List& outMeshes) const;
         Renderer::DrawPoly3DFlag getFlags() const;
         void setFlags(Renderer::DrawPoly3DFlag inValue);
+
         CH_FUNCTION()
         void setCanCastShadows(bool bInCanCastShadows);
+
         CH_FUNCTION()
         void setIsLit(bool bInIsLit);
+
         void setIsForeground(bool bInIsForeground);
         void setIsOutlined(bool bInIsOutlined);
         float getEmissiveStrength() const;
@@ -106,6 +120,7 @@ namespace Chicane
     public:
         CH_FIELD()
         FileSystem::Path mesh;
+
         CH_FIELD()
         MeshRendering rendering;
 

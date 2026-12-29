@@ -49,14 +49,19 @@ namespace Chicane
 
         public:
             bool isHighlighted(const InputSelectOption* inOption) const;
+
             CH_FUNCTION()
             void toggle();
+
             CH_FUNCTION()
             void open();
+
             CH_FUNCTION()
             void close();
+
             CH_FUNCTION()
             void choose(String inValue);
+
             std::vector<InputSelectOption*> getOptions() const;
             std::vector<InputSelectOption*> getVisibleOptions() const;
             void pick(InputSelectOption* inOption);
@@ -74,12 +79,16 @@ namespace Chicane
         public:
             CH_FIELD()
             bool bIsOpen;
+
             CH_FIELD()
             String value;
+
             CH_FIELD()
             String label;
+
             CH_FIELD()
             String placeholder;
+
             CH_FIELD()
             std::vector<String> items;
 

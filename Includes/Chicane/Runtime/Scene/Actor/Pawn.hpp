@@ -29,6 +29,7 @@ namespace Chicane
     public:
         CH_FUNCTION()
         bool isControlled() const;
+
         template <class T = Controller>
         T* getController() const
         {

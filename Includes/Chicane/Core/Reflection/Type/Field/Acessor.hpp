@@ -42,6 +42,7 @@ namespace Chicane
 
             return typeIndex.value() == std::type_index(typeid(T));
         }
+
         template <typename T>
         const T* getValue(const void* inInstance) const
         {
@@ -54,6 +55,7 @@ namespace Chicane
 
             return addr ? reinterpret_cast<const T*>(addr) : nullptr;
         }
+
         template <typename T>
         T* getValue(void* inInstance) const
         {
@@ -66,6 +68,7 @@ namespace Chicane
 
             return addr ? reinterpret_cast<T*>(addr) : nullptr;
         }
+
         template <typename T>
         const T& get(const void* inInstance) const
         {
@@ -79,6 +82,7 @@ namespace Chicane
 
             return *reinterpret_cast<const T*>(addr);
         }
+
         template <typename T>
         void set(void* inInstance, const T& inValue) const
         {
@@ -92,6 +96,7 @@ namespace Chicane
 
             *reinterpret_cast<T*>(addr) = inValue;
         }
+
         const char* address(const void* inInstance) const;
         char* address(void* inInstance) const;
         void* ptr(void* inInstance) const;
@@ -100,6 +105,7 @@ namespace Chicane
         const String& getName() const;
         std::size_t getSize(const void* inInstance) const;
         ReflectionFieldAccessor getElement(const void* inInstance, std::size_t inIndex) const;
+
         ReflectionFieldAccessor bind(const void* inInstance) const;
 
     private:
@@ -114,6 +120,7 @@ namespace Chicane
                 );
             }
         }
+
         const void* containerPtr(const void* inInstance) const;
 
     public:

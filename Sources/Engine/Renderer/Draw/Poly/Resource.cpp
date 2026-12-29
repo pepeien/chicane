@@ -107,6 +107,21 @@ namespace Chicane
             draw.vertexCount = inData.vertices.size();
             draw.indexStart  = m_indices.empty() ? 0U : m_indices.size();
             draw.indexCount  = inData.indices.size();
+            draw.flags       = inData.vertices.empty() ? DrawPolyFlags::OpaqueCoverage : DrawPolyFlags::None;
+
+            for (const Vertex& vertex : inData.vertices)
+            {
+                if (vertex.color.w >= 0.99f)
+                {
+                    draw.flags |= DrawPolyFlags::OpaqueCoverage;
+                    continue;
+                }
+
+                if (vertex.color.w >= 0.01f)
+                {
+                    draw.flags |= DrawPolyFlags::TranslucentCoverage;
+                }
+            }
 
             m_draws.emplace(draw.reference, draw);
 

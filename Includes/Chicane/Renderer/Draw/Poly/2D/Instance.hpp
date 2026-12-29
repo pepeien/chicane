@@ -52,10 +52,12 @@ namespace Chicane
             Vec4                borderColorLeft   = Vec4::sZero();
             std::int32_t        gradientType      = 0;
             std::int32_t        gradientStopCount = 0;
-            Vec2                gradientAxis      = Vec2::sZero();
-            std::array<Vec4, 8> gradientStops     = {};
-            Vec4                gradientOffsets0  = Vec4::sZero();
-            Vec4                gradientOffsets1  = Vec4::sZero();
+
+            Vec2                gradientAxis  = Vec2::sZero();
+            std::array<Vec4, 8> gradientStops = {};
+
+            Vec4                gradientOffsets0 = Vec4::sZero();
+            Vec4                gradientOffsets1 = Vec4::sZero();
         };
     }
 }

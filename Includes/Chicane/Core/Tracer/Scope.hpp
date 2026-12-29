@@ -11,6 +11,7 @@ namespace Chicane
         explicit TracerScope(const TracerLocation* inLocation)
             : m_zone(TracerZone::sBegin(inLocation))
         {}
+
         ~TracerScope() { TracerZone::sEnd(m_zone); }
 
     public:

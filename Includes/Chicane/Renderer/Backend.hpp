@@ -95,6 +95,7 @@ namespace Chicane
             // Layer
             std::vector<Layer*> findLayers(std::function<bool(const Layer* inLayer)> inPredicate) const;
             void removeLayer(const String& inId);
+
             template <typename Target = Layer>
             inline Target* getLayer(const String& inId) const
             {
@@ -111,6 +112,7 @@ namespace Chicane
 
                 return static_cast<Target*>(found->get());
             }
+
             template <typename Target = Layer, typename... Params>
             inline void addLayer(const ListPush<Layer*>& inSettings, Params... inParams)
             {
@@ -173,6 +175,7 @@ namespace Chicane
                 location->get()->setBackend(this);
                 location->get()->onInit();
             }
+
             std::size_t getResourceSize(Resource inType);
             std::size_t getResourceBudget(Resource inType);
             std::uint32_t getResourceBudgetCount(Resource inType);

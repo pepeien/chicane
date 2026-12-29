@@ -46,14 +46,17 @@ namespace Chicane
 
             // Texture
             const MaterialTextureMaps& getTextures() const;
+
             const AssetReference& getTexture(TextureMaterial inType = TextureMaterial::Albedo) const;
             void setTexture(TextureMaterial inType, const XmlNode& inNode, const FileSystem::Path& inBase = {});
+
             void setTexture(TextureMaterial inType, const String& inSource, const String& inReference);
             void setTexture(const String& inSource, const String& inReference);
 
         private:
             // Texture
             void fetchTextures();
+
             void saveTextures();
 
         private:

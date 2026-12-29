@@ -44,8 +44,10 @@ namespace Chicane
     public:
         bool isIterable() const;
         bool containsName(const String& inValue) const;
+
         bool isTransient() const;
         std::any invoke(void* inInstance, Params inParams = {}) const;
+
         String toString(const std::any& inValue) const;
         String toString(const std::any& inValue, const String& inPath) const;
         const ReflectionTypeInfo* findReturnType() const;

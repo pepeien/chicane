@@ -34,12 +34,16 @@ namespace Chicane
             void setId(const String& inId);
             const String& getBone() const;
             void setBone(const String& inBone);
+
             const AssetReference& getModel() const;
             void setModel(const XmlNode& inNode, const FileSystem::Path& inBase = {});
+
             void setModel(const String& inSource, const String& inReference);
             const AssetReference& getMaterial() const;
+
             void setMaterial(const AssetReference& inValue);
             void setMaterial(const XmlNode& inNode, const FileSystem::Path& inBase = {});
+
             void setMaterial(const String& inSource, const String& inReference);
             void saveMaterial(XmlNode& outNode) const;
             const Transform& getTransform() const;

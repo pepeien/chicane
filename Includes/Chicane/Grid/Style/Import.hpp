@@ -14,6 +14,7 @@ namespace Chicane
     {
         /**
          * Style imports oughta be only used at the start of each file, following this template:
+
          *  `@import (StyleImportType, String);`
          */
         struct CHICANE_GRID StyleImport

@@ -14,9 +14,10 @@ namespace Chicane
     struct CHICANE_CORE ReflectionFieldIterable
     {
     public:
-        using TypeIndex        = std::optional<std::type_index>;
-        using SizeFunction     = std::function<std::size_t(const void*)>;
-        using AtFunction       = std::function<const void*(const void*, std::size_t)>;
+        using TypeIndex    = std::optional<std::type_index>;
+        using SizeFunction = std::function<std::size_t(const void*)>;
+        using AtFunction   = std::function<const void*(const void*, std::size_t)>;
+
         using SnapshotFunction = std::function<const void*(const void*, std::any&)>;
 
     public:

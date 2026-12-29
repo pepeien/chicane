@@ -55,8 +55,10 @@ namespace Chicane
         public:
             CH_FIELD()
             float width;
+
             CH_FIELD()
             String blend;
+
             CH_FIELD()
             Vec4 color;
         };

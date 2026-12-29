@@ -18,6 +18,7 @@ namespace Chicane
 
         public:
             Vec2   boundsMin = Vec2::sZero();
+
             Vec2   boundsMax = Vec2::sZero();
             Points points    = {};
         };

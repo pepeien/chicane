@@ -63,6 +63,7 @@ namespace Chicane
                     return Earth;
                 }
             }
+
             static Vec3 sDown(float inAcceleration) { return Vec3::sUp() * -inAcceleration; }
         };
     }

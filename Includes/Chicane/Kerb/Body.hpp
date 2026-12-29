@@ -14,6 +14,7 @@ namespace Chicane
             {
                 return inLeft.m_id == inRight.m_id;
             }
+
             friend inline bool operator!=(const Body& inLeft, const Body& inRight)
             {
                 return inLeft.m_id != inRight.m_id;
@@ -33,6 +34,7 @@ namespace Chicane
 
         public:
             bool isValid() const { return m_id != Invalid; }
+
             std::uint32_t value() const { return m_id; }
 
         private:

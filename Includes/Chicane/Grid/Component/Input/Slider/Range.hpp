@@ -46,10 +46,13 @@ namespace Chicane
         public:
             CH_FUNCTION()
             void setLow(float inValue);
+
             CH_FUNCTION()
             void setHigh(float inValue);
+
             CH_FUNCTION()
             void commitLowText();
+
             CH_FUNCTION()
             void commitHighText();
 
@@ -71,22 +74,31 @@ namespace Chicane
         public:
             CH_FIELD()
             float low;
+
             CH_FIELD()
             float high;
+
             CH_FIELD()
             float min;
+
             CH_FIELD()
             float max;
+
             CH_FIELD()
             float step;
+
             CH_FIELD()
             float lowPercent;
+
             CH_FIELD()
             float spanPercent;
+
             CH_FIELD()
             int precision;
+
             CH_FIELD()
             String lowText;
+
             CH_FIELD()
             String highText;
 

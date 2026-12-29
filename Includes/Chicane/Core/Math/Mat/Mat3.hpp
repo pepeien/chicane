@@ -23,6 +23,7 @@ namespace Chicane
 
             return result;
         }
+
         friend inline Vec3 operator*(const Mat3& inMatrix, const Vec3& inValue)
         {
             return Vec3(
@@ -34,7 +35,8 @@ namespace Chicane
 
     public:
         static constexpr inline const Mat<3, float> Zero = Mat<3, float>(0.0f);
-        static constexpr inline const Mat<3, float> One  = Mat<3, float>(1.0f);
+
+        static constexpr inline const Mat<3, float> One = Mat<3, float>(1.0f);
 
     public:
         template <typename... A>
@@ -51,6 +53,7 @@ namespace Chicane
 
             return column0.dot(column1.cross(column2));
         }
+
         inline Mat3 inverse() const
         {
             const Vec3  column0((*this)[0][0], (*this)[0][1], (*this)[0][2]);

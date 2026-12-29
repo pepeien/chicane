@@ -50,6 +50,7 @@ namespace Chicane
             CHICANE_CORE bool readValue(
                 lua_State* inState, int inIndex, const String& inTypeName, std::any& outValue, int& outConsumed
             );
+
             inline bool readValue(lua_State* inState, int inIndex, const String& inTypeName, std::any& outValue)
             {
                 int consumed = 1;

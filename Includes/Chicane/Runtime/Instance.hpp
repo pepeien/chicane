@@ -104,6 +104,7 @@ namespace Chicane
         {
             storeTool(inId, std::make_unique<T>());
         }
+
         Tool* getTool(const String& inId);
         const Tool* getTool(const String& inId) const;
 
@@ -128,6 +129,7 @@ namespace Chicane
 
             return std::static_pointer_cast<T>(scene);
         }
+
         template <class T, typename... Params>
         void setScene(Params... inParams)
         {
@@ -145,6 +147,7 @@ namespace Chicane
 
             m_scene.observable.next(getScene());
         }
+
         void setScene(std::shared_ptr<Scene> inScene)
         {
             if (!inScene || getScene() == inScene)
@@ -158,6 +161,7 @@ namespace Chicane
 
             m_scene.observable.next(getScene());
         }
+
         void pushScene(std::shared_ptr<Scene> inScene)
         {
             if (!inScene || getScene() == inScene)
@@ -175,6 +179,7 @@ namespace Chicane
 
             m_scene.observable.next(getScene());
         }
+
         void popScene()
         {
             if (m_scene.stack.empty())
@@ -194,6 +199,7 @@ namespace Chicane
 
             m_scene.observable.next(getScene());
         }
+
         InstanceSceneSubscription watchScene(
             InstanceSceneSubscription::NextCallback     inNext,
             InstanceSceneSubscription::ErrorCallback    inError    = nullptr,
@@ -213,6 +219,7 @@ namespace Chicane
 
             return std::static_pointer_cast<T>(view);
         }
+
         template <class T, typename... Params>
         void setView(Params... inParams)
         {
@@ -232,6 +239,7 @@ namespace Chicane
 
             m_grid.observable.next(getView());
         }
+
         InstanceViewSubscription watchView(
             InstanceViewSubscription::NextCallback     inNext,
             InstanceViewSubscription::ErrorCallback    inError    = nullptr,

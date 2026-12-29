@@ -22,6 +22,8 @@
 #include "Chicane/Renderer/Draw/Poly/3D/Flag.hpp"
 #include "Chicane/Renderer/Draw/Poly/3D/Instance.hpp"
 #include "Chicane/Renderer/Draw/Poly/Data.hpp"
+#include "Chicane/Renderer/Draw/Poly/Flags.hpp"
+#include "Chicane/Renderer/Draw/Texture/Flags.hpp"
 #include "Chicane/Renderer/Draw/Poly/Mode.hpp"
 #include "Chicane/Renderer/Draw/Poly/Topology.hpp"
 #include "Chicane/Renderer/Draw/Poly/Type.hpp"
@@ -660,6 +662,43 @@ namespace Chicane
             return findTexture(m_draw.fallbackTexture);
         }
 
+        void Instance::classifySceneInstance(DrawPoly3DInstance& outInstance, Draw::Id inPolyId)
+        {
+            outInstance.flags &= ~(DrawPoly3DFlag::Translucent | DrawPoly3DFlag::Mixed);
+
+            const DrawPoly& poly                = getPolyResource(DrawPolyType::e3D).getDraw(inPolyId);
+            bool            bVertexOpaque       = poly.has(DrawPolyFlags::OpaqueCoverage);
+            bool            bVertexTranslucent  = poly.has(DrawPolyFlags::TranslucentCoverage);
+            bool            bTextureOpaque      = true;
+            bool            bTextureTranslucent = false;
+
+            const Draw::Id opacityId = outInstance.textures[static_cast<std::uint8_t>(TextureMaterial::Opacity)];
+            const Draw::Id albedoId  = outInstance.textures[static_cast<std::uint8_t>(TextureMaterial::Albedo)];
+            if (opacityId > Draw::InvalidId)
+            {
+                const DrawTexture& texture = m_draw.textureResources.getDraw(opacityId);
+                bTextureOpaque             = texture.has(DrawTextureFlags::OpaqueMask);
+                bTextureTranslucent        = texture.has(DrawTextureFlags::TranslucentMask);
+            }
+            else if (albedoId > Draw::InvalidId)
+            {
+                const DrawTexture& texture = m_draw.textureResources.getDraw(albedoId);
+                bTextureOpaque             = texture.has(DrawTextureFlags::OpaqueAlpha);
+                bTextureTranslucent        = texture.has(DrawTextureFlags::TranslucentAlpha);
+            }
+
+            const bool bTranslucent = bVertexTranslucent || bTextureTranslucent;
+            const bool bOpaque      = bVertexOpaque && bTextureOpaque;
+            if (bTranslucent)
+            {
+                outInstance.flags |= DrawPoly3DFlag::Translucent;
+            }
+            if (bTranslucent && bOpaque)
+            {
+                outInstance.flags |= DrawPoly3DFlag::Mixed;
+            }
+        }
+
         void Instance::submitScene(const DrawPoly3DCommand& inCommand, const std::vector<ViewTargetCommand>& inViews)
         {
             CH_TRACER_SCOPE_SLICE("Renderer", "Instance", "Scene");
@@ -701,12 +740,17 @@ namespace Chicane
                             );
                         }
 
-                        frame.draw(resolvePolyId(mesh.model), instance);
+                        const Draw::Id polyId = resolvePolyId(mesh.model);
+                        classifySceneInstance(instance, polyId);
+                        frame.draw(polyId, instance);
                     }
 
                     for (const DrawPoly3DCommandPoly& poly : draw.command.polys)
                     {
-                        frame.draw(loadPoly(DrawPolyType::e3D, poly.data), poly.instance);
+                        DrawPoly3DInstance instance = poly.instance;
+                        const Draw::Id     polyId   = loadPoly(DrawPolyType::e3D, poly.data);
+                        classifySceneInstance(instance, polyId);
+                        frame.draw(polyId, instance);
                     }
 
                     if (hasFeature(RendererFeature::Traces))
@@ -715,11 +759,13 @@ namespace Chicane
                         if (!traces.empty())
                         {
                             DrawPoly3DCommandPoly poly;
-                            poly.data.mode      = DrawPolyMode::Line;
-                            poly.data.topology  = DrawPolyTopology::LineList;
-                            poly.data.vertices  = std::move(traces);
-                            poly.instance.flags = DrawPoly3DFlag::None;
-                            frame.draw(loadPoly(DrawPolyType::e3D, poly.data), poly.instance);
+                            poly.data.mode        = DrawPolyMode::Line;
+                            poly.data.topology    = DrawPolyTopology::LineList;
+                            poly.data.vertices    = std::move(traces);
+                            poly.instance.flags   = DrawPoly3DFlag::None;
+                            const Draw::Id polyId = loadPoly(DrawPolyType::e3D, poly.data);
+                            classifySceneInstance(poly.instance, polyId);
+                            frame.draw(polyId, poly.instance);
                         }
                     }
 
@@ -747,12 +793,17 @@ namespace Chicane
                     );
                 }
 
-                drawPoly(resolvePolyId(mesh.model), instance);
+                const Draw::Id polyId = resolvePolyId(mesh.model);
+                classifySceneInstance(instance, polyId);
+                drawPoly(polyId, instance);
             }
 
             for (const DrawPoly3DCommandPoly& poly : inCommand.polys)
             {
-                drawPoly(loadPoly(DrawPolyType::e3D, poly.data), poly.instance);
+                DrawPoly3DInstance instance = poly.instance;
+                const Draw::Id     polyId   = loadPoly(DrawPolyType::e3D, poly.data);
+                classifySceneInstance(instance, polyId);
+                drawPoly(polyId, instance);
             }
 
             if (!hasFeature(RendererFeature::Traces))
@@ -767,11 +818,13 @@ namespace Chicane
             }
 
             DrawPoly3DCommandPoly poly;
-            poly.data.mode      = DrawPolyMode::Line;
-            poly.data.topology  = DrawPolyTopology::LineList;
-            poly.data.vertices  = std::move(traces);
-            poly.instance.flags = DrawPoly3DFlag::None;
-            drawPoly(loadPoly(DrawPolyType::e3D, poly.data), poly.instance);
+            poly.data.mode        = DrawPolyMode::Line;
+            poly.data.topology    = DrawPolyTopology::LineList;
+            poly.data.vertices    = std::move(traces);
+            poly.instance.flags   = DrawPoly3DFlag::None;
+            const Draw::Id polyId = loadPoly(DrawPolyType::e3D, poly.data);
+            classifySceneInstance(poly.instance, polyId);
+            drawPoly(polyId, poly.instance);
         }
 
         void Instance::submitUI(const DrawPoly2DCommand& inCommand)

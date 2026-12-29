@@ -64,10 +64,12 @@ namespace Chicane
 
             // Lifecycle
             void init(const Settings& inSettings);
+
             void shutdown();
 
             // Render
             void render(const FrameSubmit& inSubmit = {});
+
             std::unique_ptr<Image> captureScreen();
 
             // Queue
@@ -96,16 +98,19 @@ namespace Chicane
             // Render
             Draw::Id findPoly(DrawPolyType inType, const Draw::Reference& inReference);
             Draw::Id loadPoly(DrawPolyType inType, const DrawPolyData& inData);
+
             template <typename T>
             inline void drawPoly(DrawPolyType inType, const Draw::Reference& inReference, const T& inInstance)
             {
                 drawPoly(findPoly(inType, inReference), inInstance);
             }
+
             template <typename T>
             inline void drawPoly(Draw::Id inId, const T& inInstance)
             {
                 getCurrentFrame().draw(inId, inInstance);
             }
+
             Draw::Id findGlyph(const Draw::Reference& inReference);
             Draw::Id loadGlyph(const DrawGlyphData& inData);
             Draw::Id findTexture(const Draw::Reference& inReference);
@@ -132,11 +137,13 @@ namespace Chicane
             void setFramesInFlight(std::uint32_t inValue);
             const ResourceBudget& getResourceBudget() const;
             void setResourceBudget(const ResourceBudget& inValue);
+
             template <typename Target = Layer, typename... Params>
             inline void addBackendLayer(const ListPush<Layer*>& inSettings, Params... inParams)
             {
                 m_backend->addLayer<Target>(inSettings, inParams...);
             }
+
             void removeBackendLayer(const String& inId);
 
         private:
@@ -152,6 +159,7 @@ namespace Chicane
             void present();
             Draw::Id resolvePolyId(const Draw::Reference& inReference);
             Draw::Id resolveTextureId(const Draw::Reference& inReference, bool bInShouldUseDefault);
+            void classifySceneInstance(DrawPoly3DInstance& outInstance, Draw::Id inPolyId);
             DrawPolyResource& getPolyResource(DrawPolyType inType);
 
         private:

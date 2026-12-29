@@ -76,6 +76,7 @@ namespace Chicane
             );
             RHI::BindGroup wrapDescriptorSet(vk::DescriptorSet inSet);
             RHI::CommandList* commandList();
+
             void setCommandBuffer(vk::CommandBuffer inCommandBuffer);
             VulkanBackend* backend() const { return m_backend; }
 

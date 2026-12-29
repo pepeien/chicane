@@ -40,8 +40,10 @@ namespace Chicane
             const DrawPoly& getDraw(const Draw::Reference& inReference);
             const DrawPoly& getDraw(Draw::Id inId);
             Draw::Id add(DrawPolyType inType, const DrawPolyData& inData);
+
             std::size_t getStableVertexCount() const { return m_stableVertexCount; }
             std::size_t getStableIndexCount() const { return m_stableIndexCount; }
+
             Draw::Id findGlyph(const Draw::Reference& inReference) const;
             Draw::Id addGlyph(const DrawGlyphData& inData);
             void reset();

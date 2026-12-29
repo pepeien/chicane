@@ -160,24 +160,34 @@ namespace Chicane
                 bindMeshPipeline(m_pipeline);
 
                 RHI::MeshPush push;
-                push.transparentPass = 0;
-                rhi->commands->pushConstants(&push, sizeof(push));
-                drawMeshes(inFrame.getSceneDraws());
-                push.transparentPass = 1;
-                rhi->commands->pushConstants(&push, sizeof(push));
-                drawMeshes(inFrame.getSceneDraws());
+                if (inFrame.hasOpaqueSceneDraws())
+                {
+                    push.transparentPass = 0;
+                    rhi->commands->pushConstants(&push, sizeof(push));
+                    drawMeshes(inFrame.getOpaqueSceneDraws());
+                }
+                if (inFrame.hasTransparentSceneDraws())
+                {
+                    push.transparentPass = 1;
+                    rhi->commands->pushConstants(&push, sizeof(push));
+                    drawMeshes(inFrame.getTransparentSceneDraws());
+                }
 
                 if (inFrame.hasIgnoreDepthDraws())
                 {
                     bindMeshPipeline(m_ignoreDepthPipeline);
-                    push.transparentPass = 0;
-                    rhi->commands->pushConstants(&push, sizeof(push));
-
-                    drawMeshes(inFrame.getIgnoreDepthDraws());
-                    push.transparentPass = 1;
-                    rhi->commands->pushConstants(&push, sizeof(push));
-
-                    drawMeshes(inFrame.getIgnoreDepthDraws());
+                    if (inFrame.hasOpaqueIgnoreDepthDraws())
+                    {
+                        push.transparentPass = 0;
+                        rhi->commands->pushConstants(&push, sizeof(push));
+                        drawMeshes(inFrame.getOpaqueIgnoreDepthDraws());
+                    }
+                    if (inFrame.hasTransparentIgnoreDepthDraws())
+                    {
+                        push.transparentPass = 1;
+                        rhi->commands->pushConstants(&push, sizeof(push));
+                        drawMeshes(inFrame.getTransparentIgnoreDepthDraws());
+                    }
                 }
             }
 

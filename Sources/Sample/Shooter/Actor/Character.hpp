@@ -28,11 +28,13 @@ protected:
 private:
     // Gamepad
     void onGamepadMotion(const Chicane::Input::GamepadMotionEvent& inEvent);
+
     // Mouse
     void onMouseMotion(const Chicane::Input::MouseMotionEvent& inEvent);
     void onLeftClick();
     void onRightClick();
     void onMoveKey(Chicane::Input::KeyboardButton inButton, bool bInIsHeld);
+
     // Actions
     void onShoot();
     void onLook(float inX, float inY);

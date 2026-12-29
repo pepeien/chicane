@@ -62,7 +62,9 @@ namespace Chicane
             Chicane::Box::Engine* getBox() const;
             void setInstance(Instance* inInstance);
             Instance* getInstance() const;
+
             void bindHost(const void* inInstance, const std::type_info& inType);
+
             template <typename T>
             void bindHost(const T* inInstance)
             {

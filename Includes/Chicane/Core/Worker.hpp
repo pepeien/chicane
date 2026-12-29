@@ -22,6 +22,7 @@ namespace Chicane
 
             return result;
         }
+
         static void sSubmit(Job inJob);
 
     public:

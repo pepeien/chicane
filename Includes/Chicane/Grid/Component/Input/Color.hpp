@@ -43,28 +43,40 @@ namespace Chicane
         public:
             CH_FUNCTION()
             void toggle();
+
             CH_FUNCTION()
             void open();
+
             CH_FUNCTION()
             void close();
+
             CH_FUNCTION()
             void commitHex();
+
             CH_FUNCTION()
             void commitHsl();
+
             CH_FUNCTION()
             void commitHsv();
+
             CH_FUNCTION()
             void commitRgb();
+
             CH_FUNCTION()
             void commitModel();
+
             CH_FUNCTION()
             void setRgbModel();
+
             CH_FUNCTION()
             void setRgbaModel();
+
             CH_FUNCTION()
             void setHsvModel();
+
             CH_FUNCTION()
             void pickPreset(String inHex);
+
             CH_FUNCTION()
             void addPreset();
 
@@ -87,62 +99,91 @@ namespace Chicane
         public:
             CH_FIELD()
             bool bIsHsl;
+
             CH_FIELD()
             bool bIsHsv;
+
             CH_FIELD()
             bool bIsRgb;
+
             CH_FIELD()
             bool bIsRgba;
+
             CH_FIELD()
             bool bIsOpen;
+
             CH_FIELD()
             String hex;
+
             CH_FIELD()
             String swatchHex;
+
             CH_FIELD()
             String vividHex;
+
             CH_FIELD()
             String grayHex;
+
             CH_FIELD()
             String toneHex;
+
             CH_FIELD()
             float hue;
+
             CH_FIELD()
             float saturation;
+
             CH_FIELD()
             float lightness;
+
             CH_FIELD()
             float brightness;
+
             CH_FIELD()
             float alpha;
+
             CH_FIELD()
             float red;
+
             CH_FIELD()
             float green;
+
             CH_FIELD()
             float blue;
+
             CH_FIELD()
             String model;
+
             CH_FIELD()
             std::vector<String> models;
+
             CH_FIELD()
             String openState;
+
             CH_FIELD()
             String rgbState;
+
             CH_FIELD()
             String rgbaState;
+
             CH_FIELD()
             String hsvState;
+
             CH_FIELD()
             float wheelCursorX;
+
             CH_FIELD()
             float wheelCursorY;
+
             CH_FIELD()
             float valueDim;
+
             CH_FIELD()
             float valueThumbY;
+
             CH_FIELD()
             float alphaUnit;
+
             CH_FIELD()
             std::vector<String> presets;
 

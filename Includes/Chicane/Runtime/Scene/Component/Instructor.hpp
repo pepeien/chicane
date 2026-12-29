@@ -43,24 +43,34 @@ namespace Chicane
     public:
         CH_FUNCTION()
         void setMoveScale(float inScale);
+
         CH_FUNCTION()
         void setCellSize(float inSize);
+
         CH_FUNCTION()
         void setAgentRadius(float inRadius);
+
         CH_FUNCTION()
         void setAcceptance(float inRadius);
+
         CH_FUNCTION()
         void addWaypoint(const Vec3& inPoint);
+
         CH_FUNCTION()
         void clearWaypoints();
+
         CH_FUNCTION()
         void moveTo(const Vec3& inPoint);
+
         CH_FUNCTION()
         void patrol();
+
         CH_FUNCTION()
         void idle();
+
         CH_FUNCTION()
         String getStateName() const;
+
         void collectPath(std::vector<Vec3>& outPoints) const;
         void addWaypoint(const String& inActorId);
         void moveTo(const String& inActorId);

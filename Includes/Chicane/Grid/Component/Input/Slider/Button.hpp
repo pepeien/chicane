@@ -43,10 +43,13 @@ namespace Chicane
         public:
             CH_FUNCTION()
             void setValue(float inValue);
+
             CH_FUNCTION()
             void decrement();
+
             CH_FUNCTION()
             void increment();
+
             CH_FUNCTION()
             void commitText();
 
@@ -64,18 +67,25 @@ namespace Chicane
         public:
             CH_FIELD()
             float value;
+
             CH_FIELD()
             float min;
+
             CH_FIELD()
             float max;
+
             CH_FIELD()
             float step;
+
             CH_FIELD()
             float percentage;
+
             CH_FIELD()
             int precision;
+
             CH_FIELD()
             String label;
+
             CH_FIELD()
             String valueText;
 

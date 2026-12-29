@@ -45,8 +45,10 @@ namespace Chicane
         public:
             CH_FUNCTION()
             void toggle();
+
             CH_FUNCTION()
             void check();
+
             CH_FUNCTION()
             void uncheck();
 
@@ -61,6 +63,7 @@ namespace Chicane
         public:
             CH_FIELD()
             bool bIsChecked;
+
             CH_FIELD()
             String checkState;
 

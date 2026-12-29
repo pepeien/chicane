@@ -30,8 +30,10 @@ namespace Chicane
     public:
         CH_FUNCTION()
         void load(const FileSystem::Path& inFilePath);
+
         CH_FUNCTION()
         void play();
+
         CH_FUNCTION()
         void stop();
 

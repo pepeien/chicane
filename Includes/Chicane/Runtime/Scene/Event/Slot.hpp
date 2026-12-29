@@ -10,7 +10,8 @@ namespace Chicane
     struct SceneEventSlot
     {
     public:
-        std::uint64_t                          token    = 0;
+        std::uint64_t                          token = 0;
+
         std::function<void(const SceneEvent&)> callback = {};
     };
 }

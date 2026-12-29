@@ -6,6 +6,94 @@ namespace Chicane
 {
     namespace Renderer
     {
+        static void accumulateOpacity(
+            float inOpacity, DrawTextureFlags& outFlags, DrawTextureFlags inOpaque, DrawTextureFlags inTranslucent
+        )
+        {
+            if (inOpacity >= 0.99f)
+            {
+                outFlags |= inOpaque;
+
+                return;
+            }
+
+            if (inOpacity >= 0.01f)
+            {
+                outFlags |= inTranslucent;
+            }
+        }
+
+        static void classifyTextureOpacity(DrawTexture& outDraw, const Image::Instance& inImage)
+        {
+            outDraw.flags = DrawTextureFlags::None;
+
+            if (!inImage || inImage->getWidth() <= 0 || inImage->getHeight() <= 0)
+            {
+                outDraw.flags = DrawTextureFlags::OpaqueAlpha | DrawTextureFlags::OpaqueMask;
+
+                return;
+            }
+
+            const int width    = inImage->getWidth();
+            const int height   = inImage->getHeight();
+            const int channels = std::max(1, inImage->getChannel());
+            const int count    = width * height;
+
+            if (inImage->isHdr())
+            {
+                const Image::FloatPixels pixels = inImage->getFloatPixels();
+                if (!pixels)
+                {
+                    outDraw.flags = DrawTextureFlags::OpaqueAlpha | DrawTextureFlags::OpaqueMask;
+
+                    return;
+                }
+
+                for (int index = 0; index < count; index++)
+                {
+                    const int   offset = index * channels;
+                    const float mask   = pixels[offset];
+                    const float alpha  = channels >= 4 ? pixels[offset + 3] : 1.0f;
+                    accumulateOpacity(
+                        alpha,
+                        outDraw.flags,
+                        DrawTextureFlags::OpaqueAlpha,
+                        DrawTextureFlags::TranslucentAlpha
+                    );
+                    accumulateOpacity(
+                        mask,
+                        outDraw.flags,
+                        DrawTextureFlags::OpaqueMask,
+                        DrawTextureFlags::TranslucentMask
+                    );
+                }
+
+                return;
+            }
+
+            const Image::Pixels pixels = inImage->getPixels();
+            if (!pixels)
+            {
+                outDraw.flags = DrawTextureFlags::OpaqueAlpha | DrawTextureFlags::OpaqueMask;
+
+                return;
+            }
+
+            for (int index = 0; index < count; index++)
+            {
+                const int   offset = index * channels;
+                const float mask   = static_cast<float>(pixels[offset]) / 255.0f;
+                const float alpha  = channels >= 4 ? static_cast<float>(pixels[offset + 3]) / 255.0f : 1.0f;
+                accumulateOpacity(
+                    alpha,
+                    outDraw.flags,
+                    DrawTextureFlags::OpaqueAlpha,
+                    DrawTextureFlags::TranslucentAlpha
+                );
+                accumulateOpacity(mask, outDraw.flags, DrawTextureFlags::OpaqueMask, DrawTextureFlags::TranslucentMask);
+            }
+        }
+
         static void populateDrawTexture(DrawTexture& outDraw, const DrawTextureData& inData)
         {
             outDraw.reference     = inData.reference;
@@ -21,6 +109,14 @@ namespace Chicane
             }
 
             const bool bMipsAndNotEmpty = static_cast<bool>(outDraw.mips && !outDraw.mips->isEmpty());
+
+            Image::Instance sample = inData.image;
+            if (!sample && bMipsAndNotEmpty)
+            {
+                outDraw.mips->ensureDecoded(0);
+                sample = outDraw.mips->decode(0);
+            }
+            classifyTextureOpacity(outDraw, sample);
 
             if (bMipsAndNotEmpty)
             {

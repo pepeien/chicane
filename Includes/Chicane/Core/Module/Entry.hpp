@@ -6,7 +6,8 @@ namespace Chicane
 {
     namespace Module
     {
-        using InitFn     = bool (*)();
+        using InitFn = bool (*)();
+
         using ShutdownFn = void (*)();
 
         struct CHICANE_CORE Entry

@@ -48,6 +48,7 @@ namespace Chicane
         public:
             CH_FIELD()
             String blend;
+
             CH_FIELD()
             String texture;
         };

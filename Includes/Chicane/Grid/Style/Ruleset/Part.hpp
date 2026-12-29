@@ -22,8 +22,9 @@ namespace Chicane
             ComponentStatus                   status   = ComponentStatus::None;
             std::vector<StyleSiblingSelector> siblings = {};
             String                            tag      = String::sEmpty();
-            String                            id       = String::sEmpty();
-            std::vector<String>               classes  = {};
+
+            String                            id      = String::sEmpty();
+            std::vector<String>               classes = {};
         };
     }
 }

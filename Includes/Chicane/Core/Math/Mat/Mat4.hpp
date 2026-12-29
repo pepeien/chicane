@@ -28,6 +28,7 @@ namespace Chicane
 
             return result;
         }
+
         friend inline Vec4 operator*(const Mat4& inMatrix, const Vec4& inValue)
         {
             return Vec4(
@@ -41,6 +42,7 @@ namespace Chicane
                     (inMatrix[3][3] * inValue.w)
             );
         }
+
         friend inline Vec3 operator*(const Mat4& inMatrix, const Vec3& inValue)
         {
             return Vec3(
@@ -76,6 +78,7 @@ namespace Chicane
         static Vec2 sToPosition(
             const Vec3& inWorldPosition, const Mat4& inView, const Mat4& inProjection, const Vec2& inViewport
         );
+
         static inline Mat4 sTranslate(const Vec3& inTranslation)
         {
             Mat4 result(1.0f);
@@ -85,6 +88,7 @@ namespace Chicane
 
             return result;
         }
+
         static inline Mat4 sScale(const Vec3& inScale)
         {
             Mat4 result(1.0f);
@@ -94,6 +98,7 @@ namespace Chicane
 
             return result;
         }
+
         static inline Mat4 sOrtho(float inLeft, float inRight, float inBottom, float inTop, float inNear, float inFar)
         {
             Mat4 result(1.0f);
@@ -106,6 +111,7 @@ namespace Chicane
 
             return result;
         }
+
         static inline Mat4 sPerspective(float inFieldOfView, float inAspect, float inNear, float inFar)
         {
             const float half = std::tan(inFieldOfView * 0.5f);
@@ -119,6 +125,7 @@ namespace Chicane
 
             return result;
         }
+
         static inline Mat4 sLookAt(const Vec3& inEye, const Vec3& inCenter, const Vec3& inUp)
         {
             const Vec3 forward = (inCenter - inEye).normalize();

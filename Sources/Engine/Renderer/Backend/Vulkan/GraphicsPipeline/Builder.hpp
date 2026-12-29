@@ -15,20 +15,32 @@ namespace Chicane
         public:
             inline VulkanGraphicsPipelineBuilder()
                 : m_vertexBindings({}),
+
                   m_vertexAttributes({}),
+
                   m_inputAssemby(vk::PipelineInputAssemblyStateCreateInfo()),
                   m_viewports({}),
+
                   m_scissors({}),
+
                   m_dynamicStates({}),
+
                   m_shaders({}),
+
                   m_multisample(vk::PipelineMultisampleStateCreateInfo()),
                   m_colorBlendings({}),
+
                   m_depthStencil(vk::PipelineDepthStencilStateCreateInfo()),
                   m_attachments({}),
+
                   m_subpassDepedencies({}),
+
                   m_subpasses({}),
+
                   m_descriptorSetLayouts({}),
+
                   m_pushConstants({}),
+
                   m_renderPass(nullptr)
             {}
 

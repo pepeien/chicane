@@ -56,8 +56,10 @@ namespace Chicane
         public:
             CH_FIELD()
             bool bIsLooping;
+
             CH_FIELD()
             String name;
+
             CH_FIELD()
             float duration;
 

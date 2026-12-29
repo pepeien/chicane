@@ -10,7 +10,7 @@ import Tonemap;
 [vk::binding(0, 0)] StructuredBuffer<PolyInstance2D> gComponents;
 [vk::binding(1, 0)] StructuredBuffer<float> gOutlines;
 [vk::binding(2, 0)] Sampler2D gBackdrop;
-[vk::binding(3, 0)] Sampler2D gViewTargets[8];
+[vk::binding(12, 0)] Sampler2D gViewTargets[8];
 
 struct ScreenPush
 {

@@ -181,6 +181,52 @@ namespace Chicane
             );
         }
 
+        bool Frame::hasOpaqueSceneDraws() const
+        {
+            return anyInstance3D(
+                [](const DrawPoly3DInstance& inInstance)
+                {
+                    return !inInstance.has(DrawPoly3DFlag::Foreground) &&
+                           !inInstance.has(DrawPoly3DFlag::IgnoreDepth) &&
+                           (!inInstance.has(DrawPoly3DFlag::Translucent) || inInstance.has(DrawPoly3DFlag::Mixed));
+                }
+            );
+        }
+
+        DrawPoly::List Frame::getOpaqueSceneDraws() const
+        {
+            return splitDraws(
+                [](const DrawPoly3DInstance& inInstance)
+                {
+                    return !inInstance.has(DrawPoly3DFlag::Foreground) &&
+                           !inInstance.has(DrawPoly3DFlag::IgnoreDepth) &&
+                           (!inInstance.has(DrawPoly3DFlag::Translucent) || inInstance.has(DrawPoly3DFlag::Mixed));
+                }
+            );
+        }
+
+        bool Frame::hasTransparentSceneDraws() const
+        {
+            return anyInstance3D(
+                [](const DrawPoly3DInstance& inInstance)
+                {
+                    return !inInstance.has(DrawPoly3DFlag::Foreground) &&
+                           !inInstance.has(DrawPoly3DFlag::IgnoreDepth) && inInstance.has(DrawPoly3DFlag::Translucent);
+                }
+            );
+        }
+
+        DrawPoly::List Frame::getTransparentSceneDraws() const
+        {
+            return splitDraws(
+                [](const DrawPoly3DInstance& inInstance)
+                {
+                    return !inInstance.has(DrawPoly3DFlag::Foreground) &&
+                           !inInstance.has(DrawPoly3DFlag::IgnoreDepth) && inInstance.has(DrawPoly3DFlag::Translucent);
+                }
+            );
+        }
+
         bool Frame::hasIgnoreDepthDraws() const
         {
             return anyInstance3D(
@@ -194,6 +240,50 @@ namespace Chicane
             return splitDraws(
                 [](const DrawPoly3DInstance& inInstance)
                 { return inInstance.has(DrawPoly3DFlag::IgnoreDepth) && !inInstance.has(DrawPoly3DFlag::Foreground); }
+            );
+        }
+
+        bool Frame::hasOpaqueIgnoreDepthDraws() const
+        {
+            return anyInstance3D(
+                [](const DrawPoly3DInstance& inInstance)
+                {
+                    return inInstance.has(DrawPoly3DFlag::IgnoreDepth) && !inInstance.has(DrawPoly3DFlag::Foreground) &&
+                           (!inInstance.has(DrawPoly3DFlag::Translucent) || inInstance.has(DrawPoly3DFlag::Mixed));
+                }
+            );
+        }
+
+        DrawPoly::List Frame::getOpaqueIgnoreDepthDraws() const
+        {
+            return splitDraws(
+                [](const DrawPoly3DInstance& inInstance)
+                {
+                    return inInstance.has(DrawPoly3DFlag::IgnoreDepth) && !inInstance.has(DrawPoly3DFlag::Foreground) &&
+                           (!inInstance.has(DrawPoly3DFlag::Translucent) || inInstance.has(DrawPoly3DFlag::Mixed));
+                }
+            );
+        }
+
+        bool Frame::hasTransparentIgnoreDepthDraws() const
+        {
+            return anyInstance3D(
+                [](const DrawPoly3DInstance& inInstance)
+                {
+                    return inInstance.has(DrawPoly3DFlag::IgnoreDepth) && !inInstance.has(DrawPoly3DFlag::Foreground) &&
+                           inInstance.has(DrawPoly3DFlag::Translucent);
+                }
+            );
+        }
+
+        DrawPoly::List Frame::getTransparentIgnoreDepthDraws() const
+        {
+            return splitDraws(
+                [](const DrawPoly3DInstance& inInstance)
+                {
+                    return inInstance.has(DrawPoly3DFlag::IgnoreDepth) && !inInstance.has(DrawPoly3DFlag::Foreground) &&
+                           inInstance.has(DrawPoly3DFlag::Translucent);
+                }
             );
         }
 

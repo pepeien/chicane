@@ -32,6 +32,7 @@ namespace Chicane
         public:
             bool load(const FileSystem::Path& inPath);
             bool callGlobal(const String& inName, const std::vector<String>& inArgs = {});
+
             bool isBound() const;
             void tick(float inDelta);
             void setOnLoad(int inRef);

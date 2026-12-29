@@ -47,8 +47,10 @@ namespace Chicane
             // Lifecycle
             void onInit() override;
             void onShutdown() override;
+
             // Event
             void onLoad(const DrawTextureResource& inResources) override;
+
             // Render
             void onBeginRender() override;
             void onRender(const Frame& inFrame) override;
@@ -58,15 +60,19 @@ namespace Chicane
             // Layer
             Viewport getGLViewport(Layer* inLayer) const;
             void useViewport(Layer* inLayer) const;
+
             // Program
             void useProgram(std::uint32_t inId) const;
             void destroyProgram(std::uint32_t inId) const;
+
             // Shader
             std::uint32_t initShader(const Shader::List& inShaders) const;
+
             // Vertex Array
             std::uint32_t initVertexArray(std::uint32_t inCount) const;
             void bindVertexArray(std::uint32_t inId) const;
             void destroyVertexArray(std::uint32_t& inId) const;
+
             // Function
             void enableDepth(const Depth& inSettings) const;
             void disableDepth() const;
@@ -74,8 +80,10 @@ namespace Chicane
             void disableCulling() const;
             void enableBlending(const Blending& inSettings) const;
             void disableBlending() const;
+
             // Draw
             void drawPolyArrays(const DrawPoly& inSettings, std::uint32_t inVertexArrayId) const;
+
             // Target
             void bindTarget() const;
             std::uint32_t getTargetColor() const;
@@ -111,17 +119,21 @@ namespace Chicane
             void wrapTargetImages();
             void fillRhiFrame(const Frame& inFrame);
             void destroyRhiResources();
+
             // GPU timing
             void buildGpuQueries();
             void destroyGpuQueries();
             void beginGpuQuery();
             void endGpuQuery();
             void resolveGpuQuery(std::uint32_t inSlot);
+
             // Frame
             void buildFrames();
             void destroyFrames();
+
             // Layer
             void buildLayers();
+
             // Function
             std::uint16_t toGLDepthCompare(DepthCompare inValue) const;
             std::uint16_t toGLFrontFace(CullingFrontFace inValue) const;
@@ -161,10 +173,11 @@ namespace Chicane
             RHI::Image                                              m_sceneDepth;
             RHI::Image                                              m_presentColor;
             RHI::Frame                                              m_rhiFrame;
+
             // GPU timing
-            GpuQueries                                              m_gpuQueries;
-            std::vector<bool>                                       m_gpuQueryPending;
-            std::uint32_t                                           m_gpuQueryWrite;
+            GpuQueries        m_gpuQueries;
+            std::vector<bool> m_gpuQueryPending;
+            std::uint32_t     m_gpuQueryWrite;
         };
     }
 }

@@ -48,6 +48,7 @@ namespace Chicane
         public:
             CH_FIELD()
             String src;
+
             CH_FIELD()
             float playbackRate;
 

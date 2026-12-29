@@ -24,6 +24,12 @@ namespace Chicane
         case Renderer::DrawPoly3DFlag::IgnoreDepth:
             return "IgnoreDepth";
 
+        case Renderer::DrawPoly3DFlag::Translucent:
+            return "Translucent";
+
+        case Renderer::DrawPoly3DFlag::Mixed:
+            return "Mixed";
+
         default:
             return "";
         }

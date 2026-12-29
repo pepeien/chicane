@@ -69,18 +69,25 @@ namespace Editor
     public:
         CH_FIELD()
         ExplorerItemKind kind;
+
         CH_FIELD()
         Chicane::String typeClass;
+
         CH_FIELD()
         Chicane::String dragClass;
+
         CH_FIELD()
         Chicane::String ghostClass;
+
         CH_FIELD()
         Chicane::String selectionState;
+
         CH_FIELD()
         Chicane::String itemName;
+
         CH_FIELD()
         Chicane::String itemPath;
+
         CH_FIELD()
         std::function<void()> onClick;
 

@@ -196,8 +196,10 @@ namespace Chicane
             // Properties
             CH_FUNCTION()
             String getClassName() const;
+
             CH_FUNCTION()
             void setClassName(const String& inValue);
+
             CH_FUNCTION()
             void addClassName(const String& inValue);
 
@@ -229,11 +231,13 @@ namespace Chicane
             ClassList& getClassList();
             const ClassList& getClassList() const;
             void setClassList(const ClassList& inValue);
+
             template <typename T, typename... Args>
             inline void addClassName(T inFirst, Args... inRest)
             {
                 classList.add(inFirst, inRest...);
             }
+
             // Directive
             void refreshDirectives();
             void runDirective(const String& inKey, const String& inValue);
@@ -356,6 +360,7 @@ namespace Chicane
 
             // Properties
             void onClassListChanged();
+
             template <typename T>
             inline void import()
             {
@@ -363,6 +368,7 @@ namespace Chicane
 
                 import(typeid(T));
             }
+
             void import(std::type_index inType);
 
             // Lifecycle

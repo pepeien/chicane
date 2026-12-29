@@ -54,39 +54,53 @@ namespace Chicane
         public:
             CH_FUNCTION()
             bool toggle(const String& inValue);
+
             CH_FUNCTION()
             bool toggle(const String& inValue, bool bInForce);
+
             CH_FUNCTION()
             bool contains(const String& inValue) const;
+
             CH_FUNCTION()
             bool replace(const String& inOld, const String& inNew);
+
             bool isEmpty() const;
+
             CH_FUNCTION()
             void add(const String& inValue);
+
             template <typename T, typename... Args>
             inline void add(T inFirst, Args... inRest)
             {
                 add(String(inFirst));
                 (add(String(inRest)), ...);
             }
+
             CH_FUNCTION()
             void remove(const String& inValue);
+
             template <typename T, typename... Args>
             inline void remove(T inFirst, Args... inRest)
             {
                 remove(String(inFirst));
                 (remove(String(inRest)), ...);
             }
+
             CH_FUNCTION()
             String item(std::size_t inIndex) const;
+
             CH_FUNCTION()
             std::size_t length() const;
+
             CH_FUNCTION()
             String value() const;
+
             CH_FUNCTION()
             void setValue(const String& inValue);
+
             CH_FUNCTION()
             String toString() const;
+
             std::size_t size() const;
             Iterator begin();
             Iterator end();

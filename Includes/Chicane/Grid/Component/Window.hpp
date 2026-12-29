@@ -106,6 +106,7 @@ namespace Chicane
             // Flags
             CH_FIELD()
             bool bIsVisible;
+
             CH_FIELD()
             bool bHasTitle;
 

@@ -14,6 +14,7 @@ namespace Chicane
 
     public:
         static inline Time sZero() { return Time(Clock::duration::zero()); }
+
         static inline Time sNow() { return Time(); }
 
         static float sMiliseconds(Clock::duration inDuration);
@@ -29,6 +30,7 @@ namespace Chicane
     public:
         Time(const Clock::duration& inDuration);
         Time(const Point& inDuration);
+
         Time();
 
     public:

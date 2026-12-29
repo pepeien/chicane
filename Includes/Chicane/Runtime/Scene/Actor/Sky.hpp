@@ -17,6 +17,7 @@ namespace Chicane
     public:
         // Tag
         static constexpr inline const char* TAG_ID = "ASky";
+
         // Attributes
         static constexpr inline const char* SKY_ATTRIBUTE_NAME       = "sky";
         static constexpr inline const char* INTENSITY_ATTRIBUTE_NAME = "intensity";
@@ -55,6 +56,7 @@ namespace Chicane
         // Light
         CH_FIELD()
         float intensity;
+
         CH_FIELD()
         float exposure;
 

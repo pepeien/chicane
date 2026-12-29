@@ -6,6 +6,7 @@
 
 #include "Chicane/Renderer.hpp"
 #include "Chicane/Renderer/Draw.hpp"
+#include "Chicane/Renderer/Draw/Poly/Flags.hpp"
 #include "Chicane/Renderer/Draw/Poly/Mode.hpp"
 #include "Chicane/Renderer/Draw/Poly/Topology.hpp"
 #include "Chicane/Renderer/Draw/Poly/Type.hpp"
@@ -24,12 +25,13 @@ namespace Chicane
             static inline const DrawPoly& sEmpty()
             {
                 static const DrawPoly result;
-
                 return result;
             }
 
         public:
             bool isLineList() const { return topology == DrawPolyTopology::LineList || indexCount == 0; }
+
+            bool has(DrawPolyFlags inFlag) const { return Renderer::has(flags, inFlag); }
 
         public:
             DrawPolyMode     mode          = DrawPolyMode::Fill;
@@ -40,6 +42,7 @@ namespace Chicane
             std::uint32_t    indexCount    = 0U;
             std::uint32_t    instanceStart = 0U;
             std::uint32_t    instanceCount = 0U;
+            DrawPolyFlags    flags         = DrawPolyFlags::OpaqueCoverage;
         };
     }
 }

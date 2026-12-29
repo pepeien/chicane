@@ -35,18 +35,25 @@ namespace Editor
     public:
         CH_FUNCTION()
         bool hasSubmenu() const;
+
         CH_FUNCTION()
         bool showChevron() const;
+
         CH_FUNCTION()
         bool hasShortcut() const;
+
         CH_FUNCTION()
         bool isChecked() const;
+
         CH_FUNCTION()
         void onActivate();
+
         CH_FUNCTION()
         void toggle();
+
         CH_FUNCTION()
         void open();
+
         CH_FUNCTION()
         void close();
 

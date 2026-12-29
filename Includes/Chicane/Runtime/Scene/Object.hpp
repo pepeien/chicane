@@ -62,50 +62,73 @@ namespace Chicane
     public:
         CH_FUNCTION()
         bool canTick() const;
+
         CH_FUNCTION()
         bool isTransient() const;
+
         CH_FUNCTION()
         bool isNative() const;
+
         CH_FUNCTION()
         bool isAttached() const;
+
         CH_FUNCTION()
         bool isDescendantOf(const Object* inAncestor) const;
+
         bool applySerializedField(const String& inName, const String& inValue);
         using SpatialTransform::setRelativeTranslation;
+
         CH_FUNCTION()
         const String& getId() const;
+
         CH_FUNCTION()
         void setId(const String& inId);
+
         CH_FUNCTION()
         String getTypeName() const;
+
         ObjectOrigin getOrigin() const;
         void setOrigin(ObjectOrigin inOrigin);
+
         CH_FUNCTION()
         Object* getParent() const;
+
         CH_FUNCTION()
         const std::vector<Object*>& getAttachments() const;
+
         CH_FUNCTION()
         void attachTo(Object* inParent);
+
         CH_FUNCTION()
         void detach();
+
         CH_FUNCTION()
         const Vec3& getTranslation() const;
+
         CH_FUNCTION()
         void setTranslation(const Vec3& inValue);
+
         CH_FUNCTION()
         void setRelativeTranslation(const Vec3& inValue);
+
         CH_FUNCTION()
         void lookAt(const Vec3& inTarget);
+
         CH_FUNCTION()
         void emit(const String& inName, const String& inData, float inMinRange, float inMaxRange);
+
         CH_FUNCTION()
         const Vec3& getCenter() const;
+
         CH_FUNCTION()
         const Vec3& getTop() const;
+
         CH_FUNCTION()
         const Vec3& getBottom() const;
+
         CH_FUNCTION()
         const Vec3& getSize() const;
+
         std::uint64_t listen(const String& inName, std::function<void(const SceneEvent&)> inCallback);
         void unlisten(std::uint64_t inToken);
         void setCanTick(bool bInCanTick);

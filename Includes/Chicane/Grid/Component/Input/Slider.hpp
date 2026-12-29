@@ -52,12 +52,16 @@ namespace Chicane
         public:
             CH_FIELD()
             float value;
+
             CH_FIELD()
             float min;
+
             CH_FIELD()
             float max;
+
             CH_FIELD()
             float step;
+
             CH_FIELD()
             float percentage;
 

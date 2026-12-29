@@ -15,9 +15,11 @@ namespace Chicane
         {
         public:
             Vec4                                   splits = Vec4::sZero();
-            Vec4                                   info   = Vec4::sZero();
 
-            std::array<SceneLight, MAX_LIGHTS>     lights      = {};
+            Vec4                                   info = Vec4::sZero();
+
+            std::array<SceneLight, MAX_LIGHTS>     lights = {};
+
             std::array<Mat4, SHADOW_CASCADE_COUNT> views       = {};
             std::array<Mat4, SHADOW_CASCADE_COUNT> projections = {};
         };

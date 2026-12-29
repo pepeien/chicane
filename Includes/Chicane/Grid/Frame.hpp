@@ -34,6 +34,7 @@ namespace Chicane
             void retireDisplay(NodeId inId);
 
             std::uint32_t size() const;
+
             bool alive(NodeId inId) const;
 
             template <typename Fn>

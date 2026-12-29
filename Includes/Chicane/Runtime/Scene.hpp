@@ -61,15 +61,19 @@ namespace Chicane
 
     public:
         inline virtual void onLoad() { return; }
+
         inline virtual void onUnload() { return; }
+
         inline virtual void onTick(float inDeltaTime) { return; }
 
     public:
         // Lifecycle
         bool isLoaded() const;
         bool ownsObjects() const;
+
         // Actors
         bool hasActors() const;
+
         template <class T>
         inline bool hasActors() const
         {
@@ -77,14 +81,18 @@ namespace Chicane
 
             return found != m_actors.items.end() && !found->second.empty();
         }
+
         bool hasActor(const String& inId) const;
+
         template <class T>
         inline bool hasActor(const String& inId) const
         {
             return getActor<T>(inId) != nullptr;
         }
+
         // Components
         bool hasComponents() const;
+
         template <class T>
         inline bool hasComponents() const
         {
@@ -92,8 +100,10 @@ namespace Chicane
 
             return found != m_components.items.end() && !found->second.empty();
         }
+
         // Objects
         bool hasObject(const String& inId) const;
+
         // Helper
         inline bool trace(
             SceneTraceRequest& outRequest, const Vec2& inLocation, const Bounds2D& inViewport, const CView* inView
@@ -135,6 +145,7 @@ namespace Chicane
 
             return outRequest.isValid();
         }
+
         template <typename T = Object>
         inline bool trace(
             SceneTraceResponse&               outResponse,
@@ -152,6 +163,7 @@ namespace Chicane
 
             return true;
         }
+
         template <typename T = Object>
         inline bool trace(
             SceneTraceResponse&               outResponse,
@@ -171,6 +183,7 @@ namespace Chicane
 
             return true;
         }
+
         template <typename T = Object>
         inline bool traceMulti(
             std::vector<SceneTraceResponse>&  outResponses,
@@ -188,6 +201,7 @@ namespace Chicane
 
             return traceMulti<T>(outResponses, request, inIgnored);
         }
+
         template <typename T = Object>
         inline bool traceMulti(
             std::vector<SceneTraceResponse>&  outResponses,
@@ -328,16 +342,19 @@ namespace Chicane
 
             return true;
         }
+
         Instance* getInstance() const;
         void setInstance(Instance* inInstance);
         void setDirector(const String& inTypeName);
         void syncTrackDirector();
         Director* getDirector() const;
+
         template <class T>
         inline T* getDirector() const
         {
             return dynamic_cast<T*>(m_runtime.director.get());
         }
+
         void load();
         void unload();
         void tick(float inDeltaTime);
@@ -374,6 +391,7 @@ namespace Chicane
         Actor* adoptActor(Actor* inActor);
         Component* adoptComponent(Component* inComponent);
         std::vector<Actor*> getActors() const;
+
         template <class T>
         inline std::vector<T*> getActors() const
         {
@@ -394,6 +412,7 @@ namespace Chicane
 
             return result;
         }
+
         template <class T, class Function>
         inline void forEachActor(Function&& inFunction) const
         {
@@ -411,17 +430,21 @@ namespace Chicane
                 }
             }
         }
+
         Actor* getActor(const String& inId) const;
+
         template <class T>
         inline T* getActor(const String& inId) const
         {
             return dynamic_cast<T*>(getActor(inId));
         }
+
         template <class T = Actor, typename... Params>
         inline T* createActor(Params... inParams)
         {
             return static_cast<T*>(adoptActor(new T(inParams...)));
         }
+
         void removeActor(Actor* inActor);
         SceneActorsSubscription watchActors(
             SceneActorsSubscription::NextCallback     inNext,
@@ -429,6 +452,7 @@ namespace Chicane
             SceneActorsSubscription::CompleteCallback inComplete = nullptr
         );
         std::vector<Component*> getComponents() const;
+
         template <class T>
         inline std::vector<T*> getComponents() const
         {
@@ -449,12 +473,15 @@ namespace Chicane
 
             return result;
         }
+
         Component* getComponent(const String& inId) const;
+
         template <class T>
         inline T* getComponent(const String& inId) const
         {
             return dynamic_cast<T*>(getComponent(inId));
         }
+
         template <class T>
         inline std::vector<T*> getActiveComponents() const
         {
@@ -480,11 +507,13 @@ namespace Chicane
 
             return result;
         }
+
         template <class T = Component, typename... Params>
         inline T* createComponent(Params... inParams)
         {
             return static_cast<T*>(adoptComponent(new T(inParams...)));
         }
+
         void removeComponent(Component* inComponent);
         SceneComponentsSubscription watchComponents(
             SceneComponentsSubscription::NextCallback     inNext,
@@ -493,6 +522,7 @@ namespace Chicane
         );
         Object* getObject(const String& inId) const;
         void setObjectId(Object* inObject, const String& inId);
+
         template <typename T = Actor>
         inline std::size_t getActorCount() const
         {
@@ -509,6 +539,7 @@ namespace Chicane
 
             return found->second.size();
         }
+
         template <typename T = Component>
         inline std::size_t getComponentCount() const
         {
@@ -525,6 +556,7 @@ namespace Chicane
 
             return found->second.size();
         }
+
         template <class Function>
         inline void forEachInFrustum(const ViewFrustum& inFrustum, Function&& inFunction) const
         {

@@ -15,7 +15,8 @@ namespace Editor
     {
     public:
         // Attributes
-        static constexpr inline const char* LABEL_ATTRIBUTE_NAME    = "label";
+        static constexpr inline const char* LABEL_ATTRIBUTE_NAME = "label";
+
         // Values
         static constexpr inline const char* VISILITY_STATUS_HIDDEN  = "hidden";
         static constexpr inline const char* VISILITY_STATUS_VISIBLE = "visible";
@@ -37,6 +38,7 @@ namespace Editor
     public:
         CH_FIELD()
         Chicane::String contentVisibility;
+
         CH_FIELD()
         Chicane::String label;
     };
