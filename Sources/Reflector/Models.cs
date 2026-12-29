@@ -1,7 +1,18 @@
 namespace Reflector
 {
-    record EnumeratorModel(string Name, int Value);
-    record EnumModel(string Name, List<EnumeratorModel> Enumerators);
+    record EnumeratorModel(string Name, int Value, string Alias = "")
+    {
+        public string Label(bool isAutomatic)
+        {
+            if (isAutomatic || string.IsNullOrWhiteSpace(Alias))
+            {
+                return Name;
+            }
+
+            return Alias;
+        }
+    }
+    record EnumModel(string Name, List<EnumeratorModel> Enumerators, bool IsAutomatic = true, bool IsFlags = false);
     record ConstructorModel(List<string> ParamTypes);
     record PropertyModel(
         List<string> Names,

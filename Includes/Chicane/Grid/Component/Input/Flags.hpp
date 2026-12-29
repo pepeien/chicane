@@ -4,11 +4,13 @@
 
 #include "Chicane/Core/String.hpp"
 #include "Chicane/Grid.hpp"
+#include "Chicane/Core/Reflection.hpp"
 
 namespace Chicane
 {
     namespace Grid
     {
+        CH_ENUM(Flags)
         enum class InputFlags : std::uint8_t
         {
             None   = 0,

@@ -3,11 +3,13 @@
 #include <vector>
 
 #include "Chicane/Box.hpp"
+#include "Chicane/Core/Reflection.hpp"
 
 namespace Chicane
 {
     namespace Box
     {
+        CH_ENUM()
         enum class AssetType : std::uint8_t
         {
             Undefined, // N/A

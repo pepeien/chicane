@@ -3,6 +3,7 @@
 #include <cstdint>
 
 #include "Chicane/Screech.hpp"
+#include "Chicane/Core/Reflection.hpp"
 #include "Chicane/Core/String.hpp"
 
 namespace Chicane
@@ -10,6 +11,7 @@ namespace Chicane
     namespace Screech
     {
         // Extracted from `miniaudio/ma_backend`
+        CH_ENUM()
         enum class SoundVendor : std::uint8_t
         {
             WASAPI,

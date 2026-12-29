@@ -4,12 +4,14 @@
 
 #include "Chicane/Screech.hpp"
 #include "Chicane/Core/String.hpp"
+#include "Chicane/Core/Reflection.hpp"
 
 namespace Chicane
 {
     namespace Screech
     {
         // Extracted from `miniaudio/_ma_channel_position`
+        CH_ENUM()
         enum class SoundChannel : std::uint8_t
         {
             None             = 0,
@@ -64,9 +66,8 @@ namespace Chicane
             Aux29            = 49,
             Aux30            = 50,
             Aux31            = 51,
-            Left             = FrontLeft,
-            Right            = FrontRight,
-            Count            = (Aux31 + 1)
+
+            Count = (Aux31 + 1)
         };
     }
 

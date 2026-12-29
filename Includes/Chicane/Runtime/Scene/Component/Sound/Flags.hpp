@@ -4,9 +4,12 @@
 
 #include "Chicane/Core/String.hpp"
 #include "Chicane/Runtime.hpp"
+#include "Chicane/Core/Reflection.hpp"
 
 namespace Chicane
 {
+
+    CH_ENUM(Flags)
 
     enum class SoundComponentFlags : std::uint8_t
     {

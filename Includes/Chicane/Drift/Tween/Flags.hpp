@@ -4,11 +4,13 @@
 
 #include "Chicane/Core/String.hpp"
 #include "Chicane/Drift.hpp"
+#include "Chicane/Core/Reflection.hpp"
 
 namespace Chicane
 {
     namespace Drift
     {
+        CH_ENUM(Flags)
         enum class TweenFlags : std::uint8_t
         {
             None     = 0,

@@ -4,11 +4,13 @@
 
 #include "Chicane/Renderer.hpp"
 #include "Chicane/Core/String.hpp"
+#include "Chicane/Core/Reflection.hpp"
 
 namespace Chicane
 {
     namespace Renderer
     {
+        CH_ENUM(Flags)
         enum class DrawPoly3DFlag : std::uint32_t
         {
             None        = 0,

@@ -16,4 +16,6 @@ namespace Editor
     };
 
     Chicane::String toString(Editor::GizmoType inValue);
+
+    Chicane::String toString(GizmoType inValue);
 }

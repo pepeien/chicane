@@ -1,4 +1,4 @@
-#include "Chicane/Grid/Style/Alignment.hpp"
+#include "Chicane/Grid/Style/Alignment.reflected.hpp"
 
 #include "Chicane/Grid/Style.hpp"
 
@@ -24,21 +24,4 @@ namespace Chicane
         }
     }
 
-    String toString(Grid::StyleAlignment inValue)
-    {
-        switch (inValue)
-        {
-        case Grid::StyleAlignment::Start:
-            return "Start";
-
-        case Grid::StyleAlignment::Center:
-            return "Center";
-
-        case Grid::StyleAlignment::End:
-            return "End";
-
-        default:
-            return "";
-        }
-    }
 }

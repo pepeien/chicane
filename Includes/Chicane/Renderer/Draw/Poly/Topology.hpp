@@ -4,11 +4,13 @@
 
 #include "Chicane/Core/String.hpp"
 #include "Chicane/Renderer.hpp"
+#include "Chicane/Core/Reflection.hpp"
 
 namespace Chicane
 {
     namespace Renderer
     {
+        CH_ENUM()
         enum class DrawPolyTopology : std::uint8_t
         {
             PointList,

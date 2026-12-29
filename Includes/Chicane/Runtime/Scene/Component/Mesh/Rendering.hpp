@@ -8,7 +8,7 @@
 
 namespace Chicane
 {
-    CH_ENUM()
+    CH_ENUM(Flags)
     enum class MeshRendering : std::uint8_t
     {
         None           = 0,

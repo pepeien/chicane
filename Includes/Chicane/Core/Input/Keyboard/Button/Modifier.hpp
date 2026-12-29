@@ -2,12 +2,14 @@
 
 #include "Chicane/Core.hpp"
 #include "Chicane/Core/String.hpp"
+#include "Chicane/Core/Reflection.hpp"
 
 namespace Chicane
 {
     namespace Input
     {
         // Extracted from `SDL3/SDL_Keymod`
+        CH_ENUM(Flags)
         enum class KeyboardButtonModifier
         {
             None       = 0x0000u,                  /**< no modifier is applicable. */

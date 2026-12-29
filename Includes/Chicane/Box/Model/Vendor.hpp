@@ -1,11 +1,13 @@
 #pragma once
 
 #include "Chicane/Box.hpp"
+#include "Chicane/Core/Reflection.hpp"
 
 namespace Chicane
 {
     namespace Box
     {
+        CH_ENUM()
         enum class ModelVendor : std::uint8_t
         {
             Undefined, // N/A

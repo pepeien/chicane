@@ -4,11 +4,13 @@
 
 #include "Chicane/Grid.hpp"
 #include "Chicane/Core/String.hpp"
+#include "Chicane/Core/Reflection.hpp"
 
 namespace Chicane
 {
     namespace Grid
     {
+        CH_ENUM()
         enum class StyleDisplay : std::uint8_t
         {
             Flex,   // Same as `Block` plus enables flex capabilities

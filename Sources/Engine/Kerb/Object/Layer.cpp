@@ -1,7 +1,4 @@
-#include "Chicane/Kerb/Object/Layer.hpp"
 #include "Chicane/Kerb/Object/Layer.reflected.hpp"
-
-#include <string>
 
 namespace Chicane
 {
@@ -110,61 +107,6 @@ namespace Chicane
         void setObjectLayerPairCallback(std::function<void(ObjectLayer, ObjectLayer, bool)> inCallback)
         {
             g_pairCallback = std::move(inCallback);
-        }
-    }
-}
-
-namespace Chicane
-{
-    String toString(Kerb::ObjectLayer inValue)
-    {
-        switch (inValue)
-        {
-        case Kerb::ObjectLayer::NonMoving:
-            return "NonMoving";
-
-        case Kerb::ObjectLayer::Moving:
-            return "Moving";
-
-        case Kerb::ObjectLayer::Pawn:
-            return "Pawn";
-
-        case Kerb::ObjectLayer::PhysicsBody:
-            return "PhysicsBody";
-
-        case Kerb::ObjectLayer::Projectile:
-            return "Projectile";
-
-        case Kerb::ObjectLayer::Trigger:
-            return "Trigger";
-
-        case Kerb::ObjectLayer::Debris:
-            return "Debris";
-
-        case Kerb::ObjectLayer::NoCollision:
-            return "NoCollision";
-
-        default:
-            if (Kerb::isCustomLayer(inValue))
-            {
-                const int index = static_cast<int>(inValue) - static_cast<int>(Kerb::ObjectLayer::Custom_0);
-
-                return String("Custom_") + String(std::to_string(index));
-            }
-
-            break;
-        }
-
-        switch (inValue)
-        {
-        case Kerb::ObjectLayer::Count:
-            return "Count";
-
-        case Kerb::ObjectLayer::Auto:
-            return "Auto";
-
-        default:
-            return "";
         }
     }
 }

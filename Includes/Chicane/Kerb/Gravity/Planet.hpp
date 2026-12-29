@@ -4,11 +4,13 @@
 
 #include "Chicane/Core/String.hpp"
 #include "Chicane/Kerb.hpp"
+#include "Chicane/Core/Reflection.hpp"
 
 namespace Chicane
 {
     namespace Kerb
     {
+        CH_ENUM()
         enum class Planet : std::uint8_t
         {
             Mercury,

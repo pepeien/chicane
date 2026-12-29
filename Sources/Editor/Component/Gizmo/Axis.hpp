@@ -26,4 +26,6 @@ namespace Editor
     {
         return inAxis == GizmoAxis::XY || inAxis == GizmoAxis::XZ || inAxis == GizmoAxis::YZ;
     }
+
+    Chicane::String toString(GizmoAxis inValue);
 }

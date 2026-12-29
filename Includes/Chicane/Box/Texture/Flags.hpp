@@ -4,11 +4,13 @@
 
 #include "Chicane/Box.hpp"
 #include "Chicane/Core/String.hpp"
+#include "Chicane/Core/Reflection.hpp"
 
 namespace Chicane
 {
     namespace Box
     {
+        CH_ENUM(Flags)
         enum class TextureFlags : std::uint8_t
         {
             None   = 0,

@@ -10,5 +10,6 @@ namespace Chicane
     public:
         String name  = "";
         int    value = 0;
+        String alias = "";
     };
 }

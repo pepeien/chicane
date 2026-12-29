@@ -4,11 +4,13 @@
 
 #include "Chicane/Core/String.hpp"
 #include "Chicane/Renderer.hpp"
+#include "Chicane/Core/Reflection.hpp"
 
 namespace Chicane
 {
     namespace Renderer
     {
+        CH_ENUM(Flags)
         enum class BackendFlags : std::uint8_t
         {
             None        = 0,

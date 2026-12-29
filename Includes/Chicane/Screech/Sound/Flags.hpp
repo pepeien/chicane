@@ -4,12 +4,14 @@
 
 #include "Chicane/Screech.hpp"
 #include "Chicane/Core/String.hpp"
+#include "Chicane/Core/Reflection.hpp"
 
 namespace Chicane
 {
     namespace Screech
     {
         // Extracted from `miniaudio/ma_sound_flags`
+        CH_ENUM(Flags)
         enum class SoundFlag : std::uint16_t
         {
             /* Resource manager flags. */

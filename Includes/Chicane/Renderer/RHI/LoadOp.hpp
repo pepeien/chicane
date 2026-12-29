@@ -4,6 +4,7 @@
 
 #include "Chicane/Core/String.hpp"
 #include "Chicane/Renderer.hpp"
+#include "Chicane/Core/Reflection.hpp"
 
 namespace Chicane
 {
@@ -11,6 +12,7 @@ namespace Chicane
     {
         namespace RHI
         {
+            CH_ENUM()
             enum class LoadOp : std::uint8_t
             {
                 Load,

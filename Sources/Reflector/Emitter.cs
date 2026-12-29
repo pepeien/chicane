@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Text;
 
 namespace Reflector
@@ -83,7 +84,8 @@ namespace Reflector
             {
                 sb.AppendLine($"\t\t\t{{");
                 sb.AppendLine($"\t\t\t\t\"{en.Name}\",");
-                sb.AppendLine($"\t\t\t\tstatic_cast<int>({e.Name}::{en.Name})");
+                sb.AppendLine($"\t\t\t\tstatic_cast<int>({e.Name}::{en.Name}),");
+                sb.AppendLine($"\t\t\t\t\"{EmitString(en.Alias)}\"");
                 sb.AppendLine($"\t\t\t}},");
             }
             sb.AppendLine("\t\t}");
@@ -91,6 +93,107 @@ namespace Reflector
             sb.AppendLine("\t}");
             sb.AppendLine(");");
             sb.AppendLine();
+
+            EmitEnumToString(sb, e);
+        }
+
+        static string EnumRootNamespace(string qualifiedName)
+        {
+            int split = qualifiedName.IndexOf("::", StringComparison.Ordinal);
+
+            return split < 0 ? "" : qualifiedName[..split];
+        }
+
+        static string EnumToStringReturn(string root)
+        {
+            return root == "Chicane" ? "String" : "Chicane::String";
+        }
+
+        static void EmitEnumToString(StringBuilder sb, EnumModel e)
+        {
+            string root = EnumRootNamespace(e.Name);
+            string ret = EnumToStringReturn(root);
+
+            if (!string.IsNullOrEmpty(root))
+            {
+                sb.AppendLine($"namespace {root}");
+                sb.AppendLine("{");
+            }
+
+            string indent = string.IsNullOrEmpty(root) ? "" : "    ";
+            sb.AppendLine($"{indent}{ret} toString({e.Name} inValue)");
+            sb.AppendLine($"{indent}{{");
+
+            if (e.IsFlags)
+            {
+                EmitFlagsToString(sb, e, indent);
+            }
+            else
+            {
+                EmitSwitchToString(sb, e, indent);
+            }
+
+            sb.AppendLine($"{indent}}}");
+
+            if (!string.IsNullOrEmpty(root))
+            {
+                sb.AppendLine("}");
+            }
+
+            sb.AppendLine();
+        }
+
+        static void EmitSwitchToString(StringBuilder sb, EnumModel e, string indent)
+        {
+            sb.AppendLine($"{indent}    switch (inValue)");
+            sb.AppendLine($"{indent}    {{");
+
+            foreach (var en in e.Enumerators)
+            {
+                sb.AppendLine($"{indent}    case {e.Name}::{en.Name}:");
+                sb.AppendLine($"{indent}        return \"{EmitString(en.Label(e.IsAutomatic))}\";");
+                sb.AppendLine();
+            }
+
+            sb.AppendLine($"{indent}    default:");
+            sb.AppendLine($"{indent}        return \"\";");
+            sb.AppendLine($"{indent}    }}");
+        }
+
+        static void EmitFlagsToString(StringBuilder sb, EnumModel e, string indent)
+        {
+            var none = e.Enumerators.FirstOrDefault(en => en.Value == 0);
+            if (none != null)
+            {
+                sb.AppendLine($"{indent}    if (inValue == {e.Name}::{none.Name})");
+                sb.AppendLine($"{indent}    {{");
+                sb.AppendLine($"{indent}        return \"{EmitString(none.Label(e.IsAutomatic))}\";");
+                sb.AppendLine($"{indent}    }}");
+                sb.AppendLine();
+            }
+
+            sb.AppendLine($"{indent}    Chicane::String result;");
+            sb.AppendLine($"{indent}    auto append = [&result](const char* inName)");
+            sb.AppendLine($"{indent}    {{");
+            sb.AppendLine($"{indent}        if (!result.isEmpty())");
+            sb.AppendLine($"{indent}        {{");
+            sb.AppendLine($"{indent}            result.append(\" | \");");
+            sb.AppendLine($"{indent}        }}");
+            sb.AppendLine();
+            sb.AppendLine($"{indent}        result.append(inName);");
+            sb.AppendLine($"{indent}    }};");
+            sb.AppendLine();
+
+            foreach (var en in e.Enumerators.Where(en => en.Value != 0))
+            {
+                sb.AppendLine($"{indent}    if ((static_cast<std::uint32_t>(inValue) & static_cast<std::uint32_t>({e.Name}::{en.Name})) != 0U)");
+                sb.AppendLine($"{indent}    {{");
+                sb.AppendLine($"{indent}        append(\"{EmitString(en.Label(e.IsAutomatic))}\");");
+                sb.AppendLine($"{indent}    }}");
+                sb.AppendLine();
+            }
+
+            sb.AppendLine($"{indent}    return result;");
         }
 
         static string EmitIterable(string containerType, bool isIterable, string elementName, bool isElementPointer)

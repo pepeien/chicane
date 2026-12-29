@@ -2,8 +2,13 @@
 
 #include <cstdint>
 
+#include "Chicane/Core/Reflection.hpp"
+#include "Chicane/Core/String.hpp"
+#include "Chicane/Runtime.hpp"
+
 namespace Chicane
 {
+    CH_ENUM()
     enum class InstanceSystem : std::uint8_t
     {
         UI = 0,
@@ -14,4 +19,6 @@ namespace Chicane
         Audio,
         Count
     };
+
+    CHICANE_RUNTIME String toString(InstanceSystem inValue);
 }

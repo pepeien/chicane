@@ -171,6 +171,7 @@ namespace Reflector
                 "-DCH_GRID_TYPE(...)=__attribute__((annotate(\"CH_GRID_TYPE:\" #__VA_ARGS__)))",
                 "-DCH_CLASS(...)=__attribute__((annotate(\"CH_TYPE:\" #__VA_ARGS__)))",
                 "-DCH_ENUM(...)=__attribute__((annotate(\"CH_ENUM:\" #__VA_ARGS__)))",
+                "-DCH_ENUMERATOR(...)=__attribute__((annotate(\"CH_ENUMERATOR:\" #__VA_ARGS__)))",
                 "-DCH_FIELD(...)=__attribute__((annotate(\"CH_FIELD:\" #__VA_ARGS__)))",
                 "-DCH_FUNCTION(...)=__attribute__((annotate(\"CH_FUNCTION:\" #__VA_ARGS__)))",
                 "-DCH_CONSTRUCTOR(...)=__attribute__((annotate(\"CH_CONSTRUCTOR:\" #__VA_ARGS__)))"
@@ -492,6 +493,10 @@ namespace Reflector
                         {
                             RememberMacro(macros, cursor, Annotation.Enum);
                         }
+                        else if (spelling.StartsWith(Enum.GetStringValue(Annotation.Enumerator)))
+                        {
+                            RememberMacro(macros, cursor, Annotation.Enumerator);
+                        }
 
                         break;
 
@@ -557,7 +562,7 @@ namespace Reflector
 
                         if (enumParams != null)
                         {
-                            enums.Add(ParseEnum(cursor, enumParams));
+                            enums.Add(ParseEnum(cursor, enumParams, macros));
                         }
 
                         break;
@@ -570,27 +575,45 @@ namespace Reflector
             }, default);
         }
 
-        static unsafe EnumModel ParseEnum(CXCursor cursor, List<string> args)
+        static unsafe EnumModel ParseEnum(CXCursor cursor, List<string> args, List<SourceMacro> macros)
         {
             var enumerators = new List<EnumeratorModel>();
+            var parsed = MacroArgs.Parse(args);
 
             cursor.VisitChildren((child, _, _) =>
             {
                 if (child.Kind == CXCursorKind.CXCursor_EnumConstantDecl)
                 {
-                    enumerators.Add(
-                        new(
-                            child.Spelling.CString,
-                            (int)child.EnumConstantDeclValue
-                        )
-                    );
+                    enumerators.Add(ParseEnumerator(child, macros));
                 }
 
                 return CXChildVisitResult.CXChildVisit_Continue;
             }, default);
 
             string ns = GetNamespace(cursor);
-            return new((string.IsNullOrWhiteSpace(ns) ? "" : $"{ns}::") + cursor.Spelling.CString, enumerators);
+            string name = (string.IsNullOrWhiteSpace(ns) ? "" : $"{ns}::") + cursor.Spelling.CString;
+
+            return new(name, enumerators, !MacroArgs.IsManual(parsed), MacroArgs.IsFlags(parsed));
+        }
+
+        static EnumeratorModel ParseEnumerator(CXCursor cursor, List<SourceMacro> macros)
+        {
+            string annotation = FindAnnotation(cursor, Annotation.Enumerator);
+            List<string>? args = !string.IsNullOrWhiteSpace(annotation)
+                ? AnnotationArgs(annotation)
+                : ConsumePreceding(macros, Annotation.Enumerator, cursor);
+
+            string alias = "";
+            if (args != null)
+            {
+                List<string> aliases = MacroArgs.Aliases(MacroArgs.Parse(args));
+                if (aliases.Count > 0)
+                {
+                    alias = aliases[0];
+                }
+            }
+
+            return new(cursor.Spelling.CString, (int)cursor.EnumConstantDeclValue, alias);
         }
 
         static List<string> MergeGridTypeParams(List<string>? typeParams, List<string> gridParams)

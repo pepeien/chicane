@@ -45,6 +45,13 @@ namespace Reflector
             "transient"
         ];
 
+        static readonly string[] FlagsKeys =
+        [
+            Enum.GetStringValue(AnnotationParam.Flags),
+            "Flag",
+            "Bitmask"
+        ];
+
         public static List<string> Split(string value)
         {
             var parts = new List<string>();
@@ -182,6 +189,60 @@ namespace Reflector
             return false;
         }
 
+        public static bool IsManual(IEnumerable<MacroArg> args)
+        {
+            MacroArg? named = null;
+            foreach (MacroArg arg in args)
+            {
+                if (arg.IsNamed && Matches(arg.Name, TypeKeys))
+                {
+                    named = arg;
+                }
+            }
+
+            if (named.HasValue)
+            {
+                return named.Value.Value.Equals(Manual, StringComparison.OrdinalIgnoreCase);
+            }
+
+            foreach (MacroArg arg in args)
+            {
+                if (!arg.IsNamed && arg.Value.Equals(Manual, StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        public static bool IsFlags(IEnumerable<MacroArg> args)
+        {
+            MacroArg? named = null;
+            foreach (MacroArg arg in args)
+            {
+                if (arg.IsNamed && Matches(arg.Name, FlagsKeys))
+                {
+                    named = arg;
+                }
+            }
+
+            if (named.HasValue)
+            {
+                return IsTruthy(named.Value.Value);
+            }
+
+            foreach (MacroArg arg in args)
+            {
+                if (!arg.IsNamed && IsFlagsToken(arg.Value))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         public static string Group(IEnumerable<MacroArg> args)
         {
             foreach (MacroArg arg in args)
@@ -251,7 +312,7 @@ namespace Reflector
                     continue;
                 }
 
-                if (!IsInclusion(arg.Value) && !IsTransientToken(arg.Value))
+                if (!IsInclusion(arg.Value) && !IsTransientToken(arg.Value) && !IsFlagsToken(arg.Value))
                 {
                     Add(aliases, arg.Value);
                 }
@@ -463,6 +524,11 @@ namespace Reflector
         static bool IsTransientToken(string value)
         {
             return Matches(value, TransientKeys);
+        }
+
+        static bool IsFlagsToken(string value)
+        {
+            return Matches(value, FlagsKeys);
         }
 
         static bool IsTruthy(string value)

@@ -4,11 +4,13 @@
 
 #include "Chicane/Core/String.hpp"
 #include "Chicane/Screech.hpp"
+#include "Chicane/Core/Reflection.hpp"
 
 namespace Chicane
 {
     namespace Screech
     {
+        CH_ENUM(Flags)
         enum class EngineFlags : std::uint8_t
         {
             None               = 0,

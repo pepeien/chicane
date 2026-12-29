@@ -4,11 +4,13 @@
 
 #include "Chicane/Core.hpp"
 #include "Chicane/Core/String.hpp"
+#include "Chicane/Core/Reflection.hpp"
 
 namespace Chicane
 {
     namespace Input
     {
+        CH_ENUM()
         enum class DeviceType : std::uint8_t
         {
             Gamepad,

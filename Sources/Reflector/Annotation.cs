@@ -4,18 +4,26 @@ namespace Reflector
 {
     enum Annotation
     {
+        // Enum
         [StringValue("CH_ENUM")]
         Enum,
+        [StringValue("CH_ENUMERATOR")]
+        Enumerator,
+
+        // Ty[es]
         [StringValue("CH_TYPE")]
         Type,
-        [StringValue("CH_GRID_TYPE")]
-        GridType,
         [StringValue("CH_CONSTRUCTOR")]
         Constructor,
         [StringValue("CH_FUNCTION")]
         Function,
         [StringValue("CH_FIELD")]
         Field,
+
+        // Grid
+        [StringValue("CH_GRID_TYPE")]
+        GridType,
+
         [StringValue("Undefined")]
         Undefined
     }
@@ -40,5 +48,7 @@ namespace Reflector
         Description,
         [StringValue("Transient")]
         Transient,
+        [StringValue("Flags")]
+        Flags,
     }
 }

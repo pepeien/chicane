@@ -2,12 +2,14 @@
 
 #include "Chicane/Core.hpp"
 #include "Chicane/Core/String.hpp"
+#include "Chicane/Core/Reflection.hpp"
 
 namespace Chicane
 {
     namespace Input
     {
         // Extracted from `SDL3/SDL_Scancode`
+        CH_ENUM()
         enum class KeyboardButton
         {
             A = 4,

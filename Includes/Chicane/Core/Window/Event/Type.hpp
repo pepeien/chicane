@@ -4,10 +4,12 @@
 
 #include "Chicane/Core.hpp"
 #include "Chicane/Core/String.hpp"
+#include "Chicane/Core/Reflection.hpp"
 
 namespace Chicane
 {
     // Extracted from `SDL3/SDL_EventType`
+    CH_ENUM()
     enum class WindowEventType : std::uint16_t
     {
         First = 0,

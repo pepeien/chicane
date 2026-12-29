@@ -4,12 +4,14 @@
 
 #include "Chicane/Screech.hpp"
 #include "Chicane/Core/String.hpp"
+#include "Chicane/Core/Reflection.hpp"
 
 namespace Chicane
 {
     namespace Screech
     {
         // Extracted from `miniaudio/ma_format`
+        CH_ENUM()
         enum class SoundFormat : std::uint8_t
         {
             /*
