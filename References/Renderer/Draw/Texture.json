@@ -137,6 +137,35 @@
                     "const"
                 ],
                 "description": "CHICANE_RENDERER_DRAWTEXTURE_GETRESIDENTBYTES_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "has",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "DrawTextureFlags",
+                            "suffix": "",
+                            "path": "Renderer/Draw/Texture/Flags",
+                            "templates": []
+                        },
+                        "name": "inFlag"
+                    }
+                ],
+                "modifiers": [
+                    "inline",
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_DRAWTEXTURE_HAS_DESCRIPTION"
             }
         ],
         "members": [
@@ -238,6 +267,19 @@
                 },
                 "name": "desiredMinMip",
                 "description": "CHICANE_RENDERER_DRAWTEXTURE_DESIREDMINMIP_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "DrawTextureFlags",
+                    "suffix": "",
+                    "path": "Renderer/Draw/Texture/Flags",
+                    "templates": []
+                },
+                "name": "flags",
+                "description": "CHICANE_RENDERER_DRAWTEXTURE_FLAGS_DESCRIPTION"
             }
         ],
         "description": "CHICANE_RENDERER_DRAWTEXTURE_DESCRIPTION"

@@ -75,23 +75,6 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "hasShadowCasterLights",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_RENDERER_FRAME_HASSHADOWCASTERLIGHTS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
                 "name": "hasSceneDraws",
                 "parameters": [],
                 "modifiers": [
@@ -109,12 +92,80 @@
                     "path": "",
                     "templates": []
                 },
+                "name": "hasOpaqueSceneDraws",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_FRAME_HASOPAQUESCENEDRAWS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasTransparentSceneDraws",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_FRAME_HASTRANSPARENTSCENEDRAWS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
                 "name": "hasIgnoreDepthDraws",
                 "parameters": [],
                 "modifiers": [
                     "const"
                 ],
                 "description": "CHICANE_RENDERER_FRAME_HASIGNOREDEPTHDRAWS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasOpaqueIgnoreDepthDraws",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_FRAME_HASOPAQUEIGNOREDEPTHDRAWS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasTransparentIgnoreDepthDraws",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_FRAME_HASTRANSPARENTIGNOREDEPTHDRAWS_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -160,57 +211,6 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "hasParticles",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_RENDERER_FRAME_HASPARTICLES_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "hasImmediateVertices",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_RENDERER_FRAME_HASIMMEDIATEVERTICES_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "hasImmediateIndices",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_RENDERER_FRAME_HASIMMEDIATEINDICES_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
                 "name": "isForegroundDraw",
                 "parameters": [
                     {
@@ -228,213 +228,6 @@
                     "const"
                 ],
                 "description": "CHICANE_RENDERER_FRAME_ISFOREGROUNDDRAW_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "bool",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "hasFeature",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "",
-                            "name": "RendererFeature",
-                            "suffix": "",
-                            "path": "Renderer/Feature",
-                            "templates": []
-                        },
-                        "name": "inFeature"
-                    }
-                ],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_RENDERER_FRAME_HASFEATURE_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "reset",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_RENDERER_FRAME_RESET_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "setup",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "DrawPolyResource::Map",
-                            "suffix": "&",
-                            "path": "Renderer/Draw/Poly/Resource",
-                            "templates": []
-                        },
-                        "name": "inResources"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_RENDERER_FRAME_SETUP_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "setup",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "DrawSkyResource",
-                            "suffix": "&",
-                            "path": "Renderer/Draw/Sky/Resource",
-                            "templates": []
-                        },
-                        "name": "inResource"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_RENDERER_FRAME_SETUP_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "const ",
-                    "name": "View",
-                    "suffix": "&",
-                    "path": "Core/View",
-                    "templates": []
-                },
-                "name": "getCamera",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_RENDERER_FRAME_GETCAMERA_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "useCamera",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "View",
-                            "suffix": "&",
-                            "path": "Core/View",
-                            "templates": []
-                        },
-                        "name": "inData"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_RENDERER_FRAME_USECAMERA_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "const ",
-                    "name": "Light::List",
-                    "suffix": "&",
-                    "path": "Renderer/Light",
-                    "templates": []
-                },
-                "name": "getLights",
-                "parameters": [],
-                "modifiers": [
-                    "const"
-                ],
-                "description": "CHICANE_RENDERER_FRAME_GETLIGHTS_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "addLight",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "Light::List",
-                            "suffix": "&",
-                            "path": "Renderer/Light",
-                            "templates": []
-                        },
-                        "name": "inData"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_RENDERER_FRAME_ADDLIGHT_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "addLight",
-                "parameters": [
-                    {
-                        "type": {
-                            "prefix": "const ",
-                            "name": "Light",
-                            "suffix": "&",
-                            "path": "Renderer/Light",
-                            "templates": []
-                        },
-                        "name": "inData"
-                    }
-                ],
-                "modifiers": [],
-                "description": "CHICANE_RENDERER_FRAME_ADDLIGHT_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -518,12 +311,80 @@
                     "path": "Renderer/Draw/Poly",
                     "templates": []
                 },
+                "name": "getOpaqueSceneDraws",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_FRAME_GETOPAQUESCENEDRAWS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "DrawPoly::List",
+                    "suffix": "",
+                    "path": "Renderer/Draw/Poly",
+                    "templates": []
+                },
+                "name": "getTransparentSceneDraws",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_FRAME_GETTRANSPARENTSCENEDRAWS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "DrawPoly::List",
+                    "suffix": "",
+                    "path": "Renderer/Draw/Poly",
+                    "templates": []
+                },
                 "name": "getIgnoreDepthDraws",
                 "parameters": [],
                 "modifiers": [
                     "const"
                 ],
                 "description": "CHICANE_RENDERER_FRAME_GETIGNOREDEPTHDRAWS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "DrawPoly::List",
+                    "suffix": "",
+                    "path": "Renderer/Draw/Poly",
+                    "templates": []
+                },
+                "name": "getOpaqueIgnoreDepthDraws",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_FRAME_GETOPAQUEIGNOREDEPTHDRAWS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "DrawPoly::List",
+                    "suffix": "",
+                    "path": "Renderer/Draw/Poly",
+                    "templates": []
+                },
+                "name": "getTransparentIgnoreDepthDraws",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_FRAME_GETTRANSPARENTIGNOREDEPTHDRAWS_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -686,18 +547,104 @@
                 "accessor": "public",
                 "type": "standard",
                 "return": {
-                    "prefix": "const ",
-                    "name": "DrawSkyInstance",
-                    "suffix": "&",
-                    "path": "Renderer/Draw/Sky/Instance",
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
                     "templates": []
                 },
-                "name": "getSkyInstance",
+                "name": "hasShadowCasterLights",
                 "parameters": [],
                 "modifiers": [
                     "const"
                 ],
-                "description": "CHICANE_RENDERER_FRAME_GETSKYINSTANCE_DESCRIPTION"
+                "description": "CHICANE_RENDERER_FRAME_HASSHADOWCASTERLIGHTS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "Light::List",
+                    "suffix": "&",
+                    "path": "Renderer/Light",
+                    "templates": []
+                },
+                "name": "getLights",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_FRAME_GETLIGHTS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "addLight",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Light::List",
+                            "suffix": "&",
+                            "path": "Renderer/Light",
+                            "templates": []
+                        },
+                        "name": "inData"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_RENDERER_FRAME_ADDLIGHT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "addLight",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "Light",
+                            "suffix": "&",
+                            "path": "Renderer/Light",
+                            "templates": []
+                        },
+                        "name": "inData"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_RENDERER_FRAME_ADDLIGHT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasParticles",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_FRAME_HASPARTICLES_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -772,6 +719,40 @@
                 "accessor": "public",
                 "type": "standard",
                 "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasImmediateVertices",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_FRAME_HASIMMEDIATEVERTICES_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasImmediateIndices",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_FRAME_HASIMMEDIATEINDICES_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
                     "prefix": "const ",
                     "name": "Vertex::List",
                     "suffix": "&",
@@ -801,6 +782,34 @@
                     "const"
                 ],
                 "description": "CHICANE_RENDERER_FRAME_GETIMMEDIATEINDICES_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "hasFeature",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "RendererFeature",
+                            "suffix": "",
+                            "path": "Renderer/Feature",
+                            "templates": []
+                        },
+                        "name": "inFeature"
+                    }
+                ],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_FRAME_HASFEATURE_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -846,6 +855,133 @@
                 "description": "CHICANE_RENDERER_FRAME_GETFEATURE_DESCRIPTION"
             },
             {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "reset",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_RENDERER_FRAME_RESET_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "setup",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "DrawPolyResource::Map",
+                            "suffix": "&",
+                            "path": "Renderer/Draw/Poly/Resource",
+                            "templates": []
+                        },
+                        "name": "inResources"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_RENDERER_FRAME_SETUP_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "setup",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "DrawSkyResource",
+                            "suffix": "&",
+                            "path": "Renderer/Draw/Sky/Resource",
+                            "templates": []
+                        },
+                        "name": "inResource"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_RENDERER_FRAME_SETUP_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "View",
+                    "suffix": "&",
+                    "path": "Core/View",
+                    "templates": []
+                },
+                "name": "getCamera",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_FRAME_GETCAMERA_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "useCamera",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "View",
+                            "suffix": "&",
+                            "path": "Core/View",
+                            "templates": []
+                        },
+                        "name": "inData"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_RENDERER_FRAME_USECAMERA_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "const ",
+                    "name": "DrawSkyInstance",
+                    "suffix": "&",
+                    "path": "Renderer/Draw/Sky/Instance",
+                    "templates": []
+                },
+                "name": "getSkyInstance",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_FRAME_GETSKYINSTANCE_DESCRIPTION"
+            },
+            {
                 "accessor": "protected",
                 "type": "standard",
                 "return": {
@@ -883,36 +1019,6 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "resetCamera",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_RENDERER_FRAME_RESETCAMERA_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "resetLights",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_RENDERER_FRAME_RESETLIGHTS_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
                 "name": "refresh2DDraws",
                 "parameters": [],
                 "modifiers": [],
@@ -928,40 +1034,10 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "reset2DDraws",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_RENDERER_FRAME_RESET2DDRAWS_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
                 "name": "refresh3DDraws",
                 "parameters": [],
                 "modifiers": [],
                 "description": "CHICANE_RENDERER_FRAME_REFRESH3DDRAWS_DESCRIPTION"
-            },
-            {
-                "accessor": "protected",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "reset3DDraws",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_RENDERER_FRAME_RESET3DDRAWS_DESCRIPTION"
             },
             {
                 "accessor": "protected",
@@ -1005,6 +1081,66 @@
                     "const"
                 ],
                 "description": "CHICANE_RENDERER_FRAME_SPLITDRAWS_DESCRIPTION"
+            },
+            {
+                "accessor": "protected",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "resetCamera",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_RENDERER_FRAME_RESETCAMERA_DESCRIPTION"
+            },
+            {
+                "accessor": "protected",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "resetLights",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_RENDERER_FRAME_RESETLIGHTS_DESCRIPTION"
+            },
+            {
+                "accessor": "protected",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "reset2DDraws",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_RENDERER_FRAME_RESET2DDRAWS_DESCRIPTION"
+            },
+            {
+                "accessor": "protected",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "reset3DDraws",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_RENDERER_FRAME_RESET3DDRAWS_DESCRIPTION"
             }
         ],
         "members": [

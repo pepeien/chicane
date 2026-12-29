@@ -1560,6 +1560,42 @@
                 "type": "standard",
                 "return": {
                     "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "classifySceneInstance",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "DrawPoly3DInstance",
+                            "suffix": "&",
+                            "path": "Renderer/Draw/Poly/3D/Instance",
+                            "templates": []
+                        },
+                        "name": "outInstance"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "Draw::Id",
+                            "suffix": "",
+                            "path": "Renderer/Draw",
+                            "templates": []
+                        },
+                        "name": "inPolyId"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_RENDERER_INSTANCE_CLASSIFYSCENEINSTANCE_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
                     "name": "DrawPolyResource",
                     "suffix": "&",
                     "path": "Renderer/Draw/Poly/Resource",

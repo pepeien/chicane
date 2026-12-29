@@ -8560,6 +8560,23 @@
                                 "children": []
                             },
                             {
+                                "title": "Flags",
+                                "filename": "Flags",
+                                "path": "Renderer/Draw/Poly/Flags",
+                                "source": {
+                                    "header": "Includes/Chicane/Renderer/Draw/Poly/Flags.hpp",
+                                    "namespace": "Chicane::Renderer::DrawPolyFlags",
+                                    "types": [],
+                                    "enums": [],
+                                    "constructors": [],
+                                    "destructors": [],
+                                    "functions": [],
+                                    "members": [],
+                                    "description": null
+                                },
+                                "children": []
+                            },
+                            {
                                 "title": "Resource",
                                 "filename": "Resource",
                                 "path": "Renderer/Draw/Poly/Resource",
@@ -8739,6 +8756,23 @@
                                 "source": {
                                     "header": "Includes/Chicane/Renderer/Draw/Texture/Data.hpp",
                                     "namespace": "Chicane::Renderer::DrawTextureData",
+                                    "types": [],
+                                    "enums": [],
+                                    "constructors": [],
+                                    "destructors": [],
+                                    "functions": [],
+                                    "members": [],
+                                    "description": null
+                                },
+                                "children": []
+                            },
+                            {
+                                "title": "Flags",
+                                "filename": "Flags",
+                                "path": "Renderer/Draw/Texture/Flags",
+                                "source": {
+                                    "header": "Includes/Chicane/Renderer/Draw/Texture/Flags.hpp",
+                                    "namespace": "Chicane::Renderer::DrawTextureFlags",
                                     "types": [],
                                     "enums": [],
                                     "constructors": [],

@@ -72,6 +72,28 @@
                 },
                 "name": "IgnoreDepth",
                 "description": "CHICANE_RENDERER_DRAWPOLY3DFLAG_IGNOREDEPTH_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint32_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Translucent",
+                "description": "CHICANE_RENDERER_DRAWPOLY3DFLAG_TRANSLUCENT_DESCRIPTION"
+            },
+            {
+                "type": {
+                    "prefix": "",
+                    "name": "std::uint32_t",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "Mixed",
+                "description": "CHICANE_RENDERER_DRAWPOLY3DFLAG_MIXED_DESCRIPTION"
             }
         ],
         "constructors": [],

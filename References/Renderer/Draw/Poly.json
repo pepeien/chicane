@@ -91,6 +91,35 @@
                     "const"
                 ],
                 "description": "CHICANE_RENDERER_DRAWPOLY_ISLINELIST_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "has",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "DrawPolyFlags",
+                            "suffix": "",
+                            "path": "Renderer/Draw/Poly/Flags",
+                            "templates": []
+                        },
+                        "name": "inFlag"
+                    }
+                ],
+                "modifiers": [
+                    "inline",
+                    "const"
+                ],
+                "description": "CHICANE_RENDERER_DRAWPOLY_HAS_DESCRIPTION"
             }
         ],
         "members": [
@@ -197,6 +226,19 @@
                 },
                 "name": "instanceCount",
                 "description": "CHICANE_RENDERER_DRAWPOLY_INSTANCECOUNT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "DrawPolyFlags",
+                    "suffix": "",
+                    "path": "Renderer/Draw/Poly/Flags",
+                    "templates": []
+                },
+                "name": "flags",
+                "description": "CHICANE_RENDERER_DRAWPOLY_FLAGS_DESCRIPTION"
             }
         ],
         "description": "CHICANE_RENDERER_DRAWPOLY_DESCRIPTION"
