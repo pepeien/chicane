@@ -36,6 +36,19 @@
                 },
                 "name": "value",
                 "description": "CHICANE_REFLECTIONENUMERATORINFO_VALUE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "alias",
+                "description": "CHICANE_REFLECTIONENUMERATORINFO_ALIAS_DESCRIPTION"
             }
         ],
         "description": "CHICANE_REFLECTIONENUMERATORINFO_DESCRIPTION"

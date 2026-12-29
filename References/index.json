@@ -10641,40 +10641,6 @@
                         "children": []
                     },
                     {
-                        "title": "InstanceState",
-                        "filename": "State",
-                        "path": "Runtime/Instance/State",
-                        "source": {
-                            "header": "Includes/Chicane/Runtime/Instance/State.hpp",
-                            "namespace": "Chicane::InstanceState",
-                            "types": [],
-                            "enums": [],
-                            "constructors": [],
-                            "destructors": [],
-                            "functions": [],
-                            "members": [],
-                            "description": null
-                        },
-                        "children": []
-                    },
-                    {
-                        "title": "InstanceSystem",
-                        "filename": "System",
-                        "path": "Runtime/Instance/System",
-                        "source": {
-                            "header": "Includes/Chicane/Runtime/Instance/System.hpp",
-                            "namespace": "Chicane::InstanceSystem",
-                            "types": [],
-                            "enums": [],
-                            "constructors": [],
-                            "destructors": [],
-                            "functions": [],
-                            "members": [],
-                            "description": null
-                        },
-                        "children": []
-                    },
-                    {
                         "title": "Renderer",
                         "filename": "Renderer",
                         "path": "Runtime/Instance/Renderer",
@@ -10698,6 +10664,40 @@
                         "source": {
                             "header": "Includes/Chicane/Runtime/Instance/Scene.hpp",
                             "namespace": "Chicane::InstanceScene",
+                            "types": [],
+                            "enums": [],
+                            "constructors": [],
+                            "destructors": [],
+                            "functions": [],
+                            "members": [],
+                            "description": null
+                        },
+                        "children": []
+                    },
+                    {
+                        "title": "State",
+                        "filename": "State",
+                        "path": "Runtime/Instance/State",
+                        "source": {
+                            "header": "Includes/Chicane/Runtime/Instance/State.hpp",
+                            "namespace": "Chicane::InstanceState",
+                            "types": [],
+                            "enums": [],
+                            "constructors": [],
+                            "destructors": [],
+                            "functions": [],
+                            "members": [],
+                            "description": null
+                        },
+                        "children": []
+                    },
+                    {
+                        "title": "System",
+                        "filename": "System",
+                        "path": "Runtime/Instance/System",
+                        "source": {
+                            "header": "Includes/Chicane/Runtime/Instance/System.hpp",
+                            "namespace": "Chicane::InstanceSystem",
                             "types": [],
                             "enums": [],
                             "constructors": [],

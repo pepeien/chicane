@@ -587,28 +587,6 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "Left",
-                "description": "CHICANE_SCREECH_SOUNDCHANNEL_LEFT_DESCRIPTION"
-            },
-            {
-                "type": {
-                    "prefix": "",
-                    "name": "std::uint8_t",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "Right",
-                "description": "CHICANE_SCREECH_SOUNDCHANNEL_RIGHT_DESCRIPTION"
-            },
-            {
-                "type": {
-                    "prefix": "",
-                    "name": "std::uint8_t",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
                 "name": "Count",
                 "description": "CHICANE_SCREECH_SOUNDCHANNEL_COUNT_DESCRIPTION"
             }
