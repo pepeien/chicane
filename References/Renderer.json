@@ -633,21 +633,6 @@
                 },
                 "name": "SKY_PANORAMA_HEIGHT",
                 "description": "CHICANE_RENDERER_SKY_PANORAMA_HEIGHT_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "modifiers": [
-                    "static"
-                ],
-                "type": {
-                    "prefix": "const ",
-                    "name": "Color::Rgba",
-                    "suffix": "",
-                    "path": "Core/Color",
-                    "templates": []
-                },
-                "name": "OUTLINE_COLOR",
-                "description": "CHICANE_RENDERER_OUTLINE_COLOR_DESCRIPTION"
             }
         ],
         "description": "CHICANE_RENDERER_DESCRIPTION"

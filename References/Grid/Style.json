@@ -1938,6 +1938,22 @@
                     "path": "",
                     "templates": []
                 },
+                "name": "EXTENSION",
+                "description": "CHICANE_GRID_STYLE_EXTENSION_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
                 "name": "FILE_EXTENSION_NAME",
                 "description": "CHICANE_GRID_STYLE_FILE_EXTENSION_NAME_DESCRIPTION"
             },
@@ -2052,6 +2068,22 @@
                 },
                 "name": "VARIABLE_KEYWORD",
                 "description": "CHICANE_GRID_STYLE_VARIABLE_KEYWORD_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "AT_KEYWORD",
+                "description": "CHICANE_GRID_STYLE_AT_KEYWORD_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -2244,6 +2276,22 @@
                 },
                 "name": "PSEUDO_CLASS_SELECTOR",
                 "description": "CHICANE_GRID_STYLE_PSEUDO_CLASS_SELECTOR_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "PSEUDO_HOVER_KEYWORD",
+                "description": "CHICANE_GRID_STYLE_PSEUDO_HOVER_KEYWORD_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -2690,6 +2738,22 @@
                     "path": "",
                     "templates": []
                 },
+                "name": "DISPLAY_TYPE_CONTENTS",
+                "description": "CHICANE_GRID_STYLE_DISPLAY_TYPE_CONTENTS_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
                 "name": "OVERFLOW_ATTRIBUTE_NAME",
                 "description": "CHICANE_GRID_STYLE_OVERFLOW_ATTRIBUTE_NAME_DESCRIPTION"
             },
@@ -3106,6 +3170,22 @@
                     "path": "",
                     "templates": []
                 },
+                "name": "FLEX_ATTRIBUTE_NAME",
+                "description": "CHICANE_GRID_STYLE_FLEX_ATTRIBUTE_NAME_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
                 "name": "FLEX_DIRECTION_ATTRIBUTE_NAME",
                 "description": "CHICANE_GRID_STYLE_FLEX_DIRECTION_ATTRIBUTE_NAME_DESCRIPTION"
             },
@@ -3188,6 +3268,22 @@
                 },
                 "name": "FLEX_WRAP_TYPE_WRAP",
                 "description": "CHICANE_GRID_STYLE_FLEX_WRAP_TYPE_WRAP_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "FLEX_GROW_ATTRIBUTE_NAME",
+                "description": "CHICANE_GRID_STYLE_FLEX_GROW_ATTRIBUTE_NAME_DESCRIPTION"
             },
             {
                 "accessor": "public",
@@ -3348,6 +3444,86 @@
                 },
                 "name": "POSITION_TYPE_RELATIVE",
                 "description": "CHICANE_GRID_STYLE_POSITION_TYPE_RELATIVE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "POSITION_TOP_ATTRIBUTE_NAME",
+                "description": "CHICANE_GRID_STYLE_POSITION_TOP_ATTRIBUTE_NAME_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "POSITION_RIGHT_ATTRIBUTE_NAME",
+                "description": "CHICANE_GRID_STYLE_POSITION_RIGHT_ATTRIBUTE_NAME_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "POSITION_BOTTOM_ATTRIBUTE_NAME",
+                "description": "CHICANE_GRID_STYLE_POSITION_BOTTOM_ATTRIBUTE_NAME_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "POSITION_LEFT_ATTRIBUTE_NAME",
+                "description": "CHICANE_GRID_STYLE_POSITION_LEFT_ATTRIBUTE_NAME_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "BACKGROUND_ATTRIBUTE_NAME",
+                "description": "CHICANE_GRID_STYLE_BACKGROUND_ATTRIBUTE_NAME_DESCRIPTION"
             },
             {
                 "accessor": "public",

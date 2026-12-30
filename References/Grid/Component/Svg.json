@@ -246,6 +246,22 @@
                     "path": "",
                     "templates": []
                 },
+                "name": "EXTENSION",
+                "description": "CHICANE_GRID_SVG_EXTENSION_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
                 "name": "TAG_ID",
                 "description": "CHICANE_GRID_SVG_TAG_ID_DESCRIPTION"
             },

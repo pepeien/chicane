@@ -86,6 +86,19 @@
                 "modifiers": [],
                 "type": {
                     "prefix": "",
+                    "name": "FileSystem::Path",
+                    "suffix": "",
+                    "path": "Core/FileSystem/Path",
+                    "templates": []
+                },
+                "name": "script",
+                "description": "CHICANE_GRID_AUTOREGISTERTYPE_SCRIPT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
                     "name": "std::vector",
                     "suffix": "",
                     "path": "",

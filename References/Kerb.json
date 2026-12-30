@@ -9,40 +9,9 @@
         "enums": [],
         "constructors": [],
         "destructors": [],
-        "functions": [
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "init",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_KERB_INIT_DESCRIPTION"
-            },
-            {
-                "accessor": "public",
-                "type": "standard",
-                "return": {
-                    "prefix": "",
-                    "name": "void",
-                    "suffix": "",
-                    "path": "",
-                    "templates": []
-                },
-                "name": "shutdown",
-                "parameters": [],
-                "modifiers": [],
-                "description": "CHICANE_KERB_SHUTDOWN_DESCRIPTION"
-            }
-        ],
+        "functions": [],
         "members": [],
-        "description": "CHICANE_KERB_DESCRIPTION"
+        "description": null
     },
     "children": []
 }

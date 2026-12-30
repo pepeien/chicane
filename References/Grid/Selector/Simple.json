@@ -1,9 +1,9 @@
 {
-    "title": "SimpleSelector",
-    "filename": "SimpleSelector",
-    "path": "Grid/SimpleSelector",
+    "title": "Simple",
+    "filename": "Simple",
+    "path": "Grid/Selector/Simple",
     "source": {
-        "header": "Includes/Chicane/Grid/SimpleSelector.hpp",
+        "header": "Includes/Chicane/Grid/Selector/Simple.hpp",
         "namespace": "Chicane::Grid::SimpleSelector",
         "types": [],
         "enums": [],
@@ -68,8 +68,8 @@
                     "path": "",
                     "templates": []
                 },
-                "name": "bHover",
-                "description": "CHICANE_GRID_SIMPLESELECTOR_BHOVER_DESCRIPTION"
+                "name": "bIsHovering",
+                "description": "CHICANE_GRID_SIMPLESELECTOR_BISHOVERING_DESCRIPTION"
             }
         ],
         "description": "CHICANE_GRID_SIMPLESELECTOR_DESCRIPTION"

@@ -1,0 +1,255 @@
+{
+    "title": "Node",
+    "filename": "Node",
+    "path": "Grid/Script/Node",
+    "source": {
+        "header": "Includes/Chicane/Grid/Script/Node.hpp",
+        "namespace": "Chicane::Grid::ScriptNode",
+        "types": [],
+        "enums": [],
+        "constructors": [
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "ScriptNode",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_GRID_SCRIPTNODE_SCRIPTNODE_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "ScriptNode",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_GRID_SCRIPTNODE_SCRIPTNODE_DESCRIPTION"
+            }
+        ],
+        "destructors": [
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "~ScriptNode",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_GRID_SCRIPTNODE_~SCRIPTNODE_DESCRIPTION"
+            }
+        ],
+        "functions": [
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "ScriptNode",
+                    "suffix": "&",
+                    "path": "Grid/Script/Node",
+                    "templates": []
+                },
+                "name": "operator=",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_GRID_SCRIPTNODE_OPERATOR=_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "bind",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "View",
+                            "suffix": "*",
+                            "path": "Grid/View",
+                            "templates": []
+                        },
+                        "name": "inView"
+                    },
+                    {
+                        "type": {
+                            "prefix": "",
+                            "name": "NodeId",
+                            "suffix": "",
+                            "path": "Grid/NodeId",
+                            "templates": []
+                        },
+                        "name": "inId"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_GRID_SCRIPTNODE_BIND_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "sync",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_GRID_SCRIPTNODE_SYNC_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "String",
+                    "suffix": "",
+                    "path": "Core/String",
+                    "templates": []
+                },
+                "name": "getText",
+                "parameters": [],
+                "modifiers": [
+                    "const"
+                ],
+                "description": "CHICANE_GRID_SCRIPTNODE_GETTEXT_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "setText",
+                "parameters": [
+                    {
+                        "type": {
+                            "prefix": "const ",
+                            "name": "String",
+                            "suffix": "&",
+                            "path": "Core/String",
+                            "templates": []
+                        },
+                        "name": "inValue"
+                    }
+                ],
+                "modifiers": [],
+                "description": "CHICANE_GRID_SCRIPTNODE_SETTEXT_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "type": "standard",
+                "return": {
+                    "prefix": "",
+                    "name": "void",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "onClassListChanged",
+                "parameters": [],
+                "modifiers": [],
+                "description": "CHICANE_GRID_SCRIPTNODE_ONCLASSLISTCHANGED_DESCRIPTION"
+            }
+        ],
+        "members": [
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "ClassList",
+                    "suffix": "",
+                    "path": "Grid/Component/ClassList",
+                    "templates": []
+                },
+                "name": "classList",
+                "description": "CHICANE_GRID_SCRIPTNODE_CLASSLIST_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "View",
+                    "suffix": "*",
+                    "path": "Grid/View",
+                    "templates": []
+                },
+                "name": "m_view",
+                "description": "CHICANE_GRID_SCRIPTNODE_M_VIEW_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "NodeId",
+                    "suffix": "",
+                    "path": "Grid/NodeId",
+                    "templates": []
+                },
+                "name": "m_id",
+                "description": "CHICANE_GRID_SCRIPTNODE_M_ID_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "bool",
+                    "suffix": "",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "m_bSyncing",
+                "description": "CHICANE_GRID_SCRIPTNODE_M_BSYNCING_DESCRIPTION"
+            },
+            {
+                "accessor": "private",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "Changeable::ChangesSubscription",
+                    "suffix": "",
+                    "path": "Core/Changeable",
+                    "templates": []
+                },
+                "name": "m_classSubscription",
+                "description": "CHICANE_GRID_SCRIPTNODE_M_CLASSSUBSCRIPTION_DESCRIPTION"
+            }
+        ],
+        "description": "CHICANE_GRID_SCRIPTNODE_DESCRIPTION"
+    },
+    "children": []
+}

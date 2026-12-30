@@ -84,7 +84,7 @@
                             "prefix": "",
                             "name": "GlyphDraw",
                             "suffix": "",
-                            "path": "Grid/GlyphDraw",
+                            "path": "Grid/Glyph/Draw",
                             "templates": []
                         }
                     ]

@@ -891,7 +891,7 @@
                             "prefix": "",
                             "name": "WatchSlot",
                             "suffix": "",
-                            "path": "Grid/WatchSlot",
+                            "path": "Grid/Watch/Slot",
                             "templates": []
                         },
                         "name": "inSlot"
@@ -1190,6 +1190,22 @@
         "members": [
             {
                 "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "EXTENSION",
+                "description": "CHICANE_GRID_DOCUMENT_EXTENSION_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
                 "modifiers": [],
                 "type": {
                     "prefix": "",
@@ -1406,7 +1422,7 @@
                             "prefix": "",
                             "name": "GlyphRun",
                             "suffix": "",
-                            "path": "Grid/GlyphRun",
+                            "path": "Grid/Glyph/Run",
                             "templates": []
                         }
                     ]
@@ -1463,6 +1479,27 @@
                 },
                 "name": "grafted",
                 "description": "CHICANE_GRID_DOCUMENT_GRAFTED_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [],
+                "type": {
+                    "prefix": "",
+                    "name": "std::vector",
+                    "suffix": "",
+                    "path": "",
+                    "templates": [
+                        {
+                            "prefix": "",
+                            "name": "Component",
+                            "suffix": "*",
+                            "path": "Grid/Component",
+                            "templates": []
+                        }
+                    ]
+                },
+                "name": "hosts",
+                "description": "CHICANE_GRID_DOCUMENT_HOSTS_DESCRIPTION"
             },
             {
                 "accessor": "public",

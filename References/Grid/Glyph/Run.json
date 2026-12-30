@@ -1,9 +1,9 @@
 {
-    "title": "GlyphRun",
-    "filename": "GlyphRun",
-    "path": "Grid/GlyphRun",
+    "title": "Run",
+    "filename": "Run",
+    "path": "Grid/Glyph/Run",
     "source": {
-        "header": "Includes/Chicane/Grid/GlyphRun.hpp",
+        "header": "Includes/Chicane/Grid/Glyph/Run.hpp",
         "namespace": "Chicane::Grid::GlyphRun",
         "types": [],
         "enums": [],

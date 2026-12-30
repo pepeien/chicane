@@ -1,9 +1,9 @@
 {
     "title": "WatchSlot",
-    "filename": "WatchSlot",
-    "path": "Grid/WatchSlot",
+    "filename": "Slot",
+    "path": "Grid/Watch/Slot",
     "source": {
-        "header": "Includes/Chicane/Grid/WatchSlot.hpp",
+        "header": "Includes/Chicane/Grid/Watch/Slot.hpp",
         "namespace": "Chicane::Grid::WatchSlot",
         "types": [],
         "enums": [
@@ -83,7 +83,7 @@
                             "prefix": "",
                             "name": "Grid::WatchSlot",
                             "suffix": "",
-                            "path": "Grid/WatchSlot",
+                            "path": "Grid/Watch/Slot",
                             "templates": []
                         },
                         "name": "inValue"

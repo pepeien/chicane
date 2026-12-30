@@ -819,6 +819,70 @@
                     "path": "",
                     "templates": []
                 },
+                "name": "NONE_KEYWORD",
+                "description": "CHICANE_GRID_SIZE_NONE_KEYWORD_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "INHERIT_KEYWORD",
+                "description": "CHICANE_GRID_SIZE_INHERIT_KEYWORD_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "UNSET_KEYWORD",
+                "description": "CHICANE_GRID_SIZE_UNSET_KEYWORD_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
+                "name": "INITIAL_KEYWORD",
+                "description": "CHICANE_GRID_SIZE_INITIAL_KEYWORD_DESCRIPTION"
+            },
+            {
+                "accessor": "public",
+                "modifiers": [
+                    "static",
+                    "constexpr"
+                ],
+                "type": {
+                    "prefix": "const ",
+                    "name": "char",
+                    "suffix": "*",
+                    "path": "",
+                    "templates": []
+                },
                 "name": "PIXEL_UNIT",
                 "description": "CHICANE_GRID_SIZE_PIXEL_UNIT_DESCRIPTION"
             },
