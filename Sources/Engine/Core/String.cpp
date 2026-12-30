@@ -58,6 +58,7 @@ namespace Chicane
     bool String::startsWith(const String& inValue) const
     {
         const std::size_t prefix = inValue.size();
+
         if (prefix == 0 || prefix > m_value.size())
         {
             return false;
@@ -74,6 +75,7 @@ namespace Chicane
     bool String::endsWith(const String& inValue) const
     {
         const std::size_t suffix = inValue.size();
+
         if (suffix == 0 || suffix > m_value.size())
         {
             return false;
@@ -90,6 +92,7 @@ namespace Chicane
     String String::toUpper() const
     {
         std::string result = m_value;
+
         std::transform(result.begin(), result.end(), result.begin(), ::toupper);
 
         return result;
@@ -98,6 +101,7 @@ namespace Chicane
     String String::toLower() const
     {
         std::string result = m_value;
+
         std::transform(result.begin(), result.end(), result.begin(), ::tolower);
 
         return result;
@@ -191,12 +195,14 @@ namespace Chicane
     String String::trim() const
     {
         const std::size_t start = m_value.find_first_not_of(" \n\r\t");
+
         if (start == std::string::npos)
         {
             return "";
         }
 
         const std::size_t end = m_value.find_last_not_of(" \n\r\t");
+
         if (start == 0 && end + 1 == m_value.size())
         {
             return *this;
@@ -244,6 +250,7 @@ namespace Chicane
                 if (j < size() && (at(j) == 'x' || at(j) == 'X'))
                 {
                     bIsHex = true;
+
                     j++;
                 }
 

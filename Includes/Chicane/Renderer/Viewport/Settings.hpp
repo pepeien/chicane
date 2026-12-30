@@ -13,6 +13,9 @@ namespace Chicane
         struct CHICANE_RENDERER ViewportSettings
         {
         public:
+            static constexpr inline const char* PERCENTAGE_UNIT = "%";
+            static constexpr inline const char* PIXEL_UNIT      = "px";
+
             static float parse(const String& inValue, float inParent)
             {
                 const String value = inValue.trim();
@@ -21,7 +24,7 @@ namespace Chicane
                     return 0.0f;
                 }
 
-                if (value.endsWith("%"))
+                if (value.endsWith(PERCENTAGE_UNIT))
                 {
                     const String number = value.substr(0, value.size() - 1);
                     char*        end    = nullptr;
@@ -29,7 +32,7 @@ namespace Chicane
                 }
 
                 String number = value;
-                if (value.endsWith("px"))
+                if (value.endsWith(PIXEL_UNIT))
                 {
                     number = value.substr(0, value.size() - 2);
                 }

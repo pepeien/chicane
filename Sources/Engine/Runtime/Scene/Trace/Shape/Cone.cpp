@@ -25,6 +25,7 @@ namespace Chicane
     float SceneTraceShapeCone::getRadiusAt(float inFraction, float inAxisLength) const
     {
         const float fraction = SceneTraceShapeUtility::clamp(inFraction, 0.0f, 1.0f);
+
         if (radius > FLT_EPSILON)
         {
             return radius * fraction;
@@ -43,6 +44,7 @@ namespace Chicane
         }
 
         const float length = SceneTraceShapeUtility::axisLength(inOrigin, inDestination);
+
         if (length <= FLT_EPSILON)
         {
             return false;
@@ -50,6 +52,7 @@ namespace Chicane
 
         const Vec3 center   = inBounds.getCenter();
         float      fraction = 0.0f;
+
         SceneTraceShapeUtility::closestPointOnSegment(center, inOrigin, inDestination, fraction);
 
         return SceneTraceShapeUtility::intersectsRadial(

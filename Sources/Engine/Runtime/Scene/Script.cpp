@@ -21,6 +21,7 @@ namespace Chicane
     static SceneScript* hostFrom(lua_State* inState)
     {
         Script::Context* context = Script::Context::sFrom(inState);
+
         if (!context)
         {
             return nullptr;
@@ -63,6 +64,7 @@ namespace Chicane
     static std::vector<const Object*> readIgnored(lua_State* inState, int inIndex)
     {
         std::vector<const Object*> ignored;
+
         if (lua_isnoneornil(inState, inIndex))
         {
             return ignored;
@@ -71,6 +73,7 @@ namespace Chicane
         luaL_checktype(inState, inIndex, LUA_TTABLE);
 
         const lua_Integer count = lua_rawlen(inState, inIndex);
+
         ignored.reserve(static_cast<std::size_t>(count));
 
         for (lua_Integer i = 1; i <= count; i++)
@@ -99,6 +102,7 @@ namespace Chicane
                 Script::Types::checkValueCopy<Vec3>(inState, 1),
                 Script::Types::checkValueCopy<Vec3>(inState, 2)
             );
+
             outIgnoredIndex = 3;
 
             return true;
@@ -117,6 +121,7 @@ namespace Chicane
             CView*       view      = dynamic_cast<CView*>(Types::checkComponent(inState, 3));
             const Vec4   rectangle = Script::Types::checkValueCopy<Vec4>(inState, 2);
             Bounds2D     viewport;
+
             viewport.set(rectangle.y, rectangle.x, rectangle.w, rectangle.z);
 
             if (!host || !host->scene() ||
@@ -141,7 +146,9 @@ namespace Chicane
     static int instanceOnLoad(lua_State* inState)
     {
         SceneScript* host = hostFrom(inState);
+
         luaL_checktype(inState, 1, LUA_TFUNCTION);
+
         if (!host)
         {
             return 0;
@@ -156,7 +163,9 @@ namespace Chicane
     static int instanceOnTick(lua_State* inState)
     {
         SceneScript* host = hostFrom(inState);
+
         luaL_checktype(inState, 1, LUA_TFUNCTION);
+
         if (!host)
         {
             return 0;
@@ -172,6 +181,7 @@ namespace Chicane
     {
         SceneScript* host = hostFrom(inState);
         const char*  id   = luaL_checkstring(inState, 1);
+
         if (!host || !host->scene())
         {
             lua_pushnil(inState);
@@ -180,6 +190,7 @@ namespace Chicane
         }
 
         Actor* actor = host->scene()->getActor(id);
+
         if (!actor)
         {
             lua_pushnil(inState);
@@ -195,13 +206,16 @@ namespace Chicane
     static int instanceGetActors(lua_State* inState)
     {
         SceneScript* host = hostFrom(inState);
+
         lua_newtable(inState);
+
         if (!host || !host->scene())
         {
             return 1;
         }
 
         int index = 1;
+
         for (Actor* actor : host->scene()->getActors())
         {
             if (!actor)
@@ -220,6 +234,7 @@ namespace Chicane
     {
         SceneScript* host = hostFrom(inState);
         const char*  id   = luaL_checkstring(inState, 1);
+
         if (!host || !host->scene())
         {
             lua_pushnil(inState);
@@ -228,6 +243,7 @@ namespace Chicane
         }
 
         Component* component = host->scene()->getComponent(id);
+
         if (!component)
         {
             lua_pushnil(inState);
@@ -243,13 +259,16 @@ namespace Chicane
     static int instanceGetComponents(lua_State* inState)
     {
         SceneScript* host = hostFrom(inState);
+
         lua_newtable(inState);
+
         if (!host || !host->scene())
         {
             return 1;
         }
 
         int index = 1;
+
         for (Component* component : host->scene()->getComponents())
         {
             if (!component)
@@ -269,6 +288,7 @@ namespace Chicane
         SceneScript*      host = hostFrom(inState);
         SceneTraceRequest request;
         int               ignoredIndex = 2;
+
         if (!readRequest(inState, request, ignoredIndex))
         {
             lua_pushnil(inState);
@@ -284,6 +304,7 @@ namespace Chicane
         }
 
         SceneTraceResponse hit;
+
         if (!host->scene()->trace(hit, request, readIgnored(inState, ignoredIndex)))
         {
             lua_pushnil(inState);
@@ -301,16 +322,20 @@ namespace Chicane
         SceneScript*      host = hostFrom(inState);
         SceneTraceRequest request;
         int               ignoredIndex = 2;
+
         lua_newtable(inState);
+
         if (!readRequest(inState, request, ignoredIndex) || !host || !host->scene())
         {
             return 1;
         }
 
         std::vector<SceneTraceResponse> hits;
+
         host->scene()->traceMulti(hits, request, readIgnored(inState, ignoredIndex));
 
         int index = 1;
+
         for (const SceneTraceResponse& hit : hits)
         {
             Types::pushValueCopy(inState, hit);
@@ -330,6 +355,7 @@ namespace Chicane
     static int instanceSubscribe(lua_State* inState)
     {
         SceneScript* host = hostFrom(inState);
+
         if (!host || !host->scene())
         {
             lua_pushinteger(inState, 0);
@@ -340,8 +366,11 @@ namespace Chicane
         if (lua_type(inState, 2) == LUA_TFUNCTION)
         {
             const char* name = luaL_checkstring(inState, 1);
+
             lua_pushvalue(inState, 2);
+
             const int ref = host->context().ref();
+
             lua_pushinteger(inState, static_cast<lua_Integer>(host->subscribe(name, ref)));
 
             return 1;
@@ -349,9 +378,12 @@ namespace Chicane
 
         const char* id   = luaL_checkstring(inState, 1);
         const char* name = luaL_checkstring(inState, 2);
+
         luaL_checktype(inState, 3, LUA_TFUNCTION);
         lua_pushvalue(inState, 3);
+
         const int ref = host->context().ref();
+
         lua_pushinteger(inState, static_cast<lua_Integer>(host->subscribe(id, name, ref)));
 
         return 1;
@@ -360,6 +392,7 @@ namespace Chicane
     static int instanceUnsubscribe(lua_State* inState)
     {
         SceneScript* host = hostFrom(inState);
+
         if (host)
         {
             host->unsubscribe(static_cast<std::uint64_t>(luaL_checkinteger(inState, 1)));
@@ -371,6 +404,7 @@ namespace Chicane
     static int instanceSend(lua_State* inState)
     {
         SceneScript* host = hostFrom(inState);
+
         if (!host || !host->scene())
         {
             return 0;
@@ -392,6 +426,7 @@ namespace Chicane
     static int instanceSendTo(lua_State* inState)
     {
         SceneScript* host = hostFrom(inState);
+
         if (host && host->scene())
         {
             host->scene()
@@ -404,6 +439,7 @@ namespace Chicane
     static int instanceListen(lua_State* inState)
     {
         SceneScript* host = hostFrom(inState);
+
         if (!host || !host->scene())
         {
             lua_pushinteger(inState, 0);
@@ -413,9 +449,12 @@ namespace Chicane
 
         const char* id   = luaL_checkstring(inState, 1);
         const char* name = luaL_checkstring(inState, 2);
+
         luaL_checktype(inState, 3, LUA_TFUNCTION);
         lua_pushvalue(inState, 3);
+
         const int ref = host->context().ref();
+
         lua_pushinteger(inState, static_cast<lua_Integer>(host->listen(id, name, ref)));
 
         return 1;
@@ -424,12 +463,14 @@ namespace Chicane
     static int instanceEmit(lua_State* inState)
     {
         SceneScript* host = hostFrom(inState);
+
         if (!host || !host->scene())
         {
             return 0;
         }
 
         Object* object = objectById(host->scene(), luaL_checkstring(inState, 1));
+
         if (!object)
         {
             return 0;
@@ -476,6 +517,7 @@ namespace Chicane
     SceneScript::~SceneScript()
     {
         m_flags |= SceneScriptFlags::Closing;
+
         clearSubscriptions();
         m_context.close();
     }
@@ -556,6 +598,7 @@ namespace Chicane
                 }
 
                 lua_State* state = m_context.state();
+
                 lua_pushstring(state, inData.toChar());
                 m_context.callRef(inRef, 1);
             }
@@ -576,6 +619,7 @@ namespace Chicane
         }
 
         Object* object = objectById(m_scene, inId);
+
         if (!object)
         {
             m_context.unref(inRef);
@@ -593,6 +637,7 @@ namespace Chicane
                 }
 
                 lua_State* state = m_context.state();
+
                 lua_pushstring(state, inEvent.data.toChar());
                 lua_pushstring(state, inEvent.sourceId.toChar());
                 lua_pushnumber(state, static_cast<lua_Number>(inEvent.distance));
@@ -651,12 +696,14 @@ namespace Chicane
     void SceneScript::setOnLoad(int inRef)
     {
         m_context.unref(m_onLoad);
+
         m_onLoad = inRef;
     }
 
     void SceneScript::setOnTick(int inRef)
     {
         m_context.unref(m_onTick);
+
         m_onTick = inRef;
     }
 

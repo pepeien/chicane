@@ -68,6 +68,7 @@ namespace Chicane
             }
 
             m_depthBias = 0.0f;
+
             style.background.color.set(inColor);
             style.cursor.setRaw(Style::CURSOR_TYPE_GRAB);
             style.cursor.set(WindowCursor::Grab);
@@ -84,6 +85,7 @@ namespace Chicane
             }
 
             const Vec2& origin = m_hierarchy.parent->getPosition();
+
             setPosition(origin.x + inBox.left, origin.y + inBox.top);
         }
 

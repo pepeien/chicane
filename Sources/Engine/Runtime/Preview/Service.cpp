@@ -31,6 +31,7 @@ namespace Chicane
         }
 
         const FileSystem::Path path = Box::AssetPreview::sTrackPath();
+
         if (FileSystem::exists(path))
         {
             inScene.open(path);
@@ -47,6 +48,7 @@ namespace Chicane
         }
 
         ACamera* camera = inScene.createActor<ACamera>();
+
         camera->setId(CAMERA_ID);
 
         return camera;
@@ -121,6 +123,7 @@ namespace Chicane
         openStage(inScene);
 
         m_asset = inAsset;
+
         if (m_asset.isEmpty() || !FileSystem::exists(m_asset))
         {
             notify(inScene, Box::AssetType::Undefined, bInShouldBake);
@@ -168,6 +171,7 @@ namespace Chicane
     {
         destroyActors(inScene);
         removeTempFiles();
+
         m_asset = {};
     }
 
@@ -210,7 +214,9 @@ namespace Chicane
     {
         std::error_code             error;
         const std::filesystem::path directory = std::filesystem::temp_directory_path() / "chicane-preview";
+
         std::filesystem::create_directories(directory, error);
+
         if (error)
         {
             return {};
@@ -219,6 +225,7 @@ namespace Chicane
         const FileSystem::Path path = FileSystem::Path(directory) / (inId + Box::Mesh::EXTENSION);
 
         Box::Mesh mesh(path);
+
         mesh.setId(inId);
         mesh.setGroups(inGroups);
         mesh.saveXML();
@@ -234,7 +241,9 @@ namespace Chicane
     {
         std::error_code             error;
         const std::filesystem::path directory = std::filesystem::temp_directory_path() / "chicane-preview";
+
         std::filesystem::create_directories(directory, error);
+
         if (error)
         {
             return {};
@@ -244,19 +253,24 @@ namespace Chicane
             FileSystem::Path(directory) / (inAsset.stem().toString() + "_" + inGroup.getId() + Box::Mesh::EXTENSION);
 
         Box::MeshGroup slice = inGroup;
+
         slice.setTransform(Transform());
 
         Box::Mesh mesh(path);
+
         mesh.setId(inGroup.getId());
         mesh.setGroups({slice});
+
         if (inSource.hasSkeleton())
         {
             mesh.setSkeleton(inSource.getSkeleton());
         }
+
         for (const Box::AssetReference& animation : inSource.getAnimations())
         {
             mesh.appendAnimation(animation);
         }
+
         mesh.saveXML();
 
         m_tempFiles.push_back(path);
@@ -273,6 +287,7 @@ namespace Chicane
         try
         {
             String actorId = inId.isEmpty() ? inMesh.stem().toString() : inId;
+
             if (actorId.isEmpty())
             {
                 actorId = "Preview";
@@ -285,22 +300,27 @@ namespace Chicane
                 do
                 {
                     candidate = String::sSprint("%s%d", actorId.toChar(), index);
+
                     index++;
                 } while (inScene.hasObject(candidate));
                 actorId = candidate;
             }
+
             actor->setId(actorId);
 
             CMesh* mesh = inScene.createComponent<CMesh>();
+
             if (bInIsTransient)
             {
                 mesh->setIsTransient(true);
             }
+
             mesh->setMesh(inMesh);
             mesh->attachTo(actor);
             mesh->activate();
 
             const std::vector<const Box::Animation*>& animations = mesh->getAnimations();
+
             if (!animations.empty() && animations.front())
             {
                 mesh->playAnimation(animations.front()->getId());
@@ -321,18 +341,21 @@ namespace Chicane
     void PreviewService::spawnMesh(Scene& inScene, const FileSystem::Path& inMesh)
     {
         const Box::Mesh mesh(inMesh);
+
         spawnMeshActor(inScene, inMesh, mesh.getId().isEmpty() ? inMesh.stem().toString() : mesh.getId());
     }
 
     void PreviewService::spawnModel(Scene& inScene, const FileSystem::Path& inModel)
     {
         const Box::Model model(inModel);
+
         if (model.getData().empty())
         {
             return;
         }
 
         std::vector<Box::MeshGroup> groups;
+
         for (const auto& [name, parsed] : model.getData())
         {
             if (parsed.vertices.empty() || name.isEmpty())
@@ -341,9 +364,11 @@ namespace Chicane
             }
 
             Box::MeshGroup group;
+
             group.setId(name);
             group.setModel(FileSystem::rootRelative(inModel).toString(), name);
             group.setMaterial(Box::Material::GRAY_SOURCE, Box::Material::GRAY_REFERENCE);
+
             if (!group.isValid())
             {
                 continue;
@@ -359,6 +384,7 @@ namespace Chicane
 
         const String           id   = model.getId().isEmpty() ? inModel.stem().toString() : model.getId();
         const FileSystem::Path path = writeTempMesh(id + "_model", groups);
+
         if (path.isEmpty())
         {
             return;
@@ -375,15 +401,18 @@ namespace Chicane
         previewId                     = reference;
 
         Box::MeshGroup group;
+
         group.setId("Body");
         group.setModel(shapeModel(), Box::Model::DEFAULT_REFERENCE);
         group.setMaterial(FileSystem::rootRelative(inMaterial).toString(), reference);
+
         if (!group.isValid())
         {
             return;
         }
 
         String meshId = previewId;
+
         if (!m_shape.isEmpty())
         {
             meshId.append('_');
@@ -391,6 +420,7 @@ namespace Chicane
         }
 
         const FileSystem::Path path = writeTempMesh(meshId, {group});
+
         if (path.isEmpty())
         {
             return;
@@ -403,6 +433,7 @@ namespace Chicane
     {
         const Box::Sky   sky(inSky);
         FileSystem::Path model = sky.getModel().getSource();
+
         if (model.isEmpty() || !FileSystem::exists(model))
         {
             model = sky.getKind() == Box::SkyKind::Panorama ? Box::Sky::DOME_SOURCE : Box::Sky::BOX_SOURCE;
@@ -414,6 +445,7 @@ namespace Chicane
     void PreviewService::destroyActors(Scene& inScene)
     {
         std::vector<Actor*> actors = std::move(m_actors);
+
         m_actors.clear();
 
         inScene.runOnOwner(
@@ -427,6 +459,7 @@ namespace Chicane
                     }
 
                     const std::vector<Object*> attachments = actor->getAttachments();
+
                     for (Object* attachment : attachments)
                     {
                         if (!attachment)
@@ -439,6 +472,7 @@ namespace Chicane
                         if (Actor* attachedActor = dynamic_cast<Actor*>(attachment))
                         {
                             inScene.removeActor(attachedActor);
+
                             delete attachedActor;
 
                             continue;
@@ -447,11 +481,13 @@ namespace Chicane
                         if (Component* component = dynamic_cast<Component*>(attachment))
                         {
                             inScene.removeComponent(component);
+
                             delete component;
                         }
                     }
 
                     inScene.removeActor(actor);
+
                     delete actor;
                 }
             }
@@ -463,6 +499,7 @@ namespace Chicane
         for (const FileSystem::Path& path : m_tempFiles)
         {
             std::error_code error;
+
             std::filesystem::remove(path.toStandard(), error);
         }
 

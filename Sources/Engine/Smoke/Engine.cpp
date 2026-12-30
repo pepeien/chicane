@@ -53,12 +53,14 @@ namespace Chicane
         void Engine::play(const FileSystem::Path& inFilePath, const PlayInfo& inPlay)
         {
             const Box::Effect* asset = m_box.load<Box::Effect>(inFilePath);
+
             if (!asset)
             {
                 return;
             }
 
             const XmlNode root = asset->getXML();
+
             for (const XmlNode child : root.getChildren())
             {
                 if (!child.isElement())
@@ -67,12 +69,14 @@ namespace Chicane
                 }
 
                 Module* module = Module::sCreate(child);
+
                 if (!module)
                 {
                     continue;
                 }
 
                 System* system = dynamic_cast<System*>(module);
+
                 if (!system)
                 {
                     delete module;
@@ -83,6 +87,7 @@ namespace Chicane
                 system->setPlayInfo(inPlay);
 
                 std::lock_guard<std::mutex> lock(m_mutex);
+
                 m_systems.emplace_back(system);
             }
         }
@@ -92,6 +97,7 @@ namespace Chicane
             std::lock_guard<std::mutex> lock(m_mutex);
 
             Particle::List result;
+
             for (const std::unique_ptr<System>& system : m_systems)
             {
                 if (system)

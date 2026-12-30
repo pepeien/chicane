@@ -90,6 +90,7 @@ namespace Chicane
 
             const std::uint8_t a = rank(inLayer);
             const std::uint8_t b = rank(inOther);
+
             if (g_customPairs[a][b] == bInShouldCollide)
             {
                 return;

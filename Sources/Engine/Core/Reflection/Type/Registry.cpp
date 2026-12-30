@@ -30,6 +30,7 @@ namespace Chicane
     const ReflectionTypeInfo* ReflectionTypeRegistry::find(std::type_index inValue) const
     {
         const auto found = m_indices.find(inValue);
+
         if (found != m_indices.end())
         {
             return &found->second;

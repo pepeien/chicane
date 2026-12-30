@@ -55,12 +55,14 @@ static std::uint32_t adler32(const unsigned char* inData, std::size_t inSize)
     for (std::size_t i = 0; i < inSize; i++)
     {
         a += inData[i];
+
         if (a >= 65521)
         {
             a -= 65521;
         }
 
         b += a;
+
         if (b >= 65521)
         {
             b -= 65521;
@@ -73,6 +75,7 @@ static std::uint32_t adler32(const unsigned char* inData, std::size_t inSize)
 static std::uint32_t bitReverse(std::uint32_t inValue, int inBits)
 {
     std::uint32_t result = 0;
+
     for (int i = 0; i < inBits; i++)
     {
         result = (result << 1) | (inValue & 1u);
@@ -91,6 +94,7 @@ static void writeBits(
     while (outCount >= 8)
     {
         outValue.push_back(static_cast<unsigned char>(outBuffer));
+
         outBuffer >>= 8;
         outCount -= 8;
     }
@@ -142,6 +146,7 @@ static void writeLengthDistance(
                                                       6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13};
 
     int lengthCode = 0;
+
     for (std::size_t i = 0; i < 28; i++)
     {
         if (inLength >= lengthBase.at(i + 1))
@@ -149,7 +154,9 @@ static void writeLengthDistance(
             lengthCode = static_cast<int>(i + 1);
         }
     }
+
     writeFixedHuffman(outValue, outBuffer, outCount, 257 + lengthCode);
+
     if (lengthExtra.at(static_cast<std::size_t>(lengthCode)) > 0)
     {
         writeBits(
@@ -162,6 +169,7 @@ static void writeLengthDistance(
     }
 
     int distanceCode = 0;
+
     for (std::size_t i = 0; i < 29; i++)
     {
         if (inDistance >= distanceBase.at(i + 1))
@@ -169,7 +177,9 @@ static void writeLengthDistance(
             distanceCode = static_cast<int>(i + 1);
         }
     }
+
     writeBits(outValue, outBuffer, outCount, bitReverse(static_cast<std::uint32_t>(distanceCode), 5), 5);
+
     if (distanceExtra.at(static_cast<std::size_t>(distanceCode)) > 0)
     {
         writeBits(
@@ -185,11 +195,13 @@ static void writeLengthDistance(
 static std::vector<unsigned char> deflateZlib(const unsigned char* inData, std::size_t inSize)
 {
     std::vector<unsigned char> zlib;
+
     zlib.push_back(0x78);
     zlib.push_back(0x9C);
 
     std::uint32_t bitBuffer = 0;
     int           bitCount  = 0;
+
     writeBits(zlib, bitBuffer, bitCount, 1, 1);
     writeBits(zlib, bitBuffer, bitCount, 1, 2);
 
@@ -212,6 +224,7 @@ static std::vector<unsigned char> deflateZlib(const unsigned char* inData, std::
     {
         int bestLength   = 0;
         int bestDistance = 0;
+
         if (index + 2 < inSize)
         {
             const int hash      = hashOf(inData + index);
@@ -220,6 +233,7 @@ static std::vector<unsigned char> deflateZlib(const unsigned char* inData, std::
             while (candidate >= 0 && steps < 64)
             {
                 const int distance = static_cast<int>(index) - candidate;
+
                 if (distance <= 0 || distance > kWindow)
                 {
                     break;
@@ -237,6 +251,7 @@ static std::vector<unsigned char> deflateZlib(const unsigned char* inData, std::
                 {
                     bestLength   = match;
                     bestDistance = distance;
+
                     if (bestLength >= 258)
                     {
                         break;
@@ -244,6 +259,7 @@ static std::vector<unsigned char> deflateZlib(const unsigned char* inData, std::
                 }
 
                 candidate = prev[candidate & (kWindow - 1)];
+
                 steps++;
             }
 
@@ -254,22 +270,26 @@ static std::vector<unsigned char> deflateZlib(const unsigned char* inData, std::
         if (bestLength >= 3)
         {
             writeLengthDistance(zlib, bitBuffer, bitCount, bestLength, bestDistance);
+
             for (int offset = 1; offset < bestLength && index + static_cast<std::size_t>(offset) + 2 < inSize; offset++)
             {
                 const int hash = hashOf(inData + index + static_cast<std::size_t>(offset));
                 prev[static_cast<std::size_t>((static_cast<int>(index) + offset) & (kWindow - 1))] = head[hash];
                 head[hash] = static_cast<int>(index) + offset;
             }
+
             index += static_cast<std::size_t>(bestLength);
 
             continue;
         }
 
         writeFixedHuffman(zlib, bitBuffer, bitCount, inData[index]);
+
         index++;
     }
 
     writeFixedHuffman(zlib, bitBuffer, bitCount, 256);
+
     if (bitCount > 0)
     {
         zlib.push_back(static_cast<unsigned char>(bitBuffer));
@@ -293,7 +313,9 @@ static void appendChunk(
     appendU32(outValue, static_cast<std::uint32_t>(inSize));
 
     const std::size_t crcStart = outValue.size();
+
     outValue.insert(outValue.end(), inType, inType + PNG_CHUNK_TYPE_SIZE);
+
     if (inData != nullptr && inSize > 0)
     {
         outValue.insert(outValue.end(), inData, inData + inSize);
@@ -456,6 +478,7 @@ namespace Chicane
         if (m_floats)
         {
             stbi_image_free(m_floats);
+
             m_floats = nullptr;
         }
 
@@ -542,6 +565,7 @@ namespace Chicane
         m_height     = y;
         m_channel    = m_format;
         m_frameCount = std::max(1, z);
+
         m_delays.assign(static_cast<std::size_t>(m_frameCount), GIF_DEFAULT_DELAY_MS);
 
         if (delays)
@@ -558,12 +582,14 @@ namespace Chicane
     bool Image::decodeHdrFile(const FileSystem::Path& inLocation)
     {
         const String path = inLocation.toString();
+
         if (!stbi_is_hdr(path.toChar()))
         {
             return false;
         }
 
         m_floats = stbi_loadf(path.toChar(), &m_width, &m_height, &m_channel, STBI_rgb_alpha);
+
         if (!m_floats)
         {
             return false;
@@ -574,6 +600,7 @@ namespace Chicane
         m_channel    = STBI_rgb_alpha;
         m_frameCount = 1;
         m_delays     = {0};
+
         rebuildLdrFromHdr();
 
         return true;
@@ -594,6 +621,7 @@ namespace Chicane
             &m_channel,
             STBI_rgb_alpha
         );
+
         if (!m_floats)
         {
             return false;
@@ -604,6 +632,7 @@ namespace Chicane
         m_channel    = STBI_rgb_alpha;
         m_frameCount = 1;
         m_delays     = {0};
+
         rebuildLdrFromHdr();
 
         return true;
@@ -617,13 +646,16 @@ namespace Chicane
         }
 
         const int count = m_width * m_height * STBI_rgb_alpha;
+
         if (m_pixels)
         {
             stbi_image_free(m_pixels);
+
             m_pixels = nullptr;
         }
 
         m_pixels = static_cast<Pixels>(std::malloc(static_cast<std::size_t>(count)));
+
         if (!m_pixels)
         {
             throw std::runtime_error("Failed to allocate HDR preview");
@@ -633,6 +665,7 @@ namespace Chicane
         {
             const bool bAlpha  = (i % 4) == 3;
             float      channel = m_floats[i];
+
             if (!bAlpha)
             {
                 channel                         = channel / (1.0f + std::max(channel, 0.0f));
@@ -704,6 +737,7 @@ namespace Chicane
         }
 
         const int count = getFrameCount();
+
         if (count <= 1)
         {
             return m_pixels;
@@ -727,6 +761,7 @@ namespace Chicane
         }
 
         const Pixels src = getPixels(inFrame);
+
         if (!src || m_width <= 0 || m_height <= 0)
         {
             std::memset(outPixels, 0, static_cast<std::size_t>(outWidth) * static_cast<std::size_t>(outHeight) * 4);
@@ -762,14 +797,17 @@ namespace Chicane
         }
 
         const std::size_t count = static_cast<std::size_t>(outWidth) * static_cast<std::size_t>(outHeight) * 4u;
+
         if (!m_floats || m_width <= 0 || m_height <= 0)
         {
             if (const Pixels src = getPixels())
             {
                 const int srcChannel = m_channel > 0 ? m_channel : 4;
+
                 for (int y = 0; y < outHeight; y++)
                 {
                     const int srcY = (y * m_height) / outHeight;
+
                     for (int x = 0; x < outWidth; x++)
                     {
                         const int            srcX     = (x * m_width) / outWidth;
@@ -778,6 +816,7 @@ namespace Chicane
                         auto                 toLinear = [](unsigned char inValue)
                         {
                             const float channel = static_cast<float>(inValue) / 255.0f;
+
                             if (channel <= 0.04045f)
                             {
                                 return channel / 12.92f;
@@ -802,9 +841,11 @@ namespace Chicane
         }
 
         const int srcChannel = 4;
+
         for (int y = 0; y < outHeight; y++)
         {
             const int srcY = (y * m_height) / outHeight;
+
             for (int x = 0; x < outWidth; x++)
             {
                 const int    srcX = (x * m_width) / outWidth;
@@ -821,6 +862,7 @@ namespace Chicane
     Image::Raw Image::encode() const
     {
         const Pixels pixels = getPixels();
+
         if (pixels == nullptr || m_width <= 0 || m_height <= 0 || m_channel <= 0)
         {
             return {};
@@ -834,6 +876,7 @@ namespace Chicane
         {
             const std::size_t offset = static_cast<std::size_t>(y) * (rowBytes + 1);
             raw[offset]              = 0;
+
             std::memcpy(raw.data() + offset + 1, pixels + static_cast<std::size_t>(y) * rowBytes, rowBytes);
         }
 
@@ -841,19 +884,22 @@ namespace Chicane
 
         Raw                                png;
         const std::array<unsigned char, 8> signature = {137, 80, 78, 71, 13, 10, 26, 10};
+
         png.insert(png.end(), signature.begin(), signature.end());
 
         std::array<unsigned char, 13> ihdr = {};
-        ihdr.at(0)                         = static_cast<unsigned char>((m_width >> 24) & 0xFF);
-        ihdr.at(1)                         = static_cast<unsigned char>((m_width >> 16) & 0xFF);
-        ihdr.at(2)                         = static_cast<unsigned char>((m_width >> 8) & 0xFF);
-        ihdr.at(3)                         = static_cast<unsigned char>(m_width & 0xFF);
-        ihdr.at(4)                         = static_cast<unsigned char>((m_height >> 24) & 0xFF);
-        ihdr.at(5)                         = static_cast<unsigned char>((m_height >> 16) & 0xFF);
-        ihdr.at(6)                         = static_cast<unsigned char>((m_height >> 8) & 0xFF);
-        ihdr.at(7)                         = static_cast<unsigned char>(m_height & 0xFF);
-        ihdr.at(8)                         = 8;
-        ihdr.at(9)                         = channels == 4 ? 6 : (channels == 3 ? 2 : (channels == 2 ? 4 : 0));
+
+        ihdr.at(0) = static_cast<unsigned char>((m_width >> 24) & 0xFF);
+        ihdr.at(1) = static_cast<unsigned char>((m_width >> 16) & 0xFF);
+        ihdr.at(2) = static_cast<unsigned char>((m_width >> 8) & 0xFF);
+        ihdr.at(3) = static_cast<unsigned char>(m_width & 0xFF);
+        ihdr.at(4) = static_cast<unsigned char>((m_height >> 24) & 0xFF);
+        ihdr.at(5) = static_cast<unsigned char>((m_height >> 16) & 0xFF);
+        ihdr.at(6) = static_cast<unsigned char>((m_height >> 8) & 0xFF);
+        ihdr.at(7) = static_cast<unsigned char>(m_height & 0xFF);
+        ihdr.at(8) = 8;
+        ihdr.at(9) = channels == 4 ? 6 : (channels == 3 ? 2 : (channels == 2 ? 4 : 0));
+
         appendChunk(png, PNG_IHDR_CHUNK_TYPE, ihdr.data(), ihdr.size());
         appendChunk(png, PNG_IDAT_CHUNK_TYPE, zlib.data(), zlib.size());
         appendChunk(png, PNG_IEND_CHUNK_TYPE, nullptr, 0);

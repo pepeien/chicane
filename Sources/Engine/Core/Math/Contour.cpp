@@ -227,6 +227,7 @@ namespace Chicane
         for (const Points& contour : contours)
         {
             std::vector<float> flat;
+
             flat.reserve(contour.size() * 2);
 
             for (const Point& point : contour)

@@ -225,6 +225,7 @@ class Program
 
         ConcurrentDictionary<string, List<Reflector.EnumModel>> allEnums = new();
         ConcurrentDictionary<string, List<Reflector.TypeModel>> allTypes = new();
+
         Parallel.ForEach(
             inputFiles,
             file =>
@@ -245,6 +246,7 @@ class Program
             foreach (string name in type.Names)
             {
                 reflectedTypeNames.Add(name);
+
                 importTypes[name] = type.Name;
             }
         }

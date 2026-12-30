@@ -70,9 +70,11 @@ namespace Chicane
             }
 
             Component* instance = type->create<Component>({inNode});
+
             if (instance)
             {
                 instance->m_imports.owner = Scope::sCurrent();
+
                 instance->spawn();
             }
 
@@ -87,12 +89,14 @@ namespace Chicane
             }
 
             const XmlDocument document = Xml::load(inTemplate);
+
             if (document.empty())
             {
                 return nullptr;
             }
 
             Component* created = sCreate(document.getFirstChild());
+
             if (!created)
             {
                 return nullptr;
@@ -162,6 +166,7 @@ namespace Chicane
                     }
 
                     const std::vector<String> values = inValue.trim().split(':');
+
                     if (values.size() < 2)
                     {
                         return;
@@ -192,7 +197,6 @@ namespace Chicane
                                     frozenAccessor.ptrOffset               = 0;
                                     frozenAccessor.bNeedsDeref             = false;
                                     frozenAccessor.boundInstance           = frozen;
-
                                     syncForLoop(variableId, frozenAccessor, nullptr);
 
                                     return;
@@ -238,6 +242,7 @@ namespace Chicane
                     }
 
                     m_for.variable = variableId;
+
                     syncForLoop(variableId, accessor, nullptr);
                 }
             );
@@ -313,6 +318,7 @@ namespace Chicane
         void Component::import(std::type_index inType)
         {
             const ReflectionTypeInfo* type = ReflectionTypeRegistry::sInstance().find(inType);
+
             if (!type)
             {
                 throw std::runtime_error("Grid component is not reflected");
@@ -323,6 +329,7 @@ namespace Chicane
             for (const String& name : type->getNames())
             {
                 String selector = name;
+
                 if (selector.startsWith(prefix))
                 {
                     selector = selector.substr(prefix.size());
@@ -348,6 +355,7 @@ namespace Chicane
         void Component::load()
         {
             const AutoRegisterType* info = AutoRegister::find(getTag());
+
             if (!info)
             {
                 info = AutoRegister::find(typeid(*this));
@@ -383,6 +391,7 @@ namespace Chicane
             thread_local std::vector<String> loading;
 
             const String source = inTemplate.toString();
+
             for (const String& path : loading)
             {
                 if (path.equals(source))
@@ -394,18 +403,21 @@ namespace Chicane
             Loading guard(loading, source);
 
             XmlDocument document = Xml::load(inTemplate);
+
             if (document.empty())
             {
                 throw std::runtime_error("UI document " + source + " does not have any components");
             }
 
             const XmlNode root = document.getFirstChild();
+
             if (!(root.getParent() == root.getRoot() && root.getNextSibling().isEmpty()))
             {
                 throw std::runtime_error("UI document root element must not have any siblings");
             }
 
             std::vector<Component*> projected = m_hierarchy.children;
+
             m_hierarchy.children.clear();
 
             Scope      scope(this);
@@ -444,18 +456,33 @@ namespace Chicane
         {
             m_script.reset();
 
-            if (inTemplate.isEmpty())
+            FileSystem::Path script = inTemplate;
+
+            if (const AutoRegisterType* info = AutoRegister::find(typeid(*this)))
+            {
+                if (!info->script.isEmpty())
+                {
+                    script = info->script;
+                }
+            }
+
+            if (script.isEmpty())
             {
                 return;
             }
 
-            const FileSystem::Path script = inTemplate.withExtension(ComponentScript::EXTENSION);
+            if (!script.toString().endsWith(ComponentScript::EXTENSION))
+            {
+                script = script.withExtension(ComponentScript::EXTENSION);
+            }
+
             if (!FileSystem::exists(script))
             {
                 return;
             }
 
             m_script = std::make_unique<ComponentScript>(this);
+
             if (!m_script->load(script))
             {
                 m_script.reset();
@@ -475,6 +502,7 @@ namespace Chicane
         void Component::addProjectedContent(const XmlNode& inSlot)
         {
             std::vector<Component*>* projected = Projection::sCurrent();
+
             if (!projected || projected->empty())
             {
                 return;
@@ -483,6 +511,7 @@ namespace Chicane
             const String select = inSlot.parseString(CONTENT_SELECT_ATTRIBUTE_NAME, String::sEmpty()).trim();
 
             std::vector<Component*> leftover;
+
             leftover.reserve(projected->size());
 
             for (Component* child : *projected)
@@ -514,6 +543,7 @@ namespace Chicane
 
             Scope      scope(m_imports.owner);
             Component* clone = sCreate(m_file.source);
+
             if (!clone)
             {
                 return nullptr;

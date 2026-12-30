@@ -24,6 +24,7 @@ namespace Chicane
         }
 
         std::lock_guard<std::mutex> lock(g_applicationsMutex);
+
         if (!g_applications.empty())
         {
             return g_applications.front();
@@ -35,6 +36,7 @@ namespace Chicane
     Application& Application::sInstance()
     {
         Application* application = sFind();
+
         if (!application)
         {
             Log::error("No Application is running");
@@ -62,6 +64,7 @@ namespace Chicane
         }
 
         std::lock_guard<std::mutex> lock(g_applicationsMutex);
+
         if (std::find(g_applications.begin(), g_applications.end(), inApplication) == g_applications.end())
         {
             g_applications.push_back(inApplication);
@@ -76,6 +79,7 @@ namespace Chicane
         }
 
         std::lock_guard<std::mutex> lock(g_applicationsMutex);
+
         g_applications.erase(
             std::remove(g_applications.begin(), g_applications.end(), inApplication),
             g_applications.end()
@@ -89,6 +93,7 @@ namespace Chicane
         for (int i = 1; i < inArgCount; ++i)
         {
             const String arg = inArgValues[i] ? inArgValues[i] : "";
+
             if (arg.isEmpty())
             {
                 continue;
@@ -102,6 +107,7 @@ namespace Chicane
             }
 
             String name = arg.substr(2);
+
             if (name.isEmpty())
             {
                 continue;
@@ -112,6 +118,7 @@ namespace Chicane
                 const std::size_t equals = name.find("=");
                 const String      key    = name.substr(0, equals);
                 const String      value  = name.substr(equals + 1);
+
                 if (!key.isEmpty())
                 {
                     args[key].push_back(value);
@@ -155,6 +162,7 @@ namespace Chicane
         }
 
         sUnregister(this);
+
         if (t_current == this)
         {
             t_current = nullptr;
@@ -184,6 +192,7 @@ namespace Chicane
     const std::vector<String>& Application::getArgValues(const String& inName) const
     {
         const auto found = m_args.find(inName);
+
         if (found == m_args.end())
         {
             return EMPTY_ARG_VALUES;

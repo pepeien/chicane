@@ -12,6 +12,7 @@ namespace Reflector
             return Alias;
         }
     }
+
     record EnumModel(string Name, List<EnumeratorModel> Enumerators, bool IsAutomatic = true, bool IsFlags = false);
     record ConstructorModel(List<string> ParamTypes);
     record PropertyModel(
@@ -23,6 +24,7 @@ namespace Reflector
     {
         public string Name => Names.FirstOrDefault() ?? "";
     }
+
     record FunctionModel(
         PropertyModel Property,
         string ReturnType,
@@ -35,6 +37,7 @@ namespace Reflector
     {
         public string Name => Property.Name;
     }
+
     record FieldModel(
         PropertyModel Property,
         string TypeName,
@@ -49,6 +52,7 @@ namespace Reflector
         public string Group => Property.Group;
         public string Description => Property.Description;
     }
+
     record TypeModel(
         string Kind,
         PropertyModel Property,
@@ -60,6 +64,7 @@ namespace Reflector
         List<FieldModel> OwnFields,
         string Template = "",
         string Style = "",
+        string Script = "",
         List<string>? Imports = null,
         string GridTag = ""
     )

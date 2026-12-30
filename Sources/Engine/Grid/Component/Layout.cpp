@@ -37,7 +37,7 @@ namespace Chicane
         {
             const String raw = inSize.value.getRaw().trim();
 
-            return raw.endsWith("%") && !raw.equals("100%") && !raw.equals("100.0%");
+            return raw.endsWith(Size::PERCENTAGE_UNIT) && !raw.equals("100%") && !raw.equals("100.0%");
         }
 
         static bool isHeightAuto(const Style& inStyle)
@@ -111,12 +111,14 @@ namespace Chicane
             }
 
             const String raw = inRaw.trim();
+
             if (!raw.endsWith(Size::PERCENTAGE_UNIT))
             {
                 return -1.0f;
             }
 
             Size parser;
+
             parser.setParent(Vec2(inBasis, inBasis));
 
             return std::max(0.0f, parser.parse(raw, inDirection));
@@ -130,12 +132,14 @@ namespace Chicane
             }
 
             const Style& style = inBox->getStyle();
+
             if (!isWidthAuto(style) || style.isPosition(StylePosition::Absolute))
             {
                 return false;
             }
 
             const Style& parent = inBox->getParent()->getStyle();
+
             if (parent.isDisplay(StyleDisplay::Flex) && parent.flex.direction.get() == StyleFlexDirection::Row)
             {
                 return false;
@@ -153,12 +157,14 @@ namespace Chicane
 
             const Vec2  inner = innerLayoutSize(inBox);
             const float main  = bInIsRow ? inner.x : inner.y;
+
             if (main > 0.01f)
             {
                 return main;
             }
 
             const Component* containing = inBox->getContainingBlock();
+
             if (!containing)
             {
                 return 0.0f;
@@ -189,6 +195,7 @@ namespace Chicane
                 if (!bWidthAutoOrFillPercent)
                 {
                     const float parsed = percentOfBasis(style.width.value.getRaw(), basis, SizeDirection::Horizontal);
+
                     if (parsed >= 0.0f)
                     {
                         basis = parsed;
@@ -216,6 +223,7 @@ namespace Chicane
                 if (!bFillPercent)
                 {
                     const float parsed = percentOfBasis(style.height.value.getRaw(), basis, SizeDirection::Vertical);
+
                     if (parsed >= 0.0f)
                     {
                         basis = parsed;
@@ -231,6 +239,7 @@ namespace Chicane
         static String expandStyleBinding(const String& inValue)
         {
             const std::size_t ref = inValue.find("ref(");
+
             if (ref == String::npos)
             {
                 return inValue;
@@ -240,9 +249,11 @@ namespace Chicane
 
             std::uint32_t depth = 0;
             std::size_t   close = String::npos;
+
             for (std::size_t i = open; i < inValue.size(); i++)
             {
                 const char character = inValue.at(i);
+
                 if (character == METHOD_PARAMS_OPENING)
                 {
                     depth++;
@@ -256,6 +267,7 @@ namespace Chicane
                 }
 
                 depth--;
+
                 if (depth == 0)
                 {
                     close = i;
@@ -270,6 +282,7 @@ namespace Chicane
             }
 
             String converted;
+
             converted.append(inValue.substr(0, ref));
             converted.append(REFERENCE_VALUE_OPENING);
             converted.append(inValue.substr(open + 1, close - open - 1));
@@ -300,6 +313,7 @@ namespace Chicane
             float height = style.height.value.get();
 
             const bool bStretchWidth = bIsWidthAuto && stretchesAutoWidth(this);
+
             if (bStretchWidth)
             {
                 const Component* box       = getContainingBlock();
@@ -366,6 +380,7 @@ namespace Chicane
             {
                 const Component* box =
                     style.isPosition(StylePosition::Absolute) ? getContainingBlock() : m_hierarchy.parent;
+
                 const Style& parentStyle = m_hierarchy.parent->getStyle();
                 const Vec2   available   = innerLayoutSize(box);
 
@@ -386,6 +401,7 @@ namespace Chicane
                                 marginLeft - marginRight;
 
                     const float lineStart = m_hierarchy.parent->getPosition().x + parentStyle.insetLeft();
+
                     if (m_hierarchy.parent->getCursor().x > lineStart)
                     {
                         leftoverW -= parentStyle.gap.left.get();
@@ -460,6 +476,7 @@ namespace Chicane
                                     usedHeight - marginTop - marginBottom;
 
                         const float lineStart = m_hierarchy.parent->getPosition().y + parentStyle.insetTop();
+
                         if (m_hierarchy.parent->getCursor().y > lineStart)
                         {
                             leftoverH -= parentStyle.gap.top.get();
@@ -633,6 +650,11 @@ namespace Chicane
             }
         }
 
+        void Component::advance(float inDeltaTime)
+        {
+            onTick(inDeltaTime);
+        }
+
         void Component::tick(float inDeltaTime)
         {
             if (m_script)
@@ -647,6 +669,7 @@ namespace Chicane
             // (0, 0) until a later event dirties layout.
             const bool bLayoutRequested =
                 hasFlag(ComponentDirty::Layout) || hasState(ComponentFlags::DeferFlowPosition);
+
             if (hasFlag(ComponentDirty::Layout))
             {
                 setFlag(ComponentDirty::LaidOut, false);
@@ -761,9 +784,11 @@ namespace Chicane
                     node->refresh();
 
                     const std::vector<Component*> children = node->getChildren();
+
                     for (Component* child : children)
                     {
                         const std::vector<Component*>& live = node->getChildren();
+
                         if (std::find(live.begin(), live.end(), child) == live.end())
                         {
                             continue;
@@ -791,6 +816,7 @@ namespace Chicane
             Vec2  parentSize     = Vec2::sZero();
             float parentFont     = 0.0f;
             bool  bParentLaidOut = false;
+
             if (hasParent() && !isRoot())
             {
                 parentSize     = m_hierarchy.parent->getInnerLayoutSize();
@@ -842,6 +868,7 @@ namespace Chicane
             {
                 CH_TRACER_SCOPE_SLICE("UI", "Refresh", "LiveBind");
                 String resolved;
+
                 for (const String& part : m_hash.live.split('\n'))
                 {
                     if (part.isEmpty())
@@ -854,6 +881,7 @@ namespace Chicane
                 }
 
                 std::uint64_t hash = 14695981039346656037ull;
+
                 for (std::size_t i = 0; i < resolved.size(); i++)
                 {
                     hash ^= static_cast<std::uint64_t>(static_cast<unsigned char>(resolved.at(i)));
@@ -865,15 +893,24 @@ namespace Chicane
                     m_hash.value = hash;
 
                     bool bLayoutLive = false;
+
                     for (const String& part : m_hash.live.split('\n'))
                     {
-                        if (part.contains("width") || part.contains("height") || part.contains("margin") ||
-                            part.contains("padding") || part.contains("display") || part.contains("flex") ||
-                            part.contains("gap") || part.contains("font-size") || part.contains("position") ||
-                            part.contains("left") || part.contains("top") || part.contains("right") ||
-                            part.contains("bottom") || part.contains("min-") || part.contains("max-"))
+                        if (part.contains(Style::WIDTH_ATTRIBUTE_NAME) || part.contains(Style::HEIGHT_ATTRIBUTE_NAME) ||
+                            part.contains(Style::MARGIN_ATTRIBUTE_NAME) ||
+                            part.contains(Style::PADDING_ATTRIBUTE_NAME) ||
+                            part.contains(Style::DISPLAY_ATTRIBUTE_NAME) || part.contains(Style::FLEX_ATTRIBUTE_NAME) ||
+                            part.contains(Style::GAP_ATTRIBUTE_NAME) ||
+                            part.contains(Style::FONT_SIZE_ATTRIBUTE_NAME) ||
+                            part.contains(Style::POSITION_ATTRIBUTE_NAME) ||
+                            part.contains(Style::POSITION_LEFT_ATTRIBUTE_NAME) ||
+                            part.contains(Style::POSITION_TOP_ATTRIBUTE_NAME) ||
+                            part.contains(Style::POSITION_RIGHT_ATTRIBUTE_NAME) ||
+                            part.contains(Style::POSITION_BOTTOM_ATTRIBUTE_NAME) || part.contains("min-") ||
+                            part.contains("max-"))
                         {
                             bLayoutLive = true;
+
                             break;
                         }
                     }
@@ -916,6 +953,7 @@ namespace Chicane
                 if (!has(m_animationFlags, AnimatableFlags::AnimationReady))
                 {
                     style.snapshot();
+
                     m_animationFlags |= AnimatableFlags::AnimationReady;
                 }
             }
@@ -940,6 +978,7 @@ namespace Chicane
                 if (!bAnimatedDisplay)
                 {
                     const String& displayRaw = style.display.getRaw();
+
                     if (isReference(displayRaw) || displayRaw.contains("ref("))
                     {
                         const StyleDisplay previousDisplay = style.display.get();
@@ -1002,6 +1041,7 @@ namespace Chicane
                 if (!has(m_animationFlags, AnimatableFlags::AnimationReady))
                 {
                     style.snapshot();
+
                     m_animationFlags |= AnimatableFlags::AnimationReady;
                 }
 
@@ -1078,10 +1118,12 @@ namespace Chicane
                 // Parent is not laid out yet, so skip flow placement. The parent
                 // reflows from a reset cursor once it is ready.
                 setState(ComponentFlags::DeferFlowPosition, true);
+
                 if (hasParent())
                 {
                     m_hierarchy.parent->setState(ComponentFlags::FlowDirty, true);
                 }
+
                 setFlag(ComponentDirty::Layout, false);
                 setFlag(ComponentDirty::LaidOut);
                 propagateLayout(previousSize, previousContent);
@@ -1106,7 +1148,8 @@ namespace Chicane
                 {
                     refreshPosition();
                 }
-                else if (hasParent())
+
+                if (!isRoot() && !bIsAbsolute && hasParent())
                 {
                     m_hierarchy.parent->setState(ComponentFlags::FlowDirty, true);
                 }
@@ -1120,9 +1163,10 @@ namespace Chicane
 
             if (hasFlag(ComponentDirty::LaidOut))
             {
-                if (m_animator.isIdle() && style.transform.getRaw().contains('%'))
+                if (m_animator.isIdle() && style.transform.getRaw().contains(Size::PERCENTAGE_UNIT))
                 {
                     const StyleTransform previous = style.transform.get();
+
                     style.transform.refresh();
 
                     if (!(style.transform.get() == previous))
@@ -1170,6 +1214,7 @@ namespace Chicane
                 const float  marginLeft = style.margin.left.isRaw(Size::AUTO_KEYWORD) ? 0.0f : style.margin.left.get();
                 const float  marginRight =
                     style.margin.right.isRaw(Size::AUTO_KEYWORD) ? 0.0f : style.margin.right.get();
+
                 const float marginTop = style.margin.top.isRaw(Size::AUTO_KEYWORD) ? 0.0f : style.margin.top.get();
                 const float marginBottom =
                     style.margin.bottom.isRaw(Size::AUTO_KEYWORD) ? 0.0f : style.margin.bottom.get();
@@ -1213,6 +1258,7 @@ namespace Chicane
                     {
                         const float percent =
                             percentOfBasis(style.width.value.getRaw(), wrapMain, SizeDirection::Horizontal);
+
                         if (percent >= 0.0f)
                         {
                             size.x = percent;
@@ -1223,6 +1269,7 @@ namespace Chicane
                     {
                         const float percent =
                             percentOfBasis(style.height.value.getRaw(), wrapMain, SizeDirection::Vertical);
+
                         if (percent >= 0.0f)
                         {
                             size.y = percent;
@@ -1233,6 +1280,7 @@ namespace Chicane
                 const float marginLeft = style.margin.left.isRaw(Size::AUTO_KEYWORD) ? 0.0f : style.margin.left.get();
                 const float marginRight =
                     style.margin.right.isRaw(Size::AUTO_KEYWORD) ? 0.0f : style.margin.right.get();
+
                 const float marginTop = style.margin.top.isRaw(Size::AUTO_KEYWORD) ? 0.0f : style.margin.top.get();
                 const float marginBottom =
                     style.margin.bottom.isRaw(Size::AUTO_KEYWORD) ? 0.0f : style.margin.bottom.get();
@@ -1262,6 +1310,7 @@ namespace Chicane
             }
 
             totalMain = std::max(totalMain, lineMain);
+
             if (bHasLineStarted)
             {
                 totalCross = totalCross > 0.0f ? totalCross + crossGap + lineCross : lineCross;
@@ -1558,9 +1607,12 @@ namespace Chicane
 
             float width  = m_layout.size.x + inWidth;
             float height = m_layout.size.y + inHeight;
+
             style.clampSize(width, height);
+
             m_layout.size.x = width;
             m_layout.size.y = height;
+
             markPaintDirtySubtree();
         }
 
@@ -1573,6 +1625,7 @@ namespace Chicane
         {
             float width  = inWidth;
             float height = inHeight;
+
             style.clampSize(width, height);
 
             if (m_layout.size.x == width && m_layout.size.y == height)
@@ -1582,6 +1635,7 @@ namespace Chicane
 
             m_layout.size.x = width;
             m_layout.size.y = height;
+
             markPaintDirty();
             markLayoutDirty();
         }
@@ -1640,6 +1694,7 @@ namespace Chicane
         {
             addAbsoluteTranslation(inX, inY);
             setCursor(getTranslation());
+
             m_layout.scratch = 0.0f;
         }
 
@@ -1652,6 +1707,7 @@ namespace Chicane
         {
             setAbsoluteTranslation(inX, inY);
             setCursor(getTranslation());
+
             m_layout.scratch = 0.0f;
         }
 
@@ -1690,6 +1746,7 @@ namespace Chicane
         void Component::resetFlowCursor()
         {
             setCursor(getPosition().x + style.insetLeft(), getPosition().y + style.insetTop());
+
             m_layout.scratch = 0.0f;
         }
 

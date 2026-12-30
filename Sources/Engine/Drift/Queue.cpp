@@ -62,6 +62,7 @@ namespace Chicane
         const Clip* Queue::get(const String& inName) const
         {
             const auto found = m_clips.find(inName);
+
             if (found == m_clips.end())
             {
                 return nullptr;
@@ -96,7 +97,9 @@ namespace Chicane
         void Queue::stop()
         {
             m_pending.clear();
+
             m_playing = "";
+
             m_player.stop();
         }
 
@@ -163,16 +166,19 @@ namespace Chicane
         void Queue::start(const String& inName)
         {
             const auto found = m_clips.find(inName);
+
             if (found == m_clips.end())
             {
                 return;
             }
 
             m_player = Player();
+
             m_player.setClip(found->second);
             m_player.setFillForwards(true);
             m_player.reset();
             m_player.play();
+
             m_playing = inName;
         }
 
@@ -181,6 +187,7 @@ namespace Chicane
             while (!m_pending.empty())
             {
                 const String next = m_pending.front();
+
                 m_pending.erase(m_pending.begin());
 
                 if (!has(next))

@@ -25,6 +25,7 @@ namespace Chicane
     static String typeTail(const String& inName)
     {
         const std::size_t split = inName.lastOf(':');
+
         if (split == String::npos)
         {
             return inName;
@@ -36,6 +37,7 @@ namespace Chicane
     static const ReflectionEnumInfo* findEnum(const String& inTypeName)
     {
         ReflectionEnumRegistry& registry = ReflectionEnumRegistry::sInstance();
+
         if (const ReflectionEnumInfo* found = registry.find(inTypeName))
         {
             return found;
@@ -55,14 +57,17 @@ namespace Chicane
         {
         case 1:
             *static_cast<std::uint8_t*>(inAddress) = static_cast<std::uint8_t>(inValue);
+
             break;
 
         case 2:
             *static_cast<std::uint16_t*>(inAddress) = static_cast<std::uint16_t>(inValue);
+
             break;
 
         case 4:
             *static_cast<int*>(inAddress) = inValue;
+
             break;
 
         default:
@@ -73,6 +78,7 @@ namespace Chicane
     static bool applyEnum(const ReflectionFieldAccessor& inAccessor, void* inInstance, const String& inValue)
     {
         const ReflectionEnumInfo* info = findEnum(inAccessor.typeName);
+
         if (!info)
         {
             return false;
@@ -275,6 +281,7 @@ namespace Chicane
     String Object::getTypeName() const
     {
         const ReflectionTypeInfo* type = ReflectionTypeRegistry::sInstance().find(typeid(*this));
+
         if (!type)
         {
             return String::sEmpty();
@@ -282,6 +289,7 @@ namespace Chicane
 
         const String&     name  = type->getName();
         const std::size_t split = name.lastOf(':');
+
         if (split == String::npos)
         {
             return name;
@@ -390,6 +398,7 @@ namespace Chicane
         }
 
         m_parent = inParent;
+
         m_parent->addAttachment(this);
 
         m_parentSubscription = m_parent->watchChanges([this]() { setAbsolute(*m_parent); });
@@ -415,6 +424,7 @@ namespace Chicane
 
         Object* parent = m_parent;
         m_parent       = nullptr;
+
         parent->removeAttachment(this);
     }
 
@@ -513,12 +523,14 @@ namespace Chicane
     bool Object::applySerializedField(const String& inName, const String& inValue)
     {
         const ReflectionTypeInfo* type = ReflectionTypeRegistry::sInstance().find(typeid(*this));
+
         if (!type)
         {
             return false;
         }
 
         const ReflectionFieldAccessor accessor = type->resolve(inName);
+
         if (!accessor.isValid() || accessor.bIsIterable || accessor.bIsTransient || !accessor.address(this))
         {
             return false;
@@ -694,6 +706,7 @@ namespace Chicane
         }
 
         m_scene = inScene;
+
         markSpatialDirty();
 
         for (Object* attachment : m_attachments)
@@ -733,6 +746,7 @@ namespace Chicane
     void Object::removeAttachment(Object* inObject)
     {
         auto found = std::find(m_attachments.begin(), m_attachments.end(), inObject);
+
         if (found == m_attachments.end())
         {
             return;

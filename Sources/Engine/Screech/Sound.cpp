@@ -48,6 +48,7 @@ namespace Chicane
             {
                 Engine* engine = m_engine;
                 m_engine       = nullptr;
+
                 engine->untrack(this);
             }
 
@@ -56,12 +57,14 @@ namespace Chicane
                 ma_sound_set_end_callback(&m_data->sound, NULL, NULL);
                 ma_sound_stop(&m_data->sound);
                 ma_sound_uninit(&m_data->sound);
+
                 m_data->flags &= ~SoundImplementationFlags::HasSound;
             }
 
             if (has(m_data->flags, SoundImplementationFlags::HasDecoder))
             {
                 ma_decoder_uninit(&m_data->decoder);
+
                 m_data->flags &= ~SoundImplementationFlags::HasDecoder;
             }
 
@@ -93,6 +96,7 @@ namespace Chicane
                 ) != MA_SUCCESS)
             {
                 ma_decoder_uninit(&m_data->decoder);
+
                 m_data->flags &= ~SoundImplementationFlags::HasDecoder;
 
                 throw std::runtime_error("Failed to initialize sound from decoder");
@@ -100,6 +104,7 @@ namespace Chicane
 
             m_data->flags |= SoundImplementationFlags::HasSound;
             m_engine = &inEngine;
+
             m_bAlive.store(true, std::memory_order_release);
             inEngine.track(this);
         }
@@ -111,8 +116,6 @@ namespace Chicane
 
         bool Sound::play(std::function<void()> inCallback)
         {
-            (void)inCallback;
-
             if (!has(m_data->flags, SoundImplementationFlags::HasSound))
             {
                 return false;
@@ -132,6 +135,7 @@ namespace Chicane
                 [](void* pUserData, ma_sound*)
                 {
                     Sound* context = static_cast<Sound*>(pUserData);
+
                     if (!context->m_bAlive.load(std::memory_order_acquire))
                     {
                         return;

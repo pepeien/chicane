@@ -38,6 +38,7 @@ namespace Chicane
             }
 
             m_data = inData;
+
             bakePreview();
         }
 
@@ -59,6 +60,7 @@ namespace Chicane
             }
 
             const std::unique_ptr<AssetPreview> preview = AssetPreview::sCreateFromSound(getFilepath(), m_data);
+
             if (!preview || !preview->image)
             {
                 return;

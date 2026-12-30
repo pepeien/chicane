@@ -33,10 +33,12 @@ namespace Chicane
         void Mesh::setGroups(const std::vector<MeshGroup>& inGroups)
         {
             XmlNode root = getXML();
+
             for (XmlNode child = root.getFirstChild(); child;)
             {
                 XmlNode      next = child.getNextSibling();
                 const String name = child.getName();
+
                 if (!name.equals(AssetPreview::TAG) && !name.equals(Skeleton::TAG) && !name.equals(Animation::TAG))
                 {
                     root.removeChild(child);
@@ -68,7 +70,9 @@ namespace Chicane
             }
 
             XmlNode groupNode = root.appendChild(MeshGroup::TAG);
+
             groupNode.setAttribute(MeshGroup::ID_ATTRIBUTE_NAME, id);
+
             if (!inGroup.getBone().isEmpty())
             {
                 groupNode.setAttribute(MeshGroup::BONE_ATTRIBUTE_NAME, inGroup.getBone());
@@ -92,6 +96,7 @@ namespace Chicane
 
             // Model
             XmlNode modelNode = groupNode.appendChild(Model::TAG);
+
             inGroup.getModel().saveTo(modelNode);
 
             // Material
@@ -177,6 +182,7 @@ namespace Chicane
 
             // Model
             XmlNode modelNode = foundGroupNode.getChild(Model::TAG);
+
             inGroup.getModel().saveTo(modelNode);
 
             // Material
@@ -199,6 +205,7 @@ namespace Chicane
         void Mesh::setSkeleton(const FileSystem::Path& inSource)
         {
             AssetReference reference;
+
             reference.setSource(inSource);
             setSkeleton(reference);
         }
@@ -206,6 +213,7 @@ namespace Chicane
         void Mesh::setSkeleton(const AssetReference& inValue)
         {
             m_skeleton = inValue;
+
             writeSkeleton();
         }
 
@@ -217,6 +225,7 @@ namespace Chicane
             }
 
             const XmlNode skeletonNode = getXML().getChild(Skeleton::TAG);
+
             if (Xml::isEmpty(skeletonNode))
             {
                 return;
@@ -229,6 +238,7 @@ namespace Chicane
         {
             XmlNode root         = getXML();
             XmlNode skeletonNode = root.getChild(Skeleton::TAG);
+
             if (Xml::isEmpty(skeletonNode))
             {
                 skeletonNode = root.prependChild(Skeleton::TAG);
@@ -258,12 +268,14 @@ namespace Chicane
         void Mesh::setAnimations(const std::vector<AssetReference>& inAnimations)
         {
             m_animations = inAnimations;
+
             writeAnimations();
         }
 
         void Mesh::appendAnimation(const FileSystem::Path& inSource)
         {
             AssetReference reference;
+
             reference.setSource(inSource);
             appendAnimation(reference);
         }
@@ -296,7 +308,9 @@ namespace Chicane
                 }
 
                 AssetReference reference;
+
                 reference.setFrom(child, getFilepath());
+
                 if (!reference.isValid())
                 {
                     continue;
@@ -309,9 +323,11 @@ namespace Chicane
         void Mesh::writeAnimations()
         {
             XmlNode root = getXML();
+
             for (XmlNode child = root.getFirstChild(); child;)
             {
                 XmlNode next = child.getNextSibling();
+
                 if (String(child.getName()).equals(Animation::TAG))
                 {
                     root.removeChild(child);
@@ -321,11 +337,14 @@ namespace Chicane
             }
 
             XmlNode after = root.getChild(Skeleton::TAG);
+
             for (const AssetReference& animation : m_animations)
             {
                 XmlNode animationNode =
                     after ? root.insertChildAfter(Animation::TAG, after) : root.prependChild(Animation::TAG);
+
                 animation.saveTo(animationNode);
+
                 after = animationNode;
             }
         }
@@ -347,6 +366,7 @@ namespace Chicane
                 }
 
                 MeshGroup group;
+
                 group.setId(Xml::getAttribute(MeshGroup::ID_ATTRIBUTE_NAME, groupNode));
                 group.setBone(Xml::getAttribute(MeshGroup::BONE_ATTRIBUTE_NAME, groupNode));
                 group.setEmissiveStrength(groupNode.parseFloat(MeshGroup::EMISSIVE_STRENGTH_ATTRIBUTE_NAME, 1.0f));

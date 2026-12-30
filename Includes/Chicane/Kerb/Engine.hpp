@@ -83,6 +83,8 @@ namespace Chicane
             BodyPolygon getBodyPolygon(Body inBody) const;
 
         private:
+            static void sInit();
+            static void sShutdown();
             void applyObjectLayerPair(ObjectLayer inA, ObjectLayer inB, bool bInShouldCollide);
 
         private:

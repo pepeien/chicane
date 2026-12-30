@@ -38,11 +38,13 @@ namespace Chicane
             binding.bIsVertex   = true;
             binding.bIsFragment = false;
             layout.bindings.push_back(binding);
+
             binding.binding     = RHI_BINDING_MESH_INSTANCES;
             binding.type        = RHI::BindingType::StorageBuffer;
             binding.bIsVertex   = true;
             binding.bIsFragment = false;
             layout.bindings.push_back(binding);
+
             m_layout = device->createBindGroupLayout(layout);
 
             auto makeMesh = [&](RHI::FillMode                            inFill,
@@ -77,6 +79,7 @@ namespace Chicane
                 desc.bHasPushVertex   = inPush > 0;
                 desc.bHasPushFragment = inPush > 0;
                 desc.layouts          = {m_layout};
+
                 return device->createPipeline(desc);
             };
 
@@ -140,6 +143,7 @@ namespace Chicane
         void LSceneLine::onDestruction()
         {
             RHI::Device* device = m_backend->getRHIDevice();
+
             if (!device)
             {
                 return;
@@ -157,11 +161,14 @@ namespace Chicane
                     device->destroyBuffer(slot.index);
                 }
             }
+
             m_immediate.clear();
+
             for (RHI::BindGroup group : m_groups)
             {
                 device->destroyBindGroup(group);
             }
+
             device->destroyPipeline(m_meshPipeline);
             device->destroyPipeline(m_linePipeline);
             device->destroyPipeline(m_lineForegroundPipeline);
@@ -215,10 +222,10 @@ namespace Chicane
         Vec4 LSceneLine::getOutlineColor() const
         {
             return Vec4(
-                static_cast<float>(OUTLINE_COLOR.r) / 255.0f,
-                static_cast<float>(OUTLINE_COLOR.g) / 255.0f,
-                static_cast<float>(OUTLINE_COLOR.b) / 255.0f,
-                static_cast<float>(OUTLINE_COLOR.a) / 255.0f
+                static_cast<float>(Color::Lime.r) / 255.0f,
+                static_cast<float>(Color::Lime.g) / 255.0f,
+                static_cast<float>(Color::Lime.b) / 255.0f,
+                static_cast<float>(Color::Lime.a) / 255.0f
             );
         }
 
@@ -246,6 +253,7 @@ namespace Chicane
                 {
                     inDevice->destroyBuffer(slot.vertex);
                 }
+
                 RHI::BufferCreateInfo desc;
                 desc.size           = vertexBytes;
                 desc.usage          = RHI::BufferUsage::Vertex;
@@ -260,6 +268,7 @@ namespace Chicane
                 {
                     inDevice->destroyBuffer(slot.index);
                 }
+
                 RHI::BufferCreateInfo desc;
                 desc.size           = indexBytes;
                 desc.usage          = RHI::BufferUsage::Index;
@@ -314,6 +323,7 @@ namespace Chicane
             RHI::Frame*  rhi    = static_cast<RHI::Frame*>(inData);
             LScene*      parent = m_backend->getLayer<LScene>(SCENE_LAYER_ID);
             RHI::Device* device = m_backend->getRHIDevice();
+
             if (!parent)
             {
                 return;
@@ -420,6 +430,7 @@ namespace Chicane
                      {-0.70710678f, 0.70710678f},
                      {-0.70710678f, -0.70710678f}}
                 };
+
                 for (const std::array<float, 2>& offset : offsets)
                 {
                     drawOutline(rhi->commands, inFrame, offset[0] * scaleX, offset[1] * scaleY);
@@ -429,6 +440,7 @@ namespace Chicane
             if (shouldDrawLineList(inFrame) && inFrame.hasImmediateVertices())
             {
                 LSceneLineGeometry& immediate = ensureImmediate(device, inFrame, rhi->frameIndex);
+
                 for (const DrawPoly& draw : inFrame.getDraws(DrawPolyType::e3D, DrawPolyMode::Line))
                 {
                     if (!draw.isLineList())
@@ -442,9 +454,11 @@ namespace Chicane
                     rhi->commands->bindGroup(0, m_groups[rhi->frameIndex]);
                     rhi->commands->bindVertexBuffer(immediate.vertex);
                     rhi->commands->setLineWidth(1.0f);
+
                     RHI::LinePush push;
                     push.extra[0] = 0.0f;
                     rhi->commands->pushConstants(&push, sizeof(push));
+
                     const bool bIndexCountZero = static_cast<bool>(draw.indexCount == 0);
 
                     if (bIndexCountZero)

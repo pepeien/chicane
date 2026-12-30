@@ -49,6 +49,7 @@ namespace Chicane
 
             const unsigned char first = static_cast<unsigned char>(inValue.at(0));
             const unsigned char last  = static_cast<unsigned char>(inValue.at(inValue.size() - 1));
+
             return std::isspace(first) != 0 || std::isspace(last) != 0;
         }
 
@@ -120,6 +121,7 @@ namespace Chicane
         String Size::extractCalculationBody(const String& inValue) const
         {
             const std::size_t keyword = inValue.find(CALCULATION_KEYWORD);
+
             if (keyword == String::npos)
             {
                 return String::sEmpty();
@@ -137,6 +139,7 @@ namespace Chicane
             }
 
             std::uint32_t depth = 0;
+
             for (std::size_t i = open; i < inValue.size(); i++)
             {
                 const char character = inValue.at(i);
@@ -154,6 +157,7 @@ namespace Chicane
                 }
 
                 depth--;
+
                 if (depth == 0)
                 {
                     return inValue.substr(open + 1, i - open - 1).trim();
@@ -170,6 +174,7 @@ namespace Chicane
                 j--;
 
                 const char previous = inValue.at(j);
+
                 if (std::isspace(static_cast<unsigned char>(previous)))
                 {
                     continue;
@@ -202,9 +207,11 @@ namespace Chicane
             }
 
             std::uint32_t depth = 0;
+
             for (std::size_t i = open; i < inValue.size(); i++)
             {
                 const char character = inValue.at(i);
+
                 if (character == Size::FUNCTION_PARAMS_OPENING)
                 {
                     depth++;
@@ -218,6 +225,7 @@ namespace Chicane
                 }
 
                 depth--;
+
                 if (depth == 0)
                 {
                     return inValue.substr(i + 1).trim().isEmpty();
@@ -235,6 +243,7 @@ namespace Chicane
         float Size::parseExpression(const String& inValue, SizeDirection inDirection) const
         {
             const String value = inValue.trim();
+
             if (value.isEmpty())
             {
                 return 0.0f;
@@ -460,6 +469,7 @@ namespace Chicane
                 }
 
                 char* end;
+
                 return std::strtod(value.toChar(), &end);
             }
             catch (...)

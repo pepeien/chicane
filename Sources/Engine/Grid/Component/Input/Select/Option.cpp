@@ -25,6 +25,7 @@ namespace Chicane
                 }
 
                 const String parsed = child->parseText(static_cast<Text*>(child)->getText()).trim();
+
                 if (!parsed.isEmpty())
                 {
                     return parsed;
@@ -67,6 +68,7 @@ namespace Chicane
 
             XmlDocument document;
             XmlNode     node = document.appendChild(Text::TAG_ID);
+
             node.setText(inText);
 
             if (Component* child = sCreate(node))
@@ -78,6 +80,7 @@ namespace Chicane
         void InputSelectOption::refreshValue()
         {
             const String raw = getAttribute(VALUE_ATTRIBUTE_NAME);
+
             if (!raw.isEmpty())
             {
                 value = parseText(raw).trim();
@@ -86,6 +89,7 @@ namespace Chicane
             }
 
             const String text = getLabel();
+
             if (!text.isEmpty())
             {
                 value = text;
@@ -97,9 +101,11 @@ namespace Chicane
             String className = parseText(getAttribute(CLASS_ATTRIBUTE_NAME)).trim();
 
             const InputSelect* InputSelect = findInputSelect();
+
             if (InputSelect)
             {
                 const String optionValue = value.isEmpty() ? getLabel() : value;
+
                 if (!optionValue.isEmpty() && optionValue.equals(InputSelect->value))
                 {
                     if (!className.isEmpty())

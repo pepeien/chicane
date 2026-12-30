@@ -15,6 +15,7 @@ namespace Chicane
                 XmlNode next = child.getNextSibling();
 
                 const TextureMaterial type = toTextureMaterial(child.getName());
+
                 if (type != TextureMaterial::Count)
                 {
                     outNode.removeChild(child);
@@ -53,6 +54,7 @@ namespace Chicane
         const AssetReference& Material::getTexture(TextureMaterial inType) const
         {
             auto found = m_textures.find(inType);
+
             if (found == m_textures.end())
             {
                 return g_invalidMaterialTexture;
@@ -64,19 +66,23 @@ namespace Chicane
         void Material::setTexture(TextureMaterial inType, const XmlNode& inNode, const FileSystem::Path& inBase)
         {
             AssetReference texture;
+
             texture.setFrom(inNode, inBase);
 
             m_textures[inType] = texture;
+
             saveTextures();
         }
 
         void Material::setTexture(TextureMaterial inType, const String& inSource, const String& inReference)
         {
             AssetReference texture;
+
             texture.setSource(inSource);
             texture.setReference(inReference);
 
             m_textures[inType] = texture;
+
             saveTextures();
         }
 
@@ -97,13 +103,16 @@ namespace Chicane
             for (const XmlNode& child : getXML().getChildren())
             {
                 const TextureMaterial type = toTextureMaterial(child.getName());
+
                 if (type == TextureMaterial::Count)
                 {
                     continue;
                 }
 
                 AssetReference texture;
+
                 texture.setFrom(child, getFilepath());
+
                 m_textures[type] = texture;
             }
         }
@@ -111,6 +120,7 @@ namespace Chicane
         void Material::saveTextures()
         {
             XmlNode root = getXML();
+
             if (Xml::isEmpty(root))
             {
                 return;
@@ -126,6 +136,7 @@ namespace Chicane
                 }
 
                 XmlNode textureNode = root.appendChild(toString(type).toChar());
+
                 texture.saveTo(textureNode);
             }
         }

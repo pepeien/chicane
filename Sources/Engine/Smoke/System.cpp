@@ -105,7 +105,9 @@ namespace Chicane
                 }
 
                 const std::size_t before = outDraws.size();
+
                 module->collect(m_particles, m_play, outDraws);
+
                 if (outDraws.size() > before)
                 {
                     bHasRenderer = true;
@@ -129,6 +131,7 @@ namespace Chicane
             m_age += inDeltaTime;
 
             Spawn* spawn = nullptr;
+
             for (std::unique_ptr<Module>& module : m_modules)
             {
                 if (!module)
@@ -149,17 +152,21 @@ namespace Chicane
                 if (!m_bIsBurst && spawn->burst > 0)
                 {
                     spawn->emit(outParticles, inPlay, spawn->burst);
+
                     m_bIsBurst = true;
                 }
 
                 const bool bCanSpawn = bIsLooping || duration <= 0.0f || m_age <= duration;
+
                 if (bCanSpawn && spawn->rate > 0.0f)
                 {
                     m_spawnAccumulator += spawn->rate * inDeltaTime;
                     const std::uint32_t count = static_cast<std::uint32_t>(m_spawnAccumulator);
+
                     if (count > 0)
                     {
                         m_spawnAccumulator -= static_cast<float>(count);
+
                         spawn->emit(outParticles, inPlay, count);
                     }
                 }
@@ -185,12 +192,14 @@ namespace Chicane
                 [&outParticles, inDeltaTime](std::size_t index)
                 {
                     Particle& particle = outParticles.at(index);
+
                     if (!particle.bIsAlive)
                     {
                         return;
                     }
 
                     particle.age += inDeltaTime;
+
                     if (particle.age >= particle.lifetime)
                     {
                         particle.bIsAlive = false;

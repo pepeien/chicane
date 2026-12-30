@@ -55,22 +55,26 @@ namespace Chicane
             binding.bIsVertex   = true;
             binding.bIsFragment = true;
             layout.bindings.push_back(binding);
+
             binding.binding     = RHI_BINDING_UI_GLYPHS;
             binding.type        = RHI::BindingType::StorageBuffer;
             binding.bIsVertex   = false;
             binding.bIsFragment = true;
             layout.bindings.push_back(binding);
+
             binding.binding     = RHI_BINDING_UI_BACKDROP;
             binding.type        = RHI::BindingType::SampledImage;
             binding.bIsVertex   = false;
             binding.bIsFragment = true;
             layout.bindings.push_back(binding);
+
             binding.binding     = RHI_BINDING_UI_VIEWS;
             binding.type        = RHI::BindingType::SampledImage;
             binding.count       = VIEW_TARGET_MAX;
             binding.bIsVertex   = false;
             binding.bIsFragment = true;
             layout.bindings.push_back(binding);
+
             m_layout = device->createBindGroupLayout(layout);
 
             RHI::BindGroupLayoutCreateInfo textures;
@@ -81,6 +85,7 @@ namespace Chicane
             binding.bIsFragment       = true;
             binding.bIsPartiallyBound = true;
             textures.bindings.push_back(binding);
+
             m_textureLayout = device->createBindGroupLayout(textures);
 
             RHI::PipelineCreateInfo desc;
@@ -102,6 +107,7 @@ namespace Chicane
         void LUI::onDestruction()
         {
             RHI::Device* device = m_backend->getRHIDevice();
+
             if (!device)
             {
                 return;
@@ -114,10 +120,12 @@ namespace Chicane
                     device->destroyImage(slot.image);
                 }
             }
+
             for (RHI::BindGroup group : m_groups)
             {
                 device->destroyBindGroup(group);
             }
+
             device->destroySampler(m_backdropSampler);
             device->destroyBuffer(m_vertexBuffer);
             device->destroyBuffer(m_indexBuffer);
@@ -135,6 +143,7 @@ namespace Chicane
             }
 
             RHI::Device* device = m_backend->getRHIDevice();
+
             device->updateBuffer(
                 m_vertexBuffer,
                 inResource.getVertices().data(),
@@ -167,6 +176,7 @@ namespace Chicane
             }
 
             UIBackdrop& slot = m_backdrops[inIndex];
+
             if (slot.image.handle && slot.width == inWidth && slot.height == inHeight)
             {
                 return;
@@ -175,6 +185,7 @@ namespace Chicane
             if (slot.image.handle)
             {
                 inDevice->destroyImage(slot.image);
+
                 slot.image = {};
             }
 
@@ -183,6 +194,7 @@ namespace Chicane
             while (size > 1)
             {
                 size >>= 1;
+
                 levels++;
             }
 
@@ -224,6 +236,7 @@ namespace Chicane
                 };
 
                 const RHI::Image placeholder = m_backend->viewPlaceholder();
+
                 for (std::uint32_t slot = 0; slot < VIEW_TARGET_MAX; slot++)
                 {
                     RHI::Image image              = placeholder;
@@ -259,15 +272,19 @@ namespace Chicane
                 {
                     return;
                 }
+
                 rhi->commands->endPass();
+
                 bIsPass = false;
             };
+
             auto beginPass = [&]()
             {
                 if (bIsPass)
                 {
                     return;
                 }
+
                 RHI::PassCreateInfo pass;
                 pass.bHasColor   = true;
                 pass.color.image = rhi->presentColor;
@@ -280,11 +297,14 @@ namespace Chicane
                 rhi->commands->bindPipeline(m_pipeline);
                 rhi->commands->bindGroup(0, m_groups[rhi->frameIndex]);
                 rhi->commands->bindGroup(1, rhi->textureTable);
+
                 RHI::ScreenPush push;
                 push.header[0] = static_cast<std::int32_t>(VIEW_TARGET_MAX);
                 push.header[1] = inFrame.hasFeature(RendererFeature::HDR) ? 1 : 0;
+
                 push.ids0.fill(Draw::InvalidId);
                 push.ids1.fill(Draw::InvalidId);
+
                 for (std::uint32_t slot = 0; slot < VIEW_TARGET_MAX; slot++)
                 {
                     const std::int32_t id          = static_cast<std::int32_t>(m_backend->viewTargetTexture(slot));
@@ -300,15 +320,18 @@ namespace Chicane
                         push.ids1[slot - 4] = id;
                     }
                 }
+
                 rhi->commands->pushConstants(&push, sizeof(push));
                 rhi->commands->bindVertexBuffer(m_vertexBuffer);
                 rhi->commands->bindIndexBuffer(m_indexBuffer);
+
                 bIsPass = true;
             };
 
             bindUi();
 
             const DrawPoly2DInstance::List& instances = inFrame.getInstances2D();
+
             for (const DrawPoly& draw : inFrame.getDraws(DrawPolyType::e2D, DrawPolyMode::Fill))
             {
                 std::uint32_t       runStart        = draw.instanceStart;
@@ -335,32 +358,40 @@ namespace Chicane
                             height
                         );
                     }
+
                     beginPass();
                     rhi->commands->drawIndexed(draw.indexCount, runCount, draw.indexStart, draw.vertexStart, runStart);
+
                     runCount = 0;
                 };
 
                 for (std::uint32_t i = draw.instanceStart; i < instanceEnd; i++)
                 {
                     const bool bHasBackdrop = i < instances.size() && instances.at(i).backdropBlur > 0.0f;
+
                     if (runCount == 0)
                     {
                         runStart        = i;
                         bHasRunBackdrop = bHasBackdrop;
                         runCount        = 1;
+
                         continue;
                     }
 
                     if (bHasBackdrop != bHasRunBackdrop || bHasBackdrop)
                     {
                         flush();
+
                         runStart        = i;
                         bHasRunBackdrop = bHasBackdrop;
                         runCount        = 1;
+
                         continue;
                     }
+
                     runCount++;
                 }
+
                 flush();
             }
 

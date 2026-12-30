@@ -37,10 +37,12 @@ namespace Chicane
             }
 
             char character = static_cast<char>(inEvent.key);
+
             if (character >= 'a' && character <= 'z')
             {
                 const bool bHasShift = hasModifier(inEvent.modifier, Input::KeyboardButtonModifier::Shift);
                 const bool bHasCaps  = hasModifier(inEvent.modifier, Input::KeyboardButtonModifier::Caps);
+
                 if (bHasShift != bHasCaps)
                 {
                     character = static_cast<char>(character - 32);
@@ -158,6 +160,7 @@ namespace Chicane
                 }
 
                 const Input::MouseButtonEvent event = *static_cast<Input::MouseButtonEvent*>(inEvent.data);
+
                 if (event.button != Input::MouseButton::Left || !containsPoint(event.location))
                 {
                     return false;
@@ -166,6 +169,7 @@ namespace Chicane
                 if (event.clicks >= 2)
                 {
                     m_flags &= ~InputTextFlags::Selecting;
+
                     selectAll();
 
                     return true;
@@ -199,6 +203,7 @@ namespace Chicane
                 }
 
                 const Input::TextEvent event = *static_cast<Input::TextEvent*>(inEvent.data);
+
                 if (event.text.isEmpty() || event.text.equals(m_pendingText))
                 {
                     m_pendingText = String::sEmpty();
@@ -207,6 +212,7 @@ namespace Chicane
                 }
 
                 insert(event.text);
+
                 m_pendingText = String::sEmpty();
 
                 return true;
@@ -237,6 +243,7 @@ namespace Chicane
             if (event.button == Input::KeyboardButton::Backspace)
             {
                 erase();
+
                 m_pendingText = String::sEmpty();
 
                 return true;
@@ -245,6 +252,7 @@ namespace Chicane
             if (event.button == Input::KeyboardButton::Delete)
             {
                 eraseForward();
+
                 m_pendingText = String::sEmpty();
 
                 return true;
@@ -275,12 +283,14 @@ namespace Chicane
             }
 
             const String character = characterFromKey(event);
+
             if (character.isEmpty())
             {
                 return false;
             }
 
             insert(character);
+
             m_pendingText = character;
 
             return true;
@@ -322,6 +332,7 @@ namespace Chicane
         {
             m_pendingText = String::sEmpty();
             m_flags &= ~InputTextFlags::Selecting;
+
             collapseSelection();
             setTextInputActive(false);
             refreshStyleSubtree();
@@ -350,6 +361,7 @@ namespace Chicane
         void InputText::refreshValue()
         {
             const String raw = getAttribute(VALUE_ATTRIBUTE_NAME);
+
             if (raw.isEmpty() || isFocused())
             {
                 return;
@@ -379,6 +391,7 @@ namespace Chicane
                 static_cast<unsigned>(color.b),
                 static_cast<unsigned>(color.a)
             );
+
             const std::size_t start = std::min(m_caret, m_anchor);
             const std::size_t end   = std::max(m_caret, m_anchor);
             const Vec2        nextCaret(getInsertionX(m_caret), 0.0f);
@@ -424,6 +437,7 @@ namespace Chicane
 
             Component*                    chrome = getChildren().front();
             const std::vector<Component*> nested = chrome->getChildren();
+
             for (Component* node : nested)
             {
                 chrome->releaseChild(node);
@@ -450,10 +464,12 @@ namespace Chicane
             const std::size_t           at       = std::min(m_caret, codes.size());
 
             codes.insert(codes.begin() + static_cast<std::ptrdiff_t>(at), incoming.begin(), incoming.end());
+
             value    = fromCodepoints(codes);
             m_caret  = at + incoming.size();
             m_anchor = m_caret;
             m_flags |= InputTextFlags::Edited;
+
             setText(value);
 
             commit();
@@ -465,7 +481,9 @@ namespace Chicane
             if (hasSelection())
             {
                 deleteSelection();
+
                 m_flags |= InputTextFlags::Edited;
+
                 setText(value);
                 commit();
                 emitInput();
@@ -479,17 +497,21 @@ namespace Chicane
             }
 
             std::vector<char32_t> codes = value.toUnicode();
+
             if (codes.empty())
             {
                 return;
             }
 
             const std::size_t at = std::min(m_caret, codes.size());
+
             codes.erase(codes.begin() + static_cast<std::ptrdiff_t>(at - 1));
+
             value    = fromCodepoints(codes);
             m_caret  = at - 1;
             m_anchor = m_caret;
             m_flags |= InputTextFlags::Edited;
+
             setText(value);
 
             commit();
@@ -501,7 +523,9 @@ namespace Chicane
             if (hasSelection())
             {
                 deleteSelection();
+
                 m_flags |= InputTextFlags::Edited;
+
                 setText(value);
                 commit();
                 emitInput();
@@ -510,15 +534,18 @@ namespace Chicane
             }
 
             std::vector<char32_t> codes = value.toUnicode();
+
             if (m_caret >= codes.size())
             {
                 return;
             }
 
             codes.erase(codes.begin() + static_cast<std::ptrdiff_t>(m_caret));
+
             value    = fromCodepoints(codes);
             m_anchor = m_caret;
             m_flags |= InputTextFlags::Edited;
+
             setText(value);
 
             commit();
@@ -528,12 +555,14 @@ namespace Chicane
         void InputText::commit()
         {
             const String raw = getAttribute(VALUE_ATTRIBUTE_NAME);
+
             if (!isReference(raw) || !hasParent())
             {
                 return;
             }
 
             const String id = raw.getBetween(REFERENCE_VALUE_OPENING, REFERENCE_VALUE_CLOSING).trim();
+
             if (id.isEmpty())
             {
                 return;
@@ -542,6 +571,7 @@ namespace Chicane
             for (Component* node = getParent(); node != nullptr; node = node->getParent())
             {
                 const ReflectionFieldAccessor accessor = node->getField(id);
+
                 if (accessor.isValid())
                 {
                     void* instance = accessor.boundInstance != nullptr ? const_cast<void*>(accessor.boundInstance)
@@ -560,6 +590,7 @@ namespace Chicane
                     if (accessor.isType<float>())
                     {
                         const String trimmed = value.trim();
+
                         if (trimmed.isEmpty())
                         {
                             return;
@@ -567,6 +598,7 @@ namespace Chicane
 
                         char*       end    = nullptr;
                         const float parsed = std::strtof(trimmed.toChar(), &end);
+
                         if (!end || end == trimmed.toChar() || *end != '\0')
                         {
                             return;
@@ -596,6 +628,7 @@ namespace Chicane
         void InputText::setTextInputActive(bool bInIsActive)
         {
             Window* window = Window::sGetCurrent();
+
             if (!window)
             {
                 return;
@@ -614,6 +647,7 @@ namespace Chicane
         void InputText::setCaret(std::size_t inIndex, bool bInShouldSelect)
         {
             m_caret = std::min(inIndex, codepointCount());
+
             if (!bInShouldSelect)
             {
                 m_anchor = m_caret;
@@ -627,12 +661,14 @@ namespace Chicane
             if (!bInShouldSelect && hasSelection() && (inDelta < 0 || inDelta > 0))
             {
                 const std::size_t edge = inDelta < 0 ? std::min(m_caret, m_anchor) : std::max(m_caret, m_anchor);
+
                 setCaret(edge, false);
 
                 return true;
             }
 
             const int next = std::max(0, static_cast<int>(m_caret) + inDelta);
+
             setCaret(static_cast<std::size_t>(next), bInShouldSelect);
 
             return true;
@@ -682,6 +718,7 @@ namespace Chicane
             std::vector<char32_t> codes = value.toUnicode();
             const std::size_t     start = std::min(m_caret, m_anchor);
             const std::size_t     end   = std::max(m_caret, m_anchor);
+
             if (start >= codes.size())
             {
                 m_caret  = codes.size();
@@ -691,10 +728,12 @@ namespace Chicane
             }
 
             const std::size_t stop = std::min(end, codes.size());
+
             codes.erase(
                 codes.begin() + static_cast<std::ptrdiff_t>(start),
                 codes.begin() + static_cast<std::ptrdiff_t>(stop)
             );
+
             value    = fromCodepoints(codes);
             m_caret  = start;
             m_anchor = start;
@@ -703,6 +742,7 @@ namespace Chicane
         bool InputText::beginSelect(const Vec2& inLocation, bool bInShouldExtend)
         {
             m_flags |= InputTextFlags::Selecting;
+
             setCaret(hitIndex(inLocation), bInShouldExtend);
 
             return true;

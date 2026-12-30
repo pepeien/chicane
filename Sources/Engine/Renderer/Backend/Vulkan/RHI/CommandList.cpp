@@ -32,6 +32,7 @@ namespace Chicane
         void VulkanRHICommandList::destroyPassObjects(std::vector<VulkanRHIPassObjects>& inObjects)
         {
             vk::Device device = m_device->backend()->logicalDevice;
+
             for (VulkanRHIPassObjects& objects : inObjects)
             {
                 if (objects.framebuffer)
@@ -44,12 +45,14 @@ namespace Chicane
                     device.destroyRenderPass(objects.pass);
                 }
             }
+
             inObjects.clear();
         }
 
         void VulkanRHICommandList::setCommandBuffer(vk::CommandBuffer inCommandBuffer)
         {
             destroyPassObjects(m_retiredPasses[commandKey(inCommandBuffer)]);
+
             m_commands = inCommandBuffer;
         }
 
@@ -64,6 +67,7 @@ namespace Chicane
             {
                 return vk::AttachmentLoadOp::eDontCare;
             }
+
             return vk::AttachmentLoadOp::eLoad;
         }
 
@@ -112,37 +116,45 @@ namespace Chicane
             case vk::ImageLayout::eUndefined:
                 outAccess = vk::AccessFlagBits::eNone;
                 outStage  = vk::PipelineStageFlagBits::eTopOfPipe;
+
                 break;
             case vk::ImageLayout::eColorAttachmentOptimal:
                 outAccess = vk::AccessFlagBits::eColorAttachmentRead | vk::AccessFlagBits::eColorAttachmentWrite;
                 outStage  = vk::PipelineStageFlagBits::eColorAttachmentOutput;
+
                 break;
             case vk::ImageLayout::eDepthStencilAttachmentOptimal:
                 outAccess =
                     vk::AccessFlagBits::eDepthStencilAttachmentRead | vk::AccessFlagBits::eDepthStencilAttachmentWrite;
                 outStage =
                     vk::PipelineStageFlagBits::eEarlyFragmentTests | vk::PipelineStageFlagBits::eLateFragmentTests;
+
                 break;
             case vk::ImageLayout::eShaderReadOnlyOptimal:
             case vk::ImageLayout::eDepthStencilReadOnlyOptimal:
                 outAccess = vk::AccessFlagBits::eShaderRead;
                 outStage  = vk::PipelineStageFlagBits::eFragmentShader;
+
                 break;
             case vk::ImageLayout::eTransferSrcOptimal:
                 outAccess = vk::AccessFlagBits::eTransferRead;
                 outStage  = vk::PipelineStageFlagBits::eTransfer;
+
                 break;
             case vk::ImageLayout::eTransferDstOptimal:
                 outAccess = vk::AccessFlagBits::eTransferWrite;
                 outStage  = vk::PipelineStageFlagBits::eTransfer;
+
                 break;
             case vk::ImageLayout::ePresentSrcKHR:
                 outAccess = vk::AccessFlagBits::eNone;
                 outStage  = vk::PipelineStageFlagBits::eBottomOfPipe;
+
                 break;
             default:
                 outAccess = vk::AccessFlagBits::eMemoryRead | vk::AccessFlagBits::eMemoryWrite;
                 outStage  = vk::PipelineStageFlagBits::eAllCommands;
+
                 break;
             }
         }
@@ -150,12 +162,14 @@ namespace Chicane
         void VulkanRHICommandList::setLayout(VulkanRHIImageData* inImage, vk::ImageLayout inLayout)
         {
             VulkanRHIImageData* image = trackedImage(inImage);
+
             if (!image || !m_commands)
             {
                 return;
             }
 
             const vk::ImageLayout oldLayout = m_device->rememberedLayout(image);
+
             if (oldLayout == inLayout)
             {
                 return;
@@ -165,6 +179,7 @@ namespace Chicane
             vk::AccessFlags        dstAccess;
             vk::PipelineStageFlags srcStage;
             vk::PipelineStageFlags dstStage;
+
             layoutAccess(oldLayout, srcAccess, srcStage);
             layoutAccess(inLayout, dstAccess, dstStage);
 
@@ -208,6 +223,7 @@ namespace Chicane
                 color.finalLayout   = vk::ImageLayout::eColorAttachmentOptimal;
                 colorRef.attachment = 0;
                 colorRef.layout     = vk::ImageLayout::eColorAttachmentOptimal;
+
                 attachments.push_back(color);
             }
 
@@ -228,11 +244,13 @@ namespace Chicane
                 depth.finalLayout    = vk::ImageLayout::eDepthStencilAttachmentOptimal;
                 depthRef.attachment  = static_cast<std::uint32_t>(attachments.size());
                 depthRef.layout      = vk::ImageLayout::eDepthStencilAttachmentOptimal;
+
                 attachments.push_back(depth);
             }
 
             vk::SubpassDescription subpass;
             subpass.pipelineBindPoint = vk::PipelineBindPoint::eGraphics;
+
             if (inCreateInfo.bHasColor)
             {
                 subpass.colorAttachmentCount = 1;
@@ -258,6 +276,7 @@ namespace Chicane
         )
         {
             std::vector<vk::ImageView> views;
+
             if (inCreateInfo.bHasColor)
             {
                 views.push_back(static_cast<VulkanRHIImageData*>(inCreateInfo.color.image.handle)->info.view);
@@ -308,6 +327,7 @@ namespace Chicane
             vk::Framebuffer fb   = framebuffer(inCreateInfo, pass);
 
             std::vector<vk::ClearValue> clears;
+
             if (inCreateInfo.bHasColor)
             {
                 vk::ClearColorValue color(
@@ -316,6 +336,7 @@ namespace Chicane
                     inCreateInfo.color.clear.z,
                     inCreateInfo.color.clear.w
                 );
+
                 clears.push_back(color);
             }
 
@@ -331,6 +352,7 @@ namespace Chicane
             begin.clearValueCount   = static_cast<std::uint32_t>(clears.size());
             begin.pClearValues      = clears.data();
             m_commands.beginRenderPass(&begin, vk::SubpassContents::eInline);
+
             m_pass        = pass;
             m_framebuffer = fb;
             m_bIsInPass   = true;
@@ -351,6 +373,7 @@ namespace Chicane
             if (m_bIsInPass)
             {
                 m_commands.endRenderPass();
+
                 m_bIsInPass = false;
             }
 
@@ -365,6 +388,7 @@ namespace Chicane
             {
                 setLayout(m_passColor, shaderReadLayout(m_passColor));
             }
+
             m_passColor = nullptr;
             m_passDepth = nullptr;
         }
@@ -372,12 +396,14 @@ namespace Chicane
         void VulkanRHICommandList::bindPipeline(RHI::Pipeline inPipeline)
         {
             m_pipeline = static_cast<VulkanRHIPipelineData*>(inPipeline.handle);
+
             m_pipeline->pipeline.bind(m_commands);
         }
 
         void VulkanRHICommandList::bindGroup(std::uint32_t inSet, RHI::BindGroup inGroup)
         {
             Renderer::VulkanRHIGroupData* group = static_cast<VulkanRHIGroupData*>(inGroup.handle);
+
             m_pipeline->pipeline.bind(m_commands, inSet, group->set);
         }
 
@@ -386,12 +412,14 @@ namespace Chicane
             Renderer::VulkanRHIBufferData* buffer     = static_cast<VulkanRHIBufferData*>(inBuffer.handle);
             const vk::Buffer               buffers[1] = {buffer->buffer.instance};
             const vk::DeviceSize           offsets[1] = {0};
+
             m_commands.bindVertexBuffers(0, 1, buffers, offsets);
         }
 
         void VulkanRHICommandList::bindIndexBuffer(RHI::Buffer inBuffer)
         {
             Renderer::VulkanRHIBufferData* buffer = static_cast<VulkanRHIBufferData*>(inBuffer.handle);
+
             m_commands.bindIndexBuffer(buffer->buffer.instance, 0, vk::IndexType::eUint32);
         }
 
@@ -464,6 +492,7 @@ namespace Chicane
         {
             Renderer::VulkanRHIImageData* source = static_cast<VulkanRHIImageData*>(inSource.handle);
             Renderer::VulkanRHIImageData* dest   = static_cast<VulkanRHIImageData*>(inDestination.handle);
+
             if (!source || !dest)
             {
                 return;
@@ -478,6 +507,7 @@ namespace Chicane
             const std::int32_t srcY0 = std::clamp(inY, 0, srcExtentY);
             const std::int32_t srcX1 = std::clamp(inX + static_cast<std::int32_t>(inWidth), 0, srcExtentX);
             const std::int32_t srcY1 = std::clamp(inY + static_cast<std::int32_t>(inHeight), 0, srcExtentY);
+
             if (srcX1 <= srcX0 || srcY1 <= srcY0)
             {
                 return;
@@ -532,6 +562,7 @@ namespace Chicane
                 barrier.subresourceRange.levelCount     = 1;
                 barrier.subresourceRange.baseArrayLayer = 0;
                 barrier.subresourceRange.layerCount     = 1;
+
                 m_commands.pipelineBarrier(
                     inSourceStage,
                     inDestinationStage,
@@ -544,6 +575,7 @@ namespace Chicane
 
             std::uint32_t mipWidth  = static_cast<std::uint32_t>(dstExtentX);
             std::uint32_t mipHeight = static_cast<std::uint32_t>(dstExtentY);
+
             for (std::uint32_t level = 1; level < levels; level++)
             {
                 transition(
@@ -567,6 +599,7 @@ namespace Chicane
                 blit.srcOffsets[0]                 = vk::Offset3D(0, 0, 0);
                 blit.srcOffsets[1] =
                     vk::Offset3D(static_cast<std::int32_t>(mipWidth), static_cast<std::int32_t>(mipHeight), 1);
+
                 blit.dstSubresource.aspectMask     = vk::ImageAspectFlagBits::eColor;
                 blit.dstSubresource.mipLevel       = level;
                 blit.dstSubresource.baseArrayLayer = 0;
@@ -615,6 +648,7 @@ namespace Chicane
         void VulkanRHICommandList::prepareShaderRead(RHI::Image inImage)
         {
             Renderer::VulkanRHIImageData* image = static_cast<VulkanRHIImageData*>(inImage.handle);
+
             if (!image)
             {
                 return;
@@ -626,6 +660,7 @@ namespace Chicane
         void VulkanRHICommandList::preparePresent(RHI::Image inImage)
         {
             Renderer::VulkanRHIImageData* image = static_cast<VulkanRHIImageData*>(inImage.handle);
+
             if (!image)
             {
                 return;

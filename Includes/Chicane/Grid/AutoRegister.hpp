@@ -19,8 +19,9 @@ namespace Chicane
                 std::type_index                     inType,
                 const String&                       inTag,
                 const FileSystem::Path&             inTemplate,
-                const FileSystem::Path&             inStyle,
-                const std::vector<std::type_index>& inImports
+                const FileSystem::Path&             inStyle   = {},
+                const FileSystem::Path&             inScript  = {},
+                const std::vector<std::type_index>& inImports = {}
             );
 
         public:

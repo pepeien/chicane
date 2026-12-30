@@ -29,6 +29,7 @@ namespace Chicane
             }
 
             std::lock_guard<std::mutex> lock(mutex());
+
             values().insert(inValue);
         }
 
@@ -40,6 +41,7 @@ namespace Chicane
             }
 
             std::lock_guard<std::mutex> lock(mutex());
+
             values().erase(inValue);
         }
 

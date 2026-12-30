@@ -10,29 +10,29 @@ namespace Chicane
     namespace Color
     {
         static std::unordered_map<String, Rgba> g_colors = {
-            {HEX_COLOR_TRANSPARENT,  Rgba(0U,   0U,   0U,   0U)  },
-            {HEX_COLOR_RED,          Rgba(255U, 0U,   0U,   255U)},
-            {HEX_COLOR_GREEN,        Rgba(0U,   255U, 0U,   255U)},
-            {HEX_COLOR_BLUE,         Rgba(0U,   0U,   255U, 255U)},
-            {HEX_COLOR_LIME,         Rgba(0U,   255U, 128U, 255U)},
-            {HEX_COLOR_YELLOW,       Rgba(255U, 255U, 0U,   255U)},
-            {HEX_COLOR_ORANGE,       Rgba(255U, 165U, 0U,   255U)},
-            {HEX_COLOR_CYAN,         Rgba(0U,   255U, 255U, 255U)},
-            {HEX_COLOR_WHITE,        Rgba(255U, 255U, 255U, 255U)},
-            {HEX_COLOR_GRAY,         Rgba(128U, 128U, 128U, 255U)},
-            {HEX_COLOR_BLACK,        Rgba(0U,   0U,   0U,   255U)},
+            {HEX_COLOR_TRANSPARENT,  Transparent},
+            {HEX_COLOR_RED,          Red        },
+            {HEX_COLOR_GREEN,        Green      },
+            {HEX_COLOR_BLUE,         Blue       },
+            {HEX_COLOR_LIME,         Lime       },
+            {HEX_COLOR_YELLOW,       Yellow     },
+            {HEX_COLOR_ORANGE,       Orange     },
+            {HEX_COLOR_CYAN,         Cyan       },
+            {HEX_COLOR_WHITE,        White      },
+            {HEX_COLOR_GRAY,         Gray       },
+            {HEX_COLOR_BLACK,        Black      },
 
-            {TEXT_COLOR_TRANSPARENT, Rgba(0U,   0U,   0U,   0U)  },
-            {TEXT_COLOR_RED,         Rgba(255U, 0U,   0U,   255U)},
-            {TEXT_COLOR_GREEN,       Rgba(0U,   255U, 0U,   255U)},
-            {TEXT_COLOR_BLUE,        Rgba(0U,   0U,   255U, 255U)},
-            {TEXT_COLOR_LIME,        Rgba(0U,   255U, 128U, 255U)},
-            {TEXT_COLOR_YELLOW,      Rgba(255U, 255U, 0U,   255U)},
-            {TEXT_COLOR_ORANGE,      Rgba(255U, 165U, 0U,   255U)},
-            {TEXT_COLOR_CYAN,        Rgba(0U,   255U, 255U, 255U)},
-            {TEXT_COLOR_WHITE,       Rgba(255U, 255U, 255U, 255U)},
-            {TEXT_COLOR_GRAY,        Rgba(128U, 128U, 128U, 255U)},
-            {TEXT_COLOR_BLACK,       Rgba(0U,   0U,   0U,   255U)},
+            {TEXT_COLOR_TRANSPARENT, Transparent},
+            {TEXT_COLOR_RED,         Red        },
+            {TEXT_COLOR_GREEN,       Green      },
+            {TEXT_COLOR_BLUE,        Blue       },
+            {TEXT_COLOR_LIME,        Lime       },
+            {TEXT_COLOR_YELLOW,      Yellow     },
+            {TEXT_COLOR_ORANGE,      Orange     },
+            {TEXT_COLOR_CYAN,        Cyan       },
+            {TEXT_COLOR_WHITE,       White      },
+            {TEXT_COLOR_GRAY,        Gray       },
+            {TEXT_COLOR_BLACK,       Black      },
         };
 
         bool areEquals(const Rgba& inA, const Rgba& inB)
@@ -127,6 +127,7 @@ namespace Chicane
             if (inValue.startsWith(HEX_KEYWORD))
             {
                 String color = inValue.trim().toUpper();
+
                 if (g_colors.find(color) != g_colors.end())
                 {
                     return g_colors.at(color);
@@ -146,6 +147,7 @@ namespace Chicane
                 if (g_colors.find(color) == g_colors.end())
                 {
                     Rgba result = Rgba(0U);
+
                     sscanf(color.toChar(), "%02hhx%02hhx%02hhx%02hhx", &result.r, &result.g, &result.b, &result.a);
                     g_colors.insert(std::make_pair(color, result));
 
@@ -177,6 +179,7 @@ namespace Chicane
                 for (String& value : values)
                 {
                     value = value.trim();
+
                     if (value.isNaN())
                     {
                         return g_colors.at(HEX_COLOR_TRANSPARENT);
@@ -189,6 +192,7 @@ namespace Chicane
                     char*             end  = nullptr;
                     errno                  = 0;
                     const long parsed      = std::strtol(text.c_str(), &end, 10);
+
                     if (end == text.c_str() || errno == ERANGE)
                     {
                         return inFallback;
@@ -196,12 +200,14 @@ namespace Chicane
 
                     return parsed;
                 };
+
                 auto unit = [](const String& inToken, float inFallback) -> float
                 {
                     const std::string text = inToken.trim().toStandard();
                     char*             end  = nullptr;
                     errno                  = 0;
                     const float parsed     = std::strtof(text.c_str(), &end);
+
                     if (end == text.c_str() || errno == ERANGE)
                     {
                         return inFallback;

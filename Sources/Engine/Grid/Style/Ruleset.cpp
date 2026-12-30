@@ -57,6 +57,7 @@ namespace Chicane
                 for (const String& rawPart : selector.split(Style::SELECTOR_SEPARATOR_SPACE))
                 {
                     String part = rawPart.trim();
+
                     if (part.isEmpty())
                     {
                         continue;
@@ -65,6 +66,7 @@ namespace Chicane
                     StyleSelectorPart compiledPart;
                     compiledPart.status = Style::sConsumePseudoClasses(part, &compiledPart.siblings);
                     part                = part.trim();
+
                     if (part.isEmpty() || part.equals(Style::INCLUSIVE_SELECTOR))
                     {
                         entry.chain.push_back(compiledPart);
@@ -95,12 +97,15 @@ namespace Chicane
                         const char prefix = part.at(0);
 
                         std::size_t next = String::npos;
+
                         for (std::size_t i = 1; i < part.size(); i++)
                         {
                             const char c = part.at(i);
+
                             if (c == Style::CLASS_SELECTOR || c == Style::ID_SELECTOR)
                             {
                                 next = i;
+
                                 break;
                             }
                         }

@@ -15,6 +15,7 @@ namespace Editor
         }
 
         const Chicane::String name = inAccessor.getName();
+
         if (!name.equals("translation", "rotation", "scale"))
         {
             return nullptr;
@@ -31,6 +32,7 @@ namespace Editor
         }
 
         void* pointee = *reinterpret_cast<void**>(static_cast<char*>(inInstance) + inAccessor.offset);
+
         if (!pointee)
         {
             return nullptr;
@@ -78,6 +80,7 @@ namespace Editor
     bool Vec3::resolveBinding(Chicane::ReflectionFieldAccessor& outAccessor, void*& outInstance)
     {
         const Chicane::String raw = getAttribute(VALUE_ATTRIBUTE_NAME);
+
         if (raw.isEmpty() || !isReference(raw))
         {
             return false;
@@ -85,6 +88,7 @@ namespace Editor
 
         const Chicane::String id =
             raw.getBetween(Chicane::Grid::REFERENCE_VALUE_OPENING, Chicane::Grid::REFERENCE_VALUE_CLOSING).trim();
+
         if (id.isEmpty())
         {
             return false;
@@ -93,6 +97,7 @@ namespace Editor
         for (Chicane::Grid::Component* node = this; node != nullptr; node = node->getParent())
         {
             const Chicane::ReflectionFieldAccessor accessor = node->getField(id);
+
             if (accessor.isValid() && (accessor.isType<Chicane::Vec3>() || accessor.isType<Chicane::Rotator>()))
             {
                 outAccessor = accessor;
@@ -115,6 +120,7 @@ namespace Editor
     {
         Chicane::ReflectionFieldAccessor accessor;
         void*                            instance = nullptr;
+
         if (!resolveBinding(accessor, instance))
         {
             return;
@@ -137,6 +143,7 @@ namespace Editor
     {
         Chicane::ReflectionFieldAccessor accessor;
         void*                            instance = nullptr;
+
         if (!resolveBinding(accessor, instance))
         {
             return;
@@ -145,6 +152,7 @@ namespace Editor
         if (Chicane::SpatialTransform* spatial = asSpatial(accessor, instance))
         {
             const Chicane::String name = accessor.getName();
+
             if (name.equals("translation"))
             {
                 {

@@ -109,6 +109,7 @@ namespace Chicane
 
             StyleAnimatorTween created;
             created.id = inId;
+
             created.tween.setFrom(std::vector<float>(inFrom, inFrom + entry.arity));
             created.tween.setTo(to);
             created.tween.setDuration(inDuration);
@@ -118,6 +119,7 @@ namespace Chicane
             created.tween.play();
 
             m_slots.at(static_cast<std::size_t>(inId)) = m_tweens.size();
+
             m_tweens.push_back(created);
             m_active.set(static_cast<std::size_t>(inId));
 
@@ -172,7 +174,9 @@ namespace Chicane
             }
 
             m_tweens.pop_back();
+
             m_slots.at(static_cast<std::size_t>(inId)) = INVALID_SLOT;
+
             m_active.reset(static_cast<std::size_t>(inId));
 
             refreshDirty();
@@ -197,6 +201,7 @@ namespace Chicane
             m_player.setClip(inClip);
             m_player.reset();
             m_player.play();
+
             m_flags |= StyleAnimatorFlags::HasPlayer;
 
             m_playerTracks.clear();
@@ -213,7 +218,6 @@ namespace Chicane
                 StyleAnimatorTrack resolved;
                 resolved.id   = id;
                 resolved.name = track.name;
-
                 m_playerTracks.push_back(resolved);
             }
 
@@ -239,6 +243,7 @@ namespace Chicane
         {
             m_flags &= ~StyleAnimatorFlags::HasPlayer;
             m_player = {};
+
             m_playerTracks.clear();
 
             refreshDirty();

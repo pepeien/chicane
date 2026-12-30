@@ -60,6 +60,7 @@ namespace Chicane
 
         const QuatFloat current(ioValue.at(3), ioValue.at(4), ioValue.at(5), ioValue.at(6));
         const float     align = inPrevious.dot(current);
+
         if (align >= 0.0f)
         {
             return;
@@ -79,12 +80,15 @@ namespace Chicane
         }
 
         Transform transform;
+
         transform.setTranslation(Vec3(inValue.at(0), inValue.at(1), inValue.at(2)));
+
         const bool bValueAtLeast10 = static_cast<bool>(inValue.size() >= 10);
 
         if (bValueAtLeast10)
         {
             const QuatFloat rotation(inValue.at(3), inValue.at(4), inValue.at(5), inValue.at(6));
+
             transform.setRotation(rotation.normalize());
             transform.setScale(Vec3(inValue.at(7), inValue.at(8), inValue.at(9)));
         }
@@ -129,6 +133,7 @@ namespace Chicane
             for (const Box::AnimationKeyframe& keyframe : track.keyframes)
             {
                 std::vector<float> packed = packTransform(keyframe.transform);
+
                 if (hasPrevious)
                 {
                     alignPackedRotation(packed, previous);
@@ -172,6 +177,7 @@ namespace Chicane
     static const Actor* rootActor(const Object* inObject)
     {
         const Actor* actor = nullptr;
+
         for (const Object* node = inObject; node != nullptr; node = node->getParent())
         {
             if (const Actor* next = dynamic_cast<const Actor*>(node))
@@ -234,6 +240,7 @@ namespace Chicane
     {
         const Actor* owner      = rootActor(this);
         const bool   bOwnerView = owner != nullptr && owner == rootActor(inView);
+
         if (has(rendering, MeshRendering::OwnerVisible) && !bOwnerView)
         {
             return false;
@@ -262,16 +269,19 @@ namespace Chicane
         }
 
         Box::Engine* box = getBox();
+
         if (!box)
         {
             return;
         }
 
         clearAnimations();
+
         m_skeleton = nullptr;
         m_asset    = box->load<Box::Mesh>(inFilePath);
 
         bindSkeleton();
+
         if (m_asset)
         {
             for (const Box::AssetReference& animation : m_asset->getAnimations())
@@ -313,6 +323,7 @@ namespace Chicane
         }
 
         const Box::SkeletonBoneEntry::List& entries = m_skeleton->getEntries();
+
         if (entries.size() != m_bones.size())
         {
             return;
@@ -352,6 +363,7 @@ namespace Chicane
         for (std::size_t i = 0; i < entries.size(); i++)
         {
             const std::int32_t parentIndex = entries[i].parentIndex;
+
             if (parentIndex < 0 || static_cast<std::size_t>(parentIndex) >= positions.size())
             {
                 continue;
@@ -371,9 +383,11 @@ namespace Chicane
         }
 
         const float jointRadius = jointSize * 0.42f;
+
         for (std::size_t i = 0; i < entries.size(); i++)
         {
             Transform transform;
+
             transform.setTranslation(positions[i]);
             transform.setScale(jointRadius);
 
@@ -399,6 +413,7 @@ namespace Chicane
     const Box::Animation* CMesh::getAnimation(const String& inId) const
     {
         const auto found = m_animationById.find(resolveAnimationId(inId));
+
         if (found == m_animationById.end())
         {
             return nullptr;
@@ -415,12 +430,14 @@ namespace Chicane
         }
 
         Box::Engine* box = getBox();
+
         if (!box)
         {
             return;
         }
 
         const Box::Animation* animation = box->load<Box::Animation>(inFilePath);
+
         if (!animation)
         {
             return;
@@ -444,6 +461,7 @@ namespace Chicane
         }
 
         const String id = animationId(animation);
+
         if (id.isEmpty())
         {
             return;
@@ -481,12 +499,14 @@ namespace Chicane
     {
         const String id    = resolveAnimationId(inId);
         const auto   found = m_animationById.find(id);
+
         if (found == m_animationById.end())
         {
             return;
         }
 
         const Box::Animation* animation = found->second;
+
         m_animations.erase(std::remove(m_animations.begin(), m_animations.end(), animation), m_animations.end());
         m_animationById.erase(found);
         m_queue.remove(id);
@@ -509,6 +529,7 @@ namespace Chicane
     void CMesh::playAnimation(const String& inId)
     {
         const String id = resolveAnimationId(inId);
+
         if (id.isEmpty())
         {
             return;
@@ -522,6 +543,7 @@ namespace Chicane
     void CMesh::queueAnimation(const String& inId)
     {
         const String id = resolveAnimationId(inId);
+
         if (id.isEmpty())
         {
             return;
@@ -552,12 +574,14 @@ namespace Chicane
     Mat4 CMesh::getGroupMatrix(const Box::MeshGroup& inGroup) const
     {
         const Mat4& local = inGroup.getModelMatrix();
+
         if (m_skins.empty() || !m_skeleton)
         {
             return local;
         }
 
         const std::int32_t index = findBoundBone(inGroup);
+
         if (index < 0 || static_cast<std::size_t>(index) >= m_skins.size())
         {
             return local;
@@ -594,6 +618,7 @@ namespace Chicane
         }
 
         outMeshes.reserve(outMeshes.size() + m_drawGroups.size());
+
         for (const MeshDrawGroup& group : m_drawGroups)
         {
             Renderer::DrawPoly3DCommandMesh subcommand;
@@ -603,7 +628,6 @@ namespace Chicane
             subcommand.instance.flags            = flags;
             subcommand.instance.emissiveStrength = group.emissiveStrength * emissive;
             subcommand.instance.tileSize         = group.tileSize;
-
             outMeshes.emplace_back(std::move(subcommand));
         }
     }
@@ -611,6 +635,7 @@ namespace Chicane
     void CMesh::rebuildDrawGroups()
     {
         m_drawGroups.clear();
+
         if (!m_asset)
         {
             return;
@@ -626,6 +651,7 @@ namespace Chicane
 
             Box::Engine*      box   = getBox();
             const Box::Model* model = box ? box->load<Box::Model>(group.getModel().getSource()) : nullptr;
+
             if (!model && box)
             {
                 model = box->load<Box::Model>(Box::Model::DEFAULT_SOURCE);
@@ -643,6 +669,7 @@ namespace Chicane
 
             const Box::Material*    material = nullptr;
             const FileSystem::Path& source   = group.getMaterial().getSource();
+
             if (!source.isEmpty())
             {
                 if (box)
@@ -670,6 +697,7 @@ namespace Chicane
                 }
 
                 const bool bDefaultAlbedo = !bHasTexture && (type == TextureMaterial::Albedo);
+
                 if (bDefaultAlbedo)
                 {
                     cached.textures[slot] = Box::Texture::DEFAULT_REFERENCE;
@@ -688,6 +716,7 @@ namespace Chicane
     void CMesh::bindSkeleton()
     {
         m_skeleton = nullptr;
+
         if (!m_asset || !m_asset->hasSkeleton())
         {
             return;
@@ -740,18 +769,21 @@ namespace Chicane
         };
 
         const std::int32_t bound = findIndex(inGroup.getBone());
+
         if (bound >= 0)
         {
             return bound;
         }
 
         const std::int32_t named = findIndex(inGroup.getId());
+
         if (named >= 0)
         {
             return named;
         }
 
         const String& groupId = inGroup.getId();
+
         if (groupId.isEmpty())
         {
             return -1;
@@ -764,6 +796,7 @@ namespace Chicane
         for (std::size_t i = 0; i < entries.size(); i++)
         {
             const String& boneId = entries.at(i).id;
+
             if (boneId.isEmpty() || boneId.size() < bestLen || !groupId.startsWith(boneId))
             {
                 continue;
@@ -785,18 +818,21 @@ namespace Chicane
     {
         m_skins.clear();
         m_bones.clear();
+
         if (!m_skeleton)
         {
             return;
         }
 
         const Box::SkeletonBoneEntry::List& entries = m_skeleton->getEntries();
+
         m_skins.resize(entries.size(), Mat4::One);
         m_bones.resize(entries.size(), Mat4::One);
 
         for (std::size_t i = 0; i < entries.size(); i++)
         {
             Transform local = entries.at(i).transform;
+
             if (m_queue.isPlaying())
             {
                 local = unpackTransform(m_queue.sample(entries.at(i).id), local);
@@ -900,6 +936,7 @@ namespace Chicane
         static std::unordered_map<const Box::Mesh*, Bounds3D> boundsByMesh;
 
         auto cached = boundsByMesh.find(m_asset);
+
         if (cached == boundsByMesh.end())
         {
             Bounds3D bounds;
@@ -923,7 +960,9 @@ namespace Chicane
                 const Mat4&         local    = group.getModelMatrix();
 
                 Vertex::List transformed;
+
                 transformed.reserve(vertices.size());
+
                 for (const Vertex& vertex : vertices)
                 {
                     Vertex copy   = vertex;

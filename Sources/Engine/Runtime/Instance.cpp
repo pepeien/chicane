@@ -97,6 +97,7 @@ namespace Chicane
         }
 
         std::size_t next = (inCurrent + 1) % inCount;
+
         if (next == inBusy)
         {
             next = (next + 1) % inCount;
@@ -108,6 +109,7 @@ namespace Chicane
     static String resolveModelDrawId(Box::Engine& inBox, const Box::AssetReference& inReference)
     {
         const Box::Model* model = inBox.load<Box::Model>(inReference.getSource());
+
         if (!model)
         {
             model = inBox.load<Box::Model>(Box::Model::DEFAULT_SOURCE);
@@ -167,6 +169,7 @@ namespace Chicane
 
             const bool bIsOutsideFrustum = !has(mesh->rendering, MeshRendering::Uncullable) &&
                                            !mesh->isDescendantOf(inView) && !inFrustum.contains(mesh);
+
             if (bIsOutsideFrustum)
             {
                 continue;
@@ -330,6 +333,7 @@ namespace Chicane
 
         std::function<void()> onClosed     = std::move(inInstance->m_application.onClosed);
         inInstance->m_application.onClosed = nullptr;
+
         inInstance->stop();
 
         if (onClosed)
@@ -368,6 +372,7 @@ namespace Chicane
         }
 
         String name = m_application.name;
+
         name.append(' ');
         name.append(inRole);
         Tracer::sSetThreadName(name);
@@ -381,6 +386,7 @@ namespace Chicane
         }
 
         std::lock_guard<std::mutex> lock(g_instancesMutex);
+
         if (std::find(g_instances.begin(), g_instances.end(), inInstance) == g_instances.end())
         {
             g_instances.push_back(inInstance);
@@ -395,6 +401,7 @@ namespace Chicane
         }
 
         std::lock_guard<std::mutex> lock(g_instancesMutex);
+
         g_instances.erase(std::remove(g_instances.begin(), g_instances.end(), inInstance), g_instances.end());
     }
 
@@ -432,6 +439,7 @@ namespace Chicane
         std::vector<Instance*> others;
         {
             std::lock_guard<std::mutex> lock(g_instancesMutex);
+
             for (Instance* instance : g_instances)
             {
                 if (instance && instance != inKeep)
@@ -525,6 +533,7 @@ namespace Chicane
         }
 
         m_application.name = inCreateInfo.id.isEmpty() ? String("Chicane") : inCreateInfo.id;
+
         applyTracerApplication();
 
         CH_TRACER_SCOPE_SLICE("Runtime", "Instance", "Startup");
@@ -560,7 +569,9 @@ namespace Chicane
         g_starting = previous;
 
         m_bIsRunning.store(true, std::memory_order_seq_cst);
+
         m_flags |= InstanceFlags::Started;
+
         initScene();
         initUI();
     }
@@ -568,16 +579,19 @@ namespace Chicane
     std::unique_ptr<Instance> Instance::spawn(const InstanceCreateInfo& inCreateInfo)
     {
         InstanceCreateInfo createInfo = inCreateInfo;
+
         if (createInfo.window.display == WindowSettings::DEFAULT_DISPLAY && m_window.window)
         {
             createInfo.window.display = m_window.window->getDisplay();
         }
 
         std::unique_ptr<Instance> child = std::make_unique<Instance>(*m_application.application);
+
         if (createInfo.window.bIsChild)
         {
             child->m_window.spawnParent = m_window.window.get();
         }
+
         child->start(createInfo);
 
         return child;
@@ -616,6 +630,7 @@ namespace Chicane
         }
 
         Tool* tool = inTool.get();
+
         m_tools.emplace(inId, std::move(inTool));
 
         if (has(m_flags, InstanceFlags::Started))
@@ -627,6 +642,7 @@ namespace Chicane
     Tool* Instance::getTool(const String& inId)
     {
         const auto found = m_tools.find(inId);
+
         if (found == m_tools.end())
         {
             return nullptr;
@@ -638,6 +654,7 @@ namespace Chicane
     const Tool* Instance::getTool(const String& inId) const
     {
         const auto found = m_tools.find(inId);
+
         if (found == m_tools.end())
         {
             return nullptr;
@@ -654,7 +671,9 @@ namespace Chicane
     void Instance::detachTools()
     {
         std::vector<Tool*> tools;
+
         tools.reserve(m_tools.size());
+
         for (auto it = m_tools.rbegin(); it != m_tools.rend(); ++it)
         {
             if (it->second)
@@ -681,7 +700,9 @@ namespace Chicane
         CH_TRACER_SCOPE_SLICE("Runtime", "Instance", "Shutdown");
 
         m_flags &= ~InstanceFlags::Started;
+
         m_bIsRunning.store(false, std::memory_order_seq_cst);
+
         m_application.onClosed    = nullptr;
         m_application.onFrame     = nullptr;
         m_window.sizeSubscription = {};
@@ -690,8 +711,10 @@ namespace Chicane
         shutdownUI();
         {
             std::lock_guard<std::mutex> lock(m_grid.scriptMutex);
+
             m_grid.scriptViews.clear();
         }
+
         Script::Channel::setScenePush(this, nullptr);
         shutdownBox();
         m_grid.view.reset();
@@ -735,11 +758,13 @@ namespace Chicane
             if (m_window.window)
             {
                 Window* focused = Window::sGetFocused();
+
                 if (focused == m_window.window.get())
                 {
                     if (Controller* controller = windowController())
                     {
                         CH_TRACER_SCOPE_SLICE("Runtime", "Frame", "Controller");
+
                         controller->repeat();
                     }
                 }
@@ -750,11 +775,13 @@ namespace Chicane
             if (m_application.onFrame)
             {
                 CH_TRACER_SCOPE_SLICE("Runtime", "Frame", "Game");
+
                 m_application.onFrame();
             }
 
             m_telemetry.renderer.frame.set(m_renderer.instance ? m_renderer.instance->getGpuDelta() : 0.0f);
         }
+
         m_telemetry.loop.end();
     }
 
@@ -788,6 +815,7 @@ namespace Chicane
         if (!isState(InstanceSystem::Render, InstanceState::Paused))
         {
             const std::size_t sceneIndex = m_scene.readIndex.load(std::memory_order_acquire);
+
             m_scene.busyIndex.store(sceneIndex, std::memory_order_release);
 
             scene = m_scene.commandBuffers.at(sceneIndex);
@@ -816,6 +844,7 @@ namespace Chicane
         }
 
         std::vector<Box::PreviewUpload> pending;
+
         m_systems.box.drainPreviews(pending);
 
         for (const Box::PreviewUpload& upload : pending)
@@ -829,7 +858,6 @@ namespace Chicane
             data.reference     = upload.reference;
             data.image         = upload.image;
             data.bIsStreamable = false;
-
             m_renderer.instance->queueTexture(data);
         }
     }
@@ -876,6 +904,7 @@ namespace Chicane
     InstanceState Instance::getState(InstanceSystem inSystem) const
     {
         const std::size_t index = static_cast<std::size_t>(inSystem);
+
         if (index >= m_states.size())
         {
             return InstanceState::Idle;
@@ -892,6 +921,7 @@ namespace Chicane
     void Instance::setState(InstanceSystem inSystem, InstanceState inState)
     {
         const std::size_t index = static_cast<std::size_t>(inSystem);
+
         if (index >= m_states.size())
         {
             return;
@@ -903,6 +933,7 @@ namespace Chicane
     void Instance::transport(TransportState inState, TransportSystem inSystem)
     {
         const std::uint8_t mask = static_cast<std::uint8_t>(inSystem);
+
         if ((mask & (mask - 1)) != 0)
         {
             const std::uint8_t scene = static_cast<std::uint8_t>(TransportSystem::Scene);
@@ -970,6 +1001,7 @@ namespace Chicane
                         [this, scene]()
                         {
                             const FileSystem::Path filepath = scene->getFilepath();
+
                             if (!filepath.isEmpty())
                             {
                                 scene->open(filepath);
@@ -1129,6 +1161,7 @@ namespace Chicane
         const std::uint32_t y = m_grid.screenY.load(std::memory_order_relaxed);
 
         Bounds2D result = {};
+
         result.set(
             static_cast<float>(y),
             static_cast<float>(x),
@@ -1207,6 +1240,7 @@ namespace Chicane
         }
 
         std::lock_guard<std::mutex> lock(m_grid.scriptMutex);
+
         if (std::find(m_grid.scriptViews.begin(), m_grid.scriptViews.end(), inView) != m_grid.scriptViews.end())
         {
             return;
@@ -1218,6 +1252,7 @@ namespace Chicane
     void Instance::removeScriptView(Grid::View* inView)
     {
         std::lock_guard<std::mutex> lock(m_grid.scriptMutex);
+
         m_grid.scriptViews.erase(
             std::remove(m_grid.scriptViews.begin(), m_grid.scriptViews.end(), inView),
             m_grid.scriptViews.end()
@@ -1227,6 +1262,7 @@ namespace Chicane
     void Instance::publishToViews(const Script::Event& inEvent)
     {
         std::lock_guard<std::mutex> lock(m_grid.scriptMutex);
+
         for (Grid::View* view : m_grid.scriptViews)
         {
             if (view)
@@ -1297,6 +1333,7 @@ namespace Chicane
                 }
             }
         );
+
         m_window.window->watchBackend(
             [this](WindowBackend)
             {
@@ -1316,6 +1353,7 @@ namespace Chicane
         }
 
         m_renderer.instance = std::make_unique<Renderer::Instance>();
+
         m_renderer.instance->init(inSettings);
         m_renderer.instance->setWindow(m_window.window.get());
         snapshotRendererState();
@@ -1415,6 +1453,7 @@ namespace Chicane
                     data.boundsMax = glyph.boundsMax;
 
                     data.points.reserve(glyph.curves.size() * 3);
+
                     for (const Box::FontGlyphCurve& curve : glyph.curves)
                     {
                         data.points.push_back(curve.start);
@@ -1499,6 +1538,7 @@ namespace Chicane
     void Instance::dropScene()
     {
         std::shared_ptr<Scene> scene = getScene();
+
         m_scene.stack.clear();
         std::atomic_store_explicit(&m_scene.scene, std::shared_ptr<Scene>(), std::memory_order_release);
         m_scene.observable.next(nullptr);
@@ -1508,6 +1548,7 @@ namespace Chicane
         {
             scene->claim();
             scene->unload();
+
             if (scene->getInstance() == this)
             {
                 scene->setInstance(nullptr);
@@ -1550,6 +1591,7 @@ namespace Chicane
                     {
                         m_systems.kerb.tick(telemetry.frame.delta * 0.001f);
                     }
+
                     m_telemetry.physics.end();
                 }
 
@@ -1559,6 +1601,7 @@ namespace Chicane
                     {
                         m_systems.drift.tick(telemetry.frame.delta);
                     }
+
                     m_telemetry.animation.end();
                 }
 
@@ -1572,6 +1615,7 @@ namespace Chicane
                         m_systems.smoke.tick(telemetry.frame.delta * 0.001f);
                     }
                 }
+
                 m_telemetry.scene.end();
 
                 buildSceneCommands(scene);
@@ -1586,6 +1630,7 @@ namespace Chicane
             {
                 Log::error("Unhandled scene error");
             }
+
             telemetry.end();
         }
     }
@@ -1593,12 +1638,14 @@ namespace Chicane
     void Instance::tickViewTargetScenes(Scene* inHost, float inDelta)
     {
         const std::shared_ptr<const InstanceViewTargetMap> targets = std::atomic_load(&m_grid.viewTargets);
+
         if (!targets)
         {
             return;
         }
 
         std::unordered_set<Scene*> extra;
+
         for (const auto& [name, binding] : *targets)
         {
             if (!binding.view)
@@ -1608,10 +1655,12 @@ namespace Chicane
 
             Scene* viewScene = binding.view ? binding.view->getScene() : nullptr;
             Scene* world     = binding.world ? binding.world : viewScene;
+
             if (viewScene && viewScene != inHost)
             {
                 extra.insert(viewScene);
             }
+
             if (world && world != inHost)
             {
                 extra.insert(world);
@@ -1630,6 +1679,7 @@ namespace Chicane
     Controller* Instance::windowController() const
     {
         Window* window = m_window.window.get();
+
         if (!window)
         {
             return nullptr;
@@ -1643,6 +1693,7 @@ namespace Chicane
             }
 
             Director* director = inScene->getDirector();
+
             if (!director)
             {
                 return nullptr;
@@ -1679,6 +1730,7 @@ namespace Chicane
         const std::size_t index = m_scene.writeIndex.load(std::memory_order_relaxed);
 
         Renderer::DrawPoly3DCommand& command = m_scene.commandBuffers.at(index);
+
         command.clear();
 
         CCamera*                    activeCamera       = nullptr;
@@ -1693,12 +1745,14 @@ namespace Chicane
                 for (Object* attachment : pawn->getAttachments())
                 {
                     CCamera* camera = dynamic_cast<CCamera*>(attachment);
+
                     if (!camera || !camera->isActive())
                     {
                         continue;
                     }
 
                     camera->onResize(screenViewport);
+
                     command.camera = camera->getData();
                     activeCamera   = camera;
 
@@ -1774,7 +1828,9 @@ namespace Chicane
             while (!attached.empty())
             {
                 Object* object = attached.back();
+
                 attached.pop_back();
+
                 if (!object)
                 {
                     continue;
@@ -1786,6 +1842,7 @@ namespace Chicane
                 }
 
                 const std::vector<Object*>& children = object->getAttachments();
+
                 attached.insert(attached.end(), children.begin(), children.end());
             }
 
@@ -1816,6 +1873,7 @@ namespace Chicane
             const bool bIsAttachedToCamera = activeCamera != nullptr && mesh->isDescendantOf(activeCamera);
             const bool bIsCulled           = !has(mesh->rendering, MeshRendering::Uncullable) && !bIsAttachedToCamera &&
                                    activeCamera != nullptr && !activeCamera->canSee(mesh);
+
             if (bIsCulled)
             {
                 return;
@@ -1825,9 +1883,11 @@ namespace Chicane
         };
 
         static constexpr std::size_t kParallelMeshCommandCount = 256;
+
         if (candidateMeshes.size() >= kParallelMeshCommandCount)
         {
             unsigned cores = std::thread::hardware_concurrency();
+
             if (cores < 1)
             {
                 cores = 1;
@@ -1835,6 +1895,7 @@ namespace Chicane
 
             const std::size_t workers = std::min(candidateMeshes.size(), static_cast<std::size_t>(cores));
             std::vector<Renderer::DrawPoly3DCommandMesh::List> chunks(workers);
+
             WorkerPool::sParallel(
                 workers,
                 [&candidateMeshes, &chunks, activeCamera, workers](std::size_t worker)
@@ -1842,11 +1903,13 @@ namespace Chicane
                     const std::size_t                      begin = (candidateMeshes.size() * worker) / workers;
                     const std::size_t                      end   = (candidateMeshes.size() * (worker + 1)) / workers;
                     Renderer::DrawPoly3DCommandMesh::List& out   = chunks[worker];
+
                     out.reserve(end - begin);
 
                     for (std::size_t index = begin; index < end; index++)
                     {
                         CMesh* mesh = candidateMeshes[index];
+
                         if (!mesh->isVisibleTo(activeCamera))
                         {
                             continue;
@@ -1856,6 +1919,7 @@ namespace Chicane
                         const bool bIsCulled           = !has(mesh->rendering, MeshRendering::Uncullable) &&
                                                !bIsAttachedToCamera && activeCamera != nullptr &&
                                                !activeCamera->canSee(mesh);
+
                         if (bIsCulled)
                         {
                             continue;
@@ -1867,11 +1931,14 @@ namespace Chicane
             );
 
             std::size_t totalCommandMeshes = 0;
+
             for (const auto& list : chunks)
             {
                 totalCommandMeshes += list.size();
             }
+
             command.meshes.reserve(command.meshes.size() + totalCommandMeshes);
+
             for (auto& list : chunks)
             {
                 for (auto& subcommand : list)
@@ -1891,6 +1958,7 @@ namespace Chicane
         for (ASky* sky : inScene->getActors<ASky>())
         {
             const Box::Sky* asset = sky->getSky();
+
             if (!asset)
             {
                 continue;
@@ -1919,12 +1987,12 @@ namespace Chicane
             draw.sizeAge          = Vec4(particle.size.x, particle.size.y, particle.age, particle.additive);
             draw.color            = particle.color;
             draw.axis             = Vec4(particle.axis, 0.0f);
-
             command.particles.push_back(draw);
         }
 
         Vertex::List debugLines;
         Vertex::List skyLines;
+
         if (hasSceneFeature(Renderer::RendererFeature::Traces))
         {
             for (CInstructor* instructor : inScene->getActiveComponents<CInstructor>())
@@ -1935,7 +2003,9 @@ namespace Chicane
                 }
 
                 std::vector<Vec3> points;
+
                 instructor->collectPath(points);
+
                 if (points.size() < 2)
                 {
                     continue;
@@ -1976,18 +2046,21 @@ namespace Chicane
             for (ASky* sky : inScene->getActors<ASky>())
             {
                 const Box::Sky* asset = sky ? sky->getSky() : nullptr;
+
                 if (!sky || sky->isTransient() || !asset)
                 {
                     continue;
                 }
 
                 const Box::Model* model = m_systems.box.load<Box::Model>(asset->getModel().getSource());
+
                 if (!model)
                 {
                     continue;
                 }
 
                 const Box::ModelParsed& parsed = model->getModel(asset->getModel().getReference());
+
                 if (parsed.vertices.empty())
                 {
                     continue;
@@ -2011,6 +2084,7 @@ namespace Chicane
         }
 
         Vertex::List skeletonLines;
+
         if (hasSceneFeature(Renderer::RendererFeature::Skeletons))
         {
             for (CMesh* mesh : inScene->getComponents<CMesh>())
@@ -2047,7 +2121,9 @@ namespace Chicane
         std::vector<std::pair<String, InstanceViewTargetBinding>> requests;
         {
             const std::shared_ptr<const InstanceViewTargetMap> targets = std::atomic_load(&m_grid.viewTargets);
+
             requests.reserve(targets->size());
+
             for (const auto& [name, binding] : *targets)
             {
                 requests.emplace_back(name, binding);
@@ -2055,10 +2131,13 @@ namespace Chicane
         }
 
         std::vector<Renderer::ViewTargetCommand>& views = m_scene.viewTargetBuffers.at(index);
+
         views.clear();
 
         std::vector<std::pair<String, InstanceViewTargetBinding>> pending;
+
         pending.reserve(requests.size());
+
         for (const auto& [name, binding] : requests)
         {
             if (!binding.view || !binding.view->getScene())
@@ -2075,6 +2154,7 @@ namespace Chicane
         }
 
         std::vector<Renderer::ViewTargetCommand> built(pending.size());
+
         WorkerPool::sParallel(
             pending.size(),
             [this, &pending, &command, &built, inScene](std::size_t index)
@@ -2092,13 +2172,16 @@ namespace Chicane
                 settings.farClip     = binding.view->getFarClip();
 
                 ViewFrustum frustum;
+
                 frustum.update(binding.view, settings);
 
                 Renderer::ViewTargetCommand& draw = built.at(index);
                 draw.name                         = name;
                 draw.width                        = binding.width;
                 draw.height                       = binding.height;
+
                 binding.view->onResize({binding.width, binding.height});
+
                 draw.command.camera = previewView(*binding.view, binding.width, binding.height);
 
                 if (viewScene == inScene.get())
@@ -2108,7 +2191,8 @@ namespace Chicane
                     draw.command.particles = command.particles;
                     draw.command.polys     = command.polys;
                 }
-                else if (viewScene)
+
+                if (viewScene && viewScene != inScene.get())
                 {
                     for (CLight* light : viewScene->getActiveComponents<CLight>())
                     {
@@ -2121,6 +2205,7 @@ namespace Chicane
                     for (ASky* sky : viewScene->getActors<ASky>())
                     {
                         const Box::Sky* asset = sky->getSky();
+
                         if (!asset)
                         {
                             continue;
@@ -2145,11 +2230,13 @@ namespace Chicane
 
                 const std::vector<CMesh*> meshes =
                     viewScene ? viewScene->getActiveComponents<CMesh>() : std::vector<CMesh*>{};
+
                 gatherViewTargetMeshes(meshes, binding.view, frustum, draw.command.meshes);
             }
         );
 
         views.reserve(built.size());
+
         for (Renderer::ViewTargetCommand& draw : built)
         {
             views.push_back(std::move(draw));
@@ -2175,6 +2262,7 @@ namespace Chicane
 
         const std::shared_ptr<const InstanceViewTargetMap> current = std::atomic_load(&m_grid.viewTargets);
         InstanceViewTargetMap                              next    = *current;
+
         if (!inView)
         {
             next.erase(inName);
@@ -2197,6 +2285,7 @@ namespace Chicane
 
         const std::shared_ptr<const InstanceViewTargetMap> targets = std::atomic_load(&m_grid.viewTargets);
         const auto                                         found   = targets->find(inName);
+
         if (found == targets->end())
         {
             return nullptr;
@@ -2218,6 +2307,7 @@ namespace Chicane
         }
 
         Vertex::List vertices;
+
         appendTrace(vertices, inRequest, inColor);
 
         Renderer::Debug::push(vertices, inRequest.duration);
@@ -2251,9 +2341,11 @@ namespace Chicane
             m_systems.box.pumpPreview();
 
             std::shared_ptr<Grid::View> view = getView();
+
             if (!view)
             {
                 lastTick = Time::Clock::now();
+
                 std::this_thread::yield();
 
                 continue;
@@ -2270,27 +2362,35 @@ namespace Chicane
             try
             {
                 const bool bAdvanceTicks = !isState(InstanceSystem::UI, InstanceState::Paused);
+
                 if (view)
                 {
                     view->setAdvanceTicks(bAdvanceTicks);
                     {
                         CH_TRACER_SCOPE_SLICE("UI", "Loop", "Events");
+
                         view->pumpEvents();
                     }
+
                     {
                         CH_TRACER_SCOPE_SLICE("UI", "Loop", "Size");
+
                         view->setSize(m_window.window ? m_window.window->getSize() : getRendererResolution());
                     }
+
                     view->tick(bAdvanceTicks ? delta : 0.0f);
                     {
                         CH_TRACER_SCOPE_SLICE("UI", "Loop", "Screen");
+
                         snapshotScreenViewport(view);
                     }
+
                     buildUICommands(view, m_grid.commandBuffers, m_grid.writeIndex, m_grid.readIndex);
                 }
 
                 {
                     CH_TRACER_SCOPE_SLICE("UI", "Loop", "Targets");
+
                     snapshotViewTargets();
                 }
             }
@@ -2321,6 +2421,7 @@ namespace Chicane
         }
 
         inVisit(inNode);
+
         for (Grid::Component* child : inNode->getChildren())
         {
             visitLogical(child, inVisit);
@@ -2339,12 +2440,14 @@ namespace Chicane
                 [&](Grid::Component* node)
                 {
                     Grid::Viewport* viewport = dynamic_cast<Grid::Viewport*>(node);
+
                     if (!viewport || size.x > 0)
                     {
                         return;
                     }
 
                     const String target = viewport->target.trim();
+
                     if (!target.isEmpty() && !target.equals(Grid::Viewport::DEFAULT_TARGET))
                     {
                         return;
@@ -2352,6 +2455,7 @@ namespace Chicane
 
                     const Vec2 sizePx     = viewport->getSize();
                     const Vec2 positionPx = viewport->getDrawPosition();
+
                     if (sizePx.x < 1.0f || sizePx.y < 1.0f)
                     {
                         return;
@@ -2361,6 +2465,7 @@ namespace Chicane
                         static_cast<std::uint32_t>(std::max(0.0f, std::round(positionPx.x))),
                         static_cast<std::uint32_t>(std::max(0.0f, std::round(positionPx.y)))
                     };
+
                     size = {
                         static_cast<std::uint32_t>(std::max(1.0f, std::round(sizePx.x))),
                         static_cast<std::uint32_t>(std::max(1.0f, std::round(sizePx.y)))
@@ -2368,11 +2473,13 @@ namespace Chicane
                 }
             );
         }
-        else if (inView)
+
+        if (inView && !inView->hasChildren())
         {
             const Grid::Document& document = inView->document();
             const Grid::Frame&    frame    = inView->frame();
             Grid::NodeId          screen   = Grid::InvalidNode;
+
             for (Grid::NodeId id = 1; id < frame.size(); ++id)
             {
                 if (!frame.alive(id) || !document.tag[id].equals("Viewport"))
@@ -2381,9 +2488,11 @@ namespace Chicane
                 }
 
                 String target = document.attr(id, "target").trim();
+
                 if (target.isEmpty() || target.equals("Screen"))
                 {
                     screen = id;
+
                     break;
                 }
             }
@@ -2391,12 +2500,14 @@ namespace Chicane
             if (screen != Grid::InvalidNode && screen < frame.box.size())
             {
                 const Grid::Box& box = frame.box[screen];
+
                 if (box.w >= 1.0f && box.h >= 1.0f)
                 {
                     position = {
                         static_cast<std::uint32_t>(std::max(0.0f, std::round(box.x))),
                         static_cast<std::uint32_t>(std::max(0.0f, std::round(box.y)))
                     };
+
                     size = {
                         static_cast<std::uint32_t>(std::max(1.0f, std::round(box.w))),
                         static_cast<std::uint32_t>(std::max(1.0f, std::round(box.h)))
@@ -2427,12 +2538,14 @@ namespace Chicane
                 [&](Grid::Component* node)
                 {
                     Grid::Viewport* viewport = dynamic_cast<Grid::Viewport*>(node);
+
                     if (!viewport)
                     {
                         return;
                     }
 
                     String target = viewport->target.trim();
+
                     if (target.isEmpty())
                     {
                         target = Grid::Viewport::DEFAULT_TARGET;
@@ -2451,6 +2564,7 @@ namespace Chicane
 
         const Grid::Document& document = inView->document();
         const Grid::Frame&    frame    = inView->frame();
+
         for (Grid::NodeId id = 1; id < frame.size(); ++id)
         {
             if (!frame.alive(id) || !document.tag[id].equals("Viewport"))
@@ -2460,6 +2574,7 @@ namespace Chicane
 
             const Grid::Box& box    = frame.box[id];
             String           target = document.attr(id, "target");
+
             if (target.isEmpty())
             {
                 target = "Screen";
@@ -2489,9 +2604,11 @@ namespace Chicane
         const std::size_t index = ioWriteIndex.load(std::memory_order_relaxed);
 
         Renderer::DrawPoly2DCommand& command = ioBuffers.at(index);
+
         command.clear();
 
         const Vec2 viewSize = inView->getSize();
+
         appendGridFills(command, viewSize, inView.get());
 
         ioReadIndex.store(index, std::memory_order_release);
@@ -2501,6 +2618,7 @@ namespace Chicane
     void Instance::snapshotViewTargets()
     {
         std::map<String, std::pair<std::uint32_t, std::uint32_t>> sizes;
+
         collectViewportSizes(getView(), sizes);
         applyViewTargetSizes(sizes);
     }
@@ -2509,9 +2627,11 @@ namespace Chicane
     {
         const std::shared_ptr<const InstanceViewTargetMap> current = std::atomic_load(&m_grid.viewTargets);
         InstanceViewTargetMap                              next    = *current;
+
         for (auto& [name, binding] : next)
         {
             const auto found = inSizes.find(name);
+
             if (found == inSizes.end())
             {
                 continue;
@@ -2519,6 +2639,7 @@ namespace Chicane
 
             binding.width  = std::min(found->second.first, Renderer::VIEW_TARGET_EXTENT_MAX);
             binding.height = std::min(found->second.second, Renderer::VIEW_TARGET_EXTENT_MAX);
+
             if (binding.view && binding.width > 0 && binding.height > 0)
             {
                 binding.view->onResize({binding.width, binding.height});

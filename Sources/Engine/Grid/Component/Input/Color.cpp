@@ -69,6 +69,7 @@ namespace Chicane
             }
 
             outH *= 60.0f;
+
             if (outH < 0.0f)
             {
                 outH += 360.0f;
@@ -141,6 +142,7 @@ namespace Chicane
         static float wheelHue(float inDx, float inDy)
         {
             float hue = std::atan2(inDx, -inDy) * Math::RAD_TO_DEG;
+
             if (hue < 0.0f)
             {
                 hue += 360.0f;
@@ -187,6 +189,7 @@ namespace Chicane
             }
 
             outH *= 60.0f;
+
             if (outH < 0.0f)
             {
                 outH += 360.0f;
@@ -196,6 +199,7 @@ namespace Chicane
         static float hueToRgb(float inP, float inQ, float inT)
         {
             float t = inT;
+
             if (t < 0.0f)
             {
                 t += 1.0f;
@@ -299,9 +303,11 @@ namespace Chicane
                 if (bIsOpen && inEvent.data)
                 {
                     const Input::MouseButtonEvent event = *static_cast<Input::MouseButtonEvent*>(inEvent.data);
+
                     if (event.button == Input::MouseButton::Left)
                     {
                         Component* hit = hasRoot() ? getRoot()->getHitAt(event.location) : nullptr;
+
                         if (!containsNode(hit))
                         {
                             close();
@@ -320,6 +326,7 @@ namespace Chicane
                 }
 
                 const Input::MouseButtonEvent event = *static_cast<Input::MouseButtonEvent*>(inEvent.data);
+
                 if (event.button != Input::MouseButton::Left)
                 {
                     return false;
@@ -352,6 +359,7 @@ namespace Chicane
                 }
 
                 const Input::MouseMotionEvent event = *static_cast<Input::MouseMotionEvent*>(inEvent.data);
+
                 if (has(m_flags, InputColorFlags::PickingWheel))
                 {
                     pickWheelAt(event.location);
@@ -405,6 +413,7 @@ namespace Chicane
 
             bIsOpen   = true;
             openState = "open";
+
             refreshStyleSubtree();
             setEscapesOverflow(true);
         }
@@ -423,6 +432,7 @@ namespace Chicane
 
             bIsOpen   = false;
             openState = "closed";
+
             refreshStyleSubtree();
             setEscapesOverflow(false);
         }
@@ -430,9 +440,10 @@ namespace Chicane
         void InputColor::commitHex()
         {
             const String      trimmed   = hex.trim();
-            const bool        bHasAlpha = trimmed.startsWith("#") && trimmed.size() == 9;
+            const bool        bHasAlpha = trimmed.startsWith(Color::HEX_KEYWORD) && trimmed.size() == 9;
             const Color::Rgba parsed    = Color::toRgba(hex);
             const float       a         = bHasAlpha ? parsed.a / 255.0f : alphaUnit;
+
             syncFromRgb(parsed.r / 255.0f, parsed.g / 255.0f, parsed.b / 255.0f, a);
             applyToBinding();
             emitInput();
@@ -443,12 +454,15 @@ namespace Chicane
             float r = 0.0f;
             float g = 0.0f;
             float b = 0.0f;
+
             hslToRgb(hue, saturation / 100.0f, lightness / 100.0f, r, g, b);
 
             float hsvH = 0.0f;
             float hsvS = 0.0f;
             float hsvV = 0.0f;
+
             rgbToHsv(r, g, b, hsvH, hsvS, hsvV);
+
             brightness = hsvV * 100.0f;
 
             applyRgb(r, g, b, alphaUnit);
@@ -461,12 +475,15 @@ namespace Chicane
             float r = 0.0f;
             float g = 0.0f;
             float b = 0.0f;
+
             hsvToRgb(hue, saturation / 100.0f, brightness / 100.0f, r, g, b);
 
             float hslH = 0.0f;
             float hslS = 0.0f;
             float hslL = 0.0f;
+
             rgbToHsl(r, g, b, hslH, hslS, hslL);
+
             lightness = hslL * 100.0f;
 
             applyRgb(r, g, b, alphaUnit);
@@ -497,6 +514,7 @@ namespace Chicane
             }
 
             model = "RGB";
+
             commitModel();
         }
 
@@ -508,6 +526,7 @@ namespace Chicane
             }
 
             model = "RGBA";
+
             commitModel();
         }
 
@@ -519,6 +538,7 @@ namespace Chicane
             }
 
             model = "HSV";
+
             commitModel();
         }
 
@@ -530,6 +550,7 @@ namespace Chicane
             }
 
             const Color::Rgba parsed = Color::toRgba(inHex);
+
             syncFromRgb(parsed.r / 255.0f, parsed.g / 255.0f, parsed.b / 255.0f, alphaUnit);
             applyToBinding();
             emitInput();
@@ -570,12 +591,14 @@ namespace Chicane
         void InputColor::refreshFromBinding()
         {
             const String raw = getAttribute(VALUE_ATTRIBUTE_NAME);
+
             if (raw.isEmpty() || !isReference(raw))
             {
                 return;
             }
 
             const String id = raw.getBetween(REFERENCE_VALUE_OPENING, REFERENCE_VALUE_CLOSING).trim();
+
             if (id.isEmpty())
             {
                 return;
@@ -584,6 +607,7 @@ namespace Chicane
             for (Component* node = getParent(); node != nullptr; node = node->getParent())
             {
                 const ReflectionFieldAccessor accessor = node->getField(id);
+
                 if (accessor.isValid())
                 {
                     const void* instance =
@@ -607,6 +631,7 @@ namespace Chicane
                     {
                         const String      value  = text->isEmpty() ? String("#FFFFFF") : *text;
                         const Color::Rgba parsed = Color::toRgba(value);
+
                         syncFromRgb(parsed.r / 255.0f, parsed.g / 255.0f, parsed.b / 255.0f, parsed.a / 255.0f);
 
                         return;
@@ -623,12 +648,14 @@ namespace Chicane
         void InputColor::applyToBinding()
         {
             const String raw = getAttribute(VALUE_ATTRIBUTE_NAME);
+
             if (!isReference(raw) || !hasParent())
             {
                 return;
             }
 
             const String id = raw.getBetween(REFERENCE_VALUE_OPENING, REFERENCE_VALUE_CLOSING).trim();
+
             if (id.isEmpty())
             {
                 return;
@@ -639,6 +666,7 @@ namespace Chicane
             for (Component* node = getParent(); node != nullptr; node = node->getParent())
             {
                 const ReflectionFieldAccessor accessor = node->getField(id);
+
                 if (accessor.isValid())
                 {
                     void* instance = accessor.boundInstance != nullptr ? const_cast<void*>(accessor.boundInstance)
@@ -707,11 +735,13 @@ namespace Chicane
             float hslH = 0.0f;
             float hslS = 0.0f;
             float hslL = 0.0f;
+
             rgbToHsl(r, g, b, hslH, hslS, hslL);
 
             float hsvH = 0.0f;
             float hsvS = 0.0f;
             float hsvV = 0.0f;
+
             rgbToHsv(r, g, b, hsvH, hsvS, hsvV);
 
             if ((bIsHsv ? hsvS : hslS) > Math::EPSILON)
@@ -731,19 +761,25 @@ namespace Chicane
             float vividR = 0.0f;
             float vividG = 0.0f;
             float vividB = 0.0f;
+
             hslToRgb(hue, 1.0f, 0.5f, vividR, vividG, vividB);
+
             vividHex = toHexRgb(toByte(vividR), toByte(vividG), toByte(vividB));
 
             float grayR = 0.0f;
             float grayG = 0.0f;
             float grayB = 0.0f;
+
             hslToRgb(hue, 0.0f, bIsHsv ? brightness / 100.0f : lightness / 100.0f, grayR, grayG, grayB);
+
             grayHex = toHexRgb(toByte(grayR), toByte(grayG), toByte(grayB));
 
             float toneR = 0.0f;
             float toneG = 0.0f;
             float toneB = 0.0f;
+
             hslToRgb(hue, saturation / 100.0f, 0.5f, toneR, toneG, toneB);
+
             toneHex = toHexRgb(toByte(toneR), toByte(toneG), toByte(toneB));
         }
 
@@ -812,6 +848,7 @@ namespace Chicane
         bool InputColor::pickWheelAt(const Vec2& inLocation)
         {
             Component* wheel = findChildId("colorWheel");
+
             if (!wheel || !wheel->isDisplayable())
             {
                 return false;
@@ -821,6 +858,7 @@ namespace Chicane
             const float    width  = box.right - box.left;
             const float    height = box.bottom - box.top;
             const float    radius = std::min(width, height) * 0.5f;
+
             if (radius <= 1.0f)
             {
                 return false;
@@ -829,6 +867,7 @@ namespace Chicane
             const float dx   = inLocation.x - (box.left + width * 0.5f);
             const float dy   = inLocation.y - (box.top + height * 0.5f);
             const float dist = std::sqrt(dx * dx + dy * dy);
+
             if (!has(m_flags, InputColorFlags::PickingWheel) && dist > radius)
             {
                 return false;
@@ -846,6 +885,7 @@ namespace Chicane
         bool InputColor::pickValueAt(const Vec2& inLocation)
         {
             Component* bar = findChildId("colorValue");
+
             if (!bar || !bar->isDisplayable())
             {
                 return false;
@@ -853,6 +893,7 @@ namespace Chicane
 
             const Bounds2D box    = bar->getDrawBounds();
             const float    height = box.bottom - box.top;
+
             if (height <= 1.0f)
             {
                 return false;
@@ -865,6 +906,7 @@ namespace Chicane
 
             const float t = std::clamp((inLocation.y - box.top) / height, 0.0f, 1.0f);
             brightness    = (1.0f - t) * 100.0f;
+
             commitHsv();
             refreshStyleSubtree();
 

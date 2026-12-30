@@ -35,6 +35,7 @@ namespace Chicane
         void Channel::setScenePush(void* inInstance, Push inPush)
         {
             std::lock_guard<std::mutex> lock(scenePushMutex());
+
             if (!inInstance || !inPush)
             {
                 scenePushes().erase(inInstance);
@@ -51,6 +52,7 @@ namespace Chicane
             {
                 std::lock_guard<std::mutex> lock(scenePushMutex());
                 const auto                  found = scenePushes().find(inInstance);
+
                 if (found == scenePushes().end())
                 {
                     return;

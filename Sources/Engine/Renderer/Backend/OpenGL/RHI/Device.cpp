@@ -35,6 +35,7 @@ namespace Chicane
         static std::string toBlockName(const std::string& inInstance)
         {
             const std::size_t separator = inInstance.find_last_of('_');
+
             if (separator == std::string::npos || separator + 1 >= inInstance.size())
             {
                 return inInstance + "_block";
@@ -59,6 +60,7 @@ namespace Chicane
             {
                 const std::size_t nameStart = cursor + keyword.size();
                 const std::size_t nameEnd   = inSource.find_first_of(" \t\r\n{", nameStart);
+
                 if (nameEnd == std::string::npos)
                 {
                     break;
@@ -66,9 +68,11 @@ namespace Chicane
 
                 const std::size_t bodyStart = inSource.find_first_not_of(" \t\r\n", nameEnd);
                 const std::string name      = inSource.substr(nameStart, nameEnd - nameStart);
+
                 if (!isIdentifier(name) || bodyStart == std::string::npos || inSource[bodyStart] != '{')
                 {
                     cursor = nameEnd;
+
                     continue;
                 }
 
@@ -77,25 +81,31 @@ namespace Chicane
                 do
                 {
                     depth += inSource[index] == '{' ? 1 : (inSource[index] == '}' ? -1 : 0);
+
                     index++;
                 } while (depth > 0 && index < inSource.size());
 
                 const std::size_t instanceStart = inSource.find_first_not_of(" \t\r\n", index);
                 const std::size_t instanceEnd   = inSource.find_first_of(" \t\r\n;[", instanceStart);
+
                 if (instanceStart == std::string::npos || instanceEnd == std::string::npos)
                 {
                     break;
                 }
 
                 const std::string instance = inSource.substr(instanceStart, instanceEnd - instanceStart);
+
                 if (!isIdentifier(instance))
                 {
                     cursor = nameEnd;
+
                     continue;
                 }
 
                 const std::string block = toBlockName(instance);
+
                 inSource.replace(nameStart, name.size(), block);
+
                 cursor = nameStart + block.size();
             }
 
@@ -114,14 +124,17 @@ namespace Chicane
             Renderer::OpenGLRHIBufferData* data = new OpenGLRHIBufferData();
             data->size                          = inCreateInfo.size;
             data->usage                         = inCreateInfo.usage;
+
             glCreateBuffers(1, &data->id);
             glNamedBufferData(data->id, static_cast<GLsizeiptr>(inCreateInfo.size), nullptr, GL_DYNAMIC_DRAW);
+
             return {data};
         }
 
         void OpenGLRHIDevice::destroyBuffer(RHI::Buffer inBuffer)
         {
             Renderer::OpenGLRHIBufferData* data = static_cast<OpenGLRHIBufferData*>(inBuffer.handle);
+
             if (!data)
             {
                 return;
@@ -131,6 +144,7 @@ namespace Chicane
             {
                 glDeleteBuffers(1, &data->id);
             }
+
             delete data;
         }
 
@@ -139,6 +153,7 @@ namespace Chicane
         )
         {
             Renderer::OpenGLRHIBufferData* data = static_cast<OpenGLRHIBufferData*>(inBuffer.handle);
+
             if (!data || !inData)
             {
                 return;
@@ -148,8 +163,10 @@ namespace Chicane
             {
                 const std::size_t newSize = std::max(inOffset + inSize, data->size * 2);
                 GLuint            grown   = 0;
+
                 glCreateBuffers(1, &grown);
                 glNamedBufferData(grown, static_cast<GLsizeiptr>(newSize), nullptr, GL_DYNAMIC_DRAW);
+
                 if (data->id && data->size > 0)
                 {
                     glCopyNamedBufferSubData(data->id, grown, 0, 0, static_cast<GLsizeiptr>(data->size));
@@ -159,6 +176,7 @@ namespace Chicane
                 {
                     glDeleteBuffers(1, &data->id);
                 }
+
                 data->id   = grown;
                 data->size = newSize;
             }
@@ -172,6 +190,7 @@ namespace Chicane
             {
                 return inFormat == RHI::ImageFormat::Depth24Stencil8 ? GL_DEPTH24_STENCIL8 : GL_DEPTH_COMPONENT32F;
             }
+
             return inFormat == RHI::ImageFormat::RGBA16F ? GL_RGBA16F : GL_RGBA8;
         }
 
@@ -229,18 +248,23 @@ namespace Chicane
             }
 
             glCreateFramebuffers(1, &data->fbo);
+
             if (inCreateInfo.kind == RHI::ImageKind::Color2D)
             {
                 glNamedFramebufferTexture(data->fbo, GL_COLOR_ATTACHMENT0, data->texture, 0);
+
                 const GLenum buffer = GL_COLOR_ATTACHMENT0;
+
                 glNamedFramebufferDrawBuffers(data->fbo, 1, &buffer);
             }
+
             return {data};
         }
 
         void OpenGLRHIDevice::destroyImage(RHI::Image inImage)
         {
             Renderer::OpenGLRHIImageData* data = static_cast<OpenGLRHIImageData*>(inImage.handle);
+
             if (!data)
             {
                 return;
@@ -258,6 +282,7 @@ namespace Chicane
                     glDeleteTextures(1, &data->texture);
                 }
             }
+
             delete data;
         }
 
@@ -266,10 +291,12 @@ namespace Chicane
         )
         {
             Renderer::OpenGLRHIImageData* data = static_cast<OpenGLRHIImageData*>(inImage.handle);
+
             if (!data || !inData)
             {
                 return;
             }
+
             const GLenum type      = data->format == RHI::ImageFormat::RGBA16F ? GL_HALF_FLOAT : GL_UNSIGNED_BYTE;
             const bool   bKindCube = static_cast<bool>(data->kind == RHI::ImageKind::Cube);
 
@@ -299,6 +326,7 @@ namespace Chicane
         void OpenGLRHIDevice::generateMips(RHI::Image inImage)
         {
             Renderer::OpenGLRHIImageData* data = static_cast<OpenGLRHIImageData*>(inImage.handle);
+
             if (data)
             {
                 glGenerateTextureMipmap(data->texture);
@@ -314,8 +342,11 @@ namespace Chicane
             data->layer                          = inLayer;
             data->kind                           = RHI::ImageKind::Depth2D;
             data->fbo                            = 0;
+
             glCreateFramebuffers(1, &data->fbo);
+
             data->texture = source->texture;
+
             return {data};
         }
 
@@ -349,6 +380,7 @@ namespace Chicane
         void OpenGLRHIDevice::updateBindGroup(RHI::BindGroup inGroup, const std::vector<RHI::BindResource>& inResources)
         {
             Renderer::OpenGLRHIGroupData* data = static_cast<OpenGLRHIGroupData*>(inGroup.handle);
+
             if (data)
             {
                 data->resources = inResources;
@@ -365,45 +397,61 @@ namespace Chicane
             auto compile = [](GLenum type, const String& path)
             {
                 const std::vector<char> code = FileSystem::read(path);
+
                 if (code.empty())
                 {
                     throw std::runtime_error("Failed to load shader");
                 }
+
                 const std::string patched = renameStorageBlocks(std::string(code.begin(), code.end()));
                 GLuint            shader  = glCreateShader(type);
                 const GLchar*     source  = patched.c_str();
                 const GLint       length  = static_cast<GLint>(patched.size());
+
                 glShaderSource(shader, 1, &source, &length);
                 glCompileShader(shader);
+
                 GLint result = GL_FALSE;
+
                 glGetShaderiv(shader, GL_COMPILE_STATUS, &result);
+
                 if (!result)
                 {
                     GLint logSize = 0;
+
                     glGetShaderiv(shader, GL_INFO_LOG_LENGTH, &logSize);
                     std::string log(std::max(logSize, 1), '\0');
+
                     glGetShaderInfoLog(shader, logSize, nullptr, log.data());
                     glDeleteShader(shader);
                     throw std::runtime_error(
                         "Failed to compile shader " + path.toStandard() + ": " + log + "\n" + patched
                     );
                 }
+
                 return shader;
             };
 
             GLuint       vertex   = compile(GL_VERTEX_SHADER, inVertex);
             GLuint       fragment = 0;
             const GLuint program  = glCreateProgram();
+
             glAttachShader(program, vertex);
+
             if (!inFragment.isEmpty())
             {
                 fragment = compile(GL_FRAGMENT_SHADER, inFragment);
+
                 glAttachShader(program, fragment);
             }
+
             glLinkProgram(program);
+
             GLint result = GL_FALSE;
+
             glGetProgramiv(program, GL_LINK_STATUS, &result);
             glDeleteShader(vertex);
+
             if (fragment)
             {
                 glDeleteShader(fragment);
@@ -412,12 +460,15 @@ namespace Chicane
             if (!result)
             {
                 GLint logSize = 0;
+
                 glGetProgramiv(program, GL_INFO_LOG_LENGTH, &logSize);
                 std::string log(std::max(logSize, 1), '\0');
+
                 glGetProgramInfoLog(program, logSize, nullptr, log.data());
                 glDeleteProgram(program);
                 throw std::runtime_error("Failed link shader program " + inVertex.toStandard() + ": " + log);
             }
+
             return program;
         }
 
@@ -430,31 +481,39 @@ namespace Chicane
                 inCreateInfo.fragmentPath.isEmpty() ? String()
                                                                             : shaderPath(inCreateInfo.fragmentPath, ShaderType::Fragment)
             );
+
             glCreateVertexArrays(1, &data->vao);
+
             for (const RHI::VertexAttribute& attribute : inCreateInfo.vertexAttributes)
             {
                 GLint size = attribute.format == RHI::VertexFormat::Float2
                                  ? 2
                                  : (attribute.format == RHI::VertexFormat::Float4 ? 4 : 3);
+
                 glEnableVertexArrayAttrib(data->vao, attribute.location);
                 glVertexArrayAttribFormat(data->vao, attribute.location, size, GL_FLOAT, GL_FALSE, attribute.offset);
                 glVertexArrayAttribBinding(data->vao, attribute.location, 0);
             }
+
             glCreateBuffers(1, &data->pushUbo);
             glNamedBufferData(data->pushUbo, 256, nullptr, GL_DYNAMIC_DRAW);
+
             return {data};
         }
 
         void OpenGLRHIDevice::destroyPipeline(RHI::Pipeline inPipeline)
         {
             Renderer::OpenGLRHIPipelineData* data = static_cast<OpenGLRHIPipelineData*>(inPipeline.handle);
+
             if (!data)
             {
                 return;
             }
+
             glDeleteProgram(data->program);
             glDeleteVertexArrays(1, &data->vao);
             glDeleteBuffers(1, &data->pushUbo);
+
             delete data;
         }
 
@@ -495,6 +554,7 @@ namespace Chicane
             data->width                        = inWidth;
             data->height                       = inHeight;
             data->bIsOwned                     = false;
+
             return {data};
         }
 
@@ -505,6 +565,7 @@ namespace Chicane
             data->size                          = inSize;
             data->usage                         = inUsage;
             data->bIsOwned                      = false;
+
             return {data};
         }
 

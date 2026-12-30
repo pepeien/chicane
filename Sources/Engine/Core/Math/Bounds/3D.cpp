@@ -125,6 +125,7 @@ namespace Chicane
             float inv = 1.0f / directions[axis];
             float t1  = (mins[axis] - origins[axis]) * inv;
             float t2  = (maxs[axis] - origins[axis]) * inv;
+
             if (t1 > t2)
             {
                 std::swap(t1, t2);
@@ -132,6 +133,7 @@ namespace Chicane
 
             tMin = std::max(tMin, t1);
             tMax = std::min(tMax, t2);
+
             if (tMin > tMax)
             {
                 return false;

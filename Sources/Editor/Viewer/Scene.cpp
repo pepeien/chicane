@@ -59,6 +59,7 @@ namespace Editor
     {
         spawnLights();
         spawnCharacter();
+
         for (Character* character : getActors<Character>())
         {
             if (!character)
@@ -68,9 +69,11 @@ namespace Editor
 
             character->setId(Chicane::PreviewService::CAMERA_ID);
         }
+
         spawnGizmo();
 
         Chicane::PreviewService& preview = Chicane::PreviewService::sInstance();
+
         preview.openStage(*this);
         preview.notify(*this, Chicane::Box::AssetType::Undefined);
         frameCamera();
@@ -81,12 +84,14 @@ namespace Editor
         if (!ownsObjects())
         {
             const Chicane::FileSystem::Path mesh = inMesh;
+
             runOnOwner([this, mesh]() { setAsset(mesh); });
 
             return;
         }
 
         Chicane::PreviewService& preview = Chicane::PreviewService::sInstance();
+
         if (preview.getAsset() == inMesh)
         {
             return;
@@ -105,6 +110,7 @@ namespace Editor
         }
 
         const Chicane::Box::AssetType type = Chicane::Box::getTypeFromExtension(inMesh);
+
         if (type == Chicane::Box::AssetType::Mesh)
         {
             preview.clear(*this);
@@ -133,12 +139,14 @@ namespace Editor
         if (!ownsObjects())
         {
             const Chicane::String shape = inShape;
+
             runOnOwner([this, shape]() { setPreviewShape(shape); });
 
             return;
         }
 
         const Chicane::String next = inShape.isEmpty() ? PREVIEW_SHAPE_SHADER_BALL : inShape;
+
         if (m_previewShape.equals(next))
         {
             return;
@@ -147,6 +155,7 @@ namespace Editor
         m_previewShape = next;
 
         Chicane::PreviewService& preview = Chicane::PreviewService::sInstance();
+
         if (preview.getAsset().isEmpty())
         {
             return;
@@ -158,6 +167,7 @@ namespace Editor
         }
 
         const Chicane::FileSystem::Path current = preview.getAsset();
+
         setAsset({});
         setAsset(current);
     }
@@ -202,6 +212,7 @@ namespace Editor
     void ViewerScene::commitGroups()
     {
         const Chicane::FileSystem::Path& asset = Chicane::PreviewService::sInstance().getAsset();
+
         if (asset.isEmpty() || !Chicane::FileSystem::exists(asset))
         {
             return;
@@ -213,6 +224,7 @@ namespace Editor
         }
 
         Chicane::Box::Mesh mesh(asset);
+
         for (Chicane::Actor* actor : m_groups)
         {
             if (!actor)
@@ -228,6 +240,7 @@ namespace Editor
                 }
 
                 Chicane::Transform transform;
+
                 transform.setTranslation(actor->getAbsoluteTranslation());
                 transform.setRotation(actor->getAbsoluteRotation());
                 transform.setScale(actor->getAbsoluteScale());
@@ -262,6 +275,7 @@ namespace Editor
         Chicane::Box::Mesh       mesh(inMesh);
 
         std::size_t groupCount = 0;
+
         for (const Chicane::Box::MeshGroup& group : mesh.getGroups())
         {
             if (group.isValid())
@@ -273,6 +287,7 @@ namespace Editor
         if (mesh.hasSkeleton() || groupCount > 32)
         {
             Chicane::Actor* actor = preview.spawnMeshActor(*this, inMesh, mesh.getId());
+
             appendOutline(actor, mesh.getGroups(), true);
 
             return;
@@ -286,12 +301,14 @@ namespace Editor
             }
 
             const Chicane::FileSystem::Path slice = preview.writeGroupMesh(mesh, group, inMesh);
+
             if (slice.isEmpty())
             {
                 continue;
             }
 
             Chicane::Actor* actor = preview.spawnMeshActor(*this, slice, group.getId());
+
             actor->setAbsolute(group.getTransform());
             appendOutline(actor, {group}, false);
         }
@@ -305,6 +322,7 @@ namespace Editor
     void ViewerScene::frameCamera()
     {
         Character* character = nullptr;
+
         for (Character* candidate : getActors<Character>())
         {
             if (!candidate || !candidate->getId().equals(Chicane::PreviewService::CAMERA_ID))
@@ -334,6 +352,7 @@ namespace Editor
             }
 
             const Chicane::Vec3 size = actor->getBounds().getSize();
+
             if (size.dot(size) <= Chicane::Box::AssetPreview::EXTENT_EPSILON)
             {
                 continue;
@@ -342,6 +361,7 @@ namespace Editor
             const Chicane::Vec3 half = size * 0.5f;
             const Chicane::Vec3 low  = actor->getCenter() - half;
             const Chicane::Vec3 high = actor->getCenter() + half;
+
             if (!bHasBounds)
             {
                 minPosition = low;
@@ -360,9 +380,11 @@ namespace Editor
 
         float fov    = 45.0f;
         float aspect = 1.0f;
+
         for (Chicane::Object* attachment : character->getAttachments())
         {
             Chicane::CCamera* camera = dynamic_cast<Chicane::CCamera*>(attachment);
+
             if (!camera)
             {
                 continue;
@@ -370,6 +392,7 @@ namespace Editor
 
             fov    = camera->getFieldOfView();
             aspect = camera->getAspectRatio();
+
             if (aspect <= 0.0f)
             {
                 aspect = 1.0f;
@@ -405,15 +428,19 @@ namespace Editor
             }
 
             Chicane::Object* materialParent = inParent;
+
             if (bInHasGroups)
             {
                 Chicane::Component* node = createComponent<Chicane::Component>();
+
                 node->setId(uniqueLabel(group.getId()));
                 node->attachTo(inParent);
+
                 materialParent = node;
             }
 
             Chicane::String label = "Material";
+
             if (!group.getMaterial().getReference().isEmpty())
             {
                 label = group.getMaterial().getReference();
@@ -425,6 +452,7 @@ namespace Editor
             }
 
             Chicane::Component* slot = createComponent<Chicane::Component>();
+
             slot->setId(uniqueLabel(label));
             slot->attachTo(materialParent);
         }
@@ -441,6 +469,7 @@ namespace Editor
         while (true)
         {
             const Chicane::String candidate = Chicane::String::sSprint("%s %u", inBase.toChar(), index);
+
             if (!hasObject(candidate))
             {
                 return candidate;

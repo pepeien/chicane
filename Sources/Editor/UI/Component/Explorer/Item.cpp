@@ -122,6 +122,7 @@ namespace Editor
         itemPath     = nextPath;
         kind         = (inItem && inItem->type == Chicane::FileSystem::ItemType::Folder) ? ExplorerItemKind::Folder
                                                                                          : ExplorerItemKind::File;
+
         style.display.setRaw(Chicane::Grid::Style::DISPLAY_TYPE_FLEX);
 
         refreshState();
@@ -157,6 +158,7 @@ namespace Editor
         itemName     = Chicane::String::sEmpty();
         itemPath     = Chicane::String::sEmpty();
         kind         = ExplorerItemKind::File;
+
         style.display.setRaw(Chicane::Grid::Style::DISPLAY_TYPE_NONE);
 
         refreshState();
@@ -179,6 +181,7 @@ namespace Editor
         if (!inSource.itemPath.isEmpty())
         {
             ioStorage.path = Chicane::FileSystem::Path(inSource.itemPath);
+
             if (ioStorage.type == Chicane::FileSystem::ItemType::File)
             {
                 ioStorage.extension = ioStorage.path.extension().toString();
@@ -186,7 +189,9 @@ namespace Editor
         }
 
         m_bIsGhost = true;
+
         setEscapesOverflow(true);
+
         m_item       = &ioStorage;
         m_boundIndex = -2;
         m_slot       = Chicane::Vec2::sZero();
@@ -212,6 +217,7 @@ namespace Editor
         }
 
         m_pointer = inPointer;
+
         setPosition(m_pointer.x - m_grab.x, m_pointer.y - m_grab.y);
         addCursor(style.insetLeft(), style.insetTop());
         markPaintDirty();
@@ -223,7 +229,9 @@ namespace Editor
         const bool bNeedsRestyle = m_bIsGhost || ghostClass.equals("ghost");
 
         m_bIsGhost = false;
+
         setEscapesOverflow(false);
+
         m_item       = nullptr;
         m_boundIndex = -1;
         m_grab       = Chicane::Vec2::sZero();
@@ -289,7 +297,9 @@ namespace Editor
         if (m_bIsGhost)
         {
             const ExplorerItemKind previousKind = kind;
+
             refreshState();
+
             if (previousKind != kind)
             {
                 restyleChildren();
@@ -314,6 +324,7 @@ namespace Editor
 
         const ExplorerItemKind previousKind = kind;
         const Chicane::String  previous     = selectionState;
+
         refreshState();
 
         if (previousKind != kind || !previous.equals(selectionState))
@@ -343,6 +354,7 @@ namespace Editor
         }
 
         Explorer* explorer = findExplorer();
+
         if (explorer)
         {
             explorer->endItemDrag();
@@ -379,6 +391,7 @@ namespace Editor
 
         const Chicane::Grid::Component* parent      = getParent();
         const Chicane::Grid::Style&     parentStyle = parent->getStyle();
+
         setPosition(
             parent->getPosition().x + parentStyle.insetLeft() + m_slot.x,
             parent->getPosition().y + parentStyle.insetTop() + m_slot.y
@@ -398,6 +411,7 @@ namespace Editor
             }
 
             const Chicane::String nextPath = m_item->path.lexicallyNormal().toString();
+
             if (!itemPath.equals(nextPath))
             {
                 itemPath = nextPath;
@@ -406,6 +420,7 @@ namespace Editor
             const ExplorerItemKind nextKind = m_item->type == Chicane::FileSystem::ItemType::Folder
                                                   ? ExplorerItemKind::Folder
                                                   : ExplorerItemKind::File;
+
             if (kind != nextKind)
             {
                 kind = nextKind;
@@ -427,6 +442,7 @@ namespace Editor
         {
             const Chicane::FileSystem::Path filePath(itemPath);
             const Chicane::Box::AssetType   assetType = Chicane::Box::getTypeFromExtension(filePath);
+
             if (assetType != Chicane::Box::AssetType::Undefined)
             {
                 typeClass = Chicane::toString(assetType).toLower();
@@ -443,6 +459,7 @@ namespace Editor
                     if (const Chicane::Box::AssetPreview* preview = box->findPreview(filePath))
                     {
                         Chicane::Instance& instance = Tool::sInstance().getInstance();
+
                         if (instance.hasRenderer() && instance.getRenderer()->findTexture(preview->textureId()) >
                                                           Chicane::Renderer::Draw::InvalidId)
                         {
@@ -461,6 +478,7 @@ namespace Editor
         }
 
         const Chicane::String selected = parseText("{{ selectedAssetName }}");
+
         if (!selected.isEmpty() && selected.equals(itemName))
         {
             selectionState = "selected";

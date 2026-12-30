@@ -76,7 +76,6 @@ namespace Chicane
             copyRegion.srcOffset = 0;
             copyRegion.dstOffset = 0;
             copyRegion.size      = inAllocationSize;
-
             inCommandBuffer.copyBuffer(instance, inDestination.instance, 1, &copyRegion);
 
             VulkanCommandBufferWorker::endJob(inCommandBuffer, inQueue, "Copy The Buffer");

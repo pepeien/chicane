@@ -38,6 +38,7 @@ namespace Chicane
             std::error_code                       error;
             const std::filesystem::file_time_type time =
                 std::filesystem::last_write_time(inFilePath.toStandard(), error);
+
             if (error)
             {
                 return {};
@@ -84,6 +85,7 @@ namespace Chicane
         const AssetPreview* Engine::touchPreview(const FileSystem::Path& inFilePath)
         {
             const auto found = m_previewStore.entries.find(inFilePath);
+
             if (found == m_previewStore.entries.end() || !found->second.preview)
             {
                 return nullptr;
@@ -97,9 +99,11 @@ namespace Chicane
             }
 
             const auto order = m_previewStore.orderIt.find(inFilePath);
+
             if (order != m_previewStore.orderIt.end())
             {
                 m_previewStore.order.splice(m_previewStore.order.end(), m_previewStore.order, order->second);
+
                 order->second = std::prev(m_previewStore.order.end());
             }
 
@@ -121,6 +125,7 @@ namespace Chicane
                 while (m_previewStore.entries.size() >= AssetPreview::CACHE_LIMIT && !m_previewStore.order.empty())
                 {
                     const FileSystem::Path oldest = m_previewStore.order.front();
+
                     m_previewStore.order.pop_front();
                     m_previewStore.orderIt.erase(oldest);
                     m_previewStore.entries.erase(oldest);
@@ -138,9 +143,11 @@ namespace Chicane
             entry.preview   = std::move(inPreview);
             m_previewStore.entries.insert_or_assign(key, std::move(entry));
             m_previewStore.order.push_back(key);
+
             m_previewStore.orderIt[key] = std::prev(m_previewStore.order.end());
 
             const AssetPreview* preview = m_previewStore.entries.at(key).preview.get();
+
             m_events.preview.next(preview);
 
             return preview;
@@ -162,16 +169,20 @@ namespace Chicane
                 std::lock_guard<std::recursive_mutex> lock(m_cache.writer);
                 std::shared_ptr<const AssetCache>     current = std::atomic_load(&m_cache.assets);
                 auto                                  found   = current->find(inSource);
+
                 if (found == current->end())
                 {
                     const std::shared_ptr<const T> asset = std::make_shared<const T>(inSource);
                     current                              = std::atomic_load(&m_cache.assets);
                     found                                = current->find(inSource);
+
                     if (found == current->end())
                     {
                         const std::shared_ptr<AssetCache> next = std::make_shared<AssetCache>(*current);
+
                         next->emplace(inSource, asset);
                         std::atomic_store(&m_cache.assets, std::shared_ptr<const AssetCache>(next));
+
                         created = asset.get();
                         result  = asset.get();
                     }
@@ -182,6 +193,7 @@ namespace Chicane
                     result = dynamic_cast<const T*>(found->second.get());
                 }
             }
+
             if (created)
             {
                 m_assets.queueNotify(created);
@@ -307,6 +319,7 @@ namespace Chicane
                 if (asset->hasSkeleton())
                 {
                     const Skeleton* skeleton = loadSkeleton(asset->getSkeleton().getSource());
+
                     for (const AnimationTrack& track : asset->getClip().tracks)
                     {
                         if (track.name.isEmpty() || skeleton->hasBone(track.name))
@@ -337,6 +350,7 @@ namespace Chicane
             if (!hasAsset(inFilePath))
             {
                 const Material* asset = addAsset<Material>(inFilePath);
+
                 for (const auto& [map, texture] : asset->getTextures())
                 {
                     loadTexture(texture.getSource());
@@ -365,21 +379,25 @@ namespace Chicane
                 }
 
                 const std::vector<AssetReference>& animations = asset->getAnimations();
+
                 WorkerPool::sParallel(
                     animations.size(),
                     [this, &animations](std::size_t index) { loadAnimation(animations[index].getSource()); }
                 );
 
                 const std::vector<MeshGroup>& groups = asset->getGroups();
+
                 WorkerPool::sParallel(
                     groups.size(),
                     [this, &groups](std::size_t index)
                     {
                         const MeshGroup& group = groups[index];
+
                         if (group.hasMaterial())
                         {
                             loadMaterial(group.getMaterial().getSource());
                         }
+
                         loadModel(group.getModel().getSource());
                     }
                 );
@@ -451,6 +469,7 @@ namespace Chicane
         {
             const std::shared_ptr<const AssetCache> cache = std::atomic_load(&m_cache.assets);
             std::vector<const Asset*>               result;
+
             result.reserve(cache->size());
 
             for (const auto& [path, asset] : *cache)
@@ -494,6 +513,7 @@ namespace Chicane
 
                 const bool bDoesCover =
                     data.isVariable() && inWeight >= data.getWeightMin() && inWeight <= data.getWeightMax();
+
                 const float delta = bDoesCover ? 0.0f : std::fabs(data.getWeight() - inWeight);
 
                 if (!result || delta < bestDelta ||
@@ -618,6 +638,7 @@ namespace Chicane
             CH_TRACER_SCOPE_SLICE("Box", "Engine", "Pump");
 
             std::vector<const Asset*> ready;
+
             m_assets.drain(ready);
 
             for (const Asset* asset : ready)
@@ -646,6 +667,7 @@ namespace Chicane
             try
             {
                 std::unique_ptr<AssetPreview> preview = decodePreview(inFilePath, false);
+
                 if (!preview || !preview->image)
                 {
                     return false;
@@ -675,6 +697,7 @@ namespace Chicane
             }
 
             const FileSystem::Path path = normalizePreviewPath(inFilePath);
+
             if (const AssetPreview* cached = touchPreview(path))
             {
                 return cached;
@@ -701,6 +724,7 @@ namespace Chicane
             }
 
             const FileSystem::Path path = normalizePreviewPath(inFilePath);
+
             if (touchPreview(path))
             {
                 return;
@@ -714,6 +738,7 @@ namespace Chicane
             CH_TRACER_SCOPE_SLICE("Box", "Engine", "Previews");
 
             std::vector<std::unique_ptr<AssetPreview>> ready;
+
             m_previews.drain(ready);
 
             for (std::unique_ptr<AssetPreview>& preview : ready)

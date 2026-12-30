@@ -90,6 +90,7 @@ namespace Chicane
 
             m_variables[inName] = inValue;
         }
+
         const StyleRuleset::List& StyleFile::getRulesets() const
         {
             return m_rulesets;
@@ -124,6 +125,7 @@ namespace Chicane
                         keyframe.properties = inValue.properties;
 
                         StyleKeyframe::List& frames = m_keyframes[name];
+
                         frames.push_back(keyframe);
 
                         std::sort(
@@ -139,6 +141,7 @@ namespace Chicane
             }
 
             bool bWasDuplicateFound = false;
+
             for (StyleRuleset& ruleset : m_rulesets)
             {
                 if (ruleset == inValue)
@@ -155,6 +158,7 @@ namespace Chicane
             }
 
             StyleRuleset ruleset = inValue;
+
             if (ruleset.compiled.empty())
             {
                 ruleset.compileSelectors();
@@ -220,7 +224,7 @@ namespace Chicane
                 outOffset = 1.0f;
             }
 
-            if (last.endsWith("%"))
+            if (last.endsWith(Size::PERCENTAGE_UNIT))
             {
                 const String number = last.substr(0, last.size() - 1).trim();
 
@@ -279,14 +283,14 @@ namespace Chicane
 
                 if (depth == 0 && trimmedStatement.startsWith(Style::VARIABLE_KEYWORD))
                 {
-                    std::vector<String> splittedStatement = trimmedStatement.split(':');
+                    std::vector<String> splittedStatement = trimmedStatement.split(Style::COMMAND_SPERATOR);
 
                     if (splittedStatement.size() >= 2)
                     {
                         String name  = splittedStatement.at(0).trim();
                         String value = splittedStatement.at(1).trim();
 
-                        if (value.endsWith(';'))
+                        if (value.endsWith(Style::COMMAND_ENDING))
                         {
                             name.popFront();
                             value.popBack();
@@ -392,6 +396,7 @@ namespace Chicane
                 for (const String& currentSelector : selector.split(Style::SELECTOR_SEPARATOR_COMMA))
                 {
                     String trimmedSelector = currentSelector.trim();
+
                     if (trimmedSelector.isEmpty())
                     {
                         continue;
@@ -421,16 +426,20 @@ namespace Chicane
                         {
                             String            accumulated = inSelector.trim();
                             const std::size_t split       = accumulated.lastOf(Style::SELECTOR_SEPARATOR_SPACE);
+
                             if (split != String::npos)
                             {
                                 accumulated = accumulated.substr(split + 1).trim();
                             }
 
                             Style::sConsumePseudoClasses(accumulated);
+
                             accumulated = accumulated.trim();
+
                             accumulated.append(suffix);
 
                             resolvedSelector = inSelector;
+
                             resolvedSelector.append(' ');
                             resolvedSelector.append(accumulated);
                         }
@@ -438,6 +447,7 @@ namespace Chicane
                         if (!bParentHasPseudoAndCompoundContinuation)
                         {
                             resolvedSelector = inSelector;
+
                             resolvedSelector.append(suffix);
                         }
                     }
@@ -447,6 +457,7 @@ namespace Chicane
                     if (bSelectorEmpty)
                     {
                         resolvedSelector = inSelector;
+
                         resolvedSelector.append(' ');
                         resolvedSelector.append(trimmedSelector);
                     }
@@ -459,11 +470,13 @@ namespace Chicane
                     resolvedSelector = resolvedSelector.trim();
 
                     StyleRuleset ruleset;
+
                     ruleset.addSelectors(resolvedSelector);
                     ruleset.addProperties(stripNestedRulesets(blockContent));
                     result.push_back(ruleset);
 
                     const StyleRuleset::List inherited = extractRulesets(blockContent, resolvedSelector);
+
                     result.insert(result.end(), inherited.begin(), inherited.end());
                 }
             }
@@ -476,6 +489,7 @@ namespace Chicane
             String result;
 
             std::uint32_t depth = 0;
+
             for (char character : inValue)
             {
                 if (character == Style::RULESET_OPENING)

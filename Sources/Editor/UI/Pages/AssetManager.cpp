@@ -11,6 +11,7 @@ namespace Editor
             : Chicane::Grid::Dock(inNode)
         {
             m_properties.tag = Chicane::Grid::Dock::TAG_ID;
+
             markStyleDirty();
         }
 
@@ -22,6 +23,7 @@ namespace Editor
         void AssetManager::onExplorerFolder(Chicane::String inPath)
         {
             HomeView* view = home();
+
             if (!view)
             {
                 return;
@@ -34,6 +36,7 @@ namespace Editor
         void AssetManager::onExplorerAsset(Chicane::String inName)
         {
             HomeView* view = home();
+
             if (!view)
             {
                 return;

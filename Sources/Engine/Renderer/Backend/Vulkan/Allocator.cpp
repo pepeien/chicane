@@ -44,6 +44,7 @@ namespace Chicane
             for (std::uint32_t heapIndex = 0; heapIndex < properties.memoryHeapCount; heapIndex++)
             {
                 const vk::MemoryHeap& heap = properties.memoryHeaps[heapIndex];
+
                 if (!(heap.flags & vk::MemoryHeapFlagBits::eDeviceLocal))
                 {
                     continue;
@@ -52,15 +53,18 @@ namespace Chicane
                 deviceLocal = std::max(deviceLocal, static_cast<std::size_t>(heap.size));
 
                 bool bHasDeviceOnly = false;
+
                 for (std::uint32_t typeIndex = 0; typeIndex < properties.memoryTypeCount; typeIndex++)
                 {
                     const vk::MemoryType& type = properties.memoryTypes[typeIndex];
+
                     if (type.heapIndex != heapIndex)
                     {
                         continue;
                     }
 
                     const vk::MemoryPropertyFlags flags = type.propertyFlags;
+
                     if ((flags & vk::MemoryPropertyFlagBits::eDeviceLocal) &&
                         !(flags & vk::MemoryPropertyFlagBits::eHostVisible))
                     {
@@ -95,6 +99,7 @@ namespace Chicane
                 VK_MAKE_API_VERSION(0, VULKAN_MAJOR_VERSION, VULKAN_MINOR_VERSION, VULKAN_PATCH_VERSION);
 
             const VkResult result = vmaCreateAllocator(&createInfo, &m_allocator);
+
             if (result != VK_SUCCESS || !m_allocator)
             {
                 throw std::runtime_error("Failed to create the Vulkan memory allocator");
@@ -107,12 +112,14 @@ namespace Chicane
         void VulkanAllocator::destroy()
         {
             destroyBuffer(m_staging);
+
             m_stagingMapped = nullptr;
             m_stagingSize   = 0;
 
             if (m_allocator)
             {
                 vmaDestroyAllocator(m_allocator);
+
                 m_allocator = nullptr;
             }
 
@@ -162,6 +169,7 @@ namespace Chicane
             VmaAllocationInfo info       = {};
             const VkResult    result =
                 vmaCreateBuffer(m_allocator, &bufferInfo, &allocationInfo, &buffer, &allocation, &info);
+
             if (result != VK_SUCCESS)
             {
                 throw std::runtime_error("Failed to create a Vulkan buffer");
@@ -188,6 +196,7 @@ namespace Chicane
             }
 
             vmaDestroyBuffer(inBuffer.vma, static_cast<VkBuffer>(inBuffer.instance), inBuffer.allocation);
+
             inBuffer = {};
         }
 
@@ -235,6 +244,7 @@ namespace Chicane
             VmaAllocationInfo info       = {};
             const VkResult    result =
                 vmaCreateImage(m_allocator, &vkImageInfo, &allocationInfo, &image, &allocation, &info);
+
             if (result != VK_SUCCESS)
             {
                 throw std::runtime_error("Failed to create a Vulkan image");
@@ -259,7 +269,9 @@ namespace Chicane
             }
 
             void* mapped = nullptr;
+
             vmaMapMemory(inBuffer.vma, inBuffer.allocation, &mapped);
+
             inBuffer.mapped = mapped;
 
             return mapped;
@@ -273,6 +285,7 @@ namespace Chicane
             }
 
             vmaUnmapMemory(inBuffer.vma, inBuffer.allocation);
+
             inBuffer.mapped = nullptr;
         }
 
@@ -293,8 +306,8 @@ namespace Chicane
             createInfo.memoryProperties =
                 vk::MemoryPropertyFlagBits::eHostVisible | vk::MemoryPropertyFlagBits::eHostCoherent;
             createInfo.allocator = this;
-
             createBuffer(m_staging, createInfo);
+
             m_stagingMapped = m_staging.mapped;
             m_stagingSize   = size;
         }

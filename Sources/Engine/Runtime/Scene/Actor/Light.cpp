@@ -12,6 +12,7 @@ namespace Chicane
     void ALight::onLoad()
     {
         light = getScene()->createComponent<CLight>();
+
         light->setOrigin(ObjectOrigin::Native);
         light->setId("Light");
         light->attachTo(this);

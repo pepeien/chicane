@@ -46,6 +46,7 @@ namespace Chicane
         static AnimationLoop parseLoop(const String& inValue)
         {
             const String value = inValue.trim();
+
             if (value.equals("Repeat") || value.equals("Loop"))
             {
                 return AnimationLoop::Repeat;
@@ -62,6 +63,7 @@ namespace Chicane
         static Transform readTransform(const XmlNode& inNode)
         {
             Transform transform;
+
             transform.setTranslation(readVec3Attribute(inNode, Animation::TRANSLATION_ATTRIBUTE_NAME, Vec3::sZero()));
             transform.setRotation(readVec3Attribute(inNode, Animation::ROTATION_ATTRIBUTE_NAME, Vec3::sZero()));
             transform.setScale(readVec3Attribute(inNode, Animation::SCALE_ATTRIBUTE_NAME, Vec3::sOne()));
@@ -103,6 +105,7 @@ namespace Chicane
         void Animation::setSkeleton(const FileSystem::Path& inSource)
         {
             AssetReference reference;
+
             reference.setSource(inSource);
             setSkeleton(reference);
         }
@@ -110,6 +113,7 @@ namespace Chicane
         void Animation::setSkeleton(const AssetReference& inValue)
         {
             m_skeleton = inValue;
+
             writeSkeleton();
         }
 
@@ -121,6 +125,7 @@ namespace Chicane
         void Animation::setClip(const AnimationClip& inClip)
         {
             m_clip = inClip;
+
             if (m_clip.name.isEmpty())
             {
                 m_clip.name = getId();
@@ -137,6 +142,7 @@ namespace Chicane
             }
 
             const XmlNode skeletonNode = getXML().getChild(Skeleton::TAG);
+
             if (Xml::isEmpty(skeletonNode))
             {
                 return;
@@ -156,6 +162,7 @@ namespace Chicane
             }
 
             const XmlNode clipNode = getXML().getChild(AnimationClip::TAG);
+
             if (Xml::isEmpty(clipNode))
             {
                 return;
@@ -185,6 +192,7 @@ namespace Chicane
                     AnimationKeyframe keyframe;
                     keyframe.time =
                         Time::sFromSeconds(keyframeNode.parseFloat(AnimationKeyframe::TIME_ATTRIBUTE_NAME, 0.0f));
+
                     keyframe.easing    = Xml::getAttribute(AnimationKeyframe::EASING_ATTRIBUTE_NAME, keyframeNode);
                     keyframe.transform = readTransform(keyframeNode);
                     track.addKeyframe(keyframe);
@@ -198,6 +206,7 @@ namespace Chicane
         {
             XmlNode root         = getXML();
             XmlNode skeletonNode = root.getChild(Skeleton::TAG);
+
             if (Xml::isEmpty(skeletonNode))
             {
                 skeletonNode = root.prependChild(Skeleton::TAG);
@@ -210,12 +219,14 @@ namespace Chicane
         {
             XmlNode root     = getXML();
             XmlNode clipNode = root.getChild(AnimationClip::TAG);
+
             if (!Xml::isEmpty(clipNode))
             {
                 root.removeChild(clipNode);
             }
 
             clipNode = root.appendChild(AnimationClip::TAG);
+
             Xml::addAttribute(
                 clipNode,
                 AnimationClip::DURATION_ATTRIBUTE_NAME,
@@ -231,11 +242,13 @@ namespace Chicane
             for (const AnimationTrack& track : m_clip.tracks)
             {
                 XmlNode trackNode = clipNode.appendChild(AnimationTrack::TAG);
+
                 Xml::addAttribute(trackNode, AnimationTrack::NAME_ATTRIBUTE_NAME, track.name);
 
                 for (const AnimationKeyframe& keyframe : track.keyframes)
                 {
                     XmlNode keyframeNode = trackNode.appendChild(AnimationKeyframe::TAG);
+
                     Xml::addAttribute(
                         keyframeNode,
                         AnimationKeyframe::TIME_ATTRIBUTE_NAME,

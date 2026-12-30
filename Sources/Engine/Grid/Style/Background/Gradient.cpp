@@ -79,7 +79,7 @@ namespace Chicane
 
             const String lower = inValue.trim().toLower();
 
-            return !lower.startsWith("#") && !lower.startsWith(Style::RGB_KEYWORD) &&
+            return !lower.startsWith(Style::HEX_KEYWORD) && !lower.startsWith(Style::RGB_KEYWORD) &&
                    !lower.startsWith(Style::RGBA_KEYWORD);
         }
 
@@ -112,18 +112,22 @@ namespace Chicane
             }
 
             const String lower = value.toLower();
+
             if (lower.startsWith(Style::RGB_KEYWORD) || lower.startsWith(Style::RGBA_KEYWORD))
             {
                 const std::size_t open = value.firstOf(METHOD_PARAMS_OPENING);
+
                 if (open == String::npos)
                 {
                     return false;
                 }
 
                 int depth = 0;
+
                 for (std::size_t i = open; i < value.size(); i++)
                 {
                     const char character = value.at(i);
+
                     if (character == METHOD_PARAMS_OPENING)
                     {
                         depth++;
@@ -137,6 +141,7 @@ namespace Chicane
                     }
 
                     depth--;
+
                     if (depth == 0)
                     {
                         outColor = value.substr(0, i + 1);
@@ -150,6 +155,7 @@ namespace Chicane
             }
 
             const std::size_t space = value.firstOf(' ');
+
             if (space == String::npos)
             {
                 outColor = value;
@@ -238,10 +244,10 @@ namespace Chicane
 
             if (value.startsWith("to"))
             {
-                const bool bLeft   = value.contains("left");
-                const bool bRight  = value.contains("right");
-                const bool bTop    = value.contains("top");
-                const bool bBottom = value.contains("bottom");
+                const bool bLeft   = value.contains(Style::POSITION_LEFT_ATTRIBUTE_NAME);
+                const bool bRight  = value.contains(Style::POSITION_RIGHT_ATTRIBUTE_NAME);
+                const bool bTop    = value.contains(Style::POSITION_TOP_ATTRIBUTE_NAME);
+                const bool bBottom = value.contains(Style::POSITION_BOTTOM_ATTRIBUTE_NAME);
 
                 float x = 0.0f;
                 float y = 0.0f;
@@ -283,22 +289,24 @@ namespace Chicane
         {
             const String value = inValue.trim().toLower();
 
-            if (value.equals("left") || value.equals("top"))
+            if (value.equals(Style::POSITION_LEFT_ATTRIBUTE_NAME) || value.equals(Style::POSITION_TOP_ATTRIBUTE_NAME))
             {
                 return 0.0f;
             }
 
-            if (value.equals("center"))
+            if (value.equals(Style::ALIGNMENT_TYPE_CENTER))
             {
                 return 0.5f;
             }
 
-            if (value.equals("right") || value.equals("bottom"))
+            if (value.equals(Style::POSITION_RIGHT_ATTRIBUTE_NAME) ||
+                value.equals(Style::POSITION_BOTTOM_ATTRIBUTE_NAME))
             {
                 return 1.0f;
             }
 
             float offset = 0.5f;
+
             if (!parseStopOffset(value, offset))
             {
                 return 0.5f;
@@ -313,16 +321,19 @@ namespace Chicane
 
             const String      value = inValue.trim().toLower();
             const std::size_t at    = value.find("at ");
+
             if (at == String::npos)
             {
                 return result;
             }
 
-            const std::vector<String> tokens = value.substr(at + 3).trim().split(' ');
+            const std::vector<String> tokens = value.substr(at + 3).trim().split(Style::ONELINE_SEPARATOR);
             std::vector<String>       positions;
+
             for (const String& token : tokens)
             {
                 const String part = token.trim();
+
                 if (part.isEmpty() || part.startsWith("closest-") || part.startsWith("farthest-") ||
                     part.equals("circle") || part.equals("ellipse"))
                 {
@@ -339,9 +350,11 @@ namespace Chicane
 
             if (positions.size() == 1)
             {
-                const String token = positions.front().toLower();
-                const bool   bTokenMatchesTopOrTokenMatchesBottom =
-                    static_cast<bool>(token.equals("top") || token.equals("bottom"));
+                const String token                                = positions.front().toLower();
+                const bool   bTokenMatchesTopOrTokenMatchesBottom = static_cast<bool>(
+                    token.equals(Style::POSITION_TOP_ATTRIBUTE_NAME) ||
+                    token.equals(Style::POSITION_BOTTOM_ATTRIBUTE_NAME)
+                );
 
                 if (bTokenMatchesTopOrTokenMatchesBottom)
                 {
@@ -349,7 +362,8 @@ namespace Chicane
                 }
 
                 const bool bTokenMatchesLeftOrTokenMatchesRight =
-                    !bTokenMatchesTopOrTokenMatchesBottom && (token.equals("left") || token.equals("right"));
+                    !bTokenMatchesTopOrTokenMatchesBottom && (token.equals(Style::POSITION_LEFT_ATTRIBUTE_NAME) ||
+                                                              token.equals(Style::POSITION_RIGHT_ATTRIBUTE_NAME));
 
                 if (bTokenMatchesLeftOrTokenMatchesRight)
                 {
@@ -366,7 +380,11 @@ namespace Chicane
 
             String first  = positions.at(0).toLower();
             String second = positions.at(1).toLower();
-            if ((first.equals("top") || first.equals("bottom")) && (second.equals("left") || second.equals("right")))
+
+            if ((first.equals(Style::POSITION_TOP_ATTRIBUTE_NAME) ||
+                 first.equals(Style::POSITION_BOTTOM_ATTRIBUTE_NAME)) &&
+                (second.equals(Style::POSITION_LEFT_ATTRIBUTE_NAME) ||
+                 second.equals(Style::POSITION_RIGHT_ATTRIBUTE_NAME)))
             {
                 std::swap(first, second);
             }
@@ -416,7 +434,8 @@ namespace Chicane
 
                 for (std::size_t missing = index; missing < next; missing++)
                 {
-                    const float t               = static_cast<float>(missing - index + 1) / span;
+                    const float t = static_cast<float>(missing - index + 1) / span;
+
                     outStops.at(missing).offset = start + ((end - start) * t);
                 }
 
@@ -424,6 +443,7 @@ namespace Chicane
             }
 
             float last = 0.0f;
+
             for (StyleGradientStop& stop : outStops)
             {
                 stop.offset = std::clamp(stop.offset, 0.0f, 1.0f);
@@ -469,6 +489,7 @@ namespace Chicane
                 }
 
                 StyleGradient parsed = sParse(layer, inParseColor);
+
                 if (parsed.isActive())
                 {
                     result.push_back(std::move(parsed));
@@ -483,6 +504,7 @@ namespace Chicane
             StyleGradient result;
 
             const String value = inValue.trim();
+
             if (value.isEmpty() || !inParseColor)
             {
                 return result;
@@ -498,12 +520,14 @@ namespace Chicane
             }
 
             const String body = value.getBetween(METHOD_PARAMS_OPENING, METHOD_PARAMS_CLOSING);
+
             if (body.isEmpty())
             {
                 return result;
             }
 
             const std::vector<String> args = splitStyleList(body);
+
             if (args.empty())
             {
                 return result;
@@ -532,6 +556,7 @@ namespace Chicane
             for (std::size_t i = start; i < args.size(); i++)
             {
                 const String argument = args.at(i).trim();
+
                 if (argument.isEmpty() || isHintToken(argument))
                 {
                     continue;
@@ -539,6 +564,7 @@ namespace Chicane
 
                 String color;
                 String rest;
+
                 if (!extractColorToken(argument, color, rest))
                 {
                     continue;
@@ -547,11 +573,13 @@ namespace Chicane
                 StyleGradientStop stop;
                 stop.color = inParseColor(color);
 
-                const std::vector<String> offsets    = rest.split(' ');
+                const std::vector<String> offsets    = rest.split(Style::ONELINE_SEPARATOR);
                 bool                      bHasOffset = false;
+
                 for (const String& token : offsets)
                 {
                     float offset = 0.0f;
+
                     if (!parseStopOffset(token, offset))
                     {
                         continue;
@@ -566,6 +594,7 @@ namespace Chicane
                     }
 
                     result.stops.push_back(stop);
+
                     stop.offset = offset;
                 }
 
@@ -575,6 +604,7 @@ namespace Chicane
             if (result.stops.size() > MAX_STOPS)
             {
                 StyleGradientStop last = result.stops.back();
+
                 result.stops.resize(MAX_STOPS - 1);
                 result.stops.push_back(last);
             }

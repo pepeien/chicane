@@ -38,6 +38,7 @@ namespace Chicane
     {
         int            displayCount = 0;
         SDL_DisplayID* displays     = SDL_GetDisplays(&displayCount);
+
         if (!displays || displayCount <= 0)
         {
             return 0;
@@ -45,6 +46,7 @@ namespace Chicane
 
         const int           index = std::min(static_cast<int>(resolveDisplayIndex(inIndex)), displayCount - 1);
         const SDL_DisplayID id    = displays[index];
+
         SDL_free(displays);
 
         return id;
@@ -54,17 +56,20 @@ namespace Chicane
     {
         int            displayCount = 0;
         SDL_DisplayID* displays     = SDL_GetDisplays(&displayCount);
+
         if (!displays || displayCount <= 0)
         {
             return 0;
         }
 
         std::uint32_t index = 0;
+
         for (int i = 0; i < displayCount; ++i)
         {
             if (displays[i] == inId)
             {
                 index = static_cast<std::uint32_t>(i);
+
                 break;
             }
         }
@@ -77,6 +82,7 @@ namespace Chicane
     static void displayPlacement(std::uint32_t inIndex, const Vec<2, std::uint32_t>& inPosition, int& outX, int& outY)
     {
         const SDL_DisplayID display = displayIdAt(inIndex);
+
         if (inPosition.x == 0 && inPosition.y == 0)
         {
             outX = SDL_WINDOWPOS_CENTERED_DISPLAY(display);
@@ -86,6 +92,7 @@ namespace Chicane
         }
 
         SDL_Rect bounds = {};
+
         if (!SDL_GetDisplayBounds(display, &bounds))
         {
             outX = static_cast<int>(inPosition.x);
@@ -101,6 +108,7 @@ namespace Chicane
     Window* Window::sFind(std::uint32_t inId)
     {
         const std::unordered_map<std::uint32_t, Window*>::iterator found = g_windows.find(inId);
+
         if (found == g_windows.end())
         {
             return nullptr;
@@ -112,6 +120,7 @@ namespace Chicane
     Window* Window::sGetFocused()
     {
         SDL_Window* focused = SDL_GetKeyboardFocus();
+
         if (!focused)
         {
             focused = SDL_GetMouseFocus();
@@ -165,6 +174,7 @@ namespace Chicane
             }
 
             Window* target = nullptr;
+
             if (SDL_Window* sdlWindow = SDL_GetWindowFromEvent(&data))
             {
                 target = sFind(static_cast<std::uint32_t>(SDL_GetWindowID(sdlWindow)));
@@ -200,6 +210,7 @@ namespace Chicane
     std::unique_ptr<Window> Window::open(const WindowSettings& inSettings)
     {
         std::unique_ptr<Window> window = std::make_unique<Window>();
+
         window->init(inSettings);
 
         return window;
@@ -246,6 +257,7 @@ namespace Chicane
     Window::~Window()
     {
         std::vector<Window*> children = m_hierarchy.children;
+
         m_hierarchy.children.clear();
 
         for (Window* child : children)
@@ -289,6 +301,7 @@ namespace Chicane
         }
 
         g_userCount--;
+
         if (g_userCount <= 0)
         {
             g_userCount  = 0;
@@ -320,6 +333,7 @@ namespace Chicane
         {
             int x = 0;
             int y = 0;
+
             displayPlacement(m_settings.display, inSettings.position, x, y);
             setPosition(x, y);
         }
@@ -399,6 +413,7 @@ namespace Chicane
         setStatus(WindowStatus::WantsClose, true);
 
         const std::vector<Window*> children = m_hierarchy.children;
+
         for (Window* child : children)
         {
             if (child)
@@ -721,6 +736,7 @@ namespace Chicane
         if (hasInstance())
         {
             const SDL_DisplayID current = SDL_GetDisplayForWindow(static_cast<SDL_Window*>(m_instance));
+
             if (current != 0)
             {
                 return indexOfDisplay(current);
@@ -736,6 +752,7 @@ namespace Chicane
         const SDL_DisplayID display = displayIdAt(index);
 
         const SDL_DisplayMode* displaySettings = SDL_GetCurrentDisplayMode(display);
+
         if (!displaySettings)
         {
             emmitError("Error while setting the window display");
@@ -902,6 +919,7 @@ namespace Chicane
         if (m_hierarchy.parent && m_hierarchy.parent->hasInstance())
         {
             SDL_PropertiesID properties = SDL_CreateProperties();
+
             SDL_SetStringProperty(properties, SDL_PROP_WINDOW_CREATE_TITLE_STRING, m_settings.title.toChar());
             SDL_SetNumberProperty(
                 properties,
@@ -913,15 +931,19 @@ namespace Chicane
                 SDL_PROP_WINDOW_CREATE_HEIGHT_NUMBER,
                 m_settings.size.y > 0 ? static_cast<Sint64>(m_settings.size.y) : 720
             );
+
             int x = 0;
             int y = 0;
+
             displayPlacement(m_settings.display, m_settings.position, x, y);
 
             SDL_SetNumberProperty(properties, SDL_PROP_WINDOW_CREATE_FLAGS_NUMBER, static_cast<Sint64>(flag));
             SDL_SetNumberProperty(properties, SDL_PROP_WINDOW_CREATE_X_NUMBER, static_cast<Sint64>(x));
             SDL_SetNumberProperty(properties, SDL_PROP_WINDOW_CREATE_Y_NUMBER, static_cast<Sint64>(y));
             SDL_SetPointerProperty(properties, SDL_PROP_WINDOW_CREATE_PARENT_POINTER, m_hierarchy.parent->m_instance);
+
             m_instance = SDL_CreateWindowWithProperties(properties);
+
             SDL_DestroyProperties(properties);
         }
 
@@ -975,6 +997,7 @@ namespace Chicane
         unregisterInstance();
 
         m_id = static_cast<std::uint32_t>(SDL_GetWindowID(static_cast<SDL_Window*>(m_instance)));
+
         if (m_id == 0)
         {
             return;
@@ -991,6 +1014,7 @@ namespace Chicane
         }
 
         g_windows.erase(m_id);
+
         m_id = 0;
     }
 
@@ -1068,6 +1092,7 @@ namespace Chicane
         }
 
         SDL_Window* const window = static_cast<SDL_Window*>(m_instance);
+
         if (!SDL_SetWindowRelativeMouseMode(window, bInShouldCapture))
         {
             emmitWarning(bInShouldCapture ? "Failed to focus the window" : "Failed to blur the window");
@@ -1128,6 +1153,7 @@ namespace Chicane
         m_pointer.clip          = inRect;
 
         SDL_Window* const window = static_cast<SDL_Window*>(m_instance);
+
         if (!bInEnabled || inRect.isEmpty())
         {
             SDL_SetWindowMouseRect(window, nullptr);
@@ -1182,7 +1208,9 @@ namespace Chicane
         }
 
         std::vector<Window*>& children = m_hierarchy.parent->m_hierarchy.children;
+
         children.erase(std::remove(children.begin(), children.end(), this), children.end());
+
         m_hierarchy.parent = nullptr;
     }
 
@@ -1251,6 +1279,7 @@ namespace Chicane
         SDL_ShowCursor();
 
         const std::size_t index = static_cast<std::size_t>(inValue);
+
         if (index >= m_pointer.cursors.size())
         {
             return;
@@ -1640,6 +1669,7 @@ namespace Chicane
         }
 
         String message = inMessage.trim();
+
         message.append(" [%s]");
 
         Log::warning(message, SDL_GetError());
@@ -1653,6 +1683,7 @@ namespace Chicane
         }
 
         String message = inMessage.trim();
+
         message.append(" [%s]");
 
         throw std::runtime_error(String::sSprint(message, SDL_GetError()).toChar());

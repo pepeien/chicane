@@ -59,12 +59,14 @@ namespace Chicane
             id = Xml::getAttribute(ID_ATTRIBUTE_NAME, inNode);
 
             Transform rest;
+
             rest.setTranslation(readVec3Attribute(inNode, TRANSLATION_ATTRIBUTE_NAME, Vec3::sZero()));
             rest.setRotation(readVec3Attribute(inNode, ROTATION_ATTRIBUTE_NAME, Vec3::sZero()));
             rest.setScale(readVec3Attribute(inNode, SCALE_ATTRIBUTE_NAME, Vec3::sOne()));
             transform.setTransform(rest);
 
             children.clear();
+
             for (const XmlNode& childNode : inNode.getChildren())
             {
                 if (!String(childNode.getName()).equals(TAG))
@@ -73,6 +75,7 @@ namespace Chicane
                 }
 
                 SkeletonBone child;
+
                 child.setFrom(childNode);
                 children.push_back(child);
             }
@@ -92,6 +95,7 @@ namespace Chicane
             for (const SkeletonBone& child : children)
             {
                 XmlNode childNode = outNode.appendChild(TAG);
+
                 child.saveTo(childNode);
             }
         }

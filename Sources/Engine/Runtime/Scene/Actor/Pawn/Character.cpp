@@ -33,6 +33,7 @@ namespace Chicane
     void ACharacter::move(const Vec3& inDirection, float inScale)
     {
         const float dirLength = std::sqrt(inDirection.dot(inDirection));
+
         if (dirLength <= FLT_EPSILON)
         {
             return;
@@ -49,6 +50,7 @@ namespace Chicane
         Vec3 dir = getForward() * m_forwardInput + getRight() * m_rightInput + getUp() * m_upInput;
 
         const float length = std::sqrt(dir.dot(dir));
+
         if (length > 1.0f)
         {
             dir /= length;
@@ -69,6 +71,7 @@ namespace Chicane
             const Time::Point now = Time::Clock::now();
             float             dt  = Time::sSeconds(now - m_lastInputTime);
             m_lastInputTime       = now;
+
             if (dt <= 0.0f || dt > 0.25f)
             {
                 dt = MOVE_STEP_SECONDS;
@@ -82,12 +85,14 @@ namespace Chicane
         if (!bHasMove)
         {
             m_physics->setHorizontalVelocity(Vec3::sZero());
+
             m_flags &= ~CharacterFlags::Moving;
 
             return;
         }
 
         m_physics->setHorizontalVelocity(Vec3(dir.x, dir.y, 0.0f) * speed);
+
         m_flags |= CharacterFlags::Moving;
     }
 
@@ -104,7 +109,6 @@ namespace Chicane
 
         Vec3 velocity = m_physics->getLinearVelocity();
         velocity.z    = speed;
-
         m_physics->setLinearVelocity(velocity);
     }
 

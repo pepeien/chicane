@@ -41,6 +41,7 @@ namespace Chicane
             static ImageVendor vendorFromImage(const tg3_image& inImage, const Image::Raw& inData)
             {
                 const String mime = toString(inImage.mime_type).toUpper();
+
                 if (mime.contains("PNG"))
                 {
                     return ImageVendor::Png;
@@ -58,6 +59,7 @@ namespace Chicane
 
                 const String      uri     = toString(inImage.uri);
                 const ImageVendor fromUri = Chicane::Image::sParseVendor(uri);
+
                 if (fromUri != ImageVendor::Undefined)
                 {
                     return fromUri;
@@ -67,6 +69,7 @@ namespace Chicane
                     inData.empty() ? nullptr : inData.data(),
                     static_cast<std::uint64_t>(inData.size())
                 );
+
                 if (fromBytes != ImageVendor::Undefined)
                 {
                     return fromBytes;
@@ -78,16 +81,19 @@ namespace Chicane
             static String imageId(const tg3_image& inImage, std::uint32_t inIndex)
             {
                 const String name = toString(inImage.name);
+
                 if (!name.isEmpty())
                 {
                     return name;
                 }
 
                 const String uri = toString(inImage.uri);
+
                 if (!uri.isEmpty() && !uri.startsWith("data:"))
                 {
                     const FileSystem::Path path(uri);
                     const String           stem = path.stem().toString();
+
                     if (!stem.isEmpty())
                     {
                         return stem;
@@ -105,12 +111,14 @@ namespace Chicane
                 }
 
                 const tg3_buffer_view& view = inModel.buffer_views[inView];
+
                 if (view.buffer < 0 || static_cast<std::uint32_t>(view.buffer) >= inModel.buffers_count)
                 {
                     return {};
                 }
 
                 const tg3_buffer& buffer = inModel.buffers[view.buffer];
+
                 if (!buffer.data.data)
                 {
                     return {};
@@ -136,6 +144,7 @@ namespace Chicane
                 if (inUri.startsWith("data:"))
                 {
                     const std::size_t comma = inUri.find(',');
+
                     if (comma == String::npos)
                     {
                         return {};
@@ -145,6 +154,7 @@ namespace Chicane
                 }
 
                 FileSystem::Path path(inUri);
+
                 if (path.isRelative())
                 {
                     path = inFilepath.parent() / path;
@@ -168,12 +178,14 @@ namespace Chicane
                 }
 
                 Image::Raw data = readBufferView(inModel, inImage.buffer_view);
+
                 if (!data.empty())
                 {
                     return data;
                 }
 
                 data = readUri(inFilepath, toString(inImage.uri));
+
                 if (!data.empty())
                 {
                     return data;
@@ -203,6 +215,7 @@ namespace Chicane
                 }
 
                 const std::int32_t source = inModel.textures[inTextureIndex].source;
+
                 if (source < 0 || static_cast<std::uint32_t>(source) >= inModel.images_count)
                 {
                     return -1;
@@ -219,6 +232,7 @@ namespace Chicane
             )
             {
                 const std::int32_t index = imageIndex(inModel, inTextureIndex);
+
                 if (index < 0)
                 {
                     return;
@@ -230,9 +244,11 @@ namespace Chicane
             static float emissiveStrength(const tg3_material& inMaterial)
             {
                 const tg3_extras_ext& extras = inMaterial.ext;
+
                 for (std::uint32_t i = 0; i < extras.extensions_count; i++)
                 {
                     const tg3_extension& extension = extras.extensions[i];
+
                     if (!equals(extension.name, "KHR_materials_emissive_strength"))
                     {
                         continue;
@@ -246,6 +262,7 @@ namespace Chicane
                     for (std::uint32_t k = 0; k < extension.value.object_count; k++)
                     {
                         const tg3_kv_pair& field = extension.value.object_data[k];
+
                         if (!equals(field.key, "emissiveStrength"))
                         {
                             continue;
@@ -274,6 +291,7 @@ namespace Chicane
                 const tg3_model& model = document.get();
 
                 Parsed result;
+
                 result.images.resize(model.images_count);
 
                 for (std::uint32_t i = 0; i < model.images_count; i++)
@@ -315,6 +333,7 @@ namespace Chicane
                     assignMap(maps, TextureMaterial::SelfIllumination, model, material.emissive_texture.index);
 
                     const float strength = emissiveStrength(material);
+
                     if (strength != 1.0f)
                     {
                         result.emissiveStrengths[static_cast<std::int32_t>(i)] = strength;

@@ -28,23 +28,28 @@ namespace Chicane
         static int callMethod(lua_State* inState)
         {
             const MethodBox* box = static_cast<const MethodBox*>(lua_touserdata(inState, lua_upvalueindex(1)));
+
             if (!box || !box->instance || !box->method || !Script::Handle::contains(box->instance))
             {
                 return luaL_error(inState, "reflected method is no longer valid");
             }
 
             int cursor = 1;
+
             if (lua_gettop(inState) >= 1 && objectOf(inState, 1))
             {
                 cursor = 2;
             }
 
             ReflectionTypeMethodInfo::Params params;
+
             params.reserve(box->method->paramTypes.size());
+
             for (std::size_t i = 0; i < box->method->paramTypes.size(); i++)
             {
                 std::any value;
                 int      consumed = 1;
+
                 if (!readReflectedValue(inState, cursor, box->method->paramTypes[i], value, consumed))
                 {
                     return luaL_error(
@@ -56,6 +61,7 @@ namespace Chicane
                 }
 
                 cursor += consumed;
+
                 params.push_back(std::move(value));
             }
 
@@ -74,6 +80,7 @@ namespace Chicane
             MethodBox* box = static_cast<MethodBox*>(lua_newuserdatauv(inState, sizeof(MethodBox), 0));
             box->instance  = inInstance;
             box->method    = inMethod;
+
             lua_pushcclosure(inState, callMethod, 1);
 
             return 1;
@@ -82,6 +89,7 @@ namespace Chicane
         int reflectedIndex(lua_State* inState)
         {
             Object* object = objectOf(inState, 1);
+
             if (!object || lua_type(inState, 2) != LUA_TSTRING)
             {
                 lua_pushnil(inState);
@@ -91,6 +99,7 @@ namespace Chicane
 
             const char*               key  = lua_tostring(inState, 2);
             const ReflectionTypeInfo* type = ReflectionTypeRegistry::sInstance().find(typeid(*object));
+
             if (!type)
             {
                 lua_pushnil(inState);
@@ -99,6 +108,7 @@ namespace Chicane
             }
 
             const ReflectionFieldAccessor accessor = type->resolve(key);
+
             if (Script::Types::pushField(inState, accessor, object))
             {
                 return 1;
@@ -107,6 +117,7 @@ namespace Chicane
             if (accessor.isValid() && accessor.size == sizeof(void*) && accessor.address(object))
             {
                 void* pointee = *reinterpret_cast<void* const*>(accessor.address(object));
+
                 if (!pointee)
                 {
                     lua_pushnil(inState);
@@ -135,6 +146,7 @@ namespace Chicane
         int reflectedNewIndex(lua_State* inState)
         {
             Object* object = objectOf(inState, 1);
+
             if (!object || lua_type(inState, 2) != LUA_TSTRING)
             {
                 return luaL_error(inState, "cannot set property");
@@ -142,12 +154,14 @@ namespace Chicane
 
             const char*               key  = lua_tostring(inState, 2);
             const ReflectionTypeInfo* type = ReflectionTypeRegistry::sInstance().find(typeid(*object));
+
             if (!type)
             {
                 return luaL_error(inState, "type is not reflected");
             }
 
             const ReflectionFieldAccessor accessor = type->resolve(key);
+
             if (Script::Types::setField(inState, accessor, object, 3))
             {
                 object->notifyPropertyEdited(key);
@@ -158,12 +172,14 @@ namespace Chicane
             if (accessor.isValid() && accessor.size == sizeof(void*) && accessor.address(object))
             {
                 Object* value = nullptr;
+
                 if (!lua_isnoneornil(inState, 3))
                 {
                     value = checkObject(inState, 3);
                 }
 
                 *reinterpret_cast<void**>(accessor.address(object)) = value;
+
                 object->notifyPropertyEdited(key);
 
                 return 0;

@@ -105,6 +105,7 @@ namespace Chicane
         const FileSystem::Path path = FileSystem::resolve(inFilepath);
 
         XmlDocument result;
+
         if (!result.m_impl->document.load_file(path.toChar(), pugi::parse_default | pugi::parse_fragment))
         {
             throw std::runtime_error("Failed to read the XML document [" + path.toString() + "]");
@@ -145,6 +146,7 @@ namespace Chicane
                                           : FileSystem::Path(std::filesystem::absolute(inFilepath));
 
         XmlDocumentWriter writer;
+
         m_impl->document.save(
             writer,
             "    ",
@@ -152,6 +154,7 @@ namespace Chicane
         );
 
         const std::size_t close = writer.data.rfind("</");
+
         if (close != std::string::npos && close > 0 && writer.data[close - 1] != '\n')
         {
             writer.data.insert(close, 1, '\n');

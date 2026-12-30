@@ -143,11 +143,13 @@ namespace Chicane
                 for (int attempt = 0; attempt < 3; ++attempt)
                 {
                     VulkanSwapchainSupportDetails supportDetails;
+
                     querySupport(supportDetails, inPhysicalDevice, inSurface);
 
                     pickSurfaceFormat(surfaceFormat, supportDetails.formats);
 
                     vk::PresentModeKHR presentMode;
+
                     pickPresentMode(presentMode, supportDetails.presentModes);
 
                     depthFormat = VulkanImage::findSupportedFormat(
@@ -158,12 +160,14 @@ namespace Chicane
                     );
 
                     extent = chooseExtent(supportDetails.capabilities, inFallbackExtent);
+
                     if (extent.width == 0 || extent.height == 0)
                     {
                         return false;
                     }
 
                     std::uint32_t imageCount = supportDetails.capabilities.minImageCount + 1;
+
                     if (supportDetails.capabilities.maxImageCount > 0)
                     {
                         imageCount = std::min(imageCount, supportDetails.capabilities.maxImageCount);
@@ -199,6 +203,7 @@ namespace Chicane
                     createInfo.oldSwapchain   = inOldSwapchain;
 
                     result = inLogicalDevice.createSwapchainKHR(&createInfo, nullptr, &created);
+
                     if (result == vk::Result::eSuccess)
                     {
                         break;
@@ -221,6 +226,7 @@ namespace Chicane
                 outSwapChain.extent      = extent;
 
                 std::vector<vk::Image> images = inLogicalDevice.getSwapchainImagesKHR(outSwapChain.instance);
+
                 outSwapChain.images.resize(images.size());
 
                 for (int i = 0; i < images.size(); i++)

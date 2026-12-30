@@ -132,6 +132,7 @@ namespace Chicane
             }
 
             ma_context* context = new ma_context();
+
             if (ma_context_init(NULL, 0, NULL, context) != MA_SUCCESS)
             {
                 delete context;
@@ -166,6 +167,7 @@ namespace Chicane
             ma_engine*       backend = new ma_engine();
             ma_engine_config config  = ma_engine_config_init();
             config.pContext          = static_cast<ma_context*>(m_context);
+
             if (ma_engine_init(&config, backend) != MA_SUCCESS)
             {
                 delete backend;
@@ -185,9 +187,11 @@ namespace Chicane
             }
 
             ma_engine* backend = static_cast<ma_engine*>(m_backend);
+
             ma_engine_stop(backend);
             releaseSounds();
             ma_engine_uninit(backend);
+
             delete backend;
             m_backend = nullptr;
             m_flags &= ~EngineFlags::BackendInitialized;
@@ -201,6 +205,7 @@ namespace Chicane
             }
 
             std::lock_guard<std::mutex> lock(m_soundsMutex);
+
             if (std::find(m_sounds.begin(), m_sounds.end(), inSound) == m_sounds.end())
             {
                 m_sounds.push_back(inSound);
@@ -210,6 +215,7 @@ namespace Chicane
         void Engine::untrack(Sound* inSound)
         {
             std::lock_guard<std::mutex> lock(m_soundsMutex);
+
             m_sounds.erase(std::remove(m_sounds.begin(), m_sounds.end(), inSound), m_sounds.end());
         }
 
@@ -218,6 +224,7 @@ namespace Chicane
             std::vector<Sound*> sounds;
             {
                 std::lock_guard<std::mutex> lock(m_soundsMutex);
+
                 sounds.swap(m_sounds);
             }
 

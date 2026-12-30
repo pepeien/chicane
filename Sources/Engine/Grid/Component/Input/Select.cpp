@@ -137,6 +137,7 @@ namespace Chicane
             }
 
             const std::vector<InputSelectOption*> options = getVisibleOptions();
+
             if (m_highlighted >= options.size())
             {
                 return false;
@@ -191,6 +192,7 @@ namespace Chicane
             }
 
             bIsOpen = true;
+
             refreshHighlight();
             refreshStyleSubtree();
             setEscapesOverflow(true);
@@ -236,6 +238,7 @@ namespace Chicane
             }
 
             const String next = inOption->value.isEmpty() ? inOption->getLabel() : inOption->value;
+
             choose(next);
 
             if (label.isEmpty())
@@ -247,6 +250,7 @@ namespace Chicane
         void InputSelect::refreshValue()
         {
             const String raw = getAttribute(VALUE_ATTRIBUTE_NAME);
+
             if (raw.isEmpty() || bIsOpen)
             {
                 return;
@@ -263,6 +267,7 @@ namespace Chicane
         void InputSelect::refreshItems()
         {
             const String raw = getAttribute(ITEMS_ATTRIBUTE_NAME);
+
             if (raw.isEmpty())
             {
                 return;
@@ -275,6 +280,7 @@ namespace Chicane
                 for (const String& token : raw.split(','))
                 {
                     const String item = parseText(token).trim();
+
                     if (item.isEmpty())
                     {
                         continue;
@@ -287,6 +293,7 @@ namespace Chicane
             }
 
             const String id = raw.getBetween(REFERENCE_VALUE_OPENING, REFERENCE_VALUE_CLOSING).trim();
+
             if (id.isEmpty())
             {
                 return;
@@ -295,6 +302,7 @@ namespace Chicane
             for (Component* node = this; node != nullptr; node = node->getParent())
             {
                 const ReflectionFieldAccessor accessor = node->getField(id);
+
                 if (accessor.isValid() && accessor.isType<std::vector<String>>())
                 {
                     void* instance = accessor.boundInstance != nullptr ? const_cast<void*>(accessor.boundInstance)
@@ -328,6 +336,7 @@ namespace Chicane
                 }
 
                 const String optionValue = option->value.isEmpty() ? option->getLabel() : option->value;
+
                 if (optionValue.equals(value))
                 {
                     const String optionLabel = option->getLabel();
@@ -357,6 +366,7 @@ namespace Chicane
             }
 
             const std::vector<InputSelectOption*> options = getVisibleOptions();
+
             if (options.empty())
             {
                 m_highlighted = INVALID_HIGHLIGHT;
@@ -372,12 +382,14 @@ namespace Chicane
             for (std::size_t i = 0; i < options.size(); i++)
             {
                 InputSelectOption* option = options.at(i);
+
                 if (!option)
                 {
                     continue;
                 }
 
                 const String optionValue = option->value.isEmpty() ? option->getLabel() : option->value;
+
                 if (optionValue.equals(value))
                 {
                     m_highlighted = i;
@@ -392,12 +404,14 @@ namespace Chicane
         void InputSelect::commit()
         {
             const String raw = getAttribute(VALUE_ATTRIBUTE_NAME);
+
             if (!isReference(raw) || !hasParent())
             {
                 return;
             }
 
             const String id = raw.getBetween(REFERENCE_VALUE_OPENING, REFERENCE_VALUE_CLOSING).trim();
+
             if (id.isEmpty())
             {
                 return;
@@ -406,6 +420,7 @@ namespace Chicane
             for (Component* node = getParent(); node != nullptr; node = node->getParent())
             {
                 const ReflectionFieldAccessor accessor = node->getField(id);
+
                 if (accessor.isValid() && accessor.isType<String>())
                 {
                     void* instance = accessor.boundInstance != nullptr ? const_cast<void*>(accessor.boundInstance)
@@ -434,6 +449,7 @@ namespace Chicane
         void InputSelect::moveHighlight(int inDelta)
         {
             const std::vector<InputSelectOption*> options = getVisibleOptions();
+
             if (options.empty())
             {
                 m_highlighted = INVALID_HIGHLIGHT;
@@ -455,6 +471,7 @@ namespace Chicane
         void InputSelect::chooseHighlighted()
         {
             const std::vector<InputSelectOption*> options = getVisibleOptions();
+
             if (m_highlighted >= options.size())
             {
                 close();

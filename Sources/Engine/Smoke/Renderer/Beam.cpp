@@ -44,6 +44,7 @@ namespace Chicane
             {
                 Vec3        delta  = inPlay.destination - inPlay.origin;
                 const float length = std::sqrt(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z);
+
                 if (length > LENGTH_MIN_VALUE)
                 {
                     const Vec3 position = (inPlay.origin + inPlay.destination) * Vec3(0.5f);
@@ -70,11 +71,13 @@ namespace Chicane
                 Particle draw = particle;
 
                 draw.additive = additive;
+
                 if (draw.axis.x == 0.0f && draw.axis.y == 0.0f && draw.axis.z == 0.0f && inPlay.bHasBeam)
                 {
                     Vec3 delta = inPlay.destination - inPlay.origin;
 
                     const float length = std::sqrt(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z);
+
                     if (length > LENGTH_MIN_VALUE)
                     {
                         draw.axis = Vec3(delta.x / length, delta.y / length, delta.z / length);

@@ -196,7 +196,9 @@ namespace Chicane
         void Component::hover()
         {
             onHover();
+
             const String& handler = getAttribute(ON_HOVER_ATTRIBUTE_NAME);
+
             if (!handler.isEmpty())
             {
                 getMethod(handler).invoke();
@@ -206,7 +208,9 @@ namespace Chicane
         void Component::leave()
         {
             onLeave();
+
             const String& handler = getAttribute(ON_LEAVE_ATTRIBUTE_NAME);
+
             if (!handler.isEmpty())
             {
                 getMethod(handler).invoke();
@@ -216,7 +220,9 @@ namespace Chicane
         void Component::click()
         {
             onClick();
+
             const String& handler = getAttribute(ON_CLICK_ATTRIBUTE_NAME);
+
             if (!handler.isEmpty())
             {
                 getMethod(handler).invoke();
@@ -226,7 +232,9 @@ namespace Chicane
         void Component::focus()
         {
             onFocus();
+
             const String& handler = getAttribute(ON_FOCUS_ATTRIBUTE_NAME);
+
             if (!handler.isEmpty())
             {
                 getMethod(handler).invoke();
@@ -236,7 +244,9 @@ namespace Chicane
         void Component::blur()
         {
             onBlur();
+
             const String& handler = getAttribute(ON_BLUR_ATTRIBUTE_NAME);
+
             if (!handler.isEmpty())
             {
                 getMethod(handler).invoke();
@@ -246,7 +256,9 @@ namespace Chicane
         void Component::drag()
         {
             onDrag();
+
             const String& handler = getAttribute(ON_DRAG_ATTRIBUTE_NAME);
+
             if (!handler.isEmpty())
             {
                 getMethod(handler).invoke();
@@ -256,7 +268,9 @@ namespace Chicane
         void Component::endDrag()
         {
             onDragEnd();
+
             const String& handler = getAttribute(ON_DRAG_END_ATTRIBUTE_NAME);
+
             if (!handler.isEmpty())
             {
                 getMethod(handler).invoke();
@@ -456,6 +470,7 @@ namespace Chicane
         void Component::onClassListChanged()
         {
             const auto found = m_attributes.values.find(CLASS_ATTRIBUTE_NAME);
+
             if (found == m_attributes.values.end() || !isReference(found->second))
             {
                 m_attributes.values[CLASS_ATTRIBUTE_NAME] = classList.toString();

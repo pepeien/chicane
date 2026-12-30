@@ -53,12 +53,14 @@ namespace Chicane
                 }
 
                 const Input::MouseButtonEvent event = *static_cast<Input::MouseButtonEvent*>(inEvent.data);
+
                 if (event.button != Input::MouseButton::Left || !containsPoint(event.location))
                 {
                     return false;
                 }
 
                 m_flags |= InputSliderFlags::Sliding;
+
                 applyAt(event.location);
 
                 return true;
@@ -72,6 +74,7 @@ namespace Chicane
                 }
 
                 const Input::MouseMotionEvent event = *static_cast<Input::MouseMotionEvent*>(inEvent.data);
+
                 applyAt(event.location);
 
                 return true;
@@ -85,12 +88,14 @@ namespace Chicane
                 }
 
                 const Input::MouseWheelEvent event = *static_cast<Input::MouseWheelEvent*>(inEvent.data);
+
                 if (!containsPoint(event.location))
                 {
                     return false;
                 }
 
                 const int steps = SliderMath::wheelSteps(event.delta);
+
                 if (steps == 0)
                 {
                     return false;
@@ -147,6 +152,7 @@ namespace Chicane
         void InputSlider::setValue(float inValue)
         {
             const float next = SliderMath::snapValue(inValue, min, max, step);
+
             if (std::fabs(value - next) <= 0.0001f)
             {
                 refreshPercentage();
@@ -156,6 +162,7 @@ namespace Chicane
 
             value = next;
             m_flags |= InputSliderFlags::Edited;
+
             refreshPercentage();
             commit();
             emitInput();

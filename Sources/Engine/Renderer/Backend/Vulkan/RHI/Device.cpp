@@ -77,6 +77,7 @@ namespace Chicane
             }
 
             const auto found = m_imageLayouts.find(imageKey(inImage));
+
             if (found != m_imageLayouts.end())
             {
                 return found->second;
@@ -150,7 +151,9 @@ namespace Chicane
             }
 
             data->buffer.init(info);
+
             data->usage = info.usage;
+
             if (inCreateInfo.bHasHostAccess)
             {
                 data->mapped = data->buffer.map();
@@ -162,6 +165,7 @@ namespace Chicane
         void VulkanRHIDevice::destroyBuffer(RHI::Buffer inBuffer)
         {
             Renderer::VulkanRHIBufferData* data = static_cast<VulkanRHIBufferData*>(inBuffer.handle);
+
             if (!data)
             {
                 return;
@@ -170,8 +174,10 @@ namespace Chicane
             if (data->bIsOwned)
             {
                 data->mapped = nullptr;
+
                 data->buffer.destroy();
             }
+
             delete data;
         }
 
@@ -180,6 +186,7 @@ namespace Chicane
         )
         {
             Renderer::VulkanRHIBufferData* data = static_cast<VulkanRHIBufferData*>(inBuffer.handle);
+
             if (!data || !inData || inSize == 0)
             {
                 return;
@@ -200,6 +207,7 @@ namespace Chicane
                                   : vk::MemoryPropertyFlagBits::eDeviceLocal;
 
                 VulkanBuffer grown;
+
                 grown.init(info);
                 const bool bHostAndMappedAndSizePositive =
                     static_cast<bool>(data->bIsHost && data->mapped && data->size > 0);
@@ -218,6 +226,7 @@ namespace Chicane
                 }
 
                 data->buffer.destroy();
+
                 data->buffer = grown;
                 data->size   = info.size;
                 data->mapped = data->bIsHost ? data->buffer.map() : nullptr;
@@ -226,6 +235,7 @@ namespace Chicane
             if (data->mapped)
             {
                 std::memcpy(static_cast<char*>(data->mapped) + inOffset, inData, inSize);
+
                 return;
             }
 
@@ -260,6 +270,7 @@ namespace Chicane
                                                ? vk::ImageCreateFlagBits::eCubeCompatible
                                                : vk::ImageCreateFlags();
             instanceCreateInfo.usage     = vk::ImageUsageFlagBits::eTransferDst | vk::ImageUsageFlagBits::eTransferSrc;
+
             if (inCreateInfo.bIsSampled)
             {
                 instanceCreateInfo.usage |= vk::ImageUsageFlagBits::eSampled;
@@ -274,6 +285,7 @@ namespace Chicane
             {
                 instanceCreateInfo.usage |= vk::ImageUsageFlagBits::eDepthStencilAttachment;
             }
+
             instanceCreateInfo.format        = data->info.format;
             instanceCreateInfo.logicalDevice = m_backend->logicalDevice;
 
@@ -319,6 +331,7 @@ namespace Chicane
                 viewCreateInfo.type   = vk::ImageViewType::e2D;
                 viewCreateInfo.aspect = vk::ImageAspectFlagBits::eColor;
             }
+
             VulkanImage::initView(data->info.view, data->info.instance, viewCreateInfo);
 
             data->bIsSampled = inCreateInfo.bIsSampled;
@@ -329,6 +342,7 @@ namespace Chicane
                                                                   : vk::ImageLayout::eDepthStencilAttachmentOptimal)
                                        : (inCreateInfo.bIsSampled ? vk::ImageLayout::eShaderReadOnlyOptimal
                                                                   : vk::ImageLayout::eColorAttachmentOptimal);
+
             VulkanImage::transitionLayout(
                 m_backend->mainCommandBuffer,
                 m_backend->graphicsQueue,
@@ -347,6 +361,7 @@ namespace Chicane
         void VulkanRHIDevice::destroyImage(RHI::Image inImage)
         {
             Renderer::VulkanRHIImageData* data = static_cast<VulkanRHIImageData*>(inImage.handle);
+
             if (!data)
             {
                 return;
@@ -367,12 +382,14 @@ namespace Chicane
                 if (!data->bIsViewOnly)
                 {
                     VulkanAllocator::sDestroyImage(data->info);
+
                     if (data->info.sampler)
                     {
                         m_backend->logicalDevice.destroySampler(data->info.sampler);
                     }
                 }
             }
+
             delete data;
         }
 
@@ -381,6 +398,7 @@ namespace Chicane
         )
         {
             Renderer::VulkanRHIImageData* data = static_cast<VulkanRHIImageData*>(inImage.handle);
+
             if (!data || !inData)
             {
                 return;
@@ -398,6 +416,7 @@ namespace Chicane
             info.memoryProperties =
                 vk::MemoryPropertyFlagBits::eHostVisible | vk::MemoryPropertyFlagBits::eHostCoherent;
             VulkanBuffer staging;
+
             staging.init(info);
             std::memcpy(staging.map(), inData, size);
 
@@ -416,6 +435,7 @@ namespace Chicane
             }
 
             VulkanCommandBufferWorker::startJob(m_backend->mainCommandBuffer);
+
             vk::ImageSubresourceLayers layers;
             layers.aspectMask     = vk::ImageAspectFlagBits::eColor;
             layers.mipLevel       = 0;
@@ -426,6 +446,7 @@ namespace Chicane
             copy.imageExtent      = vk::Extent3D(inWidth, inHeight, 1);
             m_backend->mainCommandBuffer
                 .copyBufferToImage(staging.instance, data->info.instance, vk::ImageLayout::eTransferDstOptimal, copy);
+
             VulkanCommandBufferWorker::endJob(m_backend->mainCommandBuffer, m_backend->graphicsQueue, "RHI image");
             staging.destroy();
         }
@@ -433,6 +454,7 @@ namespace Chicane
         void VulkanRHIDevice::generateMips(RHI::Image inImage)
         {
             Renderer::VulkanRHIImageData* data = static_cast<VulkanRHIImageData*>(inImage.handle);
+
             if (!data)
             {
                 return;
@@ -504,17 +526,20 @@ namespace Chicane
             {
                 info.addressModeU = vk::SamplerAddressMode::eRepeat;
             }
+
             info.addressModeV = info.addressModeU;
             info.addressModeW = info.addressModeU;
             info.borderColor  = vk::BorderColor::eFloatOpaqueWhite;
             info.maxLod       = inCreateInfo.bHasMip ? 16.0f : 1.0f;
             data->sampler     = m_backend->logicalDevice.createSampler(info);
+
             return {data};
         }
 
         void VulkanRHIDevice::destroySampler(RHI::Sampler inSampler)
         {
             Renderer::VulkanRHISamplerData* data = static_cast<VulkanRHISamplerData*>(inSampler.handle);
+
             if (!data)
             {
                 return;
@@ -524,6 +549,7 @@ namespace Chicane
             {
                 m_backend->logicalDevice.destroySampler(data->sampler);
             }
+
             delete data;
         }
 
@@ -534,9 +560,11 @@ namespace Chicane
 
             VulkanDescriptorSetLayoutBidingsCreateInfo bidings;
             bidings.count = static_cast<std::uint32_t>(inCreateInfo.bindings.size());
+
             for (const RHI::Binding& binding : inCreateInfo.bindings)
             {
                 bidings.indices.push_back(binding.binding);
+
                 vk::DescriptorType type       = vk::DescriptorType::eUniformBuffer;
                 const bool bTypeStorageBuffer = static_cast<bool>(binding.type == RHI::BindingType::StorageBuffer);
 
@@ -551,9 +579,12 @@ namespace Chicane
                 {
                     type = vk::DescriptorType::eCombinedImageSampler;
                 }
+
                 bidings.types.push_back(type);
                 bidings.counts.push_back(binding.count);
+
                 vk::ShaderStageFlags stages;
+
                 if (binding.bIsVertex)
                 {
                     stages |= vk::ShaderStageFlagBits::eVertex;
@@ -563,24 +594,31 @@ namespace Chicane
                 {
                     stages |= vk::ShaderStageFlagBits::eFragment;
                 }
+
                 bidings.stages.push_back(stages);
+
                 if (binding.bIsPartiallyBound)
                 {
                     bidings.bindingFlags.push_back(vk::DescriptorBindingFlagBits::ePartiallyBound);
                 }
             }
+
             VulkanDescriptorSetLayout::init(data->layout, m_backend->logicalDevice, bidings);
+
             return {data};
         }
 
         void VulkanRHIDevice::destroyBindGroupLayout(RHI::BindGroupLayout inLayout)
         {
             Renderer::VulkanRHILayoutData* data = static_cast<VulkanRHILayoutData*>(inLayout.handle);
+
             if (!data)
             {
                 return;
             }
+
             m_backend->logicalDevice.destroyDescriptorSetLayout(data->layout);
+
             delete data;
         }
 
@@ -589,6 +627,7 @@ namespace Chicane
             std::vector<vk::WriteDescriptorSet>   writes;
             std::vector<vk::DescriptorBufferInfo> buffers;
             std::vector<vk::DescriptorImageInfo>  images;
+
             buffers.reserve(inResources.size());
             images.reserve(inResources.size());
             writes.reserve(inResources.size());
@@ -613,6 +652,7 @@ namespace Chicane
                     info.imageView   = image->info.view;
                     info.sampler     = sampler ? sampler->sampler : image->info.sampler;
                     images.push_back(info);
+
                     write.descriptorType = vk::DescriptorType::eCombinedImageSampler;
                     write.pImageInfo     = &images.back();
                 }
@@ -630,6 +670,7 @@ namespace Chicane
                                                : vk::DescriptorType::eUniformBuffer;
                     write.pBufferInfo    = &buffers.back();
                 }
+
                 writes.push_back(write);
             }
 
@@ -650,28 +691,33 @@ namespace Chicane
 
             VulkanDescriptorPoolCreateInfo poolInfo;
             poolInfo.maxSets = 1;
+
             poolInfo.sizes.push_back({vk::DescriptorType::eUniformBuffer, 8});
             poolInfo.sizes.push_back({vk::DescriptorType::eStorageBuffer, 8});
             poolInfo.sizes.push_back({vk::DescriptorType::eCombinedImageSampler, 16});
             VulkanDescriptorPool::init(data->pool, m_backend->logicalDevice, poolInfo);
             VulkanDescriptorSetLayout::allocate(data->set, m_backend->logicalDevice, data->layout, data->pool);
             writeGroup(data, inResources);
+
             return {data};
         }
 
         void VulkanRHIDevice::updateBindGroup(RHI::BindGroup inGroup, const std::vector<RHI::BindResource>& inResources)
         {
             Renderer::VulkanRHIGroupData* data = static_cast<VulkanRHIGroupData*>(inGroup.handle);
+
             if (!data)
             {
                 return;
             }
+
             writeGroup(data, inResources);
         }
 
         void VulkanRHIDevice::destroyBindGroup(RHI::BindGroup inGroup)
         {
             Renderer::VulkanRHIGroupData* data = static_cast<VulkanRHIGroupData*>(inGroup.handle);
+
             if (!data)
             {
                 return;
@@ -681,6 +727,7 @@ namespace Chicane
             {
                 m_backend->logicalDevice.destroyDescriptorPool(data->pool);
             }
+
             delete data;
         }
 
@@ -724,6 +771,7 @@ namespace Chicane
         {
             Renderer::VulkanRHIPipelineData* data = new VulkanRHIPipelineData();
             data->pushSize                        = inCreateInfo.pushConstantSize;
+
             if (inCreateInfo.bHasPushVertex)
             {
                 data->pushStages |= vk::ShaderStageFlagBits::eVertex;
@@ -750,6 +798,7 @@ namespace Chicane
                                           ? vk::FrontFace::eClockwise
                                           : vk::FrontFace::eCounterClockwise;
             rasterization.lineWidth = 1.0f;
+
             if (inCreateInfo.fill == RHI::FillMode::Line || inCreateInfo.topology == RHI::PrimitiveTopology::LineList)
             {
                 rasterization.depthBiasEnable         = VK_TRUE;
@@ -800,12 +849,14 @@ namespace Chicane
                 inCreateInfo.blend == RHI::BlendMode::Additive
                     ? VulkanGraphicsPipeline::sCreateAdditiveBlendAttachmentState()
                     : VulkanGraphicsPipeline::sCreateBlendAttachmentState(inCreateInfo.blend == RHI::BlendMode::Alpha);
+
             if (!inCreateInfo.bHasColorWrite)
             {
                 blend.colorWriteMask = {};
             }
 
             Renderer::VulkanGraphicsPipelineBuilder builder = VulkanGraphicsPipelineBuilder();
+
             if (inCreateInfo.vertexStride > 0)
             {
                 vk::VertexInputBindingDescription binding;
@@ -813,6 +864,7 @@ namespace Chicane
                 binding.stride    = inCreateInfo.vertexStride;
                 binding.inputRate = vk::VertexInputRate::eVertex;
                 builder           = builder.addVertexBinding(binding);
+
                 for (const RHI::VertexAttribute& attribute : inCreateInfo.vertexAttributes)
                 {
                     vk::VertexInputAttributeDescription desc;
@@ -870,6 +922,7 @@ namespace Chicane
             std::vector<vk::AttachmentDescription> attachments;
             std::vector<vk::AttachmentReference>   colorRefs;
             vk::AttachmentReference                depthRef;
+
             if (inCreateInfo.bHasColor)
             {
                 vk::AttachmentDescription color;
@@ -884,6 +937,7 @@ namespace Chicane
                 ref.attachment = 0;
                 ref.layout     = vk::ImageLayout::eColorAttachmentOptimal;
                 colorRefs.push_back(ref);
+
                 builder = builder.addColorBlendingAttachment(blend);
             }
 
@@ -907,6 +961,7 @@ namespace Chicane
 
             vk::SubpassDescription subpass;
             subpass.pipelineBindPoint = vk::PipelineBindPoint::eGraphics;
+
             if (!colorRefs.empty())
             {
                 subpass.colorAttachmentCount = 1;
@@ -917,6 +972,7 @@ namespace Chicane
             {
                 subpass.pDepthStencilAttachment = &depthRef;
             }
+
             builder = builder.addSubpass(subpass);
 
             for (RHI::BindGroupLayout layout : inCreateInfo.layouts)
@@ -930,6 +986,7 @@ namespace Chicane
                 vk::PushConstantRange range;
                 range.offset = 0;
                 range.size   = inCreateInfo.pushConstantSize;
+
                 if (inCreateInfo.bHasPushVertex)
                 {
                     range.stageFlags |= vk::ShaderStageFlagBits::eVertex;
@@ -939,21 +996,26 @@ namespace Chicane
                 {
                     range.stageFlags |= vk::ShaderStageFlagBits::eFragment;
                 }
+
                 builder = builder.addPushConstant(range);
             }
 
             builder.build(data->pipeline, m_backend->logicalDevice);
+
             return {data};
         }
 
         void VulkanRHIDevice::destroyPipeline(RHI::Pipeline inPipeline)
         {
             Renderer::VulkanRHIPipelineData* data = static_cast<VulkanRHIPipelineData*>(inPipeline.handle);
+
             if (!data)
             {
                 return;
             }
+
             data->pipeline.destroy();
+
             delete data;
         }
 
@@ -987,6 +1049,7 @@ namespace Chicane
             data->bIsHost                       = inMapped != nullptr;
             data->bIsOwned                      = false;
             data->mapped                        = inMapped;
+
             return {data};
         }
 
@@ -1001,6 +1064,7 @@ namespace Chicane
             data->layers                       = inLayers;
             data->bIsOwned                     = false;
             data->layout                       = rememberedLayout(data);
+
             return {data};
         }
 
@@ -1009,6 +1073,7 @@ namespace Chicane
             Renderer::VulkanRHIGroupData* data = new VulkanRHIGroupData();
             data->set                          = inSet;
             data->bIsOwned                     = false;
+
             return {data};
         }
 

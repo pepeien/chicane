@@ -26,6 +26,7 @@ namespace Editor
              node                                 = node->hasParent() ? node->getParent() : nullptr)
         {
             const Chicane::ReflectionFieldAccessor accessor = node->getField("attributeGroups");
+
             if (accessor.isValid() && accessor.isType<AttributeGroup::List>())
             {
                 const void* instance =
@@ -46,6 +47,7 @@ namespace Editor
     Chicane::String Attributes::getFieldDescription(Chicane::String inName)
     {
         const AttributeGroup::List* groups = this->groups();
+
         if (!groups)
         {
             return Chicane::String::sEmpty();

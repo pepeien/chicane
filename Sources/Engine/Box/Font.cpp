@@ -104,6 +104,7 @@ namespace Chicane
             const int   key    = static_cast<int>(std::round(weight));
 
             const auto found = m_instances.find(key);
+
             if (found != m_instances.end())
             {
                 return found->second;
@@ -111,9 +112,11 @@ namespace Chicane
 
             const FontFamily* nearest = &m_data;
             int               delta   = std::numeric_limits<int>::max();
+
             for (const auto& [instanceKey, instance] : m_instances)
             {
                 const int distance = std::abs(instanceKey - key);
+
                 if (distance < delta)
                 {
                     delta   = distance;
@@ -144,6 +147,7 @@ namespace Chicane
 
             m_raw  = inData;
             m_data = parseData(inData);
+
             rebuildInstances();
             bakePreview();
         }
@@ -151,6 +155,7 @@ namespace Chicane
         std::vector<const FontFamily*> Font::getInstances() const
         {
             std::vector<const FontFamily*> result;
+
             result.reserve(m_instances.size());
 
             for (const auto& [weight, instance] : m_instances)
@@ -185,6 +190,7 @@ namespace Chicane
 
             m_raw  = Base64::decodeToUnsigned(getPayload());
             m_data = parseData(m_raw);
+
             rebuildInstances();
         }
 
@@ -202,6 +208,7 @@ namespace Chicane
             }
 
             String label = m_data.getFamily();
+
             if (label.isEmpty())
             {
                 label = m_data.getName();
@@ -213,6 +220,7 @@ namespace Chicane
             }
 
             const std::unique_ptr<AssetPreview> preview = AssetPreview::sCreateFromFont(getFilepath(), m_data, label);
+
             if (!preview || !preview->image)
             {
                 return;

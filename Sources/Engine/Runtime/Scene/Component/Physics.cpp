@@ -19,6 +19,7 @@ namespace Chicane
     {
         const Vec3& min = inBounds.getMin().base;
         const Vec3& max = inBounds.getMax().base;
+
         if (min.x >= max.x || min.y >= max.y || min.z >= max.z)
         {
             return Vec3::sZero();
@@ -38,10 +39,12 @@ namespace Chicane
         const Vec3 half = inBounds.getSize() * inScale * 0.5f;
 
         Vertex::List corners(2);
+
         corners.at(0).position = inCenter - half;
         corners.at(1).position = inCenter + half;
 
         Bounds3D bounds(corners);
+
         bounds.transform(Mat4(1.0f));
 
         return bounds;
@@ -90,13 +93,16 @@ namespace Chicane
 
         const Transform transform = getKerb()->getBodyTransform(m_body, true);
         const Vec3      location  = transform.getTranslation() - m_sync.actorToBody;
+
         if (!m_parent || !changed(location, m_parent->getTranslation()))
         {
             return;
         }
 
         m_flags |= PhysicsFlags::PullingActor;
+
         m_parent->setAbsoluteTranslation(location);
+
         m_flags &= ~PhysicsFlags::PullingActor;
     }
 
@@ -240,6 +246,7 @@ namespace Chicane
         if (body.shape == Kerb::BodyShape::Polygon)
         {
             const Kerb::BodyPolygon polygon = getKerb()->getBodyPolygon(m_body);
+
             if (polygon.first.size() < 3 || polygon.second.empty())
             {
                 return;
@@ -250,6 +257,7 @@ namespace Chicane
                 const Vertex::Index i0 = polygon.first[i];
                 const Vertex::Index i1 = polygon.first[i + 1];
                 const Vertex::Index i2 = polygon.first[i + 2];
+
                 if (i0 >= polygon.second.size() || i1 >= polygon.second.size() || i2 >= polygon.second.size())
                 {
                     continue;
@@ -369,6 +377,7 @@ namespace Chicane
 
         const Kerb::CollisionPresetInfo info = getKerb() ? getKerb()->resolveCollisionPreset(inPreset, body.motion)
                                                          : Kerb::resolveCollisionPreset(inPreset, body.motion);
+
         if (info.layer != Kerb::ObjectLayer::Auto)
         {
             body.layer     = info.layer;
@@ -433,6 +442,7 @@ namespace Chicane
         }
 
         const Vec3 current = getKerb()->getBodyTransform(m_body).getTranslation();
+
         moveTo(current + inOffset);
     }
 
@@ -479,6 +489,7 @@ namespace Chicane
     void CPhysics::dispatchContacts(Kerb::Engine& inKerb)
     {
         const std::vector<Kerb::BodyContact> contacts = inKerb.drainBodyContacts();
+
         if (contacts.empty())
         {
             return;
@@ -487,6 +498,7 @@ namespace Chicane
         CH_TRACER_SCOPE_SLICE("Physics", "Component", "Contacts");
 
         std::unordered_set<std::uint64_t> seen;
+
         seen.reserve(contacts.size());
 
         for (const Kerb::BodyContact& contact : contacts)
@@ -494,6 +506,7 @@ namespace Chicane
             const std::uint32_t low  = std::min(contact.first.value(), contact.second.value());
             const std::uint32_t high = std::max(contact.first.value(), contact.second.value());
             const std::uint64_t key  = (static_cast<std::uint64_t>(low) << 32) | high;
+
             if (!seen.insert(key).second)
             {
                 continue;
@@ -501,6 +514,7 @@ namespace Chicane
 
             CPhysics* first  = static_cast<CPhysics*>(inKerb.getBodyOwner(contact.first));
             CPhysics* second = static_cast<CPhysics*>(inKerb.getBodyOwner(contact.second));
+
             if (!first || !second || first == second || !first->canCollide() || !second->canCollide())
             {
                 continue;
@@ -508,6 +522,7 @@ namespace Chicane
 
             Actor* left  = dynamic_cast<Actor*>(first->getParent());
             Actor* right = dynamic_cast<Actor*>(second->getParent());
+
             if (!left || !right || left == right)
             {
                 continue;
@@ -571,6 +586,7 @@ namespace Chicane
         {
             kerb->destroyBody(m_body);
         }
+
         m_body = Kerb::Body::sInvalid();
 
         syncTickState();
@@ -579,6 +595,7 @@ namespace Chicane
     void CPhysics::rebuildBody()
     {
         const bool bWasActive = isActive() && hasBody();
+
         destroyBody();
         ensureBody();
 
@@ -597,10 +614,13 @@ namespace Chicane
 
         const Vec3 scale     = getScale();
         const Vec3 localSize = localBoundsSize(m_parent->getBounds());
+
         if (changed(scale, m_sync.scale) || changed(localSize, m_sync.localSize))
         {
             m_flags |= PhysicsFlags::SyncingBody;
+
             rebuildBody();
+
             m_flags &= ~PhysicsFlags::SyncingBody;
 
             return;
@@ -608,6 +628,7 @@ namespace Chicane
 
         const bool bRelativeMoved = changed(getRelativeTranslation(), m_sync.relativeTranslation) ||
                                     changed(getRelativeRotation().getAngles(), m_sync.relativeRotation);
+
         const bool bParentTranslated = m_parent && changed(m_parent->getTranslation(), m_sync.parentTranslation);
         const bool bParentRotated =
             m_parent && changed(m_parent->getAbsoluteRotation().getAngles(), m_sync.parentRotation);
@@ -646,11 +667,13 @@ namespace Chicane
         }
 
         Kerb::ObjectLayer resolved = Kerb::resolveObjectLayer(body.layer, body.motion);
+
         if (body.bShouldUsePreset)
         {
             const Kerb::ObjectLayer presetLayer =
                 getKerb() ? getKerb()->resolveCollisionPreset(body.preset, body.motion).layer
                           : Kerb::resolveCollisionPreset(body.preset, body.motion).layer;
+
             if (presetLayer != Kerb::ObjectLayer::Auto)
             {
                 resolved = presetLayer;
@@ -688,6 +711,7 @@ namespace Chicane
         }
 
         Transform transform = makeBodyTransform(colliderCenter());
+
         if (body.motion == Kerb::MotionType::Dynamic && body.shape == Kerb::BodyShape::Capsule)
         {
             transform.setRotation(getKerb()->getBodyTransform(m_body).getRotation());
@@ -699,6 +723,7 @@ namespace Chicane
     Transform CPhysics::makeBodyTransform(const Vec3& inLocation) const
     {
         Transform transform;
+
         transform.setScale(getScale());
         transform.setRotation(getRotation());
         transform.setTranslation(inLocation);

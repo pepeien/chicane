@@ -86,12 +86,14 @@ namespace Chicane
         void Bus::send(const String& inName, const String& inData)
         {
             const auto found = m_slots.find(inName);
+
             if (found == m_slots.end())
             {
                 return;
             }
 
             const std::vector<Slot> slots = found->second;
+
             dispatch(slots, inData);
         }
 
@@ -105,18 +107,21 @@ namespace Chicane
             }
 
             const auto byId = m_addressed.find(inId);
+
             if (byId == m_addressed.end())
             {
                 return;
             }
 
             const auto byName = byId->second.find(inName);
+
             if (byName == byId->second.end())
             {
                 return;
             }
 
             const std::vector<Slot> slots = byName->second;
+
             dispatch(slots, inData);
         }
     }

@@ -61,6 +61,7 @@ namespace Chicane
             };
 
             std::vector<StyleFile*> ancestors;
+
             for (Component* ancestor = m_hierarchy.parent; ancestor && ancestor != this;)
             {
                 if (ancestor->m_styleState.file)
@@ -74,6 +75,7 @@ namespace Chicane
                 }
 
                 Component* next = ancestor->m_hierarchy.parent;
+
                 if (!next || next == ancestor)
                 {
                     break;
@@ -88,6 +90,7 @@ namespace Chicane
             }
 
             addFile(m_styleState.file);
+
             if (hasState(ComponentFlags::HasOwnStyle))
             {
                 addFile(m_styleState.styles.get());
@@ -95,6 +98,7 @@ namespace Chicane
 
             const String inlineStyle =
                 hasAttribute(STYLE_ATTRIBUTE_NAME) ? getAttribute(STYLE_ATTRIBUTE_NAME) : String::sEmpty();
+
             const bool bHasInlineStyle = !inlineStyle.trim().isEmpty();
 
             if (files.empty() && !bHasInlineStyle)
@@ -182,6 +186,7 @@ namespace Chicane
             );
 
             StyleRuleset::Properties properties;
+
             for (const StyleMatch& match : matches)
             {
                 for (const auto& [key, value] : match.source->properties)
@@ -223,6 +228,7 @@ namespace Chicane
             }
 
             m_hash.live = String::sEmpty();
+
             for (const auto& [key, value] : properties)
             {
                 if (value.contains("ref(") || isReference(value))
@@ -320,6 +326,7 @@ namespace Chicane
         const String& Component::getStyleVariable(const String& inName) const
         {
             const auto found = m_styleState.variables.find(inName);
+
             if (found != m_styleState.variables.end())
             {
                 return found->second;
@@ -328,6 +335,7 @@ namespace Chicane
             if (hasStyleFile())
             {
                 const String& value = m_styleState.file->getVariable(inName);
+
                 if (!value.isEmpty())
                 {
                     return value;
@@ -421,6 +429,7 @@ namespace Chicane
                     if (c == Style::CLASS_SELECTOR || c == Style::ID_SELECTOR)
                     {
                         next = i;
+
                         break;
                     }
                 }
@@ -483,6 +492,7 @@ namespace Chicane
             }
 
             std::vector<String> parts = inValue.split(Style::SELECTOR_SEPARATOR_SPACE);
+
             if (parts.empty())
             {
                 return false;
@@ -508,6 +518,7 @@ namespace Chicane
                 }
 
                 Component* next = ancestor->m_hierarchy.parent;
+
                 if (!next || next == ancestor)
                 {
                     break;
@@ -522,6 +533,7 @@ namespace Chicane
         static bool matchesSiblingSelector(const Component& inComponent, const StyleSiblingSelector& inSelector)
         {
             const Component* parent = inComponent.getParent();
+
             if (!parent)
             {
                 return false;
@@ -556,6 +568,7 @@ namespace Chicane
             }
 
             const int index = has(inSelector.flags, StyleSiblingFlags::FromEnd) ? (count - position + 1) : position;
+
             if (index <= 0)
             {
                 return false;
@@ -567,6 +580,7 @@ namespace Chicane
             }
 
             const int delta = index - inSelector.offset;
+
             if (delta % inSelector.step != 0)
             {
                 return false;
@@ -603,6 +617,7 @@ namespace Chicane
                 }
 
                 Component* next = ancestor->m_hierarchy.parent;
+
                 if (!next || next == ancestor)
                 {
                     break;
@@ -678,6 +693,7 @@ namespace Chicane
             };
 
             std::vector<StyleFile*> ancestors;
+
             for (const Component* ancestor = m_hierarchy.parent; ancestor && ancestor != this;
                  ancestor                  = ancestor->m_hierarchy.parent)
             {
@@ -726,6 +742,7 @@ namespace Chicane
             for (const StyleKeyframe& frame : inKeyframes)
             {
                 Style snapshot;
+
                 snapshot.setParent(this);
                 snapshot.setProperties(frame.properties);
                 snapshot.refresh();
@@ -755,6 +772,7 @@ namespace Chicane
                     if (found == tracks.end())
                     {
                         tracks.insert({name, Drift::Track(name)});
+
                         found = tracks.find(name);
                     }
 

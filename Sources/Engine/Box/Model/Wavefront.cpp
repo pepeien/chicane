@@ -69,6 +69,7 @@ namespace Chicane
             ModelParsedMap parse(const ModelRaw& inData)
             {
                 String data = String(inData.begin(), inData.end());
+
                 data.append('\n');
 
                 fastObjMesh* mesh = fast_obj_read_memory(&data.front(), &data.back());
@@ -83,6 +84,7 @@ namespace Chicane
                 std::vector<std::uint32_t> faceIndexOffsets(mesh->face_count);
                 {
                     std::uint32_t offset = 0;
+
                     for (std::uint32_t f = 0; f < mesh->face_count; f++)
                     {
                         faceIndexOffsets[f] = offset;
@@ -100,6 +102,7 @@ namespace Chicane
                     for (std::uint32_t f = 0; f < obj.face_count; f++)
                     {
                         std::uint32_t faceIndex = obj.face_offset + f;
+
                         if (faceIndex >= mesh->face_count)
                         {
                             break;

@@ -11,7 +11,7 @@ namespace Chicane
 {
     namespace Grid
     {
-        struct GlyphDraw
+        struct CHICANE_GRID GlyphDraw
         {
         public:
             Vec2        origin;

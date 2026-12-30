@@ -17,5 +17,7 @@ int main(int argc, char* argv[])
         return EXIT_FAILURE;
     }
 
+    Chicane::Log::dump("Logging.log");
+
     return EXIT_SUCCESS;
 }

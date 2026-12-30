@@ -1,5 +1,7 @@
 #include "Chicane/Grid/Component/Icon.reflected.hpp"
 
+#include "Chicane/Grid/Document.hpp"
+
 #include <cctype>
 #include <memory>
 #include <stdexcept>
@@ -65,6 +67,7 @@ namespace Chicane
         void Icon::refreshSource()
         {
             const String name = parseText(m_nameBinding).trim();
+
             if (name.isEmpty() || name.equals(m_resolvedName))
             {
                 return;
@@ -73,6 +76,7 @@ namespace Chicane
             const bool bIsBound = isReference(m_nameBinding) || isReference(m_sourceBinding);
 
             const String source = parseText(m_sourceBinding).trim();
+
             if (source.isEmpty())
             {
                 if (bIsBound)
@@ -129,6 +133,7 @@ namespace Chicane
             for (std::size_t i = 0; i < inValue.size(); i++)
             {
                 const char character = inValue.at(i);
+
                 if (character == '-' || character == '_' || character == ' ')
                 {
                     bShouldCapitalize = true;
@@ -159,7 +164,7 @@ namespace Chicane
                 throw std::runtime_error("Icon name must be a file stem [" + inName + "]");
             }
 
-            if (name.endsWith(".grid") || name.endsWith(".svg"))
+            if (name.endsWith(Document::EXTENSION) || name.endsWith(Svg::EXTENSION))
             {
                 name = name.substr(0, name.lastOf('.'));
             }
@@ -167,17 +172,19 @@ namespace Chicane
             name = toCamelCase(name);
 
             FileSystem::Path folder(inFolder);
+
             if (folder.toString().contains(".."))
             {
                 throw std::runtime_error("Icon source folder is invalid [" + inFolder + "]");
             }
 
-            return folder / FileSystem::Path(name + ".grid");
+            return folder / FileSystem::Path(name + Document::EXTENSION);
         }
 
         void Icon::applySource(const FileSystem::Path& inPath)
         {
             const XmlNode root = findSource(inPath);
+
             if (root.empty())
             {
                 throw std::runtime_error("Icon source does not have a root [" + inPath.toString() + "]");

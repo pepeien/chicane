@@ -58,6 +58,7 @@ namespace Chicane
         float parseFloat(const String& inValue, float inFallback)
         {
             const String value = inValue.trim();
+
             if (value.isEmpty())
             {
                 return inFallback;
@@ -67,6 +68,7 @@ namespace Chicane
             char*              end  = nullptr;
             errno                   = 0;
             const float parsed      = std::strtof(text.c_str(), &end);
+
             if (end == text.c_str() || errno == ERANGE)
             {
                 return inFallback;
@@ -78,6 +80,7 @@ namespace Chicane
         bool parseBool(const String& inValue, bool bInFallback)
         {
             const String value = inValue.trim();
+
             if (value.isEmpty())
             {
                 return bInFallback;
@@ -89,6 +92,7 @@ namespace Chicane
         std::uint32_t parseUint(const String& inValue, std::uint32_t inFallback)
         {
             const String value = inValue.trim();
+
             if (value.isEmpty())
             {
                 return inFallback;
@@ -98,6 +102,7 @@ namespace Chicane
             char*              end     = nullptr;
             errno                      = 0;
             const unsigned long parsed = std::strtoul(text.c_str(), &end, 10);
+
             if (end == text.c_str() || errno == ERANGE)
             {
                 return inFallback;
@@ -109,6 +114,7 @@ namespace Chicane
         int parseInt(const String& inValue, int inFallback)
         {
             const String value = inValue.trim();
+
             if (value.isEmpty())
             {
                 return inFallback;
@@ -118,6 +124,7 @@ namespace Chicane
             char*              end  = nullptr;
             errno                   = 0;
             const long parsed       = std::strtol(text.c_str(), &end, 10);
+
             if (end == text.c_str() || errno == ERANGE)
             {
                 return inFallback;
@@ -129,12 +136,14 @@ namespace Chicane
         Vec3 parseVec3(const String& inValue, const Vec3& inFallback)
         {
             String value = inValue.trim();
+
             if (value.size() >= 2 && value.startsWith('[') && value.endsWith(']'))
             {
                 value = value.substr(1, value.size() - 2).trim();
             }
 
             const std::vector<String> values = value.split(',');
+
             if (values.size() < 3)
             {
                 return inFallback;
@@ -157,6 +166,7 @@ namespace Chicane
         Vec4 parseColor(const String& inValue, const Vec4& inFallback)
         {
             const String value = inValue.trim();
+
             if (value.isEmpty())
             {
                 return inFallback;
@@ -175,6 +185,7 @@ namespace Chicane
             }
 
             const std::vector<String> values = value.split(',');
+
             if (values.size() < 3)
             {
                 return inFallback;

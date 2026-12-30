@@ -20,6 +20,9 @@ namespace Chicane
         class CHICANE_GRID Svg : public Component
         {
         public:
+            // File
+            static constexpr inline const char* EXTENSION = ".svg";
+
             // Tag
             static constexpr inline const char* TAG_ID           = "Svg";
             static constexpr inline const char* SVG_TAG          = "svg";

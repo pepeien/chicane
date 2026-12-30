@@ -44,6 +44,7 @@ namespace Chicane
             }
 
             RHI::Device* device = m_backend->getRHIDevice();
+
             device->updateBuffer(
                 modelVertexBuffer,
                 inResource.getVertices().data(),
@@ -76,6 +77,7 @@ namespace Chicane
         void LScene::destroyModelBuffers()
         {
             RHI::Device* device = m_backend->getRHIDevice();
+
             if (!device)
             {
                 return;
@@ -83,6 +85,7 @@ namespace Chicane
 
             device->destroyBuffer(modelVertexBuffer);
             device->destroyBuffer(modelIndexBuffer);
+
             modelVertexBuffer = {};
             modelIndexBuffer  = {};
         }
@@ -118,6 +121,7 @@ namespace Chicane
         void LScene::destroyShadowImage()
         {
             RHI::Device* device = m_backend->getRHIDevice();
+
             if (!device)
             {
                 return;
@@ -126,10 +130,13 @@ namespace Chicane
             for (std::uint32_t cascade = 0; cascade < SHADOW_CASCADE_COUNT; cascade++)
             {
                 device->destroyImage(shadowLayerViews[cascade]);
+
                 shadowLayerViews[cascade] = {};
             }
+
             device->destroySampler(shadowSampler);
             device->destroyImage(shadowImage);
+
             shadowSampler = {};
             shadowImage   = {};
         }
@@ -161,6 +168,7 @@ namespace Chicane
         void LScene::destroySkyImage()
         {
             RHI::Device* device = m_backend->getRHIDevice();
+
             if (!device)
             {
                 return;
@@ -168,6 +176,7 @@ namespace Chicane
 
             device->destroySampler(skySampler);
             device->destroyImage(skyImage);
+
             skySampler = {};
             skyImage   = {};
         }
@@ -199,6 +208,7 @@ namespace Chicane
         void LScene::destroySkyPanoramaImage()
         {
             RHI::Device* device = m_backend->getRHIDevice();
+
             if (!device)
             {
                 return;
@@ -206,6 +216,7 @@ namespace Chicane
 
             device->destroySampler(skyPanoramaSampler);
             device->destroyImage(skyPanoramaImage);
+
             skyPanoramaSampler = {};
             skyPanoramaImage   = {};
         }

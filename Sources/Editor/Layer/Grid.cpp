@@ -29,6 +29,7 @@ namespace Editor
         binding.bIsVertex   = true;
         binding.bIsFragment = true;
         layout.bindings.push_back(binding);
+
         m_layout = device->createBindGroupLayout(layout);
 
         Chicane::Renderer::RHI::PipelineCreateInfo desc;
@@ -55,6 +56,7 @@ namespace Editor
     void LGrid::onDestruction()
     {
         Chicane::Renderer::RHI::Device* device = m_backend->getRHIDevice();
+
         if (!device)
         {
             return;
@@ -64,6 +66,7 @@ namespace Editor
         {
             device->destroyBindGroup(group);
         }
+
         device->destroyPipeline(m_pipeline);
         device->destroyBindGroupLayout(m_layout);
     }
@@ -81,6 +84,7 @@ namespace Editor
         }
 
         Tool* editor = Tool::sFind();
+
         if (!editor)
         {
             return false;
@@ -142,7 +146,6 @@ namespace Editor
         Chicane::Renderer::ViewportSettings viewport;
         viewport.width  = "100%";
         viewport.height = "100%";
-
         setViewport(viewport);
     }
 }

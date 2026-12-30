@@ -19,6 +19,7 @@ void Wand::onAttachment(Chicane::Object* inParent)
     Chicane::CMesh::onAttachment(inParent);
 
     Chicane::CCamera* camera = dynamic_cast<Chicane::CCamera*>(inParent);
+
     if (!camera || camera->getNearClip() <= 0.02f)
     {
         return;
@@ -35,6 +36,7 @@ void Wand::playFire(const Chicane::Vec3& inAim, const Chicane::Vec3& inImpact) c
     play.origin      = origin;
     play.destination = inImpact;
     play.bHasBeam    = true;
+
     play.transform.setTranslation(origin);
 
     if (Chicane::Smoke::Engine* smoke = getSmoke())

@@ -31,15 +31,18 @@ namespace Chicane
             std::wstring wLocation = std::wstring(location.begin(), location.end());
 
             IFileOpenDialog* dialog = nullptr;
+
             if (SUCCEEDED(CoCreateInstance(CLSID_FileOpenDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&dialog))))
             {
                 DWORD options = 0;
+
                 dialog->GetOptions(&options);
                 dialog->SetOptions(options | FOS_PICKFOLDERS | FOS_PATHMUSTEXIST | FOS_NOCHANGEDIR);
 
                 dialog->SetTitle(wTitle.c_str());
 
                 IShellItem* locationFolder = NULL;
+
                 if (SUCCEEDED(SHCreateItemFromParsingName(wLocation.c_str(), NULL, IID_PPV_ARGS(&locationFolder))))
                 {
                     dialog->SetFolder(locationFolder);
@@ -50,9 +53,11 @@ namespace Chicane
                 if (SUCCEEDED(dialog->Show(nullptr)))
                 {
                     IShellItem* item = nullptr;
+
                     if (SUCCEEDED(dialog->GetResult(&item)))
                     {
                         PWSTR path = nullptr;
+
                         if (SUCCEEDED(item->GetDisplayName(SIGDN_FILESYSPATH, &path)))
                         {
                             std::wstring wPath(path);
@@ -68,6 +73,7 @@ namespace Chicane
 
                 dialog->Release();
             }
+
 #elif IS_LINUX
             String command = "zenity";
 

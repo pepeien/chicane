@@ -28,6 +28,7 @@ namespace Chicane
             const char* begin = inValue.toChar();
             char*       end   = nullptr;
             const long  value = std::strtol(begin, &end, 10);
+
             if (end == begin || *end != '\0')
             {
                 return false;
@@ -41,9 +42,11 @@ namespace Chicane
         static bool parseAnPlusB(String inArgument, int& outStep, int& outOffset)
         {
             String compact;
+
             for (std::size_t index = 0; index < inArgument.size(); index++)
             {
                 const char character = inArgument.at(index);
+
                 if (character != Style::SELECTOR_SEPARATOR_SPACE && character != Style::PSEUDO_ARGUMENT_TAB)
                 {
                     compact.append(character);
@@ -72,6 +75,7 @@ namespace Chicane
             }
 
             const std::size_t stepMark = compact.find(Style::PSEUDO_STEP_MARK);
+
             if (stepMark == String::npos)
             {
                 outStep = Style::PSEUDO_ZERO_STEP;
@@ -119,6 +123,7 @@ namespace Chicane
         static bool startsWithToken(const String& inValue, std::size_t inAt, const char* inToken)
         {
             const std::size_t length = std::strlen(inToken);
+
             if (inAt + length > inValue.size() || !inValue.substr(inAt, length).equals(inToken))
             {
                 return false;
@@ -164,6 +169,7 @@ namespace Chicane
                 if (startsWithToken(inSelector, index, Style::PSEUDO_FIRST_CHILD))
                 {
                     consider(index, std::strlen(Style::PSEUDO_FIRST_CHILD), selector);
+
                     continue;
                 }
 
@@ -171,6 +177,7 @@ namespace Chicane
                 {
                     selector.flags |= StyleSiblingFlags::FromEnd;
                     consider(index, std::strlen(Style::PSEUDO_LAST_CHILD), selector);
+
                     continue;
                 }
 
@@ -178,6 +185,7 @@ namespace Chicane
                 {
                     selector.flags |= StyleSiblingFlags::OfType;
                     consider(index, std::strlen(Style::PSEUDO_FIRST_OF_TYPE), selector);
+
                     continue;
                 }
 
@@ -186,6 +194,7 @@ namespace Chicane
                     selector.flags |= StyleSiblingFlags::OfType;
                     selector.flags |= StyleSiblingFlags::FromEnd;
                     consider(index, std::strlen(Style::PSEUDO_LAST_OF_TYPE), selector);
+
                     continue;
                 }
 
@@ -195,6 +204,7 @@ namespace Chicane
                 for (std::size_t token = 0; token < 2; token++)
                 {
                     const std::size_t tokenLength = std::strlen(nthTokens[token]);
+
                     if (index + tokenLength > inSelector.size() ||
                         !inSelector.substr(index, tokenLength).equals(nthTokens[token]))
                     {
@@ -203,12 +213,14 @@ namespace Chicane
 
                     const std::size_t close =
                         inSelector.toStandard().find(Style::PSEUDO_ARGUMENT_CLOSE, index + tokenLength);
+
                     if (close == std::string::npos)
                     {
                         continue;
                     }
 
                     const String argument = inSelector.substr(index + tokenLength, close - (index + tokenLength));
+
                     if (!parseAnPlusB(argument, selector.step, selector.offset))
                     {
                         continue;
@@ -216,6 +228,7 @@ namespace Chicane
 
                     ((bIsOfTypeToken[token]) ? (selector.flags |= StyleSiblingFlags::OfType)
                                              : (selector.flags &= ~StyleSiblingFlags::OfType));
+
                     consider(index, close - index + 1, selector);
                 }
             }
@@ -235,6 +248,7 @@ namespace Chicane
                 for (const StylePseudoClass& entry : PSEUDO_CLASSES)
                 {
                     const std::size_t found = ioSelector.find(entry.token);
+
                     if (found != String::npos && (stateAt == String::npos || found < stateAt))
                     {
                         stateAt    = found;
@@ -257,6 +271,7 @@ namespace Chicane
                     status |= stateMatch->status;
                     ioSelector =
                         ioSelector.substr(0, stateAt) + ioSelector.substr(stateAt + std::strlen(stateMatch->token));
+
                     continue;
                 }
 
@@ -447,9 +462,11 @@ namespace Chicane
                     if (isFillPercent(inValue) && canKeepFillPercent(SizeDirection::Horizontal))
                     {
                         const Component* layoutParent = m_snapshot.parent->getParent();
+
                         if (layoutParent)
                         {
                             const float share = layoutParent->getRemainingContentSize(m_snapshot.parent).x;
+
                             if (share > 0.01f)
                             {
                                 return share;
@@ -478,9 +495,11 @@ namespace Chicane
                     if (isFillPercent(inValue) && canKeepFillPercent(SizeDirection::Vertical))
                     {
                         const Component* layoutParent = m_snapshot.parent->getParent();
+
                         if (layoutParent)
                         {
                             const float share = layoutParent->getRemainingContentSize(m_snapshot.parent).y;
+
                             if (share > 0.01f)
                             {
                                 return share;
@@ -987,6 +1006,7 @@ namespace Chicane
 
             background.color.copyValue(inStyle.background.color);
             background.image.copyValue(inStyle.background.image);
+
             background.gradients = inStyle.background.gradients;
 
             foregroundColor.copyValue(inStyle.foregroundColor);
@@ -1075,12 +1095,14 @@ namespace Chicane
             }
 
             const Component* layoutParent = m_snapshot.parent->getParent();
+
             if (!layoutParent)
             {
                 return false;
             }
 
             const Style& parentStyle = layoutParent->getStyle();
+
             if (!parentStyle.isDisplay(StyleDisplay::Flex) || parentStyle.flex.wrap.get() != StyleFlexWrap::NoWrap)
             {
                 return false;
@@ -1111,6 +1133,7 @@ namespace Chicane
             if (isFillPercent(width.value.getRaw()))
             {
                 const float next = std::max(0.0f, inRemaining.x);
+
                 if (std::abs(width.value.get() - next) > 0.01f)
                 {
                     width.value.set(next);
@@ -1120,6 +1143,7 @@ namespace Chicane
             if (isFillPercent(height.value.getRaw()))
             {
                 const float next = std::max(0.0f, inRemaining.y);
+
                 if (std::abs(height.value.get() - next) > 0.01f)
                 {
                     height.value.set(next);
@@ -1328,6 +1352,7 @@ namespace Chicane
             if (hasParent())
             {
                 const Vec2& size = m_snapshot.parent->getSize();
+
                 radius.constrain(size.x, size.y);
             }
         }
@@ -1918,11 +1943,13 @@ namespace Chicane
 
                 result.append(keyword);
                 result.append(METHOD_PARAMS_OPENING);
+
                 for (const String& param : params)
                 {
                     result.append(parseText(param.trim()));
                     result.append(",");
                 }
+
                 result.popBack();
                 result.append(METHOD_PARAMS_CLOSING);
             }
@@ -1953,6 +1980,7 @@ namespace Chicane
             Vec2 size = inBox->getInnerLayoutSize();
 
             const Style& style = inBox->getStyle();
+
             if (!style.isDisplay(StyleDisplay::Flex) || style.flex.wrap.get() == StyleFlexWrap::Wrap)
             {
                 return size;
@@ -1964,6 +1992,7 @@ namespace Chicane
                 const bool   bIsRow     = style.flex.direction.get() == StyleFlexDirection::Row;
                 const bool   bIsFill    = bIsRow ? childStyle.isFillPercent(childStyle.width.value.getRaw())
                                                  : childStyle.isFillPercent(childStyle.height.value.getRaw());
+
                 if (bIsFill)
                 {
                     return inBox->getRemainingContentSize(inChild);
@@ -1971,6 +2000,7 @@ namespace Chicane
             }
 
             std::uint32_t count = 0;
+
             for (const Component* child : inBox->getChildren())
             {
                 if (!child || !child->isDisplayable() || child->getStyle().isPosition(StylePosition::Absolute))
@@ -2005,12 +2035,14 @@ namespace Chicane
         float Style::parseSize(const String& inValue, SizeDirection inDirection, const Vec2* inBox) const
         {
             Size result;
+
             result.setFontSize(Box::Font::BASE_SIZE);
             result.setTextParser([this](const String& inValue) { return parseText(inValue); });
 
             if (hasParent())
             {
                 const Component* sizeRoot = nullptr;
+
                 for (const Component* node = m_snapshot.parent; node; node = node->getParent())
                 {
                     if (dynamic_cast<const Viewport*>(node))
@@ -2044,9 +2076,11 @@ namespace Chicane
             if (bHasParent)
             {
                 const Component* containingBlock = m_snapshot.parent->getContainingBlock();
+
                 if (containingBlock && containingBlock != m_snapshot.parent)
                 {
                     const bool bIsAbsolute = m_snapshot.parent->getStyle().isPosition(StylePosition::Absolute);
+
                     result.setParent(
                         bIsAbsolute ? containingBlock->getInnerLayoutSize()
                                     : percentContainingSize(containingBlock, m_snapshot.parent)
@@ -2060,6 +2094,7 @@ namespace Chicane
         float Style::parseSizeLimit(const String& inValue, SizeDirection inDirection) const
         {
             const String value = parseText(inValue).trim().toLower();
+
             if (value.isEmpty() || value.equals(SIZE_LIMIT_TYPE_NONE) || value.equals(Size::AUTO_KEYWORD))
             {
                 return 0.0f;
@@ -2133,6 +2168,7 @@ namespace Chicane
         String Style::parseReference(const String& inValue) const
         {
             const std::size_t open = inValue.firstOf(METHOD_PARAMS_OPENING);
+
             if (open == String::npos)
             {
                 return inValue;
@@ -2140,9 +2176,11 @@ namespace Chicane
 
             std::uint32_t depth = 0;
             std::size_t   close = String::npos;
+
             for (std::size_t i = open; i < inValue.size(); i++)
             {
                 const char character = inValue.at(i);
+
                 if (character == METHOD_PARAMS_OPENING)
                 {
                     depth++;
@@ -2156,6 +2194,7 @@ namespace Chicane
                 }
 
                 depth--;
+
                 if (depth == 0)
                 {
                     close = i;
@@ -2170,6 +2209,7 @@ namespace Chicane
             }
 
             String result = "";
+
             result.append(REFERENCE_VALUE_OPENING);
             result.append(inValue.substr(open + 1, close - open - 1));
             result.append(REFERENCE_VALUE_CLOSING);
@@ -2188,11 +2228,13 @@ namespace Chicane
             String value = inValue.trim();
 
             String expanded;
+
             for (std::size_t i = 0; i < value.size();)
             {
                 if (value.at(i) != VARIABLE_KEYWORD)
                 {
                     expanded.append(value.at(i));
+
                     i++;
 
                     continue;
@@ -2202,6 +2244,7 @@ namespace Chicane
                 while (end < value.size())
                 {
                     const char character = value.at(end);
+
                     if (!std::isalnum(static_cast<unsigned char>(character)) && character != '_' && character != '-')
                     {
                         break;
@@ -2213,21 +2256,25 @@ namespace Chicane
                 if (end == i + 1)
                 {
                     expanded.append(VARIABLE_KEYWORD);
+
                     i++;
 
                     continue;
                 }
 
                 const String resolved = m_snapshot.parent->getStyleVariable(value.substr(i + 1, end - i - 1));
+
                 if (resolved.isEmpty())
                 {
                     expanded.append(value.substr(i, end - i));
+
                     i = end;
 
                     continue;
                 }
 
                 expanded.append(parseText(resolved));
+
                 i = end;
             }
 
@@ -2239,12 +2286,14 @@ namespace Chicane
                 previous = value;
 
                 const std::size_t ref = value.find("ref(");
+
                 if (ref == String::npos)
                 {
                     break;
                 }
 
                 String converted;
+
                 converted.append(value.substr(0, ref));
                 converted.append(parseReference(value.substr(ref)));
 
@@ -2344,16 +2393,19 @@ namespace Chicane
                 TRANSITION_PROPERTY_ATTRIBUTE_NAME,
                 [](StyleTransition& outTransition, const String& inValue) { outTransition.property = inValue.trim(); }
             );
+
             applyList(
                 TRANSITION_DURATION_ATTRIBUTE_NAME,
                 [](StyleTransition& outTransition, const String& inValue)
                 { outTransition.duration = parseTime(inValue); }
             );
+
             applyList(
                 TRANSITION_TIMING_FUNCTION_ATTRIBUTE_NAME,
                 [](StyleTransition& outTransition, const String& inValue)
                 { outTransition.easing = parseEasing(inValue); }
             );
+
             applyList(
                 TRANSITION_DELAY_ATTRIBUTE_NAME,
                 [](StyleTransition& outTransition, const String& inValue) { outTransition.delay = parseTime(inValue); }
@@ -2371,6 +2423,7 @@ namespace Chicane
             const bool bHasDelay  = inProperties.find(ANIMATION_DELAY_ATTRIBUTE_NAME) != inProperties.end();
             const bool bHasIterations =
                 inProperties.find(ANIMATION_ITERATION_COUNT_ATTRIBUTE_NAME) != inProperties.end();
+
             const bool bHasDirection = inProperties.find(ANIMATION_DIRECTION_ATTRIBUTE_NAME) != inProperties.end();
             const bool bHasFill      = inProperties.find(ANIMATION_FILL_MODE_ATTRIBUTE_NAME) != inProperties.end();
             const bool bHasPlayState = inProperties.find(ANIMATION_PLAY_STATE_ATTRIBUTE_NAME) != inProperties.end();
@@ -2453,6 +2506,7 @@ namespace Chicane
                     for (const String& raw : splitOneliner(items.at(0)))
                     {
                         const String token = parseText(raw);
+
                         if (isTime(token))
                         {
                             if (!bHasDurationToken)
@@ -2645,6 +2699,7 @@ namespace Chicane
         StyleRuleset::Properties parseDeclarations(const String& inValue)
         {
             StyleRuleset::Properties properties;
+
             if (inValue.isEmpty())
             {
                 return properties;
@@ -2653,6 +2708,7 @@ namespace Chicane
             const auto flush = [&](const String& inDeclaration)
             {
                 const String declaration = inDeclaration.trim();
+
                 if (declaration.isEmpty())
                 {
                     return;
@@ -2686,6 +2742,7 @@ namespace Chicane
 
                 const String key   = declaration.substr(0, colon).trim();
                 const String value = declaration.substr(colon + 1).trim();
+
                 if (key.isEmpty() || value.isEmpty())
                 {
                     return;
@@ -2711,6 +2768,7 @@ namespace Chicane
                 }
 
                 flush(inValue.substr(start, i - start));
+
                 start = i + 1;
             }
 

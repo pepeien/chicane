@@ -39,6 +39,7 @@ namespace Chicane
     )
     {
         Vec2 result = Vec2::sZero();
+
         sToPosition(inWorldPosition, inView, inProjection, inViewport, result);
 
         return result;

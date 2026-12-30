@@ -24,6 +24,7 @@ namespace Chicane
             }
 
             const Input::KeyboardEvent event = *static_cast<Input::KeyboardEvent*>(inEvent.data);
+
             if (event.button != Input::KeyboardButton::Space && event.button != Input::KeyboardButton::Return)
             {
                 return false;
@@ -72,6 +73,7 @@ namespace Chicane
 
             bIsChecked = bInIsChecked;
             m_flags |= InputFlags::Edited;
+
             refreshState();
             commit();
             emitInput();
@@ -80,6 +82,7 @@ namespace Chicane
         void ButtonCheck::refreshChecked()
         {
             const String raw = getAttribute(CHECKED_ATTRIBUTE_NAME);
+
             if (raw.isEmpty())
             {
                 refreshState();
@@ -95,6 +98,7 @@ namespace Chicane
             }
 
             bIsChecked = parseChecked(raw, bIsChecked);
+
             refreshState();
         }
 
@@ -106,12 +110,14 @@ namespace Chicane
         void ButtonCheck::commit()
         {
             const String raw = getAttribute(CHECKED_ATTRIBUTE_NAME);
+
             if (!isReference(raw) || !hasParent())
             {
                 return;
             }
 
             const String id = raw.getBetween(REFERENCE_VALUE_OPENING, REFERENCE_VALUE_CLOSING).trim();
+
             if (id.isEmpty())
             {
                 return;
@@ -120,6 +126,7 @@ namespace Chicane
             for (Component* node = getParent(); node != nullptr; node = node->getParent())
             {
                 const ReflectionFieldAccessor accessor = node->getField(id);
+
                 if (accessor.isValid() && accessor.isType<bool>())
                 {
                     void* instance = accessor.boundInstance != nullptr ? const_cast<void*>(accessor.boundInstance)
@@ -148,6 +155,7 @@ namespace Chicane
         bool ButtonCheck::parseChecked(const String& inValue, bool bInFallback) const
         {
             const String value = parseText(inValue).trim().toLower();
+
             if (value.isEmpty())
             {
                 return bInFallback;

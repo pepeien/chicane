@@ -28,6 +28,7 @@ namespace Chicane
             static void getFrustumCorners(const Mat4& inInverseViewProjection, std::array<Vec3, 8>& outCorners)
             {
                 std::uint32_t index = 0;
+
                 for (std::uint32_t z = 0; z < 2; z++)
                 {
                     for (std::uint32_t y = 0; y < 2; y++)
@@ -54,6 +55,7 @@ namespace Chicane
                 const float farClip   = std::max(std::min(cameraFar, kMaxShadowDistance), nearClip + 1.0f);
 
                 std::array<float, SHADOW_CASCADE_COUNT> splits = {};
+
                 for (std::uint32_t cascade = 0; cascade < SHADOW_CASCADE_COUNT; cascade++)
                 {
                     const float progress = static_cast<float>(cascade + 1) / static_cast<float>(SHADOW_CASCADE_COUNT);
@@ -67,9 +69,11 @@ namespace Chicane
                 const Mat4          cameraViewProjection  = inCamera.projection * inCamera.view;
                 const Mat4          inverseViewProjection = cameraViewProjection.inverse();
                 std::array<Vec3, 8> fullFrustumCorners    = {};
+
                 getFrustumCorners(inverseViewProjection, fullFrustumCorners);
 
                 Vec3 up = Vec3::sUp();
+
                 if (std::abs(inLightDirection.dot(up)) > 0.999f)
                 {
                     up = Vec3::sRight();
@@ -78,6 +82,7 @@ namespace Chicane
                 const float cameraRange = cameraFar - nearClip;
 
                 float lastSplit = 0.0f;
+
                 for (std::uint32_t cascade = 0; cascade < SHADOW_CASCADE_COUNT; cascade++)
                 {
                     const float         split   = std::clamp((splits[cascade] - nearClip) / cameraRange, 0.0f, 1.0f);
@@ -91,17 +96,21 @@ namespace Chicane
                     }
 
                     Vec3 center = Vec3::sZero();
+
                     for (const Vec3& corner : corners)
                     {
                         center += corner;
                     }
+
                     center = center * (1.0f / 8.0f);
 
                     float radius = 0.0f;
+
                     for (const Vec3& corner : corners)
                     {
                         radius = std::max(radius, length(corner - center));
                     }
+
                     radius = std::ceil(radius * 16.0f) / 16.0f;
                     radius = std::max(radius, 8.0f);
 
@@ -148,6 +157,7 @@ namespace Chicane
             static void buildPerspective(ShadowLight& outLight, const Light& inLight, const Vec3& inDirection)
             {
                 Vec3 up = inLight.up.dot(inLight.up) < 1e-8f ? Vec3::sUp() : inLight.up.normalize();
+
                 if (std::abs(inDirection.dot(up)) > 0.999f)
                 {
                     up = Vec3::sRight();
@@ -180,6 +190,7 @@ namespace Chicane
                 const Mat4  projection = Mat4::sPerspective(fovDegrees * Math::DEG_TO_RAD, aspect, nearPlane, farPlane);
 
                 outLight.splits = Vec4(1.0e8f, 1.0e8f, 1.0e8f, 1.0e8f);
+
                 for (std::uint32_t cascade = 0; cascade < SHADOW_CASCADE_COUNT; cascade++)
                 {
                     outLight.views[cascade]       = lightView;
@@ -195,6 +206,7 @@ namespace Chicane
                 for (std::uint32_t index = 0; index < inCount; index++)
                 {
                     const Light& light = inLights.at(index);
+
                     if (!light.bCanCastShadows || light.type == LightType::Environment)
                     {
                         continue;
@@ -208,6 +220,7 @@ namespace Chicane
                     if (light.type == LightType::Directional)
                     {
                         directional = static_cast<int>(index);
+
                         break;
                     }
                 }
@@ -241,12 +254,15 @@ namespace Chicane
                     Vec3(inCamera.translation.x, inCamera.translation.y, inCamera.translation.z);
 
                 std::vector<std::uint32_t> indices;
+
                 indices.reserve(inLights.size());
 
                 bool hasEnvironment = false;
+
                 for (std::uint32_t index = 0; index < inLights.size(); index++)
                 {
                     const Light& light = inLights.at(index);
+
                     if (!isVisible(light))
                     {
                         continue;
@@ -277,6 +293,7 @@ namespace Chicane
 
                             const std::uint32_t leftPriority  = getPriority(left);
                             const std::uint32_t rightPriority = getPriority(right);
+
                             if (leftPriority != rightPriority)
                             {
                                 return leftPriority < rightPriority;
@@ -291,7 +308,9 @@ namespace Chicane
                 }
 
                 Light::List result;
+
                 result.reserve(indices.size());
+
                 for (std::uint32_t index : indices)
                 {
                     result.push_back(inLights.at(index));
@@ -334,6 +353,7 @@ namespace Chicane
                 ShadowLight result = {};
                 result.info.z      = -1.0f;
                 result.info.w      = -1.0f;
+
                 if (inLights.empty())
                 {
                     return result;
@@ -356,6 +376,7 @@ namespace Chicane
                         Vec4(source.translation.x, source.translation.y, source.translation.z, source.range);
                     result.lights[index].direction =
                         Vec4(direction.x, direction.y, direction.z, static_cast<float>(source.type));
+
                     result.lights[index].color = Vec4(litColor.x, litColor.y, litColor.z, 1.0f);
                     result.lights[index].cone  = getCone(source);
                 }

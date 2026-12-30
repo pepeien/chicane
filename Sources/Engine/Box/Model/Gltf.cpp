@@ -20,6 +20,7 @@ namespace Chicane
             )
             {
                 const std::int32_t positionAccessor = inDocument.findAttribute(inPrimitive, "POSITION");
+
                 if (positionAccessor < 0)
                 {
                     return false;
@@ -33,6 +34,7 @@ namespace Chicane
 
                 const std::size_t vertexCount =
                     outPrimitive.positions.size() / static_cast<std::size_t>(outPrimitive.positionComponents);
+
                 if (vertexCount == 0)
                 {
                     return false;
@@ -87,6 +89,7 @@ namespace Chicane
                 if (!bIndicesNonNegative)
                 {
                     sourceIndices.resize(vertexCount);
+
                     for (std::size_t index = 0; index < vertexCount; index++)
                     {
                         sourceIndices[index] = static_cast<std::uint32_t>(index);
@@ -94,7 +97,9 @@ namespace Chicane
                 }
 
                 std::vector<std::uint32_t> indices;
+
                 appendTriangles(indices, sourceIndices, inPrimitive.mode);
+
                 if (indices.size() < 3)
                 {
                     return false;
@@ -113,6 +118,7 @@ namespace Chicane
 
                 outParsed.indices  = inPrimitive.indices;
                 outParsed.material = inPrimitive.material;
+
                 outParsed.vertices.clear();
                 outParsed.vertices.reserve(vertexCount);
 
@@ -121,6 +127,7 @@ namespace Chicane
                     const std::size_t offset = index * static_cast<std::size_t>(inPrimitive.positionComponents);
 
                     Vec3 normal(0.0f, 0.0f, 1.0f);
+
                     if (has(inPrimitive.flags, PrimitiveFlags::HasNormals))
                     {
                         const std::size_t normalOffset = index * static_cast<std::size_t>(inPrimitive.normalComponents);
@@ -129,11 +136,13 @@ namespace Chicane
                             inPrimitive.normals[normalOffset + 1],
                             inPrimitive.normals[normalOffset + 2]
                         );
+
                         normal = normal.normalize();
                     }
 
                     float u = 0.0f;
                     float v = 0.0f;
+
                     if (has(inPrimitive.flags, PrimitiveFlags::HasUvs))
                     {
                         const std::size_t uvOffset = index * static_cast<std::size_t>(inPrimitive.uvComponents);
@@ -148,8 +157,10 @@ namespace Chicane
                         inPrimitive.positions[offset + 1],
                         inPrimitive.positions[offset + 2]
                     );
+
                     vertex.normal = convertVector(normal.x, normal.y, normal.z);
                     vertex.uv     = Vec2(u, v);
+
                     if (has(inPrimitive.flags, PrimitiveFlags::HasTangents))
                     {
                         const std::size_t tangentOffset =
@@ -159,6 +170,7 @@ namespace Chicane
                             inPrimitive.tangents[tangentOffset + 1],
                             inPrimitive.tangents[tangentOffset + 2]
                         );
+
                         vertex.tangent = Vec4(converted, inPrimitive.tangents[tangentOffset + 3]);
                     }
 
@@ -175,6 +187,7 @@ namespace Chicane
 
                 const Document   document(inData);
                 const tg3_model& model = document.get();
+
                 if (model.meshes_count == 0)
                 {
                     return {};
@@ -203,6 +216,7 @@ namespace Chicane
                         }
 
                         const std::int32_t parent = parents[index];
+
                         if (parent < 0)
                         {
                             worlds[index]   = locals[index];
@@ -224,6 +238,7 @@ namespace Chicane
                 }
 
                 std::unordered_map<std::int32_t, std::vector<std::int32_t>> meshNodes;
+
                 for (std::uint32_t index = 0; index < model.nodes_count; index++)
                 {
                     if (model.nodes[index].mesh < 0)
@@ -247,12 +262,14 @@ namespace Chicane
                     for (std::uint32_t primitiveIndex = 0; primitiveIndex < mesh.primitives_count; primitiveIndex++)
                     {
                         Primitive primitive;
+
                         if (!readPrimitive(document, mesh.primitives[primitiveIndex], primitive))
                         {
                             continue;
                         }
 
                         String name = toString(mesh.name);
+
                         if (name.isEmpty())
                         {
                             name = String::sSprint("Mesh_%u", meshIndex);
@@ -264,6 +281,7 @@ namespace Chicane
                         }
 
                         primitive.name = uniqueName(name, usedNames);
+
                         primitiveNames.push_back(primitive.name);
                         primitives.push_back(std::move(primitive));
                     }
@@ -274,6 +292,7 @@ namespace Chicane
                     }
 
                     const std::vector<std::int32_t> instances = nodes.empty() ? std::vector<std::int32_t>{-1} : nodes;
+
                     for (const std::int32_t node : instances)
                     {
                         const Mat4      world     = node >= 0 ? worlds[static_cast<std::size_t>(node)] : Mat4(1.0f);
@@ -292,6 +311,7 @@ namespace Chicane
                 }
 
                 std::vector<ModelParsed> parsed(primitives.size());
+
                 WorkerPool::sParallel(
                     primitives.size(),
                     [&primitives, &parsed](std::size_t inIndex) { fillPrimitive(primitives[inIndex], parsed[inIndex]); }

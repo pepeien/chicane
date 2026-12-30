@@ -41,6 +41,7 @@ namespace Editor
     {
         std::vector<Chicane::FileSystem::Path> imported;
         std::vector<Chicane::String>           errors;
+
         for (ImportNotice& notice : g_imports.drain())
         {
             if (notice.bError)
@@ -145,12 +146,14 @@ namespace Editor
     void AssetManager::onSave()
     {
         const Chicane::FileSystem::Path path = selectedAssetPath();
+
         if (path.isEmpty() || !Chicane::Box::isFileAsset(path))
         {
             return;
         }
 
         Chicane::Box::Asset asset(path);
+
         if (!assetId.isEmpty())
         {
             asset.setId(assetId);
@@ -179,6 +182,7 @@ namespace Editor
         Chicane::FileSystem::FileDialog dialog;
         dialog.bCanSelectMany = false;
         dialog.title          = "Import source";
+
         dialog.addFilter("Images", Chicane::Box::getTypeRawExtensions(Chicane::Box::AssetType::Texture));
         dialog.addFilter("Models", Chicane::Box::getTypeRawExtensions(Chicane::Box::AssetType::Model));
         dialog.addFilter("Audio", Chicane::Box::getTypeRawExtensions(Chicane::Box::AssetType::Sound));
@@ -204,18 +208,21 @@ namespace Editor
                     if (Chicane::Box::isFileAsset(item.path))
                     {
                         assetPath = item.path.toString();
+
                         refreshFromExplorer();
 
                         return;
                     }
 
                     const Chicane::FileSystem::Path source = item.path;
+
                     Chicane::WorkerPool::sSubmit(
                         [source]()
                         {
                             try
                             {
                                 const Chicane::Box::ImportResult result = Chicane::Box::importSource(source);
+
                                 g_imports.push({false, result.primary, {}});
                             }
                             catch (const std::exception& exception)
@@ -243,6 +250,7 @@ namespace Editor
         }
 
         previewShape = inValue;
+
         if (!bHasPreviewShape)
         {
             return;
@@ -259,6 +267,7 @@ namespace Editor
         Chicane::FileSystem::FileDialog dialog;
         dialog.bCanSelectMany = false;
         dialog.title          = "Create " + Chicane::toString(inType);
+
         dialog.addFilter(Chicane::toString(inType) + "s", {inExtension});
 
         dialog.open(
@@ -267,6 +276,7 @@ namespace Editor
                 for (const Chicane::FileSystem::Item& item : inFiles)
                 {
                     Chicane::FileSystem::Path path = item.path;
+
                     if (!path.extension().toString().equals(inExtension))
                     {
                         path = path.withExtension(inExtension);
@@ -276,6 +286,7 @@ namespace Editor
                     {
                     case Chicane::Box::AssetType::Texture: {
                         Chicane::Box::Texture asset(path);
+
                         asset.setId(path.stem().toString());
                         asset.saveXML();
 
@@ -284,6 +295,7 @@ namespace Editor
 
                     case Chicane::Box::AssetType::Material: {
                         Chicane::Box::Material asset(path);
+
                         asset.setId(path.stem().toString());
                         asset.saveXML();
 
@@ -292,6 +304,7 @@ namespace Editor
 
                     case Chicane::Box::AssetType::Mesh: {
                         Chicane::Box::Mesh asset(path);
+
                         asset.setId(path.stem().toString());
                         asset.saveXML();
 
@@ -300,6 +313,7 @@ namespace Editor
 
                     case Chicane::Box::AssetType::Sky: {
                         Chicane::Box::Sky asset(path);
+
                         asset.setId(path.stem().toString());
                         asset.saveXML();
 
@@ -308,6 +322,7 @@ namespace Editor
 
                     case Chicane::Box::AssetType::Model: {
                         Chicane::Box::Model asset(path);
+
                         asset.setId(path.stem().toString());
                         asset.saveXML();
 
@@ -316,6 +331,7 @@ namespace Editor
 
                     case Chicane::Box::AssetType::Sound: {
                         Chicane::Box::Sound asset(path);
+
                         asset.setId(path.stem().toString());
                         asset.saveXML();
 
@@ -324,6 +340,7 @@ namespace Editor
 
                     case Chicane::Box::AssetType::Effect: {
                         Chicane::Box::Effect asset(path);
+
                         asset.setId(path.stem().toString());
                         asset.saveXML();
 
@@ -335,6 +352,7 @@ namespace Editor
                     }
 
                     assetPath = path.toString();
+
                     refreshFromExplorer();
 
                     return;
@@ -346,6 +364,7 @@ namespace Editor
     void AssetManager::refreshFromExplorer()
     {
         const Chicane::FileSystem::Path path = selectedAssetPath();
+
         if (path.isEmpty() || !Chicane::Box::isFileAsset(path) || !Chicane::FileSystem::exists(path))
         {
             if (assetPath.isEmpty())
@@ -359,6 +378,7 @@ namespace Editor
                 assetSource        = Chicane::String::sEmpty();
                 assetType          = Chicane::String::sEmpty();
                 m_bIsEditingSource = false;
+
                 syncViewer();
             }
 
@@ -376,6 +396,7 @@ namespace Editor
         bIsMeshAsset  = asset.getType() == Chicane::Box::AssetType::Mesh;
         bHasPreviewShape =
             asset.getType() == Chicane::Box::AssetType::Material || asset.getType() == Chicane::Box::AssetType::Texture;
+
         bHasStage = bIsMeshAsset || asset.getType() == Chicane::Box::AssetType::Model || bHasPreviewShape;
         assetId   = asset.getId();
         assetType = Chicane::toString(asset.getType());
@@ -403,6 +424,7 @@ namespace Editor
     void AssetManager::syncViewer()
     {
         std::shared_ptr<ViewerScene> viewer = Tool::sInstance().getViewerScene();
+
         if (!viewer)
         {
             return;
@@ -413,6 +435,7 @@ namespace Editor
             if (!m_viewerAsset.isEmpty())
             {
                 viewer->clearAsset();
+
                 m_viewerAsset = Chicane::String::sEmpty();
             }
 
@@ -427,6 +450,7 @@ namespace Editor
         }
 
         m_viewerAsset = assetPath;
+
         viewer->setAsset(Chicane::FileSystem::Path(assetPath));
     }
 

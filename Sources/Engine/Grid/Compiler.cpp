@@ -25,26 +25,31 @@ namespace Chicane
             }
 
             const std::string& name = inName.toStandard();
+
             return std::isupper(static_cast<unsigned char>(name[2])) != 0;
         }
 
         static void parseFor(const String& inValue, String& outVariable, String& outCollection)
         {
             const String value = inValue.trim();
+
             if (value.isEmpty())
             {
                 return;
             }
 
             const std::size_t colon = value.find(":");
+
             if (colon != String::npos)
             {
                 outVariable   = value.substr(0, colon).trim();
                 outCollection = value.substr(colon + 1).trim();
+
                 return;
             }
 
             const std::size_t token = value.find(" in ");
+
             if (token != String::npos)
             {
                 outVariable   = value.substr(0, token).trim();
@@ -60,9 +65,11 @@ namespace Chicane
             }
 
             const auto found = ioAttrs.find(CLASS_ATTRIBUTE);
+
             if (found == ioAttrs.end() || found->second.isEmpty())
             {
                 ioAttrs[CLASS_ATTRIBUTE] = inClass;
+
                 return;
             }
 
@@ -78,6 +85,7 @@ namespace Chicane
                 if (pair.first.equals(CLASS_ATTRIBUTE))
                 {
                     mergeClass(ioUsage, pair.second);
+
                     continue;
                 }
 
@@ -96,11 +104,13 @@ namespace Chicane
             }
 
             XmlDocument xml;
+
             if (!ioInclude.gridXml.isEmpty())
             {
                 xml.loadBuffer(ioInclude.gridXml.toChar(), ioInclude.gridXml.size());
             }
-            else if (!ioInclude.grid.isEmpty())
+
+            if (ioInclude.gridXml.isEmpty() && !ioInclude.grid.isEmpty())
             {
                 try
                 {
@@ -124,6 +134,7 @@ namespace Chicane
             }
 
             static std::unordered_set<String> primed;
+
             if (!primed.insert(inTag).second)
             {
                 return;
@@ -131,9 +142,11 @@ namespace Chicane
 
             XmlDocument  xml;
             const String markup = String("<") + inTag + "/>";
+
             if (!xml.loadBuffer(markup.toChar(), markup.size()))
             {
                 primed.erase(inTag);
+
                 return;
             }
 
@@ -145,10 +158,12 @@ namespace Chicane
             catch (const std::exception&)
             {
                 created = nullptr;
+
                 primed.erase(inTag);
             }
 
             delete created;
+
             if (!Document::findInclude(inTag))
             {
                 primed.erase(inTag);
@@ -168,11 +183,13 @@ namespace Chicane
         static bool projectContent(std::vector<Template>& ioChildren, const std::vector<Template>& inUsage)
         {
             bool bFound = false;
+
             for (Template& child : ioChildren)
             {
                 if (child.tag.equals("Content"))
                 {
                     bFound = true;
+
                     continue;
                 }
 
@@ -188,12 +205,15 @@ namespace Chicane
             }
 
             std::vector<Template> next;
+
             next.reserve(ioChildren.size() + inUsage.size());
+
             for (Template& child : ioChildren)
             {
                 if (child.tag.equals("Content"))
                 {
                     next.insert(next.end(), inUsage.begin(), inUsage.end());
+
                     continue;
                 }
 
@@ -201,6 +221,7 @@ namespace Chicane
             }
 
             ioChildren = std::move(next);
+
             return true;
         }
 
@@ -244,6 +265,7 @@ namespace Chicane
                 if (attr.key == outDocument.classKey)
                 {
                     outDocument.addWatch(inId, WatchSlot::Class, attr.key, attr.value);
+
                     continue;
                 }
 
@@ -253,6 +275,7 @@ namespace Chicane
             if (outDocument.kind[inId] == Kind::Pool)
             {
                 const auto found = outDocument.repeats.find(inId);
+
                 if (found != outDocument.repeats.end() && !found->second.collection.isEmpty())
                 {
                     outDocument.addWatch(inId, WatchSlot::For, 0, found->second.collection);
@@ -263,6 +286,7 @@ namespace Chicane
         static String sideSize(const Document& inDocument, NodeId inId)
         {
             const String size = inDocument.attr(inId, "size").trim();
+
             return size.isEmpty() ? String("20%") : size;
         }
 
@@ -294,19 +318,23 @@ namespace Chicane
                     band.id   = child;
                     band.side = outDocument.attr(child, "side").trim().toLower();
                     band.size = sideSize(outDocument, child);
-                    if (band.side.equals("left"))
+
+                    if (band.side.equals(Style::POSITION_LEFT_ATTRIBUTE_NAME))
                     {
                         left = band.size;
                     }
-                    else if (band.side.equals("right"))
+
+                    if (band.side.equals(Style::POSITION_RIGHT_ATTRIBUTE_NAME))
                     {
                         right = band.size;
                     }
-                    else if (band.side.equals("top"))
+
+                    if (band.side.equals(Style::POSITION_TOP_ATTRIBUTE_NAME))
                     {
                         top = band.size;
                     }
-                    else if (band.side.equals("bottom"))
+
+                    if (band.side.equals(Style::POSITION_BOTTOM_ATTRIBUTE_NAME))
                     {
                         bottom = band.size;
                     }
@@ -328,9 +356,10 @@ namespace Chicane
             auto write = [&](NodeId inId, const String& inCss)
             {
                 String style = outDocument.attr(inId, outDocument.styleKey);
-                if (!style.isEmpty() && !style.endsWith(";"))
+
+                if (!style.isEmpty() && !style.endsWith(Style::COMMAND_ENDING))
                 {
-                    style.append(";");
+                    style.append(String(Style::COMMAND_ENDING));
                 }
 
                 style.append(inCss);
@@ -339,35 +368,44 @@ namespace Chicane
 
             for (const Band& dock : docks)
             {
-                if (dock.side.equals("left"))
+                if (dock.side.equals(Style::POSITION_LEFT_ATTRIBUTE_NAME))
                 {
                     write(
                         dock.id,
                         "position:absolute;left:0;width:" + dock.size + ";top:" + topInset + ";bottom:" + bottomInset
                     );
                 }
-                else if (dock.side.equals("right"))
+
+                if (dock.side.equals(Style::POSITION_RIGHT_ATTRIBUTE_NAME))
                 {
                     write(
                         dock.id,
                         "position:absolute;right:0;width:" + dock.size + ";top:" + topInset + ";bottom:" + bottomInset
                     );
                 }
-                else if (dock.side.equals("top"))
+
+                if (dock.side.equals(Style::POSITION_TOP_ATTRIBUTE_NAME))
                 {
                     write(
                         dock.id,
                         "position:absolute;top:0;height:" + dock.size + ";left:" + leftInset + ";right:" + rightInset
                     );
                 }
-                else if (dock.side.equals("bottom"))
+
+                if (dock.side.equals(Style::POSITION_BOTTOM_ATTRIBUTE_NAME))
                 {
                     write(
                         dock.id,
                         "position:absolute;bottom:0;height:" + dock.size + ";left:" + leftInset + ";right:" + rightInset
                     );
                 }
-                else
+
+                if (!dock.side.equals(
+                        Style::POSITION_LEFT_ATTRIBUTE_NAME,
+                        Style::POSITION_RIGHT_ATTRIBUTE_NAME,
+                        Style::POSITION_TOP_ATTRIBUTE_NAME,
+                        Style::POSITION_BOTTOM_ATTRIBUTE_NAME
+                    ))
                 {
                     write(
                         dock.id,
@@ -381,6 +419,7 @@ namespace Chicane
         Template compileTemplate(const XmlNode& inNode)
         {
             Template result;
+
             if (!inNode || !inNode.isElement())
             {
                 return result;
@@ -390,13 +429,16 @@ namespace Chicane
             result.attributes = inNode.getAttributes();
 
             const auto ifFound = result.attributes.find(IF_DIRECTIVE);
+
             if (ifFound != result.attributes.end())
             {
                 result.dirIf = ifFound->second;
+
                 result.attributes.erase(ifFound);
             }
 
             const auto forFound = result.attributes.find(FOR_DIRECTIVE);
+
             if (forFound != result.attributes.end())
             {
                 parseFor(forFound->second, result.dirForVariable, result.dirForCollection);
@@ -405,6 +447,7 @@ namespace Chicane
 
             bool                       bHasElement = false;
             const std::vector<XmlNode> children    = inNode.getChildren();
+
             for (const XmlNode& child : children)
             {
                 if (!child.isElement())
@@ -413,6 +456,7 @@ namespace Chicane
                 }
 
                 bHasElement = true;
+
                 result.children.push_back(compileTemplate(child));
             }
 
@@ -465,14 +509,18 @@ namespace Chicane
             if (Include* nested = Document::findIncludeMut(inTemplate.tag))
             {
                 pushDecal(outDocument, nested->decal);
+
                 const Template& compiled = compiledInclude(*nested);
+
                 if (!compiled.tag.isEmpty())
                 {
                     mergeAttrs(attributes, compiled.attributes);
+
                     if (text.isEmpty())
                     {
                         text = compiled.text;
                     }
+
                     if (dirIf.isEmpty())
                     {
                         dirIf = compiled.dirIf;
@@ -482,13 +530,16 @@ namespace Chicane
 
                     Template              visual  = compiled;
                     std::vector<Template> payload = inTemplate.children;
+
                     if (!compiled.tag.equals(inTemplate.tag))
                     {
                         if (Include* inner = Document::findIncludeMut(compiled.tag))
                         {
                             pushDecal(outDocument, inner->decal);
+
                             visual  = compiledInclude(*inner);
                             payload = compiled.children;
+
                             payload.insert(payload.end(), inTemplate.children.begin(), inTemplate.children.end());
                         }
                     }
@@ -496,12 +547,14 @@ namespace Chicane
                     if (!visual.tag.equals(inTemplate.tag) && !visual.tag.isEmpty())
                     {
                         Template wrap = visual;
+
                         adoptChildren(wrap.children, payload);
                         grafted.push_back(std::move(wrap));
                     }
                     else
                     {
                         grafted = visual.children;
+
                         adoptChildren(grafted, payload);
                     }
                 }
@@ -513,7 +566,9 @@ namespace Chicane
             }
 
             const NodeId id = outDocument.create(outFrame, inTemplate.tag);
+
             outDocument.assignAttrs(id, attributes);
+
             outDocument.rawText[id]   = text;
             outDocument.boundText[id] = text;
             outDocument.dirIf[id]     = dirIf;
@@ -551,6 +606,7 @@ namespace Chicane
         NodeId compile(Document& outDocument, Frame& outFrame, const XmlNode& inRoot)
         {
             const Template compiled = compileTemplate(inRoot);
+
             if (compiled.tag.isEmpty())
             {
                 return InvalidNode;
@@ -573,6 +629,7 @@ namespace Chicane
 
             const String title  = outDocument.attr(inId, "title").trim();
             const String isOpen = outDocument.attr(inId, outDocument.isOpenKey).trim();
+
             if (!outDocument.tag[inId].equals("Window") && title.isEmpty() && isOpen.isEmpty())
             {
                 return;
@@ -581,6 +638,7 @@ namespace Chicane
             auto& locals        = outDocument.locals[inId];
             locals["title"]     = title;
             locals["bHasTitle"] = title.isEmpty() ? String("false") : String("true");
+
             if (isOpen.isEmpty())
             {
                 if (locals.find("bIsVisible") == locals.end())
@@ -588,17 +646,20 @@ namespace Chicane
                     locals["bIsVisible"] = "true";
                 }
             }
-            else if (hasRef(isOpen))
+
+            if (!isOpen.isEmpty() && hasRef(isOpen))
             {
                 if (locals.find("bIsVisible") == locals.end())
                 {
                     locals["bIsVisible"] = "false";
                 }
             }
-            else
+
+            if (!isOpen.isEmpty() && !hasRef(isOpen))
             {
-                const String value   = isOpen.toLower();
-                locals["bIsVisible"] = value.equals("false", "0", "none", "null") ? String("false") : String("true");
+                const String value = isOpen.toLower();
+                locals["bIsVisible"] =
+                    value.equals("false", "0", Size::NONE_KEYWORD, "null") ? String("false") : String("true");
             }
         }
 
@@ -611,6 +672,7 @@ namespace Chicane
 
             const String source = outDocument.attr(inId, "source").trim();
             const String name   = outDocument.attr(inId, "name").trim();
+
             if (source.isEmpty() || name.isEmpty() || hasRef(source) || hasRef(name))
             {
                 return;
@@ -618,6 +680,7 @@ namespace Chicane
 
             String&      slot = outDocument.locals[inId]["__icon"];
             const String key  = source + "/" + name;
+
             if (slot.equals(key))
             {
                 return;
@@ -627,11 +690,13 @@ namespace Chicane
             while (child != InvalidNode)
             {
                 const NodeId next = outFrame.nextSibling[child];
+
                 outDocument.destroyTree(outFrame, child);
+
                 child = next;
             }
 
-            const FileSystem::Path path = FileSystem::Path(source) / (name + ".grid");
+            const FileSystem::Path path = FileSystem::Path(source) / (name + Document::EXTENSION);
             XmlDocument            xml;
             try
             {
@@ -640,16 +705,19 @@ namespace Chicane
             catch (const std::exception&)
             {
                 slot = key;
+
                 return;
             }
 
             const Template compiled = compileTemplate(xml.getFirstChild());
+
             if (!compiled.tag.isEmpty())
             {
                 instantiate(outDocument, outFrame, compiled, inId, false);
             }
 
             slot = key;
+
             outFrame.mark(inId, DirtyBit::All);
         }
     }

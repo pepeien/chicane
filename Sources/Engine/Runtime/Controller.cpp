@@ -20,6 +20,7 @@ namespace Chicane
         }
 
         Scene* scene = inPawn->getScene();
+
         if (!scene)
         {
             return false;
@@ -56,6 +57,7 @@ namespace Chicane
         }
 
         m_pawn->deattachController();
+
         m_pawn = nullptr;
     }
 
@@ -67,6 +69,7 @@ namespace Chicane
     void Controller::bindWindow(Window* inWindow)
     {
         m_window = inWindow;
+
         setupEvents();
     }
 
@@ -135,6 +138,7 @@ namespace Chicane
         }
 
         APawn* previous = m_pawnStack.back();
+
         m_pawnStack.pop_back();
 
         if (!previous)
@@ -161,6 +165,7 @@ namespace Chicane
         clearEvents();
 
         m_pawn->deattachController();
+
         m_pawn = nullptr;
 
         m_pawnObservable.next(nullptr);
@@ -192,6 +197,7 @@ namespace Chicane
         while (!m_pawnStack.empty())
         {
             APawn* buried = m_pawnStack.back();
+
             m_pawnStack.pop_back();
 
             if (buried && buried->getController() == this)
@@ -315,6 +321,7 @@ namespace Chicane
         }
 
         m_pointer = event.location;
+
         m_mouseMotionEvents.exec(event);
     }
 
@@ -328,6 +335,7 @@ namespace Chicane
         }
 
         m_pointer = event.location;
+
         m_mouseButtonEvents.exec(event.button, event.status);
     }
 
@@ -387,6 +395,7 @@ namespace Chicane
     void Controller::setupEvents()
     {
         Window* window = m_window;
+
         if (!window)
         {
             return;
@@ -511,6 +520,7 @@ namespace Chicane
             for (int i = 0; i < count; i++)
             {
                 bool bIsDefault = false;
+
                 for (const String& defaultName : DEFAULT_KEYBOARDS)
                 {
                     if (defaultName.equals(SDL_GetKeyboardNameForID(keyboards[i])))

@@ -26,8 +26,11 @@ namespace Chicane
         static int requireHost(lua_State* inState)
         {
             const char* name = luaL_checkstring(inState, 1);
+
             lua_getfield(inState, LUA_REGISTRYINDEX, ALLOWED_REGISTRY_KEY);
+
             const char* allowed = lua_tostring(inState, -1);
+
             lua_pop(inState, 1);
 
             if (!allowed || std::strcmp(name, allowed) != 0)
@@ -43,6 +46,7 @@ namespace Chicane
             }
 
             lua_getfield(inState, LUA_REGISTRYINDEX, HOST_REGISTRY_KEY);
+
             return 1;
         }
 
@@ -116,6 +120,7 @@ namespace Chicane
             close();
 
             m_state = luaL_newstate();
+
             if (!m_state)
             {
                 Log::error("Failed to create Lua state");
@@ -124,6 +129,7 @@ namespace Chicane
             }
 
             m_allowed = inAllowedModule;
+
             bindSelf();
             installSafeLibs();
             Types::bind(m_state);
@@ -141,6 +147,7 @@ namespace Chicane
             }
 
             lua_close(m_state);
+
             m_state   = nullptr;
             m_allowed = nullptr;
         }
@@ -163,6 +170,7 @@ namespace Chicane
             }
 
             const String source = inPath.toString();
+
             if (luaL_loadfile(m_state, source.toChar()) != LUA_OK)
             {
                 reportError("Lua load");
@@ -176,6 +184,7 @@ namespace Chicane
         static int traceback(lua_State* inState)
         {
             const char* message = lua_tostring(inState, 1);
+
             luaL_traceback(inState, inState, message, 1);
 
             return 1;
@@ -189,11 +198,14 @@ namespace Chicane
             }
 
             const int handler = lua_gettop(m_state) - inArgs;
+
             lua_pushcfunction(m_state, traceback);
             lua_insert(m_state, handler);
 
             const int error = lua_pcall(m_state, inArgs, inResults, handler);
+
             lua_remove(m_state, handler);
+
             if (error != LUA_OK)
             {
                 reportError("Lua");
@@ -212,6 +224,7 @@ namespace Chicane
             }
 
             lua_getglobal(m_state, inName.toChar());
+
             if (!lua_isfunction(m_state, -1))
             {
                 lua_pop(m_state, 1);
@@ -275,6 +288,7 @@ namespace Chicane
             }
 
             lua_rawgeti(m_state, LUA_REGISTRYINDEX, inRef);
+
             if (!lua_isfunction(m_state, -1))
             {
                 lua_pop(m_state, 1 + inArgs);
@@ -310,6 +324,7 @@ namespace Chicane
 
             const char*  message = lua_tostring(m_state, -1);
             const String body    = message ? message : "unknown error";
+
             if (inPrefix && inPrefix[0] != '\0')
             {
                 Log::error(String(inPrefix) + ": " + body);
@@ -325,6 +340,7 @@ namespace Chicane
         void Context::installSafeLibs()
         {
             const int safe = LUA_GLIBK | LUA_COLIBK | LUA_STRLIBK | LUA_TABLIBK | LUA_MATHLIBK | LUA_UTF8LIBK;
+
             luaL_openselectedlibs(m_state, safe, 0);
         }
 
@@ -343,6 +359,7 @@ namespace Chicane
         void Context::denyUnsafeGlobals()
         {
             const char* denied[] = {"load", "loadfile", "dofile", "loadstring", nullptr};
+
             for (int i = 0; denied[i]; ++i)
             {
                 lua_pushcfunction(m_state, ::Chicane::Script::denied);

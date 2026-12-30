@@ -83,6 +83,7 @@ namespace Editor
                 if (node == inObject)
                 {
                     setSelection(nullptr);
+
                     break;
                 }
             }
@@ -113,12 +114,14 @@ namespace Editor
     void Scene::applySelection()
     {
         const bool bUsesHelpers = selectionUsesHelpers(m_selected);
+
         if (m_bDoesSelectionUseHelpers || bUsesHelpers)
         {
             syncHelpers();
         }
 
         m_bDoesSelectionUseHelpers = bUsesHelpers;
+
         updateSelectionOutline();
 
         if (!m_gizmo)
@@ -132,6 +135,7 @@ namespace Editor
     void Scene::updateSelectionOutline()
     {
         std::vector<Chicane::CMesh*> next;
+
         collectSelectionMeshes(m_selected, next);
 
         const std::vector<Chicane::CMesh*> live = getComponents<Chicane::CMesh>();
@@ -139,6 +143,7 @@ namespace Editor
         for (Chicane::CMesh* mesh : m_outlined)
         {
             const bool bLive = mesh && std::find(live.begin(), live.end(), mesh) != live.end();
+
             if (!bLive)
             {
                 continue;
@@ -249,9 +254,11 @@ namespace Editor
     Chicane::Actor* Scene::spawnMeshActor(const Chicane::FileSystem::Path& inMesh)
     {
         Chicane::Actor* actor = createActor<Chicane::Actor>();
+
         actor->setOrigin(Chicane::ObjectOrigin::Instance);
 
         Chicane::CMesh* mesh = createComponent<Chicane::CMesh>();
+
         mesh->setOrigin(Chicane::ObjectOrigin::Instance);
         mesh->setMesh(inMesh.isEmpty() ? Chicane::Box::Mesh::DEFAULT_SOURCE : inMesh);
         mesh->attachTo(actor);
@@ -287,12 +294,14 @@ namespace Editor
     void Scene::spawnGizmo()
     {
         m_gizmo = createComponent<Gizmo>(GizmoType::Translation);
+
         m_gizmo->setIsTransient(true);
     }
 
     void Scene::spawnHelpers()
     {
         m_helperSubscription.complete();
+
         m_helperSubscription = watchComponents([this](std::vector<Chicane::Component*>) { syncHelpers(); });
     }
 
@@ -311,6 +320,7 @@ namespace Editor
         }
 
         const std::vector<Chicane::Object*> attachments = inObject->getAttachments();
+
         for (Chicane::Object* child : attachments)
         {
             destroyObjectTree(child);
@@ -321,6 +331,7 @@ namespace Editor
         if (Chicane::Actor* actor = dynamic_cast<Chicane::Actor*>(inObject))
         {
             removeActor(actor);
+
             delete actor;
 
             return;
@@ -329,6 +340,7 @@ namespace Editor
         if (Chicane::Component* component = dynamic_cast<Chicane::Component*>(inObject))
         {
             removeComponent(component);
+
             delete component;
         }
     }
@@ -354,6 +366,7 @@ namespace Editor
         auto keep = [this, &next](Chicane::Object* inTarget, const Chicane::FileSystem::Path& inMesh)
         {
             auto found = m_helpers.find(inTarget);
+
             if (found != m_helpers.end() && found->second.mesh)
             {
                 if (found->second.mesh->mesh != inMesh)
@@ -362,7 +375,9 @@ namespace Editor
                 }
 
                 poseHelper(found->second.mesh, inTarget);
+
                 next[inTarget] = std::move(found->second);
+
                 m_helpers.erase(found);
 
                 return;
@@ -410,6 +425,7 @@ namespace Editor
     void Scene::poseHelper(Chicane::Object* inTarget)
     {
         auto found = m_helpers.find(inTarget);
+
         if (found == m_helpers.end())
         {
             return;
@@ -433,10 +449,13 @@ namespace Editor
     Chicane::CMesh* Scene::createHelper(const Chicane::FileSystem::Path& inMesh)
     {
         Chicane::CMesh* mesh = createComponent<Chicane::CMesh>();
+
         mesh->setCanCastShadows(false);
         mesh->setIsLit(false);
         mesh->setIsTransient(true);
+
         mesh->rendering |= Chicane::MeshRendering::Uncullable;
+
         mesh->setMesh(inMesh);
         mesh->activate();
 
@@ -448,12 +467,14 @@ namespace Editor
         Chicane::Vertex::List vertices;
 
         Chicane::Instance* instance = getInstance();
+
         if (!instance || !instance->hasRenderer())
         {
             return;
         }
 
         Chicane::Renderer::Instance* renderer = instance->getRenderer();
+
         if (renderer && renderer->hasFeature(Chicane::Renderer::RendererFeature::Traces))
         {
             const Chicane::Vec4 color = ViewportOverlay::sInstance().tracerColor;
@@ -467,6 +488,7 @@ namespace Editor
 
                 Chicane::Vec3 forward = camera->getForward();
                 const float   length  = std::sqrt(forward.dot(forward));
+
                 if (length <= 1e-8f)
                 {
                     continue;
@@ -476,6 +498,7 @@ namespace Editor
                 const Chicane::Vec3 origin      = camera->getTranslation();
                 const Chicane::Vec3 destination = origin + (forward / length) * depth;
                 float               aspect      = camera->getAspectRatio();
+
                 if (aspect <= 1e-4f)
                 {
                     aspect = 1.0f;
@@ -490,6 +513,7 @@ namespace Editor
                 );
                 const Chicane::SceneTraceShapePyramid* pyramid =
                     dynamic_cast<const Chicane::SceneTraceShapePyramid*>(request.shape.get());
+
                 if (!pyramid)
                 {
                     continue;
@@ -512,6 +536,7 @@ namespace Editor
                 }
 
                 const Chicane::LightType type = light->getType();
+
                 if (type != Chicane::LightType::Directional && type != Chicane::LightType::Spot)
                 {
                     continue;
@@ -519,6 +544,7 @@ namespace Editor
 
                 Chicane::Vec3 forward = light->getForward();
                 const float   length  = std::sqrt(forward.dot(forward));
+
                 if (length <= 1e-8f)
                 {
                     continue;
@@ -532,12 +558,14 @@ namespace Editor
                     Chicane::SceneTraceRequest::sCone(origin, destination, angle);
                 const Chicane::SceneTraceShapeCone* cone =
                     dynamic_cast<const Chicane::SceneTraceShapeCone*>(request.shape.get());
+
                 if (!cone)
                 {
                     continue;
                 }
 
                 const float axis = Chicane::SceneTraceShapeUtility::axisLength(origin, destination);
+
                 Chicane::Renderer::Debug::appendRadial(
                     vertices,
                     origin,
@@ -589,6 +617,7 @@ namespace Editor
         while (component)
         {
             const Chicane::Object* parent = component->getParent();
+
             if (parent == inItem)
             {
                 return true;
@@ -641,12 +670,14 @@ namespace Editor
     Chicane::Object* Scene::pickObject(const Chicane::SceneTraceRequest& inRequest) const
     {
         std::vector<const Chicane::Object*> ignored;
+
         if (m_gizmo)
         {
             ignored.push_back(m_gizmo);
         }
 
         std::vector<Chicane::SceneTraceResponse> hits;
+
         if (!traceMulti(hits, inRequest, ignored))
         {
             return nullptr;

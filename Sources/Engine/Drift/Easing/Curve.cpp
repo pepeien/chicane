@@ -116,22 +116,27 @@ namespace Chicane
                 y1 = LINEAR_Y1;
                 x2 = LINEAR_X2;
                 y2 = LINEAR_Y2;
+
                 break;
 
             case Easing::Ease:
                 *this = sEase();
+
                 break;
 
             case Easing::EaseIn:
                 *this = sEaseIn();
+
                 break;
 
             case Easing::EaseOut:
                 *this = sEaseOut();
+
                 break;
 
             case Easing::EaseInOut:
                 *this = sEaseInOut();
+
                 break;
 
             default:

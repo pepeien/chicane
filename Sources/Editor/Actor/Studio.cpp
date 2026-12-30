@@ -26,6 +26,7 @@ namespace Editor
         for (std::size_t index = 0; index < LIGHT_COUNT; index++)
         {
             Chicane::CLight* light = getScene()->createComponent<Chicane::CLight>();
+
             light->setType(Chicane::LightType::Directional);
             light->setCanCastShadows(false);
             light->setColor(LIGHTS[index].color);
@@ -33,6 +34,7 @@ namespace Editor
             light->activate();
 
             m_lights.at(index) = light;
+
             light->setIsTransient(true);
         }
 
@@ -47,12 +49,14 @@ namespace Editor
     void Studio::syncLights()
     {
         Chicane::Scene* scene = getScene();
+
         if (!scene)
         {
             return;
         }
 
         std::vector<Chicane::CCamera*> cameras = scene->getActiveComponents<Chicane::CCamera>();
+
         if (cameras.empty())
         {
             return;
@@ -67,6 +71,7 @@ namespace Editor
         for (std::size_t index = 0; index < LIGHT_COUNT; index++)
         {
             Chicane::CLight* light = m_lights.at(index);
+
             if (!light)
             {
                 continue;

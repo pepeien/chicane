@@ -16,6 +16,7 @@ namespace Chicane
             m_inFlight.insert(inFilePath);
 
             PreviewService* service = this;
+
             WorkerPool::sDetach(
                 [service, inFilePath]()
                 {

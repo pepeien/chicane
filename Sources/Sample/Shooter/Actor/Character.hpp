@@ -39,7 +39,11 @@ private:
     void onShoot();
     void onLook(float inX, float inY);
     void onJump();
+
+    // Input
     void refreshMoveInput();
+
+    // View
     Chicane::CCamera* camera();
 
 private:

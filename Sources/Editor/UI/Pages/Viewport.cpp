@@ -79,6 +79,7 @@ namespace Editor
               m_windowSubscription({})
         {
             m_properties.tag = Chicane::Grid::Dock::TAG_ID;
+
             markStyleDirty();
             bindCursor();
             bindPlayCursor();
@@ -107,12 +108,14 @@ namespace Editor
             for (Chicane::Grid::Component* child : getChildrenFlat())
             {
                 Chicane::Grid::Viewport* viewport = dynamic_cast<Chicane::Grid::Viewport*>(child);
+
                 if (!viewport)
                 {
                     continue;
                 }
 
                 const Chicane::String target = viewport->target.trim();
+
                 if (!target.isEmpty() && !target.equals(Chicane::Grid::Viewport::DEFAULT_TARGET))
                 {
                     continue;
@@ -128,6 +131,7 @@ namespace Editor
         {
             Chicane::Window*         window = Tool::sInstance().getInstance().getWindow();
             Chicane::Grid::Viewport* screen = gameViewport();
+
             if (!window || !screen)
             {
                 return;
@@ -139,6 +143,7 @@ namespace Editor
         void Viewport::bindPlayCursor()
         {
             Chicane::Window* window = Tool::sInstance().getInstance().getWindow();
+
             if (!window)
             {
                 return;
@@ -154,6 +159,7 @@ namespace Editor
 
                     const Chicane::Input::MouseButtonEvent event =
                         *static_cast<const Chicane::Input::MouseButtonEvent*>(inEvent.data);
+
                     if (event.button != Chicane::Input::MouseButton::Left)
                     {
                         return;
@@ -167,6 +173,7 @@ namespace Editor
                     const std::shared_ptr<Chicane::Scene> scene    = Tool::sInstance().getHomeScene();
                     Chicane::Director*                    director = scene ? scene->getDirector() : nullptr;
                     Chicane::Window*                      window   = Tool::sInstance().getInstance().getWindow();
+
                     if (!director || !director->isPlaying() || !window || window->isFocused())
                     {
                         return;
@@ -183,6 +190,7 @@ namespace Editor
             unbindCursor();
 
             Chicane::Controller* controller = Tool::sInstance().getController();
+
             if (!controller)
             {
                 return;
@@ -255,6 +263,7 @@ namespace Editor
                         m_modifiers              = static_cast<Chicane::Input::KeyboardButtonModifier>(bits | mask);
                     }
                 );
+
                 inController->bindEvent(
                     inButton,
                     Chicane::Input::Status::Released,
@@ -302,6 +311,7 @@ namespace Editor
                     pickAt(m_cursor);
                 }
             );
+
             inController->bindEvent(
                 Chicane::Input::MouseButton::Left,
                 Chicane::Input::Status::Released,
@@ -326,6 +336,7 @@ namespace Editor
             if (item != m_attributeItem || type != m_attributesType)
             {
                 m_attributeItem = item;
+
                 rebuildAttributes();
 
                 return;
@@ -371,9 +382,11 @@ namespace Editor
                 view && view->bIsViewportWorkspace && director && (director->isPlaying() || director->isPaused());
 
             Chicane::Grid::Viewport* screen = nullptr;
+
             for (Chicane::Grid::Component* child : getChildrenFlat())
             {
                 Chicane::Grid::Viewport* viewport = dynamic_cast<Chicane::Grid::Viewport*>(child);
+
                 if (!viewport)
                 {
                     continue;
@@ -395,6 +408,7 @@ namespace Editor
             }
 
             Chicane::Grid::Component* overlay = nullptr;
+
             for (Chicane::Grid::Component* child : screen->getChildren())
             {
                 if (child && child->getId().equals("session"))
@@ -425,6 +439,7 @@ namespace Editor
 
             Chicane::Instance&                   instance = Tool::sInstance().getInstance();
             std::unique_ptr<Chicane::Grid::View> session  = director->createSessionView(&instance.getBox());
+
             if (!session)
             {
                 return;
@@ -450,6 +465,7 @@ namespace Editor
 
             HomeView*        view = home();
             Chicane::Object* item = view ? view->selectedItem : nullptr;
+
             if (item != m_previewSource)
             {
                 syncViewPreview(item);
@@ -457,16 +473,19 @@ namespace Editor
 
             {
                 CH_TRACER_SCOPE_SLICE("Editor", "Viewport", "Attributes");
+
                 refreshAttributes();
             }
 
             std::shared_ptr<Scene> scene = asEditorScene(workspaceScene(view));
+
             if (!scene)
             {
                 return;
             }
 
             Gizmo* gizmo = scene->getGizmo();
+
             if (!gizmo)
             {
                 return;
@@ -478,14 +497,17 @@ namespace Editor
                 gizmo->getType() == GizmoType::Rotation ? HomeView::STATE_ACTIVE : HomeView::STATE_IDLE;
             const Chicane::String nextScale =
                 gizmo->getType() == GizmoType::Scale ? HomeView::STATE_ACTIVE : HomeView::STATE_IDLE;
+
             if (!translateState.equals(nextTranslate))
             {
                 translateState = nextTranslate;
             }
+
             if (!rotateState.equals(nextRotate))
             {
                 rotateState = nextRotate;
             }
+
             if (!scaleState.equals(nextScale))
             {
                 scaleState = nextScale;
@@ -495,12 +517,14 @@ namespace Editor
         bool Viewport::isViewportAt(const Chicane::Vec2& inLocation) const
         {
             const Chicane::Bounds2D viewportRect = Tool::sInstance().getViewportRect();
+
             if (!viewportRect.isEmpty())
             {
                 return viewportRect.contains(inLocation);
             }
 
             HomeView* view = home();
+
             if (!view)
             {
                 return false;
@@ -527,6 +551,7 @@ namespace Editor
         void Viewport::pickAt(const Chicane::Vec2& inLocation)
         {
             HomeView* view = home();
+
             if (!view || !view->bIsViewportWorkspace || !isViewportAt(inLocation))
             {
                 return;
@@ -534,6 +559,7 @@ namespace Editor
 
             const std::uint16_t modifiers = static_cast<std::uint16_t>(m_modifiers);
             const std::uint16_t alt       = static_cast<std::uint16_t>(Chicane::Input::KeyboardButtonModifier::Alt);
+
             if ((modifiers & alt) != 0)
             {
                 return;
@@ -551,21 +577,25 @@ namespace Editor
             }
 
             Chicane::Window* window = Tool::sInstance().getWindow();
+
             if (!window || window->isFocused() || window->isTextInputActive())
             {
                 return;
             }
 
             std::shared_ptr<Chicane::Scene> scene = workspaceScene(view);
+
             if (!scene)
             {
                 return;
             }
 
             Chicane::Bounds2D viewportRect = Tool::sInstance().getViewportRect();
+
             if (viewportRect.isEmpty())
             {
                 Chicane::Grid::Component* hit = view->getHitAt(inLocation);
+
                 for (Chicane::Grid::Component* node = hit; node != nullptr; node = node->getParent())
                 {
                     if (node->getTag().equals(Chicane::Grid::Viewport::TAG_ID))
@@ -583,9 +613,11 @@ namespace Editor
             }
 
             Chicane::CView* camera = Tool::sInstance().getViewportView();
+
             if (!camera)
             {
                 const std::vector<Chicane::CCamera*> cameras = scene->getActiveComponents<Chicane::CCamera>();
+
                 if (cameras.empty())
                 {
                     return;
@@ -595,6 +627,7 @@ namespace Editor
             }
 
             Chicane::SceneTraceRequest trace;
+
             if (!scene->trace(trace, inLocation, viewportRect, camera))
             {
                 return;
@@ -620,12 +653,14 @@ namespace Editor
         void Viewport::onViewportClick()
         {
             HomeView* view = home();
+
             if (!view)
             {
                 return;
             }
 
             m_cursor = view->getCursor();
+
             pickAt(m_cursor);
         }
 
@@ -638,6 +673,7 @@ namespace Editor
         void Viewport::applyGizmo(const Chicane::String& inKind)
         {
             std::shared_ptr<Scene> scene = asEditorScene(workspaceScene(home()));
+
             if (!scene)
             {
                 return;
@@ -685,6 +721,7 @@ namespace Editor
         void Viewport::selectFolder(const Chicane::String& inPath)
         {
             HomeView* view = home();
+
             if (!view)
             {
                 return;
@@ -697,6 +734,7 @@ namespace Editor
         void Viewport::selectAsset(const Chicane::String& inName)
         {
             HomeView* view = home();
+
             if (!view)
             {
                 return;
@@ -718,18 +756,21 @@ namespace Editor
         void Viewport::onSpawnActor()
         {
             HomeView* view = home();
+
             if (!view)
             {
                 return;
             }
 
             std::shared_ptr<Chicane::Scene> scene = Tool::sInstance().getHomeScene();
+
             if (!scene)
             {
                 return;
             }
 
             Chicane::Actor* actor = scene->createActor<Chicane::Actor>();
+
             actor->setOrigin(Chicane::ObjectOrigin::Instance);
             view->onItemSelection(actor);
         }
@@ -737,12 +778,14 @@ namespace Editor
         void Viewport::onSpawnMesh()
         {
             HomeView* view = home();
+
             if (!view)
             {
                 return;
             }
 
             std::shared_ptr<Scene> scene = asEditorScene(Tool::sInstance().getHomeScene());
+
             if (!scene)
             {
                 return;
@@ -754,12 +797,14 @@ namespace Editor
         void Viewport::onSpawn(Chicane::String inTypeName)
         {
             HomeView* view = home();
+
             if (!view || inTypeName.isEmpty())
             {
                 return;
             }
 
             std::shared_ptr<Chicane::Scene> scene = Tool::sInstance().getHomeScene();
+
             if (!scene)
             {
                 return;
@@ -768,6 +813,7 @@ namespace Editor
             try
             {
                 Chicane::Actor* actor = scene->createActorFromTag(inTypeName);
+
                 actor->setOrigin(Chicane::ObjectOrigin::Instance);
                 view->onItemSelection(actor);
 
@@ -792,6 +838,7 @@ namespace Editor
             }
 
             Chicane::Object* parent = view->selectedItem;
+
             if (Chicane::Component* selectedComponent = dynamic_cast<Chicane::Component*>(parent))
             {
                 parent = selectedComponent->getParent();
@@ -800,6 +847,7 @@ namespace Editor
             if (!parent || parent->isTransient())
             {
                 parent = scene->createActor<Chicane::Actor>();
+
                 parent->setOrigin(Chicane::ObjectOrigin::Instance);
             }
 
@@ -814,6 +862,7 @@ namespace Editor
             bIsViewPreviewOpen = false;
 
             HomeView* view = home();
+
             if (view && view->bIsAssetsWorkspace)
             {
                 Tool::sInstance().activateViewerScene();
@@ -829,11 +878,13 @@ namespace Editor
             m_previewSource = inItem;
 
             Chicane::CCamera* view = dynamic_cast<Chicane::CCamera*>(inItem);
+
             if (!view && inItem)
             {
                 for (Chicane::Object* child : inItem->getAttachments())
                 {
                     view = dynamic_cast<Chicane::CCamera*>(child);
+
                     if (view && !view->isTransient())
                     {
                         break;
@@ -849,6 +900,7 @@ namespace Editor
             }
 
             bIsViewPreviewOpen = view != nullptr;
+
             if (view)
             {
                 Tool::sInstance().getInstance().setViewTarget("View", view);
@@ -858,6 +910,7 @@ namespace Editor
 
             std::shared_ptr<Chicane::Scene> world    = workspaceScene(home());
             Chicane::Director*              director = world ? world->getDirector() : nullptr;
+
             if (director && director->isPlaying())
             {
                 return;
@@ -873,6 +926,7 @@ namespace Editor
         static Chicane::String typeTail(const Chicane::String& inName)
         {
             const std::size_t split = inName.lastOf(':');
+
             if (split == Chicane::String::npos)
             {
                 return inName;
@@ -889,6 +943,7 @@ namespace Editor
             }
 
             const std::vector<Chicane::String> parts = inGroup.split(" | ");
+
             if (parts.empty())
             {
                 return inGroup;
@@ -900,6 +955,7 @@ namespace Editor
         static const Chicane::ReflectionEnumInfo* findEnum(const Chicane::String& inTypeName)
         {
             Chicane::ReflectionEnumRegistry& registry = Chicane::ReflectionEnumRegistry::sInstance();
+
             if (const Chicane::ReflectionEnumInfo* found = registry.find(inTypeName))
             {
                 return found;
@@ -916,6 +972,7 @@ namespace Editor
         static Chicane::Vec3 parseVec3(const Chicane::String& inValue, const Chicane::Vec3& inFallback)
         {
             Chicane::String raw = inValue.trim();
+
             if (raw.startsWith("["))
             {
                 raw = raw.substr(1);
@@ -927,6 +984,7 @@ namespace Editor
             }
 
             const std::vector<Chicane::String> parts = raw.split(',');
+
             if (parts.size() < 3)
             {
                 return inFallback;
@@ -949,16 +1007,19 @@ namespace Editor
         static bool isCompleteFloat(const Chicane::String& inValue)
         {
             const Chicane::String trimmed = inValue.trim();
+
             if (trimmed.isEmpty() || trimmed.equals("-", ".", "-."))
             {
                 return false;
             }
 
             char* end = nullptr;
+
             std::strtof(trimmed.toChar(), &end);
 
             return end && end != trimmed.toChar() && *end == '\0';
         }
+
         static bool isCoordinateSpaceAttribute(const Chicane::String& inName)
         {
             return inName.equals(COORDINATE_SPACE_NAME);
@@ -1130,6 +1191,7 @@ namespace Editor
             }
 
             const Chicane::ReflectionFieldAccessor accessor = inType.resolve(ioField.name);
+
             if (!accessor.isValid())
             {
                 return;
@@ -1200,12 +1262,14 @@ namespace Editor
                 ioField.type == AttributeFieldType::Enum)
             {
                 ioField.text = accessor.toString(&inItem);
+
                 if (ioField.type == AttributeFieldType::Enum)
                 {
                     ioField.text = typeTail(ioField.text);
                 }
             }
         }
+
         static bool isLeafAttribute(const Chicane::ReflectionFieldAccessor& inAccessor, const Chicane::String& inName)
         {
             if (findEnum(inAccessor.typeName))
@@ -1237,6 +1301,7 @@ namespace Editor
             }
 
             AttributeGroup* group = nullptr;
+
             for (AttributeGroup& candidate : ioGroups)
             {
                 if (!candidate.label.equals(inField.group))
@@ -1252,6 +1317,7 @@ namespace Editor
             if (!group)
             {
                 ioGroups.push_back({});
+
                 group        = &ioGroups.back();
                 group->label = inField.group;
             }
@@ -1277,6 +1343,7 @@ namespace Editor
                 }
 
                 const Chicane::String name = info.getName();
+
                 if (name.equals("angles", "right", "forward", "up"))
                 {
                     continue;
@@ -1289,6 +1356,7 @@ namespace Editor
 
                 const Chicane::String                  path     = inPrefix.isEmpty() ? name : inPrefix + "." + name;
                 const Chicane::ReflectionFieldAccessor accessor = inRoot.resolve(path);
+
                 if (!accessor.isValid())
                 {
                     continue;
@@ -1309,6 +1377,7 @@ namespace Editor
                 if (bGroupEmpty)
                 {
                     group = inType.getGroup();
+
                     if (group.isEmpty())
                     {
                         group = typeGroupLabel(inRoot.getGroup());
@@ -1318,6 +1387,7 @@ namespace Editor
                 if (info.bIsPointer || !isLeafAttribute(accessor, name))
                 {
                     const Chicane::ReflectionTypeInfo* nested = nestedAttributeType(info);
+
                     if (nested && nested != &inRoot && nested != &inType)
                     {
                         collectAttributeFields(ioGroups, inItem, inRoot, *nested, path, group, inSpace);
@@ -1346,6 +1416,7 @@ namespace Editor
                         for (const Chicane::ReflectionEnumeratorInfo& enumerator : enumeration->enumerators)
                         {
                             const Chicane::String option = typeTail(enumerator.name);
+
                             field.options.push_back(option);
                             const bool bTextMatchesOption =
                                 static_cast<bool>(field.text.equals(enumerator.name, option));
@@ -1379,6 +1450,7 @@ namespace Editor
                     if (bNameMatchesColor)
                     {
                         field.type = AttributeFieldType::Color;
+
                         if (const Chicane::Vec3* value = accessor.getValue<Chicane::Vec3>(&inItem))
                         {
                             field.vector = *value;
@@ -1472,6 +1544,7 @@ namespace Editor
                 pushAttributeField(ioGroups, field);
             }
         }
+
         void Viewport::onAttributeCommit(Chicane::String inName, Chicane::String inValue)
         {
             if (!subject() || inName.isEmpty())
@@ -1505,9 +1578,10 @@ namespace Editor
 
                 if (bTypeColor)
                 {
-                    const Chicane::String color = inValue.trim();
-                    const bool            bColorStartsTextOrColorStartsRgb =
-                        static_cast<bool>(color.startsWith("#") || color.startsWith("rgb"));
+                    const Chicane::String color                            = inValue.trim();
+                    const bool            bColorStartsTextOrColorStartsRgb = static_cast<bool>(
+                        color.startsWith(Chicane::Color::HEX_KEYWORD) || color.startsWith(Chicane::Color::RGB_KEYWORD)
+                    );
 
                     if (bColorStartsTextOrColorStartsRgb)
                     {
@@ -1533,6 +1607,7 @@ namespace Editor
                 if (bTypeFloat)
                 {
                     field.text = inValue;
+
                     if (!isCompleteFloat(inValue))
                     {
                         return true;
@@ -1609,6 +1684,7 @@ namespace Editor
 
             attributeFields.clear();
             attributeGroups.clear();
+
             m_attributesType = selectedAttributeType();
 
             if (!subject() || !m_attributesType)
@@ -1647,6 +1723,7 @@ namespace Editor
 
             const Chicane::ReflectionTypeInfo* type =
                 Chicane::ReflectionTypeRegistry::sInstance().find(typeid(*subject()));
+
             if (!type)
             {
                 return;

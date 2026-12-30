@@ -14,6 +14,7 @@ namespace Chicane
         {
             {
                 std::lock_guard<std::mutex> lock(m_mutex);
+
                 if (m_inFlight.find(inFilePath) != m_inFlight.end())
                 {
                     return;
@@ -24,6 +25,7 @@ namespace Chicane
 
             Engine*       engine  = &inEngine;
             AssetService* service = this;
+
             WorkerPool::sDetach(
                 [engine, service, inFilePath]()
                 {
@@ -78,6 +80,7 @@ namespace Chicane
             }
 
             outReady.reserve(outReady.size() + notify.size());
+
             for (const Asset* asset : notify)
             {
                 if (!asset)

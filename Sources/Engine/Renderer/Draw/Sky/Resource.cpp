@@ -36,12 +36,14 @@ namespace Chicane
             if (id > Draw::InvalidId)
             {
                 m_draw.id = id;
+
                 markAsDirty();
 
                 return id;
             }
 
             m_draw.id = 1;
+
             markAsDirty();
 
             return m_draw.id;

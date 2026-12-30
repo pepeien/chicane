@@ -27,6 +27,7 @@ namespace Chicane
         void Backend::onInit()
         {
             m_status = BackendStatus::Running;
+
             registerViewTarget(SCREEN_TARGET_ID);
         }
 
@@ -105,6 +106,7 @@ namespace Chicane
         {
             outWidth  = 0;
             outHeight = 0;
+
             outRgba.clear();
 
             return false;
@@ -168,6 +170,7 @@ namespace Chicane
                 }
 
                 (*it)->onDestruction();
+
                 m_layers.erase(it);
 
                 return;
@@ -242,24 +245,31 @@ namespace Chicane
             {
             case Resource::SceneVertices:
                 cap = RESOURCE_CAP_SCENE_VERTICES;
+
                 break;
             case Resource::SceneIndices:
                 cap = RESOURCE_CAP_SCENE_INDICES;
+
                 break;
             case Resource::SceneInstances:
                 cap = RESOURCE_CAP_SCENE_INSTANCES;
+
                 break;
             case Resource::UIVertices:
                 cap = RESOURCE_CAP_UI_VERTICES;
+
                 break;
             case Resource::UIIndices:
                 cap = RESOURCE_CAP_UI_INDICES;
+
                 break;
             case Resource::UIInstances:
                 cap = RESOURCE_CAP_UI_INSTANCES;
+
                 break;
             case Resource::UIGlyphs:
                 cap = RESOURCE_CAP_UI_GLYPHS;
+
                 break;
             default:
                 break;
@@ -283,6 +293,7 @@ namespace Chicane
             }
 
             std::uint32_t count = (budget.at(inType) * m_telemetry.vram) / getResourceSize(inType);
+
             if (inType == Resource::Texture)
             {
                 count = std::min(count, TEXTURE_SLOT_MAX);
@@ -381,6 +392,7 @@ namespace Chicane
             }
 
             const int existing = viewTargetSlot(inName);
+
             if (existing >= 0)
             {
                 return existing;
@@ -473,6 +485,7 @@ namespace Chicane
             }
 
             BackendViewTargetSlot& slot = m_view.slots[inSlot];
+
             if (!slot.camera.handle)
             {
                 RHI::BufferCreateInfo camera;
@@ -508,12 +521,14 @@ namespace Chicane
             if (slot.color.handle)
             {
                 m_rhi->destroyImage(slot.color);
+
                 slot.color = {};
             }
 
             if (slot.depth.handle)
             {
                 m_rhi->destroyImage(slot.depth);
+
                 slot.depth = {};
             }
 
@@ -555,8 +570,10 @@ namespace Chicane
                 }
 
                 m_rhi->destroyImage(inImage);
+
                 inImage = {};
             };
+
             auto killBuffer = [&](RHI::Buffer& inBuffer)
             {
                 if (!inBuffer.handle)
@@ -565,10 +582,12 @@ namespace Chicane
                 }
 
                 m_rhi->destroyBuffer(inBuffer);
+
                 inBuffer = {};
             };
 
             killImage(m_view.placeholder);
+
             for (BackendViewTargetSlot& slot : m_view.slots)
             {
                 killImage(slot.color);
@@ -577,6 +596,7 @@ namespace Chicane
                 killBuffer(slot.light);
                 killBuffer(slot.instances);
                 killBuffer(slot.particles);
+
                 slot.width  = 0;
                 slot.height = 0;
             }
@@ -590,9 +610,11 @@ namespace Chicane
             }
 
             ensureViewPlaceholder();
+
             for (const InstanceViewTarget& target : m_renderer->getViewTargets())
             {
                 const int slot = viewTargetSlot(target.name);
+
                 if (slot <= 0)
                 {
                     continue;
@@ -612,12 +634,14 @@ namespace Chicane
             for (const InstanceViewTarget& target : m_renderer->getViewTargets())
             {
                 const int slot = viewTargetSlot(target.name);
+
                 if (slot <= 0)
                 {
                     continue;
                 }
 
                 const std::uint32_t index = static_cast<std::uint32_t>(slot);
+
                 discardViewTarget(m_view.slots[index].color);
                 discardViewTarget(m_view.slots[index].depth);
                 uploadViewTarget(index, target.frame, bInShouldFlipY);
@@ -635,15 +659,18 @@ namespace Chicane
             BackendViewTargetSlot& slot = m_view.slots[inSlot];
 
             View camera = inFrame.getCamera();
+
             if (bInShouldFlipY)
             {
                 camera.flipY();
             }
+
             camera.depthZeroToOne();
             m_rhi->updateBuffer(slot.camera, &camera, sizeof(View));
 
             ShadowLight light =
                 Shadow::build(inFrame.getCamera(), inFrame.getLights(), inFrame.hasFeature(RendererFeature::Light));
+
             for (std::uint32_t cascade = 0; cascade < SHADOW_CASCADE_COUNT; cascade++)
             {
                 if (bInShouldFlipY)
@@ -656,9 +683,11 @@ namespace Chicane
                 depth[3][2]                = 0.5f;
                 light.projections[cascade] = depth * light.projections[cascade];
             }
+
             m_rhi->updateBuffer(slot.light, &light, sizeof(ShadowLight));
 
             const DrawPoly3DInstance::List& instances = inFrame.getInstances3D();
+
             if (!instances.empty())
             {
                 m_rhi->updateBuffer(slot.instances, instances.data(), sizeof(DrawPoly3DInstance) * instances.size());
@@ -666,6 +695,7 @@ namespace Chicane
 
             const DrawParticle::List& particles = inFrame.getParticles();
             const std::uint32_t       count     = std::min(static_cast<std::uint32_t>(particles.size()), MAX_PARTICLES);
+
             if (count > 0)
             {
                 m_rhi->updateBuffer(slot.particles, particles.data(), sizeof(DrawParticle) * count);
@@ -711,6 +741,7 @@ namespace Chicane
                       instances(inInstances),
                       particles(inParticles)
                 {}
+
                 ~Restore()
                 {
                     backend->m_flags &= ~BackendFlags::PreviewPass;

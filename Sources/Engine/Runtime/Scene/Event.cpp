@@ -22,7 +22,9 @@ namespace Chicane
     std::uint64_t Scene::nextLocalToken()
     {
         const std::uint64_t token = m_events.next | LOCAL_TOKEN_BIT;
+
         m_events.next++;
+
         if (m_events.next == 0)
         {
             m_events.next = 1;
@@ -41,6 +43,7 @@ namespace Chicane
         }
 
         const std::uint64_t token = nextLocalToken();
+
         if (!ownsObjects())
         {
             runOnOwner([this, inObject, inName, inCallback, token]() mutable
@@ -87,6 +90,7 @@ namespace Chicane
         }
 
         const auto token = m_events.tokens.find(inToken);
+
         if (token == m_events.tokens.end())
         {
             return true;
@@ -94,9 +98,11 @@ namespace Chicane
 
         Object*      object = token->second.object;
         const String name   = token->second.name;
+
         m_events.tokens.erase(token);
 
         const auto objectListeners = m_events.listeners.find(object);
+
         if (objectListeners == m_events.listeners.end())
         {
             releaseLocalName(object, name);
@@ -105,6 +111,7 @@ namespace Chicane
         }
 
         const auto named = objectListeners->second.find(name);
+
         if (named == objectListeners->second.end())
         {
             releaseLocalName(object, name);
@@ -113,6 +120,7 @@ namespace Chicane
         }
 
         std::vector<SceneEventSlot>& slots = named->second;
+
         slots.erase(
             std::remove_if(
                 slots.begin(),
@@ -128,6 +136,7 @@ namespace Chicane
         }
 
         objectListeners->second.erase(named);
+
         if (objectListeners->second.empty())
         {
             m_events.listeners.erase(objectListeners);
@@ -141,6 +150,7 @@ namespace Chicane
     void Scene::releaseLocalName(Object* inObject, const String& inName)
     {
         const auto named = m_events.names.find(inName);
+
         if (named == m_events.names.end())
         {
             return;
@@ -148,6 +158,7 @@ namespace Chicane
 
         std::vector<Object*>& objects = named->second;
         const auto            found   = std::find(objects.begin(), objects.end(), inObject);
+
         if (found != objects.end())
         {
             objects.erase(found);
@@ -174,6 +185,7 @@ namespace Chicane
         }
 
         const auto found = m_events.listeners.find(inObject);
+
         if (found == m_events.listeners.end())
         {
             return;
@@ -216,12 +228,14 @@ namespace Chicane
 
         const float minRange = std::max(0.0f, inMinRange);
         const float maxRange = inMaxRange;
+
         if (maxRange <= minRange)
         {
             return;
         }
 
         const auto listeners = m_events.names.find(inName);
+
         if (listeners == m_events.names.end() || listeners->second.empty() || !m_events.sink)
         {
             return;
@@ -254,12 +268,14 @@ namespace Chicane
             }
 
             const auto objectListeners = m_events.listeners.find(inObject);
+
             if (objectListeners == m_events.listeners.end())
             {
                 return;
             }
 
             const auto named = objectListeners->second.find(inName);
+
             if (named == objectListeners->second.end() || named->second.empty())
             {
                 return;
@@ -267,7 +283,9 @@ namespace Chicane
 
             SceneEventCandidate candidate;
             candidate.position = inObject->getTranslation();
+
             candidate.tokens.reserve(named->second.size());
+
             for (const SceneEventSlot& slot : named->second)
             {
                 candidate.tokens.push_back(slot.token);
@@ -285,6 +303,7 @@ namespace Chicane
                     for (int z = minZ; z <= maxZ; z++)
                     {
                         const auto cell = m_spatial.cells.find(makeCellKey(x, y, z));
+
                         if (cell == m_spatial.cells.end())
                         {
                             continue;
@@ -315,6 +334,7 @@ namespace Chicane
             for (const auto& entry : m_spatial.cells)
             {
                 const SceneSpatialCell& cell = entry.second;
+
                 if (cell.max.x < boxMin.x || cell.min.x > boxMax.x || cell.max.y < boxMin.y || cell.min.y > boxMax.y ||
                     cell.max.z < boxMin.z || cell.min.z > boxMax.z)
                 {
@@ -331,6 +351,7 @@ namespace Chicane
             {
                 const bool bInside   = inside.find(object) != inside.end();
                 const bool bUnplaced = m_spatial.objectCells.find(object) == m_spatial.objectCells.end();
+
                 if (bInside || bUnplaced)
                 {
                     consider(object);
@@ -344,6 +365,7 @@ namespace Chicane
         }
 
         std::shared_ptr<SceneEventSink> sink = m_events.sink;
+
         WorkerPool::sDetach(
             [sink, snapshot = std::move(snapshot)]() mutable
             {
@@ -356,6 +378,7 @@ namespace Chicane
                 {
                     const Vec3  delta    = candidate.position - snapshot.source;
                     const float distance = delta.length();
+
                     if (distance < snapshot.minRange || distance > snapshot.maxRange)
                     {
                         continue;
@@ -373,6 +396,7 @@ namespace Chicane
                         event.data     = snapshot.data;
                         event.sourceId = snapshot.sourceId;
                         event.distance = distance;
+
                         sink->hits.push({token, std::move(event)});
                     }
                 }
@@ -390,24 +414,28 @@ namespace Chicane
         for (SceneEventHit& hit : m_events.sink->hits.drain())
         {
             const auto token = m_events.tokens.find(hit.token);
+
             if (token == m_events.tokens.end())
             {
                 continue;
             }
 
             const auto objectListeners = m_events.listeners.find(token->second.object);
+
             if (objectListeners == m_events.listeners.end())
             {
                 continue;
             }
 
             const auto named = objectListeners->second.find(token->second.name);
+
             if (named == objectListeners->second.end())
             {
                 continue;
             }
 
             std::function<void(const SceneEvent&)> callback;
+
             for (const SceneEventSlot& slot : named->second)
             {
                 if (slot.token != hit.token)
@@ -426,6 +454,7 @@ namespace Chicane
             }
 
             hit.event.name = token->second.name;
+
             callback(hit.event);
         }
     }

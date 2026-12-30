@@ -14,12 +14,14 @@ namespace Reflector
         public static string GetStringValue(System.Enum value)
         {
             FieldInfo? fieldInfo = value.GetType().GetField(value.ToString());
+
             if (fieldInfo is null)
             {
                 return value.ToString();
             }
 
             StringValueAttribute[] attributes = (StringValueAttribute[])fieldInfo.GetCustomAttributes(typeof(StringValueAttribute), false);
+
             return attributes.Length > 0 ? attributes[0].Value : value.ToString();
         }
     }

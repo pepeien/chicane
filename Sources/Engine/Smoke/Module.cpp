@@ -26,6 +26,7 @@ namespace Chicane
             if (!type && !tag.isEmpty())
             {
                 const String pascal = tag.substr(0, 1).toUpper() + tag.substr(1);
+
                 if (!pascal.equals(tag))
                 {
                     type = ReflectionTypeRegistry::sInstance().find(String("Chicane::Smoke::") + pascal);
@@ -82,10 +83,13 @@ namespace Chicane
         void Module::onAttributeSync()
         {
             m_bIsRefreshing = true;
+
             Serializable::onAttributeSync();
+
             m_bIsRefreshing = false;
 
             m_tag = getSource().isEmpty() ? String::sEmpty() : getSource().getName();
+
             onAttributeRefresh();
         }
 

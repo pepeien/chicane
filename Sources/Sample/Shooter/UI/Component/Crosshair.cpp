@@ -19,6 +19,7 @@ void Crosshair::onTick(float inDeltaTime)
 void Crosshair::refreshSettings()
 {
     const Chicane::String raw = getAttribute(SETTINGS_ATTRIBUTE_NAME);
+
     if (raw.isEmpty() || !isReference(raw))
     {
         return;
@@ -26,6 +27,7 @@ void Crosshair::refreshSettings()
 
     const Chicane::String id =
         raw.getBetween(Chicane::Grid::REFERENCE_VALUE_OPENING, Chicane::Grid::REFERENCE_VALUE_CLOSING).trim();
+
     if (id.isEmpty())
     {
         return;
@@ -34,6 +36,7 @@ void Crosshair::refreshSettings()
     for (Chicane::Grid::Component* node = getParent(); node != nullptr; node = node->getParent())
     {
         const Chicane::ReflectionFieldAccessor accessor = node->getField(id);
+
         if (accessor.isValid() && accessor.isType<CrosshairSetting>())
         {
             void* instance = accessor.boundInstance != nullptr ? const_cast<void*>(accessor.boundInstance)

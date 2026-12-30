@@ -40,6 +40,7 @@ namespace Chicane
             if (hasParent() && m_hierarchy.parent->getTag().equals(DockPanel::TAG_ID))
             {
                 const Vec2 inner = m_hierarchy.parent->getInnerLayoutSize();
+
                 setSize(std::max(0.0f, inner.x), std::max(0.0f, inner.y));
 
                 return;
@@ -53,6 +54,7 @@ namespace Chicane
             if (hasParent() && m_hierarchy.parent->getTag().equals(DockPanel::TAG_ID))
             {
                 const Style& parentStyle = m_hierarchy.parent->getStyle();
+
                 setPosition(
                     m_hierarchy.parent->getPosition().x + parentStyle.insetLeft(),
                     m_hierarchy.parent->getPosition().y + parentStyle.insetTop()

@@ -26,26 +26,31 @@ namespace Chicane
             binding.bIsVertex   = true;
             binding.bIsFragment = false;
             layout.bindings.push_back(binding);
+
             binding.binding     = RHI_BINDING_LIGHT;
             binding.type        = RHI::BindingType::StorageBuffer;
             binding.bIsVertex   = true;
             binding.bIsFragment = true;
             layout.bindings.push_back(binding);
+
             binding.binding     = RHI_BINDING_MESH_INSTANCES;
             binding.type        = RHI::BindingType::StorageBuffer;
             binding.bIsVertex   = true;
             binding.bIsFragment = false;
             layout.bindings.push_back(binding);
+
             binding.binding     = RHI_BINDING_SHADOW_MAP;
             binding.type        = RHI::BindingType::SampledImage;
             binding.bIsVertex   = false;
             binding.bIsFragment = true;
             layout.bindings.push_back(binding);
+
             binding.binding     = RHI_BINDING_SKY_MAP;
             binding.type        = RHI::BindingType::SampledImage;
             binding.bIsVertex   = false;
             binding.bIsFragment = true;
             layout.bindings.push_back(binding);
+
             m_layout = device->createBindGroupLayout(layout);
 
             RHI::BindGroupLayoutCreateInfo textures;
@@ -56,6 +61,7 @@ namespace Chicane
             binding.bIsFragment       = true;
             binding.bIsPartiallyBound = true;
             textures.bindings.push_back(binding);
+
             m_textureLayout = device->createBindGroupLayout(textures);
 
             RHI::PipelineCreateInfo desc;
@@ -81,6 +87,7 @@ namespace Chicane
         void LSceneForeground::onDestruction()
         {
             RHI::Device* device = m_backend->getRHIDevice();
+
             if (!device)
             {
                 return;
@@ -90,6 +97,7 @@ namespace Chicane
             {
                 device->destroyBindGroup(group);
             }
+
             device->destroyPipeline(m_pipeline);
             device->destroyBindGroupLayout(m_textureLayout);
             device->destroyBindGroupLayout(m_layout);
@@ -107,6 +115,7 @@ namespace Chicane
             RHI::Frame*  rhi    = static_cast<RHI::Frame*>(inData);
             LScene*      parent = m_backend->getLayer<LScene>(SCENE_LAYER_ID);
             RHI::Device* device = m_backend->getRHIDevice();
+
             if (!parent)
             {
                 return;

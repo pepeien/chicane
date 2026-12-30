@@ -27,11 +27,13 @@ namespace Chicane
             binding.bIsVertex   = true;
             binding.bIsFragment = false;
             layout.bindings.push_back(binding);
+
             binding.binding     = RHI_BINDING_MESH_INSTANCES;
             binding.type        = RHI::BindingType::StorageBuffer;
             binding.bIsVertex   = true;
             binding.bIsFragment = false;
             layout.bindings.push_back(binding);
+
             m_layout = device->createBindGroupLayout(layout);
 
             RHI::PipelineCreateInfo desc;
@@ -55,6 +57,7 @@ namespace Chicane
         void LSceneShadow::onDestruction()
         {
             RHI::Device* device = m_backend->getRHIDevice();
+
             if (!device)
             {
                 return;
@@ -64,6 +67,7 @@ namespace Chicane
             {
                 device->destroyBindGroup(group);
             }
+
             device->destroyPipeline(m_pipeline);
             device->destroyBindGroupLayout(m_layout);
         }
@@ -106,15 +110,18 @@ namespace Chicane
                 rhi->commands->setViewport(
                     {Vec2(static_cast<float>(SHADOW_MAP_WIDTH), static_cast<float>(SHADOW_MAP_HEIGHT))}
                 );
+
                 rhi->commands->setScissor({0, 0, SHADOW_MAP_WIDTH, SHADOW_MAP_HEIGHT});
                 rhi->commands->setLineWidth(1.0f);
                 rhi->commands->bindPipeline(m_pipeline);
                 rhi->commands->bindGroup(0, m_groups[rhi->frameIndex]);
+
                 RHI::ShadowPush push;
                 push.cascade = cascade;
                 rhi->commands->pushConstants(&push, sizeof(push));
                 rhi->commands->bindVertexBuffer(parent->modelVertexBuffer);
                 rhi->commands->bindIndexBuffer(parent->modelIndexBuffer);
+
                 for (const DrawPoly& draw : inFrame.getShadowDraws())
                 {
                     rhi->commands->drawIndexed(
@@ -125,6 +132,7 @@ namespace Chicane
                         draw.instanceStart
                     );
                 }
+
                 rhi->commands->endPass();
             }
 

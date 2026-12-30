@@ -66,12 +66,14 @@ namespace Chicane
             if (inEvent.type == WindowEventType::MouseButtonDown)
             {
                 Input::MouseButtonEvent event = *static_cast<Input::MouseButtonEvent*>(inEvent.data);
+
                 if (event.button != Input::MouseButton::Left)
                 {
                     return false;
                 }
 
                 DockPanel* panel = nullptr;
+
                 if (hitResize(event.location, panel))
                 {
                     beginResize(panel, event.location);
@@ -142,6 +144,7 @@ namespace Chicane
             }
 
             const auto found = m_regions.find(inPanel);
+
             if (found == m_regions.end())
             {
                 return nullptr;
@@ -197,6 +200,7 @@ namespace Chicane
             for (Component* child : m_hierarchy.children)
             {
                 DockPanel* panel = asPanel(child);
+
                 if (!panel || !panel->isDisplayable())
                 {
                     continue;
@@ -261,6 +265,7 @@ namespace Chicane
             );
 
             Bounds2D remaining;
+
             remaining.set(0.0f, 0.0f, content.y, content.x);
 
             for (Component* child : m_hierarchy.children)
@@ -274,6 +279,7 @@ namespace Chicane
             std::vector<DockPanel*> edges;
             std::vector<DockPanel*> fills;
             std::vector<DockPanel*> floats;
+
             collectPanels(edges, fills, floats);
             sortEdges(edges);
 
@@ -346,6 +352,7 @@ namespace Chicane
 
                 region.box
                     .set(outRemaining.bottom - extent, outRemaining.left, outRemaining.bottom, outRemaining.right);
+
                 region.gap.set(region.box.top - gap, outRemaining.left, region.box.top, outRemaining.right);
                 ((inPanel->isResizable() && gap > 0.0f) ? (region.flags |= DockRegionFlags::CanResize)
                                                         : (region.flags &= ~DockRegionFlags::CanResize));
@@ -377,6 +384,7 @@ namespace Chicane
                 (bShouldSplitX ? width : height) -
                     gap * static_cast<float>(inPanels.size() > 0 ? inPanels.size() - 1 : 0)
             );
+
             const float slice = usable / static_cast<float>(inPanels.size());
 
             for (std::size_t i = 0; i < inPanels.size(); i++)
@@ -390,6 +398,7 @@ namespace Chicane
                 {
                     const float left  = inRemaining.left + offset;
                     const float right = (i + 1 == inPanels.size()) ? inRemaining.right : left + slice;
+
                     region.box.set(inRemaining.top, left, inRemaining.bottom, right);
                 }
 
@@ -397,6 +406,7 @@ namespace Chicane
                 {
                     const float top    = inRemaining.top + offset;
                     const float bottom = (i + 1 == inPanels.size()) ? inRemaining.bottom : top + slice;
+
                     region.box.set(top, inRemaining.left, bottom, inRemaining.right);
                 }
 
@@ -407,6 +417,7 @@ namespace Chicane
         void Dock::assignFloat(DockPanel* inPanel)
         {
             Vec2 size = inPanel->getFloatSize();
+
             if (size.x <= 0.0f || size.y <= 0.0f)
             {
                 size = inPanel->getSize();
@@ -425,6 +436,7 @@ namespace Chicane
             const Vec2 position = inPanel->getFloatPosition();
 
             DockRegion region;
+
             region.box.set(position.y, position.x, position.y + size.y, position.x + size.x);
             m_regions.insert_or_assign(inPanel, region);
         }
@@ -452,7 +464,6 @@ namespace Chicane
             box.right += style.insetLeft();
             box.top += style.insetTop();
             box.bottom += style.insetTop();
-
             m_drop->configure(box, DROP_COLOR);
         }
 
@@ -461,9 +472,11 @@ namespace Chicane
             outPanel = nullptr;
 
             Component* node = getHitAt(inLocation);
+
             if (node && node->getTag().equals(Button::TAG_ID))
             {
                 DockPanel* panel = DockPanel::sFindFrom(node);
+
                 if (!panel || !panel->isAssignedHandle(node))
                 {
                     return false;
@@ -475,6 +488,7 @@ namespace Chicane
                 DockPanel* panel       = DockPanel::sFindFrom(node);
                 const bool bIsAssigned = panel && panel->isAssignedHandle(node);
                 const bool bIsOverlay  = node->getTag().equals(DockHandle::TAG_ID);
+
                 if (bIsAssigned || bIsOverlay)
                 {
                     if (panel && panel->isGrabbable() && panel->getParent() == this && panel->isDisplayable() &&
@@ -504,12 +518,14 @@ namespace Chicane
             for (Component* child : m_hierarchy.children)
             {
                 DockPanel* panel = asPanel(child);
+
                 if (!panel)
                 {
                     continue;
                 }
 
                 const DockRegion* region = findRegion(panel);
+
                 if (!region || !has(region->flags, DockRegionFlags::CanResize))
                 {
                     continue;
@@ -546,6 +562,7 @@ namespace Chicane
             const Vec2 origin = getDrawPosition();
 
             Bounds2D result;
+
             result.set(
                 origin.y + style.insetTop(),
                 origin.x + style.insetLeft(),
@@ -569,6 +586,7 @@ namespace Chicane
             );
 
             Bounds2D result;
+
             result.set(0.0f, 0.0f, content.y, content.x);
 
             switch (inSide)
@@ -613,6 +631,7 @@ namespace Chicane
         void Dock::beginResize(DockPanel* inPanel, const Vec2& inLocation)
         {
             const DockRegion* region = findRegion(inPanel);
+
             if (!region)
             {
                 return;
@@ -670,6 +689,7 @@ namespace Chicane
         void Dock::endResize()
         {
             m_resize = {};
+
             clearCursor();
         }
 
@@ -690,6 +710,7 @@ namespace Chicane
         void Dock::refreshResizeCursor(const Vec2& inLocation)
         {
             DockPanel* panel = nullptr;
+
             if (hitResize(inLocation, panel))
             {
                 applyResizeCursor(panel->getSide());
@@ -741,6 +762,7 @@ namespace Chicane
                 }
 
                 m_drag.flags |= DockDragFlags::Active;
+
                 m_drag.panel->setSide(DockSide::Float);
                 m_drag.panel->clearExtent();
                 raise(m_drag.panel);
@@ -753,6 +775,7 @@ namespace Chicane
             );
 
             Vec2 size = m_drag.panel->getFloatSize();
+
             if (size.x <= 0.0f || size.y <= 0.0f)
             {
                 size = m_drag.panel->getSize();
@@ -761,6 +784,7 @@ namespace Chicane
                 size.y =
                     std::clamp(size.y, HANDLE_THICKNESS * 8.0f, std::max(HANDLE_THICKNESS * 8.0f, content.y * 0.5f));
                 m_drag.panel->setFloatSize(size);
+
                 m_drag.grab.x = std::clamp(m_drag.grab.x, 0.0f, size.x);
                 m_drag.grab.y = std::clamp(m_drag.grab.y, 0.0f, size.y);
             }
@@ -772,6 +796,7 @@ namespace Chicane
                 std::clamp(position.y, HANDLE_THICKNESS - size.y, std::max(0.0f, content.y - HANDLE_THICKNESS));
 
             m_drag.panel->setFloatPosition(position);
+
             m_drag.drop = pickDropSide(inLocation);
 
             applyDragCursor();
@@ -799,6 +824,7 @@ namespace Chicane
             }
 
             m_drag = {};
+
             clearCursor();
 
             if (m_drop)
@@ -827,6 +853,7 @@ namespace Chicane
             }
 
             const auto found = std::find(m_hierarchy.children.begin(), m_hierarchy.children.end(), inPanel);
+
             if (found == m_hierarchy.children.end())
             {
                 return;
@@ -839,6 +866,7 @@ namespace Chicane
         DockSide Dock::pickDropSide(const Vec2& inLocation) const
         {
             const Bounds2D content = getContentBounds();
+
             if (!content.contains(inLocation))
             {
                 return DockSide::Float;
@@ -929,6 +957,7 @@ namespace Chicane
                 inContent,
                 parseExtent(DockPanel::DEFAULT_MIN_SIZE, direction, inContent)
             );
+
             const float maxExtent = resolveLimit(inPanel->getMaxSizeValue(), direction, inContent, available);
 
             float extent = available;
@@ -944,6 +973,7 @@ namespace Chicane
             {
                 const String size =
                     inPanel->getSizeValue().isEmpty() ? String(DockPanel::DEFAULT_SIZE) : inPanel->getSizeValue();
+
                 extent = parseExtent(size, direction, inContent);
             }
 
@@ -970,6 +1000,7 @@ namespace Chicane
             }
 
             Size parser;
+
             parser.setFontSize(style.font.size.get() > 0.0f ? style.font.size.get() : Box::Font::BASE_SIZE);
             parser.setParent(inContent);
             parser.setRoot(hasRoot() ? getRoot()->getSize() : inContent);

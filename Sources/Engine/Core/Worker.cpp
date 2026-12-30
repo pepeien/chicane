@@ -37,7 +37,9 @@ namespace Chicane
         bool bShouldStart = false;
         {
             std::lock_guard<std::mutex> lock(m_mutex);
+
             m_pending.push(std::move(inJob));
+
             if (!m_bIsRunning)
             {
                 m_bIsRunning = true;
@@ -63,6 +65,7 @@ namespace Chicane
 
             {
                 std::unique_lock<std::mutex> lock(m_mutex);
+
                 m_signal.wait(lock, [this]() { return !m_bIsRunning || !m_pending.empty(); });
 
                 if (!m_bIsRunning && m_pending.empty())
@@ -71,6 +74,7 @@ namespace Chicane
                 }
 
                 job = std::move(m_pending.front());
+
                 m_pending.pop();
             }
 
@@ -82,6 +86,7 @@ namespace Chicane
             try
             {
                 CH_TRACER_SCOPE_SLICE("Worker", "Pool", "Job");
+
                 job();
             }
             catch (...)

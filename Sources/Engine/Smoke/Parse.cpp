@@ -46,6 +46,7 @@ namespace Chicane
         Range parseRange(const String& inValue, const Range& inFallback)
         {
             const std::vector<String> values = inValue.split(',');
+
             if (values.empty())
             {
                 return inFallback;
@@ -54,6 +55,7 @@ namespace Chicane
             try
             {
                 const float from = std::stof(values.at(0).trim().toStandard());
+
                 if (values.size() < 2)
                 {
                     return Range(from);

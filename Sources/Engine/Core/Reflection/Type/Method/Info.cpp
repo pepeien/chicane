@@ -100,15 +100,18 @@ namespace Chicane
         }
 
         const String path = inPath.startsWith('.') ? inPath.substr(1).trim() : inPath.trim();
+
         if (!path.isEmpty())
         {
             const void* instance = unpack(inValue);
+
             if (!instance)
             {
                 return "";
             }
 
             const ReflectionTypeInfo* type = findReturnType();
+
             if (!type)
             {
                 return "";
@@ -117,6 +120,7 @@ namespace Chicane
             if (returnType.trim().endsWith('*'))
             {
                 instance = *reinterpret_cast<void* const*>(instance);
+
                 if (!instance)
                 {
                     return "";
@@ -124,6 +128,7 @@ namespace Chicane
             }
 
             const ReflectionFieldAccessor accessor = type->resolve(path);
+
             if (!accessor.isValid())
             {
                 return "";
@@ -135,6 +140,7 @@ namespace Chicane
         if (bIsIterable)
         {
             const ReflectionFieldAccessor accessor = makeAccessor(inValue);
+
             if (accessor.isValid())
             {
                 return accessor.toString(nullptr);
@@ -144,6 +150,7 @@ namespace Chicane
         if (const ReflectionTypeInfo* type = findReturnType())
         {
             const String result = type->stringify(inValue);
+
             if (type->anyStringifier || type->stringifier)
             {
                 return result;
@@ -231,6 +238,7 @@ namespace Chicane
         }
 
         const void* container = containerResolver(inValue);
+
         if (!container)
         {
             return {};

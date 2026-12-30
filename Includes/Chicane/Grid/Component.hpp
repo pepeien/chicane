@@ -107,6 +107,7 @@ namespace Chicane
 
             // Lifecycle
             virtual void tick(float inDelta);
+            void advance(float inDeltaTime);
             virtual void refresh();
 
             // Depth
@@ -152,6 +153,16 @@ namespace Chicane
             CH_FUNCTION()
             bool isVisible() const;
 
+            // Properties
+            CH_FUNCTION()
+            String getClassName() const;
+
+            CH_FUNCTION()
+            void setClassName(const String& inValue);
+
+            CH_FUNCTION()
+            void addClassName(const String& inValue);
+
         public:
             // Checkers
             bool isRoot() const;
@@ -192,16 +203,6 @@ namespace Chicane
 
             // Script
             bool callScript(const String& inName, const std::vector<String>& inArgs = {}) const;
-
-            // Properties
-            CH_FUNCTION()
-            String getClassName() const;
-
-            CH_FUNCTION()
-            void setClassName(const String& inValue);
-
-            CH_FUNCTION()
-            void addClassName(const String& inValue);
 
             // Status
             void setEscapesOverflow(bool bInShouldEscapeOverflow);
@@ -408,6 +409,7 @@ namespace Chicane
             ReflectionTypeMethod getMethod(const String& inId, const Component* inParamContext) const;
             void populateMethodParams(ReflectionTypeMethod& outMethod, const String& inSignature) const;
             std::vector<String> splitMethodParams(const String& inValue) const;
+            void loadScript(const FileSystem::Path& inTemplate);
 
             // Animation
             void replayAnimations();
@@ -420,7 +422,6 @@ namespace Chicane
         private:
             void publishPaintDirty();
             void sealPaintDirty();
-            void loadScript(const FileSystem::Path& inTemplate);
 
         public:
             CH_FIELD()

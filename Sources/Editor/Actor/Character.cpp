@@ -34,6 +34,7 @@ namespace Editor
         setAbsoluteTranslation(7.8f, -12.1f, 12.5f);
 
         m_camera = getScene()->createComponent<Chicane::CCamera>();
+
         m_camera->attachTo(this);
         m_camera->setIsTransient(true);
         m_camera->activate();
@@ -53,6 +54,7 @@ namespace Editor
         m_camera->activate();
 
         Chicane::Scene* scene = getScene();
+
         if (!scene)
         {
             return;

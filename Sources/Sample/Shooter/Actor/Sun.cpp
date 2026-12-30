@@ -23,6 +23,7 @@ void Sun::onLoad()
     }
 
     const float distanceToFocus = std::sqrt(2.0f) * m_distance;
+
     light->setNearClip(1.0f);
     light->setFarClip(distanceToFocus + m_distance);
     light->setViewport(50.0f, 50.0f);

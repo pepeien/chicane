@@ -43,6 +43,7 @@ namespace Chicane
                     }
 
                     const std::int32_t parent = findJointParent(joint, parents, jointSet);
+
                     if (parent < 0)
                     {
                         roots.push_back(joint);
@@ -61,6 +62,7 @@ namespace Chicane
                 }
 
                 SkeletonBone::List bones;
+
                 for (const std::int32_t root : roots)
                 {
                     bones.push_back(buildBone(document, root, children));

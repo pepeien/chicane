@@ -74,6 +74,7 @@ namespace Chicane
             }
 
             const String target = String(inName).toLower();
+
             for (const auto& [name, value] : inNode.getAttributes())
             {
                 if (!name.toLower().equals(target))
@@ -136,9 +137,9 @@ namespace Chicane
 
         static void parseStyle(const String& inStyle, const Color::Rgba& inCurrent, SvgPaint& outPaint)
         {
-            for (const String& block : inStyle.split(';'))
+            for (const String& block : inStyle.split(Style::COMMAND_ENDING))
             {
-                const std::size_t split = block.firstOf(':');
+                const std::size_t split = block.firstOf(Style::COMMAND_SPERATOR);
 
                 if (split == String::npos)
                 {
@@ -357,48 +358,56 @@ namespace Chicane
             );
 
             const String strokeWidth = attribute(inNode, SvgPaint::STROKE_WIDTH_ATTRIBUTE_NAME);
+
             if (!strokeWidth.isEmpty())
             {
                 paint.strokeWidth = parseNumber(strokeWidth, paint.strokeWidth);
             }
 
             const String strokeLinecap = attribute(inNode, SvgPaint::STROKE_LINECAP_ATTRIBUTE_NAME);
+
             if (!strokeLinecap.isEmpty())
             {
                 paint.lineCap = SvgPaint::sParseLineCap(strokeLinecap);
             }
 
             const String strokeLinejoin = attribute(inNode, SvgPaint::STROKE_LINEJOIN_ATTRIBUTE_NAME);
+
             if (!strokeLinejoin.isEmpty())
             {
                 paint.lineJoin = SvgPaint::sParseLineJoin(strokeLinejoin);
             }
 
             const String opacity = attribute(inNode, SvgPaint::OPACITY_ATTRIBUTE_NAME);
+
             if (!opacity.isEmpty())
             {
                 paint.opacity = parseNumber(opacity, SvgPaint::OPACITY_DEFAULT_VALUE);
             }
 
             const String fillOpacity = attribute(inNode, SvgPaint::FILL_OPACITY_ATTRIBUTE_NAME);
+
             if (!fillOpacity.isEmpty())
             {
                 paint.fillOpacity = parseNumber(fillOpacity, paint.fillOpacity);
             }
 
             const String strokeOpacity = attribute(inNode, SvgPaint::STROKE_OPACITY_ATTRIBUTE_NAME);
+
             if (!strokeOpacity.isEmpty())
             {
                 paint.strokeOpacity = parseNumber(strokeOpacity, paint.strokeOpacity);
             }
 
             const String fillRule = attribute(inNode, SvgPaint::FILL_RULE_ATTRIBUTE_NAME).toLower();
+
             if (!fillRule.isEmpty())
             {
                 paint.bIsEvenOdd = fillRule.equals(SvgPaint::FILL_RULE_TYPE_EVENODD);
             }
 
             const String transform = attribute(inNode, SvgPaint::TRANSFORM_ATTRIBUTE_NAME);
+
             if (!transform.isEmpty())
             {
                 paint.transform = parseTransform(transform) * paint.transform;
@@ -465,6 +474,7 @@ namespace Chicane
         static void writeGlyphQuad(Primitive& outPrimitive)
         {
             outPrimitive.indices = {0, 1, 2, 2, 3, 0};
+
             outPrimitive.vertices.clear();
 
             auto push = [&](float inX, float inY, float inU, float inV)
@@ -485,6 +495,7 @@ namespace Chicane
         static Primitive makeGlyphPrimitive(const std::vector<Vec2>& inSegments)
         {
             Primitive primitive;
+
             if (inSegments.size() < 3)
             {
                 return primitive;
@@ -492,6 +503,7 @@ namespace Chicane
 
             Vec2 min = inSegments.front();
             Vec2 max = inSegments.front();
+
             for (const Vec2& point : inSegments)
             {
                 min.x = std::min(min.x, point.x);
@@ -609,6 +621,7 @@ namespace Chicane
             const Vec2  primedSq = primed * primed;
             const float den      = (radiusSq.x * primedSq.y) + (radiusSq.y * primedSq.x);
             float       c        = 0.0f;
+
             if (den > 0.0f)
             {
                 const float num = (radiusSq.x * radiusSq.y) - (radiusSq.x * primedSq.y) - (radiusSq.y * primedSq.x);
@@ -676,14 +689,17 @@ namespace Chicane
                     center.x + (radius.x * std::cos(t1) * cosA) - (radius.y * std::sin(t1) * sinA),
                     center.y + (radius.x * std::cos(t1) * sinA) + (radius.y * std::sin(t1) * cosA)
                 };
+
                 const Vec2 p2 = {
                     center.x + (radius.x * std::cos(t2) * cosA) - (radius.y * std::sin(t2) * sinA),
                     center.y + (radius.x * std::cos(t2) * sinA) + (radius.y * std::sin(t2) * cosA)
                 };
+
                 const Vec2 d1 = {
                     (-radius.x * std::sin(t1) * cosA) - (radius.y * std::cos(t1) * sinA),
                     (-radius.x * std::sin(t1) * sinA) + (radius.y * std::cos(t1) * cosA)
                 };
+
                 const Vec2 d2 = {
                     (-radius.x * std::sin(t2) * cosA) - (radius.y * std::cos(t2) * sinA),
                     (-radius.x * std::sin(t2) * sinA) + (radius.y * std::cos(t2) * cosA)
@@ -704,6 +720,7 @@ namespace Chicane
             SvgScanner         scanner(inValue);
 
             Curve curve;
+
             curve.setSegmentCount(Svg::BEZIER_SEGMENTS);
 
             Vec2 current   = Vec2::sZero();
@@ -719,13 +736,16 @@ namespace Chicane
                 if (curve.getPoints().size() < Svg::MIN_CONTOUR_POINTS)
                 {
                     curve = Curve();
+
                     curve.setSegmentCount(Svg::BEZIER_SEGMENTS);
 
                     return;
                 }
 
                 contours.push_back(curve);
+
                 curve = Curve();
+
                 curve.setSegmentCount(Svg::BEZIER_SEGMENTS);
             };
 
@@ -765,9 +785,12 @@ namespace Chicane
                 if (type == 'M')
                 {
                     flush();
+
                     current = readPoint(current);
                     start   = current;
+
                     curve.addPoint(current);
+
                     hasCubic = false;
                     hasQuad  = false;
                     command  = bIsRelative ? 'l' : 'L';
@@ -775,6 +798,7 @@ namespace Chicane
                     while (scanner.hasNumber())
                     {
                         current = readPoint(current);
+
                         curve.addPoint(current);
                     }
 
@@ -789,9 +813,11 @@ namespace Chicane
                 if (type == 'Z')
                 {
                     curve.addPoint(start);
+
                     current  = start;
                     hasCubic = false;
                     hasQuad  = false;
+
                     flush();
 
                     continue;
@@ -802,6 +828,7 @@ namespace Chicane
                     while (scanner.hasNumber())
                     {
                         current = readPoint(current);
+
                         curve.addPoint(current);
                     }
 
@@ -848,7 +875,9 @@ namespace Chicane
                         const Vec2 controlA = readPoint(current);
                         const Vec2 controlB = readPoint(current);
                         const Vec2 point    = readPoint(current);
+
                         curve.addBezierPoint(controlA, controlB, point);
+
                         lastCubic = controlB;
                         current   = point;
                         hasCubic  = true;
@@ -865,7 +894,9 @@ namespace Chicane
                         const Vec2 controlA = hasCubic ? reflectControl(current, lastCubic) : current;
                         const Vec2 controlB = readPoint(current);
                         const Vec2 point    = readPoint(current);
+
                         curve.addBezierPoint(controlA, controlB, point);
+
                         lastCubic = controlB;
                         current   = point;
                         hasCubic  = true;
@@ -881,7 +912,9 @@ namespace Chicane
                     {
                         const Vec2 control = readPoint(current);
                         const Vec2 point   = readPoint(current);
+
                         curve.addQuadraticPoint(control, point);
+
                         lastQuad = control;
                         current  = point;
                         hasQuad  = true;
@@ -897,7 +930,9 @@ namespace Chicane
                     {
                         const Vec2 control = hasQuad ? reflectControl(current, lastQuad) : current;
                         const Vec2 point   = readPoint(current);
+
                         curve.addQuadraticPoint(control, point);
+
                         lastQuad = control;
                         current  = point;
                         hasQuad  = true;
@@ -918,7 +953,9 @@ namespace Chicane
                         const bool  bIsLarge = scanner.flag();
                         const bool  bIsSweep = scanner.flag();
                         const Vec2  point    = readPoint(current);
+
                         addArc(curve, current, radius, angle, bIsLarge, bIsSweep, point);
+
                         current  = point;
                         hasCubic = false;
                         hasQuad  = false;
@@ -956,6 +993,7 @@ namespace Chicane
             const Vec2 kappa = Svg::KAPPA * inRadius;
 
             Curve curve;
+
             curve.setSegmentCount(Svg::BEZIER_SEGMENTS);
             curve.addPoint({inCenter.x + inRadius.x, inCenter.y});
             curve.addBezierPoint(
@@ -963,16 +1001,19 @@ namespace Chicane
                 {inCenter.x + kappa.x, inCenter.y + inRadius.y},
                 {inCenter.x, inCenter.y + inRadius.y}
             );
+
             curve.addBezierPoint(
                 {inCenter.x - kappa.x, inCenter.y + inRadius.y},
                 {inCenter.x - inRadius.x, inCenter.y + kappa.y},
                 {inCenter.x - inRadius.x, inCenter.y}
             );
+
             curve.addBezierPoint(
                 {inCenter.x - inRadius.x, inCenter.y - kappa.y},
                 {inCenter.x - kappa.x, inCenter.y - inRadius.y},
                 {inCenter.x, inCenter.y - inRadius.y}
             );
+
             curve.addBezierPoint(
                 {inCenter.x + kappa.x, inCenter.y - inRadius.y},
                 {inCenter.x + inRadius.x, inCenter.y - kappa.y},
@@ -985,6 +1026,7 @@ namespace Chicane
         static Curve makeRect(const Vec2& inOrigin, const Vec2& inSize, const Vec2& inRadius)
         {
             Curve curve;
+
             curve.setSegmentCount(Svg::BEZIER_SEGMENTS);
 
             Vec2 radius(std::max(0.0f, inRadius.x), std::max(0.0f, inRadius.y));
@@ -1025,18 +1067,21 @@ namespace Chicane
                 {end.x, inOrigin.y + radius.y - kappa.y},
                 {end.x, inOrigin.y + radius.y}
             );
+
             curve.addPoint({end.x, end.y - radius.y});
             curve.addBezierPoint(
                 {end.x, end.y - radius.y + kappa.y},
                 {end.x - radius.x + kappa.x, end.y},
                 {end.x - radius.x, end.y}
             );
+
             curve.addPoint({inOrigin.x + radius.x, end.y});
             curve.addBezierPoint(
                 {inOrigin.x + radius.x - kappa.x, end.y},
                 {inOrigin.x, end.y - radius.y + kappa.y},
                 {inOrigin.x, end.y - radius.y}
             );
+
             curve.addPoint({inOrigin.x, inOrigin.y + radius.y});
             curve.addBezierPoint(
                 {inOrigin.x, inOrigin.y + radius.y - kappa.y},
@@ -1077,12 +1122,14 @@ namespace Chicane
         {
             const Curve::List local = toLocalContours(inContours, inPaint, inView);
             Primitive         glyph = contoursToGlyph(local);
+
             if (!glyph.outline.empty())
             {
                 return glyph;
             }
 
             Contour mesh;
+
             mesh.triangulate(local, inPaint.bIsEvenOdd);
 
             return toPrimitive(mesh.getPositions(), mesh.getIndices());
@@ -1093,6 +1140,7 @@ namespace Chicane
         )
         {
             String key = inKind;
+
             key.append('|');
             key.append(
                 String::sSprint(
@@ -1127,6 +1175,7 @@ namespace Chicane
 
             const std::string key  = makeGeometryKey("fill", inContours, inPaint, inView).toStandard();
             SvgTessellation&  tess = SvgTessellation::sInstance();
+
             if (const Primitive* hit = tess.find(key))
             {
                 return *hit;
@@ -1137,11 +1186,13 @@ namespace Chicane
                 [inContours, inPaint, inView, key]()
                 {
                     Primitive primitive = buildFill(inContours, inPaint, inView);
+
                     if (!primitive.outline.empty())
                     {
                         primitive.glyph = key;
                     }
-                    else if (!primitive.isEmpty())
+
+                    if (primitive.outline.empty() && !primitive.isEmpty())
                     {
                         primitive.reference = key;
                     }
@@ -1174,6 +1225,7 @@ namespace Chicane
                     (inPaint.transform[1][1] * inPaint.transform[1][1])
                 )
             );
+
             const float half = inPaint.strokeWidth * Svg::HALF * ((scale.x + scale.y) * Svg::HALF);
 
             if (half <= 0.0f)
@@ -1376,6 +1428,7 @@ namespace Chicane
                     vecLength(points.front() - points.back()) < Svg::MIN_LENGTH)
                 {
                     points.pop_back();
+
                     bIsClosed = true;
                 }
 
@@ -1525,6 +1578,7 @@ namespace Chicane
 
             const std::string key  = makeGeometryKey("stroke", inContours, inPaint, inView).toStandard();
             SvgTessellation&  tess = SvgTessellation::sInstance();
+
             if (const Primitive* hit = tess.find(key))
             {
                 return *hit;
@@ -1535,6 +1589,7 @@ namespace Chicane
                 [inContours, inPaint, inView, key]()
                 {
                     Primitive primitive = buildStroke(inContours, inPaint, inView);
+
                     if (!primitive.isEmpty())
                     {
                         primitive.reference = key;
@@ -1604,6 +1659,7 @@ namespace Chicane
         {
             SvgTessellation& tess           = SvgTessellation::sInstance();
             bool             bNeedsTessSync = tess.pump();
+
             if (bNeedsTessSync || m_tessVersion != tess.generation())
             {
                 m_tessVersion  = tess.generation();
@@ -1624,6 +1680,7 @@ namespace Chicane
                 m_viewBox.size.x > 0.0f ? size.x / m_viewBox.size.x : 0.0f,
                 m_viewBox.size.y > 0.0f ? size.y / m_viewBox.size.y : 0.0f
             );
+
             const float scale = std::max(m_viewBox.size.x, m_viewBox.size.y) * std::min(fit.x, fit.y);
 
             if (!bNeedsTessSync && size == m_syncedSize && origin == m_syncedPosition && scale == m_syncedScale)
@@ -1670,6 +1727,7 @@ namespace Chicane
                     static_cast<int>(current.b),
                     static_cast<int>(current.a)
                 );
+
                 if (signature.equals(m_signature))
                 {
                     return;
@@ -1686,6 +1744,7 @@ namespace Chicane
             applySizeAttributes();
 
             rebuildShapes();
+
             m_syncedSize = m_layout.size;
         }
 
@@ -1694,12 +1753,14 @@ namespace Chicane
             Component::refreshPosition();
 
             const Vec2& origin = getPosition();
+
             if (origin == m_syncedPosition && !m_shapes.empty())
             {
                 return;
             }
 
             m_syncedPosition = origin;
+
             syncShapes();
         }
 
@@ -1859,6 +1920,7 @@ namespace Chicane
                     if (bTagMatchesCircle)
                     {
                         const float radius = parseNumber(parseText(attribute(child, R_ATTRIBUTE_NAME)));
+
                         contours.push_back(makeEllipse(
                             Vec2(
                                 parseNumber(parseText(attribute(child, CX_ATTRIBUTE_NAME))),
@@ -1911,6 +1973,7 @@ namespace Chicane
                     if (bTagMatchesLine)
                     {
                         Curve line;
+
                         line.addPoint(Vec2(
                             parseNumber(parseText(attribute(child, X1_ATTRIBUTE_NAME))),
                             parseNumber(parseText(attribute(child, Y1_ATTRIBUTE_NAME)))
@@ -1964,6 +2027,7 @@ namespace Chicane
                                 primitive,
                                 withOpacity(paint.fill, paint.fillOpacity * paint.opacity)
                             );
+
                             index++;
                         }
                     }
@@ -1979,6 +2043,7 @@ namespace Chicane
                                 primitive,
                                 withOpacity(paint.stroke, paint.strokeOpacity * paint.opacity)
                             );
+
                             index++;
                         }
                     }
@@ -2005,6 +2070,7 @@ namespace Chicane
                 m_viewBox.size.x > 0.0f ? size.x / m_viewBox.size.x : 0.0f,
                 m_viewBox.size.y > 0.0f ? size.y / m_viewBox.size.y : 0.0f
             );
+
             const float scale = std::max(m_viewBox.size.x, m_viewBox.size.y) * std::min(fit.x, fit.y);
 
             for (SvgShape* shape : m_shapes)
@@ -2023,6 +2089,7 @@ namespace Chicane
             while (m_shapes.size() <= inIndex)
             {
                 SvgShape* shape = new SvgShape();
+
                 shape->setRoot(m_hierarchy.root);
                 shape->setParent(this);
                 shape->setStyleFile(m_styleState.file);

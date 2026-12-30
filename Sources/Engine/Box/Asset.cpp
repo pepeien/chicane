@@ -18,6 +18,7 @@ namespace Chicane
                     }
 
                     const std::uint32_t version = Xml::parseUint(inValue, m_header.version);
+
                     if (version > 0)
                     {
                         m_header.version = version;
@@ -61,6 +62,7 @@ namespace Chicane
         bool Asset::isXMLEmpty() const
         {
             const XmlNode root = getXML();
+
             if (Xml::isEmpty(root))
             {
                 return true;
@@ -90,6 +92,7 @@ namespace Chicane
         void Asset::setFilepath(const FileSystem::Path& inFilepath)
         {
             m_header.filepath = inFilepath;
+
             Serializable::setFilepath(inFilepath);
         }
 
@@ -106,6 +109,7 @@ namespace Chicane
             }
 
             m_header.version = inVersion;
+
             setAttribute(VERSION_ATTRIBUTE_NAME, String::sSprint("%u", inVersion));
         }
 
@@ -122,6 +126,7 @@ namespace Chicane
             }
 
             m_header.id = inId;
+
             setAttribute(ID_ATTRIBUTE_NAME, m_header.id);
         }
 
@@ -163,12 +168,14 @@ namespace Chicane
         String Asset::getPayload() const
         {
             const XmlNode root = getXML();
+
             if (root.isEmpty())
             {
                 return "";
             }
 
             const XmlNode value = root.getChild(VALUE_TAG);
+
             if (!value.isEmpty())
             {
                 return value.getText();
@@ -182,6 +189,7 @@ namespace Chicane
                 }
 
                 const String text = child.getValue();
+
                 if (text.trim().isEmpty())
                 {
                     continue;
@@ -196,6 +204,7 @@ namespace Chicane
         bool Asset::setPayload(const String& inData)
         {
             XmlNode root = getXML();
+
             if (root.isEmpty())
             {
                 return false;
@@ -204,6 +213,7 @@ namespace Chicane
             for (XmlNode child = root.getFirstChild(); child;)
             {
                 XmlNode next = child.getNextSibling();
+
                 if (child.isText() || child.isCData())
                 {
                     root.removeChild(child);
@@ -213,6 +223,7 @@ namespace Chicane
             }
 
             XmlNode value = root.getChild(VALUE_TAG);
+
             if (value.isEmpty())
             {
                 value = root.appendChild(VALUE_TAG);
@@ -243,6 +254,7 @@ namespace Chicane
 
             const bool bIsRoot  = root.getParent() == root.getRoot();
             const bool bIsAlone = bIsRoot && root.getNextSibling().isEmpty();
+
             if (!bIsRoot || !bIsAlone)
             {
                 throw std::runtime_error("Asset files root element must not have any siblings");

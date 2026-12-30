@@ -27,7 +27,6 @@ namespace Chicane
                 format.channels   = data->nativeDataFormats[i].channels;
                 format.sampleRate = data->nativeDataFormats[i].sampleRate;
                 format.flags      = data->nativeDataFormats[i].flags;
-
                 m_formats.push_back(format);
             }
 

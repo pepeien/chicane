@@ -12,6 +12,7 @@ namespace Chicane
     void ACamera::onLoad()
     {
         component = getScene()->createComponent<CCamera>();
+
         component->setOrigin(ObjectOrigin::Native);
         component->setId("Camera");
         component->attachTo(this);

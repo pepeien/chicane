@@ -57,6 +57,7 @@ namespace Chicane
                 XmlNode next = child.getNextSibling();
 
                 const TextureMaterial type = toTextureMaterial(child.getName());
+
                 if (type != TextureMaterial::Count)
                 {
                     outNode.removeChild(child);
@@ -148,6 +149,7 @@ namespace Chicane
             clearTextureNodes(outNode);
 
             XmlNode materialNode = outNode.getChild(Material::TAG);
+
             if (!m_material.isValid())
             {
                 if (!Xml::isEmpty(materialNode))
@@ -191,6 +193,7 @@ namespace Chicane
             }
 
             Transform transform;
+
             transform.setTranslation(readVec3Attribute(inNode, TRANSLATION_ATTRIBUTE_NAME, Vec3::sZero()));
             transform.setRotation(readVec3Attribute(inNode, ROTATION_ATTRIBUTE_NAME, Vec3::sZero()));
             transform.setScale(readVec3Attribute(inNode, SCALE_ATTRIBUTE_NAME, Vec3::sOne()));

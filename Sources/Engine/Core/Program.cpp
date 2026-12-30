@@ -56,11 +56,13 @@ namespace Chicane
 
         std::size_t maxNameSize        = 0U;
         std::size_t maxDescriptionSize = 0U;
+
         for (const ProgramOption& option : m_param.getOptions())
         {
             if (!option.getName().isEmpty())
             {
                 std::size_t nameSize = option.getName().size();
+
                 if (nameSize > maxNameSize)
                 {
                     maxNameSize = nameSize;
@@ -70,6 +72,7 @@ namespace Chicane
             if (!option.getDescription().isEmpty())
             {
                 std::size_t descriptionSize = option.getDescription().size();
+
                 if (descriptionSize > maxDescriptionSize)
                 {
                     maxDescriptionSize = descriptionSize;
@@ -83,6 +86,7 @@ namespace Chicane
             const String& description = option.getDescription();
 
             String validValues = "";
+
             if (!option.getValidValues().empty())
             {
                 for (const String& validValue : option.getValidValues())
@@ -90,6 +94,7 @@ namespace Chicane
                     validValues.append(validValue);
                     validValues.append(',');
                 }
+
                 validValues.popBack();
             }
 

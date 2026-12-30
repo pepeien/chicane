@@ -51,6 +51,7 @@ namespace Chicane
             }
 
             Object* object = *static_cast<Object**>(reflectedValueData(inBox));
+
             if (!object || !Script::Handle::contains(object))
             {
                 return nullptr;
@@ -91,8 +92,11 @@ namespace Chicane
 
             lua_pushstring(inState, OWNER_FIELD);
             lua_rawget(inState, -2);
+
             const bool bIsOwned = lua_touserdata(inState, -1) == sOwnerSentinel();
+
             lua_pop(inState, 2);
+
             if (!bIsOwned)
             {
                 return nullptr;
@@ -112,6 +116,7 @@ namespace Chicane
 
             const ReflectionTypeInfo* type      = ReflectionTypeRegistry::sInstance().find(typeid(*inObject));
             const char*               metatable = valueMetatableOf(type);
+
             if (!metatable)
             {
                 metatable = OBJECT_MT;
@@ -124,6 +129,7 @@ namespace Chicane
             box->type                 = type;
             box->destroy              = nullptr;
             *static_cast<Object**>(reflectedValueData(box)) = inObject;
+
             luaL_setmetatable(inState, metatable);
         }
 
@@ -135,6 +141,7 @@ namespace Chicane
         Object* checkObject(lua_State* inState, int inIndex)
         {
             Object* object = liveObject(inState, inIndex);
+
             if (!object)
             {
                 luaL_error(
@@ -162,6 +169,7 @@ namespace Chicane
         Actor* checkActor(lua_State* inState, int inIndex)
         {
             Actor* actor = dynamic_cast<Actor*>(checkObject(inState, inIndex));
+
             if (!actor)
             {
                 luaL_error(inState, "expected Actor");
@@ -185,6 +193,7 @@ namespace Chicane
         Component* checkComponent(lua_State* inState, int inIndex)
         {
             Component* component = dynamic_cast<Component*>(checkObject(inState, inIndex));
+
             if (!component)
             {
                 luaL_error(inState, "expected Component");
@@ -203,6 +212,7 @@ namespace Chicane
             }
 
             ReflectedValueBox* box = static_cast<ReflectedValueBox*>(lua_touserdata(inState, 1));
+
             if (!box)
             {
                 return 0;
@@ -211,6 +221,7 @@ namespace Chicane
             if (box->destroy)
             {
                 box->destroy(reflectedValueData(box));
+
                 box->destroy = nullptr;
             }
             else

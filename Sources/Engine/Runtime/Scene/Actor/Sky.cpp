@@ -19,6 +19,7 @@ namespace Chicane
         const int width   = inImage.getWidth();
         const int height  = inImage.getHeight();
         const int channel = std::max(inImage.getChannel(), 1);
+
         if (width <= 0 || height <= 0)
         {
             return Vec3::sZero();
@@ -26,6 +27,7 @@ namespace Chicane
 
         const float*         floats = inImage.getFloatPixels();
         const unsigned char* bytes  = inImage.getPixels();
+
         if (!floats && !bytes)
         {
             return Vec3::sZero();
@@ -36,6 +38,7 @@ namespace Chicane
         int       peakX = 0;
         int       peakY = 0;
         const int count = width * height;
+
         for (int index = 0; index < count; index++)
         {
             float      red        = 0.0f;
@@ -62,6 +65,7 @@ namespace Chicane
 
             const float luma = red + green + blue;
             sum += luma;
+
             if (luma <= peak)
             {
                 continue;
@@ -73,6 +77,7 @@ namespace Chicane
         }
 
         const double average = sum / static_cast<double>(count);
+
         if (peak <= 0.0f || peak < average * 2.0)
         {
             return Vec3::sZero();
@@ -100,6 +105,7 @@ namespace Chicane
     void ASky::onLoad()
     {
         m_sun = getScene()->createComponent<CLight>();
+
         m_sun->setOrigin(ObjectOrigin::Native);
         m_sun->setId("Environment");
         m_sun->attachTo(this);
@@ -161,6 +167,7 @@ namespace Chicane
     {
         m_asset = inSky;
         sky     = inSky ? inSky->getFilepath() : FileSystem::Path();
+
         placeEnvironmentLightAtSun();
     }
 
@@ -207,6 +214,7 @@ namespace Chicane
         }
 
         const Box::AssetReference::List& textures = m_asset->getTextures();
+
         if (textures.empty())
         {
             return;
@@ -215,6 +223,7 @@ namespace Chicane
         const Box::Texture*   texture = getBox() ? getBox()->load<Box::Texture>(textures.front().getSource()) : nullptr;
         const Image::Instance image   = texture ? texture->getData().lock() : Image::Instance();
         const Vec3            direction = image ? brightestPanoramaDirection(*image) : Vec3::sZero();
+
         if (direction.dot(direction) <= 1e-8f)
         {
             m_sun->setRelativeTranslation(Vec3::sZero());
@@ -224,6 +233,7 @@ namespace Chicane
 
         const Vec3 position = direction.normalize() * SUN_DISTANCE;
         Rotator    facing;
+
         facing.lookAt(position, Vec3::sZero());
         m_sun->setRelativeTranslation(position);
         m_sun->setRelativeRotation(facing);

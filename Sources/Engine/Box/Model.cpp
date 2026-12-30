@@ -34,6 +34,7 @@ namespace Chicane
             }
 
             const String& value = inValue.trim().toUpper();
+
             if (value.contains("GLB"))
             {
                 return ModelVendor::Gltf;
@@ -119,6 +120,7 @@ namespace Chicane
             }
 
             m_data = parseData(inData);
+
             bakePreview();
         }
 
@@ -130,12 +132,14 @@ namespace Chicane
                 static_cast<unsigned char>(inValue >> 16),
                 static_cast<unsigned char>(inValue >> 24),
             };
+
             outRaw.insert(outRaw.end(), bytes, bytes + 4);
         }
 
         static void appendF32(ModelRaw& outRaw, float inValue)
         {
             std::uint32_t bits = 0;
+
             std::memcpy(&bits, &inValue, sizeof(bits));
             appendU32(outRaw, bits);
         }
@@ -159,6 +163,7 @@ namespace Chicane
         static bool readF32(const ModelRaw& inRaw, std::size_t& ioCursor, float& outValue)
         {
             std::uint32_t bits = 0;
+
             if (!readU32(inRaw, ioCursor, bits))
             {
                 return false;
@@ -172,6 +177,7 @@ namespace Chicane
         static ModelRaw encodeCooked(const ModelParsedMap& inData)
         {
             ModelRaw raw;
+
             raw.push_back('B');
             raw.push_back('M');
             raw.push_back('D');
@@ -181,6 +187,7 @@ namespace Chicane
             for (const auto& [name, model] : inData)
             {
                 const std::string bytes = name.toStandard();
+
                 appendU32(raw, static_cast<std::uint32_t>(bytes.size()));
                 raw.insert(raw.end(), bytes.begin(), bytes.end());
                 appendU32(raw, static_cast<std::uint32_t>(model.material));
@@ -207,6 +214,7 @@ namespace Chicane
                 }
 
                 appendU32(raw, static_cast<std::uint32_t>(model.indices.size()));
+
                 for (const Vertex::Index index : model.indices)
                 {
                     appendU32(raw, index);
@@ -225,15 +233,18 @@ namespace Chicane
 
             std::size_t   cursor = 4;
             std::uint32_t count  = 0;
+
             if (!readU32(inRaw, cursor, count))
             {
                 throw std::runtime_error("Cooked model data is invalid");
             }
 
             ModelParsedMap result;
+
             for (std::uint32_t group = 0; group < count; group++)
             {
                 std::uint32_t nameSize = 0;
+
                 if (!readU32(inRaw, cursor, nameSize) || cursor + nameSize > inRaw.size())
                 {
                     throw std::runtime_error("Cooked model data is invalid");
@@ -244,6 +255,7 @@ namespace Chicane
 
                 std::uint32_t material    = 0;
                 std::uint32_t vertexCount = 0;
+
                 if (!readU32(inRaw, cursor, material) || !readU32(inRaw, cursor, vertexCount))
                 {
                     throw std::runtime_error("Cooked model data is invalid");
@@ -251,7 +263,9 @@ namespace Chicane
 
                 ModelParsed parsed;
                 parsed.material = static_cast<std::int32_t>(material);
+
                 parsed.vertices.resize(vertexCount);
+
                 for (Vertex& vertex : parsed.vertices)
                 {
                     if (!readF32(inRaw, cursor, vertex.position.x) || !readF32(inRaw, cursor, vertex.position.y) ||
@@ -268,15 +282,18 @@ namespace Chicane
                 }
 
                 std::uint32_t indexCount = 0;
+
                 if (!readU32(inRaw, cursor, indexCount))
                 {
                     throw std::runtime_error("Cooked model data is invalid");
                 }
 
                 parsed.indices.resize(indexCount);
+
                 for (Vertex::Index& index : parsed.indices)
                 {
                     std::uint32_t value = 0;
+
                     if (!readU32(inRaw, cursor, value))
                     {
                         throw std::runtime_error("Cooked model data is invalid");
@@ -294,6 +311,7 @@ namespace Chicane
         void Model::setCooked(const ModelParsedMap& inData)
         {
             setVendor(ModelVendor::Cooked);
+
             m_data = normalizeData(inData);
 
             if (!setPayload(Base64::encode(encodeCooked(m_data))))
@@ -346,6 +364,7 @@ namespace Chicane
             }
 
             String result = getId();
+
             result.append("_");
             result.append(inId);
 
@@ -381,15 +400,18 @@ namespace Chicane
 
             Vertex::List    vertices = {};
             Vertex::Indices indices  = {};
+
             for (const auto& entry : m_data)
             {
                 const ModelParsed& data = entry.second;
+
                 if (data.vertices.empty())
                 {
                     continue;
                 }
 
                 const Vertex::Index base = static_cast<Vertex::Index>(vertices.size());
+
                 vertices.insert(vertices.end(), data.vertices.begin(), data.vertices.end());
 
                 if (data.indices.empty())
@@ -410,6 +432,7 @@ namespace Chicane
 
             const std::unique_ptr<AssetPreview> preview =
                 AssetPreview::sCreateFromGeometry(getFilepath(), vertices, indices);
+
             if (!preview || !preview->image)
             {
                 return;
@@ -483,6 +506,7 @@ namespace Chicane
             const Vec2 uv1   = third.uv - first.uv;
 
             const float determinant = uv0.x * uv1.y - uv1.x * uv0.y;
+
             if (std::fabs(determinant) < 1.0e-8f)
             {
                 return;
@@ -540,6 +564,7 @@ namespace Chicane
                 const Vec3 normal  = outModel.vertices[i].normal.normalize();
                 Vec3       tangent = tangents[i];
                 tangent            = tangent - normal * normal.dot(tangent);
+
                 if (tangent.dot(tangent) < 1.0e-10f)
                 {
                     const Vec3 axis = std::fabs(normal.z) < 0.9f ? Vec3::sUp() : Vec3::sRight();
@@ -567,6 +592,7 @@ namespace Chicane
             );
 
             ModelParsedMap result;
+
             for (auto& [name, model] : entries)
             {
                 result.emplace(std::move(name), std::move(model));

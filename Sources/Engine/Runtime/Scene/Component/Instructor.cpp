@@ -20,6 +20,7 @@ namespace Chicane
         bool isNumber(const String& inValue)
         {
             const String value = inValue.trim();
+
             if (value.isEmpty())
             {
                 return false;
@@ -27,6 +28,7 @@ namespace Chicane
 
             char*       end   = nullptr;
             const char* start = value.toChar();
+
             std::strtof(start, &end);
 
             return end != nullptr && end != start && *end == '\0';
@@ -36,6 +38,7 @@ namespace Chicane
         {
             const String              value = inValue.trim();
             const std::vector<String> parts = value.split(',');
+
             if (parts.size() < 3 || !isNumber(parts[0]) || !isNumber(parts[1]) || !isNumber(parts[2]))
             {
                 return false;
@@ -103,6 +106,7 @@ namespace Chicane
 
         m_eventTokens.clear();
         m_watchTokens.clear();
+
         m_listenedId   = String::sEmpty();
         m_listenedSelf = String::sEmpty();
     }
@@ -191,6 +195,7 @@ namespace Chicane
     void CInstructor::clearWaypoints()
     {
         m_waypoints.clear();
+
         m_waypointIndex = 0;
 
         if (m_state == InstructorState::Patrol)
@@ -206,6 +211,7 @@ namespace Chicane
         m_flags |= InstructorFlags::PathDirty;
         m_sinceRepath = REPATH_SECONDS;
         m_pathIndex   = 0;
+
         setState(InstructorState::Move);
     }
 
@@ -223,12 +229,14 @@ namespace Chicane
         m_flags |= InstructorFlags::PathDirty;
         m_sinceRepath = REPATH_SECONDS;
         m_pathIndex   = 0;
+
         setState(InstructorState::Move);
     }
 
     void CInstructor::patrol()
     {
         const std::size_t count = m_waypoints.size();
+
         for (std::size_t index = 0; index < count; ++index)
         {
             if (!claimWaypoint(index))
@@ -247,10 +255,12 @@ namespace Chicane
     void CInstructor::idle()
     {
         m_path.points.clear();
+
         m_path.bWasFound = false;
         m_pathIndex      = 0;
         m_flags &= ~InstructorFlags::PathDirty;
         m_goal = {};
+
         setState(InstructorState::Idle);
         halt();
     }
@@ -268,18 +278,21 @@ namespace Chicane
     void CInstructor::collectPath(std::vector<Vec3>& outPoints) const
     {
         outPoints.clear();
+
         if (!m_path.bWasFound || m_path.points.empty())
         {
             return;
         }
 
         Object* object = host();
+
         if (!object)
         {
             return;
         }
 
         const std::size_t start = m_pathIndex < m_path.points.size() ? m_pathIndex : m_path.points.size();
+
         outPoints.reserve((m_path.points.size() - start) + 1);
         outPoints.push_back(object->getTranslation());
 
@@ -287,6 +300,7 @@ namespace Chicane
         {
             const Vec3& point = m_path.points[index];
             const Vec3  delta = point - outPoints.back();
+
             if (delta.dot(delta) <= 0.0001f)
             {
                 continue;
@@ -299,12 +313,14 @@ namespace Chicane
     std::uint64_t CInstructor::watch(const String& inName, std::function<void(const String&)> inCallback)
     {
         Scene* scene = getScene();
+
         if (!scene || listenId().isEmpty() || !inCallback)
         {
             return 0;
         }
 
         const std::uint64_t token = scene->subscribe(listenId(), inName, std::move(inCallback));
+
         m_watchTokens.push_back(token);
 
         return token;
@@ -318,6 +334,7 @@ namespace Chicane
         }
 
         m_delta = inDeltaTime;
+
         ensureEvents();
 
         if (m_state == InstructorState::Idle)
@@ -395,6 +412,7 @@ namespace Chicane
     const String& CInstructor::listenId() const
     {
         const String& id = host()->getId();
+
         if (!id.isEmpty())
         {
             return id;
@@ -412,6 +430,7 @@ namespace Chicane
 
         const String hostId = listenId();
         const String selfId = getId();
+
         if (sameId(hostId, m_listenedId) && sameId(selfId, m_listenedSelf) && !m_eventTokens.empty())
         {
             return;
@@ -424,6 +443,7 @@ namespace Chicane
 
         clearEvents();
         bind(hostId);
+
         if (!selfId.isEmpty() && !sameId(selfId, hostId))
         {
             bind(selfId);
@@ -441,6 +461,7 @@ namespace Chicane
         }
 
         Scene* scene = getScene();
+
         if (!scene)
         {
             return;
@@ -471,6 +492,7 @@ namespace Chicane
         }
 
         m_eventTokens.clear();
+
         m_listenedId   = String::sEmpty();
         m_listenedSelf = String::sEmpty();
     }
@@ -488,6 +510,7 @@ namespace Chicane
         {
             const String value = inData.trim();
             Vec3         point = Vec3::sZero();
+
             if (tryParsePoint(value, point))
             {
                 moveTo(point);
@@ -509,6 +532,7 @@ namespace Chicane
         }
 
         const String value = inData.trim();
+
         if (value.isEmpty())
         {
             patrol();
@@ -517,6 +541,7 @@ namespace Chicane
         }
 
         Vec3 point = Vec3::sZero();
+
         if (tryParsePoint(value, point))
         {
             clearWaypoints();
@@ -527,9 +552,11 @@ namespace Chicane
         }
 
         clearWaypoints();
+
         for (const String& token : value.split(','))
         {
             const String id = token.trim();
+
             if (!id.isEmpty())
             {
                 addWaypoint(id);
@@ -542,12 +569,14 @@ namespace Chicane
     void CInstructor::publish(const String& inName, const String& inData) const
     {
         Scene* scene = getScene();
+
         if (!scene)
         {
             return;
         }
 
         const String hostId = listenId();
+
         if (!hostId.isEmpty())
         {
             scene->sendTo(hostId, inName, inData);
@@ -567,6 +596,7 @@ namespace Chicane
         }
 
         m_state = inState;
+
         publish(EVENT_STATE, toString(inState));
     }
 
@@ -580,12 +610,14 @@ namespace Chicane
         }
 
         const Scene* scene = getScene();
+
         if (!scene)
         {
             return false;
         }
 
         const Actor* actor = scene->getActor(inMark.actorId);
+
         if (!actor || actor == host())
         {
             return false;
@@ -599,6 +631,7 @@ namespace Chicane
     bool CInstructor::syncGoal()
     {
         Vec3 point = Vec3::sZero();
+
         if (!resolveMark(m_goal, point))
         {
             return false;
@@ -606,6 +639,7 @@ namespace Chicane
 
         const float moved = flatDistance(m_goal.point, point);
         m_goal.point      = point;
+
         if (moved > m_cellSize)
         {
             m_flags |= InstructorFlags::PathDirty;
@@ -619,10 +653,13 @@ namespace Chicane
     {
         m_sinceRepath = 0.0f;
         m_pathIndex   = 0;
+
         m_path.points.clear();
+
         m_path.bWasFound = false;
 
         Scene* scene = getScene();
+
         if (!scene)
         {
             m_flags |= InstructorFlags::PathDirty;
@@ -667,6 +704,7 @@ namespace Chicane
 
         const Vec3  position = host()->getTranslation();
         const Vec3& target   = m_path.points[m_pathIndex];
+
         if (flatDistance(position, target) <= 0.001f)
         {
             halt();
@@ -686,6 +724,7 @@ namespace Chicane
     {
         Object*    object  = host();
         const bool bMoving = flatDistance(Vec3::sZero(), inDirection) > 0.001f;
+
         if (!bMoving || m_delta <= 0.0f)
         {
             return;
@@ -698,6 +737,7 @@ namespace Chicane
         object->lookAt(look);
 
         const float speed = m_moveScale / MOVE_STEP;
+
         object->addAbsoluteTranslation(flat.normalize() * speed * m_delta);
     }
 
@@ -716,10 +756,12 @@ namespace Chicane
         }
 
         const std::size_t count = m_waypoints.size();
+
         for (std::size_t hop = 0; hop < count; ++hop)
         {
             const std::size_t index = (m_waypointIndex + 1 + hop) % count;
             Vec3              point = Vec3::sZero();
+
             if (!resolveMark(m_waypoints[index], point))
             {
                 continue;
@@ -751,6 +793,7 @@ namespace Chicane
         }
 
         Vec3 point = Vec3::sZero();
+
         if (!resolveMark(m_waypoints[inIndex], point))
         {
             return false;
@@ -774,6 +817,7 @@ namespace Chicane
     float CInstructor::halfHeight() const
     {
         const Bounds3D& bounds = host()->getBounds();
+
         if (bounds.isEmpty())
         {
             return 1.0f;

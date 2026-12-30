@@ -54,6 +54,7 @@ namespace Chicane
                 if (span > MAX_SPAN)
                 {
                     const float extent = static_cast<float>(MAX_SPAN) * inCellSize;
+
                     if (inTarget >= inAnchor)
                     {
                         minValue = inAnchor - inPad;
@@ -87,6 +88,7 @@ namespace Chicane
                     const float inverse = 1.0f / inDelta;
                     float       nearT   = (inBoundMin - inOrigin) * inverse;
                     float       farT    = (inBoundMax - inOrigin) * inverse;
+
                     if (nearT > farT)
                     {
                         std::swap(nearT, farT);
@@ -110,6 +112,7 @@ namespace Chicane
 
                 const float step = std::max(0.35f, inQuery.cellSize * 0.25f);
                 const float head = inQuery.from.z + std::max(inQuery.agentHalfHeight * 2.0f, 1.0f);
+
                 if (inMax.z <= inQuery.from.z + step || inMin.z >= head)
                 {
                     return;
@@ -130,6 +133,7 @@ namespace Chicane
 
                 Vec3 min = inBounds.getMin().transformed;
                 Vec3 max = inBounds.getMax().transformed;
+
                 if (max.x <= min.x || max.y <= min.y)
                 {
                     min = inBounds.getMin().base;
@@ -168,6 +172,7 @@ namespace Chicane
                         const Vec3  point  = actor->getTranslation();
                         const float radius = std::max(0.25f, inQuery.agentRadius);
                         const float height = std::max(1.0f, inQuery.agentHalfHeight);
+
                         addBox(
                             outObstacles,
                             point - Vec3(radius, radius, 0.0f),
@@ -254,6 +259,7 @@ namespace Chicane
 
                             const int nextX = ioX + x;
                             const int nextY = ioY + y;
+
                             if (blocked(inGrid, nextX, nextY))
                             {
                                 continue;
@@ -322,6 +328,7 @@ namespace Chicane
                     const float y     = inFrom.y + ((inTo.y - inFrom.y) * t);
                     const int   cellX = cellOf(x, inGrid.originX, inGrid.cellSize);
                     const int   cellY = cellOf(y, inGrid.originY, inGrid.cellSize);
+
                     if (blocked(inGrid, cellX, cellY))
                     {
                         return false;
@@ -339,12 +346,14 @@ namespace Chicane
                 }
 
                 std::vector<Vec3> result;
+
                 result.push_back(inPoints.front());
 
                 std::size_t anchor = 0;
                 while (anchor + 1 < inPoints.size())
                 {
                     std::size_t furthest = anchor + 1;
+
                     for (std::size_t index = inPoints.size() - 1; index > anchor + 1; --index)
                     {
                         if (!gridClear(inGrid, inPoints[anchor], inPoints[index]))
@@ -358,6 +367,7 @@ namespace Chicane
                     }
 
                     result.push_back(inPoints[furthest]);
+
                     anchor = furthest;
                 }
 
@@ -398,6 +408,7 @@ namespace Chicane
                 if (startX == goalX && startY == goalY)
                 {
                     path.bWasFound = true;
+
                     path.points.push_back(bIsGoalExact ? inQuery.to : cellCenter(inGrid, goalX, goalY, inQuery.to.z));
 
                     return path;
@@ -405,6 +416,7 @@ namespace Chicane
 
                 const int         count = inGrid.width * inGrid.height;
                 std::vector<Node> nodes(static_cast<std::size_t>(count));
+
                 for (Node& node : nodes)
                 {
                     node.g = 1.0e30f;
@@ -417,6 +429,7 @@ namespace Chicane
                 nodes[static_cast<std::size_t>(startIndex)].parent = -1;
 
                 std::priority_queue<OpenNode, std::vector<OpenNode>, std::greater<OpenNode>> open;
+
                 open.push({heuristic(startX, startY, goalX, goalY), startIndex});
 
                 bool bHasReached = false;
@@ -427,15 +440,18 @@ namespace Chicane
                 while (!open.empty())
                 {
                     const OpenNode current = open.top();
+
                     open.pop();
 
                     Node& node = nodes[static_cast<std::size_t>(current.index)];
+
                     if (node.bIsClosed)
                     {
                         continue;
                     }
 
                     node.bIsClosed = true;
+
                     if (current.index == goalIndex)
                     {
                         bHasReached = true;
@@ -450,6 +466,7 @@ namespace Chicane
                     {
                         const int nextX = x + DX[direction];
                         const int nextY = y + DY[direction];
+
                         if (blocked(inGrid, nextX, nextY))
                         {
                             continue;
@@ -463,6 +480,7 @@ namespace Chicane
 
                         const int nextIndex = cellIndex(inGrid, nextX, nextY);
                         Node&     next      = nodes[static_cast<std::size_t>(nextIndex)];
+
                         if (next.bIsClosed)
                         {
                             continue;
@@ -470,6 +488,7 @@ namespace Chicane
 
                         const float step = (DX[direction] != 0 && DY[direction] != 0) ? DIAGONAL : 1.0f;
                         const float cost = node.g + step;
+
                         if (cost >= next.g)
                         {
                             continue;
@@ -477,6 +496,7 @@ namespace Chicane
 
                         next.g      = cost;
                         next.parent = current.index;
+
                         open.push({cost + heuristic(nextX, nextY, goalX, goalY), nextIndex});
                     }
                 }
@@ -487,10 +507,12 @@ namespace Chicane
                 }
 
                 std::vector<Vec3> points;
+
                 for (int index = goalIndex; index >= 0; index = nodes[static_cast<std::size_t>(index)].parent)
                 {
                     const int x = index % inGrid.width;
                     const int y = index / inGrid.width;
+
                     points.push_back(cellCenter(inGrid, x, y, inQuery.from.z));
                 }
 
@@ -511,6 +533,7 @@ namespace Chicane
                 if (points.size() > 1)
                 {
                     const Vec3 flat = points.front() - inQuery.from;
+
                     if (horizontalLength(flat) <= inGrid.cellSize * 0.5f)
                     {
                         points.erase(points.begin());
@@ -524,6 +547,7 @@ namespace Chicane
                 else
                 {
                     const float countPoints = static_cast<float>(points.size() - 1);
+
                     for (std::size_t index = 0; index < points.size(); ++index)
                     {
                         const float t   = static_cast<float>(index) / countPoints;
@@ -548,20 +572,24 @@ namespace Chicane
             query.agentHalfHeight = std::max(0.5f, query.agentHalfHeight);
 
             const Vec3 flat = query.to - query.from;
+
             if (horizontalLength(flat) <= 0.001f)
             {
                 path.bWasFound = true;
+
                 path.points.push_back(query.to);
 
                 return path;
             }
 
             std::vector<Obstacle> obstacles;
+
             collectObstacles(inScene, query, obstacles);
 
             if (lineClear(obstacles, query.from, query.to))
             {
                 path.bWasFound = true;
+
                 path.points.push_back(query.to);
 
                 return path;
@@ -569,9 +597,12 @@ namespace Chicane
 
             Grid        grid;
             const float pad = query.agentRadius + query.cellSize;
+
             fitSpan(query.from.x, query.to.x, pad, query.cellSize, grid.originX, grid.width);
             fitSpan(query.from.y, query.to.y, pad, query.cellSize, grid.originY, grid.height);
+
             grid.cellSize = query.cellSize;
+
             grid.blocked.assign(static_cast<std::size_t>(grid.width * grid.height), 0);
 
             rasterize(grid, obstacles);

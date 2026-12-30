@@ -65,6 +65,7 @@ namespace Editor
         }
 
         const HeaderMenuItem* item = getItem();
+
         if (item && !item->action.isEmpty())
         {
             getMethod(item->action).invoke();
@@ -95,6 +96,7 @@ namespace Editor
         }
 
         bIsOpen = true;
+
         ensureSubmenu();
         bindSubmenu();
         refreshStyleSubtree();
@@ -180,6 +182,7 @@ namespace Editor
     bool HeaderMenu::hasOpenSibling() const
     {
         Chicane::Grid::Component* parent = getParent();
+
         if (!parent)
         {
             return false;
@@ -188,6 +191,7 @@ namespace Editor
         for (Chicane::Grid::Component* child : parent->getChildren())
         {
             HeaderMenu* menu = dynamic_cast<HeaderMenu*>(child);
+
             if (menu && menu != this && menu->bIsOpen)
             {
                 return true;
@@ -202,6 +206,7 @@ namespace Editor
         for (const char* name : {"menu", "child"})
         {
             const Chicane::ReflectionFieldAccessor accessor = getField(name);
+
             if (!accessor.isValid() || !accessor.isType<HeaderMenuItem>())
             {
                 continue;
@@ -243,6 +248,7 @@ namespace Editor
     void HeaderMenu::closeSiblings()
     {
         Chicane::Grid::Component* parent = getParent();
+
         if (!parent)
         {
             return;
@@ -251,6 +257,7 @@ namespace Editor
         for (Chicane::Grid::Component* child : parent->getChildren())
         {
             HeaderMenu* menu = dynamic_cast<HeaderMenu*>(child);
+
             if (!menu || menu == this)
             {
                 continue;
@@ -305,6 +312,7 @@ namespace Editor
     void HeaderMenu::bindSubmenu()
     {
         Chicane::ReflectionFieldAccessor children = getField("menu.children");
+
         if (!children.isValid())
         {
             children = getField("child.children");

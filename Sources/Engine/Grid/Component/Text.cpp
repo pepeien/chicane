@@ -26,6 +26,7 @@ namespace Chicane
             }
 
             const Box::FontFamilyGlyphs& glyphs = inFamily.getGlyphs();
+
             if (!glyphs.empty())
             {
                 return glyphs.begin()->second;
@@ -45,6 +46,7 @@ namespace Chicane
             }
 
             const Box::FontFamilyGlyphs& glyphs = inFamily.getGlyphs();
+
             if (glyphs.empty())
             {
                 outAscender  = 1.0f;
@@ -73,12 +75,14 @@ namespace Chicane
         )
         {
             const Box::FontGlyph& glyph = resolveGlyph(inFamily, inCode);
+
             if (glyph.name.isEmpty())
             {
                 return 0.0f;
             }
 
             float advance = (glyph.advance + inLetterSpacing) * inFontSize;
+
             if (bHasPrevious)
             {
                 advance += inFamily.getKerning(inPrevious, inCode) * inFontSize;
@@ -104,12 +108,14 @@ namespace Chicane
             for (std::size_t i = inStart; i < inCodes.size(); i++)
             {
                 const char32_t code = inCodes.at(i);
+
                 if (code == U'\n' || isBreakableSpace(code))
                 {
                     break;
                 }
 
                 const float advance = glyphAdvance(inFamily, code, previous, hasPrevious, inFontSize, inLetterSpacing);
+
                 if (advance <= 0.0f)
                 {
                     continue;
@@ -247,6 +253,7 @@ namespace Chicane
 
             m_text            = inValue;
             m_layoutSignature = String::sEmpty();
+
             markLayoutDirty();
         }
 
@@ -338,6 +345,7 @@ namespace Chicane
                 }
 
                 endX = right;
+
                 live++;
             }
 
@@ -400,6 +408,7 @@ namespace Chicane
             while (m_glyphs.size() <= inIndex)
             {
                 TextGlyph* glyph = new TextGlyph();
+
                 glyph->setRoot(m_hierarchy.root);
                 glyph->setParent(this);
                 glyph->setStyleFile(m_styleState.file);
@@ -486,6 +495,7 @@ namespace Chicane
             }
 
             const float ownInset = style.insetHorizontal();
+
             if (style.width.hasMax())
             {
                 tighten(style.width.max.get() - ownInset);
@@ -580,6 +590,7 @@ namespace Chicane
                 const float nextX   = cursor.x + kerning + advance;
 
                 bool bWrap = false;
+
                 if (wordBreak != StyleWordBreak::Normal && wrapWidth > 0.0f && cursor.x > 0.0f)
                 {
                     const bool bWordBreakBreakAll = static_cast<bool>(wordBreak == StyleWordBreak::BreakAll);
@@ -628,7 +639,9 @@ namespace Chicane
                     flushLine();
 
                     cursor.x = 0.0f;
+
                     lineCount++;
+
                     hasPrevious = false;
 
                     if (isBreakableSpace(codepoint))
@@ -645,6 +658,7 @@ namespace Chicane
                 cursor.y = (lineCount - 1) * lineHeight;
 
                 TextGlyph* textGlyph = acquireGlyph(glyphIndex++);
+
                 textGlyph->configure(&glyph, fontSize, letterSpacing, color, cursor, ascender);
 
                 cursor.x += textGlyph->getAdvance();
@@ -706,6 +720,7 @@ namespace Chicane
             for (std::size_t i = inStart; i < inEnd && i < m_glyphs.size(); i++)
             {
                 TextGlyph* glyph = m_glyphs.at(i);
+
                 if (!glyph)
                 {
                     continue;

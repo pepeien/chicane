@@ -26,6 +26,7 @@ namespace Chicane
             }
 
             const float value = resolveLength(inLength, inParent, bParentDefinite, inFontSize, inViewport);
+
             return value < 0.0f && bClampNegative ? 0.0f : value;
         }
 
@@ -35,17 +36,21 @@ namespace Chicane
         {
             outRun.text     = inText;
             outRun.fontSize = inFontSize;
+
             outRun.glyphs.clear();
+
             outRun.width  = 0.0f;
             outRun.height = inFontSize * 1.2f;
 
             if (inFont)
             {
                 float line = inFont->getLineHeight();
+
                 if (line <= 0.0f)
                 {
                     line = inFont->getAscender() - inFont->getDescender();
                 }
+
                 if (line > 0.0f)
                 {
                     outRun.height = line * inFontSize;
@@ -53,11 +58,14 @@ namespace Chicane
             }
 
             const std::string& source = inText.toStandard();
+
             outRun.glyphs.reserve(source.size());
+
             for (unsigned char character : source)
             {
                 Glyph glyph;
                 glyph.code = character;
+
                 if (inFont && inFont->hasGlyph(static_cast<char32_t>(character)))
                 {
                     glyph.advance = inFont->getGlyph(static_cast<char32_t>(character)).advance * inFontSize;
@@ -68,6 +76,7 @@ namespace Chicane
                 }
 
                 outRun.width += glyph.advance;
+
                 outRun.glyphs.push_back(glyph);
             }
         }
@@ -75,6 +84,7 @@ namespace Chicane
         static bool isOutOfFlow(const Frame& inFrame, NodeId inId)
         {
             const Computed& style = inFrame.style[inId];
+
             return style.position == Position::Absolute || style.bEscape;
         }
 
@@ -99,6 +109,7 @@ namespace Chicane
                     if (inDocument.kind[child] == Kind::Pool || inFrame.style[child].display == Display::Contents)
                     {
                         collectVisual(inDocument, inFrame, child, outNodes);
+
                         return;
                     }
 
@@ -116,6 +127,7 @@ namespace Chicane
 
             outFrame.box[inId].x += inX;
             outFrame.box[inId].y += inY;
+
             if (outFrame.style[inId].overflow == Overflow::Hidden)
             {
                 outFrame.clip[inId] = outFrame.box[inId];
@@ -171,14 +183,17 @@ namespace Chicane
             }
 
             int autoCount = 0;
+
             for (NodeId child : inChildren)
             {
                 const Length& start = bColumn ? outFrame.style[child].margin.top : outFrame.style[child].margin.left;
                 const Length& end = bColumn ? outFrame.style[child].margin.bottom : outFrame.style[child].margin.right;
+
                 if (start.isAuto())
                 {
                     ++autoCount;
                 }
+
                 if (end.isAuto())
                 {
                     ++autoCount;
@@ -192,10 +207,12 @@ namespace Chicane
 
             const float share    = inRoom / static_cast<float>(autoCount);
             float       injected = 0.0f;
+
             for (NodeId child : inChildren)
             {
                 const Length& start = bColumn ? outFrame.style[child].margin.top : outFrame.style[child].margin.left;
                 const Length& end = bColumn ? outFrame.style[child].margin.bottom : outFrame.style[child].margin.right;
+
                 if (start.isAuto())
                 {
                     injected += share;
@@ -227,21 +244,25 @@ namespace Chicane
                 const Box&      box   = outFrame.box[child];
                 float           dx    = 0.0f;
                 float           dy    = 0.0f;
+
                 if (bColumn)
                 {
                     const bool bStart = style.margin.left.isAuto();
                     const bool bEnd   = style.margin.right.isAuto();
+
                     if (!bStart && !bEnd)
                     {
                         continue;
                     }
 
                     const float leftover = (std::max)(0.0f, inInner.w - box.w);
+
                     if (bStart && bEnd)
                     {
                         dx = leftover * 0.5f;
                     }
-                    else if (bStart)
+
+                    if (bStart && !bEnd)
                     {
                         dx = leftover;
                     }
@@ -250,17 +271,20 @@ namespace Chicane
                 {
                     const bool bStart = style.margin.top.isAuto();
                     const bool bEnd   = style.margin.bottom.isAuto();
+
                     if (!bStart && !bEnd)
                     {
                         continue;
                     }
 
                     const float leftover = (std::max)(0.0f, inInner.h - box.h);
+
                     if (bStart && bEnd)
                     {
                         dy = leftover * 0.5f;
                     }
-                    else if (bStart)
+
+                    if (bStart && !bEnd)
                     {
                         dy = leftover;
                     }
@@ -285,6 +309,7 @@ namespace Chicane
             }
 
             float growSum = 0.0f;
+
             for (NodeId child : inFlow)
             {
                 growSum += (std::max)(0.0f, outFrame.style[child].flexGrow);
@@ -296,9 +321,11 @@ namespace Chicane
             }
 
             float shift = 0.0f;
+
             for (NodeId child : inFlow)
             {
                 const float extra = inRoom * ((std::max)(0.0f, outFrame.style[child].flexGrow) / growSum);
+
                 if (bColumn)
                 {
                     shiftTree(outFrame, child, 0.0f, shift);
@@ -311,6 +338,7 @@ namespace Chicane
                 if (extra > 0.0f)
                 {
                     const Box& box = outFrame.box[child];
+
                     layoutNode(
                         outDocument,
                         outFrame,
@@ -396,17 +424,20 @@ namespace Chicane
                                                    (insetB >= 0.0f ? insetB : 0.0f));
             float       dx        = 0.0f;
             float       dy        = 0.0f;
+
             if (insetL < 0.0f && insetR >= 0.0f)
             {
                 dx = (inInner.x + inInner.w - insetR - mR - box.w) - box.x;
             }
-            else if (insetL < 0.0f && insetR < 0.0f)
+
+            if (insetL < 0.0f && insetR < 0.0f)
             {
                 if (style.margin.left.isAuto() && style.margin.right.isAuto())
                 {
                     dx = leftoverW * 0.5f;
                 }
-                else if (style.margin.left.isAuto())
+
+                if (style.margin.left.isAuto() && !style.margin.right.isAuto())
                 {
                     dx = leftoverW;
                 }
@@ -416,13 +447,15 @@ namespace Chicane
             {
                 dy = (inInner.y + inInner.h - insetB - mB - box.h) - box.y;
             }
-            else if (insetT < 0.0f && insetB < 0.0f)
+
+            if (insetT < 0.0f && insetB < 0.0f)
             {
                 if (style.margin.top.isAuto() && style.margin.bottom.isAuto())
                 {
                     dy = leftoverH * 0.5f;
                 }
-                else if (style.margin.top.isAuto())
+
+                if (style.margin.top.isAuto() && !style.margin.bottom.isAuto())
                 {
                     dy = leftoverH;
                 }
@@ -462,12 +495,14 @@ namespace Chicane
             if (outFrame.visible[inId] == 0 || style.display == Display::None)
             {
                 writeBox(Box{inX, inY, 0.0f, 0.0f});
+
                 return;
             }
 
             if (outDocument.kind[inId] == Kind::Pool || style.display == Display::Contents)
             {
                 writeBox(Box{inX, inY, 0.0f, 0.0f});
+
                 return;
             }
 
@@ -479,6 +514,7 @@ namespace Chicane
 
             const NodeId parent   = outFrame.parent[inId];
             const bool bParentRow = parent != InvalidNode && outFrame.style[parent].flexDirection == FlexDirection::Row;
+
             if (style.flexGrow > 0.0f && parent != InvalidNode)
             {
                 if (bParentRow)
@@ -492,7 +528,9 @@ namespace Chicane
                     bHasH  = false;
                 }
             }
+
             const bool bAutoMarginX = style.margin.left.isAuto() && style.margin.right.isAuto();
+
             if (!bHasW && bWidthDefinite && outDocument.kind[inId] != Kind::Text && style.width.isAuto() &&
                 !bParentRow && !bAutoMarginX)
             {
@@ -515,15 +553,18 @@ namespace Chicane
             }
 
             std::vector<NodeId> visual;
+
             collectVisual(outDocument, outFrame, inId, visual);
 
             std::vector<NodeId> flow;
             std::vector<NodeId> abs;
+
             for (NodeId child : visual)
             {
                 if (isOutOfFlow(outFrame, child))
                 {
                     abs.push_back(child);
+
                     continue;
                 }
 
@@ -552,16 +593,19 @@ namespace Chicane
             if (outDocument.kind[inId] == Kind::Text)
             {
                 measureGlyphs(outDocument.glyphs[inId], outDocument.boundText[inId], fontSize, inFont);
+
                 if (!bHasW)
                 {
                     width = outDocument.glyphs[inId].width + padX;
                 }
+
                 if (!bHasH)
                 {
                     height = outDocument.glyphs[inId].height + padY;
                 }
 
                 writeBox(Box{inX, inY, width, height});
+
                 return;
             }
 
@@ -629,8 +673,9 @@ namespace Chicane
                                                                          viewport,
                                                                          false
                                                                      );
-                const float     remainingW = bColumn ? innerW - mL - mR : (inX + padL + innerW) - (cursorX + mL + mR);
-                const float     remainingH = bColumn ? innerH - mT - mB : innerH - mT - mB;
+
+                const float remainingW = bColumn ? innerW - mL - mR : (inX + padL + innerW) - (cursorX + mL + mR);
+                const float remainingH = bColumn ? innerH - mT - mB : innerH - mT - mB;
 
                 layoutNode(
                     outDocument,
@@ -646,22 +691,27 @@ namespace Chicane
                 );
 
                 const Box& childBox = outFrame.box[child];
+
                 if (bColumn)
                 {
                     cursorY += mT + childBox.h + mB;
+
                     if (index + 1 < flow.size())
                     {
                         cursorY += gapMain;
                     }
+
                     maxCross = (std::max)(maxCross, mL + childBox.w + mR);
                 }
                 else
                 {
                     cursorX += mL + childBox.w + mR;
+
                     if (index + 1 < flow.size())
                     {
                         cursorX += gapMain;
                     }
+
                     maxCross = (std::max)(maxCross, mT + childBox.h + mB);
                 }
             }
@@ -670,6 +720,7 @@ namespace Chicane
             {
                 width = bColumn ? maxCross + padX : (cursorX - (inX + padL) + padX);
             }
+
             if (!bHasH)
             {
                 height = bColumn ? (cursorY - (inY + padT) + padY) : maxCross + padY;
@@ -679,9 +730,11 @@ namespace Chicane
 
             const float packed = bColumn ? (cursorY - (inY + padT)) : (cursorX - (inX + padL));
             float       room   = (std::max)(0.0f, (bColumn ? height - padY : width - padX) - packed);
+
             applyFlexGrow(outDocument, outFrame, flow, bColumn, room, inFont);
 
             float packedAfter = 0.0f;
+
             if (!flow.empty())
             {
                 const Box& first = outFrame.box[flow.front()];
@@ -690,9 +743,11 @@ namespace Chicane
             }
 
             room = (std::max)(0.0f, (bColumn ? height - padY : width - padX) - packedAfter);
+
             applyAutoStartMargins(outFrame, flow, bColumn, room);
 
             const Box inner{inX + padL, inY + padT, (std::max)(0.0f, width - padX), (std::max)(0.0f, height - padY)};
+
             applyAutoCrossMargins(outFrame, flow, bColumn, inner);
 
             for (NodeId child : abs)
@@ -720,6 +775,7 @@ namespace Chicane
             }
 
             const Dirty flags = inFrame.dirty[inId];
+
             if ((flags & DirtyBit::Layout) && !bRoot && !isOutOfFlow(inFrame, inId))
             {
                 return true;
@@ -731,6 +787,7 @@ namespace Chicane
             }
 
             bool bFound = false;
+
             inFrame.eachChild(
                 inId,
                 [&](NodeId child)
@@ -755,6 +812,7 @@ namespace Chicane
             }
 
             const Dirty flags = outFrame.dirty[inId];
+
             if ((flags & (DirtyBit::Layout | DirtyBit::LayoutDesc)) == 0)
             {
                 return;
@@ -764,6 +822,7 @@ namespace Chicane
             {
                 layoutOutOfFlow(outDocument, outFrame, inId, paddingBox(outFrame, outFrame.parent[inId]), inFont);
                 clearLayout(outFrame, inId);
+
                 return;
             }
 
@@ -774,6 +833,7 @@ namespace Chicane
         static std::uint32_t countInFlow(const Document& inDocument, const Frame& inFrame, NodeId inId)
         {
             std::uint32_t count = 0;
+
             inFrame.eachChild(
                 inId,
                 [&](NodeId child)
@@ -792,6 +852,7 @@ namespace Chicane
                     if (inDocument.kind[child] == Kind::Pool || inFrame.style[child].display == Display::Contents)
                     {
                         count += countInFlow(inDocument, inFrame, child);
+
                         return;
                     }
 
@@ -816,6 +877,7 @@ namespace Chicane
 
             const bool bRootLayout = (outFrame.dirty[inRoot] & DirtyBit::Layout) != 0;
             const bool bFlowDirty  = hasInFlowLayout(outFrame, inRoot, true);
+
             if (bRootLayout || (bFlowDirty && countInFlow(outDocument, outFrame, inRoot) > 1))
             {
                 layoutNode(
@@ -831,12 +893,14 @@ namespace Chicane
                     inFont
                 );
                 clearLayout(outFrame, inRoot);
+
                 return;
             }
 
             if (bFlowDirty)
             {
                 const Box inner = paddingBox(outFrame, inRoot);
+
                 outFrame.eachChild(
                     inRoot,
                     [&](NodeId child)

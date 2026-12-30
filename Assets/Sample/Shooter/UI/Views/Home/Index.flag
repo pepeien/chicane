@@ -16,14 +16,12 @@ Instance.onLoad(function()
 end)
 
 function onRestart()
+    Instance.Log("onRestart")
     local banner = Instance.find(".victory")
     if banner then
         banner.classList:remove("--shown")
+        Instance.Log("onRestart class " .. banner.classList:toString())
     end
 
     Instance.send("restart", "")
-end
-
-function onFire()
-    Instance.send("hud:fire", "")
 end

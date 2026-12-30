@@ -23,6 +23,7 @@ namespace Editor
         Chicane::Grid::Container::onTick(inDeltaTime);
 
         const Chicane::String rawKind = parseText(getAttribute(KIND_ATTRIBUTE_NAME)).trim();
+
         if (!rawKind.isEmpty())
         {
             kind = rawKind;
@@ -44,6 +45,7 @@ namespace Editor
         if (bTypeUndefined)
         {
             Chicane::FileSystem::FileFilter::Extensions extensions;
+
             for (const Chicane::String& extension : Chicane::Box::getExtensions(true))
             {
                 extensions.push_back(extension);
@@ -68,6 +70,7 @@ namespace Editor
                     }
 
                     value = item.path.toString();
+
                     applyToBinding();
                     emitInput();
                     refreshPreview();
@@ -81,6 +84,7 @@ namespace Editor
     void AssetSelector::onClear()
     {
         value = Chicane::String::sEmpty();
+
         applyToBinding();
         emitInput();
         refreshPreview();
@@ -89,6 +93,7 @@ namespace Editor
     void AssetSelector::refreshFromBinding()
     {
         const Chicane::String raw = getAttribute(VALUE_ATTRIBUTE_NAME);
+
         if (raw.isEmpty() || !isReference(raw))
         {
             return;
@@ -96,6 +101,7 @@ namespace Editor
 
         const Chicane::String id =
             raw.getBetween(Chicane::Grid::REFERENCE_VALUE_OPENING, Chicane::Grid::REFERENCE_VALUE_CLOSING).trim();
+
         if (id.isEmpty())
         {
             return;
@@ -104,6 +110,7 @@ namespace Editor
         for (Chicane::Grid::Component* node = getParent(); node != nullptr; node = node->getParent())
         {
             const Chicane::ReflectionFieldAccessor accessor = node->getField(id);
+
             if (accessor.isValid())
             {
                 const void* instance =
@@ -134,6 +141,7 @@ namespace Editor
     void AssetSelector::applyToBinding()
     {
         const Chicane::String raw = getAttribute(VALUE_ATTRIBUTE_NAME);
+
         if (!isReference(raw) || !hasParent())
         {
             return;
@@ -141,6 +149,7 @@ namespace Editor
 
         const Chicane::String id =
             raw.getBetween(Chicane::Grid::REFERENCE_VALUE_OPENING, Chicane::Grid::REFERENCE_VALUE_CLOSING).trim();
+
         if (id.isEmpty())
         {
             return;
@@ -149,6 +158,7 @@ namespace Editor
         for (Chicane::Grid::Component* node = getParent(); node != nullptr; node = node->getParent())
         {
             const Chicane::ReflectionFieldAccessor accessor = node->getField(id);
+
             if (accessor.isValid())
             {
                 void* instance = accessor.boundInstance != nullptr ? const_cast<void*>(accessor.boundInstance)
@@ -200,6 +210,7 @@ namespace Editor
     Chicane::Box::AssetType AssetSelector::assetType() const
     {
         const Chicane::String key = kind.trim().toLower();
+
         if (key.isEmpty())
         {
             return Chicane::Box::AssetType::Undefined;
@@ -237,6 +248,7 @@ namespace Editor
     Chicane::String AssetSelector::typeLabel() const
     {
         const Chicane::Box::AssetType type = assetType();
+
         if (type == Chicane::Box::AssetType::Undefined)
         {
             return "Asset";

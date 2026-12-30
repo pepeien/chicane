@@ -38,12 +38,14 @@ namespace Chicane
         static void apply(Transformable& inTarget, const Queue& inQueue)
         {
             const Player* player = inQueue.getPlayer();
+
             if (!player)
             {
                 return;
             }
 
             const Track* track = findApplyTrack(player->getClip());
+
             if (!track)
             {
                 return;
@@ -55,6 +57,7 @@ namespace Chicane
         Queue* Engine::binding(Transformable& inTarget, bool bInShouldCreate)
         {
             auto found = m_bindings.find(&inTarget);
+
             if (found != m_bindings.end())
             {
                 return found->second.get();
@@ -113,12 +116,14 @@ namespace Chicane
         void Engine::play(Transformable& inTarget, const String& inClip)
         {
             Queue* queue = binding(inTarget, true);
+
             if (!queue)
             {
                 return;
             }
 
             const auto found = m_clips.find(inClip);
+
             if (found == m_clips.end())
             {
                 return;
@@ -131,12 +136,14 @@ namespace Chicane
         void Engine::enqueue(Transformable& inTarget, const String& inClip)
         {
             Queue* queue = binding(inTarget, true);
+
             if (!queue)
             {
                 return;
             }
 
             const auto found = m_clips.find(inClip);
+
             if (found == m_clips.end())
             {
                 return;
@@ -162,6 +169,7 @@ namespace Chicane
         bool Engine::isPlaying(const Transformable& inTarget) const
         {
             const auto found = m_bindings.find(const_cast<Transformable*>(&inTarget));
+
             if (found == m_bindings.end())
             {
                 return false;

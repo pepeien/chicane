@@ -26,6 +26,7 @@ namespace Chicane
         CH_TRACER_SCOPE_SLICE("Scene", "Mesh", "Poses");
 
         std::vector<CMesh*> meshes;
+
         for (CMesh* mesh : inScene.getComponents<CMesh>())
         {
             if (mesh && mesh->hasSkeleton())
@@ -57,6 +58,7 @@ namespace Chicane
         }
 
         const ReflectionTypeInfo* type = Track::findType(inTypeName);
+
         if (!type)
         {
             Log::error("Track director [" + inTypeName + "] is not registered");
@@ -66,6 +68,7 @@ namespace Chicane
 
         const bool bSameType = m_runtime.director && type->typeIndex.has_value() &&
                                std::type_index(typeid(*m_runtime.director)) == type->typeIndex.value();
+
         if (bSameType)
         {
             return;
@@ -73,13 +76,16 @@ namespace Chicane
 
         std::map<String, std::unique_ptr<Controller>> controllers;
         String                                        ownedId;
+
         if (m_runtime.director)
         {
             controllers = m_runtime.director->detachControllers(ownedId);
+
             m_runtime.director->unload();
         }
 
         m_runtime.director.reset(type->create<Director>());
+
         if (!m_runtime.director)
         {
             return;
@@ -105,12 +111,14 @@ namespace Chicane
 
         const XmlDocument document = Xml::load(m_runtime.filepath);
         const XmlNode     root     = document.getFirstChild();
+
         if (root.empty())
         {
             return;
         }
 
         const String director = root.getAttribute("director");
+
         if (director.isEmpty())
         {
             return;
@@ -165,18 +173,21 @@ namespace Chicane
         if (!m_runtime.director)
         {
             m_runtime.director = std::make_unique<Director>();
+
             m_runtime.director->setScene(this);
         }
 
         onLoad();
 
         const std::vector<Actor*> actors = getActors();
+
         for (Actor* actor : actors)
         {
             loadObject(actor);
         }
 
         const std::vector<Component*> components = getComponents();
+
         for (Component* component : components)
         {
             loadObject(component);
@@ -236,6 +247,7 @@ namespace Chicane
         if (m_runtime.script)
         {
             CH_TRACER_SCOPE_SLICE("Scene", "Tick", "Script");
+
             m_runtime.script->tick(inDeltaTime);
         }
 
@@ -282,6 +294,7 @@ namespace Chicane
         CH_TRACER_SCOPE_SLICE("Scene", "Mutations", "Drain");
 
         std::vector<std::function<void()>> mutations = m_runtime.mutations.drain();
+
         for (std::function<void()>& mutation : mutations)
         {
             mutation();
@@ -390,12 +403,14 @@ namespace Chicane
         }
 
         const FileSystem::Path script = inTrack.withExtension(SceneScript::EXTENSION);
+
         if (!FileSystem::exists(script))
         {
             return;
         }
 
         m_runtime.script = std::make_unique<SceneScript>(this);
+
         if (!m_runtime.script->load(script))
         {
             m_runtime.script.reset();
@@ -450,6 +465,7 @@ namespace Chicane
         }
 
         inObject->m_flags |= ObjectFlags::HasLoaded;
+
         inObject->onLoad();
     }
 
@@ -466,18 +482,21 @@ namespace Chicane
         }
 
         m_runtime.deferredLoads--;
+
         if (m_runtime.deferredLoads > 0 || !isLoaded())
         {
             return;
         }
 
         const std::vector<Actor*> actors = getActors();
+
         for (Actor* actor : actors)
         {
             loadObject(actor);
         }
 
         const std::vector<Component*> components = getComponents();
+
         for (Component* component : components)
         {
             loadObject(component);
@@ -494,6 +513,7 @@ namespace Chicane
         }
 
         std::vector<Component*> components = getComponents();
+
         for (Component* component : components)
         {
             if (!component || component->getOrigin() == ObjectOrigin::Transient)
@@ -502,6 +522,7 @@ namespace Chicane
             }
 
             bool bKeep = false;
+
             for (Object* parent = component->getParent(); parent; parent = parent->getParent())
             {
                 if (parent->getOrigin() == ObjectOrigin::Transient)
@@ -519,10 +540,12 @@ namespace Chicane
 
             component->detach();
             removeComponent(component);
+
             delete component;
         }
 
         std::vector<Actor*> actors = getActors();
+
         for (Actor* actor : actors)
         {
             if (!actor || actor->getOrigin() == ObjectOrigin::Transient)
@@ -531,6 +554,7 @@ namespace Chicane
             }
 
             removeActor(actor);
+
             delete actor;
         }
     }
@@ -538,6 +562,7 @@ namespace Chicane
     Actor* Scene::createActorFromTag(const String& inTypeName)
     {
         const ReflectionTypeInfo* type = Track::findType(inTypeName);
+
         if (!type)
         {
             throw std::runtime_error("Unknown actor type [" + inTypeName.toStandard() + "]");
@@ -547,6 +572,7 @@ namespace Chicane
         {
             Object* instance = type->create<Object>({});
             Actor*  actor    = dynamic_cast<Actor*>(instance);
+
             if (!actor)
             {
                 delete instance;
@@ -563,6 +589,7 @@ namespace Chicane
     Component* Scene::createComponentFromTag(const String& inTypeName)
     {
         const ReflectionTypeInfo* type = Track::findType(inTypeName);
+
         if (!type)
         {
             throw std::runtime_error("Unknown component type [" + inTypeName.toStandard() + "]");
@@ -572,6 +599,7 @@ namespace Chicane
         {
             Object*    instance  = type->create<Object>({});
             Component* component = dynamic_cast<Component*>(instance);
+
             if (!component)
             {
                 delete instance;
@@ -601,7 +629,9 @@ namespace Chicane
 
         std::unordered_map<std::type_index, std::vector<Actor*>>::mapped_type& typed =
             m_actors.items[std::type_index(typeid(*inActor))];
+
         typed.push_back(inActor);
+
         m_actors.count++;
 
         attachObject(inActor, Actor::TAG_ID);
@@ -635,7 +665,9 @@ namespace Chicane
 
         std::unordered_map<std::type_index, std::vector<Component*>>::mapped_type& typed =
             m_components.items[std::type_index(typeid(*inComponent))];
+
         typed.push_back(inComponent);
+
         m_components.count++;
 
         attachObject(inComponent, Component::TAG_ID);
@@ -661,6 +693,7 @@ namespace Chicane
     std::vector<Actor*> Scene::getActors() const
     {
         std::vector<Actor*> result;
+
         result.reserve(m_actors.count);
 
         for (const auto& [type, actors] : m_actors.items)
@@ -691,6 +724,7 @@ namespace Chicane
         if (!ownsObjects())
         {
             const std::type_index type(typeid(*inActor));
+
             runOnOwner([this, inActor, type]() { unlinkActor(inActor, type); });
 
             return;
@@ -702,12 +736,14 @@ namespace Chicane
     void Scene::unlinkActor(Actor* inActor, const std::type_index& inType)
     {
         auto typed = m_actors.items.find(inType);
+
         if (typed == m_actors.items.end())
         {
             return;
         }
 
         auto found = std::find(typed->second.begin(), typed->second.end(), inActor);
+
         if (found == typed->second.end())
         {
             return;
@@ -715,6 +751,7 @@ namespace Chicane
 
         forgetId(inActor);
         typed->second.erase(found);
+
         m_actors.count--;
 
         if (typed->second.empty())
@@ -745,6 +782,7 @@ namespace Chicane
     std::vector<Component*> Scene::getComponents() const
     {
         std::vector<Component*> result;
+
         result.reserve(m_components.count);
 
         for (const auto& [type, components] : m_components.items)
@@ -770,6 +808,7 @@ namespace Chicane
         if (!ownsObjects())
         {
             const std::type_index type(typeid(*inComponent));
+
             runOnOwner([this, inComponent, type]() { unlinkComponent(inComponent, type); });
 
             return;
@@ -781,12 +820,14 @@ namespace Chicane
     void Scene::unlinkComponent(Component* inComponent, const std::type_index& inType)
     {
         auto typed = m_components.items.find(inType);
+
         if (typed == m_components.items.end())
         {
             return;
         }
 
         auto found = std::find(typed->second.begin(), typed->second.end(), inComponent);
+
         if (found == typed->second.end())
         {
             return;
@@ -794,6 +835,7 @@ namespace Chicane
 
         forgetId(inComponent);
         typed->second.erase(found);
+
         m_components.count--;
 
         if (typed->second.empty())
@@ -829,6 +871,7 @@ namespace Chicane
         }
 
         const auto found = m_ids.objects.find(inId);
+
         if (found == m_ids.objects.end() || !found->second || found->second->isNative())
         {
             return nullptr;
@@ -845,6 +888,7 @@ namespace Chicane
         }
 
         String typeName = inObject->getTypeName();
+
         if (typeName.isEmpty())
         {
             typeName = inFallback;
@@ -882,6 +926,7 @@ namespace Chicane
         }
 
         Object* existing = getObject(inId);
+
         if (existing && existing != inIgnored)
         {
             throw std::runtime_error("An object with the ID " + inId.toStandard() + " already exists in the scene");
@@ -898,6 +943,7 @@ namespace Chicane
         ensureUniqueId(inId, inObject);
 
         forgetId(inObject);
+
         inObject->m_id = inId;
         rememberId(inObject);
     }
@@ -911,6 +957,7 @@ namespace Chicane
         while (hasObject(candidate))
         {
             index++;
+
             candidate = String::sSprint("%s%u", inBase.toChar(), index);
         }
 
@@ -937,6 +984,7 @@ namespace Chicane
         }
 
         const auto found = m_ids.objects.find(inObject->m_id);
+
         if (found != m_ids.objects.end() && found->second == inObject)
         {
             m_ids.objects.erase(found);
@@ -948,6 +996,7 @@ namespace Chicane
         CH_TRACER_SCOPE_SLICE("Scene", "Tick", "Actors");
 
         std::vector<Actor*> actors;
+
         actors.reserve(m_actors.count);
 
         for (const auto& [type, typed] : m_actors.items)
@@ -981,12 +1030,14 @@ namespace Chicane
             for (Actor* actor : actors)
             {
                 forgetId(actor);
+
                 delete actor;
                 actor = nullptr;
             }
         }
 
         m_actors.items.clear();
+
         m_actors.count = 0;
     }
 
@@ -1003,6 +1054,7 @@ namespace Chicane
         }
 
         std::vector<Component*> components;
+
         components.reserve(m_components.count);
 
         for (const auto& [type, typed] : m_components.items)
@@ -1043,12 +1095,14 @@ namespace Chicane
             for (Component* component : components)
             {
                 forgetId(component);
+
                 delete component;
                 component = nullptr;
             }
         }
 
         m_components.items.clear();
+
         m_components.count = 0;
     }
 
@@ -1097,6 +1151,7 @@ namespace Chicane
         collectCellKeys(inObject, m_spatial.cellKeys);
 
         auto found = m_spatial.objectCells.find(inObject);
+
         if (found != m_spatial.objectCells.end() && found->second == m_spatial.cellKeys)
         {
             return;
@@ -1140,6 +1195,7 @@ namespace Chicane
         }
 
         auto found = m_spatial.objectCells.find(inObject);
+
         if (found == m_spatial.objectCells.end())
         {
             return;
@@ -1192,6 +1248,7 @@ namespace Chicane
         if (bIsInvalid)
         {
             const Vec3& translation = inObject->getTranslation();
+
             if (!std::isfinite(translation.x) || !std::isfinite(translation.y) || !std::isfinite(translation.z))
             {
                 outKeys.push_back(makeCellKey(0, 0, 0));
@@ -1269,6 +1326,7 @@ namespace Chicane
     void Scene::eraseFromCell(Object* inObject, std::uint64_t inKey)
     {
         auto found = m_spatial.cells.find(inKey);
+
         if (found == m_spatial.cells.end())
         {
             return;
@@ -1280,6 +1338,7 @@ namespace Chicane
         if (object != objects.end())
         {
             *object = objects.back();
+
             objects.pop_back();
         }
 

@@ -133,6 +133,7 @@ namespace Chicane
                 pruneLocked(false);
 
                 Vertex::List result;
+
                 for (const Trace& trace : g_traces)
                 {
                     result.insert(result.end(), trace.vertices.begin(), trace.vertices.end());
@@ -162,6 +163,7 @@ namespace Chicane
             static bool buildAxisBasis(const Vec3& inDirection, Vec3& outRight, Vec3& outUp)
             {
                 const float length = std::sqrt(lengthSquared(inDirection));
+
                 if (length <= 1e-6f)
                 {
                     return false;
@@ -172,6 +174,7 @@ namespace Chicane
 
                 outRight                = hint.cross(axis);
                 const float rightLength = std::sqrt(lengthSquared(outRight));
+
                 if (rightLength <= 1e-6f)
                 {
                     return false;
@@ -191,6 +194,7 @@ namespace Chicane
                 const Vec3  edgeC  = inC - inA;
                 Vec3        normal = edgeB.cross(edgeC);
                 const float length = std::sqrt(lengthSquared(normal));
+
                 if (length > 1e-8f)
                 {
                     normal = normal / length;
@@ -213,6 +217,7 @@ namespace Chicane
             static Vec3 normalized(const Vec3& inValue)
             {
                 const float length = std::sqrt(lengthSquared(inValue));
+
                 if (length <= 1e-8f)
                 {
                     return Vec3::sZero();
@@ -263,6 +268,7 @@ namespace Chicane
                 };
 
                 Vertex::List result;
+
                 result.reserve(80 * 3);
 
                 for (const std::array<int, 3>& face : faces)
@@ -341,6 +347,7 @@ namespace Chicane
             void appendSphere(Vertex::List& outVertices, const Vec3& inCenter, float inRadius, const Vec4& inColor)
             {
                 const Vertex::List& unit = unitSphereTriangles();
+
                 outVertices.reserve(outVertices.size() + unit.size());
 
                 Vertex vertex;
@@ -357,6 +364,7 @@ namespace Chicane
             void appendBounds(Vertex::List& outVertices, const Bounds3D& inBounds, const Vec4& inColor)
             {
                 const Vertex::List& corners = inBounds.getCorners();
+
                 if (corners.size() < 8)
                 {
                     return;
@@ -415,6 +423,7 @@ namespace Chicane
             {
                 const Vec3  direction = inDestination - inOrigin;
                 const float length    = std::sqrt(lengthSquared(direction));
+
                 if (length <= 0.0f)
                 {
                     return;
@@ -422,6 +431,7 @@ namespace Chicane
 
                 Vec3 right;
                 Vec3 up;
+
                 if (!buildAxisBasis(direction / length, right, up))
                 {
                     return;
@@ -464,6 +474,7 @@ namespace Chicane
             {
                 const Vec3  direction = inDestination - inOrigin;
                 const float length    = std::sqrt(lengthSquared(direction));
+
                 if (length <= 0.0f)
                 {
                     return;
@@ -471,6 +482,7 @@ namespace Chicane
 
                 Vec3 right;
                 Vec3 up;
+
                 if (!buildAxisBasis(direction / length, right, up))
                 {
                     return;
@@ -485,6 +497,7 @@ namespace Chicane
                     inOrigin - right * hx - up * hy,
                     inOrigin - right * hx + up * hy
                 };
+
                 const std::array<Vec3, 4> endCorners = {
                     inDestination + right * hx + up * hy,
                     inDestination + right * hx - up * hy,
@@ -512,6 +525,7 @@ namespace Chicane
             {
                 const Vec3  direction = inDestination - inOrigin;
                 const float length    = std::sqrt(lengthSquared(direction));
+
                 if (length <= 0.0f)
                 {
                     return;
@@ -519,6 +533,7 @@ namespace Chicane
 
                 Vec3 right;
                 Vec3 up;
+
                 if (!buildAxisBasis(direction / length, right, up))
                 {
                     return;
@@ -526,6 +541,7 @@ namespace Chicane
 
                 const float hx = std::max(0.0f, inHalfExtent.x);
                 const float hy = std::max(0.0f, inHalfExtent.y);
+
                 if (hx <= 0.0f && hy <= 0.0f)
                 {
                     return;
@@ -557,6 +573,7 @@ namespace Chicane
             )
             {
                 const float scale = std::sqrt(lengthSquared(inDestination - inOrigin));
+
                 if (scale <= 0.0f)
                 {
                     return;
@@ -676,6 +693,7 @@ namespace Chicane
                     appendSegment(outVertices, bottom + offset * radius, top + offset * radius, inColor);
 
                     Vec3 previous = bottom + offset * radius;
+
                     for (int step = 1; step <= 4; step++)
                     {
                         const float latitude   = (Math::HALF_PI * static_cast<float>(step)) / 4.0f;
@@ -684,10 +702,12 @@ namespace Chicane
                         const Vec3  point      = bottom - axis * height + offset * ringRadius;
 
                         appendSegment(outVertices, previous, point, inColor);
+
                         previous = point;
                     }
 
                     previous = top + offset * radius;
+
                     for (int step = 1; step <= 4; step++)
                     {
                         const float latitude   = (Math::HALF_PI * static_cast<float>(step)) / 4.0f;
@@ -696,6 +716,7 @@ namespace Chicane
                         const Vec3  point      = top + axis * height + offset * ringRadius;
 
                         appendSegment(outVertices, previous, point, inColor);
+
                         previous = point;
                     }
                 }

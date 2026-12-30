@@ -60,6 +60,7 @@ namespace Chicane
                 setOffset(center.x * scale, -center.y * scale);
 
                 primitive.indices = {0, 1, 2, 2, 3, 0};
+
                 primitive.vertices.clear();
 
                 auto push = [&](float inX, float inY, float inU, float inV)

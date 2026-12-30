@@ -50,9 +50,11 @@ namespace Chicane
             if (bHasIf)
             {
                 const String resolved = parseText(ifAttribute->second);
+
                 if (!resolved.equals(m_modifier.resolvedIf))
                 {
                     m_modifier.resolvedIf = resolved;
+
                     runDirective(IF_DIRECTIVE_KEYWORD, ifAttribute->second);
                 }
             }
@@ -95,6 +97,7 @@ namespace Chicane
             }
 
             const std::vector<String> parts = inId.split('.');
+
             if (parts.size() > 1)
             {
                 const auto& variable = m_runtime.variables.find(parts.at(0));
@@ -154,6 +157,7 @@ namespace Chicane
         bool Component::hideIfDirective()
         {
             const String& attribute = getAttribute(IF_DIRECTIVE_KEYWORD);
+
             if (attribute.isEmpty())
             {
                 return false;
@@ -161,6 +165,7 @@ namespace Chicane
 
             const bool bShouldShow = parseText(attribute).equals("true", "1");
             const bool bWasHidden  = style.isDisplay(StyleDisplay::None);
+
             if (bShouldShow)
             {
                 if (bWasHidden)
@@ -198,12 +203,14 @@ namespace Chicane
             }
 
             const std::size_t openPosition = inValue.firstOf(REFERENCE_VALUE_OPENING);
+
             if (openPosition == String::npos)
             {
                 return inValue;
             }
 
             const std::size_t closePosition = inValue.firstOf(REFERENCE_VALUE_CLOSING, openPosition + 2);
+
             if (closePosition == String::npos)
             {
                 return inValue;
@@ -214,18 +221,21 @@ namespace Chicane
             String result;
 
             const String prefix = inValue.substr(0, openPosition);
+
             if (!prefix.isEmpty())
             {
                 result.append(parseText(prefix));
             }
 
             const String value = inValue.substr(valueStart, closePosition - valueStart).trim();
+
             if (!value.isEmpty())
             {
                 result.append(parseReference(value));
             }
 
             const String suffix = inValue.substr(closePosition + 2);
+
             if (!suffix.isEmpty())
             {
                 result.append(parseText(suffix));
@@ -237,12 +247,14 @@ namespace Chicane
         void Component::refreshClassName()
         {
             const auto found = m_attributes.values.find(CLASS_ATTRIBUTE_NAME);
+
             if (found == m_attributes.values.end())
             {
                 return;
             }
 
             const String className = parseText(found->second);
+
             if (className.equals(getClassName()))
             {
                 return;
@@ -254,12 +266,14 @@ namespace Chicane
         void Component::refreshId()
         {
             const auto found = m_attributes.values.find(ID_ATTRIBUTE_NAME);
+
             if (found == m_attributes.values.end() || !isReference(found->second))
             {
                 return;
             }
 
             const String id = parseText(found->second).trim();
+
             if (id.equals(m_properties.id))
             {
                 return;
@@ -286,6 +300,7 @@ namespace Chicane
             }
 
             const std::size_t equals = inValue.firstOf("==");
+
             if (equals != String::npos)
             {
                 const String left  = parseReference(inValue.substr(0, equals).trim());
@@ -320,9 +335,11 @@ namespace Chicane
             }
 
             std::uint32_t depth = 0;
+
             for (std::size_t i = inOpen; i < inValue.size(); i++)
             {
                 const char character = inValue.at(i);
+
                 if (character == METHOD_PARAMS_OPENING)
                 {
                     depth++;
@@ -336,6 +353,7 @@ namespace Chicane
                 }
 
                 depth--;
+
                 if (depth == 0)
                 {
                     return i;
@@ -348,18 +366,21 @@ namespace Chicane
         String Component::parseMethod(const String& inValue) const
         {
             const std::size_t open = inValue.firstOf(METHOD_PARAMS_OPENING);
+
             if (open == String::npos)
             {
                 return String::sEmpty();
             }
 
             const std::size_t close = findMatchingClose(inValue, open);
+
             if (close == String::npos)
             {
                 return String::sEmpty();
             }
 
             const String qualified = inValue.substr(0, open).trim();
+
             if (qualified.isEmpty())
             {
                 return String::sEmpty();
@@ -368,6 +389,7 @@ namespace Chicane
             const std::size_t dot      = qualified.lastOf('.');
             const String      receiver = dot == String::npos ? String::sEmpty() : qualified.substr(0, dot);
             const String      name     = dot == String::npos ? qualified : qualified.substr(dot + 1);
+
             if (name.isEmpty())
             {
                 return String::sEmpty();
@@ -392,6 +414,7 @@ namespace Chicane
                 if (!bReceiverEmpty)
                 {
                     const ReflectionFieldAccessor accessor = node->getField(receiver);
+
                     if (!accessor.isValid() || !accessor.typeIndex.has_value())
                     {
                         if (node->isRoot())
@@ -420,6 +443,7 @@ namespace Chicane
                         try
                         {
                             ReflectionTypeMethod call(method);
+
                             call.bind(instance);
 
                             populateMethodParams(call, signature);
@@ -476,6 +500,7 @@ namespace Chicane
             while (m_for.instances.size() < count)
             {
                 Component* instance = cloneTemplate();
+
                 if (!instance)
                 {
                     break;
@@ -489,12 +514,14 @@ namespace Chicane
 
                 parent->addChild(instance, index);
                 m_for.instances.push_back(instance);
+
                 bWasMutated = true;
             }
 
             while (m_for.instances.size() > std::max(count, static_cast<std::size_t>(1)))
             {
                 Component* extra = m_for.instances.back();
+
                 m_for.instances.pop_back();
 
                 if (extra == this)
@@ -533,12 +560,14 @@ namespace Chicane
                 instance->addVariable(inVariableId, element);
 
                 const bool bWasHidden = instance->getStyle().isDisplay(StyleDisplay::None);
+
                 instance->style.display.set(StyleDisplay::Flex);
 
                 if (bWasHidden)
                 {
                     instance->markStyleDirtySubtree();
                     instance->markLayoutDirtySubtree();
+
                     bWasMutated = true;
                 }
             }
@@ -558,6 +587,7 @@ namespace Chicane
             }
 
             const std::size_t open = inValue.firstOf(METHOD_PARAMS_OPENING);
+
             if (open == String::npos)
             {
                 return false;
@@ -572,12 +602,14 @@ namespace Chicane
 
             const std::size_t open  = inSignature.firstOf(METHOD_PARAMS_OPENING);
             const std::size_t close = inSignature.lastOf(METHOD_PARAMS_CLOSING);
+
             if (open == String::npos || close == String::npos || close <= open)
             {
                 return false;
             }
 
             const String raw = inSignature.substr(open + 1, close - open - 1).trim();
+
             if (raw.isEmpty())
             {
                 return true;
@@ -599,12 +631,14 @@ namespace Chicane
                 }
 
                 const char quote = *cursor;
+
                 if (quote != '"' && quote != '\'')
                 {
                     return false;
                 }
 
                 cursor++;
+
                 const char* start = cursor;
                 while (cursor < end && *cursor != quote)
                 {
@@ -617,6 +651,7 @@ namespace Chicane
                 }
 
                 outArgs.emplace_back(String(std::string(start, static_cast<std::size_t>(cursor - start))));
+
                 cursor++;
 
                 while (cursor < end && (*cursor == ' ' || *cursor == '\t'))
@@ -657,6 +692,7 @@ namespace Chicane
             const String name = signature.substr(0, signature.firstOf(METHOD_PARAMS_OPENING));
 
             std::vector<String> args;
+
             if (parseLuaStringArgs(signature, args) && callScript(name, args))
             {
                 return {};
@@ -667,6 +703,7 @@ namespace Chicane
                 if (const ReflectionTypeMethodInfo* method = type->findMethod(name))
                 {
                     ReflectionTypeMethod result(method);
+
                     result.bind(const_cast<Component*>(this));
 
                     if (inParamContext)
@@ -697,6 +734,7 @@ namespace Chicane
             }
 
             const String paramsRaw = inSignature.substr(open + 1, close - open - 1).trim();
+
             if (paramsRaw.isEmpty())
             {
                 return;
@@ -708,6 +746,7 @@ namespace Chicane
             for (const String& rawParam : splitMethodParams(paramsRaw))
             {
                 const String param = rawParam.trim();
+
                 if (param.isEmpty())
                 {
                     continue;
@@ -726,12 +765,14 @@ namespace Chicane
 
                 ReflectionFieldAccessor accessor = getField(param);
                 const Component*        owner    = this;
+
                 if (!accessor.isValid())
                 {
                     for (const Component* node = hasParent() ? getParent() : nullptr; node != nullptr;
                          node                  = node->hasParent() ? node->getParent() : nullptr)
                     {
                         accessor = node->getField(param);
+
                         if (accessor.isValid())
                         {
                             owner = node;
@@ -819,6 +860,7 @@ namespace Chicane
                 }
 
                 result.push_back(inValue.substr(start, i - start));
+
                 start = i + 1;
             }
 

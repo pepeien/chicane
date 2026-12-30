@@ -73,11 +73,13 @@ namespace Reflector
                 {
                     depth++;
                 }
-                else if (character == '>')
+
+                if (character == '>')
                 {
                     depth--;
                 }
-                else if (character == ',' && depth == 0)
+
+                if (character == ',' && depth == 0)
                 {
                     return inner[..i].Trim();
                 }
@@ -139,6 +141,7 @@ namespace Reflector
             while (type.kind == CXTypeKind.CXType_Pointer)
             {
                 stars++;
+
                 type = type.PointeeType;
 
                 if (type.kind == CXTypeKind.CXType_Elaborated)
@@ -148,6 +151,7 @@ namespace Reflector
             }
 
             string name = GetTypeName(type);
+
             if (stars > 0)
             {
                 name += new string('*', stars);
@@ -181,6 +185,7 @@ namespace Reflector
             {
                 argList.Add("-fms-compatibility");
                 argList.Add("-fms-extensions");
+
                 argList.Add("--target=x86_64-pc-windows-msvc");
             }
 
@@ -190,6 +195,7 @@ namespace Reflector
             }
 
             var resourceDir = GetClangResourceDir();
+
             if (resourceDir is not null)
             {
                 argList.Add("-resource-dir");
@@ -262,6 +268,7 @@ namespace Reflector
                     }
 
                     depth++;
+
                     continue;
                 }
 
@@ -273,9 +280,11 @@ namespace Reflector
                 if (text is ")" or "]" or "}" or ">")
                 {
                     depth--;
+
                     if (depth == 0)
                     {
                         string part = current.ToString().Trim();
+
                         if (part.Length > 0)
                         {
                             parts.Add(part);
@@ -285,18 +294,21 @@ namespace Reflector
                     }
 
                     current.Append(text);
+
                     continue;
                 }
 
                 if (text == "," && depth == 1)
                 {
                     string part = current.ToString().Trim();
+
                     if (part.Length > 0)
                     {
                         parts.Add(part);
                     }
 
                     current.Clear();
+
                     continue;
                 }
 
@@ -319,6 +331,7 @@ namespace Reflector
         static string TypeGroup(CXCursor cursor)
         {
             string annotation = FindAnnotation(cursor, Annotation.Type);
+
             if (string.IsNullOrWhiteSpace(annotation))
             {
                 return "";
@@ -485,17 +498,21 @@ namespace Reflector
                         {
                             RememberMacro(macros, cursor, Annotation.GridType);
                         }
-                        else if (spelling.StartsWith(Enum.GetStringValue(Annotation.Type)))
+
+                        if (spelling.StartsWith(Enum.GetStringValue(Annotation.Type)))
                         {
                             RememberMacro(macros, cursor, Annotation.Type);
                         }
-                        else if (spelling.StartsWith(Enum.GetStringValue(Annotation.Enum)))
-                        {
-                            RememberMacro(macros, cursor, Annotation.Enum);
-                        }
-                        else if (spelling.StartsWith(Enum.GetStringValue(Annotation.Enumerator)))
+
+                        if (spelling.StartsWith(Enum.GetStringValue(Annotation.Enumerator)))
                         {
                             RememberMacro(macros, cursor, Annotation.Enumerator);
+                        }
+
+                        if (spelling.StartsWith(Enum.GetStringValue(Annotation.Enum)) &&
+                            !spelling.StartsWith(Enum.GetStringValue(Annotation.Enumerator)))
+                        {
+                            RememberMacro(macros, cursor, Annotation.Enum);
                         }
 
                         break;
@@ -515,6 +532,7 @@ namespace Reflector
                             : null;
 
                         List<string>? macroParams = ConsumePreceding(macros, Annotation.Type, cursor);
+
                         if (typeParams == null)
                         {
                             typeParams = macroParams;
@@ -526,6 +544,7 @@ namespace Reflector
                             : null;
 
                         List<string>? gridMacroParams = ConsumePreceding(macros, Annotation.GridType, cursor);
+
                         if (gridParams == null)
                         {
                             gridParams = gridMacroParams;
@@ -555,6 +574,7 @@ namespace Reflector
                             : null;
 
                         List<string>? enumMacroParams = ConsumePreceding(macros, Annotation.Enum, cursor);
+
                         if (enumParams == null)
                         {
                             enumParams = enumMacroParams;
@@ -604,9 +624,11 @@ namespace Reflector
                 : ConsumePreceding(macros, Annotation.Enumerator, cursor);
 
             string alias = "";
+
             if (args != null)
             {
                 List<string> aliases = MacroArgs.Aliases(MacroArgs.Parse(args));
+
                 if (aliases.Count > 0)
                 {
                     alias = aliases[0];
@@ -622,6 +644,7 @@ namespace Reflector
             var parsedType = MacroArgs.Parse(merged);
             var parsedGrid = MacroArgs.Parse(gridParams);
             var typeAliases = MacroArgs.NamedAliases(parsedType);
+
             if (typeParams != null)
             {
                 foreach (string alias in MacroArgs.Aliases(parsedType))
@@ -645,6 +668,7 @@ namespace Reflector
                 if (!typeAliases.Contains(alias))
                 {
                     merged.Add($"Alias = ({alias})");
+
                     typeAliases.Add(alias);
                 }
             }
@@ -670,6 +694,7 @@ namespace Reflector
             foreach (string alias in MacroArgs.Aliases(parsed))
             {
                 string typeName = alias;
+
                 if (
                     !string.IsNullOrWhiteSpace(ns) &&
                     alias != ns &&
@@ -708,6 +733,7 @@ namespace Reflector
                             {
                                 constructors.Add(ParseConstructor(child));
                             }
+
                             break;
 
                         case CXCursorKind.CXCursor_CXXMethod:
@@ -735,6 +761,7 @@ namespace Reflector
 
                         case CXCursorKind.CXCursor_CXXBaseSpecifier:
                             var baseDecl = clang.getTypeDeclaration(child.Type.CanonicalType);
+
                             if (baseDecl.Kind != CXCursorKind.CXCursor_NoDeclFound && baseDecl.IsDefinition)
                             {
                                 bases.Add(QualifiedName(baseDecl));
@@ -752,6 +779,7 @@ namespace Reflector
                         default:
                             break;
                     }
+
                     return CXChildVisitResult.CXChildVisit_Continue;
                 },
                 default
@@ -759,16 +787,20 @@ namespace Reflector
 
             string templatePath = "";
             string stylePath = "";
+            string scriptPath = "";
             List<string> imports = [];
             string gridTag = name;
+
             if (gridArgs != null)
             {
                 var parsedGrid = MacroArgs.Parse(gridArgs);
                 templatePath = MacroArgs.Template(parsedGrid);
                 stylePath = MacroArgs.Style(parsedGrid);
+                scriptPath = MacroArgs.Script(parsedGrid);
                 imports = MacroArgs.Imports(parsedGrid);
 
                 List<string> gridAliases = MacroArgs.NamedAliases(parsedGrid);
+
                 if (gridAliases.Count == 0)
                 {
                     gridAliases = MacroArgs.Aliases(parsed);
@@ -791,6 +823,7 @@ namespace Reflector
                 ownFields,
                 templatePath,
                 stylePath,
+                scriptPath,
                 imports,
                 gridTag
             );
@@ -885,6 +918,7 @@ namespace Reflector
                     if (child.Kind == CXCursorKind.CXCursor_FieldDecl)
                     {
                         type = child.Type;
+
                         names.Add(child.Spelling.CString);
                     }
 
@@ -952,7 +986,9 @@ namespace Reflector
         static bool IsDefinedInFile(CXCursor cursor, string fullPath)
         {
             cursor.Location.GetFileLocation(out var cxFile, out _, out _, out _);
+
             var name = cxFile.Name.CString;
+
             return !string.IsNullOrEmpty(name) &&
                     string.Equals(
                        Path.GetFullPath(name),

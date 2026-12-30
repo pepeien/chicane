@@ -79,6 +79,7 @@ namespace Chicane
             buildGpuQueries();
             buildTextureData();
             buildTarget();
+
             m_rhi = std::make_unique<OpenGLRHIDevice>(this);
 
             RHI::BufferCreateInfo camera;
@@ -131,12 +132,14 @@ namespace Chicane
             binding.bIsVertex   = false;
             binding.bIsFragment = true;
             textureLayout.bindings.push_back(binding);
+
             for (std::uint32_t index = 0; index < TEXTURE_CLASS_COUNT; index++)
             {
                 binding.binding = TEXTURE_CLASS_BINDING + index;
                 binding.type    = RHI::BindingType::SampledImage;
                 textureLayout.bindings.push_back(binding);
             }
+
             m_textureLayout = m_rhi->createBindGroupLayout(textureLayout);
 
             wrapTargetImages();
@@ -176,6 +179,7 @@ namespace Chicane
             glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 
             Draw::Id maxId = Draw::InvalidId;
+
             for (const DrawTexture& texture : inResources.getDraws())
             {
                 maxId = std::max(maxId, texture.id);
@@ -189,6 +193,7 @@ namespace Chicane
             for (const DrawTexture& texture : inResources.getDraws())
             {
                 const int viewSlot = viewTargetSlot(texture.reference);
+
                 if (viewSlot >= 0)
                 {
                     assignViewTargetTexture(static_cast<std::uint32_t>(viewSlot), texture.id);
@@ -244,12 +249,15 @@ namespace Chicane
             CH_TRACER_SCOPE_SLICE("Renderer", "OpenGL", "Present");
 
             m_currentFrameIndex = (m_currentFrameIndex + 1) % frames.size();
+
             prepareViewTargets();
             fillRhiFrame(inFrame);
             {
                 CH_TRACER_SCOPE_SLICE("Renderer", "OpenGL", "ViewTargets");
+
                 renderViewTargets(m_rhiFrame, false);
             }
+
             renderLayers(
                 inFrame,
                 &m_rhiFrame,
@@ -283,6 +291,7 @@ namespace Chicane
             glDrawBuffer(GL_BACK);
 
             SDL_Window* window = static_cast<SDL_Window*>(getRenderer()->getWindow()->getInstance());
+
             if (!SDL_GL_SwapWindow(window))
             {
                 Log::warning("Failed to swap window frame buffer [%s]", SDL_GetError());
@@ -336,6 +345,7 @@ namespace Chicane
         void OpenGLBackend::useViewport(Layer* inLayer) const
         {
             const Viewport viewport = getGLViewport(inLayer);
+
             glViewport(viewport.position.x, viewport.position.y, viewport.size.x, viewport.size.y);
         }
 
@@ -383,6 +393,7 @@ namespace Chicane
                 const char*             src = source.c_str();
 
                 GLint result = GL_FALSE;
+
                 glShaderSource(module, 1, &src, nullptr);
                 glCompileShader(module);
                 glGetShaderiv(module, GL_COMPILE_STATUS, &result);
@@ -396,14 +407,18 @@ namespace Chicane
             }
 
             const std::uint32_t program = glCreateProgram();
+
             for (GLuint module : modules)
             {
                 glAttachShader(program, module);
             }
+
             glLinkProgram(program);
 
             GLint result = GL_FALSE;
+
             glGetProgramiv(program, GL_LINK_STATUS, &result);
+
             if (!result)
             {
                 throw std::runtime_error("Failed link shader program");
@@ -483,6 +498,7 @@ namespace Chicane
             SDL_Window* window = static_cast<SDL_Window*>(getRenderer()->getWindow()->getInstance());
 
             const bool bShare = static_cast<bool>(SDL_GL_GetCurrentContext() != nullptr);
+
             if (bShare)
             {
                 SDL_GL_SetAttribute(SDL_GL_SHARE_WITH_CURRENT_CONTEXT, 1);
@@ -519,6 +535,7 @@ namespace Chicane
             }
 
             SDL_GL_DestroyContext(static_cast<SDL_GLContext>(m_context));
+
             m_context = nullptr;
         }
 
@@ -530,6 +547,7 @@ namespace Chicane
             }
 
             const Window* window = getRenderer()->getWindow();
+
             if (!window || !window->hasInstance())
             {
                 return false;
@@ -559,8 +577,10 @@ namespace Chicane
             destroyGpuQueries();
 
             const std::uint32_t count = std::max(3U, getRenderer()->getFrameInFlighCount());
+
             m_gpuQueries.resize(count);
             m_gpuQueryPending.assign(count, false);
+
             m_gpuQueryWrite = 0;
 
             for (std::array<std::uint32_t, 2>& pair : m_gpuQueries)
@@ -576,12 +596,14 @@ namespace Chicane
                 if (pair[0] != 0)
                 {
                     glDeleteQueries(2, pair.data());
+
                     pair = {0, 0};
                 }
             }
 
             m_gpuQueries.clear();
             m_gpuQueryPending.clear();
+
             m_gpuQueryWrite = 0;
         }
 
@@ -603,6 +625,7 @@ namespace Chicane
             }
 
             glQueryCounter(m_gpuQueries[m_gpuQueryWrite][1], GL_TIMESTAMP);
+
             m_gpuQueryPending[m_gpuQueryWrite] = true;
             m_gpuQueryWrite = (m_gpuQueryWrite + 1U) % static_cast<std::uint32_t>(m_gpuQueries.size());
         }
@@ -616,10 +639,12 @@ namespace Chicane
 
             GLint64 start = 0;
             GLint64 end   = 0;
+
             glGetQueryObjecti64v(m_gpuQueries[inSlot][0], GL_QUERY_RESULT, &start);
             glGetQueryObjecti64v(m_gpuQueries[inSlot][1], GL_QUERY_RESULT, &end);
 
             setGpuDelta(static_cast<float>(static_cast<double>(end - start) / 1'000'000.0));
+
             m_gpuQueryPending[inSlot] = false;
         }
 
@@ -641,6 +666,7 @@ namespace Chicane
             if (GLAD_GL_NVX_gpu_memory_info)
             {
                 GLint total = 0;
+
                 glGetIntegerv(GL_GPU_MEMORY_INFO_TOTAL_AVAILABLE_MEMORY_NVX, &total);
 
                 VRAM = static_cast<size_t>(total) * 1024;
@@ -650,6 +676,7 @@ namespace Chicane
             if (GLAD_GL_ATI_meminfo)
             {
                 std::array<GLint, 4> mem = {};
+
                 glGetIntegerv(GL_TEXTURE_FREE_MEMORY_ATI, mem.data());
 
                 VRAM = static_cast<size_t>(mem[0]) * 1024;
@@ -663,14 +690,18 @@ namespace Chicane
             static_assert(sizeof(OpenGLTextureTableEntry) == 16, "GLSL uvec4 table entries must be 16 bytes");
 
             GLint maxLayers = 2048;
+
             glGetIntegerv(GL_MAX_ARRAY_TEXTURE_LAYERS, &maxLayers);
+
             m_maxArrayLayers = static_cast<std::uint32_t>(std::max(8, maxLayers));
 
             createClassArray(m_classes[0], 8);
             fillWhiteLayer(m_classes[0], 0);
+
             m_classes[0].used = 1;
 
             const std::uint32_t slotCount = getResourceBudgetCount(Resource::Texture);
+
             glCreateBuffers(1, &m_textureTable);
             glNamedBufferStorage(
                 m_textureTable,
@@ -680,6 +711,7 @@ namespace Chicane
             );
 
             std::vector<OpenGLTextureTableEntry> entries(slotCount);
+
             glNamedBufferSubData(
                 m_textureTable,
                 0,
@@ -699,17 +731,20 @@ namespace Chicane
                 if (sizeClass.texture != 0)
                 {
                     glDeleteTextures(1, &sizeClass.texture);
+
                     sizeClass.texture = 0;
                 }
 
                 sizeClass.allocated = 0;
                 sizeClass.used      = 0;
+
                 sizeClass.freeLayers.clear();
             }
 
             if (m_textureTable != 0)
             {
                 glDeleteBuffers(1, &m_textureTable);
+
                 m_textureTable = 0;
             }
         }
@@ -724,9 +759,11 @@ namespace Chicane
             glBindBufferBase(GL_SHADER_STORAGE_BUFFER, TEXTURE_TABLE_BINDING, m_textureTable);
 
             const std::uint32_t fallback = m_classes[0].texture;
+
             for (std::uint32_t index = 0; index < TEXTURE_CLASS_COUNT; index++)
             {
                 const std::uint32_t texture = m_classes[index].texture != 0 ? m_classes[index].texture : fallback;
+
                 if (texture == 0)
                 {
                     continue;
@@ -741,6 +778,7 @@ namespace Chicane
             if (inSlot.classIndex < TEXTURE_CLASS_COUNT)
             {
                 OpenGLTextureSizeClass& sizeClass = m_classes[inSlot.classIndex];
+
                 if (inSlot.layer != 0 || inSlot.classIndex != 0)
                 {
                     sizeClass.freeLayers.push_back(inSlot.layer);
@@ -764,12 +802,14 @@ namespace Chicane
             }
 
             const std::uint32_t slotCount = getResourceBudgetCount(Resource::Texture);
+
             if (static_cast<std::uint32_t>(inId) >= slotCount)
             {
                 return;
             }
 
             const OpenGLTextureTableEntry entry{inClass, inLayer, std::max(1u, inWidth), std::max(1u, inHeight)};
+
             glNamedBufferSubData(
                 m_textureTable,
                 static_cast<GLintptr>(static_cast<std::size_t>(inId) * sizeof(OpenGLTextureTableEntry)),
@@ -781,6 +821,7 @@ namespace Chicane
         std::uint32_t OpenGLBackend::classFromResident(std::uint32_t inWidth, std::uint32_t inHeight) const
         {
             const std::uint32_t dimension = std::max(inWidth, inHeight);
+
             for (std::uint32_t index = 0; index < TEXTURE_CLASS_COUNT; index++)
             {
                 if (dimension <= TEXTURE_CLASS_SIZES[index])
@@ -798,6 +839,7 @@ namespace Chicane
             const std::uint32_t mipLevels = Image::sMipCount(inClass.size, inClass.size);
 
             std::uint32_t texture = 0;
+
             glCreateTextures(GL_TEXTURE_2D_ARRAY, 1, &texture);
             glTextureStorage3D(
                 texture,
@@ -813,7 +855,9 @@ namespace Chicane
             glTextureParameteri(texture, GL_TEXTURE_WRAP_T, GL_REPEAT);
 
             GLfloat anisotropy = 1.0f;
+
             glGetFloatv(GL_MAX_TEXTURE_MAX_ANISOTROPY, &anisotropy);
+
             if (anisotropy > 1.0f)
             {
                 glTextureParameterf(texture, GL_TEXTURE_MAX_ANISOTROPY, anisotropy);
@@ -831,10 +875,12 @@ namespace Chicane
             }
 
             const std::uint32_t mipLevels = Image::sMipCount(inClass.size, inClass.size);
+
             for (std::uint32_t level = 0; level < mipLevels; level++)
             {
                 const std::uint32_t        width = Image::sMipDimension(inClass.size, level);
                 std::vector<unsigned char> pixels(static_cast<std::size_t>(width) * width * 4, 255);
+
                 glTextureSubImage3D(
                     inClass.texture,
                     static_cast<GLint>(level),
@@ -855,6 +901,7 @@ namespace Chicane
         {
             OpenGLTextureSizeClass& sizeClass = m_classes[inClass];
             const std::uint32_t     layers    = std::min(std::max(inLayers, sizeClass.allocated + 1), m_maxArrayLayers);
+
             if (layers <= sizeClass.allocated && sizeClass.texture != 0)
             {
                 return;
@@ -863,6 +910,7 @@ namespace Chicane
             const std::uint32_t previous  = sizeClass.texture;
             const std::uint32_t oldCount  = sizeClass.allocated;
             const std::uint32_t mipLevels = Image::sMipCount(sizeClass.size, sizeClass.size);
+
             createClassArray(sizeClass, layers);
 
             if (previous != 0 && oldCount > 0)
@@ -870,6 +918,7 @@ namespace Chicane
                 for (std::uint32_t level = 0; level < mipLevels; level++)
                 {
                     const std::uint32_t width = Image::sMipDimension(sizeClass.size, level);
+
                     glCopyImageSubData(
                         previous,
                         GL_TEXTURE_2D_ARRAY,
@@ -896,9 +945,11 @@ namespace Chicane
         std::uint32_t OpenGLBackend::allocateLayer(std::uint32_t inClass)
         {
             OpenGLTextureSizeClass& sizeClass = m_classes[inClass];
+
             if (!sizeClass.freeLayers.empty())
             {
                 const std::uint32_t layer = sizeClass.freeLayers.back();
+
                 sizeClass.freeLayers.pop_back();
 
                 return layer;
@@ -907,6 +958,7 @@ namespace Chicane
             if (sizeClass.texture == 0)
             {
                 createClassArray(sizeClass, 4);
+
                 sizeClass.used = 0;
             }
 
@@ -914,6 +966,7 @@ namespace Chicane
             {
                 const std::uint32_t next =
                     std::min(std::max(sizeClass.allocated * 2, sizeClass.allocated + 4), m_maxArrayLayers);
+
                 if (next <= sizeClass.allocated)
                 {
                     return ~0u;
@@ -928,6 +981,7 @@ namespace Chicane
             }
 
             const std::uint32_t layer = sizeClass.used;
+
             sizeClass.used++;
 
             return layer;
@@ -949,9 +1003,11 @@ namespace Chicane
                 std::max(1u, Image::sMipDimension(inTexture.width, inTexture.residentMinMip));
             const std::uint32_t residentHeight =
                 std::max(1u, Image::sMipDimension(inTexture.height, inTexture.residentMinMip));
+
             const std::uint32_t classIndex = classFromResident(residentWidth, residentHeight);
 
             OpenGLTextureSlot& slot = m_textures[static_cast<std::size_t>(inTexture.id)];
+
             if (slot.classIndex == classIndex && slot.sourceWidth == inTexture.width &&
                 slot.sourceHeight == inTexture.height && slot.residentMinMip == inTexture.residentMinMip)
             {
@@ -962,6 +1018,7 @@ namespace Chicane
 
             const std::uint32_t     layer     = allocateLayer(classIndex);
             OpenGLTextureSizeClass& sizeClass = m_classes[classIndex];
+
             if (layer == ~0u || sizeClass.texture == 0)
             {
                 writeTextureSlot(inTexture.id, 0, 0, residentWidth, residentHeight);
@@ -972,6 +1029,7 @@ namespace Chicane
             const std::uint32_t mipLevels = Image::sMipCount(residentWidth, residentHeight);
 
             Image::Instance lastImage;
+
             for (std::uint32_t gpuLevel = 0; gpuLevel < mipLevels; gpuLevel++)
             {
                 Image::Instance image;
@@ -997,6 +1055,7 @@ namespace Chicane
                 const std::uint32_t       levelWidth  = std::max(1u, Image::sMipDimension(residentWidth, gpuLevel));
                 const std::uint32_t       levelHeight = std::max(1u, Image::sMipDimension(residentHeight, gpuLevel));
                 std::vector<Image::Pixel> staging(static_cast<std::size_t>(levelWidth) * levelHeight * 4, 255);
+
                 if (image && image->getPixels())
                 {
                     const bool bWidthLevelWidthAndHeightLevelHeight = static_cast<bool>(
@@ -1037,6 +1096,7 @@ namespace Chicane
             slot.sourceWidth    = inTexture.width;
             slot.sourceHeight   = inTexture.height;
             slot.residentMinMip = inTexture.residentMinMip;
+
             writeTextureSlot(inTexture.id, classIndex, layer, residentWidth, residentHeight);
         }
 
@@ -1086,21 +1146,25 @@ namespace Chicane
             if (m_rhi)
             {
                 Renderer::OpenGLRHIDevice* device = static_cast<OpenGLRHIDevice*>(m_rhi.get());
+
                 if (m_sceneColor.handle)
                 {
                     device->destroyImage(m_sceneColor);
+
                     m_sceneColor = {};
                 }
 
                 if (m_sceneDepth.handle)
                 {
                     device->destroyImage(m_sceneDepth);
+
                     m_sceneDepth = {};
                 }
 
                 if (m_presentColor.handle)
                 {
                     device->destroyImage(m_presentColor);
+
                     m_presentColor = {};
                 }
             }
@@ -1108,24 +1172,28 @@ namespace Chicane
             if (m_screenBlitFramebuffer != 0)
             {
                 glDeleteFramebuffers(1, &m_screenBlitFramebuffer);
+
                 m_screenBlitFramebuffer = 0;
             }
 
             if (m_targetFramebuffer != 0)
             {
                 glDeleteFramebuffers(1, &m_targetFramebuffer);
+
                 m_targetFramebuffer = 0;
             }
 
             if (m_targetDepth != 0)
             {
                 glDeleteTextures(1, &m_targetDepth);
+
                 m_targetDepth = 0;
             }
 
             if (m_targetColor != 0)
             {
                 glDeleteTextures(1, &m_targetColor);
+
                 m_targetColor = 0;
             }
 
@@ -1149,10 +1217,12 @@ namespace Chicane
         {
             outWidth  = 0;
             outHeight = 0;
+
             outRgba.clear();
 
             const Vec<2, std::uint32_t> resolution =
                 getRenderer() ? getRenderer()->getResolution() : Vec<2, std::uint32_t>(0, 0);
+
             if (resolution.x == 0 || resolution.y == 0)
             {
                 return false;
@@ -1165,6 +1235,7 @@ namespace Chicane
 
             const std::size_t bytes =
                 static_cast<std::size_t>(resolution.x) * static_cast<std::size_t>(resolution.y) * 4;
+
             outRgba.resize(bytes);
             glReadPixels(
                 0,
@@ -1217,6 +1288,7 @@ namespace Chicane
         void OpenGLBackend::wrapTargetImages()
         {
             Renderer::OpenGLRHIDevice* device = static_cast<OpenGLRHIDevice*>(m_rhi.get());
+
             if (!device)
             {
                 return;
@@ -1225,18 +1297,21 @@ namespace Chicane
             if (m_sceneColor.handle)
             {
                 device->destroyImage(m_sceneColor);
+
                 m_sceneColor = {};
             }
 
             if (m_sceneDepth.handle)
             {
                 device->destroyImage(m_sceneDepth);
+
                 m_sceneDepth = {};
             }
 
             if (m_presentColor.handle)
             {
                 device->destroyImage(m_presentColor);
+
                 m_presentColor = {};
             }
 
@@ -1269,6 +1344,7 @@ namespace Chicane
         void OpenGLBackend::buildTextureBindGroup()
         {
             Renderer::OpenGLRHIDevice* device = static_cast<OpenGLRHIDevice*>(m_rhi.get());
+
             if (!device || m_textureTable == 0)
             {
                 return;
@@ -1277,13 +1353,16 @@ namespace Chicane
             if (m_textureTableBuffer.handle)
             {
                 device->destroyBuffer(m_textureTableBuffer);
+
                 m_textureTableBuffer = {};
             }
+
             for (RHI::Image& image : m_classImages)
             {
                 if (image.handle)
                 {
                     device->destroyImage(image);
+
                     image = {};
                 }
             }
@@ -1291,6 +1370,7 @@ namespace Chicane
             if (m_textureGroup.handle)
             {
                 device->destroyBindGroup(m_textureGroup);
+
                 m_textureGroup = {};
             }
 
@@ -1301,9 +1381,11 @@ namespace Chicane
             );
 
             std::vector<RHI::BindResource> resources;
+
             resources.push_back(
                 {TEXTURE_TABLE_BINDING, RHI::BindingType::StorageBuffer, m_textureTableBuffer, {}, {}, 0}
             );
+
             for (std::uint32_t index = 0; index < TEXTURE_CLASS_COUNT; index++)
             {
                 const std::uint32_t texture =
@@ -1315,6 +1397,7 @@ namespace Chicane
                     m_classes[index].size,
                     m_classes[index].size
                 );
+
                 resources.push_back(
                     {TEXTURE_CLASS_BINDING + index,
                      RHI::BindingType::SampledImage,
@@ -1324,6 +1407,7 @@ namespace Chicane
                      0}
                 );
             }
+
             m_textureGroup = device->createBindGroup(m_textureLayout, resources);
         }
 
@@ -1345,11 +1429,13 @@ namespace Chicane
             m_rhiFrame.linearSampler          = m_linearSampler;
 
             View camera = inFrame.getCamera();
+
             camera.depthZeroToOne();
             m_rhi->updateBuffer(m_cameraBuffer, &camera, sizeof(View));
 
             ShadowLight light =
                 Shadow::build(inFrame.getCamera(), inFrame.getLights(), inFrame.hasFeature(RendererFeature::Light));
+
             for (std::uint32_t cascade = 0; cascade < SHADOW_CASCADE_COUNT; cascade++)
             {
                 Mat4 depth                 = Mat4::One;
@@ -1357,9 +1443,11 @@ namespace Chicane
                 depth[3][2]                = 0.5f;
                 light.projections[cascade] = depth * light.projections[cascade];
             }
+
             m_rhi->updateBuffer(m_lightBuffer, &light, sizeof(ShadowLight));
 
             const DrawPoly3DInstance::List& instances = inFrame.getInstances3D();
+
             if (!instances.empty())
             {
                 m_rhi->updateBuffer(m_instanceBuffer, instances.data(), sizeof(DrawPoly3DInstance) * instances.size());
@@ -1367,6 +1455,7 @@ namespace Chicane
 
             const DrawParticle::List& particles = inFrame.getParticles();
             const std::uint32_t       count     = std::min(static_cast<std::uint32_t>(particles.size()), MAX_PARTICLES);
+
             if (count > 0)
             {
                 m_rhi->updateBuffer(m_particleBuffer, particles.data(), sizeof(DrawParticle) * count);
@@ -1394,14 +1483,17 @@ namespace Chicane
                 if (inBuffer.handle)
                 {
                     m_rhi->destroyBuffer(inBuffer);
+
                     inBuffer = {};
                 }
             };
+
             auto killImage = [&](RHI::Image& inImage)
             {
                 if (inImage.handle)
                 {
                     m_rhi->destroyImage(inImage);
+
                     inImage = {};
                 }
             };
@@ -1411,39 +1503,48 @@ namespace Chicane
             killBuffer(m_instanceBuffer);
             killBuffer(m_particleBuffer);
             killBuffer(m_textureTableBuffer);
+
             if (m_rhiFrame.instance2DBuffer.handle)
             {
                 m_rhi->destroyBuffer(m_rhiFrame.instance2DBuffer);
+
                 m_rhiFrame.instance2DBuffer = {};
             }
+
             for (RHI::Image& image : m_classImages)
             {
                 killImage(image);
             }
+
             killImage(m_sceneColor);
             killImage(m_sceneDepth);
             killImage(m_presentColor);
+
             if (m_textureGroup.handle)
             {
                 m_rhi->destroyBindGroup(m_textureGroup);
+
                 m_textureGroup = {};
             }
 
             if (m_textureLayout.handle)
             {
                 m_rhi->destroyBindGroupLayout(m_textureLayout);
+
                 m_textureLayout = {};
             }
 
             if (m_linearSampler.handle)
             {
                 m_rhi->destroySampler(m_linearSampler);
+
                 m_linearSampler = {};
             }
 
             if (m_textureSampler.handle)
             {
                 m_rhi->destroySampler(m_textureSampler);
+
                 m_textureSampler = {};
             }
         }
@@ -1451,12 +1552,14 @@ namespace Chicane
         void OpenGLBackend::buildFrames()
         {
             frames.resize(getRenderer()->getFrameInFlighCount());
+
             m_currentFrameIndex = 0U;
         }
 
         void OpenGLBackend::destroyFrames()
         {
             frames.clear();
+
             m_currentFrameIndex = 0U;
         }
 

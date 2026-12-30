@@ -29,12 +29,16 @@ namespace Chicane
                 binding.bIsVertex   = false;
                 binding.bIsFragment = true;
                 sampleLayout.bindings.push_back(binding);
+
                 m_sampleLayout = m_device->createBindGroupLayout(sampleLayout);
 
                 BindGroupLayoutCreateInfo compositeLayout;
+
                 compositeLayout.bindings.push_back(binding);
+
                 binding.binding = RHI_BINDING_POST_BLOOM;
                 compositeLayout.bindings.push_back(binding);
+
                 m_compositeLayout = m_device->createBindGroupLayout(compositeLayout);
 
                 auto makePipeline =
@@ -50,7 +54,9 @@ namespace Chicane
                     desc.colorFormat  = bInIsPresent ? m_device->presentColorFormat() : m_device->sceneColorFormat();
                     desc.pushConstantSize = inPush;
                     desc.bHasPushFragment = inPush > 0;
+
                     desc.layouts.push_back(inLayout);
+
                     return m_device->createPipeline(desc);
                 };
 
@@ -72,15 +78,18 @@ namespace Chicane
                     if (m_bloom[i].handle)
                     {
                         m_device->destroyImage(m_bloom[i]);
+
                         m_bloom[i] = {};
                     }
 
                     if (m_blurGroup[i].handle)
                     {
                         m_device->destroyBindGroup(m_blurGroup[i]);
+
                         m_blurGroup[i] = {};
                     }
                 }
+
                 for (BindGroup& group : m_extractGroups)
                 {
                     if (group.handle)
@@ -88,7 +97,9 @@ namespace Chicane
                         m_device->destroyBindGroup(group);
                     }
                 }
+
                 m_extractGroups.clear();
+
                 for (BindGroup& group : m_compositeGroups)
                 {
                     if (group.handle)
@@ -96,6 +107,7 @@ namespace Chicane
                         m_device->destroyBindGroup(group);
                     }
                 }
+
                 m_compositeGroups.clear();
             }
 
@@ -113,6 +125,7 @@ namespace Chicane
                 m_device->destroyBindGroupLayout(m_sampleLayout);
                 m_device->destroyBindGroupLayout(m_compositeLayout);
                 m_device->destroySampler(m_sampler);
+
                 m_device = nullptr;
             }
 
@@ -120,6 +133,7 @@ namespace Chicane
             {
                 m_width  = std::max(1u, inWidth / 2u);
                 m_height = std::max(1u, inHeight / 2u);
+
                 destroyImages();
 
                 ImageCreateInfo desc;
@@ -138,6 +152,7 @@ namespace Chicane
                         {RHI_BINDING_POST_SOURCE, BindingType::SampledImage, {}, inImage, m_sampler, 0}
                     };
                 };
+
                 m_blurGroup[0] = m_device->createBindGroup(m_sampleLayout, sample(m_bloom[0]));
                 m_blurGroup[1] = m_device->createBindGroup(m_sampleLayout, sample(m_bloom[1]));
             }
@@ -161,6 +176,7 @@ namespace Chicane
                     {
                         outGroups.resize(inFrameIndex + 1);
                     }
+
                     const bool bHandle = static_cast<bool>(outGroups[inFrameIndex].handle);
 
                     if (bHandle)
@@ -181,6 +197,7 @@ namespace Chicane
                         {RHI_BINDING_POST_SOURCE, BindingType::SampledImage, {}, inSceneColor, m_sampler, 0}
                 }
                 );
+
                 writeGroup(
                     m_compositeGroups,
                     m_compositeLayout,
@@ -219,6 +236,7 @@ namespace Chicane
                         inCommands->beginPass(pass);
                         inCommands->bindPipeline(m_blur);
                         inCommands->bindGroup(0, m_blurGroup[src]);
+
                         BlurPush push;
                         push.direction[0] = x;
                         push.direction[1] = y;
@@ -245,6 +263,7 @@ namespace Chicane
                 inCommands->beginPass(compositePass);
                 inCommands->bindPipeline(m_composite);
                 inCommands->bindGroup(0, m_compositeGroups[inFrameIndex]);
+
                 HdrPush hdr;
                 hdr.enabled = bInIsHdr ? 1 : 0;
                 hdr.bloom   = bInHasBloom ? 1 : 0;

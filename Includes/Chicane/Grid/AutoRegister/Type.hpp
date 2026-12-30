@@ -24,6 +24,7 @@ namespace Chicane
             String                       tag;
             FileSystem::Path             templ;
             FileSystem::Path             style;
+            FileSystem::Path             script;
             std::vector<std::type_index> imports;
         };
     }

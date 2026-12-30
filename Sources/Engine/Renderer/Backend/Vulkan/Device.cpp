@@ -54,6 +54,7 @@ namespace Chicane
                 VulkanQueueFamilyIndices familyIndices(inPhysicalDevice, inSurface);
 
                 std::vector<std::uint32_t> uniqueIndices;
+
                 uniqueIndices.push_back(familyIndices.graphicsFamily.value());
 
                 if (familyIndices.graphicsFamily.value() != familyIndices.presentFamily.value())
@@ -104,6 +105,7 @@ namespace Chicane
 
                     &features
                 );
+
                 logicalDeviceInfo.pNext = &vulkan12Features;
 
                 outDevice = inPhysicalDevice.createDevice(logicalDeviceInfo);

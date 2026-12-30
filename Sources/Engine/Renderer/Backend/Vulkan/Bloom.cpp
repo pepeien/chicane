@@ -72,6 +72,7 @@ namespace Chicane
             }
 
             inLogicalDevice.destroyFramebuffer(inFramebuffer);
+
             inFramebuffer = nullptr;
         }
 
@@ -93,10 +94,12 @@ namespace Chicane
         void VulkanBloom::destroy(vk::Device inLogicalDevice)
         {
             sDestroyFramebuffer(inLogicalDevice, extractFramebuffer);
+
             for (vk::Framebuffer& framebuffer : framebuffers)
             {
                 sDestroyFramebuffer(inLogicalDevice, framebuffer);
             }
+
             sDestroyFramebuffer(inLogicalDevice, compositeFramebuffer);
 
             for (VulkanImageInfo& image : images)
@@ -104,14 +107,17 @@ namespace Chicane
                 if (image.sampler)
                 {
                     inLogicalDevice.destroySampler(image.sampler);
+
                     image.sampler = nullptr;
                 }
 
                 if (image.view)
                 {
                     inLogicalDevice.destroyImageView(image.view);
+
                     image.view = nullptr;
                 }
+
                 VulkanAllocator::sDestroyImage(image);
             }
         }
@@ -125,14 +131,17 @@ namespace Chicane
         )
         {
             sDestroyFramebuffer(inLogicalDevice, extractFramebuffer);
+
             for (vk::Framebuffer& framebuffer : framebuffers)
             {
                 sDestroyFramebuffer(inLogicalDevice, framebuffer);
             }
+
             sDestroyFramebuffer(inLogicalDevice, compositeFramebuffer);
 
             extractFramebuffer =
                 sMakeFramebuffer(inLogicalDevice, inExtractPass, images.at(0).view, images.at(0).extent);
+
             framebuffers.at(0) = sMakeFramebuffer(inLogicalDevice, inBlurPass, images.at(0).view, images.at(0).extent);
             framebuffers.at(1) = sMakeFramebuffer(inLogicalDevice, inBlurPass, images.at(1).view, images.at(1).extent);
             compositeFramebuffer =

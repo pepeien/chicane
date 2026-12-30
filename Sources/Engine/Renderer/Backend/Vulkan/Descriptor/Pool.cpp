@@ -19,7 +19,6 @@ namespace Chicane
                     vk::DescriptorPoolSize poolSize;
                     poolSize.type            = size.type;
                     poolSize.descriptorCount = size.descriptorCount;
-
                     poolSizes.push_back(poolSize);
                 }
 

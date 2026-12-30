@@ -30,6 +30,7 @@ namespace Chicane
         }
 
         clearControllers();
+
         m_scene        = inOther.m_scene;
         m_controllerId = inOther.m_controllerId;
 
@@ -68,11 +69,13 @@ namespace Chicane
 
         Instance* instance = m_scene->getInstance();
         Window*   window   = instance ? instance->getWindow() : nullptr;
+
         if (window && !controllerFor(window) && getController("Player") == nullptr)
         {
             if (Controller* controller = createController("Player"))
             {
                 controller->bindWindow(window);
+
                 m_controllerId = "Player";
             }
         }
@@ -186,6 +189,7 @@ namespace Chicane
     bool Director::isPlaying() const
     {
         const Instance* instance = m_scene ? m_scene->getInstance() : nullptr;
+
         if (!instance)
         {
             return false;
@@ -198,6 +202,7 @@ namespace Chicane
     bool Director::isPaused() const
     {
         const Instance* instance = m_scene ? m_scene->getInstance() : nullptr;
+
         if (!instance)
         {
             return false;
@@ -214,12 +219,14 @@ namespace Chicane
         }
 
         const auto found = m_controllers.find(inId);
+
         if (found != m_controllers.end())
         {
             return found->second.get();
         }
 
         std::unique_ptr<Controller> controller = std::make_unique<Controller>();
+
         if (m_scene)
         {
             if (Instance* instance = m_scene->getInstance())
@@ -229,6 +236,7 @@ namespace Chicane
         }
 
         Controller* result = controller.get();
+
         m_controllers.emplace(inId, std::move(controller));
 
         return result;
@@ -237,6 +245,7 @@ namespace Chicane
     Controller* Director::getController(const String& inId) const
     {
         const auto found = m_controllers.find(inId);
+
         if (found == m_controllers.end())
         {
             return nullptr;
@@ -266,12 +275,14 @@ namespace Chicane
     void Director::deleteController(const String& inId)
     {
         const auto found = m_controllers.find(inId);
+
         if (found == m_controllers.end())
         {
             return;
         }
 
         Controller* controller = found->second.get();
+
         if (controller)
         {
             controller->deattach();
@@ -402,6 +413,7 @@ namespace Chicane
         }
 
         m_controllers.clear();
+
         m_controllerId = String::sEmpty();
     }
 
@@ -411,6 +423,7 @@ namespace Chicane
         m_controllerId = String::sEmpty();
 
         DirectorControllerMap controllers = std::move(m_controllers);
+
         m_controllers.clear();
 
         return controllers;

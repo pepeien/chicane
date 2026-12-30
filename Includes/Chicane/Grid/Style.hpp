@@ -52,6 +52,7 @@ namespace Chicane
         {
         public:
             // Extension
+            static constexpr inline const char*            EXTENSION           = ".decal";
             static constexpr inline const char*            FILE_EXTENSION_NAME = "decal";
 
             // Attribute
@@ -68,6 +69,7 @@ namespace Chicane
             static constexpr inline const char             COMMAND_SPERATOR = ':';
             static constexpr inline const char             COMMAND_ENDING   = ';';
             static constexpr inline const char             VARIABLE_KEYWORD = '$';
+            static constexpr inline const char             AT_KEYWORD       = '@';
             static constexpr inline const char             RULESET_OPENING  = '{';
             static constexpr inline const char             RULESET_CLOSING  = '}';
 
@@ -84,6 +86,7 @@ namespace Chicane
             static constexpr inline const char             SELECTOR_SEPARATOR_COMMA = ',';
             static constexpr inline const char             SELECTOR_SEPARATOR_SPACE = ' ';
             static constexpr inline const char             PSEUDO_CLASS_SELECTOR    = ':';
+            static constexpr inline const char*            PSEUDO_HOVER_KEYWORD     = "hover";
             static constexpr inline const StylePseudoClass PSEUDO_CLASSES[]         = {
                 {":hover",    ComponentStatus::Hovered },
                 {":focus",    ComponentStatus::Focused },
@@ -118,6 +121,7 @@ namespace Chicane
             static constexpr inline const char* DISPLAY_TYPE_BLOCK     = "block";
             static constexpr inline const char* DISPLAY_TYPE_HIDDEN    = "hidden";
             static constexpr inline const char* DISPLAY_TYPE_NONE      = "none";
+            static constexpr inline const char* DISPLAY_TYPE_CONTENTS  = "contents";
 
             // Overflow
             static constexpr inline const char* OVERFLOW_ATTRIBUTE_NAME   = "overflow";
@@ -152,12 +156,14 @@ namespace Chicane
             static constexpr inline const char* CURSOR_TYPE_NONE        = "none";
 
             // Flex
+            static constexpr inline const char* FLEX_ATTRIBUTE_NAME           = "flex";
             static constexpr inline const char* FLEX_DIRECTION_ATTRIBUTE_NAME = "flex-direction";
             static constexpr inline const char* FLEX_DIRECTION_TYPE_ROW       = "row";
             static constexpr inline const char* FLEX_DIRECTION_TYPE_COLUMN    = "column";
             static constexpr inline const char* FLEX_WRAP_ATTRIBUTE_NAME      = "flex-wrap";
             static constexpr inline const char* FLEX_WRAP_TYPE_NOWRAP         = "nowrap";
             static constexpr inline const char* FLEX_WRAP_TYPE_WRAP           = "wrap";
+            static constexpr inline const char* FLEX_GROW_ATTRIBUTE_NAME      = "flex-grow";
 
             // Size
             static constexpr inline const char* WIDTH_ATTRIBUTE_NAME      = "width";
@@ -169,11 +175,16 @@ namespace Chicane
             static constexpr inline const char* SIZE_LIMIT_TYPE_NONE      = "none";
 
             // Position
-            static constexpr inline const char* POSITION_ATTRIBUTE_NAME = "position";
-            static constexpr inline const char* POSITION_TYPE_ABSOLUTE  = "absolute";
-            static constexpr inline const char* POSITION_TYPE_RELATIVE  = "relative";
+            static constexpr inline const char* POSITION_ATTRIBUTE_NAME        = "position";
+            static constexpr inline const char* POSITION_TYPE_ABSOLUTE         = "absolute";
+            static constexpr inline const char* POSITION_TYPE_RELATIVE         = "relative";
+            static constexpr inline const char* POSITION_TOP_ATTRIBUTE_NAME    = "top";
+            static constexpr inline const char* POSITION_RIGHT_ATTRIBUTE_NAME  = "right";
+            static constexpr inline const char* POSITION_BOTTOM_ATTRIBUTE_NAME = "bottom";
+            static constexpr inline const char* POSITION_LEFT_ATTRIBUTE_NAME   = "left";
 
             // Background
+            static constexpr inline const char* BACKGROUND_ATTRIBUTE_NAME       = "background";
             static constexpr inline const char* BACKGROUND_COLOR_ATTRIBUTE_NAME = "background-color";
             static constexpr inline const char* BACKGROUND_COLOR_DEFAULT_COLOR  = Color::HEX_COLOR_TRANSPARENT;
             static constexpr inline const char* BACKGROUND_IMAGE_ATTRIBUTE_NAME = "background-image";

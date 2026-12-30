@@ -90,6 +90,7 @@ namespace Chicane
             if (inEvent.type == WindowEventType::MouseButtonDown)
             {
                 Input::MouseButtonEvent event = *static_cast<Input::MouseButtonEvent*>(inEvent.data);
+
                 if (event.button != Input::MouseButton::Left || !hitScrollBar(event.location))
                 {
                     return false;
@@ -108,6 +109,7 @@ namespace Chicane
                 }
 
                 Input::MouseMotionEvent event = *static_cast<Input::MouseMotionEvent*>(inEvent.data);
+
                 updateScrollBarDrag(event.location);
 
                 return true;
@@ -116,6 +118,7 @@ namespace Chicane
             if (inEvent.type == WindowEventType::MouseWheel)
             {
                 Input::MouseWheelEvent event = *static_cast<Input::MouseWheelEvent*>(inEvent.data);
+
                 if (!canScroll() || !containsPoint(event.location))
                 {
                     return false;
@@ -167,6 +170,7 @@ namespace Chicane
         void Scrollable::setPinnedPeripherals(const std::vector<Component*>& inPeripherals)
         {
             m_pinnedPeripherals = inPeripherals;
+
             Component::setPeripherals(inPeripherals);
         }
 
@@ -179,6 +183,7 @@ namespace Chicane
         void Scrollable::refreshPeripherals()
         {
             std::vector<Component*> peripherals;
+
             m_verticalBar.append(peripherals);
             m_horizontalBar.append(peripherals);
 
@@ -209,6 +214,7 @@ namespace Chicane
         {
             const Vec2 content =
                 has(m_flags, ScrollableFlags::HasVirtualContent) ? m_virtualContentSize : getChildrenContentSize();
+
             const Vec2      inner    = getInnerLayoutSize();
             const float     innerW   = std::max(0.0f, inner.x);
             const float     innerH   = std::max(0.0f, inner.y);
@@ -227,6 +233,7 @@ namespace Chicane
 
             m_virtualContentSize = inValue;
             m_flags |= ScrollableFlags::HasVirtualContent;
+
             refreshScrollBarReservation();
             refreshScrollBars();
         }
@@ -240,6 +247,7 @@ namespace Chicane
 
             m_virtualContentSize = Vec2::sZero();
             m_flags &= ~ScrollableFlags::HasVirtualContent;
+
             refreshScrollBarReservation();
             refreshScrollBars();
         }
@@ -359,6 +367,7 @@ namespace Chicane
                 if (!thumb.contains(inLocation))
                 {
                     const float travel = (track.bottom - track.top) - thumbSize;
+
                     if (travel > 0.0f && getScrollMax().y > 0.0f)
                     {
                         const float ratio =
@@ -383,6 +392,7 @@ namespace Chicane
                 if (!thumb.contains(inLocation))
                 {
                     const float travel = (track.right - track.left) - thumbSize;
+
                     if (travel > 0.0f && getScrollMax().x > 0.0f)
                     {
                         const float ratio =
@@ -514,6 +524,7 @@ namespace Chicane
 
                 m_flags &= ~ScrollableFlags::ReserveHorizontalBar;
                 m_flags &= ~ScrollableFlags::ReserveVerticalBar;
+
                 markLayoutDirty();
 
                 return;
@@ -522,6 +533,7 @@ namespace Chicane
             const Vec2 paddingBox = Component::getContentSize();
             const Vec2 content =
                 has(m_flags, ScrollableFlags::HasVirtualContent) ? m_virtualContentSize : getChildrenContentSize();
+
             constexpr float kEpsilon = 1.0f;
 
             auto needsBar = [kEpsilon](StyleOverflow overflow, float contentSize, float innerSize) -> bool
@@ -552,6 +564,7 @@ namespace Chicane
                                : (m_flags &= ~ScrollableFlags::ReserveVerticalBar));
             ((bShouldReserveX) ? (m_flags |= ScrollableFlags::ReserveHorizontalBar)
                                : (m_flags &= ~ScrollableFlags::ReserveHorizontalBar));
+
             markLayoutDirty();
         }
 
@@ -605,6 +618,7 @@ namespace Chicane
             {
                 const float trackSize =
                     std::max(0.0f, innerH - (has(m_horizontalBar.flags, ScrollBarFlags::Visible) ? thickness : 0.0f));
+
                 const float content   = trackSize + maxScroll.y;
                 const float thumbHi   = trackSize;
                 const float thumbLo   = std::min(minThumb, thumbHi);
@@ -627,6 +641,7 @@ namespace Chicane
             {
                 const float trackSize =
                     std::max(0.0f, innerW - (has(m_verticalBar.flags, ScrollBarFlags::Visible) ? thickness : 0.0f));
+
                 const float content   = trackSize + maxScroll.x;
                 const float thumbHi   = trackSize;
                 const float thumbLo   = std::min(minThumb, thumbHi);
@@ -693,6 +708,7 @@ namespace Chicane
             auto makePart = [this]() -> ScrollBar*
             {
                 ScrollBar* part = new ScrollBar();
+
                 part->setRoot(m_hierarchy.root);
                 part->setParent(this);
                 part->setStyleFile(m_styleState.file);
@@ -703,12 +719,14 @@ namespace Chicane
             if (!inBar.trackBar)
             {
                 inBar.trackBar = makePart();
+
                 refreshPeripherals();
             }
 
             if (!inBar.thumbBar)
             {
                 inBar.thumbBar = makePart();
+
                 refreshPeripherals();
             }
         }

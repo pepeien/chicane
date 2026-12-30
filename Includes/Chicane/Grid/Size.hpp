@@ -20,7 +20,11 @@ namespace Chicane
 
         public:
             // Keywords
-            static constexpr inline const char*   AUTO_KEYWORD = "auto";
+            static constexpr inline const char*   AUTO_KEYWORD    = "auto";
+            static constexpr inline const char*   NONE_KEYWORD    = "none";
+            static constexpr inline const char*   INHERIT_KEYWORD = "inherit";
+            static constexpr inline const char*   UNSET_KEYWORD   = "unset";
+            static constexpr inline const char*   INITIAL_KEYWORD = "initial";
 
             // Unit
             static constexpr inline const char*   PIXEL_UNIT           = "px";

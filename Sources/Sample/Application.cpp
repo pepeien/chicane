@@ -35,6 +35,7 @@ Application::Application(int inArgCount, char* inArgValues[])
     {
         getHost().addTool<Editor::Tool>(Editor::Tool::ID);
     }
+
 #endif
 
     getHost().run(createInfo);

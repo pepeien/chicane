@@ -12,6 +12,7 @@ namespace Chicane
             const std::size_t count = std::min(inFrom.size(), inTo.size());
 
             std::vector<float> result;
+
             result.reserve(count);
 
             for (std::size_t i = 0; i < count; i++)

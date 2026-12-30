@@ -68,11 +68,13 @@ namespace Chicane
             }
 
             const Vec4& camera = inFrame.getCamera().translation;
+
             for (const DrawPoly3DInstance& instance : inFrame.getInstances3D())
             {
                 const float scale = std::max(
                     {columnLength(instance.model, 0), columnLength(instance.model, 1), columnLength(instance.model, 2)}
                 );
+
                 const float radius        = std::max(scale * 0.5f, 0.01f);
                 const Vec3  origin        = instance.model.getTranslation();
                 const float dx            = origin.x - camera.x;
@@ -94,9 +96,11 @@ namespace Chicane
             }
 
             std::size_t used = 0;
+
             for (const DrawTexture& draw : inResources.getDraws())
             {
                 used += draw.getResidentBytes();
+
                 if (draw.id <= Draw::InvalidId || !draw.bIsStreamable)
                 {
                     continue;
@@ -118,6 +122,7 @@ namespace Chicane
                 }
 
                 const std::uint32_t mip = std::min(inMip, inTexture.getMipCount() - 1);
+
                 if (mip == inTexture.residentMinMip)
                 {
                     return false;
@@ -143,7 +148,9 @@ namespace Chicane
             };
 
             std::vector<TextureStreamerPriority> ranked;
+
             ranked.reserve(priorities.size());
+
             for (const auto& [id, priority] : priorities)
             {
                 ranked.push_back(priority);
@@ -164,9 +171,11 @@ namespace Chicane
             );
 
             std::uint32_t promotions = 0;
+
             for (const TextureStreamerPriority& priority : ranked)
             {
                 DrawTexture* texture = inResources.getDrawMutable(priority.id);
+
                 if (!texture || !texture->bIsStreamable || texture->getMipCount() == 0)
                 {
                     continue;
@@ -174,6 +183,7 @@ namespace Chicane
 
                 const std::uint32_t want = priority.bIsPinned ? 0 : mipFromScreen(*texture, priority.screenPx);
                 texture->desiredMinMip   = want;
+
                 if (want >= texture->residentMinMip)
                 {
                     continue;
@@ -191,6 +201,7 @@ namespace Chicane
                 }
 
                 std::uint32_t target = texture->residentMinMip - 1;
+
                 if (texture->mips && want < target && want < texture->mips->levels.size() &&
                     texture->mips->levels[want].decoded)
                 {
@@ -201,7 +212,9 @@ namespace Chicane
                     Image::sMipDimension(texture->width, target),
                     Image::sMipDimension(texture->height, target)
                 );
+
                 const std::size_t currentBytes = texture->getResidentBytes();
+
                 if (inBudgetBytes > 0 && promotions > 0 && used - currentBytes + nextBytes > inBudgetBytes)
                 {
                     continue;
@@ -210,6 +223,7 @@ namespace Chicane
                 if (applyResident(*texture, target))
                 {
                     used = used - currentBytes + nextBytes;
+
                     promotions++;
                 }
             }
@@ -217,6 +231,7 @@ namespace Chicane
             if (inBudgetBytes > 0 && used > inBudgetBytes)
             {
                 std::vector<TextureStreamerPriority> eviction = ranked;
+
                 std::sort(
                     eviction.begin(),
                     eviction.end(),
@@ -239,18 +254,21 @@ namespace Chicane
                     }
 
                     DrawTexture* texture = inResources.getDrawMutable(priority.id);
+
                     if (!texture || !texture->bIsStreamable || priority.bIsPinned)
                     {
                         continue;
                     }
 
                     const std::uint32_t tail = texture->getStreamTailMinMip();
+
                     if (texture->residentMinMip >= tail)
                     {
                         continue;
                     }
 
                     const std::size_t currentBytes = texture->getResidentBytes();
+
                     if (applyResident(*texture, texture->residentMinMip + 1))
                     {
                         used = used - currentBytes + texture->getResidentBytes();
@@ -271,7 +289,9 @@ namespace Chicane
             for (const TextureStreamerDecodeResult& result : ready)
             {
                 m_inFlight.erase(decodeKey(result.id, result.mip));
+
                 DrawTexture* texture = inResources.getDrawMutable(result.id);
+
                 if (!texture || !texture->mips || !result.image)
                 {
                     continue;
@@ -292,6 +312,7 @@ namespace Chicane
             }
 
             const std::uint64_t key = decodeKey(inTexture.id, inMip);
+
             if (m_inFlight.find(key) != m_inFlight.end())
             {
                 return;
@@ -305,15 +326,18 @@ namespace Chicane
             const Draw::Id                                id      = inTexture.id;
             const std::shared_ptr<ImageMipChain>          mips    = inTexture.mips;
             const std::shared_ptr<TextureStreamerMailbox> mailbox = m_mailbox;
+
             m_inFlight.insert(key);
 
             WorkerPool::sDetach(
                 [mailbox, mips, id, inMip]()
                 {
                     Image::Instance image;
+
                     if (mailbox && mips && inMip < mips->levels.size())
                     {
                         const Image::Raw& encoded = mips->levels[inMip].encoded;
+
                         if (!encoded.empty())
                         {
                             image = std::make_shared<Image>(encoded, ImageVendor::Png);

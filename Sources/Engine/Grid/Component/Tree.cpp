@@ -85,6 +85,7 @@ namespace Chicane
         Chicane::Box::Engine* Component::getBox() const
         {
             View* view = asView(this);
+
             if (!view)
             {
                 return nullptr;
@@ -203,6 +204,7 @@ namespace Chicane
         std::vector<Component*> Component::getChildrenFlat() const
         {
             std::vector<Component*> result;
+
             appendChildrenFlat(result);
 
             return result;
@@ -211,18 +213,22 @@ namespace Chicane
         void Component::appendChildrenFlat(std::vector<Component*>& outChildren) const
         {
             std::unordered_set<const Component*> visited;
+
             visited.insert(this);
 
             std::vector<const Component*> stack;
+
             stack.push_back(this);
 
             while (!stack.empty())
             {
                 const Component* node = stack.back();
+
                 stack.pop_back();
 
                 const std::vector<Component*> children = node->m_hierarchy.paintChildren;
                 std::vector<Component*>       next;
+
                 next.reserve(children.size());
 
                 for (Component* child : children)
@@ -286,6 +292,7 @@ namespace Chicane
         bool Component::broadcastEvent(const WindowEvent& inEvent)
         {
             std::vector<Component*> stack;
+
             stack.reserve(m_hierarchy.children.size());
 
             for (auto it = m_hierarchy.children.rbegin(); it != m_hierarchy.children.rend(); it++)
@@ -299,6 +306,7 @@ namespace Chicane
             while (!stack.empty())
             {
                 Component* child = stack.back();
+
                 stack.pop_back();
 
                 if (child->isCulled())
@@ -357,6 +365,7 @@ namespace Chicane
             }
 
             bool bWasAdopted = false;
+
             for (const XmlNode& child : inNode.getChildren())
             {
                 if (sIsContentSlot(child))
@@ -367,6 +376,7 @@ namespace Chicane
                 }
 
                 Component* component = sCreate(child);
+
                 if (!component)
                 {
                     continue;
@@ -437,6 +447,7 @@ namespace Chicane
             }
 
             const auto found = std::find(m_hierarchy.children.begin(), m_hierarchy.children.end(), inComponent);
+
             if (found == m_hierarchy.children.end())
             {
                 return;
@@ -461,6 +472,7 @@ namespace Chicane
             }
 
             const auto found = std::find(m_hierarchy.children.begin(), m_hierarchy.children.end(), inComponent);
+
             if (found == m_hierarchy.children.end())
             {
                 return;
@@ -474,6 +486,7 @@ namespace Chicane
             }
 
             delete inComponent;
+
             rebuildPaintChildren();
             markLayoutDirty();
         }

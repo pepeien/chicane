@@ -1,5 +1,6 @@
 #pragma once
 
+#include <functional>
 #include <memory>
 #include <typeinfo>
 #include <vector>
@@ -17,6 +18,7 @@
 #include "Chicane/Grid.hpp"
 #include "Chicane/Grid/Component/Container.hpp"
 #include "Chicane/Grid/Component/View/Interaction.hpp"
+#include "Chicane/Grid/Component/View/Script.hpp"
 #include "Chicane/Grid/Dirty.hpp"
 #include "Chicane/Grid/Display.hpp"
 #include "Chicane/Grid/Document.hpp"
@@ -32,6 +34,8 @@ namespace Chicane
 
     namespace Grid
     {
+        class ScriptNode;
+
         class CHICANE_GRID View : public Container
         {
         public:
@@ -41,6 +45,18 @@ namespace Chicane
 
             View(const View&)            = delete;
             View& operator=(const View&) = delete;
+
+        public:
+            virtual void tick();
+            virtual void tick(float inDelta);
+
+            virtual void onTick(float inDelta);
+
+            virtual void pumpEvents();
+
+            virtual void post(const WindowEvent& inEvent);
+
+            virtual void enqueueFromScene(const Script::Event& inEvent);
 
         public:
             void load();
@@ -74,16 +90,25 @@ namespace Chicane
             void invalidate(Dirty inBits);
             void setClassToken(const String& inClass, const String& inToken, bool bOn);
             void setText(const String& inClass, const String& inText);
+            NodeId findNode(const String& inSelector) const;
+            ScriptNode* scriptNode(NodeId inId);
+            void syncScriptNodes();
+            void setNodeText(NodeId inId, const String& inText);
+            void setNodeClassToken(NodeId inId, const String& inToken, bool bOn);
+            void setNodeClassValue(NodeId inId, const String& inValue);
             bool consumeDisplayDirty();
             bool consumeCommandsDirty();
-
-            virtual void tick();
-            virtual void tick(float inDelta);
-            virtual void onTick(float inDelta);
-            virtual void pumpEvents();
-            virtual void post(const WindowEvent& inEvent);
-            virtual void enqueueFromScene(const Script::Event& inEvent);
             void setAdvanceTicks(bool bInAdvanceTicks);
+
+            std::uint64_t subscribe(const String& inName, std::function<void(const String&)> inCallback);
+            std::uint64_t subscribe(
+                const String& inId, const String& inName, std::function<void(const String&)> inCallback
+            );
+            void unsubscribe(std::uint64_t inToken);
+            void send(const String& inName, const String& inData = {});
+            void sendTo(const String& inId, const String& inName, const String& inData = {});
+            void receive(const String& inName, const String& inData);
+            void receive(const String& inId, const String& inName, const String& inData);
 
             WindowCursor getPointer() const;
             const Vec2& getCursor() const;
@@ -116,6 +141,10 @@ namespace Chicane
             void rebuildRoutes();
             void enqueueEvent(const WindowEvent& inEvent);
             void dispatchEvent(const ViewInputQueueEvent& inEvent);
+            void handleDocumentEvent(const WindowEvent& inEvent);
+            void mountGraftedHosts();
+            void tickGraftedHosts();
+            void releaseGraftedHosts();
 
             void invokeHost(const String& inExpression, NodeId inId);
             void dismissWindow(NodeId inId);
@@ -124,26 +153,28 @@ namespace Chicane
             bool hasAttr(NodeId inId, const String& inName) const;
 
         private:
-            Document              m_document;
-            Frame                 m_frame;
-            Program               m_program;
-            NodeId                m_root;
+            Document                                 m_document;
+            Frame                                    m_frame;
+            std::vector<std::unique_ptr<ScriptNode>> m_scriptNodes;
+            Program                                  m_program;
+            NodeId                                   m_root;
 
-            Chicane::Box::Engine* m_box;
-            Instance*             m_instance;
+            Chicane::Box::Engine*                    m_box;
+            Instance*                                m_instance;
 
-            ViewInteraction       m_ui;
+            ViewInteraction                          m_ui;
+            ViewScript                               m_scriptState;
 
-            bool                  m_bDisplayDirty;
-            bool                  m_bAdvanceTicks;
+            bool                                     m_bDisplayDirty;
+            bool                                     m_bAdvanceTicks;
 
-            std::vector<Route>    m_routes;
-            String                m_route;
+            std::vector<Route>                       m_routes;
+            String                                   m_route;
 
-            Vec2                  m_pointer;
-            NodeId                m_hovered;
+            Vec2                                     m_pointer;
+            NodeId                                   m_hovered;
 
-            float                 m_tickDelta = 0.0f;
+            float                                    m_tickDelta = 0.0f;
         };
     }
 }

@@ -19,6 +19,7 @@ namespace Chicane
             static String animationName(const tg3_animation& inAnimation, std::uint32_t inIndex)
             {
                 const String name = toString(inAnimation.name);
+
                 if (!name.isEmpty())
                 {
                     return name;
@@ -34,9 +35,11 @@ namespace Chicane
                 const tg3_model& model = inDocument.get();
 
                 std::unordered_map<std::int32_t, NodeCurves> curves;
+
                 for (std::uint32_t i = 0; i < inAnimation.channels_count; i++)
                 {
                     const tg3_animation_channel& channel = inAnimation.channels[i];
+
                     if (channel.target.node < 0 ||
                         static_cast<std::uint32_t>(channel.target.node) >= model.nodes_count || channel.sampler < 0 ||
                         static_cast<std::uint32_t>(channel.sampler) >= inAnimation.samplers_count)
@@ -51,6 +54,7 @@ namespace Chicane
 
                     const tg3_animation_sampler& sampler = inAnimation.samplers[channel.sampler];
                     NodeCurves&                  node    = curves[channel.target.node];
+
                     if (equals(channel.target.path, "translation"))
                     {
                         node.translation = readCurve(inDocument, sampler, ChannelPath::Translation);
@@ -86,9 +90,11 @@ namespace Chicane
                 {
                     const Transform    rest = convertTransform(model.nodes[nodeIndex]);
                     std::vector<float> times;
+
                     collectTimes(nodeCurves.translation, times);
                     collectTimes(nodeCurves.rotation, times);
                     collectTimes(nodeCurves.scale, times);
+
                     if (times.empty())
                     {
                         continue;
@@ -107,6 +113,7 @@ namespace Chicane
                         AnimationKeyframe keyframe;
                         keyframe.time   = Time::sFromSeconds(time);
                         keyframe.easing = bIsStep ? "Step" : "";
+
                         keyframe.transform.setTranslation(
                             sampleVector(nodeCurves.translation, rest.getTranslation(), time)
                         );
@@ -141,6 +148,7 @@ namespace Chicane
                 const tg3_model& model = document.get();
 
                 std::vector<String> names;
+
                 names.reserve(model.animations_count);
 
                 for (std::uint32_t i = 0; i < model.animations_count; i++)
@@ -155,6 +163,7 @@ namespace Chicane
             {
                 const Document       document(inFilepath);
                 const tg3_animation* animation = findAnimation(document.get(), inId);
+
                 if (!animation)
                 {
                     throw std::runtime_error(
@@ -169,6 +178,7 @@ namespace Chicane
             {
                 const Document   document(inFilepath);
                 const tg3_model& model = document.get();
+
                 if (inIndex >= model.animations_count)
                 {
                     throw std::runtime_error(

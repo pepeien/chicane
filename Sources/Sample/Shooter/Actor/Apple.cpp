@@ -26,6 +26,7 @@ Apple::Apple()
 void Apple::onLoad()
 {
     m_meshComponent = getScene()->createComponent<Chicane::CMesh>();
+
     m_meshComponent->setOrigin(Chicane::ObjectOrigin::Native);
     m_meshComponent->setId("Mesh");
     m_meshComponent->attachTo(this);
@@ -33,6 +34,7 @@ void Apple::onLoad()
     m_meshComponent->activate();
 
     m_physics = getScene()->createComponent<Chicane::CPhysics>();
+
     m_physics->setOrigin(Chicane::ObjectOrigin::Native);
     m_physics->setId("Physics");
     m_physics->attachTo(this);

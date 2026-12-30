@@ -14,6 +14,7 @@ void Telemetry::onTick(float inDeltaTime)
     Chicane::Grid::Container::onTick(inDeltaTime);
 
     telemetry = nullptr;
+
     if (Chicane::Grid::View* view = Chicane::Grid::asView(this))
     {
         if (Chicane::Instance* instance = view->getInstance())

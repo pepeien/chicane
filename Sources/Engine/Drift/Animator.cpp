@@ -96,6 +96,7 @@ namespace Chicane
             }
 
             Tween tween;
+
             tween.setFrom(inFrom);
             tween.setTo(inTo);
             tween.setDuration(inDuration);
@@ -137,6 +138,7 @@ namespace Chicane
         void Animator::play(const String& inName, const Clip& inClip)
         {
             Player player;
+
             player.setClip(inClip);
             player.reset();
             player.play();

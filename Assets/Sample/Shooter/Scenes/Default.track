@@ -15,6 +15,7 @@
             />
         </CCamera>
         <CMesh id="Body" mesh="Assets/Sample/Shooter/Meshes/Character/Body.bmsh"/>
+        <CSound id="Hit" sound="Assets/Sample/Shooter/Sounds/Hit.bsnd"/>
         <CSound id="Victory" sound="Assets/Sample/Shooter/Sounds/Victory.bsnd"/>
     </Character>
     <ACamera id="Left" absoluteTranslation="-150,-150,100"/>

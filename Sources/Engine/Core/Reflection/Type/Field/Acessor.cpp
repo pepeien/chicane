@@ -79,6 +79,7 @@ namespace Chicane
         if (bNeedsDeref)
         {
             const void* pointee = *reinterpret_cast<const void* const*>(base);
+
             if (!pointee)
             {
                 return nullptr;
@@ -102,6 +103,7 @@ namespace Chicane
         if (bNeedsDeref)
         {
             void* pointee = *reinterpret_cast<void**>(base);
+
             if (!pointee)
             {
                 return nullptr;
@@ -131,6 +133,7 @@ namespace Chicane
         }
 
         const void* container = containerPtr(inInstance);
+
         if (!container)
         {
             return 0;
@@ -147,18 +150,21 @@ namespace Chicane
         }
 
         const void* container = containerPtr(inInstance);
+
         if (!container)
         {
             return {};
         }
 
         const void* element = iterable.atFunction(container, inIndex);
+
         if (!element)
         {
             return {};
         }
 
         std::size_t elementSize = iterable.elementSize;
+
         if (elementSize == 0 && elementIndex.has_value())
         {
             if (const ReflectionTypeInfo* elementType = ReflectionTypeRegistry::sInstance().find(elementIndex.value()))
@@ -215,6 +221,7 @@ namespace Chicane
             const std::size_t count = getSize(inInstance);
 
             String result = "[";
+
             for (std::size_t i = 0; i < count; i++)
             {
                 if (i > 0)
@@ -231,9 +238,11 @@ namespace Chicane
         }
 
         const ReflectionEnumInfo* enumeration = ReflectionEnumRegistry::sInstance().find(typeName);
+
         if (!enumeration)
         {
             const std::size_t split = typeName.lastOf(':');
+
             if (split != String::npos)
             {
                 enumeration = ReflectionEnumRegistry::sInstance().find(typeName.substr(split + 1));
@@ -244,20 +253,24 @@ namespace Chicane
         {
             const char* address = this->address(inInstance);
             int         value   = 0;
+
             if (address)
             {
                 switch (size)
                 {
                 case 1:
                     value = static_cast<int>(*reinterpret_cast<const std::uint8_t*>(address));
+
                     break;
 
                 case 2:
                     value = static_cast<int>(*reinterpret_cast<const std::uint16_t*>(address));
+
                     break;
 
                 case 4:
                     value = *reinterpret_cast<const int*>(address);
+
                     break;
 
                 default:
@@ -273,6 +286,7 @@ namespace Chicane
                 }
 
                 const std::size_t split = enumerator.name.lastOf(':');
+
                 if (split == String::npos)
                 {
                     return enumerator.name;
@@ -304,6 +318,7 @@ namespace Chicane
                 if (type->stringifier && type->size == size)
                 {
                     const char* field = address(inInstance);
+
                     if (field)
                     {
                         return type->stringifier(field);

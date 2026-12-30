@@ -47,6 +47,7 @@ namespace Chicane
             std::error_code                       error;
             const std::filesystem::file_time_type time =
                 std::filesystem::last_write_time(inFilePath.toStandard(), error);
+
             if (error)
             {
                 return {};
@@ -65,13 +66,16 @@ namespace Chicane
             for (const auto& entry : inModels)
             {
                 const ModelParsed& data = entry.second;
+
                 if (data.vertices.empty())
                 {
                     continue;
                 }
 
                 const Vertex::Index base = static_cast<Vertex::Index>(outVertices.size());
+
                 outVertices.reserve(outVertices.size() + data.vertices.size());
+
                 for (const Vertex& vertex : data.vertices)
                 {
                     Vertex copy   = vertex;
@@ -106,6 +110,7 @@ namespace Chicane
             try
             {
                 const Texture texture(inFilePath);
+
                 if (Image::Instance image = texture.getData().lock())
                 {
                     if (image->getPixels() != nullptr || image->getFloatPixels() != nullptr)
@@ -115,6 +120,7 @@ namespace Chicane
                 }
 
                 const std::shared_ptr<ImageMipChain> chain = texture.getMipChain(0);
+
                 if (chain)
                 {
                     if (Image::Instance image = chain->decode(0))
@@ -139,6 +145,7 @@ namespace Chicane
             try
             {
                 const Material material(inMaterial.getSource());
+
                 if (!material.hasTexture(TextureMaterial::Albedo))
                 {
                     return nullptr;
@@ -155,6 +162,7 @@ namespace Chicane
         static void orientTexturePreview(AssetPreview& inPreview)
         {
             const Image::Instance source = inPreview.image;
+
             if (!source || source->getPixels() == nullptr || source->getWidth() <= 0 || source->getHeight() <= 0)
             {
                 return;
@@ -166,6 +174,7 @@ namespace Chicane
                 static_cast<std::size_t>(width) * static_cast<std::size_t>(height) *
                 static_cast<std::size_t>(AssetPreview::CHANNELS)
             );
+
             source->blit(pixels.data(), width, height);
 
             inPreview.image =
@@ -187,6 +196,7 @@ namespace Chicane
                 {
                     preview->path = inFilePath;
                     preview->type = AssetType::Texture;
+
                     orientTexturePreview(*preview);
 
                     return preview;
@@ -195,18 +205,21 @@ namespace Chicane
 
             const Texture    texture(inFilePath);
             Image::Reference data = texture.getData();
+
             if (data.expired())
             {
                 return nullptr;
             }
 
             const Image::Instance image = data.lock();
+
             if (!image)
             {
                 return nullptr;
             }
 
             std::unique_ptr<AssetPreview> preview = AssetPreview::sCreate(inFilePath, AssetType::Texture, *image);
+
             if (preview)
             {
                 orientTexturePreview(*preview);
@@ -237,12 +250,14 @@ namespace Chicane
 
             const Material  material(inFilePath);
             Image::Instance image = nullptr;
+
             if (material.hasTexture(TextureMaterial::Albedo))
             {
                 image = loadTextureImage(material.getTexture(TextureMaterial::Albedo).getSource());
             }
 
             FileSystem::Path modelPath = "Assets/Engine/Models/ShaderBall.bmdl";
+
             if (!FileSystem::exists(modelPath))
             {
                 modelPath = Model::SPHERE_SOURCE;
@@ -252,16 +267,20 @@ namespace Chicane
             {
                 const Model           model(modelPath);
                 const ModelParsedMap& models = model.getData();
+
                 if (!models.empty())
                 {
                     Vertex::List    vertices = {};
                     Vertex::Indices indices  = {};
+
                     appendGeometry(models, vertices, indices);
 
                     std::vector<Image::Instance> faces = {};
+
                     if (FileSystem::exists(Sky::PREVIEW_SOURCE))
                     {
                         const Sky sky(Sky::PREVIEW_SOURCE);
+
                         for (const AssetReference& texture : sky.getTextures())
                         {
                             if (Image::Instance face = loadTextureImage(texture.getSource()))
@@ -273,6 +292,7 @@ namespace Chicane
 
                     std::unique_ptr<AssetPreview> preview =
                         AssetPreview::sCreateFromGeometry(inFilePath, vertices, indices, image, faces);
+
                     if (preview)
                     {
                         preview->type = AssetType::Material;
@@ -288,6 +308,7 @@ namespace Chicane
             }
 
             std::unique_ptr<AssetPreview> preview = AssetPreview::sCreate(inFilePath, AssetType::Material, *image);
+
             if (preview)
             {
                 orientTexturePreview(*preview);
@@ -324,6 +345,7 @@ namespace Chicane
                 }
 
                 const Mesh mesh(inFilePath);
+
                 if (mesh.getGroups().empty())
                 {
                     return nullptr;
@@ -334,6 +356,7 @@ namespace Chicane
                 for (const MeshGroup& group : mesh.getGroups())
                 {
                     const FileSystem::Path modelPath = group.getModel().getSource();
+
                     if (!FileSystem::exists(modelPath))
                     {
                         continue;
@@ -341,12 +364,14 @@ namespace Chicane
 
                     const Model           model(modelPath);
                     const ModelParsedMap& models = model.getData();
+
                     if (models.empty())
                     {
                         continue;
                     }
 
                     auto found = models.find(group.getModel().getReference());
+
                     if (found == models.end())
                     {
                         found = models.begin();
@@ -356,7 +381,9 @@ namespace Chicane
                     selected[found->first]  = found->second;
 
                     PreviewGeometryBatch batch;
+
                     appendGeometry(selected, batch.vertices, batch.indices, group.getModelMatrix());
+
                     if (batch.vertices.empty())
                     {
                         continue;
@@ -393,10 +420,12 @@ namespace Chicane
                 const Model     model(inFilePath);
                 Vertex::List    vertices = {};
                 Vertex::Indices indices  = {};
+
                 appendGeometry(model.getData(), vertices, indices);
 
                 std::unique_ptr<AssetPreview> preview =
                     AssetPreview::sCreateFromGeometry(inFilePath, vertices, indices);
+
                 if (preview)
                 {
                     preview->type = AssetType::Model;
@@ -447,6 +476,7 @@ namespace Chicane
                 const Font        font(inFilePath);
                 const FontFamily& family = font.getData();
                 String            label  = family.getFamily();
+
                 if (label.isEmpty())
                 {
                     label = family.getName();
@@ -482,6 +512,7 @@ namespace Chicane
                 Vertex::List     vertices  = {};
                 Vertex::Indices  indices   = {};
                 FileSystem::Path modelPath = sky.getModel().getSource();
+
                 if (modelPath.isEmpty() || !FileSystem::exists(modelPath))
                 {
                     modelPath = sky.getKind() == SkyKind::Panorama ? Sky::DOME_SOURCE : Sky::BOX_SOURCE;
@@ -491,9 +522,11 @@ namespace Chicane
                 {
                     const Model           model(modelPath);
                     const ModelParsedMap& models = model.getData();
+
                     if (!models.empty())
                     {
                         auto found = models.find(sky.getModel().getReference());
+
                         if (found == models.end())
                         {
                             found = models.begin();
@@ -501,11 +534,13 @@ namespace Chicane
 
                         ModelParsedMap selected = {};
                         selected[found->first]  = found->second;
+
                         appendGeometry(selected, vertices, indices);
                     }
                 }
 
                 std::vector<Image::Instance> faces = {};
+
                 for (const AssetReference& texture : sky.getTextures())
                 {
                     if (Image::Instance image = loadTextureImage(texture.getSource()))
@@ -516,6 +551,7 @@ namespace Chicane
 
                 std::unique_ptr<AssetPreview> preview =
                     AssetPreview::sCreateFromSky(inFilePath, vertices, indices, faces);
+
                 if (preview)
                 {
                     preview->type = AssetType::Sky;

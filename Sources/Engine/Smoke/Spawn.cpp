@@ -56,10 +56,12 @@ namespace Chicane
             m_tag  = getSource().getName();
             shape  = getString(SHAPE_ATTRIBUTE_NAME, shape);
             anchor = getString(ANCHOR_ATTRIBUTE_NAME, anchor);
+
             if (hasAttribute(ORIGIN_ATTRIBUTE_NAME))
             {
                 anchor = getString(ORIGIN_ATTRIBUTE_NAME, anchor);
             }
+
             rate     = getFloat(RATE_ATTRIBUTE_NAME, rate);
             burst    = getUint(BURST_ATTRIBUTE_NAME, burst);
             lifetime = parseRange(getAttribute(LIFETIME_ATTRIBUTE_NAME), lifetime);
@@ -72,6 +74,7 @@ namespace Chicane
             colorEnd = getColor(COLOR_END_ATTRIBUTE_NAME, colorEnd);
 
             const String blend = getString(BLEND_ATTRIBUTE_NAME, "");
+
             if (!blend.isEmpty())
             {
                 additive = blend.equals(BLEND_TYPE_ADDITIVE, BLEND_TYPE_ADD, BLEND_TYPE_ADDITIVE_LOWER)
@@ -83,6 +86,7 @@ namespace Chicane
         void Spawn::emit(Particle::List& outParticles, const PlayInfo& inPlay, std::uint32_t inCount)
         {
             Vec3 origin = inPlay.origin;
+
             if (!inPlay.bHasBeam)
             {
                 origin = inPlay.transform.getTranslation();
@@ -100,10 +104,12 @@ namespace Chicane
 
             Vec3  beam       = Vec3::sZero();
             float beamLength = 0.0f;
+
             if (inPlay.bHasBeam)
             {
                 beam       = inPlay.destination - inPlay.origin;
                 beamLength = std::sqrt(beam.x * beam.x + beam.y * beam.y + beam.z * beam.z);
+
                 if (beamLength > LENGTH_MIN_VALUE)
                 {
                     beam = Vec3(beam.x / beamLength, beam.y / beamLength, beam.z / beamLength);
@@ -158,10 +164,12 @@ namespace Chicane
                     offset            = Vec3::sZero();
                     const float angle = randomFloat(spread.from, spread.to) * Math::DEG_TO_RAD;
                     Vec3        dir   = beam;
+
                     if (angle > 0.0f)
                     {
                         dir = (beam + randomDirection() * std::sin(angle)).normalize();
                     }
+
                     particle.velocity = dir * randomFloat(speed.from, speed.to);
                 }
 
@@ -170,6 +178,7 @@ namespace Chicane
                 if (particle.velocity.x == 0.0f && particle.velocity.y == 0.0f && particle.velocity.z == 0.0f)
                 {
                     const float magnitude = randomFloat(speed.from, speed.to);
+
                     if (magnitude > 0.0f)
                     {
                         particle.velocity = randomDirection() * magnitude;

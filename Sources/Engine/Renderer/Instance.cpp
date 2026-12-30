@@ -79,6 +79,7 @@ namespace Chicane
             std::uint32_t              width  = 0;
             std::uint32_t              height = 0;
             std::vector<unsigned char> rgba;
+
             if (!m_backend->captureScreen(width, height, rgba) || width == 0 || height == 0 || rgba.empty())
             {
                 return nullptr;
@@ -94,6 +95,7 @@ namespace Chicane
             if (inSubmit.scene)
             {
                 const std::vector<ViewTargetCommand> emptyViews;
+
                 submitScene(*inSubmit.scene, inSubmit.views ? *inSubmit.views : emptyViews);
             }
 
@@ -162,6 +164,7 @@ namespace Chicane
             syncDirtyResources();
 
             Frame& currentFrame = getCurrentFrame();
+
             currentFrame.setFeature(getFeature());
             currentFrame.setup(m_draw.polyResources);
             currentFrame.setup(m_draw.skyResource);
@@ -199,10 +202,12 @@ namespace Chicane
             }
 
             currentFrame.reset();
+
             for (InstanceViewTarget& target : m_frames.viewTargets)
             {
                 target.frame.reset();
             }
+
             m_frames.viewTargets.clear();
             resetResources();
             Debug::prune(true);
@@ -223,6 +228,7 @@ namespace Chicane
             }
 
             m_backend->registerViewTarget(inName);
+
             if (findTexture(inName) > Draw::InvalidId)
             {
                 return;
@@ -358,6 +364,7 @@ namespace Chicane
             for (const Draw::Reference& texture : inData.textures)
             {
                 const DrawTexture& draw = m_draw.textureResources.getDraw(texture);
+
                 if (!hasSkySample(draw.getSampleImage()))
                 {
                     return Draw::InvalidId;
@@ -374,11 +381,13 @@ namespace Chicane
             }
 
             const Draw::Id existing = findSky(inData.reference);
+
             if (existing != Draw::InvalidId)
             {
                 const DrawSky& current = m_draw.skyResource.getDraw();
                 bool           bIsSame = current.kind == sky.kind && current.model.id == sky.model.id &&
                                current.textures.size() == sky.textures.size();
+
                 if (bIsSame)
                 {
                     for (std::size_t index = 0; index < current.textures.size(); index++)
@@ -592,7 +601,6 @@ namespace Chicane
             if (m_draw.textureResources.isDirty())
             {
                 m_backend->onLoad(m_draw.textureResources);
-
                 m_draw.textureResources.markAsClean();
             }
 
@@ -630,6 +638,7 @@ namespace Chicane
         Draw::Id Instance::resolvePolyId(const Draw::Reference& inReference)
         {
             Draw::Id id = findPoly(DrawPolyType::e3D, inReference);
+
             if (id > Draw::InvalidId)
             {
                 return id;
@@ -648,6 +657,7 @@ namespace Chicane
             if (!inReference.isEmpty())
             {
                 const Draw::Id id = findTexture(inReference);
+
                 if (id > Draw::InvalidId)
                 {
                     return id;
@@ -674,13 +684,15 @@ namespace Chicane
 
             const Draw::Id opacityId = outInstance.textures[static_cast<std::uint8_t>(TextureMaterial::Opacity)];
             const Draw::Id albedoId  = outInstance.textures[static_cast<std::uint8_t>(TextureMaterial::Albedo)];
+
             if (opacityId > Draw::InvalidId)
             {
                 const DrawTexture& texture = m_draw.textureResources.getDraw(opacityId);
                 bTextureOpaque             = texture.has(DrawTextureFlags::OpaqueMask);
                 bTextureTranslucent        = texture.has(DrawTextureFlags::TranslucentMask);
             }
-            else if (albedoId > Draw::InvalidId)
+
+            if (!(opacityId > Draw::InvalidId) && albedoId > Draw::InvalidId)
             {
                 const DrawTexture& texture = m_draw.textureResources.getDraw(albedoId);
                 bTextureOpaque             = texture.has(DrawTextureFlags::OpaqueAlpha);
@@ -689,10 +701,12 @@ namespace Chicane
 
             const bool bTranslucent = bVertexTranslucent || bTextureTranslucent;
             const bool bOpaque      = bVertexOpaque && bTextureOpaque;
+
             if (bTranslucent)
             {
                 outInstance.flags |= DrawPoly3DFlag::Translucent;
             }
+
             if (bTranslucent && bOpaque)
             {
                 outInstance.flags |= DrawPoly3DFlag::Mixed;
@@ -711,6 +725,7 @@ namespace Chicane
                 CH_TRACER_SCOPE_SLICE("Renderer", "Instance", "ViewTargets");
 
                 clearViewTargets();
+
                 for (const ViewTargetCommand& draw : inViews)
                 {
                     if (draw.width == 0 || draw.height == 0)
@@ -721,6 +736,7 @@ namespace Chicane
                     useViewTarget(draw.name);
 
                     Frame frame;
+
                     frame.useCamera(draw.command.camera);
                     frame.addLight(draw.command.lights);
                     frame.drawParticles(draw.command.particles);
@@ -728,10 +744,12 @@ namespace Chicane
                     for (const DrawPoly3DCommandMesh& mesh : draw.command.meshes)
                     {
                         DrawPoly3DInstance instance = mesh.instance;
+
                         if (!hasFeature(RendererFeature::Light))
                         {
                             instance.flags &= ~DrawPoly3DFlag::Lit;
                         }
+
                         for (std::uint8_t slot = 0; slot < TEXTURE_MATERIAL_COUNT; slot++)
                         {
                             instance.textures[slot] = resolveTextureId(
@@ -741,6 +759,7 @@ namespace Chicane
                         }
 
                         const Draw::Id polyId = resolvePolyId(mesh.model);
+
                         classifySceneInstance(instance, polyId);
                         frame.draw(polyId, instance);
                     }
@@ -749,6 +768,7 @@ namespace Chicane
                     {
                         DrawPoly3DInstance instance = poly.instance;
                         const Draw::Id     polyId   = loadPoly(DrawPolyType::e3D, poly.data);
+
                         classifySceneInstance(instance, polyId);
                         frame.draw(polyId, instance);
                     }
@@ -756,6 +776,7 @@ namespace Chicane
                     if (hasFeature(RendererFeature::Traces))
                     {
                         Vertex::List traces = Debug::getVertices();
+
                         if (!traces.empty())
                         {
                             DrawPoly3DCommandPoly poly;
@@ -764,6 +785,7 @@ namespace Chicane
                             poly.data.vertices    = std::move(traces);
                             poly.instance.flags   = DrawPoly3DFlag::None;
                             const Draw::Id polyId = loadPoly(DrawPolyType::e3D, poly.data);
+
                             classifySceneInstance(poly.instance, polyId);
                             frame.draw(polyId, poly.instance);
                         }
@@ -781,10 +803,12 @@ namespace Chicane
             for (const DrawPoly3DCommandMesh& mesh : inCommand.meshes)
             {
                 DrawPoly3DInstance instance = mesh.instance;
+
                 if (!hasFeature(RendererFeature::Light))
                 {
                     instance.flags &= ~DrawPoly3DFlag::Lit;
                 }
+
                 for (std::uint8_t slot = 0; slot < TEXTURE_MATERIAL_COUNT; slot++)
                 {
                     instance.textures[slot] = resolveTextureId(
@@ -794,6 +818,7 @@ namespace Chicane
                 }
 
                 const Draw::Id polyId = resolvePolyId(mesh.model);
+
                 classifySceneInstance(instance, polyId);
                 drawPoly(polyId, instance);
             }
@@ -802,6 +827,7 @@ namespace Chicane
             {
                 DrawPoly3DInstance instance = poly.instance;
                 const Draw::Id     polyId   = loadPoly(DrawPolyType::e3D, poly.data);
+
                 classifySceneInstance(instance, polyId);
                 drawPoly(polyId, instance);
             }
@@ -812,6 +838,7 @@ namespace Chicane
             }
 
             Vertex::List traces = Debug::getVertices();
+
             if (traces.empty())
             {
                 return;
@@ -823,6 +850,7 @@ namespace Chicane
             poly.data.vertices    = std::move(traces);
             poly.instance.flags   = DrawPoly3DFlag::None;
             const Draw::Id polyId = loadPoly(DrawPolyType::e3D, poly.data);
+
             classifySceneInstance(poly.instance, polyId);
             drawPoly(polyId, poly.instance);
         }

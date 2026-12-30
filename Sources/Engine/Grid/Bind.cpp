@@ -15,7 +15,8 @@ namespace Chicane
         static bool isTruthy(const String& inValue)
         {
             const String value = inValue.trim().toLower();
-            if (value.isEmpty() || value.equals("false", "0", "none", "null"))
+
+            if (value.isEmpty() || value.equals("false", "0", Size::NONE_KEYWORD, "null"))
             {
                 return false;
             }
@@ -27,24 +28,29 @@ namespace Chicane
         {
             const std::string& source = inSource.toStandard();
             std::string        result;
+
             result.reserve(source.size());
 
             std::size_t cursor = 0;
             while (cursor < source.size())
             {
                 const std::size_t open = source.find("{{", cursor);
+
                 if (open == std::string::npos)
                 {
                     result.append(source, cursor, std::string::npos);
+
                     break;
                 }
 
                 result.append(source, cursor, open - cursor);
 
                 const std::size_t close = source.find("}}", open + 2);
+
                 if (close == std::string::npos)
                 {
                     result.append(source, open, std::string::npos);
+
                     break;
                 }
 
@@ -69,12 +75,14 @@ namespace Chicane
         static ReflectionFieldAccessor hostCollection(const Document& inDocument, const String& inKey)
         {
             const ReflectionTypeInfo* type = hostType(inDocument);
+
             if (!type)
             {
                 return {};
             }
 
             const ReflectionFieldAccessor accessor = type->resolve(inKey);
+
             if (!accessor.isValid() || !accessor.bIsIterable)
             {
                 return {};
@@ -92,6 +100,7 @@ namespace Chicane
         static HostList findCollection(const Document& inDocument, const String& inKey)
         {
             const ReflectionFieldAccessor accessor = hostCollection(inDocument, inKey);
+
             if (!accessor.isValid())
             {
                 return {};
@@ -100,6 +109,7 @@ namespace Chicane
             HostList list;
             list.accessor = accessor;
             list.instance = inDocument.hostInstance;
+
             return list;
         }
 
@@ -116,6 +126,7 @@ namespace Chicane
             bool                          bChanged = false;
             String&                       local    = outDocument.locals[inId][inVariable];
             const String                  next     = element.toString(inOwner);
+
             if (!(local == next))
             {
                 local    = next;
@@ -128,15 +139,18 @@ namespace Chicane
             }
 
             const ReflectionTypeInfo* type = ReflectionTypeRegistry::sInstance().find(element.typeIndex.value());
+
             if (!type)
             {
                 return bChanged;
             }
 
             const void* instance = element.boundInstance != nullptr ? element.boundInstance : inOwner;
+
             for (const ReflectionFieldInfo& field : type->fields)
             {
                 const ReflectionFieldAccessor accessor = type->resolve(field.getName());
+
                 if (!accessor.isValid())
                 {
                     continue;
@@ -144,6 +158,7 @@ namespace Chicane
 
                 String&      slot     = outDocument.locals[inId][field.getName()];
                 const String fieldVal = accessor.toString(instance);
+
                 if (!(slot == fieldVal))
                 {
                     slot     = fieldVal;
@@ -157,6 +172,7 @@ namespace Chicane
         static void syncRepeat(Document& outDocument, Frame& outFrame, NodeId inId)
         {
             auto found = outDocument.repeats.find(inId);
+
             if (found == outDocument.repeats.end())
             {
                 return;
@@ -177,15 +193,19 @@ namespace Chicane
             while (repeat.instances.size() > count)
             {
                 const NodeId instance = repeat.instances.back();
+
                 repeat.instances.pop_back();
                 outDocument.destroyTree(outFrame, instance);
+
                 bStructural = true;
             }
 
             while (repeat.instances.size() < count)
             {
                 const NodeId instance = instantiate(outDocument, outFrame, repeat.proto, inId, true);
+
                 repeat.instances.push_back(instance);
+
                 bStructural = true;
             }
 
@@ -203,16 +223,19 @@ namespace Chicane
             {
                 const NodeId instance = repeat.instances[index];
                 bool         bChanged = false;
+
                 if (list)
                 {
                     String& local = outDocument.locals[instance][repeat.variable];
+
                     if (!(local == list->at(index)))
                     {
                         local    = list->at(index);
                         bChanged = true;
                     }
                 }
-                else if (hostList.accessor.isValid())
+
+                if (!list && hostList.accessor.isValid())
                 {
                     bChanged = bindHostElement(
                         outDocument,
@@ -223,20 +246,24 @@ namespace Chicane
                         index
                     );
                 }
-                else
+
+                if (!list && !hostList.accessor.isValid())
                 {
                     const Log::Entry& entry = logs[index];
                     auto&             local = outDocument.locals[instance];
+
                     if (!(local["text"] == entry.text))
                     {
                         local["text"] = entry.text;
                         bChanged      = true;
                     }
+
                     if (!(local["color"] == entry.color))
                     {
                         local["color"] = entry.color;
                         bChanged       = true;
                     }
+
                     local[repeat.variable] = entry.text;
                 }
 
@@ -250,30 +277,35 @@ namespace Chicane
         static void refreshVisible(Document& outDocument, Frame& outFrame, NodeId inId)
         {
             bool bVisible = true;
+
             if (!outDocument.dirIf[inId].isEmpty())
             {
                 bVisible = isTruthy(resolve(outDocument, outFrame, inId, outDocument.dirIf[inId]));
             }
 
             const String isOpen = outDocument.attr(inId, outDocument.isOpenKey);
+
             if (!isOpen.isEmpty() && !isTruthy(isOpen))
             {
                 bVisible = false;
             }
 
             const std::uint8_t next = bVisible ? 1 : 0;
+
             if (outFrame.visible[inId] == next)
             {
                 return;
             }
 
             outFrame.visible[inId] = next;
+
             outFrame.mark(inId, DirtyBit::Layout | DirtyBit::Paint);
         }
 
         static String watchExpr(const String& inSource)
         {
             const String value = inSource.trim();
+
             if (value.startsWith(REFERENCE_OPENING) && value.endsWith(REFERENCE_CLOSING))
             {
                 return value.getBetween(REFERENCE_OPENING, REFERENCE_CLOSING).trim();
@@ -285,33 +317,39 @@ namespace Chicane
         static bool unpackHostObject(Document& outDocument, NodeId inId, const String& inExpr)
         {
             const ReflectionTypeInfo* type = hostType(outDocument);
+
             if (!type || !outDocument.hostInstance || inExpr.isEmpty() || inExpr.contains("("))
             {
                 return false;
             }
 
             const ReflectionFieldAccessor object = type->resolve(inExpr);
+
             if (!object.isValid() || !object.typeIndex.has_value())
             {
                 return false;
             }
 
             const ReflectionTypeInfo* nested = ReflectionTypeRegistry::sInstance().find(object.typeIndex.value());
+
             if (!nested || nested->fields.empty())
             {
                 return false;
             }
 
             const void* instance = object.address(outDocument.hostInstance);
+
             if (!instance)
             {
                 return false;
             }
 
             bool bChanged = false;
+
             for (const ReflectionFieldInfo& field : nested->fields)
             {
                 const ReflectionFieldAccessor leaf = nested->resolve(field.getName());
+
                 if (!leaf.isValid())
                 {
                     continue;
@@ -319,6 +357,7 @@ namespace Chicane
 
                 String&      slot = outDocument.locals[inId][field.getName()];
                 const String next = leaf.toString(instance);
+
                 if (!(slot == next))
                 {
                     slot     = next;
@@ -341,7 +380,9 @@ namespace Chicane
                 }
 
                 outDocument.boundText[inId] = next;
+
                 outFrame.mark(inId, DirtyBit::Paint | DirtyBit::Layout);
+
                 return;
 
             case WatchSlot::Class:
@@ -352,6 +393,7 @@ namespace Chicane
 
                 outDocument.setAttr(inId, outDocument.classKey, next, false);
                 outFrame.mark(inId, DirtyBit::Style);
+
                 return;
 
             case WatchSlot::Attr: {
@@ -366,36 +408,43 @@ namespace Chicane
                 }
 
                 outDocument.setAttr(inId, inWatch.key, next, false);
+
                 if (inWatch.key == outDocument.classKey)
                 {
                     outFrame.mark(inId, DirtyBit::Style);
                 }
-                else if (inWatch.key == outDocument.idKey || inWatch.key == outDocument.styleKey)
+
+                if (inWatch.key == outDocument.idKey || inWatch.key == outDocument.styleKey)
                 {
                     outFrame.mark(inId, DirtyBit::Style);
                 }
-                else if (inWatch.key == outDocument.isOpenKey)
+
+                if (inWatch.key == outDocument.isOpenKey)
                 {
                     seedWindowLocals(outDocument, inId);
                     refreshVisible(outDocument, outFrame, inId);
                 }
 
                 const String attrName = outDocument.keyName(inWatch.key);
+
                 if (attrName.equals("source", "name", "title"))
                 {
                     seedWindowLocals(outDocument, inId);
                     graftIcon(outDocument, outFrame, inId);
                     outFrame.mark(inId, DirtyBit::Style | DirtyBit::Layout | DirtyBit::Paint);
                 }
+
                 return;
             }
 
             case WatchSlot::If:
                 refreshVisible(outDocument, outFrame, inId);
+
                 return;
 
             case WatchSlot::For:
                 syncRepeat(outDocument, outFrame, inId);
+
                 return;
             }
         }
@@ -410,6 +459,7 @@ namespace Chicane
                 }
 
                 bool bVis = !outDocument.dirIf[id].isEmpty() || !outDocument.attr(id, outDocument.isOpenKey).isEmpty();
+
                 for (const Watch& watch : outDocument.watches[id])
                 {
                     applyWatch(outDocument, outFrame, id, watch);
@@ -427,6 +477,7 @@ namespace Chicane
             seedWindowLocals(outDocument, inId);
             graftIcon(outDocument, outFrame, inId);
             refreshVisible(outDocument, outFrame, inId);
+
             if (outDocument.kind[inId] == Kind::Pool && outFrame.visible[inId] != 0)
             {
                 syncRepeat(outDocument, outFrame, inId);
@@ -441,6 +492,7 @@ namespace Chicane
             }
 
             const Dirty flags = outFrame.dirty[inId];
+
             if ((flags & (DirtyBit::Bind | DirtyBit::BindDesc)) == 0)
             {
                 return;
@@ -455,7 +507,9 @@ namespace Chicane
             while (child != InvalidNode)
             {
                 const NodeId next = outFrame.nextSibling[child];
+
                 walkBind(outDocument, outFrame, child);
+
                 child = next;
             }
 
@@ -471,6 +525,7 @@ namespace Chicane
 
             bindWatches(outDocument, outFrame);
             walkBind(outDocument, outFrame, inRoot);
+
             if (!outDocument.repeats.empty())
             {
                 bindWatches(outDocument, outFrame);

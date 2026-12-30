@@ -34,6 +34,7 @@ namespace Chicane
             setAttribute(KIND_ATTRIBUTE_NAME, toString(m_kind));
 
             XmlNode leftover = getXML().getChild("Kind");
+
             if (!leftover.empty())
             {
                 getXML().removeChild(leftover);
@@ -77,6 +78,7 @@ namespace Chicane
             XmlNode node = textures.appendChild(Texture::TAG);
 
             AssetReference texture;
+
             texture.setSource(inSource);
             texture.setReference(inReference);
             texture.saveTo(node);
@@ -118,9 +120,11 @@ namespace Chicane
         void Sky::fetchKind()
         {
             String value = String(getAttribute(KIND_ATTRIBUTE_NAME)).trim();
+
             if (value.isEmpty())
             {
                 const XmlNode node = getXML().getChild("Kind");
+
                 if (!node.empty())
                 {
                     value = String(node.getText()).trim();
@@ -159,6 +163,7 @@ namespace Chicane
             for (const XmlNode& node : textures.getChildren(Texture::TAG))
             {
                 AssetReference texture;
+
                 texture.setFrom(node, getFilepath());
 
                 m_textures.push_back(texture);
@@ -168,6 +173,7 @@ namespace Chicane
         void Sky::fetchModel()
         {
             const XmlNode model = getXML().getChild(Model::TAG);
+
             if (!model.empty())
             {
                 m_model.setFrom(model, getFilepath());

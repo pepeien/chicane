@@ -27,26 +27,31 @@ namespace Chicane
             binding.bIsVertex   = true;
             binding.bIsFragment = false;
             layout.bindings.push_back(binding);
+
             binding.binding     = RHI_BINDING_LIGHT;
             binding.type        = RHI::BindingType::StorageBuffer;
             binding.bIsVertex   = true;
             binding.bIsFragment = true;
             layout.bindings.push_back(binding);
+
             binding.binding     = RHI_BINDING_MESH_INSTANCES;
             binding.type        = RHI::BindingType::StorageBuffer;
             binding.bIsVertex   = true;
             binding.bIsFragment = false;
             layout.bindings.push_back(binding);
+
             binding.binding     = RHI_BINDING_SHADOW_MAP;
             binding.type        = RHI::BindingType::SampledImage;
             binding.bIsVertex   = false;
             binding.bIsFragment = true;
             layout.bindings.push_back(binding);
+
             binding.binding     = RHI_BINDING_SKY_MAP;
             binding.type        = RHI::BindingType::SampledImage;
             binding.bIsVertex   = false;
             binding.bIsFragment = true;
             layout.bindings.push_back(binding);
+
             m_layout = device->createBindGroupLayout(layout);
 
             RHI::BindGroupLayoutCreateInfo textures;
@@ -57,6 +62,7 @@ namespace Chicane
             binding.bIsFragment       = true;
             binding.bIsPartiallyBound = true;
             textures.bindings.push_back(binding);
+
             m_textureLayout = device->createBindGroupLayout(textures);
 
             RHI::PipelineCreateInfo desc;
@@ -87,6 +93,7 @@ namespace Chicane
         void LSceneMesh::onDestruction()
         {
             RHI::Device* device = m_backend->getRHIDevice();
+
             if (!device)
             {
                 return;
@@ -96,6 +103,7 @@ namespace Chicane
             {
                 device->destroyBindGroup(group);
             }
+
             device->destroyPipeline(m_pipeline);
             device->destroyPipeline(m_ignoreDepthPipeline);
             device->destroyBindGroupLayout(m_textureLayout);
@@ -160,12 +168,14 @@ namespace Chicane
                 bindMeshPipeline(m_pipeline);
 
                 RHI::MeshPush push;
+
                 if (inFrame.hasOpaqueSceneDraws())
                 {
                     push.transparentPass = 0;
                     rhi->commands->pushConstants(&push, sizeof(push));
                     drawMeshes(inFrame.getOpaqueSceneDraws());
                 }
+
                 if (inFrame.hasTransparentSceneDraws())
                 {
                     push.transparentPass = 1;
@@ -176,12 +186,14 @@ namespace Chicane
                 if (inFrame.hasIgnoreDepthDraws())
                 {
                     bindMeshPipeline(m_ignoreDepthPipeline);
+
                     if (inFrame.hasOpaqueIgnoreDepthDraws())
                     {
                         push.transparentPass = 0;
                         rhi->commands->pushConstants(&push, sizeof(push));
                         drawMeshes(inFrame.getOpaqueIgnoreDepthDraws());
                     }
+
                     if (inFrame.hasTransparentIgnoreDepthDraws())
                     {
                         push.transparentPass = 1;

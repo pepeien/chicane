@@ -41,6 +41,7 @@ namespace Chicane
             createInfo.layers          = 1;
 
             vk::Framebuffer frameBuffer = inCreateInfo.logicalDevice.createFramebuffer(createInfo);
+
             addFramebuffer(inCreateInfo.id, frameBuffer);
         }
 
@@ -129,12 +130,14 @@ namespace Chicane
             if (targetImage.sampler)
             {
                 logicalDevice.destroySampler(targetImage.sampler);
+
                 targetImage.sampler = nullptr;
             }
 
             if (targetImage.view)
             {
                 logicalDevice.destroyImageView(targetImage.view);
+
                 targetImage.view = nullptr;
             }
 
@@ -197,14 +200,17 @@ namespace Chicane
             if (depthImage.view)
             {
                 logicalDevice.destroyImageView(depthImage.view);
+
                 depthImage.view = nullptr;
             }
 
             if (depthImage.sampler)
             {
                 logicalDevice.destroySampler(depthImage.sampler);
+
                 depthImage.sampler = nullptr;
             }
+
             VulkanAllocator::sDestroyImage(depthImage);
         }
 

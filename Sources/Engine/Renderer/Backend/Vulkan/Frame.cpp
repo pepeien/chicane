@@ -14,6 +14,7 @@ namespace Chicane
         void VulkanFrame::wait()
         {
             vk::Result result = logicalDevice.waitForFences(1, &fence, VK_TRUE, UINT64_MAX);
+
             if (result != vk::Result::eSuccess && result != vk::Result::eTimeout)
             {
                 throw std::runtime_error("Error while waiting the fences");
@@ -23,6 +24,7 @@ namespace Chicane
         void VulkanFrame::reset()
         {
             vk::Result result = logicalDevice.resetFences(1, &fence);
+
             if (result != vk::Result::eSuccess)
             {
                 throw std::runtime_error("Error while resetting the fences");
@@ -76,6 +78,7 @@ namespace Chicane
             depthToAttachment.subresourceRange.layerCount     = 1;
 
             std::array<vk::ImageMemoryBarrier, 2> barriers = {targetToColor, depthToAttachment};
+
             commandBuffer.pipelineBarrier(
                 vk::PipelineStageFlagBits::eTopOfPipe,
                 vk::PipelineStageFlagBits::eColorAttachmentOutput | vk::PipelineStageFlagBits::eEarlyFragmentTests |
@@ -117,6 +120,7 @@ namespace Chicane
             swapchainToTransfer.subresourceRange    = range;
 
             std::array<vk::ImageMemoryBarrier, 2> before = {targetToTransfer, swapchainToTransfer};
+
             commandBuffer.pipelineBarrier(
                 vk::PipelineStageFlagBits::eColorAttachmentOutput,
                 vk::PipelineStageFlagBits::eTransfer,
@@ -150,6 +154,7 @@ namespace Chicane
             if (!bShouldPresentToWindow)
             {
                 vk::ClearColorValue clear;
+
                 clear.setFloat32({0.0f, 0.0f, 0.0f, 1.0f});
 
                 commandBuffer
@@ -170,6 +175,7 @@ namespace Chicane
             targetToSample.dstAccessMask          = vk::AccessFlagBits::eShaderRead;
 
             std::array<vk::ImageMemoryBarrier, 2> after = {swapchainToColor, targetToSample};
+
             commandBuffer.pipelineBarrier(
                 vk::PipelineStageFlagBits::eTransfer,
                 vk::PipelineStageFlagBits::eColorAttachmentOutput | vk::PipelineStageFlagBits::eFragmentShader,
@@ -222,13 +228,13 @@ namespace Chicane
                 vk::MemoryPropertyFlagBits::eHostVisible | vk::MemoryPropertyFlagBits::eHostCoherent;
             bufferCreateInfo.size  = sizeof(View);
             bufferCreateInfo.usage = vk::BufferUsageFlagBits::eUniformBuffer;
-
             cameraResource.setup(bufferCreateInfo);
         }
 
         void VulkanFrame::updateCameraData(const View& inData)
         {
             View data = inData;
+
             data.flipY();
             data.depthZeroToOne();
 
@@ -250,7 +256,6 @@ namespace Chicane
                 vk::MemoryPropertyFlagBits::eHostVisible | vk::MemoryPropertyFlagBits::eHostCoherent;
             bufferCreateInfo.size  = sizeof(ShadowLight);
             bufferCreateInfo.usage = vk::BufferUsageFlagBits::eStorageBuffer;
-
             lightResource.setup(bufferCreateInfo);
         }
 
@@ -258,6 +263,7 @@ namespace Chicane
         {
             lightData =
                 Shadow::build(inFrame.getCamera(), inFrame.getLights(), inFrame.hasFeature(RendererFeature::Light));
+
             for (std::uint32_t cascade = 0; cascade < SHADOW_CASCADE_COUNT; cascade++)
             {
                 lightData.projections[cascade][1][1] *= -1.0f;
@@ -286,7 +292,6 @@ namespace Chicane
                 vk::MemoryPropertyFlagBits::eHostVisible | vk::MemoryPropertyFlagBits::eHostCoherent;
             bufferCreateInfo.size  = inBudget;
             bufferCreateInfo.usage = vk::BufferUsageFlagBits::eStorageBuffer;
-
             poly2DResource.setup(bufferCreateInfo);
         }
 
@@ -315,7 +320,6 @@ namespace Chicane
                 vk::MemoryPropertyFlagBits::eHostVisible | vk::MemoryPropertyFlagBits::eHostCoherent;
             bufferCreateInfo.size  = inBudget;
             bufferCreateInfo.usage = vk::BufferUsageFlagBits::eStorageBuffer;
-
             poly3DResource.setup(bufferCreateInfo);
         }
 
@@ -344,7 +348,6 @@ namespace Chicane
                 vk::MemoryPropertyFlagBits::eHostVisible | vk::MemoryPropertyFlagBits::eHostCoherent;
             bufferCreateInfo.size  = inBudget;
             bufferCreateInfo.usage = vk::BufferUsageFlagBits::eStorageBuffer;
-
             particleResource.setup(bufferCreateInfo);
         }
 

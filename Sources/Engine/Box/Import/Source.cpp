@@ -39,6 +39,7 @@ namespace Chicane
         static String sanitizeName(const String& inValue)
         {
             std::string result;
+
             result.reserve(inValue.size());
 
             for (char character : inValue.toStandard())
@@ -69,6 +70,7 @@ namespace Chicane
         static String uniqueName(const String& inName, std::unordered_set<String>& outUsed)
         {
             String name = inName.isEmpty() ? String("Mesh") : inName;
+
             if (outUsed.insert(name).second)
             {
                 return name;
@@ -78,6 +80,7 @@ namespace Chicane
             while (true)
             {
                 const String candidate = String::sSprint("%s_%u", name.toChar(), index);
+
                 if (outUsed.insert(candidate).second)
                 {
                     return candidate;
@@ -90,6 +93,7 @@ namespace Chicane
         static void ensureParent(const FileSystem::Path& inFile)
         {
             const FileSystem::Path parent = inFile.parent();
+
             if (parent.isEmpty() || parent.exists())
             {
                 return;
@@ -117,15 +121,18 @@ namespace Chicane
         )
         {
             const FileSystem::Path output = inDirectory / (inId + getTypeExtension(inType));
+
             ensureParent(output);
 
             T asset(output);
+
             asset.setId(inId);
             asset.setData(inSource);
             asset.saveXML();
 
             ImportResult result;
             result.primary = output;
+
             result.written.push_back(output);
 
             return result;
@@ -134,7 +141,9 @@ namespace Chicane
         static void sGenerateTangents(ModelParsedMap& outGeometry)
         {
             std::vector<ModelParsed*> models;
+
             models.reserve(outGeometry.size());
+
             for (auto& [name, model] : outGeometry)
             {
                 models.push_back(&model);
@@ -151,6 +160,7 @@ namespace Chicane
         )
         {
             ModelGltf::Scene scene = ModelGltf::parseScene(FileSystem::readUnsigned(inSource));
+
             if (scene.geometry.empty())
             {
                 throw std::runtime_error("The glTF/GLB file has no meshes");
@@ -159,21 +169,26 @@ namespace Chicane
             sGenerateTangents(scene.geometry);
 
             const FileSystem::Path modelPath = inDirectory / (inId + getTypeExtension(AssetType::Model));
+
             ensureParent(modelPath);
 
             Model model(modelPath);
+
             model.setId(inId);
             model.setCooked(scene.geometry);
             model.saveXML();
 
             ImportResult result;
+
             result.written.push_back(modelPath);
 
             const TextureGltf::Parsed  textures = TextureGltf::parse(inSource);
             std::vector<ImportTexture> written(textures.images.size());
+
             for (std::size_t index = 0; index < textures.images.size(); index++)
             {
                 const TextureGltf::Entry& image = textures.images[index];
+
                 if (image.data.empty())
                 {
                     continue;
@@ -202,12 +217,14 @@ namespace Chicane
                 [&textures, &written](std::size_t inIndex)
                 {
                     const TextureGltf::Entry& image = textures.images[inIndex];
+
                     if (image.data.empty() || written[inIndex].path.isEmpty())
                     {
                         return;
                     }
 
                     Texture asset(written[inIndex].path);
+
                     asset.setId(written[inIndex].id);
                     asset.setVendor(image.vendor);
                     asset.setData(image.data);
@@ -231,6 +248,7 @@ namespace Chicane
             FileSystem::Path fallbackPath = Texture::DEFAULT_SOURCE;
             String           fallbackId   = Texture::DEFAULT_REFERENCE;
             Image::Instance  fallbackImage;
+
             for (const ImportTexture& texture : written)
             {
                 if (texture.path.isEmpty())
@@ -254,6 +272,7 @@ namespace Chicane
                 ensureParent(path);
 
                 Texture asset(path);
+
                 asset.setId(inId);
                 asset.setVendor(ImageVendor::Png);
                 asset.setData(image.encode());
@@ -261,6 +280,7 @@ namespace Chicane
 
                 fallbackPath = path;
                 fallbackId   = inId;
+
                 if (Image::Instance data = asset.getData().lock())
                 {
                     fallbackImage = data;
@@ -271,12 +291,15 @@ namespace Chicane
 
             const std::vector<String> animationNames = AnimationGltf::list(inSource);
             FileSystem::Path          skeletonPath;
+
             if (SkeletonGltf::hasSkin(inSource) || !animationNames.empty())
             {
                 skeletonPath = inDirectory / (inId + getTypeExtension(AssetType::Skeleton));
+
                 ensureParent(skeletonPath);
 
                 Skeleton asset(skeletonPath);
+
                 asset.setId(inId);
                 asset.setBones(SkeletonGltf::parse(inSource));
                 asset.saveXML();
@@ -284,6 +307,7 @@ namespace Chicane
             }
 
             std::vector<FileSystem::Path> animations;
+
             if (!skeletonPath.isEmpty())
             {
                 Skeleton bones(skeletonPath);
@@ -304,6 +328,7 @@ namespace Chicane
                     }
 
                     AnimationTrack::List tracks;
+
                     for (const AnimationTrack& track : clip.tracks)
                     {
                         if (track.name.isEmpty() || !bones.hasBone(track.name))
@@ -333,6 +358,7 @@ namespace Chicane
                     ensureParent(animPath);
 
                     Animation asset(animPath);
+
                     asset.setId(animId);
                     asset.setSkeleton(skeletonPath);
                     asset.setClip(clip);
@@ -344,9 +370,11 @@ namespace Chicane
             }
 
             const FileSystem::Path meshPath = inDirectory / (inId + getTypeExtension(AssetType::Mesh));
+
             ensureParent(meshPath);
 
             Mesh mesh(meshPath);
+
             mesh.setId(inId);
             mesh.setGroups({});
             mesh.setAnimations({});
@@ -362,6 +390,7 @@ namespace Chicane
                 if (inIndex >= 0)
                 {
                     const auto found = writtenMaterials.find(inIndex);
+
                     if (found != writtenMaterials.end())
                     {
                         return found->second;
@@ -369,16 +398,19 @@ namespace Chicane
                 }
 
                 AssetReference reference;
+
                 reference.setSource(Material::GRAY_SOURCE);
                 reference.setReference(Material::GRAY_REFERENCE);
 
                 if (inIndex >= 0)
                 {
                     const auto materialMaps = textures.materials.find(inIndex);
+
                     if (materialMaps != textures.materials.end())
                     {
                         MaterialTextureMaps maps       = {};
                         bool                bHasAlbedo = false;
+
                         for (const auto& [map, imageIndex] : materialMaps->second)
                         {
                             if (imageIndex < 0 || static_cast<std::size_t>(imageIndex) >= written.size())
@@ -387,15 +419,19 @@ namespace Chicane
                             }
 
                             const ImportTexture& texture = written.at(static_cast<std::size_t>(imageIndex));
+
                             if (texture.path.isEmpty())
                             {
                                 continue;
                             }
 
                             AssetReference textureRef;
+
                             textureRef.setSource(texture.path);
                             textureRef.setReference(texture.id);
+
                             maps[map] = textureRef;
+
                             if (map == TextureMaterial::Albedo)
                             {
                                 bHasAlbedo = true;
@@ -407,14 +443,18 @@ namespace Chicane
                             const String           name = uniqueName("Material", usedMaterials);
                             const FileSystem::Path path =
                                 inDirectory / inId / (name + getTypeExtension(AssetType::Material));
+
                             ensureParent(path);
 
                             Material asset(path);
+
                             asset.setId(name);
+
                             for (const auto& [map, texture] : maps)
                             {
                                 asset.setTexture(map, texture.getSource().toString(), texture.getReference());
                             }
+
                             asset.saveXML();
                             result.written.push_back(path);
 
@@ -435,6 +475,7 @@ namespace Chicane
             for (const ModelGltf::Instance& instance : scene.instances)
             {
                 const auto found = scene.geometry.find(instance.id);
+
                 if (found == scene.geometry.end())
                 {
                     continue;
@@ -446,6 +487,7 @@ namespace Chicane
                                                    : String::sSprint("%s_%s", instance.id.toChar(), instance.bone.toChar());
 
                 MeshGroup group;
+
                 group.setId(uniqueName(groupName, usedGroups));
                 group.setBone(instance.bone);
                 group.setModel(model.getFilepath(), instance.id);
@@ -455,6 +497,7 @@ namespace Chicane
                 if (data.material >= 0)
                 {
                     const auto strength = textures.emissiveStrengths.find(data.material);
+
                     if (strength != textures.emissiveStrengths.end())
                     {
                         group.setEmissiveStrength(strength->second);
@@ -469,6 +512,7 @@ namespace Chicane
                 }
 
                 mesh.appendGroup(group);
+
                 groupCount++;
             }
 
@@ -497,12 +541,15 @@ namespace Chicane
                 }
 
                 batch.texture = fallbackImage;
+
                 if (data.material >= 0)
                 {
                     const auto material = textures.materials.find(data.material);
+
                     if (material != textures.materials.end())
                     {
                         const auto albedo = material->second.find(TextureMaterial::Albedo);
+
                         if (albedo != material->second.end() && albedo->second >= 0 &&
                             static_cast<std::size_t>(albedo->second) < written.size() &&
                             written[static_cast<std::size_t>(albedo->second)].image)
@@ -535,6 +582,7 @@ namespace Chicane
 
             mesh.saveXML();
             result.written.push_back(meshPath);
+
             result.primary = meshPath;
 
             return result;
@@ -550,6 +598,7 @@ namespace Chicane
             }
 
             FileSystem::Path directory = inDirectory;
+
             if (directory.isEmpty())
             {
                 directory = inSource.parent();

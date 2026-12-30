@@ -25,6 +25,7 @@ namespace Chicane
             static String typeTail(const String& inName)
             {
                 const std::size_t split = inName.lastOf(':');
+
                 if (split == String::npos)
                 {
                     return inName;
@@ -52,6 +53,7 @@ namespace Chicane
             static bool typeMatches(const String& inName, const char* inExpected)
             {
                 const String name = stripQualifiers(inName);
+
                 return name.equals(inExpected) || typeTail(name).equals(inExpected);
             }
 
@@ -65,6 +67,7 @@ namespace Chicane
                 for (const String& name : inType->getNames())
                 {
                     const String tail = typeTail(name);
+
                     if (tail.equals("Object") || tail.equals("Actor") || tail.equals("Component"))
                     {
                         return true;
@@ -78,12 +81,14 @@ namespace Chicane
             {
                 ReflectionTypeRegistry& registry = ReflectionTypeRegistry::sInstance();
                 const String            name     = stripQualifiers(inName);
+
                 if (const ReflectionTypeInfo* type = registry.find(name))
                 {
                     return type;
                 }
 
                 const String tail = typeTail(name);
+
                 for (const auto& [key, copy] : registry.getAll())
                 {
                     if (!typeTail(key).equals(tail) && !copy.containsName(name) && !copy.containsName(tail))
@@ -103,6 +108,7 @@ namespace Chicane
             static void pushColorValue(lua_State* inState, const Color::Rgba& inValue)
             {
                 std::array<char, 10> hex{};
+
                 std::snprintf(
                     hex.data(),
                     hex.size(),
@@ -118,6 +124,7 @@ namespace Chicane
             static const ReflectionEnumInfo* findEnum(const String& inTypeName)
             {
                 ReflectionEnumRegistry& registry = ReflectionEnumRegistry::sInstance();
+
                 if (const ReflectionEnumInfo* bWasFound = registry.find(inTypeName))
                 {
                     return bWasFound;
@@ -137,14 +144,17 @@ namespace Chicane
                 {
                 case 1:
                     *static_cast<std::uint8_t*>(inAddress) = static_cast<std::uint8_t>(inValue);
+
                     break;
 
                 case 2:
                     *static_cast<std::uint16_t*>(inAddress) = static_cast<std::uint16_t>(inValue);
+
                     break;
 
                 case 4:
                     *static_cast<int*>(inAddress) = inValue;
+
                     break;
 
                 default:
@@ -157,6 +167,7 @@ namespace Chicane
             )
             {
                 const ReflectionEnumInfo* info = findEnum(inAccessor.typeName);
+
                 if (!info)
                 {
                     return false;
@@ -169,6 +180,7 @@ namespace Chicane
                 {
                     const String name      = lua_tostring(inState, inIndex);
                     bool         bWasFound = false;
+
                     for (const ReflectionEnumeratorInfo& enumerator : info->enumerators)
                     {
                         if (!enumerator.name.equals(name) && !typeTail(enumerator.name).equals(name))
@@ -265,6 +277,7 @@ namespace Chicane
                 {
                     const ReflectionTypeInfo* type =
                         ReflectionTypeRegistry::sInstance().find(inAccessor.typeIndex.value());
+
                     if (type && !isIdentityType(type))
                     {
                         pushCopy(inState, inAccessor.address(inInstance), type);
@@ -348,6 +361,7 @@ namespace Chicane
                 {
                     const ReflectionTypeInfo* type =
                         ReflectionTypeRegistry::sInstance().find(inAccessor.typeIndex.value());
+
                     if (type && !isIdentityType(type) &&
                         readCopy(inState, inIndex, type, inAccessor.address(inInstance)))
                     {
@@ -428,6 +442,7 @@ namespace Chicane
 
                 const ReflectionTypeInfo* type = ReflectionTypeRegistry::sInstance().find(inValue.type());
                 const void*               data = type ? type->unpack(inValue) : nullptr;
+
                 if (data)
                 {
                     pushCopy(inState, data, type);
@@ -501,6 +516,7 @@ namespace Chicane
                 }
 
                 const ReflectionTypeInfo* type = findType(name);
+
                 if (!type || isIdentityType(type) || !type->anyPacker)
                 {
                     return false;
@@ -514,6 +530,7 @@ namespace Chicane
                 }
 
                 bool bAllNumeric = !type->fields.empty();
+
                 for (const ReflectionFieldInfo& field : type->fields)
                 {
                     if (!field.typeName.equals("float") && !field.typeName.equals("double") &&
@@ -534,6 +551,7 @@ namespace Chicane
                     lua_isnumber(inState, inIndex + static_cast<int>(type->fields.size()) - 1))
                 {
                     std::vector<char> buffer(type->size, 0);
+
                     if (type->defaultConstruct)
                     {
                         type->defaultConstruct(buffer.data());
@@ -559,6 +577,7 @@ namespace Chicane
 
                     outValue    = type->pack(buffer.data());
                     outConsumed = static_cast<int>(type->fields.size());
+
                     if (type->destroyer)
                     {
                         type->destroyer(buffer.data());

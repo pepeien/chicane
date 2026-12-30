@@ -302,7 +302,6 @@ namespace Chicane
                     value.rotation       = inValues[2];
                     value.scale.x        = inValues[3];
                     value.scale.y        = inValues[4];
-
                     outStyle.transform.set(value);
                 }
             );

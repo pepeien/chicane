@@ -17,7 +17,7 @@ namespace Chicane
             String              id;
             std::vector<String> classes;
 
-            bool                bHover = false;
+            bool                bIsHovering = false;
         };
     }
 }

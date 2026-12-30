@@ -167,6 +167,7 @@ namespace Chicane
         {
             String horizontalSide = String::sEmpty();
             String verticalSide   = String::sEmpty();
+
             splitRadiusSides(inValue, horizontalSide, verticalSide);
 
             x.setOnelinerAttribute(horizontalSide);

@@ -14,6 +14,7 @@ namespace Chicane
             BindGroup Frame::getBindGroup(const String& inId) const
             {
                 auto found = m_bindGroups.find(inId);
+
                 if (found == m_bindGroups.end())
                 {
                     return {};

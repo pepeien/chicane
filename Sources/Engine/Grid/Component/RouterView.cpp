@@ -44,18 +44,21 @@ namespace Chicane
         void RouterView::syncRoute()
         {
             View* view = asView(getRoot());
+
             if (!view)
             {
                 return;
             }
 
             const String& route = view->getRoute();
+
             if (route.equals(m_mounted))
             {
                 return;
             }
 
             const Route* found = view->findRoute(route);
+
             if (!found)
             {
                 m_mounted = route;
@@ -94,6 +97,7 @@ namespace Chicane
 
                     page.page->markStyleDirty();
                     page.page->markLayoutDirty();
+
                     bChanged = true;
 
                     continue;
@@ -109,6 +113,7 @@ namespace Chicane
                 }
 
                 page.page->markLayoutDirty();
+
                 bChanged = true;
             }
 
@@ -140,6 +145,7 @@ namespace Chicane
 
             Scope      scope(this);
             Component* created = sCreate(inRoute.file);
+
             if (!created)
             {
                 return;

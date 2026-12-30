@@ -3,12 +3,15 @@
 #include "Chicane/Kerb.hpp"
 
 #include <algorithm>
+#include <atomic>
 #include <cstdint>
 #include <mutex>
 #include <unordered_map>
 #include <vector>
 
 #include <Jolt/Jolt.h>
+#include <Jolt/Core/Factory.h>
+#include <Jolt/RegisterTypes.h>
 #include <Jolt/Core/JobSystemThreadPool.h>
 #include <Jolt/Core/TempAllocator.h>
 #include <Jolt/Physics/Body/Body.h>
@@ -43,6 +46,8 @@ namespace Chicane
 {
     namespace Kerb
     {
+        static std::atomic<int> g_users{0};
+
         static constexpr std::uint32_t OBJECT_LAYER_COUNT = static_cast<std::uint32_t>(ObjectLayer::Count);
 
         struct Engine::Implementation
@@ -55,8 +60,11 @@ namespace Chicane
 
                 system.SetGravity(Convert::toPhysicsPosition(gravity));
             }
+
             JPH::BodyInterface& bodies() { return system.GetBodyInterface(); }
+
             const JPH::BodyInterface& bodies() const { return system.GetBodyInterface(); }
+
             JPH::RefConst<JPH::Shape> createShape(const BodyCreateInfo& inCreateInfo);
             void applyPendingWrites();
 
@@ -126,6 +134,7 @@ namespace Chicane
             {
                 const ObjectLayer layer =
                     inEngine.resolveCollisionPreset(inCreateInfo.preset, inCreateInfo.motion).layer;
+
                 if (layer != ObjectLayer::Auto)
                 {
                     return layer;
@@ -141,6 +150,7 @@ namespace Chicane
             {
                 const CollisionPresetInfo info =
                     inEngine.resolveCollisionPreset(inCreateInfo.preset, inCreateInfo.motion);
+
                 if (info.layer != ObjectLayer::Auto)
                 {
                     return info.bIsSensor || inCreateInfo.bIsSensor;
@@ -159,7 +169,9 @@ namespace Chicane
         {
             const JPH::ObjectLayer a = toPhysicsObjectLayer(inA);
             const JPH::ObjectLayer b = toPhysicsObjectLayer(inB);
+
             inTable.EnableCollision(a, b);
+
             if (a != b)
             {
                 inTable.EnableCollision(b, a);
@@ -179,6 +191,7 @@ namespace Chicane
                 {
                     const ObjectLayer a = static_cast<ObjectLayer>(left);
                     const ObjectLayer b = static_cast<ObjectLayer>(right);
+
                     if (canCollide(a, b))
                     {
                         enableLayerPair(inTable, a, b);
@@ -190,6 +203,7 @@ namespace Chicane
         static Hash::Value hashPolygon(const BodyPolygon& inPolygon)
         {
             Vertex::Positions positions;
+
             positions.reserve(inPolygon.second.size());
 
             for (const Vertex& vertex : inPolygon.second)
@@ -221,6 +235,7 @@ namespace Chicane
             for (std::uint32_t i = 0; i < OBJECT_LAYER_COUNT; i++)
             {
                 const ObjectLayer layer = static_cast<ObjectLayer>(i);
+
                 broadLayer.MapObjectToBroadPhaseLayer(
                     toPhysicsObjectLayer(layer),
                     isNonMovingLayer(layer) ? BroadPhaseLayer::NonMoving : BroadPhaseLayer::Moving
@@ -232,11 +247,13 @@ namespace Chicane
             // Custom layers stay reachable in both broadphase trees. The pair table is the real filter
             // and can change after startup.
             std::vector<std::pair<ObjectLayer, ObjectLayer>> temporaryPairs;
+
             for (std::uint8_t index = static_cast<std::uint8_t>(ObjectLayer::Custom_0);
                  index < static_cast<std::uint8_t>(ObjectLayer::Count);
                  ++index)
             {
                 const ObjectLayer layer = static_cast<ObjectLayer>(index);
+
                 if (!::Chicane::Kerb::canCollide(layer, ObjectLayer::NonMoving))
                 {
                     enableLayerPair(objectLayer, layer, ObjectLayer::NonMoving);
@@ -263,6 +280,7 @@ namespace Chicane
             }
 
             contacts = std::make_unique<ContactRelay>();
+
             system.Init(
                 MAX_BODIES,
                 MAX_BODY_MUTEXES,
@@ -284,10 +302,12 @@ namespace Chicane
                 std::max(0.05f, half.GetY()),
                 std::max(0.05f, half.GetZ())
             );
+
             const float convexRadius = std::min(0.05f, extents.ReduceMin() * 0.25f);
 
             const JPH::BoxShapeSettings   settings(extents, convexRadius);
             const JPH::Shape::ShapeResult result = settings.Create();
+
             if (result.HasError())
             {
                 return new JPH::BoxShape(JPH::Vec3::sReplicate(0.5f), convexRadius);
@@ -303,6 +323,7 @@ namespace Chicane
 
             const JPH::CapsuleShapeSettings settings(halfHeight, radius);
             const JPH::Shape::ShapeResult   result = settings.Create();
+
             if (result.HasError())
             {
                 return makeBox(inSize);
@@ -319,6 +340,7 @@ namespace Chicane
             }
 
             JPH::Array<JPH::Vec3> points;
+
             points.reserve(static_cast<JPH::uint>(inPolygon.second.size()));
 
             for (const Vertex& vertex : inPolygon.second)
@@ -328,6 +350,7 @@ namespace Chicane
 
             const JPH::ConvexHullShapeSettings settings(points);
             const JPH::Shape::ShapeResult      result = settings.Create();
+
             if (result.HasError())
             {
                 return {};
@@ -344,14 +367,17 @@ namespace Chicane
                 {
                     return makeBox(inCreateInfo.bounds.getSize());
                 }
+
                 const Hash::Value hash  = hashPolygon(inCreateInfo.polygon);
                 const auto        found = shapes.find(hash);
+
                 if (found != shapes.end())
                 {
                     return found->second;
                 }
 
                 JPH::RefConst<JPH::Shape> hull = makeHull(inCreateInfo.polygon);
+
                 if (hull == nullptr)
                 {
                     hull = makeBox(inCreateInfo.bounds.getSize());
@@ -561,6 +587,7 @@ namespace Chicane
             for (std::uint32_t other = 0; other < OBJECT_LAYER_COUNT; ++other)
             {
                 const ObjectLayer otherLayer = static_cast<ObjectLayer>(other);
+
                 if (m_implementation->customPairs[rank(layer)][other])
                 {
                     applyObjectLayerPair(layer, otherLayer, false);
@@ -582,6 +609,7 @@ namespace Chicane
 
                 m_implementation->customPairs[rank(layer)][rank(other)] = true;
                 m_implementation->customPairs[rank(other)][rank(layer)] = true;
+
                 applyObjectLayerPair(layer, other, true);
             }
         }
@@ -589,6 +617,7 @@ namespace Chicane
         CollisionPresetInfo Engine::resolveCollisionPreset(CollisionPreset inPreset, MotionType inMotion) const
         {
             CollisionPresetInfo info = Kerb::resolveCollisionPreset(inPreset, inMotion);
+
             if (info.layer != ObjectLayer::Auto || !hasCustomPreset(inPreset))
             {
                 return info;
@@ -610,6 +639,7 @@ namespace Chicane
                 }
 
                 const auto rank = [](ObjectLayer inLayer) { return static_cast<std::uint8_t>(inLayer); };
+
                 if (rank(inA) >= OBJECT_LAYER_COUNT || rank(inB) >= OBJECT_LAYER_COUNT)
                 {
                     return false;
@@ -621,10 +651,37 @@ namespace Chicane
             return Kerb::canCollide(inA, inB);
         }
 
+        void Engine::sInit()
+        {
+            if (g_users.fetch_add(1) != 0)
+            {
+                return;
+            }
+
+            JPH::RegisterDefaultAllocator();
+
+            JPH::Factory::sInstance = new JPH::Factory();
+
+            JPH::RegisterTypes();
+        }
+
+        void Engine::sShutdown()
+        {
+            if (g_users.fetch_sub(1) != 1)
+            {
+                return;
+            }
+
+            JPH::UnregisterTypes();
+
+            delete JPH::Factory::sInstance;
+            JPH::Factory::sInstance = nullptr;
+        }
+
         Engine::Engine()
             : m_implementation(nullptr)
         {
-            Kerb::init();
+            sInit();
 
             try
             {
@@ -632,7 +689,7 @@ namespace Chicane
             }
             catch (...)
             {
-                Kerb::shutdown();
+                sShutdown();
 
                 throw;
             }
@@ -643,6 +700,7 @@ namespace Chicane
             if (m_implementation)
             {
                 JPH::BodyInterface& interface = m_implementation->bodies();
+
                 for (const JPH::BodyID id : m_implementation->ids)
                 {
                     if (id.IsInvalid())
@@ -662,7 +720,7 @@ namespace Chicane
                 m_implementation.reset();
             }
 
-            Kerb::shutdown();
+            sShutdown();
         }
 
         const Vec3& Engine::getGravity() const
@@ -682,6 +740,7 @@ namespace Chicane
             const std::vector<PendingWrite> writes = pending.drain();
 
             JPH::BodyInterface& interface = bodies();
+
             for (const PendingWrite& write : writes)
             {
                 if (write.id.IsInvalid() || !interface.IsAdded(write.id))
@@ -718,11 +777,13 @@ namespace Chicane
             CH_TRACER_SCOPE_SLICE("Physics", "Engine", "Tick");
 
             m_implementation->applyPendingWrites();
+
             m_implementation->accumulator += std::min(std::max(inDeltaTime, 0.0f), 0.25f);
 
             if (m_implementation->bBroadPhaseDirty)
             {
                 m_implementation->system.OptimizeBroadPhase();
+
                 m_implementation->bBroadPhaseDirty = false;
             }
 
@@ -730,6 +791,7 @@ namespace Chicane
             while (m_implementation->accumulator >= FIXED_STEP && steps < MAX_STEPS_PER_TICK)
             {
                 JPH::BodyInterface& interface = m_implementation->bodies();
+
                 for (const JPH::BodyID id : m_implementation->ids)
                 {
                     if (id.IsInvalid() || !interface.IsAdded(id))
@@ -743,12 +805,14 @@ namespace Chicane
                 for (const auto& [key, wish] : m_implementation->horizontalWish)
                 {
                     const JPH::BodyID id(key);
+
                     if (id.IsInvalid() || !interface.IsAdded(id))
                     {
                         continue;
                     }
 
                     JPH::Vec3 velocity = interface.GetLinearVelocity(id);
+
                     velocity.SetX(wish.GetX());
                     velocity.SetZ(wish.GetZ());
                     interface.SetLinearVelocity(id, velocity);
@@ -764,6 +828,7 @@ namespace Chicane
                         &m_implementation->threadPool
                     );
                 }
+
                 m_implementation->accumulator -= FIXED_STEP;
 
                 steps++;
@@ -785,6 +850,7 @@ namespace Chicane
             }
 
             const JPH::RefConst<JPH::Shape> shape = m_implementation->createShape(inCreateInfo);
+
             if (shape == nullptr)
             {
                 return Body::sInvalid();
@@ -801,6 +867,7 @@ namespace Chicane
                 Convert::toPhysicsMotion(inCreateInfo.motion),
                 toPhysicsObjectLayer(layer)
             );
+
             settings.mAllowSleeping                = bIsStatic;
             settings.mAllowDynamicOrKinematic      = true;
             settings.mCollideKinematicVsNonDynamic = inCreateInfo.motion == MotionType::Kinematic;
@@ -838,12 +905,14 @@ namespace Chicane
             }
 
             JPH::Body* created = m_implementation->bodies().CreateBody(settings);
+
             if (!created)
             {
                 return Body::sInvalid();
             }
 
             const JPH::BodyID id = created->GetID();
+
             m_implementation->ids.push_back(id);
 
             return toBody(id);
@@ -852,12 +921,14 @@ namespace Chicane
         void Engine::setBodyOwner(Body inBody, void* inOwner)
         {
             const JPH::BodyID id = toId(inBody);
+
             if (id.IsInvalid() || !m_implementation)
             {
                 return;
             }
 
             const std::uint32_t key = id.GetIndexAndSequenceNumber();
+
             if (!inOwner)
             {
                 m_implementation->owners.erase(key);
@@ -871,12 +942,14 @@ namespace Chicane
         void* Engine::getBodyOwner(Body inBody) const
         {
             const JPH::BodyID id = toId(inBody);
+
             if (id.IsInvalid() || !m_implementation)
             {
                 return nullptr;
             }
 
             const auto found = m_implementation->owners.find(id.GetIndexAndSequenceNumber());
+
             if (found == m_implementation->owners.end())
             {
                 return nullptr;
@@ -888,6 +961,7 @@ namespace Chicane
         std::vector<BodyContact> Engine::drainBodyContacts()
         {
             std::vector<BodyContact> result;
+
             if (!m_implementation || !m_implementation->contacts)
             {
                 return result;
@@ -896,16 +970,17 @@ namespace Chicane
             std::vector<ContactRecord> records;
             {
                 const std::lock_guard<std::mutex> lock(m_implementation->contacts->mutex);
+
                 records.swap(m_implementation->contacts->pairs);
             }
 
             result.reserve(records.size());
+
             for (const ContactRecord& record : records)
             {
                 BodyContact contact;
                 contact.first  = Body(record.first);
                 contact.second = Body(record.second);
-
                 result.push_back(contact);
             }
 
@@ -915,15 +990,18 @@ namespace Chicane
         void Engine::activateBody(Body inBody)
         {
             const JPH::BodyID id = toId(inBody);
+
             if (id.IsInvalid() || !m_implementation)
             {
                 return;
             }
 
             JPH::BodyInterface& interface = m_implementation->bodies();
+
             if (!interface.IsAdded(id))
             {
                 interface.AddBody(id, JPH::EActivation::Activate);
+
                 m_implementation->bBroadPhaseDirty = true;
 
                 return;
@@ -935,12 +1013,14 @@ namespace Chicane
         void Engine::deactivateBody(Body inBody)
         {
             const JPH::BodyID id = toId(inBody);
+
             if (id.IsInvalid() || !m_implementation)
             {
                 return;
             }
 
             JPH::BodyInterface& interface = m_implementation->bodies();
+
             if (interface.IsAdded(id))
             {
                 interface.RemoveBody(id);
@@ -950,12 +1030,14 @@ namespace Chicane
         void Engine::destroyBody(Body inBody)
         {
             const JPH::BodyID id = toId(inBody);
+
             if (id.IsInvalid() || !m_implementation)
             {
                 return;
             }
 
             JPH::BodyInterface& interface = m_implementation->bodies();
+
             if (interface.IsAdded(id))
             {
                 interface.RemoveBody(id);
@@ -967,12 +1049,14 @@ namespace Chicane
             m_implementation->previousPosition.erase(id.GetIndexAndSequenceNumber());
 
             std::vector<JPH::BodyID>& ids = m_implementation->ids;
+
             ids.erase(std::remove(ids.begin(), ids.end(), id), ids.end());
         }
 
         void Engine::setBodyMotion(Body inBody, MotionType inType)
         {
             const JPH::BodyID id = toId(inBody);
+
             if (id.IsInvalid() || !m_implementation)
             {
                 return;
@@ -984,6 +1068,7 @@ namespace Chicane
         void Engine::setBodyObjectLayer(Body inBody, ObjectLayer inLayer)
         {
             const JPH::BodyID id = toId(inBody);
+
             if (id.IsInvalid() || !m_implementation || inLayer == ObjectLayer::Auto ||
                 static_cast<std::uint8_t>(inLayer) >= static_cast<std::uint8_t>(ObjectLayer::Count))
             {
@@ -996,36 +1081,42 @@ namespace Chicane
         void Engine::setBodyMass(Body inBody, float inMass, float inMassScale)
         {
             const JPH::BodyID id = toId(inBody);
+
             if (id.IsInvalid() || !m_implementation)
             {
                 return;
             }
 
             JPH::BodyInterface& interface = m_implementation->bodies();
+
             if (!interface.IsAdded(id))
             {
                 return;
             }
 
             const JPH::BodyLockWrite lock(m_implementation->system.GetBodyLockInterface(), id);
+
             if (!lock.Succeeded())
             {
                 return;
             }
 
             JPH::Body& body = lock.GetBody();
+
             if (!body.IsDynamic())
             {
                 return;
             }
 
             const float mass = std::max(0.1f, inMass * std::max(0.0f, inMassScale));
+
             body.GetMotionProperties()->ScaleToMass(mass);
         }
 
         void Engine::setBodyGravityFactor(Body inBody, float inFactor)
         {
             const JPH::BodyID id = toId(inBody);
+
             if (id.IsInvalid() || !m_implementation)
             {
                 return;
@@ -1037,6 +1128,7 @@ namespace Chicane
         float Engine::getBodyGravityFactor(Body inBody) const
         {
             const JPH::BodyID id = toId(inBody);
+
             if (id.IsInvalid() || !m_implementation)
             {
                 return Gravity::FactorFull;
@@ -1048,6 +1140,7 @@ namespace Chicane
         void Engine::addBodyImpulse(Body inBody, const Vec3& inDirection, float inForce, const Vec3& inLocation)
         {
             const JPH::BodyID id = toId(inBody);
+
             if (id.IsInvalid() || !m_implementation)
             {
                 return;
@@ -1064,6 +1157,7 @@ namespace Chicane
         Vec3 Engine::getBodyLinearVelocity(Body inBody) const
         {
             const JPH::BodyID id = toId(inBody);
+
             if (id.IsInvalid() || !m_implementation || !m_implementation->bodies().IsAdded(id))
             {
                 return Vec3::sZero();
@@ -1075,6 +1169,7 @@ namespace Chicane
         void Engine::setBodyLinearVelocity(Body inBody, const Vec3& inVelocity)
         {
             const JPH::BodyID id = toId(inBody);
+
             if (id.IsInvalid() || !m_implementation)
             {
                 return;
@@ -1088,6 +1183,7 @@ namespace Chicane
         void Engine::setBodyHorizontalVelocity(Body inBody, const Vec3& inVelocity)
         {
             const JPH::BodyID id = toId(inBody);
+
             if (id.IsInvalid() || !m_implementation)
             {
                 return;
@@ -1104,6 +1200,7 @@ namespace Chicane
         Transform Engine::getBodyTransform(Body inBody, bool bInShouldInterpolate) const
         {
             const JPH::BodyID id = toId(inBody);
+
             if (id.IsInvalid() || !m_implementation)
             {
                 return {};
@@ -1116,6 +1213,7 @@ namespace Chicane
             if (bInShouldInterpolate)
             {
                 const auto found = m_implementation->previousPosition.find(id.GetIndexAndSequenceNumber());
+
                 if (found != m_implementation->previousPosition.end())
                 {
                     const float alpha = std::clamp(m_implementation->accumulator / FIXED_STEP, 0.0f, 1.0f);
@@ -1124,6 +1222,7 @@ namespace Chicane
             }
 
             Transform result;
+
             result.setTranslation(Convert::toEnginePosition(JPH::Vec3(position)));
             result.setRotation(Rotator(Convert::toEngineRotation(transform.GetQuaternion())));
 
@@ -1133,6 +1232,7 @@ namespace Chicane
         void Engine::setBodyTransform(Body inBody, const Transform& inValue)
         {
             const JPH::BodyID id = toId(inBody);
+
             if (id.IsInvalid() || !m_implementation)
             {
                 return;
@@ -1149,6 +1249,7 @@ namespace Chicane
         BodyPolygon Engine::getBodyPolygon(Body inBody) const
         {
             const JPH::BodyID id = toId(inBody);
+
             if (id.IsInvalid() || !m_implementation)
             {
                 return {};
@@ -1157,6 +1258,7 @@ namespace Chicane
             const JPH::TransformedShape shape = m_implementation->bodies().GetTransformedShape(id);
 
             JPH::Shape::GetTrianglesContext context;
+
             shape.GetTrianglesStart(context, shape.GetWorldSpaceBounds(), JPH::RVec3::sZero());
 
             constexpr int stepSize = 256;
@@ -1167,6 +1269,7 @@ namespace Chicane
             while (true)
             {
                 const int triangleCount = shape.GetTrianglesNext(context, stepSize, vertices);
+
                 if (triangleCount <= 0)
                 {
                     break;
@@ -1185,7 +1288,6 @@ namespace Chicane
                         Vertex vertex;
                         vertex.position = Convert::toEnginePosition(JPH::Vec3(point.x, point.y, point.z));
                         vertex.color    = Vec4(255.0f);
-
                         result.second.push_back(vertex);
                     }
                 }

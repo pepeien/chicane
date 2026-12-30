@@ -20,9 +20,6 @@ Instance.onLoad(function()
     Instance.send("ui:ready", "")
 end)
 
-Instance.onTick(function(delta)
-end)
-
 Instance.subscribe("hud:fire", function()
     local pawn = Instance.findActor("Player")
     if pawn then

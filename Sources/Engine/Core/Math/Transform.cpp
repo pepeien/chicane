@@ -148,6 +148,7 @@ namespace Chicane
         screenPosition.y    = (0.5f - ndc.y * 0.5f) * inViewport.y;
 
         Transform2D result = {};
+
         result.setTranslation(screenPosition);
         result.setScale(Vec2(scale.x * inverseW, scale.y * inverseW));
         result.setRotation(0.0f);

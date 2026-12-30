@@ -36,6 +36,7 @@ namespace Chicane
         static String typeTail(const String& inName)
         {
             const std::size_t split = inName.lastOf(':');
+
             if (split == String::npos)
             {
                 return inName;
@@ -119,12 +120,14 @@ namespace Chicane
             }
 
             const ReflectionFieldIterable& iterable = inMethod.iterable;
+
             if (!iterable.sizeFunction || !iterable.atFunction)
             {
                 return false;
             }
 
             const void* container = inMethod.containerResolver(inValue);
+
             if (!container)
             {
                 return false;
@@ -133,9 +136,11 @@ namespace Chicane
             lua_newtable(inState);
 
             int index = 1;
+
             for (std::size_t i = 0; i < iterable.sizeFunction(container); i++)
             {
                 Object* element = static_cast<Object*>(const_cast<void*>(iterable.atFunction(container, i)));
+
                 if (!element)
                 {
                     continue;
@@ -161,6 +166,7 @@ namespace Chicane
             }
 
             Object* object = nullptr;
+
             if (asObject(inValue, object))
             {
                 const bool bNotHasObject = static_cast<bool>(!object);
@@ -192,6 +198,7 @@ namespace Chicane
             if (name.endsWith("*"))
             {
                 const String pointee = stripQualifiers(name.substr(0, name.size() - 1));
+
                 if (!isObjectTypeName(pointee))
                 {
                     return false;
@@ -248,6 +255,7 @@ namespace Chicane
         bool pushLiveAny(lua_State* inState, const std::any& inValue)
         {
             Object* object = nullptr;
+
             if (!asObject(inValue, object))
             {
                 return false;
@@ -293,6 +301,7 @@ namespace Chicane
             if (!name.endsWith("*"))
             {
                 const String tail = typeTail(name);
+
                 if (!isObjectTypeName(tail) && !isObjectTypeName(name))
                 {
                     return false;
@@ -300,6 +309,7 @@ namespace Chicane
             }
 
             const String pointee = name.endsWith("*") ? stripQualifiers(name.substr(0, name.size() - 1)) : name;
+
             if (!isObjectTypeName(pointee))
             {
                 return false;

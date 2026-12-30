@@ -60,6 +60,7 @@ namespace Chicane
         std::memcpy(&zone, &context, sizeof(zone));
 
         const char* application = Tracer::sGetApplication();
+
         if (application[0] != '\0' && inLocation->name && inLocation->name[0] != '\0')
         {
             const std::size_t applicationSize = std::strlen(application);
@@ -78,6 +79,7 @@ namespace Chicane
                 }
             }
         }
+
 #endif
 
         return zone;
@@ -87,6 +89,7 @@ namespace Chicane
     {
 #if defined(CHICANE_TRACER)
         ___tracy_c_zone_context context = {};
+
         std::memcpy(&context, &inZone, sizeof(context));
 
         ___tracy_emit_zone_end(context);

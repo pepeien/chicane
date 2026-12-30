@@ -1,7 +1,6 @@
 #pragma once
 
 #include <set>
-#include <cstddef>
 
 #include "Chicane/Core/Changeable.hpp"
 #include "Chicane/Core/Reflection.hpp"
@@ -16,15 +15,6 @@ namespace Chicane
         CH_TYPE(Manual)
         struct CHICANE_GRID ClassList : public Changeable
         {
-            friend inline bool operator==(const ClassList& inLeft, const ClassList& inRight)
-            {
-                return inLeft.m_source == inRight.m_source;
-            }
-            friend inline bool operator!=(const ClassList& inLeft, const ClassList& inRight)
-            {
-                return !(inLeft == inRight);
-            }
-
         public:
             using Source        = std::set<String>;
             using Iterator      = Source::iterator;
@@ -51,6 +41,15 @@ namespace Chicane
             ClassList& operator+=(const String& inValue);
             operator String() const;
 
+            friend inline bool operator==(const ClassList& inLeft, const ClassList& inRight)
+            {
+                return inLeft.m_source == inRight.m_source;
+            }
+            friend inline bool operator!=(const ClassList& inLeft, const ClassList& inRight)
+            {
+                return !(inLeft == inRight);
+            }
+
         public:
             CH_FUNCTION()
             bool toggle(const String& inValue);
@@ -64,27 +63,11 @@ namespace Chicane
             CH_FUNCTION()
             bool replace(const String& inOld, const String& inNew);
 
-            bool isEmpty() const;
-
             CH_FUNCTION()
             void add(const String& inValue);
 
-            template <typename T, typename... Args>
-            inline void add(T inFirst, Args... inRest)
-            {
-                add(String(inFirst));
-                (add(String(inRest)), ...);
-            }
-
             CH_FUNCTION()
             void remove(const String& inValue);
-
-            template <typename T, typename... Args>
-            inline void remove(T inFirst, Args... inRest)
-            {
-                remove(String(inFirst));
-                (remove(String(inRest)), ...);
-            }
 
             CH_FUNCTION()
             String item(std::size_t inIndex) const;
@@ -101,11 +84,27 @@ namespace Chicane
             CH_FUNCTION()
             String toString() const;
 
+        public:
+            bool isEmpty() const;
             std::size_t size() const;
             Iterator begin();
             Iterator end();
             ConstIterator begin() const;
             ConstIterator end() const;
+
+            template <typename T, typename... Args>
+            inline void add(T inFirst, Args... inRest)
+            {
+                add(String(inFirst));
+                (add(String(inRest)), ...);
+            }
+
+            template <typename T, typename... Args>
+            inline void remove(T inFirst, Args... inRest)
+            {
+                remove(String(inFirst));
+                (remove(String(inRest)), ...);
+            }
 
         private:
             void commit(Source inSource);

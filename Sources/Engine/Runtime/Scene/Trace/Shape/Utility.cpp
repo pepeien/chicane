@@ -29,6 +29,7 @@ namespace Chicane
         {
             const Vec3  delta  = inEnd - inStart;
             const float length = lengthSquared(delta);
+
             if (length <= FLT_EPSILON)
             {
                 outFraction = 0.0f;
@@ -64,6 +65,7 @@ namespace Chicane
         bool buildAxisBasis(const Vec3& inDirection, Vec3& outRight, Vec3& outUp)
         {
             const float length = std::sqrt(lengthSquared(inDirection));
+
             if (length <= FLT_EPSILON)
             {
                 return false;
@@ -74,6 +76,7 @@ namespace Chicane
 
             outRight                = hint.cross(axis);
             const float rightLength = std::sqrt(lengthSquared(outRight));
+
             if (rightLength <= FLT_EPSILON)
             {
                 return false;
@@ -96,6 +99,7 @@ namespace Chicane
             const Vec3 center   = inBounds.getCenter();
             float      fraction = 0.0f;
             const Vec3 closest  = closestPointOnSegment(center, inOrigin, inDestination, fraction);
+
             if (distancePointToBounds(closest, inBounds) > inRadiusAtFraction)
             {
                 return false;

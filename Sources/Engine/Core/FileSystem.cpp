@@ -20,6 +20,7 @@ namespace Chicane
 #if IS_WINDOWS
                 wchar_t     buffer[MAX_PATH] = {};
                 const DWORD length           = GetModuleFileNameW(nullptr, buffer, MAX_PATH);
+
                 if (length == 0 || length >= MAX_PATH)
                 {
                     return Path(std::filesystem::current_path());
@@ -29,6 +30,7 @@ namespace Chicane
 #else
                 std::error_code             error;
                 const std::filesystem::path exe = std::filesystem::read_symlink("/proc/self/exe", error);
+
                 if (error)
                 {
                     return Path(std::filesystem::current_path());
@@ -58,6 +60,7 @@ namespace Chicane
                 std::error_code             error;
                 const std::filesystem::path canonical =
                     std::filesystem::weakly_canonical(inCandidate.toStandard(), error);
+
                 if (error)
                 {
                     return inCandidate.lexicallyNormal();
@@ -69,6 +72,7 @@ namespace Chicane
             if (inPath.isAbsolute())
             {
                 const Path bWasFound = existing(inPath);
+
                 return bWasFound.isEmpty() ? inPath : bWasFound;
             }
 
@@ -83,6 +87,7 @@ namespace Chicane
             const auto searchAncestors = [&](Path inStart) -> Path
             {
                 Path probe = inStart;
+
                 for (int depth = 0; depth < 8; ++depth)
                 {
                     if (probe.isEmpty())
@@ -96,6 +101,7 @@ namespace Chicane
                     }
 
                     const Path parent = probe.parent();
+
                     if (parent.isEmpty() || parent == probe)
                     {
                         break;
@@ -124,6 +130,7 @@ namespace Chicane
 
             Path            base = inBase;
             std::error_code fileError;
+
             if (!base.isEmpty() &&
                 (base.hasExtension() || std::filesystem::is_regular_file(base.toStandard(), fileError)))
             {
@@ -160,12 +167,14 @@ namespace Chicane
 
             std::error_code       error;
             std::filesystem::path absolute = std::filesystem::absolute(inPath.toStandard(), error);
+
             if (error)
             {
                 absolute = inPath.toStandard();
             }
 
             const std::filesystem::path canonical = std::filesystem::weakly_canonical(absolute, error);
+
             if (!error)
             {
                 absolute = canonical;
@@ -173,6 +182,7 @@ namespace Chicane
 
             const std::filesystem::path relative =
                 std::filesystem::relative(absolute, executableDirectory().toStandard(), error);
+
             if (!error && !relative.empty() && relative.begin() != relative.end() && *relative.begin() != "..")
             {
                 return Path(String(relative.generic_string()));
@@ -180,6 +190,7 @@ namespace Chicane
 
             std::filesystem::path fromAssets;
             bool                  bWasFound = false;
+
             for (const std::filesystem::path& part : absolute)
             {
                 if (!bWasFound)
@@ -216,6 +227,7 @@ namespace Chicane
             }
 
             const Path resolved = resolve(inPath, inBase);
+
             return !resolved.isEmpty() && std::filesystem::exists(resolved.toStandard());
         }
 
@@ -233,6 +245,7 @@ namespace Chicane
             for (const std::filesystem::directory_entry& entry : std::filesystem::directory_iterator(inDir))
             {
                 Item item(entry.is_directory() ? ItemType::Folder : ItemType::File, entry.path());
+
                 if (item.type == ItemType::Folder && depth > 1)
                 {
                     item.children = ls(item.path, depth - 1);
@@ -281,6 +294,7 @@ namespace Chicane
             }
 
             std::streamsize size = file.tellg();
+
             file.seekg(0);
 
             std::vector<unsigned char> result(size);
@@ -334,6 +348,7 @@ namespace Chicane
             }
 
             const Path target = inFilepath.isAbsolute() ? inFilepath : resolve(inFilepath);
+
             if (target.isEmpty())
             {
                 throw std::runtime_error("Failed to write the file [" + inFilepath.toString() + "]");
@@ -343,6 +358,7 @@ namespace Chicane
 
             {
                 std::ofstream file(tempPath.toStandard(), std::ios::binary | std::ios::trunc);
+
                 if (!file)
                 {
                     throw std::runtime_error("Failed to write the file [" + target.toString() + "]");
@@ -350,10 +366,13 @@ namespace Chicane
 
                 file.write(inData, static_cast<std::streamsize>(inSize));
                 file.flush();
+
                 if (!file)
                 {
                     file.close();
+
                     std::error_code removeError;
+
                     std::filesystem::remove(tempPath.toStandard(), removeError);
 
                     throw std::runtime_error("Failed to write the file [" + target.toString() + "]");
@@ -361,9 +380,11 @@ namespace Chicane
             }
 
             std::error_code error;
+
             std::filesystem::remove(target.toStandard(), error);
             error.clear();
             std::filesystem::rename(tempPath.toStandard(), target.toStandard(), error);
+
             if (error)
             {
                 std::filesystem::copy_file(
@@ -372,8 +393,11 @@ namespace Chicane
                     std::filesystem::copy_options::overwrite_existing,
                     error
                 );
+
                 std::error_code removeError;
+
                 std::filesystem::remove(tempPath.toStandard(), removeError);
+
                 if (error)
                 {
                     throw std::runtime_error("Failed to write the file [" + target.toString() + "]");
@@ -389,6 +413,7 @@ namespace Chicane
             }
 
             const std::string& bytes = inData.toStandard();
+
             writeBytes(bytes.data(), bytes.size(), inFilepath);
         }
 

@@ -47,12 +47,14 @@ namespace Chicane
             }
 
             FileSystem::Path path = inPath;
+
             if (!path.hasExtension())
             {
                 path = FileSystem::Path(path.toString() + sharedExtension());
             }
 
             const FileSystem::Path resolved = FileSystem::resolve(path, FileSystem::executableDirectory());
+
             if (!resolved.isEmpty())
             {
                 return resolved.lexicallyNormal();
@@ -90,6 +92,7 @@ namespace Chicane
             }
 
             SDL_SharedObject* handle = SDL_LoadObject(path.toString().toChar());
+
             if (!handle)
             {
                 Log::warning("Failed to load module [%s]: %s", path.toString().toChar(), SDL_GetError());
@@ -98,6 +101,7 @@ namespace Chicane
             }
 
             auto* init = reinterpret_cast<InitFn>(SDL_LoadFunction(handle, "ChicaneModuleInit"));
+
             if (!init)
             {
                 Log::warning("Module [%s] is missing ChicaneModuleInit: %s", path.toString().toChar(), SDL_GetError());
@@ -117,7 +121,6 @@ namespace Chicane
             Entry entry;
             entry.handle   = handle;
             entry.shutdown = reinterpret_cast<ShutdownFn>(SDL_LoadFunction(handle, "ChicaneModuleShutdown"));
-
             entries().emplace(key, entry);
 
             Log::info("Loaded module [%s]", path.toString().toChar());
@@ -137,6 +140,7 @@ namespace Chicane
                 if (entry.handle)
                 {
                     SDL_UnloadObject(static_cast<SDL_SharedObject*>(entry.handle));
+
                     entry.handle = nullptr;
                 }
             }

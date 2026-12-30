@@ -54,6 +54,19 @@ namespace Chicane
         static constexpr inline const char* TEXT_COLOR_GRAY        = "gray";
         static constexpr inline const char* TEXT_COLOR_BLACK       = "black";
 
+        // Instances
+        static inline const Rgba            Transparent = Rgba(0U, 0U, 0U, 0U);
+        static inline const Rgba            Red         = Rgba(255U, 0U, 0U, 255U);
+        static inline const Rgba            Green       = Rgba(0U, 255U, 0U, 255U);
+        static inline const Rgba            Blue        = Rgba(0U, 0U, 255U, 255U);
+        static inline const Rgba            Lime        = Rgba(0U, 255U, 128U, 255U);
+        static inline const Rgba            Yellow      = Rgba(255U, 255U, 0U, 255U);
+        static inline const Rgba            Orange      = Rgba(255U, 165U, 0U, 255U);
+        static inline const Rgba            Cyan        = Rgba(0U, 255U, 255U, 255U);
+        static inline const Rgba            White       = Rgba(255U, 255U, 255U, 255U);
+        static inline const Rgba            Gray        = Rgba(128U, 128U, 128U, 255U);
+        static inline const Rgba            Black       = Rgba(0U, 0U, 0U, 255U);
+
         CHICANE_CORE bool areEquals(const Rgba& inA, const Rgba& inB);
 
         CHICANE_CORE bool isVisible(const String& inValue);

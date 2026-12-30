@@ -28,6 +28,7 @@ namespace Editor
         }
 
         const Chicane::Input::MouseButtonEvent event = *static_cast<Chicane::Input::MouseButtonEvent*>(inEvent.data);
+
         if (event.button != Chicane::Input::MouseButton::Left)
         {
             return Chicane::Grid::Container::onEvent(inEvent);
@@ -48,6 +49,7 @@ namespace Editor
         if (hasEditingNode())
         {
             Chicane::Grid::Component* input = findRenameInput();
+
             if (!input || !input->containsPoint(event.location))
             {
                 commitRename();
@@ -79,6 +81,7 @@ namespace Editor
 
         Chicane::Grid::Component* input      = findRenameInput();
         const bool                bIsFocused = input && input->isFocused();
+
         if (bIsFocused)
         {
             m_bIsRenameFocused = true;
@@ -113,6 +116,7 @@ namespace Editor
              node                           = node->getParent())
         {
             const Chicane::String& className = node->getClassName();
+
             if (className.contains("outliner__item__caret"))
             {
                 return false;
@@ -136,14 +140,17 @@ namespace Editor
     void Outliner::syncRowSelection()
     {
         Chicane::Object* selected = nullptr;
+
         for (const Chicane::Grid::Component* node = this; node != nullptr;
              node                                 = node->hasParent() ? node->getParent() : nullptr)
         {
             const Chicane::ReflectionFieldAccessor accessor = node->getField("selectedItem");
+
             if (accessor.isValid() && accessor.isType<Chicane::Object*>())
             {
                 const void* instance =
                     accessor.boundInstance != nullptr ? accessor.boundInstance : static_cast<const void*>(node);
+
                 if (Chicane::Object* const* value = accessor.getValue<Chicane::Object*>(instance))
                 {
                     selected = *value;
@@ -171,15 +178,18 @@ namespace Editor
             }
 
             const Chicane::ReflectionFieldAccessor accessor = row->getField("node");
+
             if (!accessor.isValid() || !accessor.isType<OutlinerNode>())
             {
                 row->setSelected(false, false);
+
                 continue;
             }
 
             const void* instance =
                 accessor.boundInstance != nullptr ? accessor.boundInstance : static_cast<const void*>(row);
             const OutlinerNode* entry = accessor.getValue<OutlinerNode>(instance);
+
             row->setSelected(entry && entry->item == selected, false);
         }
     }
@@ -204,10 +214,12 @@ namespace Editor
              node                                 = node->hasParent() ? node->getParent() : nullptr)
         {
             const Chicane::ReflectionFieldAccessor accessor = node->getField("outlinerNodes");
+
             if (accessor.isValid() && accessor.isType<OutlinerNode::List>())
             {
                 const void* instance =
                     accessor.boundInstance != nullptr ? accessor.boundInstance : static_cast<const void*>(node);
+
                 if (const OutlinerNode::List* list = accessor.getValue<OutlinerNode::List>(instance))
                 {
                     for (const OutlinerNode& entry : *list)
@@ -235,6 +247,7 @@ namespace Editor
     {
         m_bShouldFocusRename = true;
         m_bIsRenameFocused   = false;
+
         Prop::invoke(this, ON_ITEM_EDIT_ATTRIBUTE);
     }
 
@@ -242,24 +255,28 @@ namespace Editor
     {
         m_bShouldFocusRename = false;
         m_bIsRenameFocused   = false;
+
         Prop::invoke(this, ON_ITEM_ID_COMMIT_ATTRIBUTE);
     }
 
     void Outliner::focusRenameInput()
     {
         Chicane::Grid::Component* input = findRenameInput();
+
         if (!input)
         {
             return;
         }
 
         Chicane::Grid::View* view = Tool::sInstance().getView().get();
+
         if (!view)
         {
             return;
         }
 
         view->focusOn(input);
+
         m_bShouldFocusRename = false;
         m_bIsRenameFocused   = true;
     }

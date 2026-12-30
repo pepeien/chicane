@@ -16,15 +16,3 @@
 #else
     #define CHICANE_DRIFT
 #endif
-
-namespace Chicane
-{
-    class Transformable;
-    struct String;
-
-    namespace Drift
-    {
-        struct Clip;
-        class Engine;
-    }
-}

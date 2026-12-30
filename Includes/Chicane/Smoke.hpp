@@ -16,11 +16,3 @@
 #else
     #define CHICANE_SMOKE
 #endif
-
-namespace Chicane
-{
-    namespace Smoke
-    {
-        class Engine;
-    }
-}

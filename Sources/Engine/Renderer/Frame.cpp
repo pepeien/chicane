@@ -55,6 +55,7 @@ namespace Chicane
                 for (const auto& [reference, draw] : resource.getDraws())
                 {
                     DrawPoly copy = draw;
+
                     if (type == DrawPolyType::e3D && copy.vertexStart >= stableVertexCount)
                     {
                         copy.vertexStart -= static_cast<std::uint32_t>(stableVertexCount);
@@ -117,6 +118,7 @@ namespace Chicane
             if (inType == DrawPolyType::e2D)
             {
                 DrawPoly::List result;
+
                 for (const DrawPoly& draw : m_2DBatches)
                 {
                     if (draw.mode != inMode || draw.instanceCount <= 0)
@@ -136,6 +138,7 @@ namespace Chicane
             }
 
             DrawPoly::List result;
+
             for (const DrawPoly& draw : m_polys.at(inType))
             {
                 if (draw.mode != inMode || draw.instanceCount <= 0)
@@ -352,7 +355,9 @@ namespace Chicane
                         {
                             runStart = instanceIndex;
                         }
+
                         runCount++;
+
                         continue;
                     }
 
@@ -414,7 +419,6 @@ namespace Chicane
                 batch.id            = inId;
                 batch.instanceStart = static_cast<std::uint32_t>(m_2DInstances.size());
                 batch.instanceCount = 0U;
-
                 m_2DBatches.push_back(batch);
             }
 
@@ -543,6 +547,7 @@ namespace Chicane
         void Frame::reset2DDraws()
         {
             m_polys[DrawPolyType::e2D].clear();
+
             m_2DBatches.clear();
             m_2DInstances.clear();
         }
@@ -550,6 +555,7 @@ namespace Chicane
         void Frame::refresh3DDraws()
         {
             std::uint32_t start = 0U;
+
             for (const auto& [id, instances] : m_3DInstances)
             {
                 if (instances.empty())
@@ -575,6 +581,7 @@ namespace Chicane
         void Frame::reset3DDraws()
         {
             m_polys[DrawPolyType::e3D].clear();
+
             m_3DInstances.clear();
             m_3DInstancesFlat.clear();
         }

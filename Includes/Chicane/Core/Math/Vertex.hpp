@@ -8,6 +8,14 @@ namespace Chicane
 {
     struct CHICANE_CORE Vertex
     {
+    public:
+        using List      = std::vector<Vertex>;
+        using Position  = Vec3;
+        using Positions = std::vector<Position>;
+        using Index     = std::uint32_t;
+        using Indices   = std::vector<Index>;
+
+    public:
         friend inline bool operator==(const Vertex& inLeft, const Vertex& inRight)
         {
             return (
@@ -15,13 +23,6 @@ namespace Chicane
                 inLeft.normal == inRight.normal && inLeft.tangent == inRight.tangent
             );
         }
-
-    public:
-        using List      = std::vector<Vertex>;
-        using Position  = Vec3;
-        using Positions = std::vector<Position>;
-        using Index     = std::uint32_t;
-        using Indices   = std::vector<Index>;
 
     public:
         Vec3 position = Vec3::sZero();

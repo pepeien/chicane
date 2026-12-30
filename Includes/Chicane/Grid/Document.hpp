@@ -12,7 +12,7 @@
 #include "Chicane/Grid/Attr.hpp"
 #include "Chicane/Grid/Factory.hpp"
 #include "Chicane/Grid/Frame.hpp"
-#include "Chicane/Grid/GlyphRun.hpp"
+#include "Chicane/Grid/Glyph/Run.hpp"
 #include "Chicane/Grid/Include.hpp"
 #include "Chicane/Grid/Kind.hpp"
 #include "Chicane/Grid/Node.hpp"
@@ -23,8 +23,13 @@ namespace Chicane
 {
     namespace Grid
     {
+        class Component;
+
         class CHICANE_GRID Document
         {
+        public:
+            static constexpr inline const char* EXTENSION = ".grid";
+
         public:
             static void registerType(const String& inTag, Factory inFactory);
 
@@ -87,6 +92,7 @@ namespace Chicane
 
             std::vector<std::vector<Watch>>                                watches;
             std::vector<std::uint8_t>                                      grafted;
+            std::vector<Component*>                                        hosts;
             std::vector<NodeId>                                            watchNodes;
 
             std::unordered_map<NodeId, Repeat>                             repeats;

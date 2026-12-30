@@ -76,7 +76,9 @@ namespace Chicane
         std::exception_ptr error;
         {
             std::unique_lock<std::mutex> lock(m_mutex);
+
             batch->done.wait(lock, [&batch]() { return batch->remaining == 0; });
+
             error = batch->error;
         }
 
@@ -94,6 +96,7 @@ namespace Chicane
         }
 
         const bool bInline = g_bIsWorkerPoolParallel;
+
         if (bInline)
         {
             inJob();
@@ -155,18 +158,21 @@ namespace Chicane
     void WorkerPoolParallel::ensureWorkers()
     {
         std::lock_guard<std::mutex> lock(m_mutex);
+
         if (!m_workers.empty() || m_bIsShutdown)
         {
             return;
         }
 
         unsigned count = std::thread::hardware_concurrency();
+
         if (count < 1)
         {
             count = 1;
         }
 
         m_workers.reserve(count);
+
         for (unsigned index = 0; index < count; index++)
         {
             m_workers.emplace_back(&WorkerPoolParallel::loop, this);
@@ -201,6 +207,7 @@ namespace Chicane
 
             {
                 std::unique_lock<std::mutex> lock(m_mutex);
+
                 m_signal.wait(lock, [this]() { return m_bIsShutdown || hasWork(); });
 
                 if (!hasWork())
@@ -253,6 +260,7 @@ namespace Chicane
                 catch (...)
                 {
                     std::lock_guard<std::mutex> lock(m_mutex);
+
                     if (!batch->error)
                     {
                         batch->error = std::current_exception();
@@ -262,6 +270,7 @@ namespace Chicane
 
             {
                 std::lock_guard<std::mutex> lock(m_mutex);
+
                 if (batch->remaining > count)
                 {
                     batch->remaining -= count;
@@ -274,6 +283,7 @@ namespace Chicane
                 if (batch->remaining == 0)
                 {
                     const auto found = std::find(m_batches.begin(), m_batches.end(), batch);
+
                     if (found != m_batches.end())
                     {
                         m_batches.erase(found);

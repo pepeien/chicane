@@ -13,6 +13,7 @@ namespace Chicane
             )
             {
                 std::vector<vk::DescriptorSetLayoutBinding> setLayoutBidings;
+
                 setLayoutBidings.reserve(inBidingsCreateInfo.count);
 
                 for (std::uint32_t i = 0; i < inBidingsCreateInfo.count; i++)
@@ -22,7 +23,6 @@ namespace Chicane
                     setLayoutBiding.descriptorType  = inBidingsCreateInfo.types[i];
                     setLayoutBiding.descriptorCount = inBidingsCreateInfo.counts[i];
                     setLayoutBiding.stageFlags      = inBidingsCreateInfo.stages[i];
-
                     setLayoutBidings.push_back(setLayoutBiding);
                 }
 

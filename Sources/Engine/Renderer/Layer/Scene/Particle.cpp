@@ -26,11 +26,13 @@ namespace Chicane
             binding.bIsVertex   = true;
             binding.bIsFragment = false;
             layout.bindings.push_back(binding);
+
             binding.binding     = RHI_BINDING_PARTICLES;
             binding.type        = RHI::BindingType::StorageBuffer;
             binding.bIsVertex   = true;
             binding.bIsFragment = false;
             layout.bindings.push_back(binding);
+
             m_layout = device->createBindGroupLayout(layout);
 
             RHI::PipelineCreateInfo desc;
@@ -53,6 +55,7 @@ namespace Chicane
         void LSceneParticle::onDestruction()
         {
             RHI::Device* device = m_backend->getRHIDevice();
+
             if (!device)
             {
                 return;
@@ -62,6 +65,7 @@ namespace Chicane
             {
                 device->destroyBindGroup(group);
             }
+
             device->destroyPipeline(m_pipeline);
             device->destroyBindGroupLayout(m_layout);
         }

@@ -25,6 +25,7 @@ namespace Editor
     Chicane::String Console::sCommandNameFromMethod(const Chicane::String& inMethod)
     {
         Chicane::String name = inMethod;
+
         if (name.startsWith("on") && name.size() > 2)
         {
             name = name.substr(2);
@@ -73,6 +74,7 @@ namespace Editor
         }
 
         Chicane::Grid::Component* input = findCommandInput();
+
         if (!input || !input->isFocused())
         {
             return false;
@@ -97,6 +99,7 @@ namespace Editor
         if (event.button == Chicane::Input::KeyboardButton::Escape && bHasSuggestions)
         {
             suggestions.clear();
+
             bHasSuggestions = false;
 
             return true;
@@ -139,7 +142,9 @@ namespace Editor
     void Console::onPickSuggestion(Chicane::String inValue)
     {
         command = inValue.trim();
+
         suggestions.clear();
+
         bHasSuggestions = false;
         m_highlighted   = 0;
     }
@@ -157,6 +162,7 @@ namespace Editor
             }
 
             m_commandIndex[inName] = m_commands.size();
+
             m_commands.push_back({bInHasArgument, inName, inMethod});
         };
 
@@ -165,12 +171,14 @@ namespace Editor
         add("source", Chicane::String::sEmpty(), true);
 
         Chicane::Grid::View* view = Tool::sInstance().getView().get();
+
         if (!view)
         {
             return;
         }
 
         const Chicane::ReflectionTypeInfo* type = Chicane::ReflectionTypeRegistry::sInstance().find(typeid(*view));
+
         if (!type)
         {
             return;
@@ -190,10 +198,12 @@ namespace Editor
     void Console::refreshSuggestions()
     {
         suggestions.clear();
+
         m_highlighted = 0;
 
         const Chicane::String line  = command.trim();
         const std::size_t     space = line.firstOf(' ');
+
         if (space != Chicane::String::npos)
         {
             bHasSuggestions = false;
@@ -202,6 +212,7 @@ namespace Editor
         }
 
         const Chicane::String prefix = line.toLower();
+
         for (const ConsoleCommand& entry : m_commands)
         {
             if (prefix.isEmpty() || entry.name.toLower().startsWith(prefix))
@@ -216,6 +227,7 @@ namespace Editor
     void Console::complete()
     {
         refreshSuggestions();
+
         if (suggestions.empty())
         {
             return;
@@ -228,6 +240,7 @@ namespace Editor
 
         command         = suggestions.at(m_highlighted);
         bHasSuggestions = suggestions.size() > 1;
+
         if (!bHasSuggestions)
         {
             suggestions.clear();
@@ -237,7 +250,9 @@ namespace Editor
     void Console::submit()
     {
         const Chicane::String line = command.trim();
+
         suggestions.clear();
+
         bHasSuggestions = false;
         m_highlighted   = 0;
         command         = Chicane::String::sEmpty();
@@ -260,6 +275,7 @@ namespace Editor
             space == Chicane::String::npos ? Chicane::String::sEmpty() : inLine.substr(space + 1).trim();
 
         const ConsoleCommand* found = findCommand(name);
+
         if (!found)
         {
             Chicane::Log::error("Unknown command [%s]. Type help for a list of commands.", name.toChar());
@@ -294,6 +310,7 @@ namespace Editor
         }
 
         Chicane::Log::info("Commands:");
+
         for (const ConsoleCommand& entry : m_commands)
         {
             Chicane::Log::emmit(
@@ -307,6 +324,7 @@ namespace Editor
     void Console::executeMethod(const ConsoleCommand& inCommand, const Chicane::String& inArgument)
     {
         Chicane::Grid::View* view = Tool::sInstance().getView().get();
+
         if (!view)
         {
             return;
@@ -314,6 +332,7 @@ namespace Editor
 
         const Chicane::ReflectionTypeInfo* type = Chicane::ReflectionTypeRegistry::sInstance().find(typeid(*view));
         const Chicane::ReflectionTypeMethodInfo* method = type ? type->findMethod(inCommand.method) : nullptr;
+
         if (!method)
         {
             Chicane::Log::error("Command [%s] is no longer available.", inCommand.name.toChar());
@@ -329,7 +348,9 @@ namespace Editor
         }
 
         Chicane::ReflectionTypeMethod call(method);
+
         call.bind(view);
+
         if (inCommand.bHasArgument)
         {
             call.addParam(inArgument);
@@ -355,6 +376,7 @@ namespace Editor
         }
 
         const Chicane::FileSystem::Path path(inPath);
+
         if (!Chicane::FileSystem::exists(path))
         {
             Chicane::Log::error("File [%s] does not exist.", inPath.toChar());
@@ -363,6 +385,7 @@ namespace Editor
         }
 
         Chicane::Script::Context context;
+
         if (!context.open(Chicane::Script::Context::FLAG_MODULE))
         {
             Chicane::Log::error("Failed to open a script context.");
@@ -413,12 +436,14 @@ namespace Editor
     void Console::applyHighlight()
     {
         Chicane::Grid::Component* list = findSuggestions();
+
         if (!list)
         {
             return;
         }
 
         const std::vector<Chicane::Grid::Component*>& rows = list->getChildren();
+
         for (std::size_t i = 0; i < rows.size(); i++)
         {
             if (Chicane::Grid::Component* row = rows.at(i))
@@ -458,6 +483,7 @@ namespace Editor
     const ConsoleCommand* Console::findCommand(const Chicane::String& inName) const
     {
         const Chicane::String lower = inName.toLower();
+
         for (const ConsoleCommand& entry : m_commands)
         {
             if (entry.name.toLower().equals(lower))

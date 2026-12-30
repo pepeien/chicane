@@ -12,7 +12,6 @@ namespace Chicane
 
                 vk::CommandBufferBeginInfo commandBufferBegin;
                 commandBufferBegin.flags = vk::CommandBufferUsageFlagBits::eOneTimeSubmit;
-
                 inCommandBuffer.begin(commandBufferBegin);
             }
 
@@ -21,7 +20,6 @@ namespace Chicane
                 vk::SubmitInfo submitInfo;
                 submitInfo.commandBufferCount = 1;
                 submitInfo.pCommandBuffers    = &inCommandBuffer;
-
                 endJob(inQueue, submitInfo, inDescription);
             }
 

@@ -83,6 +83,7 @@ namespace Editor
 
         const Chicane::Vec3 offset = m_character->getAbsoluteTranslation() - m_pivot;
         m_distance                 = std::sqrt(offset.dot(offset));
+
         if (m_distance < MIN_DISTANCE)
         {
             m_distance = MIN_DISTANCE;
@@ -108,12 +109,14 @@ namespace Editor
                 Chicane::Input::Status::Pressed,
                 [this, inButton]() { onMouseButton(inButton, true); }
             );
+
             inController->bindEvent(
                 inButton,
                 Chicane::Input::Status::Released,
                 [this, inButton]() { onMouseButton(inButton, false); }
             );
         };
+
         bindMouse(Chicane::Input::MouseButton::Left);
         bindMouse(Chicane::Input::MouseButton::Middle);
         bindMouse(Chicane::Input::MouseButton::Right);
@@ -125,12 +128,14 @@ namespace Editor
                 Chicane::Input::Status::Pressed,
                 [this, inButton]() { onModifierKey(inButton, true); }
             );
+
             inController->bindEvent(
                 inButton,
                 Chicane::Input::Status::Released,
                 [this, inButton]() { onModifierKey(inButton, false); }
             );
         };
+
         bindModifier(Chicane::Input::KeyboardButton::LShift);
         bindModifier(Chicane::Input::KeyboardButton::RShift);
         bindModifier(Chicane::Input::KeyboardButton::LCtrl);
@@ -148,6 +153,7 @@ namespace Editor
         const float         horiz  = std::sqrt(offset.x * offset.x + offset.y * offset.y);
 
         m_distance = std::sqrt(offset.dot(offset));
+
         if (m_distance < MIN_DISTANCE)
         {
             m_distance = MIN_DISTANCE;
@@ -215,6 +221,7 @@ namespace Editor
         }
 
         const std::uint8_t bit = buttonBit(inButton);
+
         if (bInIsHeld)
         {
             m_buttons |= bit;
@@ -259,6 +266,7 @@ namespace Editor
     void Navigation::onModifierKey(Chicane::Input::KeyboardButton inButton, bool bInIsHeld)
     {
         const Chicane::Input::KeyboardButtonModifier flag = modifierFrom(inButton);
+
         if (flag == Chicane::Input::KeyboardButtonModifier::None)
         {
             return;
@@ -304,6 +312,7 @@ namespace Editor
             Chicane::Vec3 right;
             Chicane::Vec3 up;
             Chicane::Vec3 forward;
+
             viewBasis(yaw, pitch, right, up, forward);
 
             character->setAbsoluteRotation(0.0f, 0.0f, yaw);
@@ -312,6 +321,7 @@ namespace Editor
         };
 
         Chicane::Scene* scene = character->getScene();
+
         if (scene && !scene->ownsObjects())
         {
             scene->runOnOwner(commit);
@@ -340,6 +350,7 @@ namespace Editor
         Chicane::Vec3 right   = Chicane::Vec3::sZero();
         Chicane::Vec3 up      = Chicane::Vec3::sZero();
         Chicane::Vec3 forward = Chicane::Vec3::sZero();
+
         viewBasis(m_yaw, m_pitch, right, up, forward);
 
         const float scale = m_distance * PAN_SPEED;
@@ -370,12 +381,14 @@ namespace Editor
         const auto blocks = [this](const std::shared_ptr<Chicane::Scene>& inScene) -> bool
         {
             const std::shared_ptr<Scene> scene = std::dynamic_pointer_cast<Scene>(inScene);
+
             if (!scene)
             {
                 return false;
             }
 
             Gizmo* gizmo = scene->getGizmo();
+
             if (!gizmo)
             {
                 return false;
@@ -433,6 +446,7 @@ namespace Editor
         const bool bMouseHeld = has(Chicane::Input::MouseButton::Middle) ||
                                 (has(Chicane::Input::KeyboardButtonModifier::Alt) &&
                                  (has(Chicane::Input::MouseButton::Left) || has(Chicane::Input::MouseButton::Right)));
+
         if (bMouseHeld)
         {
             return;
@@ -457,6 +471,7 @@ namespace Editor
     bool Navigation::isViewportHovered() const
     {
         std::shared_ptr<Chicane::Grid::View> view = Tool::sInstance().getView();
+
         if (!view)
         {
             return true;

@@ -210,6 +210,7 @@ namespace Chicane
         }
 
         const void* instance = unpack(inValue);
+
         if (!instance)
         {
             return {};

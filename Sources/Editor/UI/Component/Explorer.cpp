@@ -106,11 +106,14 @@ namespace Editor
     void Explorer::onLoad()
     {
         Chicane::XmlNode tile = m_tileDocument.appendChild(ExplorerItem::TAG_ID);
+
         tile.setAttribute("class", "--{{ layout }}");
         tile.setAttribute("onClick", "{{ onActivateItem(itemName) }}");
 
         m_rootFolder = Chicane::FileSystem::Item(Chicane::FileSystem::ItemType::Folder, ".");
+
         ensureListed(m_rootFolder);
+
         explorerFolder = m_rootFolder;
 
         setIconSizeFactor(m_iconSizeFactor);
@@ -126,6 +129,7 @@ namespace Editor
         {
             const Chicane::Input::MouseButtonEvent event =
                 *static_cast<Chicane::Input::MouseButtonEvent*>(inEvent.data);
+
             if (event.button != Chicane::Input::MouseButton::Left)
             {
                 return Chicane::Grid::Container::onEvent(inEvent);
@@ -142,6 +146,7 @@ namespace Editor
                     }
 
                     ExplorerItem* tile = static_cast<ExplorerItem*>(node);
+
                     if (tile->kind != ExplorerItemKind::Folder || tile->itemPath.isEmpty())
                     {
                         continue;
@@ -163,6 +168,7 @@ namespace Editor
             const Chicane::Input::MouseMotionEvent event =
                 *static_cast<Chicane::Input::MouseMotionEvent*>(inEvent.data);
             m_pointer = event.location;
+
             updateItemDrag(m_pointer);
 
             return Chicane::Grid::Container::onEvent(inEvent);
@@ -180,10 +186,13 @@ namespace Editor
     {
         {
             CH_TRACER_SCOPE_SLICE("Editor", "Explorer", "Tick");
+
             Chicane::Grid::Container::tick(inDeltaTime);
         }
+
         {
             CH_TRACER_SCOPE_SLICE("Editor", "Explorer", "Tiles");
+
             syncGridTiles();
         }
     }
@@ -213,12 +222,15 @@ namespace Editor
         {
         case ExplorerFilter::All:
             m_filter = ExplorerFilter::Folders;
+
             break;
         case ExplorerFilter::Folders:
             m_filter = ExplorerFilter::Files;
+
             break;
         default:
             m_filter = ExplorerFilter::All;
+
             break;
         }
 
@@ -271,6 +283,7 @@ namespace Editor
         inPath = sToPathKey(Chicane::FileSystem::Path(inPath));
 
         Chicane::FileSystem::Item* found = findFolder(m_rootFolder, inPath);
+
         if (!found)
         {
             return;
@@ -283,6 +296,7 @@ namespace Editor
         selectedAssetName  = Chicane::String::sEmpty();
 
         const std::string key = inPath.toStandard();
+
         if (m_expandedPaths.erase(key) == 0)
         {
             m_expandedPaths.insert(key);
@@ -348,6 +362,7 @@ namespace Editor
         {
             const float dx = inPointer.x - m_dragOrigin.x;
             const float dy = inPointer.y - m_dragOrigin.y;
+
             if ((dx * dx) + (dy * dy) < (DRAG_GHOST_THRESHOLD_PX * DRAG_GHOST_THRESHOLD_PX))
             {
                 return;
@@ -387,6 +402,7 @@ namespace Editor
         }
 
         m_dragGhost = dynamic_cast<ExplorerItem*>(Chicane::Grid::Component::sCreate(m_tileDocument.getFirstChild()));
+
         if (!m_dragGhost)
         {
             return;
@@ -404,12 +420,14 @@ namespace Editor
         }
 
         ensureDragGhost();
+
         if (!m_dragGhost)
         {
             return;
         }
 
         m_dragGhost->showGhost(*inSource, m_dragItem, inPointer);
+
         m_bIsDragGhostVisible = true;
     }
 
@@ -467,6 +485,7 @@ namespace Editor
     void Explorer::appendTreeFolders(Chicane::FileSystem::Item::List& inItems, int inDepth)
     {
         std::vector<std::size_t> folders;
+
         folders.reserve(inItems.size());
 
         for (std::size_t i = 0; i < inItems.size(); i++)
@@ -487,6 +506,7 @@ namespace Editor
         for (const std::size_t index : folders)
         {
             Chicane::FileSystem::Item& folder = inItems.at(index);
+
             ensureListed(folder);
 
             ExplorerTreeEntry entry;
@@ -548,6 +568,7 @@ namespace Editor
             }
 
             Chicane::FileSystem::Item entry = child;
+
             entry.children.clear();
             gridItems.push_back(entry);
         }
@@ -669,18 +690,21 @@ namespace Editor
         const Chicane::Input::MouseWheelEvent event = *static_cast<Chicane::Input::MouseWheelEvent*>(inEvent.data);
 
         Chicane::Vec2 location = event.location;
+
         if (location.x == 0.0f && location.y == 0.0f)
         {
             location = m_pointer;
         }
 
         Chicane::Grid::Scrollable* target = findScrollableAt(location);
+
         if (!target)
         {
             return false;
         }
 
         const float step = std::max(16.0f, getStyle().font.size.get() * 3.0f);
+
         target->addScroll(-event.delta.x * step, -event.delta.y * step);
 
         return true;
@@ -689,18 +713,21 @@ namespace Editor
     bool Explorer::isOverViewport(const Chicane::Vec2& inLocation) const
     {
         const Chicane::Bounds2D viewport = Tool::sInstance().getViewportRect();
+
         if (viewport.isEmpty() || !viewport.contains(inLocation))
         {
             return false;
         }
 
         std::shared_ptr<Chicane::Grid::View> view = Tool::sInstance().getView();
+
         if (!view)
         {
             return true;
         }
 
         Chicane::Grid::Component* hit = view->getHitAt(inLocation);
+
         if (!hit)
         {
             return true;
@@ -725,6 +752,7 @@ namespace Editor
     void Explorer::syncGridTiles()
     {
         Chicane::Grid::Component* content = findGridContent();
+
         if (!content)
         {
             return;
@@ -736,9 +764,11 @@ namespace Editor
         const float                scrollNow  = scrollable ? scrollable->getScroll().y : 0.0f;
         const float   iconEmNow = ICON_SIZE_MIN_EM + m_iconSizeFactor * (ICON_SIZE_MAX_EM - ICON_SIZE_MIN_EM);
         std::uint64_t signature = 14695981039346656037ull;
+
         for (const Chicane::FileSystem::Item& item : gridItems)
         {
             const std::string path = item.path.lexicallyNormal().toString().toStandard();
+
             for (unsigned char ch : path)
             {
                 signature ^= static_cast<std::uint64_t>(ch);
@@ -765,6 +795,7 @@ namespace Editor
             while (!m_tiles.empty())
             {
                 ExplorerItem* extra = m_tiles.back();
+
                 m_tiles.pop_back();
                 content->removeChild(extra);
             }
@@ -799,6 +830,7 @@ namespace Editor
         const Chicane::Vec2 stride(std::max(cell.x + gap.x, 1.0f), std::max(cell.y + gap.y, 1.0f));
 
         std::size_t columns = 1;
+
         if (!bIsVertical && view.x > 0.0f)
         {
             columns = std::max(static_cast<std::size_t>(1), static_cast<std::size_t>(view.x / stride.x));
@@ -836,6 +868,7 @@ namespace Editor
         while (m_tiles.size() > window)
         {
             ExplorerItem* extra = m_tiles.back();
+
             m_tiles.pop_back();
             content->removeChild(extra);
         }
@@ -852,6 +885,7 @@ namespace Editor
                             : Chicane::Vec2(static_cast<float>(column) * stride.x, static_cast<float>(row) * stride.y);
 
             const bool bShouldRestyle = bHasLayoutChanged || bHasIconSizeChanged;
+
             tile->bind(&gridItems.at(dataIndex), static_cast<int>(dataIndex), slot, bShouldRestyle);
         }
     }
@@ -861,6 +895,7 @@ namespace Editor
         Chicane::Grid::Component* content = findGridContent();
         ExplorerItem*             tile =
             dynamic_cast<ExplorerItem*>(Chicane::Grid::Component::sCreate(m_tileDocument.getFirstChild()));
+
         if (content && tile)
         {
             content->addChild(tile);
@@ -897,6 +932,7 @@ namespace Editor
         }
 
         const std::string key = sToPathKey(inFolder.path).toStandard();
+
         if (m_listedPaths.find(key) != m_listedPaths.end())
         {
             return;
@@ -908,24 +944,30 @@ namespace Editor
     void Explorer::pumpListings()
     {
         std::vector<Chicane::FileSystem::Listing> ready;
+
         Chicane::FileSystem::pumpLs(ready);
+
         if (ready.empty())
         {
             return;
         }
 
         bool bDidApply = false;
+
         for (Chicane::FileSystem::Listing& listing : ready)
         {
             const Chicane::String      key    = sToPathKey(listing.path);
             Chicane::FileSystem::Item* folder = findFolder(m_rootFolder, key);
+
             if (!folder)
             {
                 continue;
             }
 
             folder->children = std::move(listing.children);
+
             m_listedPaths.insert(key.toStandard());
+
             bDidApply = true;
         }
 

@@ -27,6 +27,7 @@ namespace Chicane
         while (largest > 1)
         {
             largest >>= 1;
+
             count++;
         }
 
@@ -50,6 +51,7 @@ namespace Chicane
         {
             width  = std::max(1u, width / 2);
             height = std::max(1u, height / 2);
+
             mip++;
         }
 
@@ -65,6 +67,7 @@ namespace Chicane
         while (true)
         {
             bytes += static_cast<std::size_t>(width) * height * 4u;
+
             if (width == 1 && height == 1)
             {
                 break;

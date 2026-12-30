@@ -41,6 +41,7 @@ namespace Chicane
         while (inApplication[index] != '\0' && index + 1 < sizeof(t_tracerApplication))
         {
             t_tracerApplication[index] = inApplication[index];
+
             index++;
         }
 

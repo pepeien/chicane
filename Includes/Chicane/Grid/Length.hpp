@@ -4,6 +4,7 @@
 #include "Chicane/Core/String.hpp"
 
 #include "Chicane/Grid.hpp"
+#include "Chicane/Grid/Size.hpp"
 
 namespace Chicane
 {
@@ -14,7 +15,13 @@ namespace Chicane
         public:
             bool isAuto() const
             {
-                return source.isEmpty() || source.equals("auto", "none", "inherit", "unset", "initial");
+                return source.isEmpty() || source.equals(
+                                               Size::AUTO_KEYWORD,
+                                               Size::NONE_KEYWORD,
+                                               Size::INHERIT_KEYWORD,
+                                               Size::UNSET_KEYWORD,
+                                               Size::INITIAL_KEYWORD
+                                           );
             }
 
         public:

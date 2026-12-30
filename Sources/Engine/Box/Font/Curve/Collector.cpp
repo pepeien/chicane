@@ -54,7 +54,6 @@ namespace Chicane
             curve.start   = inStart;
             curve.control = inControl;
             curve.end     = inEnd;
-
             curves.push_back(curve);
 
             cursor = inEnd;

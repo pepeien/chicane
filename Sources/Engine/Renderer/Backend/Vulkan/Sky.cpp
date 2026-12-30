@@ -49,6 +49,7 @@ namespace Chicane
 
             return static_cast<std::uint16_t>(sign | (static_cast<std::uint32_t>(exp) << 10u) | (mant >> 13u));
         }
+
         VulkanSky::VulkanSky(const VulkanSkyCreateInfo& inCreateInfo)
             : m_logicalDevice(inCreateInfo.logicalDevice),
               m_physicalDevice(inCreateInfo.physicalDevice),
@@ -76,12 +77,14 @@ namespace Chicane
             if (sampler)
             {
                 m_logicalDevice.destroySampler(sampler);
+
                 sampler = nullptr;
             }
 
             if (view)
             {
                 m_logicalDevice.destroyImageView(view);
+
                 view = nullptr;
             }
 
@@ -103,6 +106,7 @@ namespace Chicane
             info.imageLayout = vk::ImageLayout::eShaderReadOnlyOptimal;
             info.imageView   = view;
             info.sampler     = sampler;
+
             return info;
         }
 
@@ -128,6 +132,7 @@ namespace Chicane
             while (largest > 1)
             {
                 largest >>= 1;
+
                 m_mipLevels++;
             }
         }
@@ -192,13 +197,16 @@ namespace Chicane
             createInfo.size  = faceBytes * faces;
 
             VulkanBuffer stagingBuffer;
+
             stagingBuffer.init(createInfo);
+
             void* writeLocation = stagingBuffer.map();
 
             std::vector<unsigned char> srgb(static_cast<std::size_t>(extent.width) * extent.height * 4u);
             std::vector<std::uint16_t> linear(static_cast<std::size_t>(extent.width) * extent.height * 4u);
 
             vk::DeviceSize offset = 0;
+
             for (const Image::Reference reference : inImages)
             {
                 std::fill(linear.begin(), linear.end(), 0);
@@ -278,7 +286,6 @@ namespace Chicane
             descriptorSetInfo.descriptorType  = vk::DescriptorType::eCombinedImageSampler;
             descriptorSetInfo.descriptorCount = 1;
             descriptorSetInfo.pImageInfo      = &descriptorInfo;
-
             m_logicalDevice.updateDescriptorSets(descriptorSetInfo, nullptr);
         }
     }

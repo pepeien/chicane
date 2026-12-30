@@ -291,6 +291,7 @@ namespace Editor
     {
         {
             CH_TRACER_SCOPE_SLICE("Editor", "Home", "Outliner");
+
             watchOutliner();
             flushPendingRebuilds();
         }
@@ -345,6 +346,7 @@ namespace Editor
                            )
         {
             Chicane::Scene* scene = inScene.get();
+
             if (scene == outWatched)
             {
                 return;
@@ -352,6 +354,7 @@ namespace Editor
 
             outActors.complete();
             outComponents.complete();
+
             outWatched            = scene;
             outActorSignature     = 0;
             outComponentSignature = 0;
@@ -365,12 +368,14 @@ namespace Editor
                 [this, &outActorSignature](std::vector<Chicane::Actor*> inActors)
                 {
                     const std::uint64_t signature = outlinerSignature(inActors);
+
                     if (signature == outActorSignature)
                     {
                         return;
                     }
 
                     outActorSignature = signature;
+
                     requestOutlinerRebuild();
                 }
             );
@@ -378,12 +383,14 @@ namespace Editor
                 [this, &outComponentSignature](std::vector<Chicane::Component*> inComponents)
                 {
                     const std::uint64_t signature = outlinerSignature(inComponents);
+
                     if (signature == outComponentSignature)
                     {
                         return;
                     }
 
                     outComponentSignature = signature;
+
                     requestOutlinerRebuild();
                 }
             );
@@ -412,6 +419,7 @@ namespace Editor
         unbindController();
 
         Chicane::Controller* controller = Tool::sInstance().getController();
+
         if (!controller)
         {
             return;
@@ -463,6 +471,7 @@ namespace Editor
                 }
 
                 Chicane::Window* window = Tool::sInstance().getWindow();
+
                 if (window && window->isTextInputActive())
                 {
                     return;
@@ -484,18 +493,21 @@ namespace Editor
         dialog.bCanSelectMany = false;
         dialog.location       = "/";
         dialog.title          = "Select mesh";
+
         dialog.addFilter("Meshes", {Chicane::Box::Mesh::EXTENSION});
 
         dialog.open(
             [](const Chicane::FileSystem::Item::List& inFiles)
             {
                 std::shared_ptr<Chicane::Scene> scene = editorScene();
+
                 if (!scene)
                 {
                     return;
                 }
 
                 std::shared_ptr<Scene> editor = asEditorScene(scene);
+
                 if (!editor)
                 {
                     return;
@@ -549,7 +561,9 @@ namespace Editor
         }
 
         const std::size_t expanded = m_expandedOutlinerItems.size();
+
         expandOutlinerAncestors(selectedItem);
+
         const bool bSizeDiffers = static_cast<bool>(m_expandedOutlinerItems.size() != expanded);
 
         if (bSizeDiffers)
@@ -611,12 +625,14 @@ namespace Editor
         }
 
         std::shared_ptr<Scene> scene = asEditorScene(workspaceScene(bIsAssetsWorkspace));
+
         if (!scene)
         {
             return;
         }
 
         Chicane::Object* item = selectedItem;
+
         onItemSelection(nullptr);
         scene->destroyObject(item);
     }
@@ -663,6 +679,7 @@ namespace Editor
         bIsAssetsWorkspace   = workspace.equals(WORKSPACE_ASSETS);
         viewportTabState     = bIsViewportWorkspace ? STATE_ACTIVE : STATE_IDLE;
         assetsTabState       = bIsAssetsWorkspace ? STATE_ACTIVE : STATE_IDLE;
+
         navigate(inValue);
 
         if (m_activeWorkspace.equals(inValue))
@@ -683,6 +700,7 @@ namespace Editor
         }
 
         selectedItem = nullptr;
+
         syncViewportPreview(this, nullptr);
 
         const bool bAssetsWorkspace = static_cast<bool>(bIsAssetsWorkspace);
@@ -721,12 +739,14 @@ namespace Editor
         Chicane::FileSystem::FileDialog dialog;
         dialog.bCanSelectMany = false;
         dialog.title          = "Open Track";
+
         dialog.addFilter("Tracks", {Chicane::Track::EXTENSION});
 
         dialog.open(
             [this](const Chicane::FileSystem::Item::List& inFiles)
             {
                 std::shared_ptr<Chicane::Scene> scene = editorScene();
+
                 if (!scene)
                 {
                     return;
@@ -740,6 +760,7 @@ namespace Editor
                     }
 
                     const Chicane::FileSystem::Path path = item.path;
+
                     scene->runOnOwner(
                         [scene, path]()
                         {
@@ -759,6 +780,7 @@ namespace Editor
     void HomeView::onTrackSave()
     {
         std::shared_ptr<Chicane::Scene> scene = editorScene();
+
         if (!scene)
         {
             return;
@@ -779,12 +801,14 @@ namespace Editor
         Chicane::FileSystem::FileDialog dialog;
         dialog.bCanSelectMany = false;
         dialog.title          = "Save Track";
+
         dialog.addFilter("Tracks", {Chicane::Track::EXTENSION});
 
         dialog.open(
             [](const Chicane::FileSystem::Item::List& inFiles)
             {
                 std::shared_ptr<Chicane::Scene> scene = editorScene();
+
                 if (!scene)
                 {
                     return;
@@ -793,6 +817,7 @@ namespace Editor
                 for (const Chicane::FileSystem::Item& item : inFiles)
                 {
                     Chicane::FileSystem::Path path = item.path;
+
                     if (!path.extension().toString().equals(Chicane::Track::EXTENSION))
                     {
                         path = path.withExtension(Chicane::Track::EXTENSION);
@@ -815,6 +840,7 @@ namespace Editor
         }
 
         std::shared_ptr<Chicane::Scene> scene = editorScene();
+
         if (!scene)
         {
             return;
@@ -829,6 +855,7 @@ namespace Editor
             }
 
             std::shared_ptr<Scene> editor = asEditorScene(scene);
+
             if (!editor)
             {
                 break;
@@ -853,9 +880,11 @@ namespace Editor
         outlinerNodes.clear();
 
         std::shared_ptr<Chicane::Scene> scene = workspaceScene(bIsAssetsWorkspace);
+
         if (!scene)
         {
             m_expandedOutlinerItems.clear();
+
             m_editingOutlinerItem = nullptr;
             m_outlinerEditId      = Chicane::String::sEmpty();
 
@@ -863,6 +892,7 @@ namespace Editor
         }
 
         std::unordered_set<Chicane::Object*> live;
+
         for (Chicane::Actor* actor : scene->getActors())
         {
             if (!actor || actor->isTransient())
@@ -888,6 +918,7 @@ namespace Editor
         if (selectedItem && live.find(selectedItem) == live.end())
         {
             selectedItem = nullptr;
+
             syncViewportPreview(this, nullptr);
 
             if (std::shared_ptr<Scene> editor = asEditorScene(scene))
@@ -963,10 +994,12 @@ namespace Editor
     void HomeView::syncOutlinerSelection()
     {
         bool bFound = selectedItem == nullptr;
+
         for (OutlinerNode& node : outlinerNodes)
         {
             const bool            bIsSelected = node.item == selectedItem;
             const Chicane::String next        = bIsSelected ? OUTLINER_SELECTED : STATE_IDLE;
+
             if (bIsSelected)
             {
                 bFound = true;
@@ -981,15 +1014,15 @@ namespace Editor
         if (selectedItem && !bFound)
         {
             requestOutlinerRebuild();
+
             return;
         }
-
-        (void)0;
     }
 
     void HomeView::commitOutlinerEdit(bool bInShouldRebuild)
     {
         Chicane::Object* item = m_editingOutlinerItem;
+
         if (!item)
         {
             return;
@@ -1007,6 +1040,7 @@ namespace Editor
             if (bHasScene)
             {
                 Chicane::Object* existing = scene->getObject(id);
+
                 if (!existing || existing == item)
                 {
                     item->setId(id);
@@ -1071,6 +1105,7 @@ namespace Editor
     {
         std::shared_ptr<Chicane::Scene> world = Tool::sInstance().getActiveWorld();
         Scene*                          scene = dynamic_cast<Scene*>(world.get());
+
         if (!scene)
         {
             return;
@@ -1194,11 +1229,13 @@ namespace Editor
 
         HeaderMenuItem file = {};
         file.label          = "File";
+
         file.children.push_back(level);
         menus.push_back(file);
 
         HeaderMenuItem themes = {};
         themes.label          = "Themes";
+
         for (const Chicane::String& name : {"light", "dark"})
         {
             HeaderMenuItem submenu = {};
@@ -1209,6 +1246,7 @@ namespace Editor
 
         HeaderMenuItem settings = {};
         settings.label          = "Settings";
+
         settings.children.push_back(themes);
         menus.push_back(settings);
     }

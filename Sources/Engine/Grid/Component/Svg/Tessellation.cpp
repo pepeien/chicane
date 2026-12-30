@@ -9,6 +9,7 @@ namespace Chicane
         const Primitive* SvgTessellation::find(const std::string& inKey) const
         {
             const auto found = m_cache.find(inKey);
+
             if (found == m_cache.end())
             {
                 return nullptr;
@@ -52,6 +53,7 @@ namespace Chicane
         bool SvgTessellation::pump()
         {
             std::vector<SvgTessellationReady> ready = m_ready.drain();
+
             if (ready.empty())
             {
                 return false;
@@ -60,6 +62,7 @@ namespace Chicane
             for (SvgTessellationReady& entry : ready)
             {
                 m_inFlight.erase(entry.key);
+
                 m_cache[std::move(entry.key)] = std::move(entry.primitive);
             }
 

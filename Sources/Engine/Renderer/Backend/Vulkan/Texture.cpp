@@ -36,12 +36,14 @@ namespace Chicane
             if (sampler)
             {
                 m_logicalDevice.destroySampler(sampler);
+
                 sampler = nullptr;
             }
 
             if (view)
             {
                 m_logicalDevice.destroyImageView(view);
+
                 view = nullptr;
             }
 
@@ -146,6 +148,7 @@ namespace Chicane
                 inCreateInfo.texture && inCreateInfo.texture->mips ? inCreateInfo.texture->mips.get() : nullptr;
 
             std::uint32_t uploaded = 0;
+
             for (std::uint32_t gpuLevel = 0; gpuLevel < m_mipLevels; gpuLevel++)
             {
                 const std::uint32_t sourceLevel = m_residentMinMip + gpuLevel;
@@ -184,6 +187,7 @@ namespace Chicane
                 bufferCreateInfo.size  = size;
 
                 VulkanBuffer stagingBuffer;
+
                 stagingBuffer.init(bufferCreateInfo);
 
                 void*      writeLocation    = stagingBuffer.map();
@@ -200,6 +204,7 @@ namespace Chicane
                 if (!bWidthLevelWidth)
                 {
                     std::vector<Image::Pixel> resized(static_cast<std::size_t>(bufferCreateInfo.size));
+
                     image->blit(resized.data(), static_cast<int>(levelWidth), static_cast<int>(levelHeight));
                     std::memcpy(writeLocation, resized.data(), static_cast<std::size_t>(bufferCreateInfo.size));
                 }
@@ -229,6 +234,7 @@ namespace Chicane
                 );
 
                 stagingBuffer.destroy();
+
                 uploaded++;
             }
 

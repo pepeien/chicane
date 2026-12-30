@@ -5,6 +5,8 @@
 
 #include "Chicane/Drift/Direction.hpp"
 
+#include "Chicane/Grid/Size.hpp"
+
 namespace Chicane
 {
     namespace Grid
@@ -35,6 +37,7 @@ namespace Chicane
         void Animatable::replayAnimation()
         {
             m_animator.stopPlayer();
+
             m_animationClip = String::sEmpty();
             m_animationFlags |= AnimatableFlags::ReplayingAnimation;
         }
@@ -50,7 +53,9 @@ namespace Chicane
             if (!has(m_animationFlags, AnimatableFlags::AnimationReady))
             {
                 outStyle.snapshot();
+
                 m_animationFlags |= AnimatableFlags::AnimationReady;
+
                 rememberResolved();
 
                 return;
@@ -60,7 +65,9 @@ namespace Chicane
                 !m_animator.hasPlayer())
             {
                 m_animator.stop();
+
                 m_animationClip = "";
+
                 outStyle.snapshot();
                 rememberResolved();
 
@@ -104,9 +111,9 @@ namespace Chicane
                 }
 
                 const bool bHasPercentBasis =
-                    (id == StylePropertyId::Transform && outStyle.transform.getRaw().contains('%') &&
+                    (id == StylePropertyId::Transform && outStyle.transform.getRaw().contains(Size::PERCENTAGE_UNIT) &&
                      outStyle.transform.getRaw().equals(m_lastTransformRaw)) ||
-                    (id == StylePropertyId::Translate && outStyle.translate.getRaw().contains('%') &&
+                    (id == StylePropertyId::Translate && outStyle.translate.getRaw().contains(Size::PERCENTAGE_UNIT) &&
                      outStyle.translate.getRaw().equals(m_lastTranslateRaw));
 
                 if (bHasPercentBasis && !m_animator.hasTween(id))
@@ -128,6 +135,7 @@ namespace Chicane
                 if (bAnimationNameEmptyOrNone)
                 {
                     m_animator.stopPlayer();
+
                     m_animationClip = "";
                 }
 

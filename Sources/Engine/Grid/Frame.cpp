@@ -14,6 +14,7 @@ namespace Chicane
         void Frame::reset()
         {
             viewport = Vec2();
+
             parent.clear();
             firstChild.clear();
             lastChild.clear();
@@ -25,13 +26,17 @@ namespace Chicane
             recycled.clear();
             style.clear();
             motion.clear();
+
             hovered = InvalidNode;
+
             box.clear();
             clip.clear();
             quadIndex.clear();
             glyphIndex.clear();
             display.clear();
+
             bDisplayMutated = false;
+
             m_free.clear();
             grow(1);
         }
@@ -60,7 +65,9 @@ namespace Chicane
             if (!m_free.empty())
             {
                 const NodeId id = m_free.back();
+
                 m_free.pop_back();
+
                 recycled[id]    = 0;
                 parent[id]      = InvalidNode;
                 firstChild[id]  = InvalidNode;
@@ -81,6 +88,7 @@ namespace Chicane
             }
 
             const NodeId id = static_cast<NodeId>(parent.size());
+
             grow(id + 1);
 
             return id;
@@ -94,6 +102,7 @@ namespace Chicane
             }
 
             const NodeId owner = parent[inId];
+
             if (owner != InvalidNode)
             {
                 if (prevSibling[inId] != InvalidNode)
@@ -123,6 +132,7 @@ namespace Chicane
         void Frame::recycle(NodeId inId)
         {
             retireDisplay(inId);
+
             firstChild[inId] = InvalidNode;
             lastChild[inId]  = InvalidNode;
             dirty[inId]      = 0;
@@ -133,6 +143,7 @@ namespace Chicane
             clip[inId]       = Box();
             generation[inId] += 1;
             recycled[inId] = 1;
+
             m_free.push_back(inId);
         }
 
@@ -144,6 +155,7 @@ namespace Chicane
             }
 
             bool bChanged = false;
+
             if (quadIndex[inId] != NoSlot && quadIndex[inId] < display.quads.size())
             {
                 display.quads[quadIndex[inId]] = Quad();
@@ -159,6 +171,7 @@ namespace Chicane
             }
 
             const auto previous = display.items.size();
+
             display.items.erase(
                 std::remove_if(
                     display.items.begin(),
@@ -167,6 +180,7 @@ namespace Chicane
                 ),
                 display.items.end()
             );
+
             if (display.items.size() != previous)
             {
                 bChanged = true;
@@ -189,7 +203,9 @@ namespace Chicane
             while (child != InvalidNode)
             {
                 const NodeId next = nextSibling[child];
+
                 destroyTree(child);
+
                 child = next;
             }
 
@@ -225,18 +241,22 @@ namespace Chicane
             dirty[inId] |= inBits;
 
             Dirty descendant = 0;
+
             if (inBits & DirtyBit::Bind)
             {
                 descendant |= DirtyBit::BindDesc;
             }
+
             if (inBits & DirtyBit::Style)
             {
                 descendant |= DirtyBit::StyleDesc;
             }
+
             if (inBits & DirtyBit::Layout)
             {
                 descendant |= DirtyBit::LayoutDesc;
             }
+
             if (inBits & DirtyBit::Paint)
             {
                 descendant |= DirtyBit::PaintDesc;

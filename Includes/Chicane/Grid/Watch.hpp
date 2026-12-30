@@ -4,7 +4,7 @@
 
 #include "Chicane/Grid.hpp"
 #include "Chicane/Grid/AttrKey.hpp"
-#include "Chicane/Grid/WatchSlot.hpp"
+#include "Chicane/Grid/Watch/Slot.hpp"
 
 namespace Chicane
 {

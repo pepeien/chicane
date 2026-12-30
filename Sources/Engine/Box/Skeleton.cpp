@@ -47,6 +47,7 @@ namespace Chicane
             SkeletonBoneEntry entry;
             entry.id          = inBone.id;
             entry.parentIndex = inParentIndex;
+
             entry.transform.setTransform(inBone.transform);
             outEntries.push_back(entry);
 
@@ -72,6 +73,7 @@ namespace Chicane
         void Skeleton::setBones(const SkeletonBone::List& inBones)
         {
             m_bones = inBones;
+
             rebuildEntries();
             writeBones();
         }
@@ -121,6 +123,7 @@ namespace Chicane
                 }
 
                 SkeletonBone bone;
+
                 bone.setFrom(child);
                 m_bones.push_back(bone);
             }
@@ -133,12 +136,14 @@ namespace Chicane
             m_entries.clear();
 
             std::unordered_set<String> ids;
+
             for (const SkeletonBone& bone : m_bones)
             {
                 flattenBone(bone, -1, m_entries, ids);
             }
 
             std::vector<Mat4> worlds(m_entries.size(), Mat4::One);
+
             for (std::size_t i = 0; i < m_entries.size(); i++)
             {
                 const Mat4 local                   = m_entries[i].transform.getMatrix();
@@ -161,9 +166,11 @@ namespace Chicane
         void Skeleton::writeBones()
         {
             XmlNode root = getXML();
+
             for (XmlNode child = root.getFirstChild(); child;)
             {
                 XmlNode next = child.getNextSibling();
+
                 if (String(child.getName()).equals(SkeletonBone::TAG))
                 {
                     root.removeChild(child);
@@ -175,6 +182,7 @@ namespace Chicane
             for (const SkeletonBone& bone : m_bones)
             {
                 XmlNode boneNode = root.appendChild(SkeletonBone::TAG);
+
                 bone.saveTo(boneNode);
             }
         }

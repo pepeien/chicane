@@ -28,7 +28,6 @@ namespace Chicane
                 positionDescription.location = 0;
                 positionDescription.format   = vk::Format::eR32G32B32Sfloat;
                 positionDescription.offset   = offsetof(Chicane::Vertex, position);
-
                 attributeDescriptions.push_back(positionDescription);
 
                 // Color
@@ -37,7 +36,6 @@ namespace Chicane
                 colorDescription.location = 1;
                 colorDescription.format   = vk::Format::eR32G32B32A32Sfloat;
                 colorDescription.offset   = offsetof(Chicane::Vertex, color);
-
                 attributeDescriptions.push_back(colorDescription);
 
                 // UV
@@ -46,7 +44,6 @@ namespace Chicane
                 UVDescription.location = 2;
                 UVDescription.format   = vk::Format::eR32G32Sfloat;
                 UVDescription.offset   = offsetof(Chicane::Vertex, uv);
-
                 attributeDescriptions.push_back(UVDescription);
 
                 // Normal
@@ -55,7 +52,6 @@ namespace Chicane
                 normalsDescription.location = 3;
                 normalsDescription.format   = vk::Format::eR32G32B32Sfloat;
                 normalsDescription.offset   = offsetof(Chicane::Vertex, normal);
-
                 attributeDescriptions.push_back(normalsDescription);
 
                 if (!bInHasTangent)
@@ -68,7 +64,6 @@ namespace Chicane
                 tangentDescription.location = 4;
                 tangentDescription.format   = vk::Format::eR32G32B32A32Sfloat;
                 tangentDescription.offset   = offsetof(Chicane::Vertex, tangent);
-
                 attributeDescriptions.push_back(tangentDescription);
 
                 return attributeDescriptions;

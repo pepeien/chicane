@@ -59,6 +59,7 @@ namespace Chicane
                 }
 
                 std::vector<const char*> extensions = EXTENSIONS;
+
                 extensions.insert(extensions.end(), sdlRawExtensions, sdlRawExtensions + sdlExtensionCount);
 
                 if (!areExtensionsSupported(extensions))

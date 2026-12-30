@@ -56,12 +56,14 @@ namespace Chicane
                 }
 
                 const Input::MouseButtonEvent event = *static_cast<Input::MouseButtonEvent*>(inEvent.data);
+
                 if (event.button != Input::MouseButton::Left || !containsPoint(event.location))
                 {
                     return false;
                 }
 
                 Component* hit = hasRoot() ? getRoot()->getHitAt(event.location) : nullptr;
+
                 if (SliderMath::isDescendantId(this, hit, "sliderDec") ||
                     SliderMath::isDescendantId(this, hit, "sliderInc") ||
                     SliderMath::isDescendantId(this, hit, "sliderValue"))
@@ -70,12 +72,14 @@ namespace Chicane
                 }
 
                 Component* track = SliderMath::findChildId(this, "sliderTrack");
+
                 if (track && !track->containsPoint(event.location))
                 {
                     return false;
                 }
 
                 m_flags |= InputSliderFlags::Sliding;
+
                 applyAt(event.location);
 
                 return true;
@@ -89,6 +93,7 @@ namespace Chicane
                 }
 
                 const Input::MouseMotionEvent event = *static_cast<Input::MouseMotionEvent*>(inEvent.data);
+
                 applyAt(event.location);
 
                 return true;
@@ -102,12 +107,14 @@ namespace Chicane
                 }
 
                 const Input::MouseWheelEvent event = *static_cast<Input::MouseWheelEvent*>(inEvent.data);
+
                 if (!containsPoint(event.location))
                 {
                     return false;
                 }
 
                 const int steps = SliderMath::wheelSteps(event.delta);
+
                 if (steps == 0)
                 {
                     return false;
@@ -165,6 +172,7 @@ namespace Chicane
         void InputButtonSlider::setValue(float inValue)
         {
             const float next = SliderMath::snapValue(inValue, min, max, step);
+
             if (std::fabs(value - next) <= 0.0001f)
             {
                 refreshPercentage();
@@ -175,6 +183,7 @@ namespace Chicane
 
             value = next;
             m_flags |= InputSliderFlags::Edited;
+
             refreshPercentage();
             refreshValueText();
             commit();
@@ -233,6 +242,7 @@ namespace Chicane
         void InputButtonSlider::refreshLabel()
         {
             const String next = parseText(getAttribute(LABEL_ATTRIBUTE_NAME)).trim();
+
             if (!next.equals(label))
             {
                 label = next;
@@ -243,6 +253,7 @@ namespace Chicane
         {
             Component*     track = SliderMath::findChildId(this, "sliderTrack");
             const Bounds2D box   = track ? track->getDrawBounds() : getDrawBounds();
+
             setValue(SliderMath::fromLocation(inLocation, box, min, max, step));
         }
 
@@ -274,6 +285,7 @@ namespace Chicane
             }
 
             const String next = SliderMath::formatValue(value, step, precision);
+
             if (!next.equals(valueText))
             {
                 valueText = next;

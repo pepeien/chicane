@@ -12,6 +12,7 @@ namespace Chicane
             const Path dir = inDir.lexicallyNormal();
 
             const auto cached = m_cache.find(dir);
+
             if (cached != m_cache.end())
             {
                 m_ready.push_back({dir, cached->second});
@@ -49,6 +50,7 @@ namespace Chicane
             for (Listing& listing : m_mailbox.drain())
             {
                 m_cache[listing.path] = listing.children;
+
                 m_inFlight.erase(listing.path);
                 m_ready.push_back(std::move(listing));
             }

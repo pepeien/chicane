@@ -42,6 +42,7 @@ namespace Chicane
                 inPhysics.getKerb()
                     ? inPhysics.getKerb()->resolveCollisionPreset(inPhysics.body.preset, inPhysics.body.motion).layer
                     : Kerb::resolveCollisionPreset(inPhysics.body.preset, inPhysics.body.motion).layer;
+
             if (layer != Kerb::ObjectLayer::Auto)
             {
                 return layer;
@@ -118,6 +119,7 @@ namespace Chicane
     {
         const Vec3  delta  = destination - origin;
         const float length = std::sqrt(delta.dot(delta));
+
         if (length <= FLT_EPSILON)
         {
             return Vec3::sZero();
@@ -134,6 +136,7 @@ namespace Chicane
         }
 
         const CPhysics* physics = findPhysics(inObject);
+
         if (!physics || !physics->isActive())
         {
             return false;

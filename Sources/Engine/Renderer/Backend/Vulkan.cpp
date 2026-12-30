@@ -74,12 +74,14 @@ namespace Chicane
             buildFrames();
             buildTimestampQueries();
             buildTextureDescriptor();
+
             m_rhi = std::make_unique<VulkanRHIDevice>(this);
             RHI::SamplerCreateInfo sampler;
             sampler.minFilter = RHI::SamplerFilter::Linear;
             sampler.magFilter = RHI::SamplerFilter::Linear;
             sampler.address   = RHI::SamplerAddress::ClampToEdge;
             m_linearSampler   = m_rhi->createSampler(sampler);
+
             bloom.init(m_rhi.get());
             bloom.resize(swapchain.extent.width, swapchain.extent.height, m_rhi->sceneColorFormat());
             buildLayers();
@@ -99,11 +101,14 @@ namespace Chicane
             destroyLayers();
             destroyViewTargets();
             bloom.destroy();
+
             if (m_linearSampler.handle)
             {
                 m_rhi->destroySampler(m_linearSampler);
+
                 m_linearSampler = {};
             }
+
             releaseRhiWraps();
             m_rhi.reset();
 
@@ -149,12 +154,14 @@ namespace Chicane
             CH_TRACER_SCOPE_SLICE("Renderer", "Vulkan", "Present");
 
             VulkanFrame& nextFrame = frames.at(m_currentFrameIndex);
+
             nextFrame.wait();
             resolveGpuTimestamp(m_currentFrameIndex);
 
             const auto [result, imageIndex] =
                 logicalDevice
                     .acquireNextImageKHR(swapchain.instance, UINT64_MAX, nextFrame.imageAvailableSemaphore, nullptr);
+
             if (result == vk::Result::eErrorOutOfDateKHR)
             {
                 rebuildSwapchain();
@@ -183,16 +190,20 @@ namespace Chicane
                 fillRhiFrame(nextFrame, nextImage);
                 {
                     CH_TRACER_SCOPE_SLICE("Renderer", "Vulkan", "ViewTargets");
+
                     renderViewTargets(m_rhiFrame, true);
                 }
+
                 renderLayers(
                     inFrame,
                     &m_rhiFrame,
                     [](const Layer* inLayer) { return !inLayer->getId().equals(UI_LAYER_ID); }
                 );
+
                 if (!isScreenComposited(inFrame))
                 {
                     CH_TRACER_SCOPE_SLICE("Renderer", "Vulkan", "Bloom");
+
                     bloom.apply(
                         m_rhiFrame.commands,
                         m_rhiFrame.sceneColor,
@@ -204,6 +215,7 @@ namespace Chicane
                         inFrame.hasFeature(RendererFeature::Bloom)
                     );
                 }
+
                 renderLayers(
                     inFrame,
                     &m_rhiFrame,
@@ -213,6 +225,7 @@ namespace Chicane
                 writeGpuTimestampEnd(nextFrame.commandBuffer, m_currentFrameIndex);
                 m_rhiFrame.commands->preparePresent(m_rhiFrame.presentColor);
             }
+
             nextFrame.end();
 
             const std::array<vk::PipelineStageFlags, 1> waitStages = {
@@ -229,6 +242,7 @@ namespace Chicane
             submitInfo.pSignalSemaphores    = &nextImage.renderFineshedSemaphore;
 
             vk::Result submitResult = graphicsQueue.submit(1, &submitInfo, nextFrame.fence);
+
             if (submitResult != vk::Result::eSuccess)
             {
                 throw std::runtime_error("Queue submit failed");
@@ -247,6 +261,7 @@ namespace Chicane
             presentInfo.pImageIndices      = &imageIndex;
 
             vk::Result presentResult = m_presentQueue.presentKHR(presentInfo);
+
             if (presentResult == vk::Result::eErrorOutOfDateKHR || presentResult == vk::Result::eSuboptimalKHR)
             {
                 rebuildSwapchain();
@@ -267,12 +282,14 @@ namespace Chicane
         {
             Renderer::VulkanRHIDevice*    device = static_cast<VulkanRHIDevice*>(m_rhi.get());
             Renderer::VulkanRHIImageData* image  = static_cast<VulkanRHIImageData*>(inImage.handle);
+
             if (!device || !image || !image->info.instance || m_currentFrameIndex >= frames.size())
             {
                 return;
             }
 
             const vk::ImageLayout oldLayout = device->rememberedLayout(image);
+
             if (oldLayout == vk::ImageLayout::eUndefined)
             {
                 return;
@@ -285,19 +302,23 @@ namespace Chicane
             case vk::ImageLayout::eColorAttachmentOptimal:
                 srcAccess = vk::AccessFlagBits::eColorAttachmentWrite;
                 srcStage  = vk::PipelineStageFlagBits::eColorAttachmentOutput;
+
                 break;
             case vk::ImageLayout::eDepthStencilAttachmentOptimal:
                 srcAccess = vk::AccessFlagBits::eDepthStencilAttachmentWrite;
                 srcStage  = vk::PipelineStageFlagBits::eLateFragmentTests;
+
                 break;
             case vk::ImageLayout::eShaderReadOnlyOptimal:
             case vk::ImageLayout::eDepthStencilReadOnlyOptimal:
                 srcAccess = vk::AccessFlagBits::eShaderRead;
                 srcStage  = vk::PipelineStageFlagBits::eFragmentShader;
+
                 break;
             default:
                 srcAccess = vk::AccessFlagBits::eMemoryRead | vk::AccessFlagBits::eMemoryWrite;
                 srcStage  = vk::PipelineStageFlagBits::eAllCommands;
+
                 break;
             }
 
@@ -325,6 +346,7 @@ namespace Chicane
                     nullptr,
                     barrier
                 );
+
             device->rememberLayout(image, vk::ImageLayout::eUndefined);
         }
 
@@ -334,6 +356,7 @@ namespace Chicane
         {
             outWidth  = 0;
             outHeight = 0;
+
             outRgba.clear();
 
             if (m_lastImageIndex >= swapchain.images.size() || !mainCommandBuffer)
@@ -346,6 +369,7 @@ namespace Chicane
             const VulkanSwapchainImage& image  = swapchain.images.at(m_lastImageIndex);
             const std::uint32_t         width  = swapchain.extent.width;
             const std::uint32_t         height = swapchain.extent.height;
+
             if (width == 0 || height == 0 || !image.colorImage.instance)
             {
                 return false;
@@ -364,6 +388,7 @@ namespace Chicane
             bufferCreateInfo.allocator = &allocator;
 
             VulkanBuffer staging;
+
             staging.init(bufferCreateInfo);
 
             VulkanCommandBufferWorker::startJob(mainCommandBuffer);
@@ -427,6 +452,7 @@ namespace Chicane
             VulkanCommandBufferWorker::endJob(mainCommandBuffer, graphicsQueue, "Capture Screen");
 
             const unsigned char* source = static_cast<const unsigned char*>(staging.map());
+
             if (!source)
             {
                 staging.destroy();
@@ -436,14 +462,17 @@ namespace Chicane
 
             outWidth  = width;
             outHeight = height;
+
             outRgba.resize(static_cast<std::size_t>(byteCount));
 
             const bool bSwapRedBlue = swapchain.colorFormat == vk::Format::eB8G8R8A8Unorm ||
                                       swapchain.colorFormat == vk::Format::eB8G8R8A8Srgb;
+
             for (std::uint32_t y = 0; y < height; ++y)
             {
                 const std::uint32_t srcRow = y * width * 4;
                 const std::uint32_t dstRow = y * width * 4;
+
                 for (std::uint32_t x = 0; x < width; ++x)
                 {
                     const std::uint32_t src           = srcRow + x * 4;
@@ -631,12 +660,14 @@ namespace Chicane
         void VulkanBackend::buildMainCommandBuffer()
         {
             VulkanCommandBufferCreateInfo createInfo = {logicalDevice, m_mainCommandPool};
+
             VulkanCommandBuffer::init(mainCommandBuffer, createInfo);
         }
 
         vk::Extent2D VulkanBackend::getSwapchainFallbackExtent() const
         {
             const Window* window = getRenderer()->getWindow();
+
             if (!window)
             {
                 return {};
@@ -694,6 +725,7 @@ namespace Chicane
             if (swapchain.instance)
             {
                 logicalDevice.destroySwapchainKHR(swapchain.instance);
+
                 swapchain.instance = nullptr;
             }
 
@@ -708,10 +740,12 @@ namespace Chicane
             }
 
             VulkanSwapchainSupportDetails supportDetails;
+
             VulkanSwapchain::querySupport(supportDetails, physicalDevice, surface);
 
             const vk::Extent2D extent =
                 VulkanSwapchain::chooseExtent(supportDetails.capabilities, getSwapchainFallbackExtent());
+
             if (extent.width == 0 || extent.height == 0)
             {
                 return;
@@ -720,6 +754,7 @@ namespace Chicane
             logicalDevice.waitIdle();
 
             VulkanSwapchainBundle next = {};
+
             if (!VulkanSwapchain::init(
                     next,
                     physicalDevice,
@@ -748,6 +783,7 @@ namespace Chicane
             }
 
             swapchain = std::move(next);
+
             setupSwapchainImages();
             rebuildLayers();
             bloom.resize(swapchain.extent.width, swapchain.extent.height, m_rhi->sceneColorFormat());
@@ -791,6 +827,7 @@ namespace Chicane
         void VulkanBackend::buildTimestampQueries()
         {
             m_bIsTimestampsEnabled = false;
+
             m_timestampSubmitted.assign(frames.size(), false);
 
             if (frames.empty())
@@ -799,6 +836,7 @@ namespace Chicane
             }
 
             VulkanQueueFamilyIndices familyIndices(physicalDevice, surface);
+
             if (!familyIndices.graphicsFamily.has_value())
             {
                 return;
@@ -828,10 +866,12 @@ namespace Chicane
             if (m_timestampQueryPool)
             {
                 logicalDevice.destroyQueryPool(m_timestampQueryPool);
+
                 m_timestampQueryPool = nullptr;
             }
 
             m_bIsTimestampsEnabled = false;
+
             m_timestampSubmitted.clear();
         }
 
@@ -859,6 +899,7 @@ namespace Chicane
             }
 
             const double nanoseconds = static_cast<double>(timestamps[1] - timestamps[0]) * m_timestampPeriod;
+
             setGpuDelta(static_cast<float>(nanoseconds / 1'000'000.0));
         }
 
@@ -870,6 +911,7 @@ namespace Chicane
             }
 
             const std::uint32_t query = inFrameIndex * 2U;
+
             inCommandBuffer.resetQueryPool(m_timestampQueryPool, query, 2U);
             inCommandBuffer.writeTimestamp(vk::PipelineStageFlagBits::eTopOfPipe, m_timestampQueryPool, query);
         }
@@ -913,6 +955,7 @@ namespace Chicane
 
             VulkanDescriptorPoolCreateInfo descriptorPoolCreateInfo;
             descriptorPoolCreateInfo.maxSets = setCount;
+
             descriptorPoolCreateInfo.sizes.push_back(
                 {vk::DescriptorType::eCombinedImageSampler, getResourceBudgetCount(Resource::Texture) * setCount}
             );
@@ -920,6 +963,7 @@ namespace Chicane
             VulkanDescriptorPool::init(textureDescriptor.pool, logicalDevice, descriptorPoolCreateInfo);
 
             textureDescriptorSets.resize(setCount);
+
             for (vk::DescriptorSet& set : textureDescriptorSets)
             {
                 VulkanDescriptorSetLayout::allocate(
@@ -941,12 +985,14 @@ namespace Chicane
             }
 
             const int viewSlot = viewTargetSlot(inTexture.reference);
+
             if (viewSlot >= 0)
             {
                 return viewTargetTexture(static_cast<std::uint32_t>(viewSlot)) != inTexture.id;
             }
 
             const std::size_t index = static_cast<std::size_t>(inTexture.id);
+
             if (index >= textures.size())
             {
                 return true;
@@ -965,6 +1011,7 @@ namespace Chicane
             }
 
             Draw::Id maxId = Draw::InvalidId;
+
             for (const DrawTexture& texture : inTextures)
             {
                 maxId = std::max(maxId, texture.id);
@@ -973,6 +1020,7 @@ namespace Chicane
             if (maxId > Draw::InvalidId)
             {
                 const std::size_t needed = static_cast<std::size_t>(maxId) + 1;
+
                 if (textures.size() < needed)
                 {
                     textures.resize(needed);
@@ -981,6 +1029,7 @@ namespace Chicane
 
             const std::uint32_t slotCount    = getResourceBudgetCount(Resource::Texture);
             bool                bNeedsUpload = false;
+
             for (const DrawTexture& texture : inTextures)
             {
                 if (texture.id <= Draw::InvalidId || static_cast<std::uint32_t>(texture.id) >= slotCount)
@@ -1026,15 +1075,18 @@ namespace Chicane
                 info.imageLayout = vk::ImageLayout::eShaderReadOnlyOptimal;
 
                 const int viewSlot = viewTargetSlot(texture.reference);
+
                 if (viewSlot >= 0)
                 {
                     assignViewTargetTexture(static_cast<std::uint32_t>(viewSlot), texture.id);
+
                     if (viewSlot == 0 && !swapchain.images.empty() && swapchain.images.front().targetImage.view)
                     {
                         const VulkanImageInfo& target                  = swapchain.images.front().targetImage;
                         info.imageView                                 = target.view;
                         info.sampler                                   = target.sampler;
                         textures[static_cast<std::size_t>(texture.id)] = nullptr;
+
                         writeTextureDescriptor(texture.id, info);
                     }
 
@@ -1069,7 +1121,6 @@ namespace Chicane
                 write.descriptorCount = 1;
                 write.descriptorType  = vk::DescriptorType::eCombinedImageSampler;
                 write.pImageInfo      = &inInfo;
-
                 logicalDevice.updateDescriptorSets(write, nullptr);
             }
         }
@@ -1093,7 +1144,6 @@ namespace Chicane
             set.descriptorCount = 1;
             set.descriptorType  = vk::DescriptorType::eCombinedImageSampler;
             set.pImageInfo      = &info;
-
             logicalDevice.updateDescriptorSets(set, nullptr);
         }
 
@@ -1122,22 +1172,27 @@ namespace Chicane
                 if (inBuffer.handle)
                 {
                     m_rhi->destroyBuffer(inBuffer);
+
                     inBuffer = {};
                 }
             };
+
             auto killImage = [&](RHI::Image& inImage)
             {
                 if (inImage.handle)
                 {
                     m_rhi->destroyImage(inImage);
+
                     inImage = {};
                 }
             };
+
             auto killGroup = [&](RHI::BindGroup& inGroup)
             {
                 if (inGroup.handle)
                 {
                     m_rhi->destroyBindGroup(inGroup);
+
                     inGroup = {};
                 }
             };
@@ -1156,9 +1211,11 @@ namespace Chicane
         void VulkanBackend::fillRhiFrame(VulkanFrame& inFrame, const VulkanSwapchainImage& inImage)
         {
             Renderer::VulkanRHIDevice* device = static_cast<VulkanRHIDevice*>(m_rhi.get());
+
             releaseRhiWraps();
 
             device->setCommandBuffer(inFrame.commandBuffer);
+
             m_rhiFrame.commands                          = device->commandList();
             m_rhiFrame.frameIndex                        = m_currentFrameIndex;
             const VulkanSwapchainBundle& activeSwapchain = swapchain;
@@ -1194,6 +1251,7 @@ namespace Chicane
                 device->wrapImage(inImage.depthImage, RHI::ImageKind::Depth2D, device->sceneDepthFormat());
             m_rhiFrame.presentColor =
                 device->wrapImage(inImage.colorImage, RHI::ImageKind::Color2D, device->presentColorFormat());
+
             m_rhiFrame.textureTable = device->wrapDescriptorSet(getTextureDescriptorSet());
 
             Renderer::VulkanRHIImageData* sceneColor = static_cast<VulkanRHIImageData*>(m_rhiFrame.sceneColor.handle);

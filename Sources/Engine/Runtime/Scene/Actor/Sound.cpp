@@ -12,6 +12,7 @@ namespace Chicane
     void ASound::onLoad()
     {
         m_sound = getScene()->createComponent<CSound>();
+
         m_sound->setOrigin(ObjectOrigin::Native);
         m_sound->setId("Sound");
         m_sound->attachTo(this);

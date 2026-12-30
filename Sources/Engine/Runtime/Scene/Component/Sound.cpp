@@ -51,6 +51,7 @@ namespace Chicane
 
         Box::Engine*     box     = getBox();
         Screech::Engine* screech = getScreech();
+
         if (!box || !screech)
         {
             return;
@@ -59,6 +60,7 @@ namespace Chicane
         if (const Box::Sound* asset = box->load<Box::Sound>(inFilePath))
         {
             m_instance.setData(asset->getData(), *screech);
+
             m_flags |= SoundComponentFlags::Loaded;
         }
     }
@@ -86,6 +88,7 @@ namespace Chicane
     void CSound::onUnload()
     {
         m_instance.shutdown();
+
         m_flags &= ~SoundComponentFlags::Loaded;
     }
 }

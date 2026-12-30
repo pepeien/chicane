@@ -38,6 +38,7 @@ namespace Chicane
         }
 
         const float scale = SceneTraceShapeUtility::axisLength(inOrigin, inDestination);
+
         if (scale <= FLT_EPSILON)
         {
             return false;
@@ -46,7 +47,9 @@ namespace Chicane
         const Mat4 model = Mat4::sTranslate(inOrigin) * Mat4::sScale(Vec3(scale));
 
         Bounds3D bounds = getBounds();
+
         bounds.transform(model);
+
         if (!bounds.intersects(inBounds))
         {
             return false;
@@ -86,8 +89,10 @@ namespace Chicane
         }
 
         m_bHasGeometry = true;
+
         m_vertices.clear();
         m_indices.clear();
+
         m_bounds = Bounds3D();
 
         if (!mesh)
@@ -98,6 +103,7 @@ namespace Chicane
         for (const Box::MeshGroup& group : mesh->getGroups())
         {
             const Box::Model* model = box ? box->load<Box::Model>(group.getModel().getSource()) : nullptr;
+
             if (!model && box)
             {
                 model = box->load<Box::Model>(Box::Model::DEFAULT_SOURCE);
@@ -113,7 +119,9 @@ namespace Chicane
             const Vertex::Index     offset = static_cast<Vertex::Index>(m_vertices.size());
 
             Vertex::List transformed;
+
             transformed.reserve(parsed.vertices.size());
+
             for (const Vertex& vertex : parsed.vertices)
             {
                 Vertex copy   = vertex;
@@ -130,6 +138,7 @@ namespace Chicane
             }
 
             m_indices.reserve(m_indices.size() + parsed.indices.size());
+
             for (const Vertex::Index index : parsed.indices)
             {
                 m_indices.push_back(offset + index);

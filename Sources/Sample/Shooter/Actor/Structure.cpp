@@ -13,6 +13,7 @@ Strcuture::Strcuture()
 void Strcuture::onLoad()
 {
     m_mesh = getScene()->createComponent<Chicane::CMesh>();
+
     m_mesh->setOrigin(Chicane::ObjectOrigin::Native);
     m_mesh->setId("Mesh");
     m_mesh->attachTo(this);
@@ -20,6 +21,7 @@ void Strcuture::onLoad()
     m_mesh->activate();
 
     m_physics = getScene()->createComponent<Chicane::CPhysics>();
+
     m_physics->setOrigin(Chicane::ObjectOrigin::Native);
     m_physics->setId("Physics");
     m_physics->attachTo(this);

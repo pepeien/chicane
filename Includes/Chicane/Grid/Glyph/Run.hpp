@@ -12,7 +12,7 @@ namespace Chicane
 {
     namespace Grid
     {
-        struct GlyphRun
+        struct CHICANE_GRID GlyphRun
         {
         public:
             float              width    = 0.0f;

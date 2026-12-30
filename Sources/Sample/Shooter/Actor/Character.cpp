@@ -19,6 +19,7 @@ constexpr inline float LOOK_MOUSE_SCALE = 0.5f;
 static ShooterDirector* matchDirector(const Chicane::Object& inObject)
 {
     Chicane::Scene* scene = inObject.getScene();
+
     if (!scene)
     {
         return nullptr;
@@ -30,12 +31,14 @@ static ShooterDirector* matchDirector(const Chicane::Object& inObject)
 static Chicane::Window* sceneWindow(const Chicane::Object& inObject)
 {
     Chicane::Scene* scene = inObject.getScene();
+
     if (!scene)
     {
         return nullptr;
     }
 
     Chicane::Instance* instance = scene->getInstance();
+
     if (!instance)
     {
         return nullptr;
@@ -76,16 +79,7 @@ void Character::onLoad()
     enablePhysics();
 
     m_victorySound = getScene()->getComponent<Chicane::CSound>(VICTORY_SOUND_ID);
-
-    m_hitSound = getScene()->createComponent<Chicane::CSound>();
-    if (m_hitSound)
-    {
-        m_hitSound->setOrigin(Chicane::ObjectOrigin::Native);
-        m_hitSound->setId(HIT_SOUND_ID);
-        m_hitSound->attachTo(this);
-        m_hitSound->load("Assets/Sample/Shooter/Sounds/Hit.bsnd");
-        m_hitSound->activate();
-    }
+    m_hitSound     = getScene()->getComponent<Chicane::CSound>(HIT_SOUND_ID);
 
     if (ShooterDirector* director = matchDirector(*this))
     {
@@ -98,6 +92,7 @@ void Character::onLoad()
                 }
 
                 ShooterDirector* match = matchDirector(*this);
+
                 if (m_victorySound && match && match->didReachMaxScore())
                 {
                     m_victorySound->play();
@@ -124,23 +119,60 @@ void Character::onControlAttachment()
         std::bind(&Character::onLeftClick, this)
     );
 
-    const auto bindMoveKey = [this](Chicane::Input::KeyboardButton inButton)
-    {
-        m_controller
-            ->bindEvent(inButton, Chicane::Input::Status::Pressed, [this, inButton]() { onMoveKey(inButton, true); });
-        m_controller
-            ->bindEvent(inButton, Chicane::Input::Status::Released, [this, inButton]() { onMoveKey(inButton, false); });
-    };
+    m_controller->bindEvent(
+        Chicane::Input::KeyboardButton::W,
+        Chicane::Input::Status::Pressed,
+        [this]() { onMoveKey(Chicane::Input::KeyboardButton::W, true); }
+    );
 
-    bindMoveKey(Chicane::Input::KeyboardButton::W);
-    bindMoveKey(Chicane::Input::KeyboardButton::S);
-    bindMoveKey(Chicane::Input::KeyboardButton::A);
-    bindMoveKey(Chicane::Input::KeyboardButton::D);
+    m_controller->bindEvent(
+        Chicane::Input::KeyboardButton::W,
+        Chicane::Input::Status::Released,
+        [this]() { onMoveKey(Chicane::Input::KeyboardButton::W, false); }
+    );
+
+    m_controller->bindEvent(
+        Chicane::Input::KeyboardButton::S,
+        Chicane::Input::Status::Pressed,
+        [this]() { onMoveKey(Chicane::Input::KeyboardButton::S, true); }
+    );
+
+    m_controller->bindEvent(
+        Chicane::Input::KeyboardButton::S,
+        Chicane::Input::Status::Released,
+        [this]() { onMoveKey(Chicane::Input::KeyboardButton::S, false); }
+    );
+
+    m_controller->bindEvent(
+        Chicane::Input::KeyboardButton::S,
+        Chicane::Input::Status::Pressed,
+        [this]() { onMoveKey(Chicane::Input::KeyboardButton::A, true); }
+    );
+
+    m_controller->bindEvent(
+        Chicane::Input::KeyboardButton::S,
+        Chicane::Input::Status::Released,
+        [this]() { onMoveKey(Chicane::Input::KeyboardButton::A, false); }
+    );
+
+    m_controller->bindEvent(
+        Chicane::Input::KeyboardButton::S,
+        Chicane::Input::Status::Pressed,
+        [this]() { onMoveKey(Chicane::Input::KeyboardButton::D, true); }
+    );
+
+    m_controller->bindEvent(
+        Chicane::Input::KeyboardButton::S,
+        Chicane::Input::Status::Released,
+        [this]() { onMoveKey(Chicane::Input::KeyboardButton::D, false); }
+    );
+
     m_controller->bindEvent(
         Chicane::Input::KeyboardButton::Space,
         Chicane::Input::Status::Pressed,
         std::bind(&Character::onJump, this)
     );
+
     m_controller->bindEvent(
         Chicane::Input::KeyboardButton::Escape,
         Chicane::Input::Status::Released,
@@ -163,6 +195,7 @@ void Character::onControlAttachment()
             }
         }
     );
+
     m_controller->bindEvent(
         Chicane::Input::KeyboardButton::F2,
         Chicane::Input::Status::Released,
@@ -179,6 +212,7 @@ void Character::onControlAttachment()
             }
         }
     );
+
     m_controller->bindEvent(
         Chicane::Input::KeyboardButton::F3,
         Chicane::Input::Status::Released,
@@ -195,6 +229,7 @@ void Character::onControlAttachment()
             }
         }
     );
+
     m_controller->bindEvent(
         Chicane::Input::KeyboardButton::F4,
         Chicane::Input::Status::Released,
@@ -295,6 +330,7 @@ void Character::onLeftClick()
     }
 
     Chicane::Window* window = sceneWindow(*this);
+
     if (!window || !window->isFocused())
     {
         if (window && window->focusesOnClick())
@@ -349,7 +385,8 @@ void Character::onMoveKey(Chicane::Input::KeyboardButton inButton, bool bInIsHel
 
 void Character::refreshMoveInput()
 {
-    Chicane::Window* window = sceneWindow(*this);
+    const Chicane::Window* window = sceneWindow(*this);
+
     if (!window || !window->isFocused())
     {
         setMoveInput(0.0f, 0.0f);
@@ -365,9 +402,16 @@ void Character::refreshMoveInput()
 
 void Character::onShoot()
 {
-    Chicane::Window*  window = sceneWindow(*this);
-    Chicane::CCamera* view   = camera();
-    if (!window || !window->isFocused() || !view)
+    const Chicane::Window* window = sceneWindow(*this);
+
+    if (!window || !window->isFocused())
+    {
+        return;
+    }
+
+    Chicane::CCamera* view = camera();
+
+    if (!view)
     {
         return;
     }
@@ -382,6 +426,7 @@ void Character::onShoot()
     Chicane::Vec3 impact = request.destination;
 
     std::vector<Chicane::SceneTraceResponse> response;
+
     if (getScene()->traceMulti(response, request, {this}))
     {
         for (const Chicane::SceneTraceResponse& hit : response)
@@ -426,9 +471,11 @@ void Character::onShoot()
 
 Chicane::CCamera* Character::camera()
 {
-    if (!m_camera && getScene())
+    const Chicane::Scene* scene = getScene();
+
+    if (!m_camera && scene)
     {
-        m_camera = getScene()->getComponent<Chicane::CCamera>(CAMERA_ID);
+        m_camera = scene->getComponent<Chicane::CCamera>(CAMERA_ID);
     }
 
     return m_camera;
@@ -436,9 +483,16 @@ Chicane::CCamera* Character::camera()
 
 void Character::onLook(float inX, float inY)
 {
-    Chicane::CCamera* view   = camera();
-    Chicane::Window*  window = sceneWindow(*this);
-    if (!window || !window->isFocused() || !view)
+    const Chicane::Window* window = sceneWindow(*this);
+
+    if (!window || !window->isFocused())
+    {
+        return;
+    }
+
+    Chicane::CCamera* view = camera();
+
+    if (!view)
     {
         return;
     }
@@ -450,7 +504,8 @@ void Character::onLook(float inX, float inY)
 
 void Character::onJump()
 {
-    Chicane::Window* window = sceneWindow(*this);
+    const Chicane::Window* window = sceneWindow(*this);
+
     if (!window || !window->isFocused())
     {
         return;

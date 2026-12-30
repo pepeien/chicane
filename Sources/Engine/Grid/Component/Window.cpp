@@ -141,18 +141,21 @@ namespace Chicane
                 }
 
                 const Input::MouseButtonEvent event = *static_cast<Input::MouseButtonEvent*>(inEvent.data);
+
                 if (event.button != Input::MouseButton::Left || !containsPoint(event.location))
                 {
                     return false;
                 }
 
                 Component* hit = hasRoot() ? getRoot()->getHitAt(event.location) : nullptr;
+
                 if (hit && hit->getTag().equals(Button::TAG_ID) && !isAssignedHandle(hit))
                 {
                     return false;
                 }
 
                 const std::uint8_t edge = hitResize(event.location);
+
                 if (edge != 0)
                 {
                     beginResize(edge, event.location);
@@ -241,10 +244,13 @@ namespace Chicane
             {
                 float width  = m_resize.extent.x;
                 float height = m_resize.extent.y;
+
                 style.width.clamp(width);
                 style.height.clamp(height);
+
                 m_resize.extent.x = width;
                 m_resize.extent.y = height;
+
                 setSize(width, height);
                 setFlag(ComponentDirty::Insets);
 
@@ -264,7 +270,9 @@ namespace Chicane
         {
             endResize();
             endMove();
+
             bIsVisible = false;
+
             getMethod(getAttribute(ON_CLOSE_ATTRIBUTE_NAME)).invoke();
         }
 
@@ -353,6 +361,7 @@ namespace Chicane
         void Window::refreshOpenState()
         {
             const String isOpen = getAttribute(IS_OPEN_ATTRIBUTE_NAME);
+
             if (!isOpen.isEmpty())
             {
                 bIsVisible = Xml::parseBool(parseText(isOpen).trim(), true);
@@ -361,6 +370,7 @@ namespace Chicane
             }
 
             const String condition = getAttribute(IF_DIRECTIVE_KEYWORD);
+
             if (!condition.isEmpty())
             {
                 bIsVisible = Xml::parseBool(parseText(condition).trim(), true);
@@ -416,6 +426,7 @@ namespace Chicane
         {
             m_flags |= WindowFlags::Moving;
             m_move.cursor = inLocation;
+
             setDragging(true, false);
         }
 
@@ -425,6 +436,7 @@ namespace Chicane
             m_move.delta.x += delta.x;
             m_move.delta.y += delta.y;
             m_move.cursor = inLocation;
+
             shift(delta);
         }
 
@@ -456,6 +468,7 @@ namespace Chicane
             }
 
             m_flags &= ~WindowFlags::Moving;
+
             setDragging(false);
         }
 
@@ -507,6 +520,7 @@ namespace Chicane
             m_resize.cursor = inLocation;
             m_resize.extent = getSize();
             m_flags |= WindowFlags::HasExtent;
+
             setDragging(true, false);
             applyResizeCursor(inEdge);
         }
@@ -525,7 +539,9 @@ namespace Chicane
             {
                 const float previous = width;
                 width -= delta.x;
+
                 style.width.clamp(width);
+
                 m_move.delta.x += previous - width;
             }
 
@@ -534,6 +550,7 @@ namespace Chicane
             if (bRight)
             {
                 width += delta.x;
+
                 style.width.clamp(width);
             }
 
@@ -543,7 +560,9 @@ namespace Chicane
             {
                 const float previous = height;
                 height -= delta.y;
+
                 style.height.clamp(height);
+
                 m_move.delta.y += previous - height;
             }
 
@@ -552,6 +571,7 @@ namespace Chicane
             if (bBottom)
             {
                 height += delta.y;
+
                 style.height.clamp(height);
             }
 
@@ -566,6 +586,7 @@ namespace Chicane
             }
 
             m_resize.edge = 0;
+
             setDragging(false);
             clearCursor();
         }
@@ -574,6 +595,7 @@ namespace Chicane
         {
             float width  = std::max(0.0f, inWidth);
             float height = std::max(0.0f, inHeight);
+
             style.width.clamp(width);
             style.height.clamp(height);
 
@@ -628,6 +650,7 @@ namespace Chicane
         void Window::refreshResizeCursor(const Vec2& inLocation)
         {
             const std::uint8_t edge = hitResize(inLocation);
+
             if (edge != 0)
             {
                 applyResizeCursor(edge);

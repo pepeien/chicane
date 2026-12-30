@@ -14,7 +14,6 @@ file(
     CONFIGURE_DEPENDS
     ${CHICANE_ENGINE_SMOKE_SOURCES_DIR}/*.cpp
 )
-list(APPEND SOURCES ${CHICANE_ENGINE_SOURCES_DIR}/Smoke.cpp)
 list(FILTER SOURCES EXCLUDE REGEX "Vendor/.*")
 
 ######################### Setup #########################

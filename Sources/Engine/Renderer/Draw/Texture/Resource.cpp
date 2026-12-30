@@ -42,6 +42,7 @@ namespace Chicane
             if (inImage->isHdr())
             {
                 const Image::FloatPixels pixels = inImage->getFloatPixels();
+
                 if (!pixels)
                 {
                     outDraw.flags = DrawTextureFlags::OpaqueAlpha | DrawTextureFlags::OpaqueMask;
@@ -54,6 +55,7 @@ namespace Chicane
                     const int   offset = index * channels;
                     const float mask   = pixels[offset];
                     const float alpha  = channels >= 4 ? pixels[offset + 3] : 1.0f;
+
                     accumulateOpacity(
                         alpha,
                         outDraw.flags,
@@ -72,6 +74,7 @@ namespace Chicane
             }
 
             const Image::Pixels pixels = inImage->getPixels();
+
             if (!pixels)
             {
                 outDraw.flags = DrawTextureFlags::OpaqueAlpha | DrawTextureFlags::OpaqueMask;
@@ -84,6 +87,7 @@ namespace Chicane
                 const int   offset = index * channels;
                 const float mask   = static_cast<float>(pixels[offset]) / 255.0f;
                 const float alpha  = channels >= 4 ? static_cast<float>(pixels[offset + 3]) / 255.0f : 1.0f;
+
                 accumulateOpacity(
                     alpha,
                     outDraw.flags,
@@ -111,11 +115,14 @@ namespace Chicane
             const bool bMipsAndNotEmpty = static_cast<bool>(outDraw.mips && !outDraw.mips->isEmpty());
 
             Image::Instance sample = inData.image;
+
             if (!sample && bMipsAndNotEmpty)
             {
                 outDraw.mips->ensureDecoded(0);
+
                 sample = outDraw.mips->decode(0);
             }
+
             classifyTextureOpacity(outDraw, sample);
 
             if (bMipsAndNotEmpty)
@@ -138,6 +145,7 @@ namespace Chicane
             if (outDraw.mips)
             {
                 outDraw.mips->ensureDecoded(outDraw.residentMinMip);
+
                 if (Image::Instance image = outDraw.mips->decode(outDraw.residentMinMip))
                 {
                     outDraw.image = image;
@@ -255,6 +263,7 @@ namespace Chicane
             }
 
             bool bHasVolatile = false;
+
             for (auto it = m_draws.begin(); it != m_draws.end();)
             {
                 if (!it->bIsVolatile)

@@ -21,6 +21,7 @@ namespace Chicane
     const ReflectionEnumInfo* ReflectionEnumRegistry::find(const String& inValue) const
     {
         const auto found = m_names.find(inValue);
+
         if (found != m_names.end())
         {
             return &found->second;
@@ -42,6 +43,7 @@ namespace Chicane
         }
 
         const auto foundName = m_names.find(name);
+
         if (foundName != m_names.end())
         {
             return &foundName->second;
@@ -50,6 +52,7 @@ namespace Chicane
         auto tail = [](const String& inName) -> String
         {
             const std::size_t split = inName.lastOf(':');
+
             if (split == String::npos)
             {
                 return inName;
@@ -60,6 +63,7 @@ namespace Chicane
 
         const String nameTail  = tail(name);
         const auto   foundTail = m_names.find(nameTail);
+
         if (foundTail != m_names.end())
         {
             return &foundTail->second;

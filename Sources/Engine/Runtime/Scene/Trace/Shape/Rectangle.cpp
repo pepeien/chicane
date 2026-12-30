@@ -32,6 +32,7 @@ namespace Chicane
         Vec3       right;
         Vec3       up;
         const Vec3 direction = inDestination - inOrigin;
+
         if (!SceneTraceShapeUtility::buildAxisBasis(direction, right, up))
         {
             return false;
@@ -39,6 +40,7 @@ namespace Chicane
 
         const Vec3 center   = inBounds.getCenter();
         float      fraction = 0.0f;
+
         SceneTraceShapeUtility::closestPointOnSegment(center, inOrigin, inDestination, fraction);
 
         const Vec3  local  = center - (inOrigin + direction * fraction);

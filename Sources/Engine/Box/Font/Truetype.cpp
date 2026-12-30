@@ -35,6 +35,7 @@ namespace Chicane
                     std::vector<Curve>* contours = static_cast<std::vector<Curve>*>(inData);
 
                     Curve curve;
+
                     curve.setSegmentCount(8);
                     curve.addPoint(Vec2(inPoint->x, inPoint->y));
 
@@ -42,6 +43,7 @@ namespace Chicane
 
                     return 0;
                 };
+
                 funcs.line_to = [](const FT_Vector* inPoint, void* inData)
                 {
                     std::vector<Curve>* contours = static_cast<std::vector<Curve>*>(inData);
@@ -55,6 +57,7 @@ namespace Chicane
 
                     return 0;
                 };
+
                 funcs.conic_to = [](const FT_Vector* inControl, const FT_Vector* inPoint, void* inData)
                 {
                     std::vector<Curve>* contours = static_cast<std::vector<Curve>*>(inData);
@@ -68,6 +71,7 @@ namespace Chicane
 
                     return 0;
                 };
+
                 funcs.cubic_to =
                     [](const FT_Vector* inControlA, const FT_Vector* inControlB, const FT_Vector* inPoint, void* inData)
                 {
@@ -105,12 +109,14 @@ namespace Chicane
 
                     return 0;
                 };
+
                 funcs.line_to = [](const FT_Vector* inPoint, void* inData)
                 {
                     static_cast<FontGlyphCurveCollector*>(inData)->lineTo(Vec2(inPoint->x, inPoint->y));
 
                     return 0;
                 };
+
                 funcs.conic_to = [](const FT_Vector* inControl, const FT_Vector* inPoint, void* inData)
                 {
                     static_cast<FontGlyphCurveCollector*>(inData)->quadraticTo(
@@ -120,6 +126,7 @@ namespace Chicane
 
                     return 0;
                 };
+
                 funcs.cubic_to =
                     [](const FT_Vector* inControlA, const FT_Vector* inControlB, const FT_Vector* inPoint, void* inData)
                 {
@@ -144,6 +151,7 @@ namespace Chicane
             FontGlyph parseGlyph(std::uint32_t inCode, FT_GlyphSlot inGlyph)
             {
                 Contour contour;
+
                 contour.triangulate(parseGlyphContours(inGlyph));
 
                 const float units = 1.0f / inGlyph->face->units_per_EM;
@@ -160,17 +168,18 @@ namespace Chicane
 
                 Vertex vertex;
                 vertex.color = Vec4(255.0f);
+
                 for (const Vertex::Position& position : contour.getPositions())
                 {
                     vertex.position.x = position.x * units;
                     vertex.position.y = position.y * units;
-
                     result.vertices.push_back(vertex);
                 }
 
                 result.curves = parseGlyphCurves(inGlyph);
 
                 bool bHasBounds = false;
+
                 for (FontGlyphCurve& curve : result.curves)
                 {
                     curve.start.x *= units;
@@ -209,12 +218,14 @@ namespace Chicane
             FontFamily parse(const String& inFamily, const FontRaw& inData, float inWeight)
             {
                 FT_Library library = nullptr;
+
                 if (FT_Init_FreeType(&library))
                 {
                     throw std::runtime_error("Failed to parse the font");
                 }
 
                 FT_Face face = nullptr;
+
                 if (FT_New_Memory_Face(library, inData.data(), inData.size(), 0, &face))
                 {
                     FT_Done_FreeType(library);
@@ -223,6 +234,7 @@ namespace Chicane
                 }
 
                 FT_CharMap charmap = nullptr;
+
                 for (int i = 0; i < face->num_charmaps; i++)
                 {
                     charmap = face->charmaps[i];
@@ -242,6 +254,7 @@ namespace Chicane
                 }
 
                 FontFamily result;
+
                 result.setName(inFamily);
                 result.setFamily(face->family_name ? String(face->family_name) : inFamily);
 

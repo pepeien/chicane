@@ -80,6 +80,7 @@ namespace Chicane
             Container::refreshSize();
 
             Chicane::Image::Instance frame = m_previewImage;
+
             if (!frame && m_texture)
             {
                 frame = m_texture->getData().lock();
@@ -119,6 +120,7 @@ namespace Chicane
             refreshLoad();
 
             const String parsed = parseText(getAttribute(SRC_ATTRIBUTE_NAME)).trim();
+
             if (!parsed.equals(src))
             {
                 src            = parsed;
@@ -139,6 +141,7 @@ namespace Chicane
             }
 
             Chicane::Box::Engine* box = getBox();
+
             if (!box)
             {
                 return;
@@ -147,6 +150,7 @@ namespace Chicane
             if (m_load == Box::AssetLoad::Preview)
             {
                 m_texture = nullptr;
+
                 box->requestPreview(src);
 
                 {
@@ -194,6 +198,7 @@ namespace Chicane
         void Image::refreshLoad()
         {
             const String parsed = parseText(getAttribute(LOAD_ATTRIBUTE_NAME)).trim();
+
             if (parsed.equals("Preview", "preview"))
             {
                 m_load = Box::AssetLoad::Preview;
@@ -214,6 +219,7 @@ namespace Chicane
         void Image::refreshPlaybackRate()
         {
             const String value = parseText(getAttribute(PLAYBACK_RATE_ATTRIBUTE_NAME)).trim();
+
             if (value.isEmpty())
             {
                 playbackRate = 1.0f;
@@ -243,6 +249,7 @@ namespace Chicane
             }
 
             const String frame = m_texture->getFrameId(m_frame);
+
             style.background.image.set(frame);
             style.background.image.setRaw(frame);
         }
@@ -265,6 +272,7 @@ namespace Chicane
                 const int   frameDelay = m_texture->getDelay(m_frame);
                 const float delay =
                     std::max(static_cast<float>(frameDelay > 0 ? frameDelay : 100) / rate, GIF_MIN_FRAME_MS);
+
                 if (m_elapsed < delay)
                 {
                     break;

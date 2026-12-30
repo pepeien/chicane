@@ -103,6 +103,7 @@ namespace Chicane
             draw.topology = inData.topology;
             draw.reference =
                 inData.reference.isEmpty() ? generateInternalReference(draw.mode, draw.id) : inData.reference;
+
             draw.vertexStart = m_vertices.empty() ? 0U : m_vertices.size();
             draw.vertexCount = inData.vertices.size();
             draw.indexStart  = m_indices.empty() ? 0U : m_indices.size();
@@ -114,6 +115,7 @@ namespace Chicane
                 if (vertex.color.w >= 0.99f)
                 {
                     draw.flags |= DrawPolyFlags::OpaqueCoverage;
+
                     continue;
                 }
 
@@ -208,8 +210,10 @@ namespace Chicane
                 m_indices.clear();
                 m_glyphs.clear();
                 m_glyphOutlines.clear();
+
                 m_stableVertexCount = 0;
                 m_stableIndexCount  = 0;
+
                 clearHashes();
                 markAsDirty();
 
@@ -217,6 +221,7 @@ namespace Chicane
             }
 
             bool bHasImmediate = false;
+
             for (auto it = m_draws.begin(); it != m_draws.end();)
             {
                 if (it->second.vertexStart < m_stableVertexCount)
@@ -242,6 +247,7 @@ namespace Chicane
         String DrawPolyResource::generateInternalReference(DrawPolyMode inMode, Draw::Id inId) const
         {
             String result = "__internal";
+
             result.append('_');
             result.append(std::to_string(static_cast<int>(inMode)));
             result.append('_');

@@ -66,31 +66,37 @@ namespace Chicane
                 outX = 1.0f;
                 outY = -tc;
                 outZ = -sc;
+
                 break;
             case 1:
                 outX = -1.0f;
                 outY = -tc;
                 outZ = sc;
+
                 break;
             case 2:
                 outX = sc;
                 outY = 1.0f;
                 outZ = tc;
+
                 break;
             case 3:
                 outX = sc;
                 outY = -1.0f;
                 outZ = -tc;
+
                 break;
             case 4:
                 outX = sc;
                 outY = -tc;
                 outZ = 1.0f;
+
                 break;
             default:
                 outX = -sc;
                 outY = -tc;
                 outZ = -1.0f;
+
                 break;
             }
         }
@@ -106,6 +112,7 @@ namespace Chicane
         )
         {
             const float length = std::sqrt(inX * inX + inY * inY + inZ * inZ);
+
             if (length <= 0.00000001f || inWidth == 0 || inHeight == 0 || inPixels.empty())
             {
                 outRgba[0] = 0.0f;
@@ -144,6 +151,7 @@ namespace Chicane
             const float* b = pixel(x1, y0);
             const float* c = pixel(x0, y1);
             const float* d = pixel(x1, y1);
+
             for (int channel = 0; channel < 4; channel++)
             {
                 const float top    = a[channel] + (b[channel] - a[channel]) * tx;
@@ -159,15 +167,18 @@ namespace Chicane
             for (std::uint32_t y = 0; y < SKY_TEXTURE_SIZE; y++)
             {
                 const float v = (static_cast<float>(y) + 0.5f) / static_cast<float>(SKY_TEXTURE_SIZE);
+
                 for (std::uint32_t x = 0; x < SKY_TEXTURE_SIZE; x++)
                 {
                     const float u  = (static_cast<float>(x) + 0.5f) / static_cast<float>(SKY_TEXTURE_SIZE);
                     float       dx = 0.0f;
                     float       dy = 0.0f;
                     float       dz = 0.0f;
+
                     cubeFaceDirection(inFace, u, v, dx, dy, dz);
 
                     float sample[4] = {};
+
                     samplePanorama(inPanorama, SKY_PANORAMA_WIDTH, SKY_PANORAMA_HEIGHT, dx, dy, dz, sample);
 
                     const std::size_t offset = (static_cast<std::size_t>(y) * SKY_TEXTURE_SIZE + x) * 4u;
@@ -197,7 +208,9 @@ namespace Chicane
             if (inImage->isHdr())
             {
                 std::vector<float> linear(outLinear.size());
+
                 inImage->blitFloat(linear.data(), static_cast<int>(inWidth), static_cast<int>(inHeight));
+
                 for (std::size_t index = 0; index < outLinear.size(); index++)
                 {
                     outLinear[index] = floatToHalf(linear[index]);
@@ -207,7 +220,9 @@ namespace Chicane
             }
 
             std::vector<unsigned char> srgb(outLinear.size());
+
             inImage->blit(srgb.data(), static_cast<int>(inWidth), static_cast<int>(inHeight));
+
             for (std::size_t index = 0; index < outLinear.size(); index++)
             {
                 const float channel = static_cast<float>(srgb[index]) / 255.0f;
@@ -231,6 +246,7 @@ namespace Chicane
             binding.bIsVertex   = true;
             binding.bIsFragment = false;
             frame.bindings.push_back(binding);
+
             m_frameLayout = device->createBindGroupLayout(frame);
 
             RHI::BindGroupLayoutCreateInfo texture;
@@ -239,6 +255,7 @@ namespace Chicane
             binding.bIsVertex   = false;
             binding.bIsFragment = true;
             texture.bindings.push_back(binding);
+
             m_textureLayout = device->createBindGroupLayout(texture);
 
             RHI::PipelineCreateInfo desc;
@@ -278,6 +295,7 @@ namespace Chicane
         void LSceneSky::onDestruction()
         {
             RHI::Device* device = m_backend->getRHIDevice();
+
             if (!device)
             {
                 return;
@@ -287,6 +305,7 @@ namespace Chicane
             {
                 device->destroyBindGroup(group);
             }
+
             device->destroyBindGroup(m_panoramaGroup);
             device->destroyBindGroup(m_textureGroup);
             device->destroyPipeline(m_panoramaPipeline);
@@ -301,6 +320,7 @@ namespace Chicane
             {
                 m_bHasSky     = false;
                 m_bIsPanorama = false;
+
                 return;
             }
 
@@ -319,6 +339,7 @@ namespace Chicane
                 std::vector<std::uint16_t> panorama(
                     static_cast<std::size_t>(SKY_PANORAMA_WIDTH) * SKY_PANORAMA_HEIGHT * 4u
                 );
+
                 fillHalfImage(image, panorama, SKY_PANORAMA_WIDTH, SKY_PANORAMA_HEIGHT);
                 device->updateImage(parent->skyPanoramaImage, panorama.data(), SKY_PANORAMA_WIDTH, SKY_PANORAMA_HEIGHT);
                 device->updateBindGroup(
@@ -332,6 +353,7 @@ namespace Chicane
                     static_cast<std::size_t>(SKY_PANORAMA_WIDTH) * SKY_PANORAMA_HEIGHT * 4u,
                     0.0f
                 );
+
                 if (image)
                 {
                     image->blitFloat(
@@ -342,11 +364,13 @@ namespace Chicane
                 }
 
                 std::vector<std::uint16_t> face(static_cast<std::size_t>(SKY_TEXTURE_SIZE) * SKY_TEXTURE_SIZE * 4u);
+
                 for (std::uint32_t index = 0; index < 6; index++)
                 {
                     fillCubeFaceFromPanorama(source, face, index);
                     device->updateImage(parent->skyImage, face.data(), SKY_TEXTURE_SIZE, SKY_TEXTURE_SIZE, index);
                 }
+
                 device->generateMips(parent->skyImage);
                 device->updateBindGroup(
                     m_textureGroup,
@@ -360,12 +384,15 @@ namespace Chicane
             {
                 std::vector<std::uint16_t> linear(static_cast<std::size_t>(SKY_TEXTURE_SIZE) * SKY_TEXTURE_SIZE * 4u);
                 std::uint32_t              face = 0;
+
                 for (const DrawTexture& texture : sky.textures)
                 {
                     fillHalfImage(texture.getSampleImage(), linear, SKY_TEXTURE_SIZE, SKY_TEXTURE_SIZE);
                     device->updateImage(parent->skyImage, linear.data(), SKY_TEXTURE_SIZE, SKY_TEXTURE_SIZE, face);
+
                     face++;
                 }
+
                 device->generateMips(parent->skyImage);
                 device->updateBindGroup(
                     m_textureGroup,
@@ -402,19 +429,23 @@ namespace Chicane
             );
 
             RHI::PassCreateInfo pass = rhiScenePass(*rhi, false, RHI::LoadOp::Clear, RHI::LoadOp::DontCare);
+
             if (!inFrame.getSkyInstance().bIsVisible)
             {
                 pass.color.clear = Vec4::sZero();
             }
+
             rhi->commands->beginPass(pass);
             rhiApplyView(rhi->commands, m_backend, this);
 
             const DrawPoly& draw = inFrame.getSkyInstance().model;
+
             if (m_bHasSky && inFrame.getSkyInstance().bIsVisible && draw.id > Draw::InvalidId)
             {
                 rhi->commands->bindPipeline(m_bIsPanorama ? m_panoramaPipeline : m_pipeline);
                 rhi->commands->bindGroup(0, m_frameGroups[rhi->frameIndex]);
                 rhi->commands->bindGroup(1, m_bIsPanorama ? m_panoramaGroup : m_textureGroup);
+
                 RHI::SkyPush push;
                 push.intensity = inFrame.getSkyInstance().exposure;
                 rhi->commands->pushConstants(&push, sizeof(push));

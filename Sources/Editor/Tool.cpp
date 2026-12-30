@@ -26,6 +26,7 @@ namespace Editor
     Tool* Tool::sFind()
     {
         Chicane::Application* application = Chicane::Application::sFind();
+
         if (!application)
         {
             return nullptr;
@@ -37,6 +38,7 @@ namespace Editor
     Tool& Tool::sInstance()
     {
         Tool* editor = sFind();
+
         if (!editor)
         {
             Chicane::Log::error("Editor is not running");
@@ -162,6 +164,7 @@ namespace Editor
         }
 
         Chicane::Director* director = m_homeScene->getDirector();
+
         if (!director)
         {
             return nullptr;
@@ -185,6 +188,7 @@ namespace Editor
         if (hasInstance())
         {
             const Chicane::Bounds2D screen = getInstance().getScreenViewportRect();
+
             if (!screen.isEmpty())
             {
                 return screen;
@@ -212,6 +216,7 @@ namespace Editor
         if (controller)
         {
             const Chicane::APawn* pawn = controller->getPawn<Chicane::APawn>();
+
             if (pawn && m_viewerScene && pawn->getScene() == m_viewerScene.get())
             {
                 controller->popPawn();
@@ -231,11 +236,13 @@ namespace Editor
         ensureViewer();
 
         Chicane::Instance& instance = getInstance();
+
         instance.pushScene(m_viewerScene);
 
         if (Chicane::Controller* controller = getController())
         {
             Character* character = findEditorPawn(m_viewerScene);
+
             if (character && controller->getPawn<Chicane::APawn>() != character)
             {
                 controller->pushPawn(character);
@@ -263,6 +270,7 @@ namespace Editor
             for (Chicane::Object* attachment : character->getAttachments())
             {
                 Chicane::CCamera* camera = dynamic_cast<Chicane::CCamera*>(attachment);
+
                 if (!camera)
                 {
                     continue;
@@ -294,12 +302,14 @@ namespace Editor
         spawnEditorPawn(inScene);
 
         Chicane::Controller* controller = getController();
+
         if (!controller || !inScene)
         {
             return;
         }
 
         Character* character = findEditorPawn(inScene);
+
         if (!character)
         {
             return;
@@ -342,6 +352,7 @@ namespace Editor
         }
 
         m_viewerScene = std::make_shared<ViewerScene>();
+
         m_viewerScene->setInstance(&getInstance());
         m_viewerScene->load();
     }
@@ -354,6 +365,7 @@ namespace Editor
         }
 
         Chicane::Renderer::Instance* renderer = getInstance().getRenderer();
+
         if (!renderer)
         {
             return;
@@ -387,6 +399,7 @@ namespace Editor
         }
 
         Chicane::Renderer::Instance* renderer = getInstance().getRenderer();
+
         if (!renderer)
         {
             m_bLayersAdded = false;
@@ -409,6 +422,7 @@ namespace Editor
         }
 
         Character* character = inScene->createActor<Character>();
+
         if (character)
         {
             character->setIsTransient(true);
@@ -425,6 +439,7 @@ namespace Editor
         for (Chicane::Actor* actor : inScene->getActors())
         {
             Character* character = dynamic_cast<Character*>(actor);
+
             if (character)
             {
                 return character;
@@ -454,6 +469,7 @@ namespace Editor
         for (Chicane::Object* attachment : inCharacter->getAttachments())
         {
             Chicane::CCamera* camera = dynamic_cast<Chicane::CCamera*>(attachment);
+
             if (!camera)
             {
                 continue;

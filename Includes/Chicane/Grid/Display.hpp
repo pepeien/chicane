@@ -5,7 +5,7 @@
 
 #include "Chicane/Grid.hpp"
 #include "Chicane/Grid/DrawItem.hpp"
-#include "Chicane/Grid/GlyphDraw.hpp"
+#include "Chicane/Grid/Glyph/Draw.hpp"
 #include "Chicane/Grid/Quad.hpp"
 
 namespace Chicane

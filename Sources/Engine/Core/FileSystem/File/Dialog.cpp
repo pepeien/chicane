@@ -29,6 +29,7 @@ namespace Chicane
             std::wstring wLocation = std::wstring(location.begin(), location.end());
 
             IFileOpenDialog* dialog = nullptr;
+
             if (SUCCEEDED(CoCreateInstance(
                     CLSID_FileOpenDialog,
                     nullptr,
@@ -38,6 +39,7 @@ namespace Chicane
                 )))
             {
                 DWORD options;
+
                 dialog->GetOptions(&options);
                 dialog->SetOptions(
                     options | FOS_NOCHANGEDIR | FOS_FILEMUSTEXIST | (bCanSelectMany ? FOS_ALLOWMULTISELECT : 0)
@@ -46,6 +48,7 @@ namespace Chicane
                 dialog->SetTitle(wInTitle.c_str());
 
                 IShellItem* locationFolder = NULL;
+
                 if (SUCCEEDED(SHCreateItemFromParsingName(wLocation.c_str(), NULL, IID_PPV_ARGS(&locationFolder))))
                 {
                     dialog->SetFolder(locationFolder);
@@ -60,6 +63,7 @@ namespace Chicane
                 if (!filters.empty())
                 {
                     String allExtensions = "";
+
                     for (const FileFilter& filter : filters)
                     {
                         if (filter.extensions.empty())
@@ -70,13 +74,17 @@ namespace Chicane
                         allExtensions.append(getExtensionsFilter(filter, ";"));
                         allExtensions.append(';');
                     }
+
                     allExtensions.popBack();
 
                     specNames.push_back(std::wstring(allExtensions.begin(), allExtensions.end()));
+
                     specNames.back() = L"All Files (" + specNames.back() + L")";
+
                     specPatterns.push_back(std::wstring(allExtensions.begin(), allExtensions.end()));
 
                     std::uint32_t filterCount = 0U;
+
                     for (const FileFilter& filter : filters)
                     {
                         if (filter.extensions.empty())
@@ -112,20 +120,25 @@ namespace Chicane
                     if (bSelectMany)
                     {
                         IShellItemArray* items = nullptr;
+
                         dialog->GetResults(&items);
 
                         DWORD count = 0;
+
                         items->GetCount(&count);
 
                         for (DWORD i = 0; i < count; i++)
                         {
                             IShellItem* item = nullptr;
+
                             items->GetItemAt(i, &item);
 
                             PWSTR path = nullptr;
+
                             item->GetDisplayName(SIGDN_FILESYSPATH, &path);
 
                             std::wstring ws(path);
+
                             filepaths.append(String(ws.begin(), ws.end()));
                             filepaths.append('\0');
 
@@ -139,9 +152,11 @@ namespace Chicane
                     if (!bSelectMany)
                     {
                         IShellItem* item = nullptr;
+
                         dialog->GetResult(&item);
 
                         PWSTR path = nullptr;
+
                         item->GetDisplayName(SIGDN_FILESYSPATH, &path);
 
                         std::wstring ws(path);
@@ -155,6 +170,7 @@ namespace Chicane
 
                 dialog->Release();
             }
+
 #elif IS_LINUX
             String command = "zenity";
 
@@ -173,6 +189,7 @@ namespace Chicane
             if (bCanSelectMany)
             {
                 command.append(" --multiple");
+
                 command.append(" --separator=','");
             }
 
@@ -187,6 +204,7 @@ namespace Chicane
             {
                 String extensionsDisplay = "";
                 String extensionsFilter  = "";
+
                 for (const FileFilter& filter : filters)
                 {
                     if (filter.extensions.empty())
@@ -200,6 +218,7 @@ namespace Chicane
                     extensionsFilter.append(getExtensionsFilter(filter, " "));
                     extensionsFilter.append(" ");
                 }
+
                 extensionsDisplay.popBack();
                 extensionsFilter.popBack();
 
@@ -207,6 +226,7 @@ namespace Chicane
             }
 
             std::uint32_t filterCount = 0U;
+
             for (const FileFilter& filter : filters)
             {
                 if (filter.extensions.empty())
@@ -216,8 +236,10 @@ namespace Chicane
 
                 const String title =
                     filter.title.isEmpty() ? String("File filter " + std::to_string(filterCount)) : filter.title;
+
                 const String extensionsDisplay = getExtensionsFilter(filter, ",");
                 const String extensionsFilter  = getExtensionsFilter(filter, " ");
+
                 command.append(
                     " --file-filter='" + title.trim() + " (" + extensionsDisplay + ") | " + extensionsFilter + "'"
                 );
@@ -253,6 +275,7 @@ namespace Chicane
             }
 
             Item::List result;
+
             for (const String& filepath : filepaths.split(','))
             {
                 result.push_back(Item(ItemType::File, FileSystem::Path(filepath)));
@@ -281,6 +304,7 @@ namespace Chicane
 
                 result.append("*" + value.trim() + inSeparator);
             }
+
             result.popBack();
 
             return result.trim();
@@ -291,7 +315,6 @@ namespace Chicane
             FileFilter filter;
             filter.title      = inTitle;
             filter.extensions = inExtensions;
-
             filters.push_back(filter);
         }
     }

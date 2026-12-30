@@ -46,11 +46,13 @@ namespace Chicane
                         acc.at(1) += srcChannel > 1 ? source[1] : source[0];
                         acc.at(2) += srcChannel > 2 ? source[2] : source[0];
                         acc.at(3) += srcChannel > 3 ? source[3] : 255;
+
                         count++;
                     }
                 }
 
                 std::array<Image::Pixel, 4> pixel = {0, 0, 0, 255};
+
                 if (count > 0)
                 {
                     pixel.at(0) = static_cast<Image::Pixel>(acc.at(0) / count);
@@ -65,6 +67,7 @@ namespace Chicane
                     float       ny     = pixel.at(1) / 255.0f * 2.0f - 1.0f;
                     float       nz     = pixel.at(2) / 255.0f * 2.0f - 1.0f;
                     const float length = std::sqrt(nx * nx + ny * ny + nz * nz);
+
                     if (length > 1.0e-6f)
                     {
                         nx /= length;
@@ -78,6 +81,7 @@ namespace Chicane
                 }
 
                 Image::Pixel* destination = outPixels + (static_cast<std::size_t>(y) * inWidth + x) * 4;
+
                 std::copy(pixel.begin(), pixel.end(), destination);
             }
         }
@@ -93,6 +97,7 @@ namespace Chicane
         }
 
         std::vector<Image::Pixel> pixels(static_cast<std::size_t>(inWidth) * inHeight * 4);
+
         downsampleBox(inPixels, inWidth, inHeight, inChannel, pixels.data(), inWidth, inHeight, bInIsNormal);
 
         return std::make_shared<Image>(pixels.data(), inWidth, inHeight, 4, 4);
@@ -106,6 +111,7 @@ namespace Chicane
         }
 
         std::vector<Image::Pixel> pixels(static_cast<std::size_t>(inWidth) * inHeight * 4);
+
         downsampleBox(
             inSource.getPixels(),
             inSource.getWidth(),
@@ -161,6 +167,7 @@ namespace Chicane
         }
 
         const ImageMip& mip = levels[inLevel];
+
         if (mip.decoded)
         {
             return mip.decoded;
@@ -179,6 +186,7 @@ namespace Chicane
         }
 
         const Image::Instance parent = decode(inLevel - 1);
+
         if (!parent)
         {
             return {};
@@ -197,6 +205,7 @@ namespace Chicane
         }
 
         const std::uint32_t minLevel = std::min(inMinLevel, getCount() - 1);
+
         for (std::uint32_t level = minLevel; level < getCount(); level++)
         {
             decode(level);
@@ -208,6 +217,7 @@ namespace Chicane
     void ImageMipChain::dropDecoded(std::uint32_t inEndLevel) const
     {
         const std::uint32_t end = std::min(inEndLevel, getCount());
+
         for (std::uint32_t level = 0; level < end; level++)
         {
             levels.at(level).decoded.reset();
@@ -261,7 +271,9 @@ namespace Chicane
         if (!bWidthMatches && !bWidthMatchesAndHeightMatches)
         {
             std::vector<Pixel> pixels(static_cast<std::size_t>(width) * height * 4);
+
             downsampleBox(inPixels, inWidth, inHeight, inChannel, pixels.data(), width, height, bInIsNormal);
+
             current = std::make_shared<Image>(pixels.data(), width, height, 4, 4);
         }
 
@@ -271,6 +283,7 @@ namespace Chicane
         }
 
         const std::uint32_t count = sMipCount(static_cast<std::uint32_t>(width), static_cast<std::uint32_t>(height));
+
         chain.levels.resize(count);
 
         for (std::uint32_t level = 0; level < count; level++)
@@ -282,6 +295,7 @@ namespace Chicane
             if (level > 0)
             {
                 current = downsampleImage(*current, mip.width, mip.height, bInIsNormal);
+
                 if (!current)
                 {
                     chain.levels.resize(level);

@@ -31,7 +31,9 @@ namespace Chicane
         }
 
         Bounds3D box = Bounds3D::sBox(halfExtents * 2.0f);
+
         box.transform(Mat4::sTranslate(inOrigin));
+
         if (!box.intersects(inBounds))
         {
             return false;

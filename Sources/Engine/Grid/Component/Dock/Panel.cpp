@@ -52,6 +52,7 @@ namespace Chicane
             }
 
             m_panel.side = inSide;
+
             setAttribute(SIDE_ATTRIBUTE_NAME, toSideString(inSide));
 
             if (m_hierarchy.parent)
@@ -166,6 +167,7 @@ namespace Chicane
         void DockPanel::setExtent(float inValue)
         {
             const float extent = std::max(0.0f, inValue);
+
             if (m_panel.extent == extent)
             {
                 return;
@@ -222,6 +224,7 @@ namespace Chicane
         void DockPanel::setFloatSize(const Vec2& inValue)
         {
             const Vec2 size(std::max(0.0f, inValue.x), std::max(0.0f, inValue.y));
+
             if (m_panel.floatSize.x == size.x && m_panel.floatSize.y == size.y)
             {
                 return;
@@ -320,6 +323,7 @@ namespace Chicane
         void DockPanel::refreshPosition()
         {
             const DockRegion* slot = region();
+
             if (!slot || !hasParent())
             {
                 Component::refreshPosition();
@@ -329,6 +333,7 @@ namespace Chicane
             }
 
             const Style& parentStyle = m_hierarchy.parent->getStyle();
+
             setPosition(
                 m_hierarchy.parent->getPosition().x + parentStyle.insetLeft() + slot->box.left,
                 m_hierarchy.parent->getPosition().y + parentStyle.insetTop() + slot->box.top
@@ -361,6 +366,7 @@ namespace Chicane
             m_panel.handle->setStyleFile(m_styleState.file);
 
             const Vec2& size = getSize();
+
             if (!isDisplayable() || !isGrabbable() || size.x <= 0.0f || size.y <= 0.0f || hasAssignedHandle())
             {
                 m_panel.handle->hide();
@@ -369,6 +375,7 @@ namespace Chicane
             }
 
             Bounds2D box;
+
             box.set(0.0f, 0.0f, std::min(Dock::HANDLE_THICKNESS, size.y), size.x);
             m_panel.handle->configure(box, HANDLE_COLOR);
         }
@@ -376,6 +383,7 @@ namespace Chicane
         void DockPanel::refreshOrientation()
         {
             const Vec2 size = getSize();
+
             if (size.x <= 1.0f || size.y <= 1.0f)
             {
                 return;
@@ -385,7 +393,9 @@ namespace Chicane
             const float widthEm = size.x / em;
             const bool  bIsPortrait =
                 orientation.equals(ORIENTATION_PORTRAIT) ? widthEm < PORTRAIT_LEAVE_EM : widthEm < PORTRAIT_ENTER_EM;
+
             const String next = bIsPortrait ? ORIENTATION_PORTRAIT : ORIENTATION_LANDSCAPE;
+
             if (orientation.equals(next))
             {
                 return;
@@ -468,6 +478,7 @@ namespace Chicane
         bool DockPanel::parseFlag(const String& inValue, bool bInFallback) const
         {
             const String value = parseText(inValue).trim().toLower();
+
             if (value.isEmpty())
             {
                 return bInFallback;

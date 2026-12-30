@@ -2,7 +2,7 @@
 
 #include <vector>
 
-#include "Chicane/Grid/SimpleSelector.hpp"
+#include "Chicane/Grid/Selector/Simple.hpp"
 
 namespace Chicane
 {

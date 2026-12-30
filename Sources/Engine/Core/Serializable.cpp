@@ -99,6 +99,7 @@ namespace Chicane
     const String& Serializable::getAttribute(const String& inName) const
     {
         const auto found = m_attributes.values.find(inName);
+
         if (found == m_attributes.values.end())
         {
             return String::sEmpty();
@@ -115,12 +116,14 @@ namespace Chicane
         }
 
         const auto found = m_attributes.values.find(inName);
+
         if (found != m_attributes.values.end() && found->second.equals(inValue))
         {
             return;
         }
 
         m_attributes.values[inName] = inValue;
+
         if (!m_file.source.isEmpty())
         {
             m_file.source.setAttribute(inName, inValue);
@@ -137,6 +140,7 @@ namespace Chicane
         }
 
         m_attributes.values.erase(inName);
+
         if (!m_file.source.isEmpty())
         {
             m_file.source.removeAttribute(inName);
@@ -237,6 +241,7 @@ namespace Chicane
         for (const auto& [name, value] : next)
         {
             const auto found = previous.find(name);
+
             if (found != previous.end() && found->second.equals(value))
             {
                 continue;
@@ -249,6 +254,7 @@ namespace Chicane
     void Serializable::emitAttribute(const String& inName, const String& inValue)
     {
         const auto found = m_attributes.watchers.find(inName);
+
         if (found != m_attributes.watchers.end())
         {
             found->second.next(inValue);

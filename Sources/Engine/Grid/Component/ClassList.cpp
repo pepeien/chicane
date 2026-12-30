@@ -10,6 +10,7 @@ namespace Chicane
         String ClassList::sNormalize(const String& inValue)
         {
             String token = inValue.trim();
+
             if (token.startsWith(SELECTOR))
             {
                 token = token.substr(1);
@@ -26,6 +27,7 @@ namespace Chicane
             const auto flush = [&]()
             {
                 const String normalized = sNormalize(token);
+
                 if (!normalized.isEmpty())
                 {
                     outSource.insert(normalized);
@@ -41,7 +43,9 @@ namespace Chicane
                 if (!bIsInReference && c == '{' && i + 1 < inValue.size() && inValue.at(i + 1) == '{')
                 {
                     bIsInReference = true;
+
                     token.append(c);
+
                     continue;
                 }
 
@@ -49,13 +53,16 @@ namespace Chicane
                 {
                     token.append(c);
                     token.append(inValue.at(++i));
+
                     bIsInReference = false;
+
                     continue;
                 }
 
                 if (!bIsInReference && c == SEPARATOR)
                 {
                     flush();
+
                     continue;
                 }
 
@@ -122,6 +129,7 @@ namespace Chicane
         void ClassList::add(const String& inValue)
         {
             Source next = m_source;
+
             sInsertTokens(next, inValue);
             commit(std::move(next));
         }
@@ -129,9 +137,11 @@ namespace Chicane
         void ClassList::remove(const String& inValue)
         {
             Source next = m_source;
+
             for (const String& part : inValue.split(SEPARATOR))
             {
                 const String token = sNormalize(part);
+
                 if (!token.isEmpty())
                 {
                     next.erase(token);
@@ -172,6 +182,7 @@ namespace Chicane
         bool ClassList::contains(const String& inValue) const
         {
             const String token = sNormalize(inValue);
+
             if (token.isEmpty())
             {
                 return false;
@@ -183,15 +194,18 @@ namespace Chicane
         bool ClassList::replace(const String& inOld, const String& inNew)
         {
             const String oldToken = sNormalize(inOld);
+
             if (oldToken.isEmpty() || m_source.find(oldToken) == m_source.end())
             {
                 return false;
             }
 
             Source next = m_source;
+
             next.erase(oldToken);
 
             const String newToken = sNormalize(inNew);
+
             if (!newToken.isEmpty())
             {
                 next.insert(newToken);
@@ -210,6 +224,7 @@ namespace Chicane
             }
 
             auto found = m_source.begin();
+
             std::advance(found, static_cast<std::ptrdiff_t>(inIndex));
 
             return *found;
@@ -223,6 +238,7 @@ namespace Chicane
         String ClassList::value() const
         {
             String result;
+
             for (const String& token : m_source)
             {
                 if (!result.isEmpty())
@@ -239,6 +255,7 @@ namespace Chicane
         void ClassList::setValue(const String& inValue)
         {
             Source next;
+
             sInsertTokens(next, inValue);
             commit(std::move(next));
         }
@@ -248,14 +265,14 @@ namespace Chicane
             return value();
         }
 
-        std::size_t ClassList::size() const
-        {
-            return m_source.size();
-        }
-
         bool ClassList::isEmpty() const
         {
             return m_source.empty();
+        }
+
+        std::size_t ClassList::size() const
+        {
+            return m_source.size();
         }
 
         ClassList::Iterator ClassList::begin()
@@ -286,6 +303,7 @@ namespace Chicane
             }
 
             m_source = std::move(inSource);
+
             emmitChanges();
         }
     }

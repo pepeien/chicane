@@ -110,20 +110,24 @@ namespace Chicane
 
         const std::size_t count =
             std::min(inGradient.stops.size(), static_cast<std::size_t>(Grid::StyleGradient::MAX_STOPS));
+
         outInstance.gradientType      = static_cast<std::int32_t>(inGradient.type);
         outInstance.gradientStopCount = static_cast<std::int32_t>(count);
         outInstance.gradientAxis      = inGradient.axis;
 
         std::array<float, Grid::StyleGradient::MAX_STOPS> offsets = {};
+
         for (std::size_t i = 0; i < count; i++)
         {
             const Grid::StyleGradientStop& stop = inGradient.stops.at(i);
-            outInstance.gradientStops.at(i)     = Vec4(
+
+            outInstance.gradientStops.at(i) = Vec4(
                 static_cast<float>(stop.color.r),
                 static_cast<float>(stop.color.g),
                 static_cast<float>(stop.color.b),
                 static_cast<float>(stop.color.a) * std::clamp(inOpacity, 0.0f, 1.0f)
             );
+
             offsets.at(i) = stop.offset;
         }
 
@@ -145,12 +149,14 @@ namespace Chicane
             const Grid::Primitive& primitive = inNode->getPrimitive();
             const Vec2             size      = inNode->getSize();
             const Vec2             position  = inNode->getDrawPosition();
+
             if (size.x > 0.0f && size.y > 0.0f)
             {
                 const float                     opacity = inNode->getOpacity();
                 const float                     z       = inNode->getDepth();
                 Renderer::DrawPoly2DCommandFill fill =
                     makeFill(inViewSize, z, clipFromBounds(inNode->getOverflowClip()));
+
                 fill.polygon           = primitive.reference.isEmpty() ? String("Box_Quad") : primitive.reference;
                 fill.vertices          = primitive.getSharedVertices();
                 fill.indices           = primitive.getSharedIndices();
@@ -162,6 +168,7 @@ namespace Chicane
                 fill.instance.color.w *= std::clamp(opacity, 0.0f, 1.0f);
                 fill.instance.filterBlur   = inNode->getFilterBlur();
                 fill.instance.backdropBlur = inNode->getStyle().backdrop.blur.get();
+
                 inNode->getPaintRadius(fill.instance.radiusX, fill.instance.radiusY);
                 inNode->getOverflowRoundClips(
                     fill.instance.innerClip,
@@ -177,13 +184,16 @@ namespace Chicane
                                                                                           : style.background.image.getRaw();
                 const bool         bHasGradient = Grid::StyleGradient::sIsActive(style.background.gradients);
 
-                if (Grid::Viewport* viewport = dynamic_cast<Grid::Viewport*>(inNode))
+                Grid::Viewport* viewport = dynamic_cast<Grid::Viewport*>(inNode);
+
+                if (viewport)
                 {
                     fill.bHasTexture = true;
                     fill.texture     = viewport->target.isEmpty() ? Grid::Viewport::DEFAULT_TARGET : viewport->target;
                     fill.instance.color = Vec4(255.0f, 255.0f, 255.0f, 255.0f);
                 }
-                else if (!bHasGradient && !Grid::StyleGradient::sIsDeclaration(image) && !image.isEmpty())
+
+                if (!viewport && !bHasGradient && !Grid::StyleGradient::sIsDeclaration(image) && !image.isEmpty())
                 {
                     fill.bHasTexture    = true;
                     fill.texture        = image;
@@ -207,6 +217,7 @@ namespace Chicane
                     }
 
                     float layer = 0.0f;
+
                     for (auto it = style.background.gradients.rbegin(); it != style.background.gradients.rend(); ++it)
                     {
                         if (!it->isActive())
@@ -218,6 +229,7 @@ namespace Chicane
                         layerFill.bHasTexture                     = false;
                         layerFill.texture                         = Renderer::Draw::InvalidReference;
                         layerFill.instance.position.z             = z + ((++layer) * 0.0001f);
+
                         applyGradient(layerFill.instance, *it, opacity);
                         outCommand.fills.push_back(std::move(layerFill));
                     }
@@ -248,12 +260,14 @@ namespace Chicane
                 [](const Renderer::DrawPoly2DCommandFill& inLeft, const Renderer::DrawPoly2DCommandFill& inRight)
                 { return inLeft.instance.position.z < inRight.instance.position.z; }
             );
+
             return;
         }
 
         if (view != m_grid.fillView || !(inViewSize == m_grid.fillViewSize))
         {
             m_grid.fillCache.clear();
+
             m_grid.fillView     = view;
             m_grid.fillViewSize = inViewSize;
         }
@@ -261,6 +275,7 @@ namespace Chicane
         const Grid::DisplayList&  display = view->display();
         const Grid::Frame&        frame   = view->frame();
         const Chicane::Box::Font* font    = m_systems.box.findFont("Lexend", 400.0f);
+
         if (!font)
         {
             font = m_systems.box.load<Chicane::Box::Font>(Chicane::Box::Font::DEFAULT_SOURCE);
@@ -276,9 +291,11 @@ namespace Chicane
             }
 
             auto cached = m_grid.fillCache.find(item.id);
+
             if (cached != m_grid.fillCache.end() && cached->second.first == item.generation)
             {
                 appendCached(outCommand, cached->second.second);
+
                 continue;
             }
 
@@ -290,6 +307,7 @@ namespace Chicane
                                               : Vec4::sSentinel();
 
             Renderer::DrawPoly2DCommandFill::List built;
+
             if (item.kind == Grid::DrawKind::Quad)
             {
                 if (item.payload >= display.quads.size())
@@ -299,9 +317,11 @@ namespace Chicane
 
                 const Grid::Quad& quad = display.quads[item.payload];
                 const Vec2        size(quad.max.x - quad.min.x, quad.max.y - quad.min.y);
+
                 if (size.x <= 0.0f || size.y <= 0.0f)
                 {
                     m_grid.fillCache[item.id] = {item.generation, {}};
+
                     continue;
                 }
 
@@ -314,13 +334,16 @@ namespace Chicane
                 fill.instance.backdropBlur           = quad.backdropBlur;
                 fill.instance.borderWidth =
                     Vec4(style.borderTop, style.borderRight, style.borderBottom, style.borderLeft);
+
                 fill.instance.borderColorTop    = colorToVec4(style.borderColorTop);
                 fill.instance.borderColorRight  = colorToVec4(style.borderColorRight);
                 fill.instance.borderColorBottom = colorToVec4(style.borderColorBottom);
                 fill.instance.borderColorLeft   = colorToVec4(style.borderColorLeft);
+
                 if (item.node < view->document().tag.size() && view->document().tag[item.node].equals("Viewport"))
                 {
                     String target = view->document().attr(item.node, "target").trim();
+
                     if (target.isEmpty())
                     {
                         target = "Screen";
@@ -333,9 +356,11 @@ namespace Chicane
 
                 built.push_back(std::move(fill));
             }
-            else if (item.kind == Grid::DrawKind::GlyphRun && item.payload < display.glyphs.size() && family)
+
+            if (item.kind == Grid::DrawKind::GlyphRun && item.payload < display.glyphs.size() && family)
             {
                 const Grid::GlyphDraw& run = display.glyphs[item.payload];
+
                 if (!run.text.isEmpty() && run.fontSize > 0.0f)
                 {
                     const float        fontSize = run.fontSize;
@@ -347,17 +372,21 @@ namespace Chicane
                     for (unsigned char character : text)
                     {
                         const char32_t code = static_cast<char32_t>(character);
+
                         if (!family->hasGlyph(code))
                         {
                             cursor += fontSize * 0.5f;
+
                             continue;
                         }
 
                         const Chicane::Box::FontGlyph& glyph   = family->getGlyph(code);
                         const float                    advance = glyph.advance * fontSize;
+
                         if (glyph.name.isEmpty() || glyph.curves.empty())
                         {
                             cursor += advance;
+
                             continue;
                         }
 
@@ -387,6 +416,7 @@ namespace Chicane
             }
 
             appendCached(outCommand, built);
+
             m_grid.fillCache[item.id] = {item.generation, std::move(built)};
         }
     }

@@ -193,6 +193,7 @@ namespace Editor
                 }
 
                 const Chicane::Bounds2D box = child->getDrawBounds();
+
                 if (!box.isEmpty())
                 {
                     controls.push_back(box);
@@ -221,6 +222,7 @@ namespace Editor
                     }
 
                     const Chicane::Bounds2D box = child->getDrawBounds();
+
                     if (!box.isEmpty())
                     {
                         overlays.push_back(box);
@@ -234,6 +236,7 @@ namespace Editor
         m_moveHits[write].bounds     = bounds;
         m_moveHits[write].controls   = std::move(controls);
         m_moveHits[write].overlays   = std::move(overlays);
+
         m_moveHitIndex.store(write, std::memory_order_release);
     }
 
@@ -242,6 +245,7 @@ namespace Editor
         const HeaderMoveHitSnapshot& hit = m_moveHits[m_moveHitIndex.load(std::memory_order_acquire)];
 
         const Chicane::Vec2 location(static_cast<float>(inX), static_cast<float>(inY));
+
         if (hit.bounds.isEmpty() || !hit.bounds.contains(location))
         {
             return false;
@@ -280,6 +284,7 @@ namespace Editor
     void Header::bindMoveHitTest()
     {
         Chicane::Window* window = Tool::sInstance().getWindow();
+
         if (!window || window->getInstance() == m_moveWindow)
         {
             return;
@@ -334,6 +339,7 @@ namespace Editor
         // Root
         HeaderMenuItem file = {};
         file.label          = "File";
+
         file.children.push_back(level);
 
         menus.push_back(file);
@@ -350,12 +356,12 @@ namespace Editor
             HeaderMenuItem submenu = {};
             submenu.label          = theme.toUpper().substr(0, 1) + theme.substr(1);
             submenu.action         = "onThemeSwitch(\"" + theme + "\")";
-
             themes.children.push_back(submenu);
         }
 
         HeaderMenuItem root = {};
         root.label          = "Settings";
+
         root.children.push_back(themes);
 
         menus.push_back(root);

@@ -156,6 +156,7 @@ namespace Chicane
     std::vector<XmlNode> XmlNode::getChildren() const
     {
         std::vector<XmlNode> result;
+
         for (pugi::xml_node child : asPugi(m_node).children())
         {
             result.emplace_back(XmlNode(asHandle(child)));
@@ -167,6 +168,7 @@ namespace Chicane
     std::vector<XmlNode> XmlNode::getChildren(const String& inName) const
     {
         std::vector<XmlNode> result;
+
         for (pugi::xml_node child : asPugi(m_node).children(inName.toChar()))
         {
             result.emplace_back(XmlNode(asHandle(child)));
@@ -208,6 +210,7 @@ namespace Chicane
     XmlNode::Attributes XmlNode::getAttributes() const
     {
         Attributes result;
+
         for (pugi::xml_attribute attribute : asPugi(m_node).attributes())
         {
             result.insert(std::make_pair(attribute.name(), attribute.as_string()));
@@ -230,6 +233,7 @@ namespace Chicane
 
         pugi::xml_node      node      = asPugi(m_node);
         pugi::xml_attribute attribute = node.attribute(inName.toChar());
+
         if (attribute.empty())
         {
             attribute = node.append_attribute(inName.toChar());

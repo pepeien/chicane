@@ -96,14 +96,14 @@ namespace Chicane
             }
             inline void invoke(const std::vector<std::function<void()>>& inCallbacks) const
             {
-                for (const std::function<void()>& function : inCallbacks)
+                for (const std::function<void()>& callback : inCallbacks)
                 {
-                    if (!function)
+                    if (!callback)
                     {
                         continue;
                     }
 
-                    function();
+                    callback();
                 }
             }
             inline typename std::vector<PressablePressed<B>>::iterator findPressed(B inButton)

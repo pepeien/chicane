@@ -82,6 +82,7 @@ namespace Chicane
             }
 
             const Vec2& origin = m_hierarchy.parent->getPosition();
+
             setPosition(origin.x + inBox.left, origin.y + inBox.top);
         }
 

@@ -112,6 +112,7 @@ namespace Chicane
         bool Component::consumeCommandsDirty()
         {
             const bool bDirty = hasState(ComponentFlags::CommandsDirty);
+
             setState(ComponentFlags::CommandsDirty, false);
 
             return bDirty;
@@ -120,6 +121,7 @@ namespace Chicane
         void Component::publishPaintDirty()
         {
             Component* root = m_hierarchy.root ? m_hierarchy.root : this;
+
             root->setState(ComponentFlags::CommandsDirty, true);
 
             for (Component* ancestor =
@@ -193,6 +195,7 @@ namespace Chicane
                 m_draw.matrix = xform.isIdentity() ? inContext.world : inContext.world * computeLocalPaintMatrix(xform);
 
                 Bounds2D box;
+
                 box.set(
                     m_draw.position.y,
                     m_draw.position.x,
@@ -200,12 +203,14 @@ namespace Chicane
                     m_draw.position.x + m_layout.size.x
                 );
                 box.transform(m_draw.matrix);
+
                 m_draw.bounds = box;
 
                 const bool bEscapes = escapesOverflow();
                 m_draw.clip         = bEscapes ? Bounds2D::sUnconstrained() : inContext.clip;
 
                 std::vector<const Component*> roundedAncestors;
+
                 if (!bEscapes && inContext.roundedAncestors)
                 {
                     roundedAncestors = *inContext.roundedAncestors;
@@ -219,6 +224,7 @@ namespace Chicane
             const bool bEscapes = escapesOverflow();
 
             std::vector<const Component*> roundedAncestors;
+
             if (!bEscapes && inContext.roundedAncestors)
             {
                 roundedAncestors = *inContext.roundedAncestors;
@@ -263,6 +269,7 @@ namespace Chicane
                     }
 
                     const bool bIsPinned = scroller && scroller->isScrollPinned(child);
+
                     child->paint(bIsPinned ? pinned : context);
                 }
             );
@@ -369,6 +376,7 @@ namespace Chicane
 
             std::vector<const Component*>        stack;
             std::unordered_set<const Component*> visited;
+
             stack.push_back(this);
             visited.insert(this);
 
@@ -398,6 +406,7 @@ namespace Chicane
             while (!stack.empty())
             {
                 const Component* node = stack.back();
+
                 stack.pop_back();
 
                 if (node != this && node->isCulled())
@@ -406,9 +415,11 @@ namespace Chicane
                 }
 
                 const std::vector<Component*>& children = node->m_hierarchy.paintChildren;
+
                 for (auto it = children.rbegin(); it != children.rend(); it++)
                 {
                     Component* child = *it;
+
                     if (!child || !child->isHitTarget() || !child->isDisplayable() || !visited.insert(child).second)
                     {
                         continue;
@@ -516,6 +527,7 @@ namespace Chicane
         Vec2 Component::getDrawPosition() const
         {
             const Scrollable* scroller = hasParent() ? dynamic_cast<const Scrollable*>(m_hierarchy.parent) : nullptr;
+
             if (!scroller || !scroller->isScrollPinned(this))
             {
                 return m_draw.position;
@@ -641,6 +653,7 @@ namespace Chicane
         void Component::setPrimitive(const Primitive& inPrimitive)
         {
             m_primitive = inPrimitive;
+
             m_primitive.seal();
         }
 
@@ -652,6 +665,7 @@ namespace Chicane
             }
 
             const Bounds2D clip = getOverflowClip();
+
             if (clip.isEmpty())
             {
                 return true;
@@ -670,6 +684,7 @@ namespace Chicane
         void Component::visitPaintChildren(const std::function<void(Component*)>& inVisit) const
         {
             const std::vector<Component*>& children = m_hierarchy.paintChildren;
+
             for (Component* child : children)
             {
                 if (!child || child->getStyle().isPosition(StylePosition::Absolute))

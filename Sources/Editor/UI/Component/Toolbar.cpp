@@ -24,6 +24,7 @@ namespace Editor
     static Chicane::String typeTail(const Chicane::String& inName)
     {
         const std::size_t split = inName.lastOf(':');
+
         if (split == Chicane::String::npos)
         {
             return inName;
@@ -112,12 +113,14 @@ namespace Editor
 
         const Chicane::Input::MouseButtonEvent event =
             *static_cast<const Chicane::Input::MouseButtonEvent*>(inEvent.data);
+
         if (event.button != Chicane::Input::MouseButton::Left)
         {
             return false;
         }
 
         Chicane::Grid::Component* hit = hasRoot() ? getRoot()->getHitAt(event.location) : nullptr;
+
         if (containsNode(hit))
         {
             return false;
@@ -153,17 +156,21 @@ namespace Editor
         Prop::copy(this, SCALE_STATE_ATTRIBUTE, scaleState);
 
         const Chicane::String nextSettings = bIsSettingsOpen ? "active" : "idle";
+
         if (!settingsState.equals(nextSettings))
         {
             settingsState = nextSettings;
         }
+
         bShouldShowSettingsHint = !bIsSettingsOpen;
 
         const Chicane::String nextAdd = bIsAddOpen ? "active" : "idle";
+
         if (!addState.equals(nextAdd))
         {
             addState = nextAdd;
         }
+
         bShouldShowAddHint = !bIsAddOpen;
 
         const std::shared_ptr<Chicane::Scene> scene    = Tool::sInstance().getHomeScene();
@@ -174,14 +181,17 @@ namespace Editor
         const Chicane::String nextPlay  = bPlaying ? "active" : "idle";
         const Chicane::String nextPause = bPaused ? "active" : "idle";
         const Chicane::String nextStop  = (!bPlaying && !bPaused) ? "active" : "idle";
+
         if (!playState.equals(nextPlay))
         {
             playState = nextPlay;
         }
+
         if (!pauseState.equals(nextPause))
         {
             pauseState = nextPause;
         }
+
         if (!stopState.equals(nextStop))
         {
             stopState = nextStop;
@@ -256,6 +266,7 @@ namespace Editor
     static void clearHomeSelection()
     {
         const std::shared_ptr<HomeView> home = std::dynamic_pointer_cast<HomeView>(Tool::sInstance().getView());
+
         if (!home)
         {
             return;
@@ -267,6 +278,7 @@ namespace Editor
     void Toolbar::onPlay()
     {
         const std::shared_ptr<Chicane::Scene> scene = Tool::sInstance().getHomeScene();
+
         if (!scene)
         {
             return;
@@ -275,6 +287,7 @@ namespace Editor
         clearHomeSelection();
 
         Toolbar* self = this;
+
         scene->runOnOwner(
             [scene, self]()
             {
@@ -283,6 +296,7 @@ namespace Editor
                     scene->syncTrackDirector();
 
                     Chicane::Director* director = scene->getDirector();
+
                     if (!director || director->isPlaying())
                     {
                         return;
@@ -303,6 +317,7 @@ namespace Editor
                     catch (const std::exception& exception)
                     {
                         self->m_bHasPlayCapture = false;
+
                         Chicane::Log::warning(Chicane::String("Play snapshot failed: ") + exception.what());
                     }
 
@@ -331,6 +346,7 @@ namespace Editor
     void Toolbar::onPause()
     {
         const std::shared_ptr<Chicane::Scene> scene = Tool::sInstance().getHomeScene();
+
         if (!scene)
         {
             return;
@@ -340,6 +356,7 @@ namespace Editor
             [scene]()
             {
                 Chicane::Director* director = scene->getDirector();
+
                 if (!director || !director->isPlaying())
                 {
                     return;
@@ -353,6 +370,7 @@ namespace Editor
     void Toolbar::onStop()
     {
         const std::shared_ptr<Chicane::Scene> scene = Tool::sInstance().getHomeScene();
+
         if (!scene)
         {
             return;
@@ -361,6 +379,7 @@ namespace Editor
         clearHomeSelection();
 
         Toolbar* self = this;
+
         scene->runOnOwner(
             [scene, self]()
             {
@@ -378,6 +397,7 @@ namespace Editor
                 {
                     scene->restore(self->m_playCapture);
                     self->m_playCapture.reset();
+
                     self->m_bHasPlayCapture = false;
                 }
 
@@ -420,6 +440,7 @@ namespace Editor
             }
 
             const std::vector<Chicane::String> path = type.getGroup().split(" | ");
+
             if (path.empty())
             {
                 continue;
@@ -431,21 +452,25 @@ namespace Editor
             }
 
             const Chicane::String tag = spawnTag(type);
+
             if (tag.isEmpty())
             {
                 continue;
             }
 
             HeaderMenuItem::List* level = &menus;
+
             for (std::size_t i = 0; i < path.size(); i++)
             {
                 const Chicane::String label = path.at(i).trim();
+
                 if (label.isEmpty())
                 {
                     continue;
                 }
 
                 HeaderMenuItem* node = findOrCreateMenu(*level, label);
+
                 if (i + 1 == path.size())
                 {
                     node->action = "onSpawn(\"" + tag + "\")";

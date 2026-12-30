@@ -45,12 +45,14 @@ namespace Chicane
         bool bShouldStart = false;
         {
             std::lock_guard<std::mutex> lock(m_mutex);
+
             if (m_bIsShutdown)
             {
                 return;
             }
 
             m_jobs.push(std::move(inJob));
+
             if (!m_bIsCoordinator)
             {
                 m_bIsCoordinator = true;
@@ -76,6 +78,7 @@ namespace Chicane
 
             {
                 std::unique_lock<std::mutex> lock(m_mutex);
+
                 m_signal.wait(lock, [this]() { return m_bIsShutdown || !m_jobs.empty(); });
 
                 if (m_bIsShutdown && m_jobs.empty())
@@ -84,6 +87,7 @@ namespace Chicane
                 }
 
                 job = std::move(m_jobs.front());
+
                 m_jobs.pop();
             }
 
@@ -95,6 +99,7 @@ namespace Chicane
             try
             {
                 CH_TRACER_SCOPE_SLICE("Worker", "Pool", "Job");
+
                 job();
             }
             catch (...)

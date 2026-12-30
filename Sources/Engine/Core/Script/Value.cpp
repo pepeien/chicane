@@ -57,6 +57,7 @@ namespace Chicane
             static String shortNameOf(const String& inName)
             {
                 const std::size_t split = inName.lastOf(':');
+
                 if (split == String::npos)
                 {
                     return inName;
@@ -126,6 +127,7 @@ namespace Chicane
                 }
 
                 ValueBox* box = static_cast<ValueBox*>(lua_touserdata(inState, 1));
+
                 if (!box)
                 {
                     return 0;
@@ -151,6 +153,7 @@ namespace Chicane
                 }
 
                 ValueBox* box = static_cast<ValueBox*>(lua_touserdata(inState, 1));
+
                 if (!box || !box->type || !box->type->stringifier)
                 {
                     lua_pushstring(inState, box && box->type ? metatableOf(box->type) : "");
@@ -159,6 +162,7 @@ namespace Chicane
                 }
 
                 const String text = box->type->stringifier(dataOf(box));
+
                 lua_pushstring(inState, text.toChar());
 
                 return 1;
@@ -244,6 +248,7 @@ namespace Chicane
                 }
 
                 ValueBox* left = static_cast<ValueBox*>(lua_touserdata(inState, 1));
+
                 if (!left || !left->type || !isNumericType(left->type))
                 {
                     return luaL_error(inState, "type does not support arithmetic");
@@ -251,9 +256,11 @@ namespace Chicane
 
                 const bool bRightNumber = lua_isnumber(inState, 2) != 0;
                 ValueBox*  right        = nullptr;
+
                 if (!bRightNumber)
                 {
                     right = testBox(inState, 2, metatableOf(left->type));
+
                     if (!right || !right->type)
                     {
                         return luaL_error(inState, "invalid arithmetic operand");
@@ -261,13 +268,16 @@ namespace Chicane
                 }
 
                 pushCopy(inState, nullptr, left->type);
+
                 ValueBox* out = static_cast<ValueBox*>(lua_touserdata(inState, -1));
+
                 for (const ReflectionFieldInfo& field : left->type->fields)
                 {
                     const ReflectionFieldAccessor accessor = left->type->resolve(field.getName());
                     const double                  a        = readNumeric(accessor, dataOf(left));
                     const double b = bRightNumber ? lua_tonumber(inState, 2) : readNumeric(accessor, dataOf(right));
                     double       result = a;
+
                     if (inOp == '+')
                     {
                         result = a + b;
@@ -312,16 +322,20 @@ namespace Chicane
                 }
 
                 ValueBox* left = static_cast<ValueBox*>(lua_touserdata(inState, 1));
+
                 if (!left || !left->type || !isNumericType(left->type))
                 {
                     return luaL_error(inState, "type does not support arithmetic");
                 }
 
                 pushCopy(inState, nullptr, left->type);
+
                 ValueBox* out = static_cast<ValueBox*>(lua_touserdata(inState, -1));
+
                 for (const ReflectionFieldInfo& field : left->type->fields)
                 {
                     const ReflectionFieldAccessor accessor = left->type->resolve(field.getName());
+
                     writeNumeric(accessor, dataOf(out), -readNumeric(accessor, dataOf(left)));
                 }
 
@@ -332,6 +346,7 @@ namespace Chicane
             {
                 ValueBox* left  = static_cast<ValueBox*>(lua_touserdata(inState, 1));
                 ValueBox* right = left && left->type ? testBox(inState, 2, metatableOf(left->type)) : nullptr;
+
                 if (!left || !left->type || !right || !right->type || !isNumericType(left->type))
                 {
                     lua_pushboolean(inState, 0);
@@ -342,6 +357,7 @@ namespace Chicane
                 for (const ReflectionFieldInfo& field : left->type->fields)
                 {
                     const ReflectionFieldAccessor accessor = left->type->resolve(field.getName());
+
                     if (readNumeric(accessor, dataOf(left)) != readNumeric(accessor, dataOf(right)))
                     {
                         lua_pushboolean(inState, 0);
@@ -358,6 +374,7 @@ namespace Chicane
             static void ensureMetatable(lua_State* inState, const ReflectionTypeInfo* inType)
             {
                 const char* inName = metatableOf(inType);
+
                 if (!inName)
                 {
                     return;
@@ -380,6 +397,7 @@ namespace Chicane
                 lua_setfield(inState, -2, "__gc");
                 lua_pushcfunction(inState, reflectedToString);
                 lua_setfield(inState, -2, "__tostring");
+
                 if (isNumericType(inType))
                 {
                     lua_pushcfunction(inState, reflectedAdd);
@@ -417,11 +435,14 @@ namespace Chicane
                 }
 
                 ReflectionTypeMethodInfo::Params params;
+
                 params.reserve(inMethod->paramTypes.size());
+
                 for (std::size_t i = 0; i < inMethod->paramTypes.size(); i++)
                 {
                     std::any value;
                     int      consumed = 1;
+
                     if (!readValue(inState, inCursor, inMethod->paramTypes[i], value, consumed))
                     {
                         return luaL_error(
@@ -433,6 +454,7 @@ namespace Chicane
                     }
 
                     inCursor += consumed;
+
                     params.push_back(std::move(value));
                 }
 
@@ -444,12 +466,14 @@ namespace Chicane
                 ValueBox* box = static_cast<ValueBox*>(lua_touserdata(inState, lua_upvalueindex(1)));
                 const ReflectionTypeMethodInfo* method =
                     static_cast<const ReflectionTypeMethodInfo*>(lua_touserdata(inState, lua_upvalueindex(2)));
+
                 if (!box || !box->type || !method)
                 {
                     return luaL_error(inState, "reflected method is no longer valid");
                 }
 
                 int cursor = 1;
+
                 if (lua_gettop(inState) >= 1 && lua_type(inState, 1) == LUA_TUSERDATA)
                 {
                     cursor = 2;
@@ -485,6 +509,7 @@ namespace Chicane
                 }
 
                 ValueBox* box = static_cast<ValueBox*>(lua_touserdata(inState, 1));
+
                 if (!box || !box->type)
                 {
                     lua_pushnil(inState);
@@ -493,6 +518,7 @@ namespace Chicane
                 }
 
                 const char* key = lua_tostring(inState, 2);
+
                 if (const ReflectionTypeMethodInfo* method = box->type->findMethod(key))
                 {
                     if (!method->bIsStatic)
@@ -502,6 +528,7 @@ namespace Chicane
                 }
 
                 const ReflectionFieldAccessor accessor = box->type->resolve(key);
+
                 if (pushField(inState, accessor, dataOf(box)))
                 {
                     return 1;
@@ -510,6 +537,7 @@ namespace Chicane
                 if (accessor.isValid() && accessor.size == sizeof(void*) && accessor.address(dataOf(box)))
                 {
                     void* pointee = *reinterpret_cast<void* const*>(accessor.address(dataOf(box)));
+
                     if (tryPushHandle(inState, pointee))
                     {
                         return 1;
@@ -529,6 +557,7 @@ namespace Chicane
                 }
 
                 ValueBox* box = static_cast<ValueBox*>(lua_touserdata(inState, 1));
+
                 if (!box || !box->type)
                 {
                     return luaL_error(inState, "type is not reflected");
@@ -536,6 +565,7 @@ namespace Chicane
 
                 const char*                   key      = lua_tostring(inState, 2);
                 const ReflectionFieldAccessor accessor = box->type->resolve(key);
+
                 if (setField(inState, accessor, dataOf(box), 3))
                 {
                     return 0;
@@ -544,10 +574,12 @@ namespace Chicane
                 if (accessor.isValid() && accessor.size == sizeof(void*) && accessor.address(dataOf(box)))
                 {
                     void* value = nullptr;
+
                     if (!lua_isnoneornil(inState, 3))
                     {
                         std::any live;
                         int      consumed = 1;
+
                         if (!tryReadLive(inState, 3, accessor.typeName, live, consumed))
                         {
                             return luaL_error(inState, "expected a scene object");
@@ -579,6 +611,7 @@ namespace Chicane
                 if (inCount == 1)
                 {
                     bool bAllNumeric = true;
+
                     for (const ReflectionFieldInfo& field : inType->fields)
                     {
                         if (!field.typeName.equals("float") && !field.typeName.equals("double") &&
@@ -610,6 +643,7 @@ namespace Chicane
                 }
 
                 int cursor = inFirstArg;
+
                 for (const ReflectionFieldInfo& field : inType->fields)
                 {
                     if (!setField(inState, inType->resolve(field.getName()), inData, cursor))
@@ -627,6 +661,7 @@ namespace Chicane
             {
                 const ReflectionTypeInfo* type =
                     static_cast<const ReflectionTypeInfo*>(lua_touserdata(inState, lua_upvalueindex(1)));
+
                 if (!type)
                 {
                     return luaL_error(inState, "type is not reflected");
@@ -634,6 +669,7 @@ namespace Chicane
 
                 int first = 1;
                 int count = lua_gettop(inState);
+
                 if (count >= 1 && lua_istable(inState, 1))
                 {
                     first = 2;
@@ -641,8 +677,11 @@ namespace Chicane
                 }
 
                 ReflectionTypeMethodInfo::Params params;
+
                 params.reserve(static_cast<std::size_t>(count));
+
                 bool bAllNumbers = count > 0;
+
                 for (int i = 0; i < count; i++)
                 {
                     if (!lua_isnumber(inState, first + i))
@@ -662,12 +701,14 @@ namespace Chicane
                         try
                         {
                             void* heap = constructor(count == 0 ? ReflectionTypeMethodInfo::Params{} : params);
+
                             if (!heap)
                             {
                                 continue;
                             }
 
                             pushCopy(inState, heap, type);
+
                             if (type->destroyer)
                             {
                                 type->destroyer(heap);
@@ -683,12 +724,14 @@ namespace Chicane
                 }
 
                 pushCopy(inState, nullptr, type);
+
                 if (count == 0)
                 {
                     return 1;
                 }
 
                 ValueBox* box = static_cast<ValueBox*>(lua_touserdata(inState, -1));
+
                 if (!fillFromArgs(inState, dataOf(box), type, first, count))
                 {
                     lua_pop(inState, 1);
@@ -702,6 +745,7 @@ namespace Chicane
             static void bindType(lua_State* inState, const ReflectionTypeInfo* inType)
             {
                 const char* name = metatableOf(inType);
+
                 if (!name)
                 {
                     return;
@@ -710,6 +754,7 @@ namespace Chicane
                 ensureMetatable(inState, inType);
 
                 lua_newtable(inState);
+
                 for (const ReflectionTypeMethodInfo& method : inType->methods)
                 {
                     if (!method.bIsStatic)
@@ -732,12 +777,14 @@ namespace Chicane
                 lua_setmetatable(inState, -2);
 
                 const String globalName = shortNameOf(inType->getNames().back());
+
                 lua_setglobal(inState, globalName.toChar());
             }
 
             void pushCopy(lua_State* inState, const void* inData, const ReflectionTypeInfo* inType)
             {
                 const char* name = metatableOf(inType);
+
                 if (!name)
                 {
                     lua_pushnil(inState);
@@ -751,19 +798,23 @@ namespace Chicane
                 ValueBox* box    = static_cast<ValueBox*>(memory);
                 box->type        = inType;
                 void* data       = dataOf(box);
+
                 if (inData && inType->copier)
                 {
                     inType->copier(data, inData);
                 }
-                else if (!inData && inType->defaultConstruct)
+
+                if (!inData && inType->defaultConstruct)
                 {
                     inType->defaultConstruct(data);
                 }
-                else if (inData)
+
+                if (inData && !inType->copier)
                 {
                     std::memcpy(data, inData, inType->size);
                 }
-                else
+
+                if (!inData && !inType->defaultConstruct)
                 {
                     std::memset(data, 0, inType->size);
                 }
@@ -781,6 +832,7 @@ namespace Chicane
             bool readCopy(lua_State* inState, int inIndex, const ReflectionTypeInfo* inType, void* outData)
             {
                 ValueBox* box = testBox(inState, inIndex, metatableOf(inType));
+
                 if (!box || !box->type || !outData || !inType)
                 {
                     return false;
@@ -801,6 +853,7 @@ namespace Chicane
             bool packCopy(lua_State* inState, int inIndex, const ReflectionTypeInfo* inType, std::any& outValue)
             {
                 ValueBox* box = testBox(inState, inIndex, metatableOf(inType));
+
                 if (!box || !box->type || !inType || !inType->anyPacker)
                 {
                     return false;
@@ -815,6 +868,7 @@ namespace Chicane
             {
                 ReflectionTypeRegistry&             registry = ReflectionTypeRegistry::sInstance();
                 std::unordered_set<std::type_index> seen;
+
                 for (const auto& [name, copy] : registry.getAll())
                 {
                     if (!copy.typeIndex.has_value() || !seen.insert(copy.typeIndex.value()).second)
@@ -823,6 +877,7 @@ namespace Chicane
                     }
 
                     const ReflectionTypeInfo* type = registry.find(copy.typeIndex.value());
+
                     if (!type || isIdentityType(type) || !type->copier)
                     {
                         continue;

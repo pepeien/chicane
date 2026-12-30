@@ -42,15 +42,18 @@ namespace Chicane
             const Vec3& start  = points[index - 1];
             const Vec3& end    = points[index];
             const float length = SceneTraceShapeUtility::axisLength(start, end);
+
             if (length <= FLT_EPSILON)
             {
                 continue;
             }
 
             float enter = 0.0f;
+
             if (inBounds.intersectsSegment(start, end, enter))
             {
                 const float along = traveled + enter * length;
+
                 if (!bHit || along < best)
                 {
                     best = along;
@@ -93,10 +96,12 @@ namespace Chicane
         Vec3        far  = inPoints.front();
         float       best = 0.0f;
         const Vec3& from = inPoints.front();
+
         for (const Vec3& point : inPoints)
         {
             const Vec3  delta    = point - from;
             const float distance = delta.dot(delta);
+
             if (distance > best)
             {
                 best = distance;

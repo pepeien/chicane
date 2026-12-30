@@ -159,6 +159,7 @@ namespace Chicane
         {
             FontGlyph glyph = inValue;
             glyph.name      = m_name;
+
             glyph.name.append('_');
             glyph.name.append(std::to_string(static_cast<int>(std::round(m_weight))));
             glyph.name.append('_');

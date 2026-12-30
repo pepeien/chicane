@@ -57,6 +57,7 @@ namespace Chicane
         static String typeTail(const String& inName)
         {
             const std::size_t split = inName.lastOf(':');
+
             if (split == String::npos)
             {
                 return inName;
@@ -68,6 +69,7 @@ namespace Chicane
         static const ReflectionEnumInfo* findEnum(const String& inTypeName)
         {
             ReflectionEnumRegistry& registry = ReflectionEnumRegistry::sInstance();
+
             if (const ReflectionEnumInfo* found = registry.find(inTypeName))
             {
                 return found;
@@ -102,12 +104,14 @@ namespace Chicane
         static String enumToString(const ReflectionFieldAccessor& inAccessor, const void* inInstance)
         {
             const ReflectionEnumInfo* info = findEnum(inAccessor.typeName);
+
             if (!info)
             {
                 return inAccessor.toString(inInstance);
             }
 
             const int value = readEnumValue(inAccessor.address(inInstance), inAccessor.size);
+
             for (const ReflectionEnumeratorInfo& enumerator : info->enumerators)
             {
                 if (enumerator.value == value)
@@ -165,12 +169,14 @@ namespace Chicane
             const std::type_index index(typeid(inObject));
 
             auto found = cache.find(index);
+
             if (found != cache.end())
             {
                 return found->second;
             }
 
             const ReflectionTypeInfo* type = ReflectionTypeRegistry::sInstance().find(index);
+
             if (!type)
             {
                 return nullptr;
@@ -248,6 +254,7 @@ namespace Chicane
                 }
 
                 const String name = field.getName();
+
                 if (inPrefix.isEmpty() && isTransformAttribute(name))
                 {
                     continue;
@@ -255,6 +262,7 @@ namespace Chicane
 
                 const String                  path     = inPrefix.isEmpty() ? name : inPrefix + "." + name;
                 const ReflectionFieldAccessor accessor = inRoot.resolve(path);
+
                 if (!accessor.isValid() || accessor.bIsTransient)
                 {
                     continue;
@@ -277,9 +285,11 @@ namespace Chicane
                 {
                     const ReflectionTypeInfo* baselineType =
                         ReflectionTypeRegistry::sInstance().find(typeid(*inBaseline));
+
                     if (baselineType)
                     {
                         const ReflectionFieldAccessor baselineAccessor = baselineType->resolve(path);
+
                         if (baselineAccessor.isValid() && value.equals(fieldValue(baselineAccessor, *inBaseline)))
                         {
                             continue;
@@ -295,6 +305,7 @@ namespace Chicane
                 }
 
                 Xml::addAttribute(outNode, path, value);
+
                 bIsDirty = true;
             }
 
@@ -304,6 +315,7 @@ namespace Chicane
         static bool writeFields(XmlNode& outNode, const Object& inObject, const Object* inBaseline)
         {
             const ReflectionTypeInfo* type = ReflectionTypeRegistry::sInstance().find(typeid(inObject));
+
             if (!type)
             {
                 return false;
@@ -337,6 +349,7 @@ namespace Chicane
                 }
 
                 Xml::addAttribute(outNode, inName, inValue);
+
                 bIsDirty = true;
             };
 
@@ -382,24 +395,28 @@ namespace Chicane
         static bool writeObject(XmlNode& outParent, const Object& inObject, const Object* inBaseline)
         {
             const ObjectOrigin origin = inObject.getOrigin();
+
             if (origin == ObjectOrigin::Spawned || origin == ObjectOrigin::Transient)
             {
                 return false;
             }
 
             const ReflectionTypeInfo* type = ReflectionTypeRegistry::sInstance().find(typeid(inObject));
+
             if (type && type->isTransient())
             {
                 return false;
             }
 
             String tag = inObject.getTypeName();
+
             if (tag.isEmpty())
             {
                 tag = dynamic_cast<const Actor*>(&inObject) ? Actor::TAG_ID : Component::TAG_ID;
             }
 
             XmlNode node = outParent.appendChild(tag.toChar());
+
             Xml::addAttribute(node, ID_ATTRIBUTE_NAME, inObject.getId());
 
             bool bIsDirty = writeTransforms(node, inObject, inBaseline);
@@ -452,6 +469,7 @@ namespace Chicane
 
             ReflectionTypeRegistry&   registry = ReflectionTypeRegistry::sInstance();
             const ReflectionTypeInfo* type     = registry.find(String("Chicane::") + inTag);
+
             if (!type)
             {
                 type = registry.find(inTag);
@@ -460,6 +478,7 @@ namespace Chicane
             if (!type && !inTag.isEmpty())
             {
                 const String pascal = inTag.substr(0, 1).toUpper() + inTag.substr(1);
+
                 if (!pascal.equals(inTag))
                 {
                     type = registry.find(String("Chicane::") + pascal);
@@ -479,6 +498,7 @@ namespace Chicane
         )
         {
             const String id = inNode.getAttribute(ID_ATTRIBUTE_NAME);
+
             if (!id.isEmpty())
             {
                 for (Object* attachment : inParent.getAttachments())
@@ -496,6 +516,7 @@ namespace Chicane
             }
 
             const ReflectionTypeInfo* type = findType(inNode.getName());
+
             if (!type || !type->typeIndex.has_value())
             {
                 return nullptr;
@@ -503,6 +524,7 @@ namespace Chicane
 
             Object*     unique = nullptr;
             std::size_t count  = 0;
+
             for (Object* attachment : inParent.getAttachments())
             {
                 if (!attachment || !attachment->isNative() || inConsumed.find(attachment) != inConsumed.end())
@@ -521,6 +543,7 @@ namespace Chicane
                 }
 
                 unique = attachment;
+
                 count++;
             }
 
@@ -543,10 +566,12 @@ namespace Chicane
                     ioConsumed.insert(native);
 
                     const String nativeId = native->getId();
+
                     applyAttributes(*native, inNode);
                     native->setId(nativeId);
 
                     std::unordered_set<Object*> childConsumed;
+
                     for (XmlNode child : inNode.getChildren())
                     {
                         spawnObject(inScene, child, native, childConsumed);
@@ -557,12 +582,14 @@ namespace Chicane
             }
 
             const ReflectionTypeInfo* type = findType(inNode.getName());
+
             if (!type)
             {
                 return nullptr;
             }
 
             Object* instance = type->create<Object>({});
+
             if (!instance)
             {
                 return nullptr;
@@ -570,6 +597,7 @@ namespace Chicane
 
             Actor*     actor     = dynamic_cast<Actor*>(instance);
             Component* component = actor ? nullptr : dynamic_cast<Component*>(instance);
+
             if (!actor && !component)
             {
                 delete instance;
@@ -599,6 +627,7 @@ namespace Chicane
             applyAttributes(*instance, inNode);
 
             std::unordered_set<Object*> childConsumed;
+
             for (XmlNode child : inNode.getChildren())
             {
                 spawnObject(inScene, child, instance, childConsumed);
@@ -637,6 +666,7 @@ namespace Chicane
             {
                 scene.beginDeferredLoad();
             }
+
             ~DeferredLoad() { scene.endDeferredLoad(); }
 
         public:
@@ -647,6 +677,7 @@ namespace Chicane
         {
             const DeferredLoad deferred(inScene);
             const bool         bExists = !inFilepath.isEmpty() && FileSystem::exists(inFilepath);
+
             if (!bExists)
             {
                 inScene.clearSerializable();
@@ -657,12 +688,14 @@ namespace Chicane
 
             const XmlDocument document = Xml::load(inFilepath);
             const XmlNode     root     = document.getFirstChild();
+
             if (root.empty() || !String(root.getName()).equals(TAG_ID))
             {
                 throw std::runtime_error("Track root element must be " + String(TAG_ID));
             }
 
             const String directorName = root.getAttribute(DIRECTOR_ATTRIBUTE_NAME);
+
             if (!directorName.isEmpty())
             {
                 inScene.setDirector(directorName);
@@ -681,9 +714,11 @@ namespace Chicane
         {
             XmlDocument document;
             XmlNode     root = document.appendChild(TAG_ID);
+
             Xml::addAttribute(root, VERSION_ATTRIBUTE_NAME, String::sSprint("%u", CURRENT_VERSION));
 
             const String id = inIdPath.stem().toString();
+
             if (!id.isEmpty())
             {
                 Xml::addAttribute(root, ID_ATTRIBUTE_NAME, id);
@@ -692,6 +727,7 @@ namespace Chicane
             if (const Director* director = inScene.getDirector())
             {
                 const String name = director->typeName();
+
                 if (!name.isEmpty())
                 {
                     Xml::addAttribute(root, DIRECTOR_ATTRIBUTE_NAME, name);
@@ -719,6 +755,7 @@ namespace Chicane
             }
 
             XmlDocument document = build(inScene, inFilepath);
+
             Xml::save(document, inFilepath);
         }
 
@@ -748,6 +785,7 @@ namespace Chicane
             }
 
             const std::vector<Object*> attachments = inObject->getAttachments();
+
             for (Object* child : attachments)
             {
                 destroyRestored(inScene, child);
@@ -758,6 +796,7 @@ namespace Chicane
             if (Actor* actor = dynamic_cast<Actor*>(inObject))
             {
                 inScene.removeActor(actor);
+
                 delete actor;
 
                 return;
@@ -766,6 +805,7 @@ namespace Chicane
             if (Component* component = dynamic_cast<Component*>(inObject))
             {
                 inScene.removeComponent(component);
+
                 delete component;
             }
         }
@@ -800,12 +840,14 @@ namespace Chicane
                 }
 
                 const String id = child.getAttribute(ID_ATTRIBUTE_NAME);
+
                 if (!id.isEmpty())
                 {
                     kept.push_back(id);
                 }
 
                 Object* existing = findAttachment(inParent, id);
+
                 if (existing && !existing->isTransient() && !id.isEmpty())
                 {
                     applyAttributes(*existing, child);
@@ -818,6 +860,7 @@ namespace Chicane
             }
 
             const std::vector<Object*> attachments = inParent.getAttachments();
+
             for (Object* child : attachments)
             {
                 if (!child || child->isTransient() || child->isNative())
@@ -838,18 +881,21 @@ namespace Chicane
         {
             const DeferredLoad deferred(inScene);
             const XmlNode      root = inDocument.getFirstChild();
+
             if (root.empty() || !String(root.getName()).equals(TAG_ID))
             {
                 throw std::runtime_error("Track root element must be " + String(TAG_ID));
             }
 
             const String director = root.getAttribute(DIRECTOR_ATTRIBUTE_NAME);
+
             if (!director.isEmpty())
             {
                 inScene.setDirector(director);
             }
 
             std::vector<String> kept;
+
             for (XmlNode child : root.getChildren())
             {
                 if (child.empty() || !child.isElement())
@@ -858,6 +904,7 @@ namespace Chicane
                 }
 
                 const String id = child.getAttribute(ID_ATTRIBUTE_NAME);
+
                 if (!id.isEmpty())
                 {
                     kept.push_back(id);
@@ -865,6 +912,7 @@ namespace Chicane
             }
 
             const std::vector<Actor*> actors = inScene.getActors();
+
             for (Actor* actor : actors)
             {
                 if (!actor || actor->isTransient() || actor->isNative())
@@ -889,6 +937,7 @@ namespace Chicane
 
                 const String id       = child.getAttribute(ID_ATTRIBUTE_NAME);
                 Actor*       existing = id.isEmpty() ? nullptr : inScene.getActor(id);
+
                 if (existing && !existing->isTransient())
                 {
                     applyAttributes(*existing, child);

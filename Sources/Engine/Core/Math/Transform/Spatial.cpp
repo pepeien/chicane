@@ -65,6 +65,7 @@ namespace Chicane
         const QuatFloat& relativeRotation = m_relative.getRotation().get();
 
         rotation.set(absoluteRotation * relativeRotation);
+
         scale       = m_absolute.getScale() * m_relative.getScale();
         m_matrix    = m_absolute.getMatrix() * m_relative.getMatrix();
         translation = m_matrix.getTranslation();

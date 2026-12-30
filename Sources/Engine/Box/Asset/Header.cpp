@@ -18,6 +18,7 @@ namespace Chicane
             const XmlNode     root     = document.getFirstChild();
 
             filepath = inFilepath;
+
             fetchVersion(root);
             fetchId(root);
             fetchType();
@@ -40,6 +41,7 @@ namespace Chicane
             }
 
             version = inRoot.parseUint(Asset::VERSION_ATTRIBUTE_NAME, 0);
+
             if (version > 0)
             {
                 return;

@@ -61,12 +61,14 @@ namespace Chicane
                 }
 
                 const Input::MouseButtonEvent event = *static_cast<Input::MouseButtonEvent*>(inEvent.data);
+
                 if (event.button != Input::MouseButton::Left || !containsPoint(event.location))
                 {
                     return false;
                 }
 
                 Component* hit = hasRoot() ? getRoot()->getHitAt(event.location) : nullptr;
+
                 if (SliderMath::isDescendantId(this, hit, "rangeLow") ||
                     SliderMath::isDescendantId(this, hit, "rangeHigh"))
                 {
@@ -74,6 +76,7 @@ namespace Chicane
                 }
 
                 m_drag = hitDrag(event.location);
+
                 if (m_drag == InputRangeSliderDrag::None)
                 {
                     return false;
@@ -106,6 +109,7 @@ namespace Chicane
                 }
 
                 const Input::MouseMotionEvent event = *static_cast<Input::MouseMotionEvent*>(inEvent.data);
+
                 applyAt(event.location);
 
                 return true;
@@ -119,12 +123,14 @@ namespace Chicane
                 }
 
                 const Input::MouseWheelEvent event = *static_cast<Input::MouseWheelEvent*>(inEvent.data);
+
                 if (!containsPoint(event.location))
                 {
                     return false;
                 }
 
                 const int steps = SliderMath::wheelSteps(event.delta);
+
                 if (steps == 0)
                 {
                     return false;
@@ -158,12 +164,14 @@ namespace Chicane
 
             case Input::KeyboardButton::Home:
                 m_spanWidth = high - low;
+
                 applyRange(min, min + m_spanWidth, InputRangeSliderDrag::Span);
 
                 return true;
 
             case Input::KeyboardButton::End:
                 m_spanWidth = high - low;
+
                 applyRange(max - m_spanWidth, max, InputRangeSliderDrag::Span);
 
                 return true;
@@ -233,15 +241,18 @@ namespace Chicane
 
             nextLow  = SliderMath::snapValue(nextLow, min, max, step);
             nextHigh = SliderMath::snapValue(nextHigh, min, max, step);
+
             if (nextHigh < nextLow)
             {
                 std::swap(nextLow, nextHigh);
             }
 
             const float minimum = gap();
+
             if (nextHigh - nextLow < minimum)
             {
                 nextHigh = SliderMath::snapValue(nextLow + minimum, min, max, step);
+
                 if (nextHigh - nextLow < minimum)
                 {
                     nextLow = SliderMath::snapValue(nextHigh - minimum, min, max, step);
@@ -250,6 +261,7 @@ namespace Chicane
 
             low  = nextLow;
             high = nextHigh;
+
             refreshPercents();
             refreshValueText();
         }
@@ -262,12 +274,14 @@ namespace Chicane
             if (m_drag == InputRangeSliderDrag::Span)
             {
                 const float pointer = SliderMath::fromLocation(inLocation, box, min, max, 0.0f);
+
                 applyRange(pointer - m_grabOffset, pointer - m_grabOffset + m_spanWidth, InputRangeSliderDrag::Span);
 
                 return;
             }
 
             const float next = SliderMath::fromLocation(inLocation, box, min, max, step);
+
             if (m_drag == InputRangeSliderDrag::High)
             {
                 setHigh(next);
@@ -282,6 +296,7 @@ namespace Chicane
         {
             float nextLow  = SliderMath::snapValue(inLow, min, max, step);
             float nextHigh = SliderMath::snapValue(inHigh, min, max, step);
+
             if (nextHigh < nextLow)
             {
                 std::swap(nextLow, nextHigh);
@@ -332,6 +347,7 @@ namespace Chicane
             low  = nextLow;
             high = nextHigh;
             m_flags |= InputFlags::Edited;
+
             refreshPercents();
             refreshValueText();
             commit();
@@ -342,6 +358,7 @@ namespace Chicane
         {
             const float amount = SliderMath::stepSize(step, min, max) * static_cast<float>(inSteps) * inScale;
             m_spanWidth        = high - low;
+
             applyRange(low + amount, high + amount, InputRangeSliderDrag::Span);
         }
 
@@ -367,6 +384,7 @@ namespace Chicane
             if (!isEditingLow())
             {
                 const String next = SliderMath::formatValue(low, step, precision);
+
                 if (!next.equals(lowText))
                 {
                     lowText = next;
@@ -376,6 +394,7 @@ namespace Chicane
             if (!isEditingHigh())
             {
                 const String next = SliderMath::formatValue(high, step, precision);
+
                 if (!next.equals(highText))
                 {
                     highText = next;
@@ -392,6 +411,7 @@ namespace Chicane
 
             const bool bHitLow  = handleLow && handleLow->containsPoint(inLocation);
             const bool bHitHigh = handleHigh && handleHigh->containsPoint(inLocation);
+
             if (bHitLow && bHitHigh)
             {
                 const Bounds2D lowBox  = handleLow->getDrawBounds();

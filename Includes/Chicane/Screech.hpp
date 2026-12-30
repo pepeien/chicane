@@ -16,11 +16,3 @@
 #else
     #define CHICANE_SCREECH
 #endif
-
-namespace Chicane
-{
-    namespace Screech
-    {
-        class Engine;
-    }
-}

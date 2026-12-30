@@ -16,8 +16,7 @@ namespace Chicane
         virtual void update(const Transformable* inView, const ViewSettings& inSettings);
 
     protected:
-        ViewPlane m_top = {};
-
+        ViewPlane m_top    = {};
         ViewPlane m_bottom = {};
         ViewPlane m_left   = {};
         ViewPlane m_right  = {};

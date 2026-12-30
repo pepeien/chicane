@@ -86,12 +86,14 @@ namespace Editor
 
         const Chicane::Input::MouseButtonEvent event =
             *static_cast<const Chicane::Input::MouseButtonEvent*>(inEvent.data);
+
         if (event.button != Chicane::Input::MouseButton::Left)
         {
             return false;
         }
 
         Chicane::Grid::Component* hit = hasRoot() ? getRoot()->getHitAt(event.location) : nullptr;
+
         if (containsNode(hit))
         {
             return false;
@@ -129,6 +131,7 @@ namespace Editor
         Chicane::Grid::Container::refreshPosition();
 
         Chicane::Grid::Component* anchor = findAnchor();
+
         if (!anchor)
         {
             return;
@@ -169,6 +172,7 @@ namespace Editor
     void ViewportSettings::close()
     {
         bIsVisible = false;
+
         Prop::invoke(this, ON_CLOSE_ATTRIBUTE);
     }
 
@@ -195,6 +199,7 @@ namespace Editor
     void ViewportSettings::onAxisX()
     {
         bIsGridAxisX = !bIsGridAxisX;
+
         refreshAxisState();
         applyOverlay();
     }
@@ -202,6 +207,7 @@ namespace Editor
     void ViewportSettings::onAxisY()
     {
         bIsGridAxisY = !bIsGridAxisY;
+
         refreshAxisState();
         applyOverlay();
     }
@@ -209,6 +215,7 @@ namespace Editor
     void ViewportSettings::onAxisZ()
     {
         bIsGridAxisZ = !bIsGridAxisZ;
+
         refreshAxisState();
         applyOverlay();
     }
@@ -216,12 +223,14 @@ namespace Editor
     void ViewportSettings::onGridScaleInput()
     {
         gridScale = std::max(gridScale, 0.001f);
+
         applyOverlay();
     }
 
     void ViewportSettings::onGridDivisionsInput()
     {
         gridDivisions = std::max(gridDivisions, 1.0f);
+
         applyOverlay();
     }
 
@@ -325,6 +334,7 @@ namespace Editor
     void ViewportSettings::setFeature(Chicane::Renderer::RendererFeature inFeature, bool bInIsEnabled)
     {
         Chicane::Renderer::Instance* renderer = getRenderer();
+
         if (!renderer)
         {
             return;

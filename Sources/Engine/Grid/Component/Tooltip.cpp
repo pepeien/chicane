@@ -58,12 +58,14 @@ namespace Chicane
             }
 
             const Input::MouseButtonEvent event = *static_cast<Input::MouseButtonEvent*>(inEvent.data);
+
             if (event.button != Input::MouseButton::Left)
             {
                 return false;
             }
 
             Component* hit = hasRoot() ? getRoot()->getHitAt(event.location) : nullptr;
+
             if (containsNode(hit))
             {
                 return false;
@@ -110,6 +112,7 @@ namespace Chicane
             }
 
             Component* anchor = findAnchor();
+
             if (!anchor)
             {
                 return;
@@ -140,6 +143,7 @@ namespace Chicane
             }
 
             bIsVisible = false;
+
             getMethod(getAttribute(ON_CLOSE_ATTRIBUTE_NAME)).invoke();
         }
 
@@ -148,12 +152,14 @@ namespace Chicane
             const Component* context = hasParent() ? getParent() : this;
 
             const String nextAnchor = context->parseText(getAttribute(ANCHOR_ID_ATTRIBUTE_NAME)).trim();
+
             if (!nextAnchor.equals(anchorId))
             {
                 anchorId = nextAnchor;
             }
 
             const String nextTitle = context->parseText(getAttribute(TITLE_ATTRIBUTE_NAME)).trim();
+
             if (!nextTitle.equals(title))
             {
                 title = nextTitle;
@@ -195,6 +201,7 @@ namespace Chicane
             }
 
             bIsVisible = bReveal;
+
             setEscapesOverflow(bIsVisible);
             markLayoutDirtySubtree();
         }

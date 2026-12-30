@@ -255,6 +255,7 @@ namespace Chicane
                     blit.srcOffsets[0]                 = vk::Offset3D(0, 0, 0);
                     blit.srcOffsets[1] =
                         vk::Offset3D(static_cast<std::int32_t>(width), static_cast<std::int32_t>(height), 1);
+
                     blit.dstSubresource.aspectMask     = vk::ImageAspectFlagBits::eColor;
                     blit.dstSubresource.mipLevel       = level;
                     blit.dstSubresource.baseArrayLayer = 0;

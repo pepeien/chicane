@@ -50,12 +50,14 @@ namespace Editor
         }
 
         Tool* editor = Tool::sFind();
+
         if (!editor)
         {
             return;
         }
 
         Chicane::Renderer::Instance* renderer = editor->getInstance().getRenderer();
+
         if (!renderer)
         {
             return;
@@ -84,6 +86,7 @@ namespace Editor
         binding.bIsVertex   = true;
         binding.bIsFragment = false;
         layout.bindings.push_back(binding);
+
         m_layout = device->createBindGroupLayout(layout);
 
         Chicane::Renderer::RHI::BindGroupLayoutCreateInfo textures;
@@ -94,6 +97,7 @@ namespace Editor
         binding.bIsFragment       = true;
         binding.bIsPartiallyBound = true;
         textures.bindings.push_back(binding);
+
         m_textureLayout = device->createBindGroupLayout(textures);
 
         Chicane::Renderer::RHI::PipelineCreateInfo desc;
@@ -126,6 +130,7 @@ namespace Editor
     void LIcon::onDestruction()
     {
         Chicane::Renderer::RHI::Device* device = m_backend->getRHIDevice();
+
         if (!device)
         {
             return;
@@ -135,6 +140,7 @@ namespace Editor
         {
             device->destroyBindGroup(group);
         }
+
         device->destroyPipeline(m_pipeline);
         device->destroyBindGroupLayout(m_textureLayout);
         device->destroyBindGroupLayout(m_layout);
@@ -148,12 +154,14 @@ namespace Editor
         }
 
         Tool* editor = Tool::sFind();
+
         if (!editor)
         {
             return false;
         }
 
         Chicane::Scene* world = editor->getActiveWorld().get();
+
         if (dynamic_cast<ViewerScene*>(world))
         {
             return false;
@@ -173,12 +181,14 @@ namespace Editor
     void LIcon::onRender(const Chicane::Renderer::Frame& inFrame, void* inData)
     {
         Tool* editor = Tool::sFind();
+
         if (!editor)
         {
             return;
         }
 
         Chicane::Scene* scene = editor->getActiveWorld().get();
+
         if (!scene)
         {
             return;
@@ -234,14 +244,17 @@ namespace Editor
             {
             case Chicane::LightType::Spot:
                 texture = spot;
+
                 break;
 
             case Chicane::LightType::Directional:
                 texture = directional;
+
                 break;
 
             case Chicane::LightType::Environment:
                 texture = environment;
+
                 break;
 
             default:
@@ -249,6 +262,7 @@ namespace Editor
             }
 
             const Chicane::Vec3 tint = light->getColor().max(Chicane::Vec3(0.2f));
+
             drawIcon(rhi, light->getTranslation(), iconSize(light), Chicane::Vec4(tint, 1.0f), texture);
         }
 
@@ -278,12 +292,14 @@ namespace Editor
     void LIcon::loadTextures()
     {
         Tool* editor = Tool::sFind();
+
         if (!editor)
         {
             return;
         }
 
         Chicane::Box::Engine& box = editor->getInstance().getBox();
+
         uploadTexture(box.load<Chicane::Box::Texture>(PATH_LIGHT_POINT));
         uploadTexture(box.load<Chicane::Box::Texture>(PATH_LIGHT_SPOT));
         uploadTexture(box.load<Chicane::Box::Texture>(PATH_LIGHT_DIRECTIONAL));
@@ -295,12 +311,14 @@ namespace Editor
     Chicane::Renderer::Draw::Id LIcon::findIcon(const Chicane::String& inReference) const
     {
         Tool* editor = Tool::sFind();
+
         if (!editor)
         {
             return Chicane::Renderer::Draw::InvalidId;
         }
 
         Chicane::Renderer::Instance* renderer = editor->getInstance().getRenderer();
+
         if (!renderer)
         {
             return Chicane::Renderer::Draw::InvalidId;
@@ -327,22 +345,26 @@ namespace Editor
     float LIcon::iconSize(const Chicane::Object* inComponent) const
     {
         Tool* editor = Tool::sFind();
+
         if (!editor)
         {
             return ICON_SIZE_MIN;
         }
 
         Chicane::Scene* scene = editor->getViewerScene().get();
+
         if (!scene)
         {
             scene = editor->getActiveWorld().get();
         }
+
         if (!scene || !inComponent)
         {
             return ICON_SIZE_MIN;
         }
 
         const std::vector<Chicane::CCamera*> cameras = scene->getActiveComponents<Chicane::CCamera>();
+
         if (cameras.empty() || !cameras.back())
         {
             return ICON_SIZE_MIN;
@@ -368,6 +390,7 @@ namespace Editor
         }
 
         IconPush push;
+
         push.positionSize.at(0) = inPosition.x;
         push.positionSize.at(1) = inPosition.y;
         push.positionSize.at(2) = inPosition.z;
@@ -377,7 +400,6 @@ namespace Editor
         push.color.at(2)        = inColor.z;
         push.color.at(3)        = inColor.w;
         push.extra.at(0)        = inTexture;
-
         inFrame->commands->pushConstants(&push, sizeof(push));
         inFrame->commands->draw(4, 1, 0, 0);
     }

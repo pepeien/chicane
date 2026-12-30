@@ -12,6 +12,7 @@ namespace Chicane
         void Logger::onTick(float inDeltaTime)
         {
             Log::List current = Log::getLogs();
+
             if (current.size() == logs.size() &&
                 (current.empty() || logs.empty() || current.back().text.equals(logs.back().text)))
             {

@@ -16,6 +16,7 @@ namespace Chicane
     void APawn::onLoad()
     {
         m_physics = getScene()->createComponent<CPhysics>();
+
         m_physics->setOrigin(ObjectOrigin::Native);
         m_physics->setId("Physics");
         m_physics->attachTo(this);

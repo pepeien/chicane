@@ -17,7 +17,6 @@ file(
     CONFIGURE_DEPENDS
     ${CHICANE_ENGINE_KERB_SOURCES_DIR}/*.cpp
 )
-list(APPEND SOURCES ${CHICANE_ENGINE_SOURCES_DIR}/Kerb.cpp)
 list(FILTER SOURCES EXCLUDE REGEX "Vendor/.*")
 
 ######################### Setup #########################

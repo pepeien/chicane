@@ -6,6 +6,7 @@
 #include <cmath>
 #include <memory>
 
+#include <Chicane/Box/Mesh.hpp>
 #include <Chicane/Core/Input/Mouse/Button.hpp>
 #include <Chicane/Core/Input/Mouse/Motion/Event.hpp>
 #include <Chicane/Core/Input/Status.hpp>
@@ -46,7 +47,7 @@ namespace Editor
             break;
         }
 
-        return Chicane::String("Assets/Editor/Meshes/Gizmo/") + folder + "/" + inAxis + ".bmsh";
+        return Chicane::String("Assets/Editor/Meshes/Gizmo/") + folder + "/" + inAxis + Chicane::Box::Mesh::EXTENSION;
     }
 
     static bool closestOnAxis(
@@ -106,12 +107,14 @@ namespace Editor
     )
     {
         const float denom = inDirection.dot(inNormal);
+
         if (std::fabs(denom) < 0.0001f)
         {
             return false;
         }
 
         const float ray = (inPoint - inOrigin).dot(inNormal) / denom;
+
         if (ray < 0.0f)
         {
             return false;
@@ -135,9 +138,11 @@ namespace Editor
     {
         const Chicane::Vec3 axis = inAxis.normalize();
         Chicane::Vec3       hit  = Chicane::Vec3::sZero();
+
         if (intersectPlane(inOrigin, inDirection, inCenter, axis, hit))
         {
             const float distance = std::fabs((hit - inCenter).length() - inRadius);
+
             if (distance <= inTube)
             {
                 outRay      = (hit - inOrigin).length();
@@ -153,6 +158,7 @@ namespace Editor
         planar                     = planar - axis * planar.dot(axis);
         const float   planarLength = planar.length();
         Chicane::Vec3 tangent      = axis.cross(Chicane::Vec3::sUp());
+
         if (tangent.dot(tangent) < 0.0001f)
         {
             tangent = axis.cross(Chicane::Vec3::sRight());
@@ -162,6 +168,7 @@ namespace Editor
                                                               : inCenter + tangent.normalize() * inRadius;
         const float         ray      = std::max(0.0f, (onRing - inOrigin).dot(inDirection));
         const float         distance = (inOrigin + inDirection * ray - onRing).length();
+
         if (distance > inTube)
         {
             return false;
@@ -176,6 +183,7 @@ namespace Editor
     static float angleOnPlane(const Chicane::Vec3& inPoint, const Chicane::Vec3& inOrigin, const Chicane::Vec3& inAxis)
     {
         Chicane::Vec3 tangent = inAxis.cross(Chicane::Vec3::sUp());
+
         if (tangent.dot(tangent) < 0.0001f)
         {
             tangent = inAxis.cross(Chicane::Vec3::sRight());
@@ -290,6 +298,7 @@ namespace Editor
         endDrag();
 
         m_type = inType;
+
         applyMeshes();
     }
 
@@ -306,7 +315,9 @@ namespace Editor
         }
 
         endDrag();
+
         m_target = inTarget;
+
         syncTransform();
     }
 
@@ -334,12 +345,14 @@ namespace Editor
     bool Gizmo::isViewportHovered() const
     {
         const Chicane::Bounds2D rect = Tool::sInstance().getViewportRect();
+
         if (!rect.isEmpty() && rect.contains(m_cursor))
         {
             return true;
         }
 
         std::shared_ptr<Chicane::Grid::View> view = Tool::sInstance().getView();
+
         if (!view)
         {
             return true;
@@ -362,6 +375,7 @@ namespace Editor
     {
         Chicane::Scene* scene  = getScene();
         Chicane::Scene* active = nullptr;
+
         if (std::shared_ptr<HomeView> home = std::dynamic_pointer_cast<HomeView>(Tool::sInstance().getView()))
         {
             if (home->bIsAssetsWorkspace)
@@ -389,6 +403,7 @@ namespace Editor
         }
 
         Chicane::Window* window = Tool::sInstance().getWindow();
+
         if (!window)
         {
             if (!m_bIsDragging)
@@ -402,6 +417,7 @@ namespace Editor
         if (m_bIsDragging)
         {
             Chicane::SceneTraceRequest trace;
+
             if (cursorTrace(inLocation, trace))
             {
                 drag(trace);
@@ -425,6 +441,7 @@ namespace Editor
             if (bCursorTrace)
             {
                 setHoveredHandle(hoveredHandle(trace));
+
                 bIsOverHandle = m_hovered != nullptr;
             }
 
@@ -464,6 +481,7 @@ namespace Editor
         }
 
         Chicane::Window* window = Tool::sInstance().getWindow();
+
         if (!window || window->isFocused() || window->isTextInputActive())
         {
             return false;
@@ -492,6 +510,7 @@ namespace Editor
         }
 
         Chicane::SceneTraceRequest trace;
+
         if (!cursorTrace(m_cursor, trace))
         {
             return;
@@ -503,6 +522,7 @@ namespace Editor
     void Gizmo::onRelease()
     {
         const bool bWasDragging = m_bIsDragging;
+
         endDrag();
 
         if (bWasDragging)
@@ -525,6 +545,7 @@ namespace Editor
         if (m_bIsDragging)
         {
             setAbsoluteScale(Chicane::Vec3(handleScale()));
+
             if (m_type == GizmoType::Translation)
             {
                 setAbsoluteTranslation(m_target->getTranslation());
@@ -536,6 +557,7 @@ namespace Editor
         }
 
         Chicane::Transform pose;
+
         pose.setTranslation(m_target->getTranslation());
         pose.setRotation(isRelativeSpace() ? m_target->getRotation() : Chicane::Rotator());
         pose.setScale(Chicane::Vec3(handleScale()));
@@ -553,6 +575,7 @@ namespace Editor
         }
 
         Chicane::CCamera* camera = activeCamera();
+
         if (!camera)
         {
             return;
@@ -579,6 +602,7 @@ namespace Editor
         }
 
         const float gap = m_type == GizmoType::Translation ? AXIS_GAP : 0.0f;
+
         if (m_x)
         {
             m_x->setRelativeTranslation(Chicane::Vec3(gap, 0.0f, 0.0f));
@@ -600,12 +624,14 @@ namespace Editor
     static Chicane::CCamera* possessedCamera(Chicane::Scene& inScene)
     {
         Chicane::Controller* controller = Tool::sInstance().getController();
+
         if (!controller)
         {
             return nullptr;
         }
 
         const Chicane::APawn* pawn = controller->getPawn<Chicane::APawn>();
+
         if (!pawn || pawn->getScene() != &inScene)
         {
             return nullptr;
@@ -614,6 +640,7 @@ namespace Editor
         for (Chicane::Object* attachment : pawn->getAttachments())
         {
             Chicane::CCamera* camera = dynamic_cast<Chicane::CCamera*>(attachment);
+
             if (!camera || !camera->isActive())
             {
                 continue;
@@ -628,6 +655,7 @@ namespace Editor
     static Chicane::CCamera* sceneCamera(Chicane::Scene& inScene)
     {
         Chicane::CCamera* transient = nullptr;
+
         for (Chicane::CCamera* camera : inScene.getActiveComponents<Chicane::CCamera>())
         {
             if (!camera)
@@ -649,6 +677,7 @@ namespace Editor
     Chicane::CCamera* Gizmo::activeCamera() const
     {
         Chicane::Scene* scene = getScene();
+
         if (!scene)
         {
             return nullptr;
@@ -667,6 +696,7 @@ namespace Editor
         unbindController();
 
         Chicane::Controller* controller = Tool::sInstance().getController();
+
         if (!controller)
         {
             return;
@@ -716,6 +746,7 @@ namespace Editor
                 }
 
                 m_cursor = inEvent.location;
+
                 onCursor(m_cursor);
             }
         );
@@ -733,6 +764,7 @@ namespace Editor
                 onPress();
             }
         );
+
         inController->bindEvent(
             Chicane::Input::MouseButton::Left,
             Chicane::Input::Status::Released,
@@ -838,11 +870,14 @@ namespace Editor
     Chicane::CMesh* Gizmo::createHandle(const Chicane::FileSystem::Path& inMesh)
     {
         Chicane::CMesh* mesh = getScene()->createComponent<Chicane::CMesh>();
+
         mesh->setCanCastShadows(false);
         mesh->setIsLit(false);
         mesh->setIsForeground(true);
+
         mesh->rendering |= Chicane::MeshRendering::Uncullable;
         mesh->rendering |= Chicane::MeshRendering::Depthless;
+
         mesh->setIsTransient(true);
         mesh->setMesh(inMesh);
         mesh->attachTo(this);
@@ -862,6 +897,7 @@ namespace Editor
         const Chicane::Vec3 rayO   = inTrace.getOrigin();
         const Chicane::Vec3 rayD   = inTrace.getDirection();
         const float         scale  = handleScale();
+
         if (scale <= 0.0f)
         {
             return nullptr;
@@ -899,6 +935,7 @@ namespace Editor
             {
                 float ray      = 0.0f;
                 float distance = 0.0f;
+
                 if (closestOnRing(
                         rayO,
                         rayD,
@@ -919,6 +956,7 @@ namespace Editor
             float ray      = 0.0f;
             float along    = 0.0f;
             float distance = 0.0f;
+
             closestOnAxis(
                 rayO,
                 rayD,
@@ -930,6 +968,7 @@ namespace Editor
                 along,
                 distance
             );
+
             if (distance <= AXIS_PICK * scale)
             {
                 consider(inMesh, distance, ray);
@@ -940,6 +979,7 @@ namespace Editor
         {
             const Chicane::Vec3 normal = inU.cross(inV).normalize();
             Chicane::Vec3       point  = Chicane::Vec3::sZero();
+
             if (!intersectPlane(rayO, rayD, origin, normal, point))
             {
                 return;
@@ -948,6 +988,7 @@ namespace Editor
             const Chicane::Vec3 offset = point - origin;
             const float         u      = offset.dot(inU.normalize()) / scale;
             const float         v      = offset.dot(inV.normalize()) / scale;
+
             if (u < PLANE_INNER || u > PLANE_OUTER || v < PLANE_INNER || v > PLANE_OUTER)
             {
                 return;
@@ -970,12 +1011,15 @@ namespace Editor
         if (m_origin && m_type != GizmoType::Rotation)
         {
             Chicane::CCamera* camera = activeCamera();
+
             if (camera)
             {
                 Chicane::Vec3 point = Chicane::Vec3::sZero();
+
                 if (intersectPlane(rayO, rayD, origin, camera->getForward().normalize(), point))
                 {
                     const float distance = std::fabs((point - origin).length() - ORIGIN_RADIUS * scale);
+
                     if (distance <= ORIGIN_PICK * scale)
                     {
                         consider(m_origin, distance, (point - rayO).length());
@@ -988,6 +1032,7 @@ namespace Editor
         {
             const float ray      = std::max(0.0f, (origin - rayO).dot(rayD));
             const float distance = (rayO + rayD * ray - origin).length();
+
             if (distance <= CENTER_PICK * scale)
             {
                 consider(m_center, distance, ray);
@@ -1053,12 +1098,14 @@ namespace Editor
     bool Gizmo::cursorTrace(const Chicane::Vec2& inLocation, Chicane::SceneTraceRequest& outTrace) const
     {
         Chicane::Scene* scene = getScene();
+
         if (!scene)
         {
             return false;
         }
 
         const Chicane::CView* camera = Tool::sInstance().getViewportView();
+
         if (!camera)
         {
             camera = activeCamera();
@@ -1076,6 +1123,7 @@ namespace Editor
 
         Chicane::CMesh* handle = hoveredHandle(inTrace);
         const GizmoAxis axis   = axisFromHandle(handle);
+
         if (axis == GizmoAxis::None)
         {
             return;
@@ -1110,12 +1158,14 @@ namespace Editor
             if (!bTypeScale)
             {
                 Chicane::CCamera* camera = activeCamera();
+
                 if (!camera)
                 {
                     return;
                 }
 
                 m_dragAxisDir = camera->getForward().normalize();
+
                 if (!intersectPlane(rayOrigin, rayDir, origin, m_dragAxisDir, m_dragStartHit))
                 {
                     return;
@@ -1128,6 +1178,7 @@ namespace Editor
         if (bPlaneAxis)
         {
             m_dragAxisDir = planeNormal(axis);
+
             if (!intersectPlane(rayOrigin, rayDir, origin, m_dragAxisDir, m_dragStartHit))
             {
                 return;
@@ -1142,6 +1193,7 @@ namespace Editor
         {
             m_dragAxisDir = axisDirection(axis);
             Chicane::Vec3 point;
+
             if (!intersectPlane(rayOrigin, rayDir, origin, m_dragAxisDir, point))
             {
                 return;
@@ -1157,11 +1209,14 @@ namespace Editor
             float ray      = 0.0f;
             float along    = 0.0f;
             float distance = 0.0f;
+
             closestOnAxis(rayOrigin, rayDir, origin, m_dragAxisDir, -1000.0f, 1000.0f, ray, along, distance);
+
             m_dragStartT = along;
         }
 
         m_bIsDragging = true;
+
         captureDragStart();
     }
 
@@ -1178,6 +1233,7 @@ namespace Editor
         if (m_type == GizmoType::Rotation)
         {
             Chicane::Vec3 point = Chicane::Vec3::sZero();
+
             if (!intersectPlane(rayOrigin, rayDir, m_dragOrigin, m_dragAxisDir, point))
             {
                 return;
@@ -1194,6 +1250,7 @@ namespace Editor
             {
                 const float ray      = std::max(0.0f, (m_dragOrigin - rayOrigin).dot(rayDir));
                 const float distance = std::max((rayOrigin + rayDir * ray - m_dragOrigin).length(), MIN_SCALE);
+
                 applyScaleValue(m_dragStartScale * (distance / std::max(m_dragStartT, MIN_SCALE)));
                 poseHandles();
 
@@ -1201,6 +1258,7 @@ namespace Editor
             }
 
             Chicane::Vec3 point = Chicane::Vec3::sZero();
+
             if (!intersectPlane(rayOrigin, rayDir, m_dragOrigin, m_dragAxisDir, point))
             {
                 return;
@@ -1215,6 +1273,7 @@ namespace Editor
         if (isPlaneAxis(m_dragAxis))
         {
             Chicane::Vec3 point = Chicane::Vec3::sZero();
+
             if (!intersectPlane(rayOrigin, rayDir, m_dragOrigin, m_dragAxisDir, point))
             {
                 return;
@@ -1254,6 +1313,7 @@ namespace Editor
         float ray      = 0.0f;
         float along    = 0.0f;
         float distance = 0.0f;
+
         closestOnAxis(rayOrigin, rayDir, m_dragOrigin, m_dragAxisDir, -1000.0f, 1000.0f, ray, along, distance);
 
         if (m_type == GizmoType::Scale)
@@ -1297,6 +1357,7 @@ namespace Editor
 
         m_bIsDragging = false;
         m_dragAxis    = GizmoAxis::None;
+
         syncTransform();
     }
 
@@ -1358,10 +1419,13 @@ namespace Editor
         }
 
         const Chicane::QuatFloat delta = Chicane::QuatFloat::sFromAxis(m_dragAxisDir, inDelta);
+
         if (isRelativeSpace())
         {
             m_target->setRelativeRotation(m_dragStartRotation);
+
             const Chicane::Vec3 localAxis = m_target->getRotation().get().inverse() * m_dragAxisDir;
+
             m_target->addRelativeRotation(Chicane::QuatFloat::sFromAxis(localAxis, inDelta));
 
             return;
@@ -1396,6 +1460,7 @@ namespace Editor
         }
 
         Chicane::CCamera* camera = activeCamera();
+
         if (!camera)
         {
             return 1.0f;
