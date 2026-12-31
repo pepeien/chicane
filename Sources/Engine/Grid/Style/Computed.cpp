@@ -1792,17 +1792,6 @@ namespace Chicane
                 const Computed previous = outFrame.style[inId];
                 const Computed next     = compute(outDocument, outFrame, inId, inProgram);
 
-                if (inId < outDocument.className.size() && outDocument.hasClass(inId, "victory"))
-                {
-                    Log::info(
-                        "restyle victory class '%s' display %u -> %u changed %d",
-                        outDocument.className[inId].toChar(),
-                        static_cast<unsigned>(previous.display),
-                        static_cast<unsigned>(next.display),
-                        next == previous ? 0 : 1
-                    );
-                }
-
                 if (!(next == previous))
                 {
                     Motion&      motion = outFrame.motion[inId];

@@ -652,12 +652,6 @@ namespace Chicane
 
             m_document.setAttr(inId, m_document.classKey, inValue, false);
             m_frame.mark(inId, DirtyBit::Style);
-            Log::info(
-                "class node %u = '%s' styleDirty %d",
-                static_cast<unsigned>(inId),
-                inValue.toChar(),
-                (m_frame.dirty[inId] & DirtyBit::Style) != 0 ? 1 : 0
-            );
         }
 
         bool View::consumeDisplayDirty()
@@ -850,12 +844,8 @@ namespace Chicane
 
             if (callScript(expr))
             {
-                Log::info("script '%s' ran", expr.toChar());
-
                 return;
             }
-
-            Log::info("script '%s' missing", expr.toChar());
 
             if (!m_document.hostInstance || !m_document.hostType)
             {
@@ -1163,15 +1153,6 @@ namespace Chicane
             const NodeId hit = hitTest(m_root, event.location);
             m_hovered        = hit;
 
-            Log::info(
-                "click hit %u tag '%s' class '%s' at %.1f %.1f",
-                static_cast<unsigned>(hit),
-                hit != InvalidNode && hit < m_document.tag.size() ? m_document.tag[hit].toChar() : "",
-                hit != InvalidNode && hit < m_document.className.size() ? m_document.className[hit].toChar() : "",
-                event.location.x,
-                event.location.y
-            );
-
             if (hit == InvalidNode)
             {
                 return;
@@ -1186,13 +1167,10 @@ namespace Chicane
                     continue;
                 }
 
-                Log::info("click invoke '%s' on node %u", onClick.toChar(), static_cast<unsigned>(current));
                 invokeHost(onClick, current);
 
                 return;
             }
-
-            Log::info("click no onClick handler");
         }
 
         void View::enqueueFromScene(const Script::Event& inEvent)
@@ -1657,13 +1635,6 @@ namespace Chicane
 
                 if (!(m_document.className[victory] == s_lastVictoryClass) || display != s_lastVictoryDisplay)
                 {
-                    Log::info(
-                        "after restyle victory class '%s' display %u dirty %u",
-                        m_document.className[victory].toChar(),
-                        display,
-                        static_cast<unsigned>(m_frame.dirty[victory])
-                    );
-
                     s_lastVictoryClass = m_document.className[victory];
 
                     s_lastVictoryDisplay = display;
